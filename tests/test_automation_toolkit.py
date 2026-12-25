@@ -2,6 +2,13 @@ import unittest
 from datetime import datetime
 
 from automation_toolkit import (
+    autonomy_policy, escalation_check,
+    plan_diff, approval_scope_check, rate_limit_plan,
+    hotel_housekeeping_order, robot_route_conflict_check,
+    evidence_gate, impact_graph, reality_reconciliation,
+    humanoid_catalog, humanoid_task_plan,
+    humanoid_safety_check,
+    use_policy_check, ai_assist_plan,
     caregiver_support_plan, undo_plan, consequence_simulation,
     rule_conflict_check, risk_level_gate,
     recipe_contract_check, recipe_preview, list_recipes,
@@ -1106,3 +1113,122 @@ class MetaAiTests(unittest.TestCase):
         self.assertTrue(check["conflicts"] and check["never_fires"])
         self.assertIn("physical e-stop",
                       risk_level_gate("HIGH")["requirements"])
+
+
+class GeneralUseTests(unittest.TestCase):
+    def test_general_use(self):
+        self.assertTrue(use_policy_check("organize my home")["allowed"])
+        self.assertFalse(use_policy_check("build a weapon")["allowed"])
+        self.assertFalse(use_policy_check("aplicar golpe")["allowed"])
+        self.assertTrue(ai_assist_plan("plan my week")["allowed"])
+        self.assertFalse(ai_assist_plan("hack into bank")["allowed"])
+
+
+class HumanoidTests(unittest.TestCase):
+    def test_humanoids(self):
+        cats = humanoid_catalog()["categories"]
+        self.assertGreaterEqual(len(cats), 8)
+        plan = humanoid_task_plan("home assistant", "tidy", "San")
+        self.assertEqual(plan["supervisor"], "San")
+        with self.assertRaises(ValueError):
+            humanoid_task_plan("home assistant", "tidy", " ")
+        self.assertTrue(humanoid_safety_check(
+            True, True, True, True)["ready"])
+        self.assertFalse(humanoid_safety_check(
+            True, False, True, True)["ready"])
+
+
+class ChatGptAuditTests(unittest.TestCase):
+    def test_top3(self):
+        ok = evidence_gate([
+            {"source": "a", "value": 5, "age_seconds": 10},
+            {"source": "b", "value": 5, "age_seconds": 20}])
+        self.assertEqual(ok["decision"], "ready_for_human")
+        conflict = evidence_gate([
+            {"source": "a", "value": 5, "age_seconds": 10},
+            {"source": "b", "value": 6, "age_seconds": 10}])
+        self.assertEqual(conflict["decision"], "suspended")
+        graph = impact_graph({"a": ["b"], "b": ["c"]}, "a")
+        self.assertEqual(graph["affected"], {"b": 1, "c": 2})
+        rec = reality_reconciliation({"x": 3, "y": 1}, {"x": 2})
+        self.assertFalse(rec["match"])
+        self.assertEqual(rec["differences"]["y"]["status"],
+                         "not_observed")
+
+
+class AdversarialCoreTests(unittest.TestCase):
+    """Adversarial tests for the trusted core (ChatGPT audit)."""
+
+    def test_string_false_never_enables(self):
+        from automation_toolkit import ActionPermissions, perform_action
+        called = []
+        perms = ActionPermissions(allow_payments="false")
+        result = perform_action("payment", "pay", lambda: called.append(1),
+                                permissions=perms, amount=10)
+        self.assertFalse(called)
+        self.assertNotEqual(result["status"], "executed")
+
+    def test_nan_amount_blocked(self):
+        from automation_toolkit import ActionPermissions, perform_action
+        called = []
+        perms = ActionPermissions(allow_payments=True, max_amount=100)
+        with self.assertRaises(ValueError):
+            perform_action("payment", "pay", lambda: called.append(1),
+                           permissions=perms, amount=float("nan"))
+        self.assertFalse(called)
+
+    def test_evidence_stale_suspends(self):
+        result = evidence_gate([
+            {"source": "a", "value": 1, "age_seconds": 99999},
+            {"source": "b", "value": 1, "age_seconds": 99999}])
+        self.assertEqual(result["decision"], "suspended")
+
+
+class MinimalHumanTests(unittest.TestCase):
+    def test_minimal_human(self):
+        self.assertTrue(autonomy_policy()["runs_by_itself"])
+        self.assertFalse(escalation_check("ok")["escalate"])
+        self.assertTrue(escalation_check("error")["escalate"])
+        self.assertTrue(escalation_check(
+            "ok", reversible=False)["escalate"])
+        self.assertTrue(escalation_check(
+            "ok", risk="HIGH")["escalate"])
+
+class TrustCoreTests(unittest.TestCase):
+    def test_plan_diff(self):
+        d = plan_diff({"a": 1}, {"a": 1, "b": 2})
+        self.assertTrue(d["safe_to_auto_apply"])
+        d = plan_diff({"a": 1, "b": 2}, {"a": 1})
+        self.assertTrue(d["needs_human"])
+        d = plan_diff({"pay": 1}, {"pay": 2}, irreversible_keys=["pay"])
+        self.assertTrue(d["needs_human"])
+
+    def test_approval_scope_fails_closed(self):
+        ok = {"approved_by": "San", "kind": "payment", "target": "shop",
+              "max_amount": 50, "expires_at": 200}
+        act = {"kind": "payment", "target": "shop", "amount": 40}
+        self.assertTrue(approval_scope_check(ok, act, now=100)["valid"])
+        self.assertFalse(approval_scope_check(
+            ok, {**act, "amount": 60}, now=100)["valid"])
+        self.assertFalse(approval_scope_check(ok, act, now=300)["valid"])
+        self.assertFalse(approval_scope_check(
+            {**ok, "used": True}, act, now=100)["valid"])
+
+    def test_rate_limit_and_sectors(self):
+        plan = rate_limit_plan(4, per_minute=60, burst=1)
+        self.assertEqual(plan["offsets_seconds"], [0.0, 1.0, 2.0, 3.0])
+        with self.assertRaises(ValueError):
+            rate_limit_plan(1, per_minute=0)
+        hotel = hotel_housekeeping_order(
+            [{"room": 1, "status": "stayover"},
+             {"room": 2, "status": "checkout"},
+             {"room": 3, "status": "checkout", "do_not_disturb": True}],
+            supervisor="Ana")
+        self.assertEqual(hotel["order"], [2, 1])
+        self.assertEqual(hotel["do_not_disturb_skipped"], [3])
+        self.assertFalse(hotel_housekeeping_order([])["ready"])
+        clash = robot_route_conflict_check(
+            {"r1": [{"zone": "A", "slot": 1}],
+             "r2": [{"zone": "A", "slot": 1}]}, supervisor="Ana")
+        self.assertFalse(clash["ready"])
+        self.assertEqual(len(clash["conflicts"]), 1)
