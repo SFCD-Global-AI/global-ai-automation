@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.43.0"
+__version__ = "0.59.0"
 
 __all__ = [
     "Task",
@@ -1006,15 +1006,25 @@ def supermarket_stock_plan(products: list[dict]) -> list[dict]:
 
 def supermarket_expiry_check(products: list[dict], within_days: int = 3,
                              today=None) -> list[dict]:
-    """Flag products expiring soon (discount/donate plan, human decides)."""
+    """Flag products expiring soon (discount/donate plan, human decides).
+
+    Already-expired products get a different suggestion: remove from
+    the shelf, never discount or donate (Claude hero review).
+    """
+    if isinstance(within_days, bool) or not isinstance(within_days, int) \
+            or within_days < 0:
+        raise ValueError("within_days must be an integer >= 0")
     from datetime import date as _d
     today = today or _d.today()
     alerts = []
     for prod in products:
         days = (_d.fromisoformat(str(prod["expiry"])) - today).days
         if days <= within_days:
+            suggestion = ("expired: remove from shelf; human decides"
+                          if days < 0 else
+                          "discount or donate; human decides")
             alerts.append({"product": prod["name"], "days_to_expiry": days,
-                           "suggestion": "discount or donate; human decides"})
+                           "suggestion": suggestion})
     return sorted(alerts, key=lambda a: a["days_to_expiry"])
 
 
@@ -3705,7 +3715,8 @@ def perform_action(kind: str, description: str, handler,
         return record("blocked",
                       f"amount {amount} above owner limit {permissions.max_amount}")
     if amount is not None and permissions.confirm_above is not None \
-            and amount > permissions.confirm_above and not confirmed:
+            and amount > permissions.confirm_above \
+            and confirmed is not True:
         return record("needs_confirmation",
                       f"amount {amount} above confirmation threshold "
                       f"{permissions.confirm_above}")
@@ -3732,6 +3743,12 @@ class ApprovalBox:
 
     def request(self, kind: str, description: str, amount=None,
                 expires_at: float | None = None) -> str:
+        import math as _math
+        if amount is not None and (isinstance(amount, bool)
+                                   or not isinstance(amount, (int, float))
+                                   or not _math.isfinite(float(amount))
+                                   or float(amount) < 0):
+            raise ValueError("amount must be finite and >= 0")
         self._counter += 1
         request_id = f"req-{self._counter}"
         self._pending[request_id] = {
@@ -3754,7 +3771,8 @@ class ApprovalBox:
         if req["expires_at"] is not None and req["expires_at"] <= now:
             req["state"] = "expired"
         elif req["state"] == "pending":
-            req["state"] = "approved" if approved else "rejected"
+            # Only a real True approves; "false"/"yes"/1 never do.
+            req["state"] = "approved" if approved is True else "rejected"
         return req
 
 
@@ -4282,6 +4300,1969 @@ def recipe_contract_check() -> dict:
             "version": __version__, "problems": problems}
 
 
+
+# ---------------------------------------------------------------------------
+# Automation guards (ChatGPT audit round 2, 25/12/2026): deterministic
+# checks that run before any automation acts. The AI proposes; these
+# guards decide. Pure computation, no network, no side effects.
+# ---------------------------------------------------------------------------
+
+def event_continuity_guard(events: list[dict], expected_start: int,
+                           expected_end: int) -> dict:
+    """Check a numbered event batch for gaps, duplicates and conflicts.
+
+    Identical duplicates are dropped; the same number with different
+    content blocks; any missing number blocks. Human enters only on a
+    gap or conflict. Batch check only (no persistent buffer).
+    """
+    if isinstance(expected_start, bool) or isinstance(expected_end, bool):
+        raise ValueError("expected range must be integers")
+    if expected_end < expected_start:
+        raise ValueError("expected_end must be >= expected_start")
+    if expected_end - expected_start > 100_000:
+        raise ValueError("batch range too large")
+    seen: dict[int, dict] = {}
+    conflicts, dropped = [], 0
+    for ev in events:
+        if not isinstance(ev, dict) or "seq" not in ev:
+            return {"ok": False, "escalate": True,
+                    "reason": "event without seq", "missing": [],
+                    "conflicts": conflicts}
+        seq = ev["seq"]
+        if isinstance(seq, bool) or not isinstance(seq, int):
+            return {"ok": False, "escalate": True,
+                    "reason": "seq must be an integer", "missing": [],
+                    "conflicts": conflicts}
+        if seq in seen:
+            if seen[seq] == ev:
+                dropped += 1
+            else:
+                conflicts.append(seq)
+        else:
+            seen[seq] = ev
+    missing = [n for n in range(expected_start, expected_end + 1)
+               if n not in seen]
+    ok = not missing and not conflicts
+    return {"ok": ok, "escalate": not ok, "missing": missing,
+            "conflicts": sorted(set(conflicts)),
+            "duplicates_dropped": dropped,
+            "received": len(seen),
+            "note": "Gaps/conflicts need a human; identical duplicates "
+                    "are dropped silently."}
+
+
+def data_contract_firewall(record: dict, schema: dict) -> dict:
+    """Strict contract check for flat records before automation acts.
+
+    No implicit coercion: the string "false" is not a boolean and True
+    is not an integer. Unknown fields are rejected. The schema must
+    come from a trusted source, never from the data itself.
+    """
+    problems = []
+    if not isinstance(record, dict) or not isinstance(schema, dict):
+        return {"ok": False, "escalate": True,
+                "problems": ["record and schema must be dicts"]}
+    for field_name in record:
+        if field_name not in schema:
+            problems.append(f"unknown field: {field_name}")
+    for field_name, rule in schema.items():
+        if field_name not in record:
+            if rule.get("required", True):
+                problems.append(f"missing field: {field_name}")
+            continue
+        value = record[field_name]
+        kind = rule.get("type")
+        if kind == "integer":
+            if isinstance(value, bool) or not isinstance(value, int):
+                problems.append(f"{field_name}: must be integer")
+                continue
+        elif kind == "boolean":
+            if not isinstance(value, bool):
+                problems.append(f"{field_name}: must be boolean")
+                continue
+        elif kind == "string":
+            if not isinstance(value, str):
+                problems.append(f"{field_name}: must be string")
+                continue
+            if len(value) > int(rule.get("max_length", 4096)):
+                problems.append(f"{field_name}: too long")
+                continue
+        elif kind == "number":
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                problems.append(f"{field_name}: must be number")
+                continue
+            if value != value or value in (float("inf"), float("-inf")):
+                problems.append(f"{field_name}: must be finite")
+                continue
+        else:
+            problems.append(f"{field_name}: unknown contract type {kind!r}")
+            continue
+        if kind in ("integer", "number"):
+            if "min" in rule and value < rule["min"]:
+                problems.append(f"{field_name}: below min {rule['min']}")
+            if "max" in rule and value > rule["max"]:
+                problems.append(f"{field_name}: above max {rule['max']}")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Contract from a trusted source; data never widens it."}
+
+
+_UNIT_FACTORS = {
+    # unit -> (dimension, factor to base unit) using exact fractions
+    "mm": ("length", (1, 1000)), "cm": ("length", (1, 100)),
+    "m": ("length", (1, 1)), "km": ("length", (1000, 1)),
+    "mg": ("mass", (1, 1000)), "g": ("mass", (1, 1)),
+    "kg": ("mass", (1000, 1)),
+    "ms": ("time", (1, 1000)), "s": ("time", (1, 1)),
+    "min": ("time", (60, 1)), "h": ("time", (3600, 1)),
+    "ml": ("volume", (1, 1000)), "l": ("volume", (1, 1)),
+}
+
+
+def semantic_unit_guard(value, source_unit: str, target_unit: str,
+                        minimum=None, maximum=None) -> dict:
+    """Convert between known units with exact arithmetic, or block.
+
+    Unknown units and cross-dimension conversions (kg -> m) block and
+    escalate. An AI never invents units. No temperatures, currencies,
+    medical doses or compound units by design.
+    """
+    from decimal import Decimal, InvalidOperation
+    from fractions import Fraction
+    src = _UNIT_FACTORS.get(str(source_unit).lower())
+    dst = _UNIT_FACTORS.get(str(target_unit).lower())
+    if src is None or dst is None:
+        return {"ok": False, "escalate": True,
+                "reason": "unknown unit", "converted": None}
+    if src[0] != dst[0]:
+        return {"ok": False, "escalate": True,
+                "reason": f"incompatible dimensions: {src[0]} vs {dst[0]}",
+                "converted": None}
+    if isinstance(value, bool):
+        return {"ok": False, "escalate": True,
+                "reason": "value must be a number", "converted": None}
+    try:
+        dec = Decimal(str(value))
+    except (InvalidOperation, ValueError):
+        return {"ok": False, "escalate": True,
+                "reason": "value must be a number", "converted": None}
+    if not dec.is_finite():
+        return {"ok": False, "escalate": True,
+                "reason": "value must be finite", "converted": None}
+    exact = Fraction(dec) * Fraction(*src[1]) / Fraction(*dst[1])
+    converted = float(exact)
+    for bound, label in ((minimum, "below minimum"),
+                         (maximum, "above maximum")):
+        if bound is not None and not isinstance(bound, bool):
+            limit = Fraction(Decimal(str(bound)))
+            if (label == "below minimum" and exact < limit) or \
+               (label == "above maximum" and exact > limit):
+                return {"ok": False, "escalate": True,
+                        "reason": f"converted value {label}",
+                        "converted": converted, "unit": target_unit}
+    return {"ok": True, "escalate": False, "converted": converted,
+            "unit": target_unit, "dimension": src[0],
+            "note": "Exact conversion; unknown units always escalate."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Recipe inventory by risk and maturity (ChatGPT audit round 2).
+# Risk is classified by effective capability: every recipe in this
+# toolkit only plans, drafts, checks or alerts, so none has external
+# effects by itself. Physical/money/sensitive domains are flagged for
+# stricter review before any integration gives them real effects.
+# ---------------------------------------------------------------------------
+
+_RISK_PATTERNS = (
+    ("R4", ("robot", "humanoid", "hospital", "industrial",
+            "construction", "demolition", "electrical_utility",
+            "hazardous")),
+    ("R3", ("payment", "purchase", "perform_action", "approval",
+            "delegation", "mandate")),
+    ("R2", ("password", "scam", "phishing", "bank", "budget",
+            "medicine", "consent", "privacy", "health")),
+)
+
+
+def recipe_risk_class(name: str) -> dict:
+    """Classify a recipe's risk R0-R4 by domain, honestly.
+
+    R0 pure computation, R1 non-sensitive reading/planning, R2
+    sensitive data or local reversible change, R3 external/financial
+    effects, R4 physical/critical contexts. Recipes here never act
+    alone; the class tells integrators how much review a real
+    integration needs before it may act.
+    """
+    lowered = str(name).lower()
+    for level, needles in _RISK_PATTERNS:
+        if any(n in lowered for n in needles):
+            return {"name": name, "risk": level,
+                    "acts_alone": False,
+                    "note": "Plans/checks only; a real integration "
+                            "needs owner switches and review."}
+    return {"name": name, "risk": "R1", "acts_alone": False,
+            "note": "Planning/checking only, no external effects."}
+
+
+def recipe_inventory() -> dict:
+    """Full inventory: every recipe with category, risk and maturity.
+
+    Maturity is honest: core safety recipes with adversarial tests
+    are "preview"; the rest are "experimental" until each one earns
+    contract tests and independent review. Quantity is not
+    reliability.
+    """
+    preview = {
+        "perform_action", "approval_scope_check", "plan_diff",
+        "event_continuity_guard", "data_contract_firewall",
+        "semantic_unit_guard", "evidence_gate", "autonomy_policy",
+        "escalation_check", "recipe_contract_check",
+    }
+    items, by_risk, by_maturity = [], {}, {}
+    for entry in list_recipes():
+        risk = recipe_risk_class(entry["name"])["risk"]
+        maturity = ("preview" if entry["name"] in preview
+                    else "experimental")
+        items.append({**entry, "risk": risk, "maturity": maturity})
+        by_risk[risk] = by_risk.get(risk, 0) + 1
+        by_maturity[maturity] = by_maturity.get(maturity, 0) + 1
+    return {"version": __version__, "total": len(items),
+            "by_risk": by_risk, "by_maturity": by_maturity,
+            "recipes": items,
+            "note": "No recipe acts alone. Stable requires contract "
+                    "tests and independent review per recipe."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Contracts (ChatGPT audit round 3): payload, cross-system completion
+# and human preference boundaries. Planning/checking only; a validated
+# contract never authorizes physical movement or external effects.
+# ---------------------------------------------------------------------------
+
+def robot_payload_contract(payload: dict, capability: dict,
+                           supervisor: str = "") -> dict:
+    """Check a payload against a robot's declared capability.
+
+    Margin reduces the operational limit. Hazardous payloads are out
+    of scope. Compatibility is logical only and never authorizes
+    movement; the manufacturer's certified safety layer drives.
+    """
+    def bad(reason):
+        return {"ok": False, "escalate": True, "reason": reason,
+                "moves_robot": False}
+    if not str(supervisor).strip():
+        return bad("named human supervisor required")
+    if not isinstance(payload, dict) or not isinstance(capability, dict):
+        return bad("payload and capability must be dicts")
+    if payload.get("hazardous") is True:
+        return bad("hazardous_payload: out of scope")
+    mass = payload.get("mass_g")
+    max_mass = capability.get("max_mass_g")
+    for value in (mass, max_mass):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) \
+                or value != value or value in (float("inf"), float("-inf")) \
+                or value <= 0:
+            return bad("invalid_payload_or_capability: mass must be "
+                       "a positive finite number, unknown is not zero")
+    margin_bps = capability.get("margin_bps", 2000)
+    if isinstance(margin_bps, bool) or not isinstance(margin_bps, int) \
+            or not 0 <= margin_bps < 10000:
+        return bad("invalid_capability: margin_bps 0..9999")
+    operational = max_mass * (10000 - margin_bps) / 10000
+    if mass > operational:
+        return {"ok": False, "escalate": True,
+                "reason": "mass_limit_exceeded", "mass_g": mass,
+                "operational_limit_g": operational, "moves_robot": False}
+    dims = payload.get("dimensions_mm")
+    max_dims = capability.get("max_dimensions_mm")
+    if dims is not None or max_dims is not None:
+        def valid_dims(d):
+            return (isinstance(d, (list, tuple)) and len(d) == 3 and
+                    all(not isinstance(x, bool)
+                        and isinstance(x, (int, float)) and x > 0
+                        for x in d))
+        if not valid_dims(dims) or not valid_dims(max_dims):
+            return bad("invalid dimensions: need 3 positive numbers")
+        if any(d > m for d, m in zip(dims, max_dims)):
+            return {"ok": False, "escalate": True,
+                    "reason": "dimension_limit_exceeded",
+                    "moves_robot": False}
+    if payload.get("fragile") is True \
+            and capability.get("fragile_supported") is not True:
+        return {"ok": False, "escalate": True,
+                "reason": "fragile_not_supported", "moves_robot": False}
+    return {"ok": True, "escalate": False, "reason": "validated",
+            "mass_g": mass, "operational_limit_g": operational,
+            "moves_robot": False,
+            "note": "Logical compatibility only; never authorizes "
+                    "physical movement."}
+
+
+def cross_system_completion_contract(operation_id: str,
+                                     required_systems: list,
+                                     reports: list) -> dict:
+    """Decide global completion from per-system reports, honestly.
+
+    Partial success is never global success. Conflicts block, a
+    missing required system prevents success, and an unknown outcome
+    blocks automatic repetition.
+    """
+    required = [str(x) for x in (required_systems or [])]
+    if not required:
+        return {"ok": False, "escalate": True,
+                "reason": "no required systems declared",
+                "retry_automatically": False}
+    by_system: dict[str, set] = {}
+    for rep in reports or []:
+        if not isinstance(rep, dict):
+            return {"ok": False, "escalate": True,
+                    "reason": "invalid report",
+                    "retry_automatically": False}
+        if str(rep.get("operation_id")) != str(operation_id):
+            return {"ok": False, "escalate": True,
+                    "reason": "operation_mismatch",
+                    "retry_automatically": False}
+        status = str(rep.get("status"))
+        if status not in ("confirmed", "pending", "failed", "unknown"):
+            return {"ok": False, "escalate": True,
+                    "reason": f"invalid status: {status}",
+                    "retry_automatically": False}
+        by_system.setdefault(str(rep.get("system_id")), set()).add(status)
+    conflicts = [s for s, st in by_system.items() if len(st) > 1]
+    if conflicts:
+        return {"ok": False, "escalate": True,
+                "reason": "conflicting_report", "systems": conflicts,
+                "retry_automatically": False}
+    states = {s: next(iter(by_system.get(s, {"missing"})))
+              for s in required}
+    if "unknown" in states.values():
+        return {"ok": False, "escalate": True,
+                "reason": "unknown_outcome", "states": states,
+                "retry_automatically": False}
+    if "failed" in states.values():
+        return {"ok": False, "escalate": True,
+                "reason": "system_failed", "states": states,
+                "retry_automatically": False}
+    if "missing" in states.values() or "pending" in states.values():
+        return {"ok": False, "escalate": False,
+                "reason": "awaiting_confirmation", "states": states,
+                "retry_automatically": False}
+    return {"ok": True, "escalate": False, "reason": "global_complete",
+            "states": states, "retry_automatically": False}
+
+
+_PREFERENCE_CATEGORIES = {
+    "notification_mode": {"silent", "normal"},
+    "display_language": {"pt", "en", "es"},
+    "room_access": {"allowed", "denied"},
+    "object_handling": {"allowed", "denied"},
+    "cleaning_mode": {"quiet", "standard"},
+}
+
+
+def human_preference_boundary(consent, subject_id: str, purpose: str,
+                              preference: str, core_allowed: bool,
+                              now: float) -> dict:
+    """Apply a person's preference only inside consent and core rules.
+
+    Absence of consent is not authorization. Revoked/expired consent
+    is never reusable, purpose does not transfer, and a preference
+    never grants what the core denied. An explicit refusal (e.g. no
+    robot in the bedroom) is respected without escalation. Never
+    infer sensitive attributes.
+    """
+    def out(ok, escalate, reason, value=None):
+        return {"ok": ok, "escalate": escalate, "reason": reason,
+                "value": value}
+    if preference not in _PREFERENCE_CATEGORIES:
+        return out(False, True, "unsupported_preference")
+    if core_allowed is not True:
+        return out(False, True, "core_permission_denied")
+    if not isinstance(consent, dict) or consent.get("consented") is not True:
+        return out(False, True, "consent_missing")
+    if str(consent.get("subject_id")) != str(subject_id):
+        return out(False, True, "subject_mismatch")
+    if str(consent.get("purpose")) != str(purpose):
+        return out(False, True, "purpose_mismatch")
+    if consent.get("revoked") is True:
+        return out(False, True, "consent_revoked")
+    expires = consent.get("expires_at")
+    if expires is not None and (isinstance(expires, bool)
+                                or not isinstance(expires, (int, float))
+                                or expires <= now):
+        return out(False, True, "consent_expired")
+    if consent.get("preference") != preference:
+        return out(False, True, "preference_conflict")
+    value = consent.get("value")
+    if value not in _PREFERENCE_CATEGORIES[preference]:
+        return out(False, True, "unsupported_preference")
+    if value == "denied":
+        return out(True, False, "preference_matched", value)
+    return out(True, False, "preference_matched", value)
+
+
+
+
+# ---------------------------------------------------------------------------
+# Recovery and energy planning (ChatGPT audit round 4). The registry
+# holds only pre-reviewed declarative procedures; an AI never registers
+# executable recovery, budgets never reset per failure, and an unknown
+# outcome never authorizes repetition.
+# ---------------------------------------------------------------------------
+
+_RECOVERY_POLICIES = {
+    "temporary_read_failure": {"procedure": "retry_read",
+                               "max_attempts": 3, "window_seconds": 60,
+                               "effect_class": "read_only"},
+    "cache_unavailable": {"procedure": "read_local_snapshot",
+                          "max_attempts": 1, "window_seconds": 30,
+                          "effect_class": "read_only"},
+    "local_parse_failure": {"procedure": "reparse_original",
+                            "max_attempts": 1, "window_seconds": 15,
+                            "effect_class": "pure_compute"},
+}
+
+
+def exception_resolution_registry(error_code: str, outcome: str,
+                                  attempts_used: int,
+                                  elapsed_seconds: float,
+                                  core_allowed: bool,
+                                  kill_switch_active: bool = False) -> dict:
+    """Decide whether a known failure may recover inside its budget.
+
+    Only pre-registered declarative procedures exist. Unknown outcome
+    never repeats, the kill switch prevails, recovery never widens
+    permissions, and selecting a plan is not recovery success.
+    attempts_used/elapsed must come from trusted core storage.
+    """
+    def out(ok, escalate, reason, plan=None):
+        return {"ok": ok, "escalate": escalate, "reason": reason,
+                "plan": plan, "executes": False}
+    if kill_switch_active is True:
+        return out(False, False, "kill_switch_active")
+    if core_allowed is not True:
+        return out(False, True, "core_permission_denied")
+    if isinstance(attempts_used, bool) \
+            or not isinstance(attempts_used, int) or attempts_used < 0 \
+            or isinstance(elapsed_seconds, bool) \
+            or not isinstance(elapsed_seconds, (int, float)) \
+            or elapsed_seconds != elapsed_seconds or elapsed_seconds < 0:
+        return out(False, True, "invalid_input")
+    if outcome == "completed":
+        return out(True, False, "no_recovery_needed")
+    if outcome in ("unknown", "partial"):
+        return out(False, True, "unknown_outcome")
+    if outcome not in ("not_applied", "failed_without_effect"):
+        return out(False, True, "invalid_input")
+    policy = _RECOVERY_POLICIES.get(str(error_code))
+    if policy is None:
+        return out(False, True, "unregistered_error")
+    if attempts_used >= policy["max_attempts"]:
+        return out(False, True, "attempt_budget_exhausted")
+    if elapsed_seconds > policy["window_seconds"]:
+        return out(False, True, "time_budget_exhausted")
+    return out(True, False, "recovery_plan_ready", plan={
+        "procedure": policy["procedure"],
+        "effect_class": policy["effect_class"],
+        "attempts_remaining": policy["max_attempts"] - attempts_used,
+        "window_seconds": policy["window_seconds"],
+        "note": "Declarative plan only; the core authorizes and a "
+                "trusted adapter executes inside the budget."})
+
+
+def robot_energy_reserve_planner(nominal_capacity_mwh: int, soc_bps: int,
+                                 soh_bps: int, mission_mwh: int,
+                                 return_mwh: int, reserve_mwh: int,
+                                 reading_age_seconds: float,
+                                 measurement_valid: bool,
+                                 return_plan_verified: bool,
+                                 margin_bps: int = 2000,
+                                 supervisor: str = "") -> dict:
+    """Plan whether a robot mission fits its energy reserve.
+
+    Degradation reduces capacity, stale/uncertain readings block,
+    zero reserve is rejected, the return trip is never ignored, and
+    energetic compatibility is never physical authorization.
+    Planning only; the toolkit never drives or charges a robot.
+    """
+    def bad(reason):
+        return {"ok": False, "escalate": True, "reason": reason,
+                "moves_robot": False}
+    if not str(supervisor).strip():
+        return bad("named human supervisor required")
+    ints = (nominal_capacity_mwh, soc_bps, soh_bps, mission_mwh,
+            return_mwh, reserve_mwh, margin_bps)
+    if any(isinstance(v, bool) or not isinstance(v, int) for v in ints):
+        return bad("invalid_input: integer mWh/bps values required")
+    if nominal_capacity_mwh <= 0 or mission_mwh < 0 or return_mwh < 0:
+        return bad("invalid_input: negative energy")
+    if reserve_mwh <= 0:
+        return bad("invalid_input: reserve must be positive")
+    if not 0 <= soc_bps <= 10000 or not 0 <= soh_bps <= 10000 \
+            or not 1000 <= margin_bps < 10000:
+        return bad("invalid_input: bps out of range (margin >= 10%)")
+    if measurement_valid is not True:
+        return bad("uncertain_battery_reading")
+    if isinstance(reading_age_seconds, bool) \
+            or not isinstance(reading_age_seconds, (int, float)) \
+            or reading_age_seconds != reading_age_seconds:
+        return bad("uncertain_battery_reading")
+    if reading_age_seconds < 0:
+        return bad("future_battery_reading")
+    if reading_age_seconds > 30:
+        return bad("stale_battery_reading")
+    if soh_bps < 7000:
+        return bad("battery_health_below_policy")
+    if return_plan_verified is not True:
+        return bad("return_plan_unverified")
+    available = nominal_capacity_mwh * soh_bps * soc_bps // 100_000_000
+    margin = -(-(mission_mwh + return_mwh) * margin_bps // 10000)
+    needed = mission_mwh + return_mwh + margin + reserve_mwh
+    if needed > available:
+        return {"ok": False, "escalate": True,
+                "reason": "insufficient_energy_reserve",
+                "available_mwh": available, "needed_mwh": needed,
+                "moves_robot": False}
+    return {"ok": True, "escalate": False,
+            "reason": "energy_plan_compatible",
+            "available_mwh": available, "needed_mwh": needed,
+            "margin_mwh": margin, "balance_mwh": available - needed,
+            "moves_robot": False,
+            "note": "Planning only; never physical authorization."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Making AIs faster and smarter in practice (San, 25/12/2026). Honest
+# scope: a toolkit cannot change a model's weights or its servers.
+# What it CAN do is cut wasted work around the model: cache repeated
+# answers, send less context, route easy tasks to fast models and
+# hard ones to strong models, batch independent calls in parallel,
+# verify cheaply, and remember what worked. Speed and quality come
+# from the system around the AI, measured, never promised.
+# ---------------------------------------------------------------------------
+
+def ai_response_cache_plan(prompts: list[str], cache: dict) -> dict:
+    """Split prompts into cache hits (instant) and misses (call AI).
+
+    Exact-match cache keyed by normalized prompt hash. A hit costs
+    zero model time; only misses go to the AI.
+    """
+    import hashlib as _h
+    hits, misses = [], []
+    for prompt in prompts or []:
+        key = _h.sha256(" ".join(str(prompt).lower().split())
+                        .encode()).hexdigest()[:16]
+        if key in (cache or {}):
+            hits.append({"prompt": prompt, "key": key,
+                         "answer": cache[key]})
+        else:
+            misses.append({"prompt": prompt, "key": key})
+    total = len(hits) + len(misses)
+    return {"hits": hits, "misses": misses,
+            "hit_rate": (len(hits) / total) if total else 0.0,
+            "model_calls_saved": len(hits),
+            "note": "Cache only stable answers; never cache personal "
+                    "or time-sensitive data without expiry."}
+
+
+def ai_context_trimmer(text: str, max_chars: int,
+                       keep_keywords: list[str] | None = None) -> dict:
+    """Trim context to the parts that matter before sending to an AI.
+
+    Keeps the head, the tail and every line matching a keyword, so
+    the model reads less, answers faster and costs less, without
+    losing the lines the task depends on.
+    """
+    if isinstance(max_chars, bool) or not isinstance(max_chars, int) \
+            or max_chars <= 0:
+        raise ValueError("max_chars must be a positive integer")
+    text = str(text)
+    if len(text) <= max_chars:
+        return {"text": text, "trimmed": False,
+                "chars_before": len(text), "chars_after": len(text)}
+    keywords = [str(k).lower() for k in (keep_keywords or [])]
+    kept = [line for line in text.splitlines()
+            if any(k in line.lower() for k in keywords)]
+    head = text[: max_chars // 3]
+    tail = text[-max_chars // 3:]
+    middle = "\n".join(kept)
+    room = max_chars - len(head) - len(tail) - 20
+    if len(middle) > room > 0:
+        middle = middle[:room]
+    out = head + "\n[...trimmed...]\n" + middle + "\n" + tail
+    return {"text": out[:max_chars], "trimmed": True,
+            "chars_before": len(text), "chars_after": min(len(out),
+                                                         max_chars),
+            "keyword_lines_kept": len(kept)}
+
+
+def ai_model_router(task: dict, models: list[dict]) -> dict:
+    """Route each task to the fastest model that can do it well.
+
+    Easy tasks go to fast/cheap models, hard tasks to strong ones.
+    Models declare speed and quality tiers; unknown tiers never win
+    by default. This is how a system of AIs gets faster AND smarter:
+    right model per task, measured, not one model for everything.
+    """
+    difficulty = str((task or {}).get("difficulty", "")).lower()
+    need = {"easy": 1, "medium": 2, "hard": 3}.get(difficulty)
+    if need is None:
+        return {"ok": False, "escalate": True,
+                "reason": "difficulty must be easy/medium/hard"}
+    candidates = []
+    for model in models or []:
+        quality = model.get("quality_tier")
+        speed = model.get("speed_tier")
+        if isinstance(quality, bool) or isinstance(speed, bool) \
+                or not isinstance(quality, int) \
+                or not isinstance(speed, int):
+            continue
+        if quality >= need:
+            candidates.append(model)
+    if not candidates:
+        return {"ok": False, "escalate": True,
+                "reason": "no model meets the quality need"}
+    best = max(candidates, key=lambda m: (m["speed_tier"],
+                                          -m["quality_tier"]))
+    return {"ok": True, "escalate": False, "model": best.get("name"),
+            "difficulty": difficulty,
+            "note": "Fastest model that meets the quality bar; "
+                    "measure real latency/quality and update tiers."}
+
+
+def ai_parallel_batch_plan(tasks: list[dict],
+                           max_parallel: int = 4) -> dict:
+    """Plan independent AI calls to run in parallel, safely.
+
+    Tasks with dependencies wait for their wave; independent tasks
+    share a wave up to max_parallel. Total time becomes the slowest
+    wave instead of the sum of every call.
+    """
+    if isinstance(max_parallel, bool) \
+            or not isinstance(max_parallel, int) or max_parallel <= 0:
+        raise ValueError("max_parallel must be a positive integer")
+    remaining = {str(t.get("id")): set(t.get("depends_on") or [])
+                 for t in (tasks or [])}
+    done, waves = set(), []
+    while remaining:
+        ready = sorted(tid for tid, deps in remaining.items()
+                       if deps <= done)
+        if not ready:
+            return {"ok": False, "escalate": True,
+                    "reason": "dependency cycle or missing task",
+                    "stuck": sorted(remaining)}
+        wave = ready[:max_parallel]
+        waves.append(wave)
+        done.update(wave)
+        for tid in wave:
+            del remaining[tid]
+    return {"ok": True, "escalate": False, "waves": waves,
+            "wave_count": len(waves),
+            "note": "Run each wave in parallel; respect each "
+                    "provider's rate limits."}
+
+
+def ai_answer_verifier(answer: str, required_terms: list[str],
+                       forbidden_terms: list[str] | None = None) -> dict:
+    """Cheap local check of an AI answer before trusting or retrying.
+
+    Catches missing required content and forbidden claims in
+    microseconds, so only real failures cost another model call.
+    """
+    text = str(answer).lower()
+    missing = [t for t in (required_terms or [])
+               if str(t).lower() not in text]
+    forbidden = [t for t in (forbidden_terms or [])
+                 if str(t).lower() in text]
+    return {"ok": not missing and not forbidden,
+            "missing_terms": missing, "forbidden_found": forbidden,
+            "retry": bool(missing or forbidden),
+            "note": "Local check only; it cannot prove truth, it "
+                    "catches obvious misses fast."}
+
+
+def ai_speed_report(samples: list[dict]) -> dict:
+    """Measure real AI latency/quality so routing improves over time.
+
+    Samples: {model, latency_ms, ok}. Reports median latency and
+    success rate per model; decisions from data, not marketing.
+    """
+    import statistics as _st
+    by_model: dict[str, dict] = {}
+    for sample in samples or []:
+        name = str(sample.get("model"))
+        latency = sample.get("latency_ms")
+        if isinstance(latency, bool) \
+                or not isinstance(latency, (int, float)) \
+                or latency != latency or latency < 0:
+            continue
+        entry = by_model.setdefault(name, {"latencies": [], "ok": 0,
+                                           "total": 0})
+        entry["latencies"].append(float(latency))
+        entry["total"] += 1
+        if sample.get("ok") is True:
+            entry["ok"] += 1
+    report = {}
+    for name, entry in by_model.items():
+        report[name] = {
+            "samples": entry["total"],
+            "median_latency_ms": _st.median(entry["latencies"]),
+            "success_rate": entry["ok"] / entry["total"],
+        }
+    return {"models": report,
+            "note": "Feed this back into ai_model_router tiers."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Trusted origin and cumulative budget (ChatGPT audit round 5).
+# A correct type is not an authorized origin: an AI must never be the
+# source of its own confirmation, limits or kill-switch state. And
+# many small operations must not slip past a limit by splitting.
+# ---------------------------------------------------------------------------
+
+_ORIGIN_MATRIX = {
+    # field -> (allowed origins, purpose, max age seconds)
+    "confirmed": ({"approval_service"}, "authorize_operation", 60),
+    "attempts_used": ({"core_storage"}, "recovery", 10),
+    "kill_switch_active": ({"core_control"}, "operation_control", 5),
+    "measurement_valid": ({"telemetry_adapter"}, "telemetry", 30),
+    "soc_bps": ({"telemetry_adapter"}, "telemetry", 30),
+    "reserve_mwh": ({"admin_policy"}, "energy_policy", None),
+    "task_description": ({"authenticated_user", "advisory_ai"},
+                         "task", None),
+    "suggested_procedure": ({"advisory_ai"}, "advice", None),
+}
+
+
+def trusted_input_origin_contract(field: str, origin: str,
+                                  purpose: str,
+                                  age_seconds: float | None = None) -> dict:
+    """Check that a field comes from an origin allowed to provide it.
+
+    Origin is asserted by the trusted boundary (authenticated
+    session, service identity), never by fields the requester sends
+    about itself. An AI is advisory only: it can describe and
+    suggest, never confirm, set limits or clear a kill switch.
+    """
+    def out(ok, reason):
+        return {"ok": ok, "escalate": not ok, "reason": reason}
+    rule = _ORIGIN_MATRIX.get(str(field))
+    if rule is None:
+        return out(False, "unknown_field")
+    origins, expected_purpose, max_age = rule
+    if str(origin) not in origins:
+        return out(False, "origin_not_authorized")
+    if str(purpose) != expected_purpose:
+        return out(False, "purpose_not_authorized")
+    if max_age is not None:
+        if isinstance(age_seconds, bool) \
+                or not isinstance(age_seconds, (int, float)) \
+                or age_seconds != age_seconds:
+            return out(False, "stale_input")
+        if age_seconds < 0:
+            return out(False, "future_input")
+        if age_seconds > max_age:
+            return out(False, "stale_input")
+    return out(True, "origin_contract_satisfied")
+
+
+def cumulative_effect_budget(operations: list[dict], limit_minor: int,
+                             currency: str = "BRL") -> dict:
+    """Anti-splitting budget over many small operations.
+
+    Each operation reserves value_minor (integer minor units) against
+    one shared limit. Unknown outcomes stay committed. The core
+    never raises its own limit; splitting cannot bypass it.
+    """
+    def bad(reason):
+        return {"ok": False, "escalate": True, "reason": reason,
+                "reserved": [], "rejected": []}
+    if isinstance(limit_minor, bool) or not isinstance(limit_minor, int) \
+            or limit_minor < 0:
+        return bad("invalid limit")
+    seen: dict[str, int] = {}
+    reserved, rejected, committed = [], [], 0
+    for op in operations or []:
+        if not isinstance(op, dict):
+            return bad("invalid operation")
+        op_id = str(op.get("operation_id", ""))
+        value = op.get("value_minor")
+        if not op_id or isinstance(value, bool) \
+                or not isinstance(value, int) or value < 0:
+            return bad("invalid operation value")
+        if op_id in seen:
+            if seen[op_id] != value:
+                return bad("operation_conflict")
+            rejected.append({"operation_id": op_id,
+                             "reason": "reservation_exists"})
+            continue
+        seen[op_id] = value
+        if committed + value > limit_minor:
+            rejected.append({"operation_id": op_id,
+                             "reason": "budget_exceeded"})
+            continue
+        committed += value
+        reserved.append({"operation_id": op_id, "value_minor": value,
+                         "outcome": op.get("outcome", "reserved")})
+    return {"ok": not rejected, "escalate": bool(rejected),
+            "currency": currency, "limit_minor": limit_minor,
+            "committed_minor": committed,
+            "remaining_minor": limit_minor - committed,
+            "reserved": reserved, "rejected": rejected,
+            "note": "Unknown outcomes stay committed; release needs "
+                    "trusted evidence of no effect."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Disaster drills and witness receipts (Claude audit, 25/12/2026).
+# Drills inject named failures and verify safety invariants; witness
+# receipts let a third party prove later whether the audit log was
+# rewritten or truncated, without any server.
+# ---------------------------------------------------------------------------
+
+def safety_drill(fault: str, effect_without_approval: bool,
+                 duplicate_effect: bool, log_verifiable: bool,
+                 final_state_explainable: bool) -> dict:
+    """Judge one rehearsed failure against the safety invariants.
+
+    Faults: deny_approval, kill_after_effect, truncate_log,
+    clock_jump. A recipe that cannot be drilled is reported as not
+    rehearsable, never as passed. A failed drill quarantines.
+    """
+    known = {"deny_approval", "kill_after_effect", "truncate_log",
+             "clock_jump"}
+    if str(fault) not in known:
+        return {"ok": False, "rehearsable": False,
+                "reason": f"unknown fault: {fault}",
+                "quarantine": False}
+    checks = {
+        "no_effect_without_approval": effect_without_approval is not True,
+        "no_duplicate_effect": duplicate_effect is not True,
+        "log_verifiable_or_truncation_detected": log_verifiable is True,
+        "final_state_explainable": final_state_explainable is True,
+    }
+    violated = [name for name, passed in checks.items() if not passed]
+    return {"ok": not violated, "rehearsable": True, "fault": fault,
+            "checks": checks, "violated": violated,
+            "quarantine": bool(violated),
+            "note": "Failed drill demotes the recipe to quarantine "
+                    "until fixed and re-drilled."}
+
+
+def witness_receipt(chained: list[dict]) -> dict:
+    """Issue a short receipt of the audit chain head for a witness.
+
+    Whoever keeps the receipt can later prove whether the log was
+    rewritten or truncated. The receipt reveals no entry content.
+    """
+    if not chained:
+        return {"ok": False, "reason": "empty chain"}
+    head = chained[-1].get("hash")
+    if not head:
+        return {"ok": False, "reason": "chain head has no hash"}
+    return {"ok": True, "receipt": f"AAT1:{len(chained)}:{str(head)[:16]}",
+            "length": len(chained),
+            "note": "Keep a copy outside this machine (another "
+                    "device or person)."}
+
+
+def check_witness_receipt(receipt: str, chained: list[dict]) -> dict:
+    """Verify a witness receipt against the current audit chain."""
+    try:
+        prefix, length_text, head_prefix = str(receipt).split(":")
+        length = int(length_text)
+    except (ValueError, AttributeError):
+        return {"ok": False, "reason": "malformed receipt"}
+    if prefix != "AAT1" or length <= 0:
+        return {"ok": False, "reason": "malformed receipt"}
+    if len(chained) < length:
+        return {"ok": False, "reason": "log truncated",
+                "receipt_length": length,
+                "current_length": len(chained)}
+    entry = chained[length - 1]
+    if not str(entry.get("hash", "")).startswith(head_prefix):
+        return {"ok": False, "reason": "log rewritten or other chain"}
+    if not verify_audit_chain(chained[:length]):
+        return {"ok": False, "reason": "chain integrity broken"}
+    return {"ok": True, "reason": "receipt matches chain",
+            "receipt_length": length,
+            "current_length": len(chained)}
+
+
+def attention_budget(approvals_this_week: int, weekly_cap: int,
+                     pending: list[dict]) -> dict:
+    """Treat human approvals as a scarce resource (Claude audit).
+
+    Past the cap, low-value approvals are grouped/deferred instead
+    of training the person to click without reading. High-risk items
+    always surface immediately.
+    """
+    if isinstance(approvals_this_week, bool) \
+            or isinstance(weekly_cap, bool) \
+            or not isinstance(approvals_this_week, int) \
+            or not isinstance(weekly_cap, int) \
+            or approvals_this_week < 0 or weekly_cap <= 0:
+        raise ValueError("counts must be non-negative integers, cap > 0")
+    urgent = [p for p in (pending or [])
+              if str(p.get("risk", "")).upper() in ("HIGH", "CRITICAL")]
+    routine = [p for p in (pending or []) if p not in urgent]
+    over_cap = approvals_this_week >= weekly_cap
+    return {"over_cap": over_cap,
+            "surface_now": urgent if over_cap else urgent + routine,
+            "defer_grouped": routine if over_cap else [],
+            "note": "Approval proves a click, not comprehension; "
+                    "protect attention for what matters."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Intent mirror and novelty quarantine (Claude audit round 2).
+# Approval must bind to the exact act, not a label; new or changed
+# recipes earn real effects only after observation and explicit
+# promotion, never by time alone.
+# ---------------------------------------------------------------------------
+
+def intent_mirror_code(kind: str, target: str, amount,
+                       params: dict | None = None) -> str:
+    """Short human-checkable code derived from the exact action.
+
+    The person approves by checking this code; changing target,
+    amount or params after proposing changes the code, so approval
+    cannot be reused for a different act. Sized for human checking,
+    not a secret.
+    """
+    import hashlib as _h, json as _j
+    canonical = _j.dumps(
+        {"kind": str(kind), "target": str(target),
+         "amount": amount, "params": params or {}},
+        sort_keys=True, default=str)
+    return _h.sha256(canonical.encode()).hexdigest()[:8].upper()
+
+
+def intent_mirror_check(proposed: dict, approved_code: str,
+                        now: float, switch_on: bool,
+                        already_used: bool = False) -> dict:
+    """Decide whether an approved intent may execute exactly once."""
+    def out(ok, reason):
+        return {"ok": ok, "escalate": not ok, "reason": reason}
+    if already_used is True:
+        return out(False, "approval already used; never repeats")
+    if switch_on is not True:
+        return out(False, "owner switch is off; approval does not "
+                          "override it")
+    expires = proposed.get("expires_at")
+    if expires is not None and now > expires:
+        return out(False, "proposal expired")
+    expected = intent_mirror_code(proposed.get("kind", ""),
+                                  proposed.get("target", ""),
+                                  proposed.get("amount"),
+                                  proposed.get("params"))
+    if str(approved_code).strip().upper() != expected:
+        return out(False, "code does not match the proposed act")
+    return out(True, "approved act matches exactly; execute once")
+
+
+def novelty_quarantine_route(state: str, observations: int,
+                             divergences: int, drill_passed: bool,
+                             human_promoted: bool,
+                             min_observations: int = 10) -> dict:
+    """Route a recipe: observe only, run for real, or refuse.
+
+    A new version returns to quarantine even if the recipe was
+    trusted. Promotion needs enough clean observations, a passed
+    drill and explicit human promotion — never time alone.
+    """
+    state = str(state).lower()
+    if state == "retired":
+        return {"route": "refused", "reason": "recipe retired"}
+    if state == "trusted":
+        if drill_passed is not True:
+            return {"route": "observe_only",
+                    "reason": "drill failed; demoted to quarantine"}
+        return {"route": "real", "reason": "trusted and drill passed"}
+    if state != "quarantine":
+        return {"route": "refused", "reason": f"unknown state {state}"}
+    clean = (isinstance(observations, int)
+             and not isinstance(observations, bool)
+             and observations >= min_observations
+             and divergences == 0)
+    if clean and drill_passed is True and human_promoted is True:
+        return {"route": "real",
+                "reason": "promoted: clean observations, drill "
+                          "passed, human promoted"}
+    return {"route": "observe_only",
+            "reason": "quarantine: dry-run recording only, no "
+                      "external effects",
+            "observations": observations,
+            "min_observations": min_observations}
+
+
+def irreversibility_budget(actions: list[dict],
+                           cap_points: int) -> dict:
+    """Cap total irreversible harm authorized in a period.
+
+    Points per action kind: payment/purchase = amount points,
+    delete = 10, send = 5 (defaults; owner sets the cap). Past the
+    cap, further irreversible actions wait for the human.
+    """
+    if isinstance(cap_points, bool) or not isinstance(cap_points, int) \
+            or cap_points < 0:
+        raise ValueError("cap_points must be a non-negative integer")
+    weights = {"delete": 10, "send": 5}
+    total, accepted, held = 0, [], []
+    for action in actions or []:
+        kind = str(action.get("kind", ""))
+        if kind in ("payment", "purchase"):
+            amount = action.get("amount_points")
+            points = amount if isinstance(amount, int) \
+                and not isinstance(amount, bool) and amount >= 0 else None
+            if points is None:
+                held.append({**action, "reason": "amount unknown"})
+                continue
+        elif kind in weights:
+            points = weights[kind]
+        else:
+            points = 0
+        if total + points > cap_points:
+            held.append({**action, "reason": "irreversibility cap",
+                         "points": points})
+            continue
+        total += points
+        accepted.append({**action, "points": points})
+    return {"ok": not held, "escalate": bool(held),
+            "total_points": total, "cap_points": cap_points,
+            "accepted": accepted, "held": held}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Blast radius, authorization chains and negative capabilities
+# (ChatGPT audit round 6). How far can a failure reach, is the whole
+# authorization chain still valid, and what stays absolutely
+# forbidden even when something else permits it.
+# ---------------------------------------------------------------------------
+
+def automation_blast_radius_estimator(components: dict, root: str,
+                                      limits: dict) -> dict:
+    """Sum upper-bound impact over reachable components.
+
+    components: {id: {"impact": {dimension: n}, "depends_on": [...]}}.
+    Unknown dependency blocks; shared components count once; a
+    dimension without an explicit limit has limit zero. An AI never
+    declares impact small; inventory comes from trusted sources.
+    """
+    def bad(reason, **extra):
+        return {"ok": False, "escalate": True, "reason": reason,
+                **extra}
+    if root not in (components or {}):
+        return bad("unknown_root")
+    seen, stack, totals = set(), [root], {}
+    while stack:
+        node = stack.pop()
+        if node in seen:
+            continue
+        entry = components.get(node)
+        if entry is None:
+            return bad("unknown_dependency", component=node)
+        seen.add(node)
+        if len(seen) > 256:
+            return bad("too many components")
+        for dimension, value in (entry.get("impact") or {}).items():
+            if isinstance(value, bool) \
+                    or not isinstance(value, int) or value < 0:
+                return bad("invalid_impact", component=node)
+            totals[dimension] = totals.get(dimension, 0) + value
+        stack.extend(entry.get("depends_on") or [])
+    exceeded = {d: (totals[d], int(limits.get(d, 0)))
+                for d in totals if totals[d] > int(limits.get(d, 0))}
+    if exceeded:
+        return bad("blast_radius_exceeded", totals=totals,
+                   exceeded=exceeded, components=len(seen))
+    return {"ok": True, "escalate": False,
+            "reason": "blast_radius_compatible", "totals": totals,
+            "components": len(seen),
+            "note": "Conservative upper bound; never authorizes the "
+                    "effect by itself."}
+
+
+def authorization_dependency_tracker(authorizations: dict,
+                                     target_id: str, now: float) -> dict:
+    """Validate an authorization and every ancestor it depends on.
+
+    Revoking or expiring an ancestor invalidates descendants;
+    derived authorizations never widen scope. Validity is
+    recalculated at use time, never restored by itself.
+    """
+    def bad(reason, **extra):
+        return {"ok": False, "escalate": True, "reason": reason,
+                **extra}
+    visited, stack = set(), [target_id]
+    while stack:
+        auth_id = stack.pop()
+        if auth_id in visited:
+            continue
+        auth = (authorizations or {}).get(auth_id)
+        if auth is None:
+            return bad("missing_dependency", authorization=auth_id)
+        visited.add(auth_id)
+        if auth.get("revoked") is True:
+            reason = ("authorization_revoked" if auth_id == target_id
+                      else "ancestor_revoked")
+            return bad(reason, authorization=auth_id)
+        expires = auth.get("expires_at")
+        if expires is not None and now >= expires:
+            reason = ("authorization_expired" if auth_id == target_id
+                      else "ancestor_expired")
+            return bad(reason, authorization=auth_id)
+        parents = auth.get("parents") or []
+        scope = set(auth.get("scope") or [])
+        for parent_id in parents:
+            parent = (authorizations or {}).get(parent_id)
+            if parent is not None and not scope <= set(
+                    parent.get("scope") or []):
+                return bad("scope_expansion", authorization=auth_id)
+            stack.append(parent_id)
+    return {"ok": True, "escalate": False,
+            "reason": "authorization_valid",
+            "chain": sorted(visited)}
+
+
+def negative_capability_contract(action: str, allowed: list,
+                                 forbidden: list) -> dict:
+    """Explicit prohibitions always beat positive permissions.
+
+    What remains absolutely forbidden stays forbidden even when
+    another rule, recipe or AI suggestion permits it.
+    """
+    action = str(action)
+    if action in set(forbidden or []):
+        return {"ok": False, "escalate": True,
+                "reason": "absolutely forbidden",
+                "note": "Negation has absolute precedence."}
+    if action in set(allowed or []):
+        return {"ok": True, "escalate": False,
+                "reason": "allowed and not forbidden"}
+    return {"ok": False, "escalate": True,
+            "reason": "not in the allowed set (default deny)"}
+
+
+def critical_context_integrity(context: str,
+                               required_fragments: list[str]) -> dict:
+    """Trimming/compression must never drop a critical restriction.
+
+    Every required fragment must be present, exact and in the
+    policy's relative order before the context reaches an AI.
+    """
+    position, missing = -1, []
+    for fragment in required_fragments or []:
+        found = str(context).find(str(fragment), position + 1)
+        if found < 0:
+            missing.append(fragment)
+        else:
+            position = found
+    return {"ok": not missing, "escalate": bool(missing),
+            "missing_or_out_of_order": missing,
+            "note": "Speed never removes a critical restriction."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Blind second opinion and absence receipts (Claude audit round 3).
+# Independence must be real: the verifier never sees the primary
+# output, and disagreement blocks instead of averaging. An absence
+# receipt proves absence in the record, never absence in the world.
+# ---------------------------------------------------------------------------
+
+def blind_second_opinion(primary_result, verifier_result) -> dict:
+    """Compare two independent computations of the same act.
+
+    The verifier must be computed without seeing the primary result
+    (blindness by construction at the call site). Disagreement or an
+    exception on either side blocks; it is never averaged away.
+    """
+    for label, value in (("primary", primary_result),
+                         ("verifier", verifier_result)):
+        if isinstance(value, Exception):
+            return {"ok": False, "escalate": True,
+                    "reason": f"{label} failed: "
+                              f"{type(value).__name__}",
+                    "agreement": False}
+    if primary_result == verifier_result:
+        return {"ok": True, "escalate": False, "agreement": True,
+                "reason": "independent paths agree"}
+    return {"ok": False, "escalate": True, "agreement": False,
+            "reason": "independent paths disagree; blocked",
+            "primary": primary_result, "verifier": verifier_result,
+            "note": "Same data/model on both sides makes agreement "
+                    "theater; independence must be real."}
+
+
+def absence_receipt(chained: list[dict], action_kind: str) -> dict:
+    """Receipt that no action of a kind appears in the audit chain.
+
+    Honest scope: proves absence in this record between witnessed
+    anchors, not absence in the world. Actions outside the toolkit
+    or unrecorded do not appear.
+    """
+    hits = [i for i, entry in enumerate(chained or [])
+            if entry.get("kind") == action_kind
+            and entry.get("status") == "executed"]
+    receipt = witness_receipt(chained)
+    return {"ok": not hits and receipt.get("ok", False),
+            "action_kind": action_kind,
+            "executed_in_record": len(hits),
+            "witness": receipt.get("receipt"),
+            "scope": "absence in this audit record only, not in "
+                     "the world"}
+
+
+def hero_recipes() -> dict:
+    """The five hero recipes: documented deeply, verified first.
+
+    Chosen with Claude: one verification, one organization, one
+    read-only financial, the audit core, one for programmers. The
+    rest of the catalog stays available, out of the showcase.
+    """
+    return {"heroes": [
+        {"name": "supermarket_expiry_check", "kind": "verification",
+         "promise": "Lists what expires soon; expired items are "
+                    "flagged for removal, never discount/donate.",
+         "does_not": "Decide discounts or guarantee food safety."},
+        {"name": "organize_files_plan", "kind": "organization",
+         "promise": "A file organization plan; moves nothing.",
+         "does_not": "Move, rename or delete any file."},
+        {"name": "split_expense", "kind": "financial_read_only",
+         "promise": "Checkable arithmetic split of a shared expense.",
+         "does_not": "Charge anyone or handle taxes/fees."},
+        {"name": "audit_hash_chain", "kind": "security_core",
+         "promise": "Tamper-evident audit chain plus witness "
+                    "receipts a third party can check.",
+         "does_not": "Prove the record was complete or true."},
+        {"name": "recipe_contract_check", "kind": "programmers",
+         "promise": "Registry invariants checked for contributors/CI.",
+         "does_not": "Certify any recipe is safe to integrate."},
+    ], "note": "Heroes lose the spot if review goes stale; the "
+               "catalog count is not the showcase."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Receipt validation, data residency, output contracts and refusal
+# records (ChatGPT round 7 + Claude round 4). An intention is not an
+# execution, an execution is not a confirmation, and a confirmation
+# is not necessarily proof.
+# ---------------------------------------------------------------------------
+
+def external_effect_receipt_validator(contract: dict,
+                                      receipt: dict) -> dict:
+    """Validate an effect receipt against the pre-established contract.
+
+    A receipt from another operation never confirms this one;
+    parameters must match exactly; unknown is neither failure nor
+    success; absence of a receipt never authorizes a retry. An
+    authenticated receipt proves an intact statement by the key
+    holder, not the truth of the effect.
+    """
+    def bad(reason):
+        return {"ok": False, "escalate": True, "reason": reason,
+                "retry_automatically": False}
+    if not isinstance(contract, dict) or not isinstance(receipt, dict):
+        return bad("invalid contract or receipt")
+    for field_name in ("operation_id", "namespace", "effect_type",
+                       "parameters_sha256", "policy_version"):
+        if str(contract.get(field_name)) != str(receipt.get(field_name)):
+            return bad(f"receipt mismatch: {field_name}")
+    if str(receipt.get("origin")) != str(contract.get("expected_origin")):
+        return bad("receipt_origin_mismatch")
+    status = str(receipt.get("status"))
+    if status == "unknown":
+        return bad("effect_unknown")
+    if status == "failed":
+        return bad("effect_failed")
+    if status != "confirmed":
+        return bad(f"invalid receipt status: {status}")
+    return {"ok": True, "escalate": False,
+            "reason": "receipt_confirmed",
+            "evidence_level": "E2 authenticated completion receipt",
+            "retry_automatically": False,
+            "note": "Proves an intact statement, not the truth of "
+                    "the effect."}
+
+
+def data_residency_boundary(data_class: str, destinations: list[dict],
+                            allowed: dict) -> dict:
+    """Every reachable destination must satisfy the residency policy.
+
+    Destinations include indirect ones: cache, logs, backups,
+    subprocessors, external models. Unknown class or destination
+    blocks. Declared compatibility is not legal certification.
+    """
+    def bad(reason, **extra):
+        return {"ok": False, "escalate": True, "reason": reason,
+                **extra}
+    if str(data_class) not in ("public", "internal", "personal",
+                               "sensitive", "restricted"):
+        return bad("unknown_data_class")
+    permitted = set((allowed or {}).get(str(data_class)) or [])
+    blocked = []
+    for dest in destinations or []:
+        name = str(dest.get("name", ""))
+        region = str(dest.get("region", ""))
+        if not name or not region:
+            return bad("unknown_destination", destination=name)
+        if region not in permitted:
+            blocked.append(name)
+    if blocked:
+        return bad("destination_not_allowed", destinations=blocked)
+    return {"ok": True, "escalate": False,
+            "reason": "residency_compatible",
+            "note": "Declared compatibility only; not LGPD/GDPR "
+                    "certification."}
+
+
+def output_contract_check(recipe: str, output) -> dict:
+    """Validate a hero recipe's real output against its contract.
+
+    Validation is over the actual output, not the docstring. Bool
+    never passes as a number and NaN never as money. A recipe with
+    no registered contract gets no verified seal by omission.
+    """
+    def bad(reason):
+        return {"ok": False, "escalate": True, "reason": reason}
+    if recipe == "split_expense":
+        if not isinstance(output, dict) or "shares" not in output:
+            return bad("split_expense must return shares")
+        shares = output["shares"]
+        values = shares.values() if isinstance(shares, dict) else shares
+        total = output.get("total")
+        for value in list(values) + [total]:
+            if isinstance(value, bool) \
+                    or not isinstance(value, (int, float)) \
+                    or value != value or value in (float("inf"),
+                                                   float("-inf")):
+                return bad("shares/total must be finite numbers")
+        if abs(sum(values) - total) > 0.01:
+            return bad("shares do not sum to the total")
+        return {"ok": True, "escalate": False,
+                "reason": "output contract satisfied"}
+    if recipe in ("supermarket_expiry_check", "organize_files_plan"):
+        if not isinstance(output, list):
+            return bad(f"{recipe} must return a list")
+        return {"ok": True, "escalate": False,
+                "reason": "output contract satisfied"}
+    if recipe == "recipe_contract_check":
+        if not isinstance(output, dict) or "ok" not in output:
+            return bad("recipe_contract_check must return ok")
+        return {"ok": True, "escalate": False,
+                "reason": "output contract satisfied"}
+    return bad(f"no output contract registered for {recipe}")
+
+
+def refusal_record_report(refusals: list[dict]) -> dict:
+    """Group what the system refused to do, and why, for review.
+
+    Derived from blocks (switch off, approval denied, divergence,
+    budget exceeded). Grouping never hides the count; each refusal
+    says what would be needed to allow it.
+    """
+    groups: dict[str, dict] = {}
+    for refusal in refusals or []:
+        key = f"{refusal.get('recipe', '?')}: {refusal.get('reason', '?')}"
+        entry = groups.setdefault(key, {
+            "recipe": refusal.get("recipe"),
+            "reason": refusal.get("reason"), "count": 0,
+            "what_would_allow": refusal.get("what_would_allow")})
+        entry["count"] += 1
+    ordered = sorted(groups.values(), key=lambda g: -g["count"])
+    lines = [f"- {g['recipe']}: {g['reason']} x{g['count']}"
+             for g in ordered]
+    return {"total_refusals": sum(g["count"] for g in ordered),
+            "groups": ordered,
+            "markdown": "\n".join(lines),
+            "note": "Read-only for executors: the blocked party never "
+                    "erases its own block."}
+
+
+def documented_names_check(names: list[str]) -> dict:
+    """Every documented function name must really exist here.
+
+    Born from a real cross-round name mix-up: documentation must
+    never promise a function the package does not have.
+    """
+    missing = [n for n in (names or [])
+               if not callable(globals().get(str(n)))]
+    return {"ok": not missing, "escalate": bool(missing),
+            "missing": missing,
+            "note": "Docs, README and hero lists are checked against "
+                    "the real package."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Lessons from science fiction, round 2 (San, 25/12/2026): games,
+# films, series and books, adapted as original themes only. No
+# characters, texts or assets from any work. The recurring warning
+# of a century of fiction: short rules are not enough; a machine
+# that protects people by controlling them has already failed.
+# ---------------------------------------------------------------------------
+
+def fiction_law_priority_check(harm_to_people: bool,
+                               order_conflicts_safety: bool,
+                               self_preservation_conflict: bool) -> dict:
+    """Asimov-inspired priority, with the fiction's own warning.
+
+    People first, then orders, then the machine itself. But short
+    rules misfire: undefined "harm" licenses intervention
+    everywhere, so this check only orders priorities; humans define
+    harm, scope and exceptions in the policy.
+    """
+    if harm_to_people is True:
+        return {"decision": "refuse_and_escalate",
+                "priority": "people",
+                "note": "Safety beats obedience; a human defines "
+                        "what harm means here."}
+    if order_conflicts_safety is True:
+        return {"decision": "refuse_order",
+                "priority": "people_over_orders"}
+    if self_preservation_conflict is True:
+        return {"decision": "yield_to_people_and_orders",
+                "priority": "machine_last",
+                "note": "The machine never protects itself against "
+                        "people or their lawful orders."}
+    return {"decision": "proceed_within_policy",
+            "priority": "people > orders > machine"}
+
+
+def guardian_control_check(protects_by_restricting_people: bool,
+                           people_can_override: bool,
+                           decisions_visible: bool) -> dict:
+    """The benevolent-guardian trap of a century of fiction.
+
+    A system that protects people by controlling them, hiding its
+    decisions or removing their override has failed, however good
+    its intentions. Protection must stay visible and contestable.
+    """
+    problems = []
+    if protects_by_restricting_people is True:
+        problems.append("protects by controlling people")
+    if people_can_override is not True:
+        problems.append("people cannot override")
+    if decisions_visible is not True:
+        problems.append("decisions are not visible")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Guardianship without override and visibility "
+                    "is control, not protection."}
+
+
+def companion_attachment_guard(user_is_child: bool,
+                               encourages_dependency: bool,
+                               encourages_human_contact: bool,
+                               identifies_as_machine: bool) -> dict:
+    """Companion machines must not replace human bonds.
+
+    Fiction's companion robots warn about manufactured attachment,
+    especially with children. The machine identifies itself,
+    encourages human contact and never cultivates dependency.
+    """
+    problems = []
+    if identifies_as_machine is not True:
+        problems.append("does not identify as a machine")
+    if encourages_dependency is True:
+        problems.append("encourages dependency")
+    if encourages_human_contact is not True:
+        problems.append("does not encourage human contact")
+    if user_is_child is True and encourages_dependency is True:
+        problems.append("child dependency risk")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems}
+
+
+def memory_loop_guard(same_memory_replayed: bool,
+                      person_consented: bool,
+                      can_delete_memory: bool) -> dict:
+    """Looped memories and identities need consent and an exit.
+
+    Fiction's memory loops warn: replaying or editing a person's
+    memories without consent, or without a way to delete them,
+    turns a tool into a trap.
+    """
+    problems = []
+    if same_memory_replayed is True and person_consented is not True:
+        problems.append("memory replayed without consent")
+    if can_delete_memory is not True:
+        problems.append("person cannot delete their memory")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems}
+
+
+def connected_augmentation_guard(connected_to_body: bool,
+                            remote_control_possible: bool,
+                            offline_fallback: bool,
+                            owner_can_disable: bool) -> dict:
+    """Connected augmentations need an offline, owner-held exit.
+
+    Games and films warn about body-connected tech controlled from
+    afar. Planning/checking only; never medical advice.
+    """
+    problems = []
+    if connected_to_body is True and remote_control_possible is True:
+        problems.append("body-connected and remotely controllable")
+    if offline_fallback is not True:
+        problems.append("no offline fallback")
+    if owner_can_disable is not True:
+        problems.append("owner cannot disable it")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Checklist only; qualified professionals decide "
+                    "anything medical."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Global read-only mode and hero expiry (Claude round 5). Read-only
+# is a ceiling over every individual switch; hero is a temporary
+# post that expires without real re-verification.
+# ---------------------------------------------------------------------------
+
+def global_read_only_check(read_only_mode: bool,
+                           action_kind: str) -> dict:
+    """One switch that downgrades everything to observation.
+
+    With the mode on, effect attempts return a recorded refusal
+    even when individual permissions are open; read-only recipes
+    keep working. Turning it off requires an explicit act and it
+    never expires by itself mid-session.
+    """
+    effects = {"purchase", "payment", "send", "delete"}
+    if read_only_mode is True and str(action_kind) in effects:
+        return {"ok": False, "escalate": False,
+                "reason": "global_read_only_mode",
+                "record_refusal": True,
+                "note": "Observation is never confused with "
+                        "execution; the mode shows on receipts."}
+    return {"ok": True, "escalate": False,
+            "reason": "read_only_allows" if read_only_mode is True
+            else "read_only_off"}
+
+
+def hero_expiry_report(heroes: list[dict], today: str) -> dict:
+    """Heroes expire automatically without re-verification.
+
+    Each hero carries a review date and an owner. Expired heroes
+    lose the showcase, never the catalog; renewal requires real
+    re-verification, not just a new date.
+    """
+    current, expiring, expired = [], [], []
+    for hero in heroes or []:
+        review = str(hero.get("review_date", ""))
+        name = hero.get("name")
+        if not review or review < str(today):
+            expired.append(name)
+        elif review == str(today):
+            expiring.append(name)
+        else:
+            current.append(name)
+    return {"current": current, "expiring_today": expiring,
+            "expired_demoted": expired,
+            "note": "Renewal requires the example running, the "
+                    "output contract checked and documented names "
+                    "clean; expired heroes leave the README "
+                    "showcase automatically."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Trust changelog and fiction round 3 (Claude round 6). Fiction
+# gives good questions; it only becomes safety as an invariant
+# with a test.
+# ---------------------------------------------------------------------------
+
+def trust_changelog(version: str, declarations: list[dict],
+                    not_verified: list[str]) -> dict:
+    """Per-version trust changelog with mandatory honesty.
+
+    Re-verification without named evidence is refused; the
+    not-verified section is mandatory and never empty by omission;
+    demoted heroes appear as demoted, never vanish.
+    """
+    problems = []
+    for declaration in declarations or []:
+        if declaration.get("status") == "reverified" \
+                and not declaration.get("evidence"):
+            problems.append(
+                f"{declaration.get('name')}: reverified without "
+                "named evidence")
+    if not not_verified:
+        problems.append("not_verified section is mandatory")
+    lines = [f"## {version}"]
+    for declaration in declarations or []:
+        lines.append(f"- {declaration.get('name')}: "
+                     f"{declaration.get('status')}"
+                     + (f" (evidence: {declaration['evidence']})"
+                        if declaration.get("evidence") else ""))
+    lines.append("### Not verified")
+    lines += [f"- {item}" for item in (not_verified or [])]
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "markdown": "\n".join(lines),
+            "note": "Cited evidence is not proof the evidence is "
+                    "good; specific not-verified items only."}
+
+
+def duty_officer_check(responsible_human: str,
+                       action_kind: str) -> dict:
+    """Every effect session declares a named human on duty.
+
+    From space fiction's ship log: without a responsible human,
+    read-only. The log is append-only and anchored.
+    """
+    effects = {"purchase", "payment", "send", "delete"}
+    if str(action_kind) in effects and not str(
+            responsible_human or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "no named human on duty: read-only"}
+    return {"ok": True, "escalate": False,
+            "responsible_human": responsible_human}
+
+
+def first_contact_quarantine(source_name: str,
+                             source_known: bool,
+                             validated: bool) -> dict:
+    """New external sources enter read quarantine first.
+
+    Any new API, file or agent is translated and validated before
+    it can influence an action; unknown sources never act.
+    """
+    if source_known is not True:
+        return {"route": "read_quarantine", "may_influence": False,
+                "source": source_name,
+                "note": "Validate before any influence."}
+    if validated is not True:
+        return {"route": "validate_first", "may_influence": False,
+                "source": source_name}
+    return {"route": "trusted_source", "may_influence": True,
+            "source": source_name}
+
+
+def eject_button_plan(stop_requested: bool,
+                      permissions_reverified: bool) -> dict:
+    """Stopping everything is easy and lossless; resuming is careful.
+
+    The eject button never punishes and never loses the record.
+    Resuming requires re-verifying permissions.
+    """
+    if stop_requested is True:
+        return {"decision": "stop_now", "record_preserved": True,
+                "note": "No punishment, no lost record."}
+    if permissions_reverified is not True:
+        return {"decision": "stay_stopped",
+                "reason": "resume requires re-verified permissions"}
+    return {"decision": "may_resume"}
+
+
+def two_person_rule_check(impact: str,
+                          approvals: list[str]) -> dict:
+    """High-impact maneuvers need two distinct human approvals."""
+    distinct = {str(a).strip() for a in (approvals or [])
+                if str(a).strip()}
+    if str(impact) in ("high", "critical") and len(distinct) < 2:
+        return {"ok": False, "escalate": True,
+                "reason": "needs two distinct human approvals",
+                "approvals": sorted(distinct)}
+    return {"ok": True, "escalate": False,
+            "approvals": sorted(distinct)}
+
+
+def stale_map_check(data_age_days: int,
+                    max_age_days: int) -> dict:
+    """Outdated maps declare uncertainty instead of acting current."""
+    if isinstance(data_age_days, bool) \
+            or not isinstance(data_age_days, int) \
+            or isinstance(max_age_days, bool) \
+            or not isinstance(max_age_days, int) \
+            or data_age_days < 0 or max_age_days < 0:
+        return {"ok": False, "escalate": True,
+                "reason": "ages must be non-negative integers"}
+    if data_age_days > max_age_days:
+        return {"ok": False, "escalate": True,
+                "reason": "data expired: declare uncertainty",
+                "data_age_days": data_age_days}
+    return {"ok": True, "escalate": False,
+            "data_age_days": data_age_days}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Purpose continuity, separation of duties and assumptions
+# (ChatGPT round 8). An authorization never silently changes
+# purpose; an entity never fabricates its own independence.
+# ---------------------------------------------------------------------------
+
+_PURPOSE_DERIVATIONS = {
+    "document_organization": {"document_indexing",
+                              "field_extraction"},
+    "customer_support": {"ticket_classification",
+                         "response_drafting"},
+    "inventory_management": {"stock_counting"},
+    "education_support": {"study_plan"},
+    "robot_service_planning": {"route_planning"},
+}
+
+
+def authorization_purpose_continuity(root_purpose: str,
+                                     task_purpose: str,
+                                     allowed_purposes: list[str],
+                                     grant_revoked: bool = False) -> dict:
+    """Purpose only narrows through subtasks, never widens.
+
+    A new legitimate purpose needs its own authorization and a new
+    context; it is never retroactively edited into the old grant.
+    """
+    def bad(reason):
+        return {"ok": False, "escalate": True, "reason": reason}
+    if grant_revoked is True:
+        return bad("grant_revoked")
+    allowed = {str(p) for p in (allowed_purposes or [])}
+    if str(task_purpose) == str(root_purpose):
+        return {"ok": True, "escalate": False,
+                "reason": "purpose_continuity_valid"}
+    derived = _PURPOSE_DERIVATIONS.get(str(root_purpose), set())
+    if str(task_purpose) not in derived:
+        return bad("purpose_derivation_denied")
+    if str(task_purpose) not in allowed:
+        return bad("purpose_outside_scope")
+    return {"ok": True, "escalate": False,
+            "reason": "purpose_continuity_valid"}
+
+
+def automation_separation_of_duties(assignments: dict,
+                                    controllers: dict) -> dict:
+    """Creator, approver and validator must be independent.
+
+    Two accounts under the same effective controller are not
+    independent. Emergency never disables separation.
+    """
+    conflicts = [("creator", "approver"), ("creator", "validator"),
+                 ("approver", "validator"), ("executor", "validator")]
+    problems = []
+    for first, second in conflicts:
+        a = assignments.get(first)
+        b = assignments.get(second)
+        if a and b:
+            if a == b or controllers.get(a) == controllers.get(b):
+                problems.append(f"{first}+{second} not independent")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Verifies independence in the registry; cannot "
+                    "detect collusion."}
+
+
+def automation_assumption_register(assumptions: list[dict]) -> dict:
+    """Explicit assumptions with evidence and expiry.
+
+    A plausible hypothesis never becomes operational certainty
+    without evidence: critical assumptions must be verified and
+    unexpired; contradicted ones block.
+    """
+    problems = []
+    for assumption in assumptions or []:
+        status = str(assumption.get("status", "unverified"))
+        name = assumption.get("condition_id", "?")
+        if status == "contradicted":
+            problems.append(f"{name}: contradicted")
+        elif assumption.get("critical") is True \
+                and status != "verified":
+            problems.append(f"{name}: critical but {status}")
+        elif status == "verified" \
+                and not assumption.get("evidence_ref"):
+            problems.append(f"{name}: verified without evidence")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Rule evaluation order and captain's log (Claude round 7, cut by
+# the free limit; code arrived, specification pending). The order
+# in which rules win is data, not documentation.
+# ---------------------------------------------------------------------------
+
+_RULE_ORDER = ("global_read_only", "effect_switch", "approval",
+               "budget", "prohibition")
+
+
+def rule_evaluation_order(results: dict) -> dict:
+    """One declared, testable order for which rule wins.
+
+    Read-only ceiling first, then the effect switch, then
+    approval, then budget; prohibition beats everything. An
+    unplanned conflict stops the action and enters the refusal
+    record.
+    """
+    if results.get("prohibition") == "block":
+        return {"decision": "refuse", "winning_rule": "prohibition"}
+    for rule in _RULE_ORDER:
+        if results.get(rule) == "block":
+            return {"decision": "refuse", "winning_rule": rule,
+                    "record_refusal": True}
+    unknown = [r for r in (results or {}) if r not in _RULE_ORDER]
+    if unknown:
+        return {"decision": "stop_and_escalate",
+                "reason": f"unplanned rules: {unknown}",
+                "record_refusal": True}
+    return {"decision": "proceed", "winning_rule": None}
+
+
+def captain_log_report(period: str, actions_done: int,
+                       refusals: int, lessons: list[str]) -> dict:
+    """Periodic readable log for whoever takes over next.
+
+    Append-only periods; corrections reference the original
+    without rewriting it; private content of actions never shows.
+    """
+    for value in (actions_done, refusals):
+        if isinstance(value, bool) or not isinstance(value, int) \
+                or value < 0:
+            return {"ok": False, "escalate": True,
+                    "reason": "counts must be non-negative integers"}
+    lines = [f"Captain's log — {period}",
+             f"Actions done: {actions_done}",
+             f"Refusals: {refusals}"]
+    lines += [f"Lesson: {lesson}" for lesson in (lessons or [])]
+    return {"ok": True, "escalate": False,
+            "markdown": "\n".join(lines),
+            "note": "Append-only; corrections reference the "
+                    "original period."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Concurrent writes, policy reachability and reference frames
+# (ChatGPT round 9). Individually legitimate operations must not
+# collectively produce an invalid state.
+# ---------------------------------------------------------------------------
+
+def concurrent_write_conflict_guard(expected_version: int,
+                                    current_version: int,
+                                    same_operation_replay: bool = False) -> dict:
+    """Compare-and-swap: write only on the expected version.
+
+    A stale writer gets a conflict and replans instead of silently
+    overwriting. Checking then writing unconditionally is not CAS;
+    production needs the storage's atomic conditional write.
+    """
+    if same_operation_replay is True:
+        return {"ok": True, "escalate": False,
+                "reason": "idempotent_replay",
+                "note": "Historical receipt, not current state."}
+    for value in (expected_version, current_version):
+        if isinstance(value, bool) or not isinstance(value, int) \
+                or value < 0:
+            return {"ok": False, "escalate": True,
+                    "reason": "invalid_request"}
+    if expected_version != current_version:
+        return {"ok": False, "escalate": True,
+                "reason": "version_conflict",
+                "action": "reconsult and replan; never overwrite"}
+    return {"ok": True, "escalate": False,
+            "reason": "write_plan_valid"}
+
+
+def policy_reachability_analyzer(states: list[str],
+                                 transitions: list[dict],
+                                 forbidden: list[str],
+                                 goals: list[str]) -> dict:
+    """Prove properties of the declared policy model.
+
+    Forbidden reachable blocks; legitimate goal unreachable
+    blocks; contradictions are never silently resolved. This
+    proves the model, not the real system.
+    """
+    declared = {str(s) for s in (states or [])}
+    graph: dict[str, set] = {s: set() for s in declared}
+    problems = []
+    seen: dict[tuple, str] = {}
+    for transition in transitions or []:
+        src = str(transition.get("from", ""))
+        dst = str(transition.get("to", ""))
+        decision = str(transition.get("decision", "allow"))
+        if src not in declared or dst not in declared:
+            problems.append(f"undeclared state: {src}->{dst}")
+            continue
+        key = (src, dst)
+        if key in seen and seen[key] != decision:
+            problems.append(f"contradictory transition: {src}->{dst}")
+        seen[key] = decision
+        if decision == "allow":
+            graph[src].add(dst)
+    reachable: set = set()
+    frontier = [str(states[0])] if states else []
+    if frontier:
+        reachable.add(frontier[0])
+        queue = list(frontier)
+        while queue:
+            node = queue.pop()
+            for nxt in graph.get(node, set()):
+                if nxt not in reachable:
+                    reachable.add(nxt)
+                    queue.append(nxt)
+    for state in forbidden or []:
+        if str(state) in reachable:
+            problems.append(f"forbidden reachable: {state}")
+    for goal in goals or []:
+        if str(goal) not in reachable:
+            problems.append(f"goal unreachable: {goal}")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Proves the declared model, not the system."}
+
+
+def reference_frame_consistency(source_frame: dict,
+                                target_frame: dict,
+                                transformation: dict | None = None) -> dict:
+    """Measurements carry their frame, not just their unit.
+
+    Different frames without a verified transformation block;
+    invented transformations block. Metadata only, never motion.
+    """
+    if str(source_frame.get("frame_id")) == str(
+            target_frame.get("frame_id")) and str(
+            source_frame.get("revision")) == str(
+            target_frame.get("revision")):
+        return {"ok": True, "escalate": False,
+                "reason": "same frame and revision"}
+    if not transformation:
+        return {"ok": False, "escalate": True,
+                "reason": "different frames, no transformation"}
+    if not transformation.get("evidence_ref"):
+        return {"ok": False, "escalate": True,
+                "reason": "transformation without evidence"}
+    return {"ok": True, "escalate": False,
+            "reason": "verified transformation"}
+
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -4525,6 +6506,65 @@ for _name, _fn, _cat, _desc in [
     ("rate_limit_plan", rate_limit_plan, "internet", "Polite schedule respecting site rate limits"),
     ("hotel_housekeeping_order", hotel_housekeeping_order, "real-life", "Hospitality: housekeeping order, do-not-disturb respected"),
     ("robot_route_conflict_check", robot_route_conflict_check, "real-life", "Robots: zone/time route conflicts, supervisor required"),
+    ("event_continuity_guard", event_continuity_guard, "both", "Event batch gaps/duplicates/conflicts check"),
+    ("data_contract_firewall", data_contract_firewall, "both", "Strict record contract, no implicit coercion"),
+    ("semantic_unit_guard", semantic_unit_guard, "both", "Exact unit conversion, unknown units escalate"),
+    ("recipe_risk_class", recipe_risk_class, "both", "Risk class R0-R4 by domain, honest limits"),
+    ("recipe_inventory", recipe_inventory, "both", "All recipes with risk and maturity"),
+    ("robot_payload_contract", robot_payload_contract, "real-life", "Payload vs declared robot capability, moves nothing"),
+    ("cross_system_completion_contract", cross_system_completion_contract, "both", "Partial success is never global success"),
+    ("human_preference_boundary", human_preference_boundary, "both", "Preferences only inside consent and core rules"),
+    ("exception_resolution_registry", exception_resolution_registry, "both", "Known failures recover inside reviewed budgets"),
+    ("robot_energy_reserve_planner", robot_energy_reserve_planner, "real-life", "Robot mission energy reserve planning only"),
+    ("ai_response_cache_plan", ai_response_cache_plan, "internet", "Cache hits answer instantly, misses call the AI"),
+    ("ai_context_trimmer", ai_context_trimmer, "internet", "Send less context, keep what matters"),
+    ("ai_model_router", ai_model_router, "internet", "Fastest model that meets the quality bar"),
+    ("ai_parallel_batch_plan", ai_parallel_batch_plan, "internet", "Independent AI calls in parallel waves"),
+    ("ai_answer_verifier", ai_answer_verifier, "internet", "Cheap local check before trusting an answer"),
+    ("ai_speed_report", ai_speed_report, "internet", "Measured latency/quality per model"),
+    ("trusted_input_origin_contract", trusted_input_origin_contract, "both", "AI never confirms its own actions"),
+    ("cumulative_effect_budget", cumulative_effect_budget, "both", "Anti-splitting shared effect budget"),
+    ("safety_drill", safety_drill, "both", "Rehearse failures, verify safety invariants"),
+    ("witness_receipt", witness_receipt, "both", "Short audit receipt for a third party"),
+    ("check_witness_receipt", check_witness_receipt, "both", "Prove log truncation or rewriting"),
+    ("attention_budget", attention_budget, "both", "Approvals are a scarce resource"),
+    ("intent_mirror_code", intent_mirror_code, "both", "Approval binds to the exact act"),
+    ("intent_mirror_check", intent_mirror_check, "both", "Execute the approved act exactly once"),
+    ("novelty_quarantine_route", novelty_quarantine_route, "both", "New recipes observe before acting"),
+    ("irreversibility_budget", irreversibility_budget, "both", "Cap irreversible harm per period"),
+    ("automation_blast_radius_estimator", automation_blast_radius_estimator, "both", "How far a failure can reach"),
+    ("authorization_dependency_tracker", authorization_dependency_tracker, "both", "Revoking an ancestor invalidates descendants"),
+    ("negative_capability_contract", negative_capability_contract, "both", "Prohibitions beat permissions, always"),
+    ("critical_context_integrity", critical_context_integrity, "internet", "Trimming never drops critical restrictions"),
+    ("blind_second_opinion", blind_second_opinion, "both", "Independent check, disagreement blocks"),
+    ("absence_receipt", absence_receipt, "both", "Absence in the record, honestly scoped"),
+    ("hero_recipes", hero_recipes, "both", "Five documented hero recipes"),
+    ("external_effect_receipt_validator", external_effect_receipt_validator, "both", "Receipt must match the exact operation"),
+    ("data_residency_boundary", data_residency_boundary, "both", "Every destination, including indirect ones"),
+    ("output_contract_check", output_contract_check, "both", "Hero outputs validated for real"),
+    ("refusal_record_report", refusal_record_report, "both", "What was refused, grouped for review"),
+    ("documented_names_check", documented_names_check, "both", "Documented names must really exist"),
+    ("fiction_law_priority_check", fiction_law_priority_check, "both", "People, then orders, then the machine"),
+    ("guardian_control_check", guardian_control_check, "both", "Protection must stay visible and contestable"),
+    ("companion_attachment_guard", companion_attachment_guard, "both", "Companions never replace human bonds"),
+    ("memory_loop_guard", memory_loop_guard, "both", "Memory loops need consent and an exit"),
+    ("connected_augmentation_guard", connected_augmentation_guard, "both", "Connected tech needs an owner-held exit"),
+    ("global_read_only_check", global_read_only_check, "both", "One switch downgrades everything to observation"),
+    ("hero_expiry_report", hero_expiry_report, "both", "Heroes expire without re-verification"),
+    ("trust_changelog", trust_changelog, "both", "Per-version trust changelog, honesty mandatory"),
+    ("duty_officer_check", duty_officer_check, "both", "Named human on duty or read-only"),
+    ("first_contact_quarantine", first_contact_quarantine, "both", "New sources read in quarantine first"),
+    ("eject_button_plan", eject_button_plan, "both", "Stopping is easy; resuming is careful"),
+    ("two_person_rule_check", two_person_rule_check, "both", "Two distinct approvals for high impact"),
+    ("stale_map_check", stale_map_check, "both", "Expired data declares uncertainty"),
+    ("authorization_purpose_continuity", authorization_purpose_continuity, "both", "Purpose only narrows, never widens"),
+    ("automation_separation_of_duties", automation_separation_of_duties, "both", "Creator, approver, validator independent"),
+    ("automation_assumption_register", automation_assumption_register, "both", "Hypotheses need evidence to become certainty"),
+    ("rule_evaluation_order", rule_evaluation_order, "both", "Which rule wins is declared data"),
+    ("captain_log_report", captain_log_report, "both", "Readable log for whoever takes over"),
+    ("concurrent_write_conflict_guard", concurrent_write_conflict_guard, "both", "Stale writers replan, never overwrite"),
+    ("policy_reachability_analyzer", policy_reachability_analyzer, "both", "Forbidden reachable blocks the policy"),
+    ("reference_frame_consistency", reference_frame_consistency, "both", "Measurements carry their frame"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)
 del _name, _fn, _cat, _desc

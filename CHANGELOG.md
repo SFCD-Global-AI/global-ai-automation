@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.45.0] - 2026-12-25
+- Contracts (ChatGPT audit round 3): robot_payload_contract (payload
+  vs declared capability with margin, hazardous out of scope, moves
+  nothing), cross_system_completion_contract (partial success is
+  never global; unknown outcome blocks automatic repetition) and
+  human_preference_boundary (preferences only inside consent and
+  core rules; explicit refusal respected without escalation).
+- Bug fixes from the hunt: only a real True confirms a payment or
+  approves in ApprovalBox (truthy strings never do), and
+  ApprovalBox rejects NaN amounts.
+
+## [0.44.0] - 2026-12-25
+- Automation guards (ChatGPT audit round 2): event_continuity_guard
+  (numbered event batches: gaps/conflicts escalate, identical
+  duplicates dropped), data_contract_firewall (strict flat-record
+  contracts, no implicit coercion: "false" is not a boolean, True is
+  not an integer) and semantic_unit_guard (exact unit conversion;
+  unknown or cross-dimension units block and escalate).
+- Autonomy model recorded: A0-A4 levels, A5 open autonomy not
+  recommended; recipe inventory by risk/maturity is next.
+
 ## [0.43.0] - 2026-12-25
 - Trust core depth: plan_diff (dry-run preview; removals/irreversible
   need a human), approval_scope_check (approval binds to exact
