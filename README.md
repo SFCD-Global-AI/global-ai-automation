@@ -3,7 +3,7 @@
 Open-source AI automation tools to help people automate everyday tasks in
 real life and on the internet — safely, with a human always in control.
 
-**Status:** early (0.1.0), built in the open. Contributions welcome from
+**Status:** early (0.4.0), built in the open. Contributions welcome from
 programmers everywhere: new automations, translations, tests and ideas.
 
 ## Principles
@@ -16,18 +16,23 @@ programmers everywhere: new automations, translations, tests and ideas.
   calls. Outputs are plain data any AI assistant or script can consume.
 - **Zero required dependencies.** Pure Python 3.10+ standard library.
 
-## What's inside (0.1.0)
+## What's inside (0.4.0)
 
 | Helper | What it does |
 |---|---|
 | `plan_tasks` | Picks what fits in the time you have, by priority |
-| `parse_reminder` | "call mom in 2 hours" / "ligar em 30 minutos" → a time |
+| `parse_reminder` | "call mom in 2 hours" / "ligar em 30 minutos" / FR / DE / IT → a time |
 | `organize_files_plan` | Plans file organization without moving anything |
 | `summarize_text` | Offline extractive summary, any language |
 | `extract_action_items` | Pulls TODOs out of notes (EN/PT) |
 | `content_changed` | Detects changes in watched pages/text |
 | `checklist` | Tiny checklist with progress |
 | `daily_briefing` | A short morning briefing from tasks + notes |
+| `study_plan` | Topics spread over days with spaced review (+1/+3/+7) |
+| `small_business_day` | Orders, follow-ups and closing checklist |
+| `content_week` | Ideas → script → caption → review-then-post plan |
+| `inbox_triage` | Classifies messages, suggests action, never sends |
+| `price_watch` | Price drop / target check, no fetching, no buying |
 
 ## Quick start
 
@@ -42,6 +47,15 @@ print(daily_briefing(
 print(parse_reminder("water the plants in 3 days"))
 ```
 
+Or use the friendly CLI (plans and drafts only, JSON out):
+
+```bash
+python -m automation_cli reminder "call mom in 2 hours"
+python -m automation_cli organize photo.jpg report.pdf
+python -m automation_cli price 100 79.9 --target 85
+python -m automation_cli study math history --days 7
+```
+
 Run the tests:
 
 ```bash
@@ -50,11 +64,10 @@ python -m unittest discover -s tests -v
 
 ## Roadmap
 
-- More languages for reminders and action items
-- Recipes: study routine, small-business day, content creator week,
-  price/notice watching, inbox triage drafts
+- Clickable demo page in `docs/index.html` (reminder, price watch,
+  study plan — runs fully in the browser, nothing is sent anywhere)
+- More recipes from the community (see the recipe-ideas issue)
 - Optional AI adapters (bring your own key) behind the same safe core
-- A friendly CLI and a demo page
 
 See [ROADMAP.md](ROADMAP.md). Ideas and pull requests are welcome —
 start with [CONTRIBUTING.md](CONTRIBUTING.md) and the good-first-issues.

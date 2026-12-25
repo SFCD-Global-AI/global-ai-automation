@@ -1,0 +1,98 @@
+"""Friendly command line for ai-automation-toolkit.
+
+Every command only plans, drafts or checks and prints the result as JSON
+(or plain text for briefings/summaries). Nothing is sent, bought, deleted
+or scheduled: a human reads the output and decides.
+
+Examples:
+    automation-toolkit reminder "call mom in 2 hours"
+    automation-toolkit reminder "ligar para mãe em 30 minutos"
+    automation-toolkit organize photo.jpg report.pdf song.mp3
+    automation-toolkit price 100 79.9 --target 85
+    automation-toolkit study math history --days 7
+    automation-toolkit actions "TODO: call Ana" "lembrar de: pagar conta"
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from automation_toolkit import (
+    __version__,
+    extract_action_items,
+    organize_files_plan,
+    parse_reminder,
+    price_watch,
+    study_plan,
+    summarize_text,
+)
+
+
+def _print_json(value) -> None:
+    print(json.dumps(value, ensure_ascii=False, indent=2, default=str))
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="automation-toolkit",
+        description="Safe automation helpers. Plans and drafts only; "
+                    "a human always decides.",
+    )
+    parser.add_argument("--version", action="version",
+                        version=f"ai-automation-toolkit {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("reminder", help='parse "call mom in 2 hours" (EN/PT/ES/FR/DE/IT)')
+    p.add_argument("text")
+
+    p = sub.add_parser("organize", help="plan file organization, move nothing")
+    p.add_argument("paths", nargs="+")
+
+    p = sub.add_parser("price", help="compare two prices you collected")
+    p.add_argument("previous", type=float)
+    p.add_argument("current", type=float)
+    p.add_argument("--target", type=float, default=None)
+
+    p = sub.add_parser("study", help="spread topics over days with review")
+    p.add_argument("topics", nargs="+")
+    p.add_argument("--days", type=int, default=7)
+    p.add_argument("--minutes", type=int, default=60)
+
+    p = sub.add_parser("actions", help="pull action items out of note lines")
+    p.add_argument("lines", nargs="+")
+
+    p = sub.add_parser("summarize", help="offline extractive summary")
+    p.add_argument("text")
+    p.add_argument("--sentences", type=int, default=3)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        if args.command == "reminder":
+            result = parse_reminder(args.text)
+            _print_json({"what": result["what"],
+                         "when": result["when"].isoformat(timespec="minutes")})
+        elif args.command == "organize":
+            _print_json(organize_files_plan(args.paths))
+        elif args.command == "price":
+            _print_json(price_watch(args.previous, args.current, args.target))
+        elif args.command == "study":
+            _print_json(study_plan(args.topics, days=args.days,
+                                   minutes_per_day=args.minutes))
+        elif args.command == "actions":
+            _print_json(extract_action_items("\n".join(args.lines)))
+        elif args.command == "summarize":
+            print(summarize_text(args.text, max_sentences=args.sentences))
+    except ValueError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
