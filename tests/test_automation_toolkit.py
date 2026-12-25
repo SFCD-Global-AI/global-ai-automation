@@ -14,6 +14,9 @@ from automation_toolkit import (
     split_expense, pomodoro_plan, meeting_agenda, rename_plan,
     link_list_plan, message_drafts_plan, plant_watering_plan,
     pet_care_plan, document_expiry_plan,
+    medication_reminder_plan, appointment_prep_plan, energy_saving_plan,
+    waste_sorting_plan, event_plan, job_application_plan,
+    delivery_route_plan, classroom_plan,
     export_manifest, ActionPermissions, perform_action,
     list_recipes, register_recipe, run_recipe, home_routine, grocery_plan,
     bill_reminders, travel_checklist, habit_plan, budget_plan,
@@ -438,3 +441,39 @@ class AISuggestedTests(unittest.TestCase):
             [{"name": "a", "scores": {"price": 5}},
              {"name": "b", "scores": {"price": 9}}], {"price": 1})
         self.assertEqual(ranked[0]["name"], "b")
+
+
+class AudienceRecipeTests(unittest.TestCase):
+    def test_medication_reminders_no_dosage_advice(self):
+        out = medication_reminder_plan(
+            [{"name": "vitamin", "times": ["20:00", "08:00"], "stock_days": 3}])
+        self.assertEqual([r["time"] for r in out["reminders"]], ["08:00", "20:00"])
+        self.assertEqual(len(out["low_stock_alerts"]), 1)
+        self.assertIn("no dosage advice", out["safety"])
+
+    def test_appointment_energy_waste(self):
+        self.assertIn("photo ID", appointment_prep_plan("dentist")["bring"])
+        energy = energy_saving_plan(
+            [{"name": "shower", "watts": 5000, "hours_per_day": 1},
+             {"name": "led", "watts": 10, "hours_per_day": 5}], 0.8)
+        self.assertEqual(energy["first_savings"][0], "shower")
+        waste = waste_sorting_plan(["plastic bottle", "banana peel", "mystery"])
+        self.assertEqual(waste["recyclable"], ["plastic bottle"])
+        self.assertEqual(waste["check_local_rules"], ["mystery"])
+
+    def test_event_job_route_classroom(self):
+        self.assertEqual(event_plan("party", 10, 500)["budget_per_guest"], 50)
+        job = job_application_plan("dev", ["python"], ["python", "sql"])
+        self.assertEqual(job["gaps_to_address"], ["sql"])
+        route = delivery_route_plan(
+            [{"address": "far", "priority": 2, "km": 9},
+             {"address": "urgent", "priority": 1, "km": 3}])
+        self.assertEqual(route["route"][0], "urgent")
+        lesson = classroom_plan("fractions", 20, 45)
+        self.assertEqual(sum(x["minutes"] for x in lesson["segments"]), 45)
+
+    def test_new_recipes_registered(self):
+        names = {r["name"] for r in list_recipes()}
+        for name in ("medication_reminder_plan", "energy_saving_plan",
+                     "job_application_plan", "classroom_plan"):
+            self.assertIn(name, names)
