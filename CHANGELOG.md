@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.89.0] - 2026-12-25
+- Consolidation: recipe_search (find recipes by words, with R0-R4 risk
+  label, without running them); manifest now carries the inventory
+  summary (total, by_risk, by_maturity) from recipe_inventory.
+- Note: versions 0.46.0-0.88.0 were built locally in fast rounds with
+  several AIs on 2026-12-25 (sectors, robots, vehicles, drones, trains,
+  rockets, prosthetics, company management, anti-hack hardening) and
+  are consolidated in this release; see IDEAS_BACKLOG.md.
+
 ## [0.45.0] - 2026-12-25
 - Contracts (ChatGPT audit round 3): robot_payload_contract (payload
   vs declared capability with margin, hazardous out of scope, moves

@@ -1,4 +1,4 @@
-# AI-Powered Automation for General Use
+# GLOBAL AI Automation
 
 ### ai-automation-toolkit — the open safety layer for automation
 
@@ -8,7 +8,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (0.59.0), built in the open. Anyone can add a new
+**Status:** early (0.89.0), built in the open. Anyone can add a new
 automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
@@ -28,7 +28,7 @@ Big and ambitious: one open safety-and-automation layer for every person, every 
   calls. Outputs are plain data any AI assistant or script can consume.
 - **Zero required dependencies.** Pure Python 3.10+ standard library.
 
-## What's inside (0.59.0)
+## What's inside (0.89.0)
 
 | Helper | What it does |
 |---|---|

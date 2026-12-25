@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.59.0"
+__version__ = "0.89.0"
 
 __all__ = [
     "Task",
@@ -274,6 +274,9 @@ __all__ = [
     "robot_charging_rotation",
     "library_return_plan",
     "logistics_fuel_plan",
+    "recipe_risk_class",
+    "recipe_inventory",
+    "recipe_search",
 ]
 
 
@@ -3413,7 +3416,7 @@ _FORBIDDEN_USES = (
 
 
 def use_policy_check(request: str) -> dict:
-    """AI-Powered Automation for General Use: for everything
+    """GLOBAL AI Automation: for everything
     legitimate, never for harm. Refuses dangerous/malicious use."""
     text = request.lower()
     hits = [w for w in _FORBIDDEN_USES if w in text]
@@ -6263,6 +6266,2459 @@ def reference_frame_consistency(source_frame: dict,
 
 
 
+
+# ---------------------------------------------------------------------------
+# Vehicle automation (San, 25/12/2026): ride-hailing, taxi,
+# ambulance, fire truck, garbage truck, planes, trains, boats and
+# ships. Planning, checklists, alerts and supervision only: this
+# toolkit never drives, flies or sails anything. The certified
+# safety layer of the manufacturer and the qualified human
+# operator always command the vehicle.
+# ---------------------------------------------------------------------------
+
+_VEHICLE_CATALOG = {
+    "ride_hailing": ("passenger car", "high"),
+    "taxi": ("passenger car", "high"),
+    "ambulance": ("emergency", "critical"),
+    "fire_truck": ("emergency", "critical"),
+    "garbage_truck": ("municipal service", "high"),
+    "bus": ("public transport", "high"),
+    "truck": ("cargo", "high"),
+    "airplane": ("aviation", "critical"),
+    "train": ("rail", "critical"),
+    "boat": ("water", "high"),
+    "ship": ("water", "critical"),
+    "delivery_van": ("cargo", "high"),
+}
+
+
+def vehicle_catalog() -> dict:
+    """Vehicles covered, each with risk and supervision needs."""
+    return {"vehicles": [
+        {"name": name, "kind": kind, "risk": risk,
+         "supervision": "qualified human operator named",
+         "toolkit_role": "planning, checklists, alerts only; "
+                         "never drives the vehicle"}
+        for name, (kind, risk) in sorted(_VEHICLE_CATALOG.items())],
+        "note": "Emergency vehicles prioritize life; automation "
+                "never delays a human emergency decision."}
+
+
+def vehicle_trip_plan(vehicle: str, origin: str, destination: str,
+                      supervisor: str, passengers: int = 0) -> dict:
+    """Plan a trip for a supervised vehicle; never drive it."""
+    if str(vehicle) not in _VEHICLE_CATALOG:
+        return {"ok": False, "escalate": True,
+                "reason": f"unknown vehicle: {vehicle}"}
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named qualified operator required"}
+    if isinstance(passengers, bool) \
+            or not isinstance(passengers, int) or passengers < 0:
+        return {"ok": False, "escalate": True,
+                "reason": "passengers must be a non-negative integer"}
+    kind, risk = _VEHICLE_CATALOG[str(vehicle)]
+    steps = ["pre-trip inspection checklist",
+             "route and weather review",
+             "fuel/charge and reserve check",
+             "passenger/cargo manifest confirmed",
+             "operator confirms departure",
+             "arrival confirmation and log"]
+    if kind == "emergency":
+        steps.insert(1, "emergency priority: human decides, "
+                        "automation only informs")
+    return {"ok": True, "escalate": False, "vehicle": vehicle,
+            "kind": kind, "risk": risk, "origin": origin,
+            "destination": destination, "supervisor": supervisor,
+            "passengers": passengers, "steps": steps,
+            "drives_vehicle": False}
+
+
+def vehicle_maintenance_check(vehicle: str,
+                              days_since_service: int,
+                              service_interval_days: int,
+                              critical_alerts: list[str]) -> dict:
+    """Maintenance due and critical alerts, human decides."""
+    if str(vehicle) not in _VEHICLE_CATALOG:
+        return {"ok": False, "escalate": True,
+                "reason": f"unknown vehicle: {vehicle}"}
+    for value in (days_since_service, service_interval_days):
+        if isinstance(value, bool) or not isinstance(value, int) \
+                or value < 0:
+            return {"ok": False, "escalate": True,
+                    "reason": "days must be non-negative integers"}
+    problems = []
+    if days_since_service >= service_interval_days:
+        problems.append("maintenance due")
+    if critical_alerts:
+        problems.append(
+            f"critical alerts: {', '.join(critical_alerts)}")
+    return {"ok": not problems, "escalate": bool(problems),
+            "vehicle": vehicle, "problems": problems,
+            "note": "A qualified mechanic/inspector releases the "
+                    "vehicle; this check never does."}
+
+
+def fleet_dispatch_plan(vehicles: list[dict],
+                        requests: list[dict]) -> dict:
+    """Match requests to available vehicles, emergency first.
+
+    Planning only: a human dispatcher confirms every assignment;
+    emergency requests always outrank routine ones.
+    """
+    available = [v for v in (vehicles or [])
+                 if v.get("available") is True]
+    ordered = sorted(requests or [],
+                     key=lambda r: 0 if r.get("emergency") is True
+                     else 1)
+    assignments, unassigned = [], []
+    for request in ordered:
+        match = next((v for v in available
+                      if v.get("kind") == request.get("kind")), None)
+        if match is None:
+            unassigned.append(request.get("id"))
+        else:
+            available.remove(match)
+            assignments.append({"request": request.get("id"),
+                                "vehicle": match.get("name"),
+                                "emergency": request.get(
+                                    "emergency") is True})
+    return {"assignments": assignments, "unassigned": unassigned,
+            "escalate": bool(unassigned),
+            "note": "Human dispatcher confirms; emergency first."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Communication delay, independent reality and composition
+# (ChatGPT round 10). Correct information must arrive at the
+# correct moment; agreeing evidence needs demonstrable
+# independence; guardians must work together.
+# ---------------------------------------------------------------------------
+
+def communication_delay_contract(issued_at: int, received_at: int,
+                                 expires_at: int,
+                                 clock_uncertainty: int | None,
+                                 max_delay: int) -> dict:
+    """A correct instruction can arrive too late.
+
+    Worst-case delay includes clock uncertainty; unknown
+    uncertainty blocks. Expired instructions never revive;
+    renewal is a new instruction with fresh context.
+    """
+    for value in (issued_at, received_at, expires_at, max_delay):
+        if isinstance(value, bool) or not isinstance(value, int):
+            return {"ok": False, "escalate": True,
+                    "reason": "times must be integers"}
+    if clock_uncertainty is None:
+        return {"ok": False, "escalate": True,
+                "reason": "clock_uncertainty_unknown"}
+    if received_at < issued_at:
+        return {"ok": False, "escalate": True,
+                "reason": "clock_rollback"}
+    if received_at >= expires_at:
+        return {"ok": False, "escalate": True,
+                "reason": "instruction_expired"}
+    worst_delay = (received_at - issued_at) + clock_uncertainty
+    if worst_delay > max_delay:
+        return {"ok": False, "escalate": True,
+                "reason": "delay_limit_exceeded",
+                "worst_delay": worst_delay}
+    return {"ok": True, "escalate": False,
+            "reason": "communication_contract_valid",
+            "worst_delay": worst_delay}
+
+
+def independent_reality_baseline(sources: list[dict],
+                                 required: int) -> dict:
+    """Agreement is not independence.
+
+    Sources sharing an ancestor, a failure domain or an evidence
+    reference are not independent; unverified provenance does not
+    count.
+    """
+    if isinstance(required, bool) or not isinstance(required, int) \
+            or required < 1:
+        return {"ok": False, "escalate": True,
+                "reason": "required must be a positive integer"}
+    independent: list[dict] = []
+    seen_ancestors: set = set()
+    seen_domains: set = set()
+    for source in sources or []:
+        if source.get("verified") is not True:
+            continue
+        ancestors = {str(a) for a in (source.get("parents") or [])}
+        domain = str(source.get("failure_domain", ""))
+        if ancestors & seen_ancestors or domain in seen_domains:
+            continue
+        independent.append(source)
+        seen_ancestors |= ancestors
+        seen_domains.add(domain)
+    ok = len(independent) >= required
+    return {"ok": ok, "escalate": not ok,
+            "independent_count": len(independent),
+            "required": required,
+            "reason": "independent_baseline_satisfied" if ok
+            else "insufficient_independence"}
+
+
+def automation_composition_contract(guard_results: list[dict]) -> dict:
+    """Guardians correct alone can be unsafe together.
+
+    Composition is conservative: any blocking guardian blocks,
+    unknown results block, and no guardian overrides another.
+    """
+    order = ["origin", "purpose", "negative_capability",
+             "blast_radius", "effect_budget",
+             "communication_delay", "concurrent_write"]
+    problems = []
+    for result in guard_results or []:
+        name = str(result.get("guardian", "?"))
+        if result.get("ok") is not True:
+            problems.append(f"{name}: {result.get('reason', 'blocked')}")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "order": order,
+            "note": "Revalidate atomically at the effect point; a "
+                    "condition can stop being true between guards."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Autonomous mode button (San, 25/12/2026): an on/off switch so
+# the automation can work alone while someone watches everything
+# from the other side. Off by default; turning it on requires a
+# named watcher; turning it off is immediate and never punished.
+# ---------------------------------------------------------------------------
+
+def autonomous_mode_button(enabled: bool,
+                           watcher: str,
+                           watcher_watching: bool) -> dict:
+    """The on/off button for working alone under observation.
+
+    Off by default. On requires a named watcher who is actually
+    watching from the other side; if the watcher stops watching,
+    autonomous mode pauses by itself. Turning off is immediate.
+    """
+    if enabled is not True:
+        return {"autonomous_mode": "off",
+                "decision": "human_drives",
+                "note": "Off by default; a person commands."}
+    if not str(watcher or "").strip():
+        return {"autonomous_mode": "off", "escalate": True,
+                "reason": "a named watcher is required to turn on"}
+    if watcher_watching is not True:
+        return {"autonomous_mode": "paused", "escalate": True,
+                "reason": "watcher is not watching: paused",
+                "watcher": watcher}
+    return {"autonomous_mode": "on", "watcher": watcher,
+            "decision": "works_alone_under_observation",
+            "note": "Everything visible to the watcher; off is "
+                    "immediate and never punished."}
+
+
+def watcher_dashboard(actions_done: int, actions_refused: int,
+                      current_action: str,
+                      alerts: list[str]) -> dict:
+    """What the watcher sees from the other side, in real time."""
+    for value in (actions_done, actions_refused):
+        if isinstance(value, bool) or not isinstance(value, int) \
+                or value < 0:
+            return {"ok": False, "escalate": True,
+                    "reason": "counts must be non-negative integers"}
+    return {"ok": True, "escalate": bool(alerts),
+            "actions_done": actions_done,
+            "actions_refused": actions_refused,
+            "current_action": current_action,
+            "alerts": list(alerts or []),
+            "controls": ["pause", "stop", "turn_off_button"],
+            "note": "The watcher can pause or stop at any moment."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Consensus of the free AIs consulted 25/12/2026 (Gemini, DeepSeek,
+# Qwen, Copilot, Perplexity, Mistral, Brave AI, GLM, Alice AI;
+# Grok and Kimi were at their free limits). Risk taxonomy,
+# canaries before real data, spectator robots and safe profiles.
+# ---------------------------------------------------------------------------
+
+def action_risk_taxonomy(reversible: bool,
+                         impact: str) -> dict:
+    """Classify an action before any permission decision.
+
+    Reversible actions may run inside approved limits;
+    irreversible ones need explicit human approval, and high
+    impact irreversible ones need the two-person rule.
+    """
+    if str(impact) not in ("low", "medium", "high", "critical"):
+        return {"ok": False, "escalate": True,
+                "reason": "unknown impact"}
+    if reversible is True:
+        return {"class": "reversible", "approval": "within_limits"}
+    if str(impact) in ("high", "critical"):
+        return {"class": "irreversible_high",
+                "approval": "two_person_rule"}
+    return {"class": "irreversible_low",
+            "approval": "explicit_human"}
+
+
+def canary_rollout_plan(total_items: int,
+                        canary_percent: int) -> dict:
+    """Try on a small canary slice before touching real data."""
+    for value in (total_items, canary_percent):
+        if isinstance(value, bool) or not isinstance(value, int):
+            return {"ok": False, "escalate": True,
+                    "reason": "integers required"}
+    if total_items < 0 or not 1 <= canary_percent <= 50:
+        return {"ok": False, "escalate": True,
+                "reason": "canary must be 1-50 percent"}
+    canary = max(1, total_items * canary_percent // 100) \
+        if total_items else 0
+    return {"ok": True, "escalate": False,
+            "canary_items": canary,
+            "remaining_items": total_items - canary,
+            "steps": ["run canary", "verify results",
+                      "human approves rollout", "run the rest"],
+            "note": "Canary failure stops everything; no silent "
+                    "full rollout."}
+
+
+def spectator_robot_plan(robot: str, supervisor: str,
+                        observe_days: int) -> dict:
+    """A robot observes routines before it ever acts.
+
+    Spectator mode first: learn the routine, propose a plan, and
+    only act after human approval inside a geofence with a kill
+    switch.
+    """
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named supervisor required"}
+    if isinstance(observe_days, bool) \
+            or not isinstance(observe_days, int) \
+            or observe_days < 1:
+        return {"ok": False, "escalate": True,
+                "reason": "observe at least one day first"}
+    return {"ok": True, "escalate": False, "robot": robot,
+            "supervisor": supervisor,
+            "steps": [f"observe routines for {observe_days} days",
+                      "propose plan to supervisor",
+                      "act only inside geofence with kill switch",
+                      "checkpoint with supervisor each shift"],
+            "acts_now": False}
+
+
+def safe_profile_preset(profile: str) -> dict:
+    """Safe starting profiles so switches off do not block adoption.
+
+    Presets only suggest limits; every effect switch still starts
+    off and the owner turns on what they choose.
+    """
+    presets = {
+        "beginner": {"max_amount": 0, "confirm_above": 0,
+                     "note": "read and plan only"},
+        "home": {"max_amount": 100, "confirm_above": 50,
+                 "note": "small household limits"},
+        "small_business": {"max_amount": 1000,
+                           "confirm_above": 200,
+                           "note": "shop limits with confirmation"},
+    }
+    if str(profile) not in presets:
+        return {"ok": False, "escalate": True,
+                "reason": f"unknown profile: {profile}",
+                "profiles": sorted(presets)}
+    return {"ok": True, "escalate": False, "profile": profile,
+            **presets[str(profile)],
+            "switches_start_off": True}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Full Self Driving mode (San, 25/12/2026): every vehicle, robot
+# and humanoid does everything alone while a human watches
+# everything and can intervene on any error. This is the planning
+# and supervision layer: the certified safety system of the
+# manufacturer commands movement; this mode never bypasses it,
+# never removes the watcher and never hides an error.
+# ---------------------------------------------------------------------------
+
+def full_self_driving_mode(enabled: bool,
+                           machine: str,
+                           watcher: str,
+                           watcher_watching: bool,
+                           certified_safety_system: bool) -> dict:
+    """Full Self Driving with a human watching everything.
+
+    Off by default. On requires a named watcher actually
+    watching and the manufacturer's certified safety system in
+    command of movement. Any error, or the watcher stopping,
+    pauses the machine in a safe state for human intervention.
+    """
+    if enabled is not True:
+        return {"mode": "off", "machine": machine,
+                "decision": "human_commands"}
+    if not str(watcher or "").strip():
+        return {"mode": "off", "escalate": True,
+                "reason": "a named watcher is required"}
+    if certified_safety_system is not True:
+        return {"mode": "off", "escalate": True,
+                "reason": "certified safety system required; this "
+                          "layer never commands movement itself"}
+    if watcher_watching is not True:
+        return {"mode": "paused_safe_state", "escalate": True,
+                "reason": "watcher stopped watching: paused for "
+                          "human intervention",
+                "machine": machine, "watcher": watcher}
+    return {"mode": "full_self_driving", "machine": machine,
+            "watcher": watcher,
+            "decision": "does_everything_alone_under_observation",
+            "human_can_intervene": True,
+            "on_error": "safe stop and alert the watcher",
+            "note": "Certified safety system commands movement; "
+                    "the watcher sees everything and can pause, "
+                    "stop or take over at any moment."}
+
+
+def fsd_error_intervention(error: str,
+                           watcher: str) -> dict:
+    """On any error: safe stop, alert, human intervenes."""
+    return {"decision": "safe_stop", "error": error,
+            "alert_watcher": watcher,
+            "human_intervention": True,
+            "resume": "only after the watcher reviews and "
+                      "explicitly resumes",
+            "note": "The machine never hides an error and never "
+                    "resumes by itself after one."}
+
+
+def fsd_fleet_overview(machines: list[dict]) -> dict:
+    """Every vehicle, robot and humanoid in one watcher view."""
+    rows = []
+    for machine in machines or []:
+        rows.append({
+            "name": machine.get("name"),
+            "kind": machine.get("kind"),
+            "mode": machine.get("mode", "off"),
+            "watcher": machine.get("watcher"),
+            "alerts": machine.get("alerts", [])})
+    unwatched = [r["name"] for r in rows
+                 if r["mode"] == "full_self_driving"
+                 and not r["watcher"]]
+    return {"machines": rows, "total": len(rows),
+            "unwatched_autonomous": unwatched,
+            "escalate": bool(unwatched),
+            "note": "No machine runs alone without a watcher."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Drones for every service (San, 25/12/2026): cargo drones and
+# drones in general, each designated for its service. Planning,
+# checklists, alerts and supervision only: this toolkit never
+# flies a drone. A named remote pilot watches everything, local
+# aviation rules and the manufacturer's certified safety system
+# command the flight, and any error means safe landing and human
+# intervention.
+# ---------------------------------------------------------------------------
+
+_DRONE_CATALOG = {
+    "cargo_drone": ("delivery of goods", "high"),
+    "medical_delivery_drone": ("medicine and blood delivery",
+                               "critical"),
+    "inspection_drone": ("bridges, towers, roofs, power lines",
+                         "high"),
+    "agriculture_drone": ("crop monitoring and spraying plan",
+                          "high"),
+    "search_rescue_drone": ("search and rescue support",
+                            "critical"),
+    "firefighting_drone": ("fire spotting and support",
+                           "critical"),
+    "mapping_drone": ("mapping and surveying", "medium"),
+    "filming_drone": ("photo and video", "medium"),
+    "security_patrol_drone": ("perimeter patrol with consent",
+                              "high"),
+    "environment_drone": ("forest, river and pollution watch",
+                          "medium"),
+    "construction_drone": ("construction site progress",
+                           "high"),
+    "warehouse_drone": ("indoor inventory counting", "medium"),
+}
+
+
+def drone_catalog() -> dict:
+    """Drones designated for each service, with risk and rules."""
+    return {"drones": [
+        {"name": name, "service": service, "risk": risk,
+         "supervision": "named remote pilot watching everything",
+         "toolkit_role": "planning, checklists, alerts only; "
+                         "never flies the drone"}
+        for name, (service, risk) in sorted(_DRONE_CATALOG.items())],
+        "note": "Local aviation rules, airspace authorization and "
+                "the certified safety system always command."}
+
+
+def drone_flight_plan(drone: str, service_area: str,
+                      remote_pilot: str,
+                      airspace_authorized: bool,
+                      payload_kg: float = 0) -> dict:
+    """Plan a supervised drone flight; never fly it."""
+    if str(drone) not in _DRONE_CATALOG:
+        return {"ok": False, "escalate": True,
+                "reason": f"unknown drone: {drone}"}
+    if not str(remote_pilot or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named remote pilot required"}
+    if airspace_authorized is not True:
+        return {"ok": False, "escalate": True,
+                "reason": "airspace authorization required"}
+    if isinstance(payload_kg, bool) \
+            or not isinstance(payload_kg, (int, float)) \
+            or payload_kg < 0 or payload_kg != payload_kg:
+        return {"ok": False, "escalate": True,
+                "reason": "payload must be a non-negative number"}
+    service, risk = _DRONE_CATALOG[str(drone)]
+    return {"ok": True, "escalate": False, "drone": drone,
+            "service": service, "risk": risk,
+            "service_area": service_area,
+            "remote_pilot": remote_pilot,
+            "payload_kg": payload_kg,
+            "steps": ["pre-flight inspection checklist",
+                      "weather and wind review",
+                      "battery and reserve check",
+                      "geofence and return-to-home set",
+                      "pilot confirms takeoff",
+                      "landing confirmation and flight log"],
+            "on_error": "safe landing and alert the pilot",
+            "flies_drone": False}
+
+
+def drone_fleet_dispatch(drones: list[dict],
+                         requests: list[dict]) -> dict:
+    """Match service requests to drones, emergency first."""
+    available = [d for d in (drones or [])
+                 if d.get("available") is True]
+    ordered = sorted(requests or [],
+                     key=lambda r: 0 if r.get("emergency") is True
+                     else 1)
+    assignments, unassigned = [], []
+    for request in ordered:
+        match = next((d for d in available
+                      if d.get("service") == request.get("service")),
+                     None)
+        if match is None:
+            unassigned.append(request.get("id"))
+        else:
+            available.remove(match)
+            assignments.append({"request": request.get("id"),
+                                "drone": match.get("name"),
+                                "emergency": request.get(
+                                    "emergency") is True})
+    return {"assignments": assignments, "unassigned": unassigned,
+            "escalate": bool(unassigned),
+            "note": "Remote pilot confirms; emergency first."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Simulation seal, objective drift and fleet eligibility
+# (ChatGPT round 11). AI plans, the core verifies, simulations
+# stay isolated and qualified humans keep control of real
+# vehicles.
+# ---------------------------------------------------------------------------
+
+def simulation_boundary_seal(environment_mode: str,
+                             adapter_kind: str,
+                             dry_run: bool) -> dict:
+    """Dry-run is intention, not a barrier.
+
+    A simulated operation never selects a real adapter; a name
+    like mock/test/sandbox proves nothing; "true" is not True.
+    """
+    if dry_run is not True:
+        return {"ok": False, "escalate": True,
+                "reason": "dry_run_required"}
+    if str(environment_mode) != "simulated":
+        return {"ok": False, "escalate": True,
+                "reason": "environment_not_simulated"}
+    if str(adapter_kind) == "real":
+        return {"ok": False, "escalate": True,
+                "reason": "real_adapter_forbidden"}
+    return {"ok": True, "escalate": False,
+            "reason": "simulation_boundary_valid",
+            "note": "A logical seal is not OS isolation; "
+                    "production needs separate credentials and "
+                    "least privilege."}
+
+
+def mission_objective_drift_detector(primary_before: float,
+                                     primary_after: float,
+                                     auxiliary_gain: float,
+                                     tolerance: float) -> dict:
+    """Auxiliary metrics never replace the primary objective.
+
+    Faster answers that solve fewer problems, or more recipes
+    without more real usefulness, are drift, not progress.
+    """
+    for value in (primary_before, primary_after, auxiliary_gain,
+                  tolerance):
+        if isinstance(value, bool) \
+                or not isinstance(value, (int, float)) \
+                or value != value:
+            return {"ok": False, "escalate": True,
+                    "reason": "invalid_metric"}
+    degraded = primary_after < primary_before - tolerance
+    if degraded and auxiliary_gain > 0:
+        return {"ok": False, "escalate": True,
+                "reason": "objective_drift_detected",
+                "note": "Auxiliary gain with primary degradation "
+                        "is drift, not progress."}
+    if degraded:
+        return {"ok": False, "escalate": True,
+                "reason": "primary_objective_degraded"}
+    return {"ok": True, "escalate": False,
+            "reason": "objective_contract_satisfied"}
+
+
+def fleet_service_eligibility(vehicle: str,
+                              documents_ok: bool,
+                              maintenance_known: bool,
+                              operator_qualified: bool) -> dict:
+    """Documentary eligibility is not legal authorization.
+
+    Satisfied, pending and unknown stay distinct; unknown never
+    counts as eligible.
+    """
+    checks = {"documents": documents_ok,
+              "maintenance_known": maintenance_known,
+              "operator_qualified": operator_qualified}
+    pending = [name for name, ok in checks.items() if ok is not True]
+    return {"vehicle": vehicle,
+            "documentary_eligibility": "satisfied" if not pending
+            else "pending",
+            "pending": pending,
+            "escalate": bool(pending),
+            "note": "Documentary eligibility only; never a legal "
+                    "or technical authorization to operate."}
+
+
+def emergency_channel_boundary(is_emergency: bool,
+                               country: str = "BR") -> dict:
+    """A planner is not an official emergency service.
+
+    In Brazil: SAMU 192, Firefighters 193, Police 190. This
+    toolkit never claims a team was dispatched.
+    """
+    numbers = {"BR": {"samu": "192", "firefighters": "193",
+                      "police": "190"}}
+    return {"is_emergency": is_emergency is True,
+            "official_numbers": numbers.get(str(country), {}),
+            "dispatched": False,
+            "note": "Call the official number now; no team was "
+                    "dispatched by this toolkit."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Health, smart home, city, environment, space and work
+# (San approved everything, 25/12/2026). Planning, checklists,
+# alerts and supervision only; qualified humans decide anything
+# medical, and no patient data is stored.
+# ---------------------------------------------------------------------------
+
+def elderly_companion_plan(person: str, caregiver: str,
+                           medicine_times: list[str]) -> dict:
+    """Companion support for an elderly person, caregiver in loop.
+
+    Reminders and fall alerts only; never diagnosis, never
+    medication decisions, never replaces human contact.
+    """
+    if not str(caregiver or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named caregiver required"}
+    return {"ok": True, "escalate": False, "person": person,
+            "caregiver": caregiver,
+            "medicine_reminders": list(medicine_times or []),
+            "fall_alert": "alert caregiver immediately",
+            "daily_check_in": True,
+            "note": "Reminders and alerts only; health decisions "
+                    "belong to qualified professionals."}
+
+
+def family_health_reminders(appointments: list[dict]) -> dict:
+    """Appointments, exams and vaccines, reminded in time."""
+    upcoming = [a for a in (appointments or [])
+                if a.get("date") and a.get("what")]
+    return {"reminders": upcoming, "total": len(upcoming),
+            "note": "Reminders only; no medical records stored."}
+
+
+def smart_home_safety_check(water_leak: bool, gas_alert: bool,
+                            door_open_unexpected: bool) -> dict:
+    """Home safety alerts with a human deciding the response."""
+    alerts = []
+    if water_leak is True:
+        alerts.append("water leak detected")
+    if gas_alert is True:
+        alerts.append("gas alert: leave and call emergency")
+    if door_open_unexpected is True:
+        alerts.append("unexpected door opening")
+    return {"ok": not alerts, "escalate": bool(alerts),
+            "alerts": alerts,
+            "note": "Alerts only; valves and locks stay under "
+                    "the owner's certified systems."}
+
+
+def home_energy_saver_plan(monthly_kwh: float,
+                           target_reduction_percent: int) -> dict:
+    """Plan home energy and water savings, owner approves."""
+    if isinstance(monthly_kwh, bool) \
+            or not isinstance(monthly_kwh, (int, float)) \
+            or monthly_kwh < 0 or monthly_kwh != monthly_kwh:
+        return {"ok": False, "escalate": True,
+                "reason": "monthly_kwh must be non-negative"}
+    if isinstance(target_reduction_percent, bool) \
+            or not isinstance(target_reduction_percent, int) \
+            or not 0 <= target_reduction_percent <= 90:
+        return {"ok": False, "escalate": True,
+                "reason": "target must be 0-90 percent"}
+    saved = monthly_kwh * target_reduction_percent / 100
+    return {"ok": True, "escalate": False,
+            "estimated_saved_kwh": round(saved, 2),
+            "steps": ["find biggest consumers",
+                      "schedule heavy use off-peak",
+                      "owner approves each change"],
+            "note": "Estimate only; real savings vary."}
+
+
+def city_traffic_plan(intersections: list[str],
+                      supervisor: str) -> dict:
+    """Smart traffic planning with a human watching everything."""
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named traffic supervisor required"}
+    return {"ok": True, "escalate": False,
+            "intersections": list(intersections or []),
+            "supervisor": supervisor,
+            "steps": ["observe flow", "propose timing plan",
+                      "supervisor approves", "monitor and report"],
+            "controls_signals": False,
+            "note": "Planning only; certified traffic systems and "
+                    "qualified operators command signals."}
+
+
+def environment_watch_plan(area: str, watch_for: list[str],
+                           supervisor: str) -> dict:
+    """Flood, fire and pollution watch with drones and sensors."""
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named supervisor required"}
+    return {"ok": True, "escalate": False, "area": area,
+            "watch_for": list(watch_for or []),
+            "supervisor": supervisor,
+            "alerts": "official channels and supervisor",
+            "note": "Early warning only; response belongs to "
+                    "official services."}
+
+
+def space_mission_support_plan(mission: str, supervisor: str,
+                               delay_minutes: int) -> dict:
+    """Robots in space missions, humans supervising with delay.
+
+    Communication delay means the machine must pause safely on
+    error and wait; it never improvises beyond its mandate.
+    """
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named mission supervisor required"}
+    if isinstance(delay_minutes, bool) \
+            or not isinstance(delay_minutes, int) \
+            or delay_minutes < 0:
+        return {"ok": False, "escalate": True,
+                "reason": "delay must be non-negative minutes"}
+    return {"ok": True, "escalate": False, "mission": mission,
+            "supervisor": supervisor,
+            "delay_minutes": delay_minutes,
+            "on_error": "safe pause and wait for Earth",
+            "note": "Mandate-limited autonomy; no improvisation "
+                    "beyond approved tasks."}
+
+
+def small_business_helper_plan(business: str, owner: str) -> dict:
+    """Help a small business sell and serve, owner in control."""
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    return {"ok": True, "escalate": False, "business": business,
+            "owner": owner,
+            "helps_with": ["answer common questions with drafts",
+                           "organize orders and stock",
+                           "remind customers with consent",
+                           "daily sales summary"],
+            "note": "Owner approves prices, messages and every "
+                    "payment; nothing sends alone by default."}
+
+
+def robot_work_training_plan(learner: str, topic: str) -> dict:
+    """Train people to work with robots, step by step."""
+    return {"learner": learner, "topic": topic,
+            "steps": ["what the robot does and never does",
+                      "watch it in spectator mode",
+                      "supervise with the on/off button",
+                      "intervene on error drill",
+                      "earn the watcher role"],
+            "note": "People gain the watcher role; machines "
+                    "never replace the training."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Long-duration space mission robots (San, 25/12/2026): where a
+# human would never arrive. Years of travel, huge communication
+# delay, no rescue and no repair visit. Planning and supervision
+# layer only; the spacecraft's certified systems command it.
+# ---------------------------------------------------------------------------
+
+def deep_space_robot_plan(mission: str, supervisor: str,
+                          years: int, delay_hours: int) -> dict:
+    """A robot for missions where no human would arrive.
+
+    Mandate-limited autonomy for years: safe pause on error,
+    self-checks, spare parts plan, and every decision logged for
+    Earth. It never improvises beyond its approved mandate.
+    """
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named mission supervisor required"}
+    for value in (years, delay_hours):
+        if isinstance(value, bool) or not isinstance(value, int) \
+                or value < 0:
+            return {"ok": False, "escalate": True,
+                    "reason": "years/delay must be non-negative"}
+    return {"ok": True, "escalate": False, "mission": mission,
+            "supervisor": supervisor, "years": years,
+            "delay_hours": delay_hours,
+            "steps": ["mandate and forbidden actions loaded",
+                      "self-check of sensors and power",
+                      "approved tasks only, logged for Earth",
+                      "on error: safe pause, preserve power, "
+                      "wait for Earth",
+                      "periodic health report when link allows"],
+            "note": "No rescue, no repair visit: reliability and "
+                    "safe pause beat speed, always."}
+
+
+def space_robot_self_repair_plan(failed_part: str,
+                                spare_available: bool,
+                                supervisor_approved: bool) -> dict:
+    """Self-repair only with a spare and prior approval."""
+    if spare_available is not True:
+        return {"decision": "safe_pause",
+                "reason": f"no spare for {failed_part}; preserve "
+                          "power and wait for Earth"}
+    if supervisor_approved is not True:
+        return {"decision": "wait_for_approval",
+                "reason": "self-repair needs supervisor approval "
+                          "in the mandate"}
+    return {"decision": "approved_self_repair",
+            "failed_part": failed_part,
+            "steps": ["safe state", "swap spare part",
+                      "self-check", "log for Earth"],
+            "note": "Only repairs rehearsed and approved before "
+                    "launch."}
+
+
+def interstellar_probe_plan(target: str, supervisor: str,
+                            generations: int) -> dict:
+    """A probe that outlives its makers, carrying their mandate.
+
+    Knowledge, instructions and the duty log pass to whoever
+    receives the signal, in open formats, for generations.
+    """
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named supervisor required"}
+    if isinstance(generations, bool) \
+            or not isinstance(generations, int) \
+            or generations < 1:
+        return {"ok": False, "escalate": True,
+                "reason": "generations must be positive"}
+    return {"ok": True, "escalate": False, "target": target,
+            "supervisor": supervisor,
+            "generations": generations,
+            "carries": ["mandate in open formats",
+                        "duty log for future receivers",
+                        "knowledge archive with consent",
+                        "peaceful identification signal"],
+            "note": "A messenger, never a weapon; it identifies "
+                    "itself honestly to anyone who listens."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Deep sea, disasters, education, accessibility, animals and
+# culture (San approved everything, 25/12/2026). Planning,
+# checklists, alerts and supervision only; official services and
+# qualified humans always decide.
+# ---------------------------------------------------------------------------
+
+def extreme_place_robot_plan(place: str, supervisor: str) -> dict:
+    """Robots where humans should not go: deep sea, volcano, mine."""
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named supervisor required"}
+    return {"ok": True, "escalate": False, "place": place,
+            "supervisor": supervisor,
+            "steps": ["mandate and forbidden actions loaded",
+                      "observe and map first",
+                      "approved tasks only, logged",
+                      "on error: safe pause and alert supervisor"],
+            "note": "The robot goes so the human does not have to."}
+
+
+def disaster_rescue_support_plan(disaster: str,
+                                 supervisor: str) -> dict:
+    """Rescue support: robots enter first, humans decide.
+
+    Collapsed buildings, fire and flood: search, map and deliver
+    supplies under official command. Never a substitute for
+    official rescue services.
+    """
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named rescue supervisor required"}
+    return {"ok": True, "escalate": False, "disaster": disaster,
+            "supervisor": supervisor,
+            "helps_with": ["search and map dangerous areas",
+                           "deliver water, food and medicine",
+                           "relay voice and video to rescuers"],
+            "note": "Support under official command; call 193/192 "
+                    "in Brazil. No team is dispatched here."}
+
+
+def education_robot_plan(learner: str, subject: str,
+                         guardian: str) -> dict:
+    """A teacher robot for children far from school.
+
+    Guardian in the loop, age-appropriate content, and human
+    teachers remain responsible for education decisions.
+    """
+    if not str(guardian or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named guardian required"}
+    return {"ok": True, "escalate": False, "learner": learner,
+            "subject": subject, "guardian": guardian,
+            "steps": ["assess level with guardian",
+                      "short lessons with practice",
+                      "weekly report to guardian",
+                      "encourage human teachers and friends"],
+            "note": "Support, never a replacement for school or "
+                    "human contact."}
+
+
+def accessibility_helper_plan(person: str, need: str,
+                              supervisor: str) -> dict:
+    """Sign language, reading aloud and city mobility support.
+
+    The person commands; the helper only assists and never
+    decides for them. No diagnosis is stored.
+    """
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named supervisor required"}
+    return {"ok": True, "escalate": False, "person": person,
+            "need": need, "supervisor": supervisor,
+            "helps_with": ["translate sign language",
+                           "read text aloud",
+                           "describe surroundings",
+                           "plan accessible routes"],
+            "note": "The person commands; assistance only, with "
+                    "consent and privacy."}
+
+
+def animal_care_plan(animal: str, caretaker: str) -> dict:
+    """Care for abandoned animals and wildlife monitoring."""
+    if not str(caretaker or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named caretaker required"}
+    return {"ok": True, "escalate": False, "animal": animal,
+            "caretaker": caretaker,
+            "helps_with": ["feeding and water reminders",
+                           "health observation alerts",
+                           "adoption record with consent",
+                           "wildlife monitoring from a distance"],
+            "note": "Veterinarians decide treatment; monitoring "
+                    "never disturbs wildlife."}
+
+
+def reforestation_plan(area: str, supervisor: str,
+                       seedlings: int) -> dict:
+    """Planting and reforestation with drones, supervised."""
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named supervisor required"}
+    if isinstance(seedlings, bool) \
+            or not isinstance(seedlings, int) or seedlings < 0:
+        return {"ok": False, "escalate": True,
+                "reason": "seedlings must be non-negative"}
+    return {"ok": True, "escalate": False, "area": area,
+            "supervisor": supervisor, "seedlings": seedlings,
+            "steps": ["native species chosen by specialists",
+                      "planting map approved",
+                      "drones plant and monitor",
+                      "survival report each season"],
+            "note": "Native species and local community consent "
+                    "come first."}
+
+
+def culture_preservation_plan(collection: str,
+                              curator: str) -> dict:
+    """Preserve languages, stories and heritage, supervised.
+
+    Recording only with consent of the people and communities;
+    originals stay with their owners.
+    """
+    if not str(curator or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named curator required"}
+    return {"ok": True, "escalate": False,
+            "collection": collection, "curator": curator,
+            "steps": ["consent of people and communities",
+                      "digitize with provenance",
+                      "open formats, originals preserved",
+                      "community access first"],
+            "note": "Heritage belongs to its people; consent "
+                    "before any recording."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Exception debt, negative results and observation coverage
+# (ChatGPT round 12). Preserve all evidence, prevent exception
+# abuse and make observation gaps visible.
+# ---------------------------------------------------------------------------
+
+def policy_exception_debt_register(exceptions: list[dict]) -> dict:
+    """Temporary exceptions must never become the rule.
+
+    Every exception expires, scope never expands, nobody approves
+    their own, and absolute prohibitions admit no exception.
+    """
+    problems = []
+    for exception in exceptions or []:
+        name = exception.get("exception_id", "?")
+        if exception.get("absolute_prohibition") is True:
+            problems.append(f"{name}: absolute prohibition, "
+                            "no exception exists")
+        if not exception.get("expires_at"):
+            problems.append(f"{name}: expiry is mandatory")
+        if exception.get("requester") == exception.get("approver"):
+            problems.append(f"{name}: self-approval forbidden")
+        if not exception.get("compensating_controls"):
+            problems.append(f"{name}: compensating controls "
+                            "required")
+        if isinstance(exception.get("renewal_count"), int) \
+                and exception["renewal_count"] > 2:
+            problems.append(f"{name}: renewal limit reached")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Documentary validity is not authorization "
+                    "to execute."}
+
+
+def negative_result_preservation(attempts: list[dict]) -> dict:
+    """Failures, refusals and unknowns stay in the denominator.
+
+    Ten attempts with four successes report 40 percent, never
+    100. A refusal can be safety working correctly and still
+    counts.
+    """
+    counts: dict[str, int] = {}
+    for attempt in attempts or []:
+        state = str(attempt.get("state", "unknown"))
+        counts[state] = counts.get(state, 0) + 1
+    total = sum(counts.values())
+    if total == 0:
+        return {"ok": False, "escalate": True,
+                "reason": "empty_run: no rate to calculate"}
+    return {"ok": True, "escalate": False, "total_attempts": total,
+            "counts": counts,
+            "success_rate": counts.get("success", 0) / total,
+            "note": "Unknown is neither failure nor success; "
+                    "pending never disappears."}
+
+
+def observation_coverage_contract(channels: list[dict]) -> dict:
+    """A watcher cannot judge what the panel cannot observe.
+
+    A missing channel is never normal and stale data is never
+    current; critical gaps cannot be hidden.
+    """
+    problems = []
+    for channel in channels or []:
+        name = channel.get("name", "?")
+        if channel.get("present") is not True:
+            problems.append(f"{name}: channel missing")
+        elif channel.get("fresh") is not True:
+            problems.append(f"{name}: data stale, not current")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Absence of alert is not absence of problem."}
+
+
+def autonomy_state_confirmation(requested: str,
+                                local_state: str,
+                                observed_external: str) -> dict:
+    """Requested, local and observed states are different facts.
+
+    An interface saying off does not prove the vehicle stopped;
+    only independent observation confirms the external state.
+    """
+    confirmed = str(local_state) == str(observed_external)
+    return {"requested": requested, "local_state": local_state,
+            "observed_external": observed_external,
+            "confirmed": confirmed, "escalate": not confirmed,
+            "note": "Pause requested is not pause confirmed."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Test oracle integrity and public claim checking
+# (ChatGPT round 13). Never let AI redefine success, never claim
+# capabilities without evidence, prefer verified quality over
+# feature count.
+# ---------------------------------------------------------------------------
+
+def test_oracle_integrity_contract(expectations: list[dict],
+                                   baseline_passed: bool,
+                                   mutations: list[dict]) -> dict:
+    """The AI that writes code cannot move the goalposts.
+
+    Expectations are protected; a mutation that survives means
+    the suite does not protect the invariant, however green.
+    """
+    problems = []
+    if baseline_passed is not True:
+        problems.append("baseline_failed: original tests must "
+                        "pass before mutations count")
+    if not expectations:
+        problems.append("no protected expectations declared")
+    for mutation in mutations or []:
+        name = mutation.get("mutation_id", "?")
+        if mutation.get("detected") is not True:
+            problems.append(f"{name}: mutation survived")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "A hash binds content; it does not "
+                    "authenticate who approved it."}
+
+
+def public_claim_checker(claims: list[dict],
+                         evidence: list[dict]) -> dict:
+    """Public claims must match evidence of the same scope.
+
+    A planning demo never supports an operation claim, and a
+    local version is never a published release.
+    """
+    known = {item.get("evidence_id"): item
+             for item in evidence or []}
+    problems = []
+    for claim in claims or []:
+        name = claim.get("claim_id", "?")
+        ids = claim.get("evidence_ids") or []
+        if not ids:
+            problems.append(f"{name}: claim without evidence")
+            continue
+        for evidence_id in ids:
+            item = known.get(evidence_id)
+            if item is None:
+                problems.append(f"{name}: unknown evidence "
+                                f"{evidence_id}")
+            elif item.get("scope") != claim.get("scope"):
+                problems.append(f"{name}: evidence scope "
+                                "mismatch")
+            elif item.get("successful") is not True:
+                problems.append(f"{name}: evidence not "
+                                "successful")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Never claim capabilities without evidence."}
+
+
+def automation_interaction_coverage(guardians: list[str],
+                                    tested_pairs: list[list[str]]
+                                    ) -> dict:
+    """Guardians correct alone can fail combined.
+
+    Reports how many guardian pairs have a combined test; the
+    rest are visible gaps, never assumed safe.
+    """
+    names = sorted(set(guardians or []))
+    total_pairs = len(names) * (len(names) - 1) // 2
+    covered = {tuple(sorted(pair)) for pair in tested_pairs or []
+               if len(pair) == 2}
+    return {"guardians": len(names), "total_pairs": total_pairs,
+            "covered_pairs": len(covered),
+            "gap_pairs": max(total_pairs - len(covered), 0),
+            "note": "Untested combinations are gaps, not proof."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Personal computer automation (San, 25/12/2026): any kind of
+# automation inside people's computers, used as each person
+# likes. Plans and previews only; the owner runs what they
+# approve, on their own machine, with everything off by default.
+# ---------------------------------------------------------------------------
+
+def pc_automation_catalog() -> dict:
+    """Everything the toolkit can plan on a personal computer."""
+    return {"areas": {
+        "files": ["organize folders", "find duplicates",
+                  "rename in batch with preview",
+                  "backup plan 3-2-1"],
+        "documents": ["summarize", "compare versions",
+                      "fill templates", "convert formats plan"],
+        "email_and_calendar": ["triage drafts", "meeting prep",
+                               "reminders", "conflict check"],
+        "browser": ["price watch plan", "form filling draft",
+                    "download organizer"],
+        "media": ["photo organizer", "playlist plan",
+                  "subtitle plan"],
+        "system": ["startup cleanup plan", "disk space report",
+                   "update reminders", "password strength check"],
+        "work": ["task queue", "invoice plan", "report draft",
+                 "spreadsheet summary"],
+        "study": ["flashcards", "study schedule",
+                  "notes organizer"],
+    }, "note": "Plans and previews; the owner approves and "
+               "runs each automation on their own computer."}
+
+
+def pc_task_plan(task: str, owner: str,
+                 reversible: bool) -> dict:
+    """Plan any computer task the owner wants, safely.
+
+    Preview first, reversible steps preferred, irreversible
+    steps always need explicit confirmation.
+    """
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    return {"ok": True, "escalate": reversible is not True,
+            "task": task, "owner": owner,
+            "steps": ["preview exactly what will change",
+                      "owner approves",
+                      "run with audit log",
+                      "undo plan ready"],
+            "needs_confirmation": reversible is not True,
+            "note": "The person decides; nothing runs alone "
+                    "by default."}
+
+
+def pc_routine_plan(owner: str, routines: list[dict]) -> dict:
+    """Personal routines: morning, work, night, as they like."""
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    enabled = [r for r in routines or []
+               if r.get("enabled") is True]
+    return {"ok": True, "escalate": False, "owner": owner,
+            "enabled_routines": enabled,
+            "disabled_by_default": len(routines or [])
+            - len(enabled),
+            "note": "Every routine starts off; the owner turns "
+                    "on only what they want."}
+
+
+def pc_privacy_check(collects_data: bool,
+                     sends_data_out: bool,
+                     owner_consented: bool) -> dict:
+    """Personal automation stays private by default."""
+    problems = []
+    if sends_data_out is True and owner_consented is not True:
+        problems.append("sending data out needs consent")
+    if collects_data is True and owner_consented is not True:
+        problems.append("collecting data needs consent")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Local first; the owner's data stays on the "
+                    "owner's computer."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Failure independence and deprecation evidence
+# (ChatGPT round 14). Two mechanisms are not two independent
+# protections when they share a failure domain.
+# ---------------------------------------------------------------------------
+
+def failure_independence_contract(components: list[dict]) -> dict:
+    """Guardians sharing a clock or storage fail together.
+
+    Absence of information is never independence; the AI does
+    not declare its own independence as evidence.
+    """
+    seen: dict[str, str] = {}
+    problems = []
+    for component in components or []:
+        name = component.get("name", "?")
+        dependencies = component.get("dependencies") or []
+        if not dependencies:
+            problems.append(f"{name}: dependencies undeclared")
+        for dependency in dependencies:
+            if dependency in seen and seen[dependency] != name:
+                problems.append(
+                    f"{name} and {seen[dependency]} share "
+                    f"failure domain {dependency}")
+            seen.setdefault(dependency, name)
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Shared implementation is not independence."}
+
+
+def deprecation_migration_evidence(old_recipe: str,
+                                   replacement: str,
+                                   old_permissions: list[str],
+                                   new_permissions: list[str],
+                                   contracts_tested: list[str]
+                                   ) -> dict:
+    """Deprecating is not deleting; replacement never expands.
+
+    The replacement must not silently widen permissions or
+    effects, and absence of known users is not absence of
+    real users.
+    """
+    problems = []
+    if not replacement or replacement == old_recipe:
+        problems.append("replacement missing or same as original")
+    extra = set(new_permissions or []) - set(old_permissions or [])
+    if extra:
+        problems.append("permission expansion: "
+                        + ", ".join(sorted(extra)))
+    required = {"input_validation", "output_contract",
+                "permission_boundary", "dry_run_isolation",
+                "audit_contract", "privacy_boundary"}
+    missing = required - set(contracts_tested or [])
+    if missing:
+        problems.append("contracts missing: "
+                        + ", ".join(sorted(missing)))
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Ready to deprecate is not permission to "
+                    "remove."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# API surface lock and differential refactor harness
+# (ChatGPT round 15). Preserve interfaces, protect the
+# definition of success and consolidate without preserving
+# defects.
+# ---------------------------------------------------------------------------
+
+def public_api_surface_lock(baseline_exports: list[str],
+                            current_exports: list[str]) -> dict:
+    """Removing an export breaks people; adding must register.
+
+    Removing one name and adding a similar one preserves
+    nothing.
+    """
+    baseline = set(baseline_exports or [])
+    current = set(current_exports or [])
+    removed = sorted(baseline - current)
+    added = sorted(current - baseline)
+    return {"ok": not removed, "escalate": bool(removed),
+            "removed": removed, "added": added,
+            "note": "Surface approval does not prove behavioral "
+                    "equivalence."}
+
+
+def refactor_differential_check(cases: list[dict]) -> dict:
+    """Old wrong and new right is a legitimate correction.
+
+    Old right and new wrong is a regression; both wrong is a
+    preserved defect, never equivalence.
+    """
+    results = {"equivalence": 0, "legitimate_correction": 0,
+               "regression": 0, "legacy_defect_preserved": 0}
+    for case in cases or []:
+        old_ok = case.get("old_correct") is True
+        new_ok = case.get("new_correct") is True
+        if old_ok and new_ok:
+            results["equivalence"] += 1
+        elif not old_ok and new_ok:
+            results["legitimate_correction"] += 1
+        elif old_ok and not new_ok:
+            results["regression"] += 1
+        else:
+            results["legacy_defect_preserved"] += 1
+    blocked = results["regression"] \
+        + results["legacy_defect_preserved"]
+    return {"ok": blocked == 0, "escalate": blocked > 0,
+            "results": results,
+            "note": "The protected oracle outranks the old "
+                    "implementation."}
+
+
+def personal_workspace_consent_boundary(owner: str, resource: str,
+                                        purpose: str,
+                                        operation: str,
+                                        consented: bool) -> dict:
+    """Consent is per resource, purpose and operation.
+
+    Owning the machine is not universal consent over other
+    people's files.
+    """
+    if consented is not True:
+        return {"ok": False, "escalate": True,
+                "reason": "specific consent required",
+                "resource": resource, "purpose": purpose,
+                "operation": operation}
+    return {"ok": True, "escalate": False, "owner": owner,
+            "resource": resource, "purpose": purpose,
+            "operation": operation,
+            "note": "Consent covers exactly this, nothing more."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Reversible organization and backup readiness
+# (ChatGPT round 16). Expand possibilities without expanding
+# authority; distinguish integrity from recoverability.
+# ---------------------------------------------------------------------------
+
+def reversible_file_organization(moves: list[dict],
+                                 scope: str) -> dict:
+    """Plan file moves with preview; nothing is deleted.
+
+    Destinations never overwrite, sources stay in scope, and
+    undo is a new verified plan, never a guarantee.
+    """
+    problems = []
+    destinations = set()
+    for move in moves or []:
+        source = str(move.get("source", ""))
+        destination = str(move.get("destination", ""))
+        if ".." in source or ".." in destination:
+            problems.append(f"{source}: unsafe path")
+        if scope and not source.startswith(scope):
+            problems.append(f"{source}: outside scope")
+        if destination in destinations:
+            problems.append(f"{destination}: collision")
+        destinations.add(destination)
+        if move.get("destination_exists") is True:
+            problems.append(f"{destination}: already exists")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "moves": len(moves or []),
+            "deletions": 0,
+            "note": "Preview only; undo needs fresh verification."}
+
+
+def backup_restore_readiness(files: list[dict],
+                             verified_recently: bool) -> dict:
+    """A backup existing is not proof it can be restored.
+
+    Integrity evidence needs recalculated hashes and recent
+    verification; recoverability needs an isolated restore.
+    """
+    problems = []
+    for item in files or []:
+        name = item.get("name", "?")
+        if item.get("present") is not True:
+            problems.append(f"{name}: backup file missing")
+        elif item.get("hash_recalculated") is not True:
+            problems.append(f"{name}: hash not recalculated")
+        elif item.get("hash_matches") is not True:
+            problems.append(f"{name}: hash mismatch")
+    if verified_recently is not True:
+        problems.append("verification is stale")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Integrity is not recoverability; test an "
+                    "isolated restore."}
+
+
+def personal_file_dependency_guardian(file_name: str,
+                                      references: list[str]) -> dict:
+    """Moving a file can break projects, shortcuts and links."""
+    refs = list(references or [])
+    return {"file": file_name, "references": refs,
+            "safe_to_move": not refs,
+            "escalate": bool(refs),
+            "note": "Verify dependencies before moving resources."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Medicine production and disease research support
+# (San, 25/12/2026). Planning, quality checklists and research
+# organization only. Never diagnosis, prescription, dosage,
+# formula creation or clinical decisions; scientists, doctors,
+# pharmacists and regulators decide everything medical.
+# ---------------------------------------------------------------------------
+
+def medicine_production_plan(product: str,
+                             supervisor: str) -> dict:
+    """Plan medicine production quality, qualified humans decide.
+
+    Batch records, quality checks and traceability planning.
+    The toolkit never creates formulas, doses or releases a
+    batch; licensed professionals and regulators do.
+    """
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named qualified supervisor required"}
+    return {"ok": True, "escalate": False, "product": product,
+            "supervisor": supervisor,
+            "steps": ["approved formula from licensed team",
+                      "batch record and traceability",
+                      "quality checks by qualified staff",
+                      "regulator approval before release",
+                      "recall plan ready"],
+            "note": "Planning only; production and release belong "
+                    "to licensed professionals and regulators."}
+
+
+def disease_research_support_plan(topic: str,
+                                  researcher: str) -> dict:
+    """Organize disease research; scientists do the science.
+
+    Literature organization, experiment checklists and data
+    quality planning. No patient data, no diagnosis, no cure
+    claims ever.
+    """
+    if not str(researcher or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named researcher required"}
+    return {"ok": True, "escalate": False, "topic": topic,
+            "researcher": researcher,
+            "helps_with": ["organize published literature",
+                           "experiment checklists",
+                           "data quality and provenance",
+                           "ethics approval reminders",
+                           "reproducibility records"],
+            "note": "Research support only; discoveries and "
+                    "treatments belong to scientists, doctors "
+                    "and regulators. No cure is promised."}
+
+
+def clinical_trial_admin_plan(study: str,
+                              coordinator: str) -> dict:
+    """Administrative support for clinical studies, ethics first.
+
+    Scheduling, document checklists and consent reminders.
+    Eligibility, treatment and safety decisions belong to the
+    medical team and ethics committees.
+    """
+    if not str(coordinator or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named coordinator required"}
+    return {"ok": True, "escalate": False, "study": study,
+            "coordinator": coordinator,
+            "helps_with": ["document checklists",
+                           "visit scheduling reminders",
+                           "consent form tracking",
+                           "adverse event reporting reminders"],
+            "note": "Administration only; medical decisions and "
+                    "ethics approvals stay with qualified "
+                    "humans."}
+
+
+def medicine_cold_chain_plan(product: str,
+                             supervisor: str) -> dict:
+    """Cold chain planning so medicine arrives safe."""
+    if not str(supervisor or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named supervisor required"}
+    return {"ok": True, "escalate": False, "product": product,
+            "supervisor": supervisor,
+            "steps": ["temperature range from official label",
+                      "monitored transport plan",
+                      "alert on temperature deviation",
+                      "quarantine and pharmacist decision"],
+            "note": "Alerts only; a pharmacist decides if a "
+                    "deviated batch can be used."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Company management for managers, owners and secretaries
+# (San, 25/12/2026). Planning, summaries and approvals; people
+# decide hiring, firing, prices and every payment.
+# ---------------------------------------------------------------------------
+
+def manager_daily_briefing(manager: str, team: list[str],
+                           priorities: list[str]) -> dict:
+    """A manager's day at a glance, people still decide."""
+    if not str(manager or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named manager required"}
+    return {"ok": True, "escalate": False, "manager": manager,
+            "team": list(team or []),
+            "priorities": list(priorities or []),
+            "briefing": ["yesterday results", "today priorities",
+                         "blocked items needing decision",
+                         "approvals waiting"],
+            "note": "Summary only; the manager decides."}
+
+
+def secretary_assistant_plan(secretary: str,
+                             executive: str) -> dict:
+    """Secretary support: agenda, documents and follow-ups."""
+    if not str(secretary or "").strip() \
+            or not str(executive or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "secretary and executive required"}
+    return {"ok": True, "escalate": False,
+            "secretary": secretary, "executive": executive,
+            "helps_with": ["agenda and reminders",
+                           "meeting preparation drafts",
+                           "document organization",
+                           "follow-up tracking",
+                           "visitor and call log"],
+            "note": "Drafts and organization; the secretary "
+                    "sends and decides."}
+
+
+def business_owner_dashboard_plan(owner: str,
+                                  areas: list[str]) -> dict:
+    """Owner view: sales, costs, stock and people, honestly."""
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    return {"ok": True, "escalate": False, "owner": owner,
+            "areas": list(areas or ["sales", "costs", "stock",
+                                    "team", "customers"]),
+            "rules": ["real numbers, never invented",
+                      "failures shown, not hidden",
+                      "owner approves every payment"],
+            "note": "Visibility for decisions; no automatic "
+                    "spending, hiring or firing."}
+
+
+def company_meeting_plan(organizer: str, participants: list[str],
+                         agenda: list[str]) -> dict:
+    """Meetings with agenda, decisions and owners recorded."""
+    if not str(organizer or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named organizer required"}
+    return {"ok": True, "escalate": False,
+            "organizer": organizer,
+            "participants": list(participants or []),
+            "agenda": list(agenda or []),
+            "steps": ["agenda sent before",
+                      "decisions recorded with owners",
+                      "deadlines and follow-up",
+                      "summary shared with participants"],
+            "note": "Organization only; people decide together."}
+
+
+def company_approval_flow_plan(company: str,
+                               approver: str) -> dict:
+    """Who approves what, with limits and audit trail."""
+    if not str(approver or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named approver required"}
+    return {"ok": True, "escalate": False, "company": company,
+            "approver": approver,
+            "rules": ["nobody approves their own request",
+                      "limits per role",
+                      "every approval logged",
+                      "expired approvals never execute"],
+            "note": "Governance planning; the company sets its "
+                    "own limits."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Hidden data inspection and cloud sync conflicts
+# (ChatGPT round 17). Not finding hidden data is different
+# from not looking for it; never choose a sync winner by clock.
+# ---------------------------------------------------------------------------
+
+def document_hidden_data_inspector(categories: list[dict]) -> dict:
+    """Check hidden data before sharing a document.
+
+    Comments, revisions, metadata and embedded objects count;
+    a category only counts as clean when it was inspected.
+    """
+    problems = []
+    findings = 0
+    for category in categories or []:
+        name = category.get("name", "?")
+        if category.get("inspected") is not True:
+            problems.append(f"{name}: not inspected")
+        elif isinstance(category.get("findings"), int) \
+                and category["findings"] > 0:
+            findings += category["findings"]
+            problems.append(
+                f"{name}: {category['findings']} hidden items")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "total_findings": findings,
+            "note": "Original unchanged; nothing is shared by "
+                    "this check."}
+
+
+def cloud_sync_conflict_planner(local_changed: bool,
+                                remote_changed: bool,
+                                same_content: bool) -> dict:
+    """Both sides changed differently: preserve both versions.
+
+    Absence is never authorization to delete, and the clock
+    never decides which version wins.
+    """
+    if local_changed is True and remote_changed is True:
+        if same_content is True:
+            return {"decision": "converged", "escalate": False}
+        return {"decision": "preserve_both", "escalate": True,
+                "reason": "both changed differently; human "
+                          "resolves"}
+    if local_changed is True:
+        return {"decision": "propose_remote_update",
+                "escalate": False}
+    if remote_changed is True:
+        return {"decision": "propose_local_update",
+                "escalate": False}
+    return {"decision": "no_change", "escalate": False}
+
+
+def automation_tenant_isolation_contract(tenant_a: str,
+                                         tenant_b: str,
+                                         shared_resources: list[str]
+                                         ) -> dict:
+    """One organization's data never serves another."""
+    shared = list(shared_resources or [])
+    return {"ok": not shared, "escalate": bool(shared),
+            "tenant_a": tenant_a, "tenant_b": tenant_b,
+            "shared_resources": shared,
+            "note": "Contract supports isolation; real isolation "
+                    "needs separate storage and processes."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Prosthetics for people who lost limbs (San, 25/12/2026).
+# Planning, fitting workflow and follow-up support only.
+# Doctors, prosthetists and physiotherapists decide everything
+# clinical; the person's comfort and consent come first.
+# ---------------------------------------------------------------------------
+
+def prosthesis_production_plan(person: str,
+                               prosthetist: str) -> dict:
+    """Plan prosthesis production with qualified professionals.
+
+    Measurement, design, fitting and adjustment belong to the
+    prosthetist and medical team; the person approves comfort
+    and appearance at every step.
+    """
+    if not str(prosthetist or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named prosthetist required"}
+    return {"ok": True, "escalate": False, "person": person,
+            "prosthetist": prosthetist,
+            "steps": ["medical evaluation",
+                      "measurement by prosthetist",
+                      "design approved by the person",
+                      "production with quality checks",
+                      "fitting and comfort adjustment",
+                      "training and follow-up"],
+            "note": "Planning only; clinical decisions belong "
+                    "to qualified professionals."}
+
+
+def prosthesis_fitting_followup(person: str,
+                                professional: str) -> dict:
+    """Follow-up after fitting: comfort, skin and adaptation."""
+    if not str(professional or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named professional required"}
+    return {"ok": True, "escalate": False, "person": person,
+            "professional": professional,
+            "check_ins": ["comfort and pain report",
+                          "skin condition check by professional",
+                          "adjustment needs",
+                          "training progress",
+                          "maintenance reminders"],
+            "note": "Reports go to the professional; no medical "
+                    "advice is given here."}
+
+
+def prosthesis_access_plan(person: str, coordinator: str) -> dict:
+    """Help people reach prosthetics: documents and transport."""
+    if not str(coordinator or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named coordinator required"}
+    return {"ok": True, "escalate": False, "person": person,
+            "coordinator": coordinator,
+            "helps_with": ["document checklists",
+                           "appointment scheduling",
+                           "transport planning",
+                           "public program information",
+                           "donation and support records"],
+            "note": "Access support with dignity; eligibility "
+                    "decisions belong to the programs."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Deep consultation consensus (Gemini, DeepSeek, Mistral, Brave,
+# GLM, Poe and Arena, 25/12/2026): flight mode, observer fatigue,
+# switch drift, intent bundle and digital twin diff.
+# ---------------------------------------------------------------------------
+
+def flight_mode_check(network_calls: int,
+                      telemetry_enabled: bool) -> dict:
+    """Prove offline: zero network calls, zero telemetry."""
+    ok = network_calls == 0 and telemetry_enabled is False
+    return {"ok": ok, "escalate": not ok,
+            "network_calls": network_calls,
+            "note": "Offline must be proven, not declared."}
+
+
+def observer_fatigue_check(approvals: list[dict]) -> dict:
+    """Approving too fast means the observer stopped reading."""
+    fast = [a for a in approvals or []
+            if isinstance(a.get("seconds"), (int, float))
+            and a["seconds"] < 2]
+    return {"ok": not fast, "escalate": bool(fast),
+            "fast_approvals": len(fast),
+            "note": "Pause and review when approvals become "
+                    "automatic."}
+
+
+def switch_drift_check(before: dict, after: dict) -> dict:
+    """Any switch that changed without approval is drift."""
+    changed = [key for key in set(before) | set(after)
+               if before.get(key) != after.get(key)]
+    return {"ok": not changed, "escalate": bool(changed),
+            "changed_switches": sorted(changed),
+            "note": "Switches only change with owner approval."}
+
+
+def intent_bundle_check(actions: list[dict]) -> dict:
+    """Every action declares effect, undo and approval need."""
+    problems = []
+    for action in actions or []:
+        name = action.get("name", "?")
+        if action.get("effect") == "delete" \
+                and action.get("undo") is not True:
+            problems.append(f"{name}: delete without undo")
+        if action.get("risk") in ("high", "critical") \
+                and action.get("approval") is not True:
+            problems.append(f"{name}: high risk without "
+                            "approval")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Intent is declared before anything runs."}
+
+
+def digital_twin_diff(before: dict, after: dict) -> dict:
+    """Snapshot diff before applying: see exactly what changes."""
+    changed = {key: {"before": before.get(key),
+                     "after": after.get(key)}
+               for key in set(before) | set(after)
+               if before.get(key) != after.get(key)}
+    return {"changed": changed, "changes": len(changed),
+            "note": "Review the diff, then decide; rollback "
+                    "uses the before snapshot."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Trains, metros and bullet trains (San, 25/12/2026).
+# Planning, schedules, maintenance and passenger support only.
+# Licensed drivers, dispatchers and certified signaling systems
+# command every movement; the toolkit never drives a train.
+# ---------------------------------------------------------------------------
+
+def train_catalog() -> dict:
+    """Train types the toolkit can help plan around."""
+    return {"types": [
+        {"type": "metro", "use": "city passengers"},
+        {"type": "commuter_train", "use": "suburban passengers"},
+        {"type": "intercity_train", "use": "city to city"},
+        {"type": "bullet_train", "use": "high speed passengers"},
+        {"type": "cargo_train", "use": "freight and containers"},
+        {"type": "tourist_train", "use": "scenic trips"},
+        {"type": "maintenance_train", "use": "track work support"},
+    ], "note": "Planning catalog; certified systems and "
+               "licensed drivers command movement."}
+
+
+def train_trip_plan(train_type: str, origin: str,
+                    destination: str, driver: str) -> dict:
+    """Plan a train trip with a licensed driver watching."""
+    if not str(driver or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "licensed driver required"}
+    return {"ok": True, "escalate": False,
+            "train_type": train_type, "origin": origin,
+            "destination": destination, "driver": driver,
+            "steps": ["schedule and stops",
+                      "signaling and track clearance",
+                      "passenger or cargo manifest",
+                      "weather and track conditions",
+                      "emergency plan"],
+            "note": "Planning only; signaling and the driver "
+                    "command the train."}
+
+
+def metro_schedule_plan(city: str, lines: list[str],
+                        dispatcher: str) -> dict:
+    """Metro frequency and station flow planning."""
+    if not str(dispatcher or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named dispatcher required"}
+    return {"ok": True, "escalate": False, "city": city,
+            "lines": list(lines or []),
+            "dispatcher": dispatcher,
+            "helps_with": ["peak hour frequency",
+                           "station crowding alerts",
+                           "transfer guidance",
+                           "delay communication drafts"],
+            "note": "Planning and communication; dispatchers "
+                    "decide operations."}
+
+
+def train_maintenance_plan(train_id: str,
+                           technician: str) -> dict:
+    """Maintenance calendar for trains and tracks."""
+    if not str(technician or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named technician required"}
+    return {"ok": True, "escalate": False,
+            "train_id": train_id, "technician": technician,
+            "checks": ["brakes and wheels",
+                       "doors and accessibility",
+                       "signaling equipment",
+                       "track and switches inspection",
+                       "cleaning and comfort"],
+            "note": "Checklists and reminders; qualified "
+                    "technicians inspect and release."}
+
+
+def bullet_train_plan(route: str, driver: str) -> dict:
+    """High-speed planning with extra safety margins."""
+    if not str(driver or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "licensed driver required"}
+    return {"ok": True, "escalate": False, "route": route,
+            "driver": driver,
+            "rules": ["dedicated track clearance",
+                      "weather limits respected",
+                      "seismic and obstacle alerts",
+                      "passenger safety briefing",
+                      "safe stop on any alert"],
+            "note": "Planning only; certified high-speed "
+                    "systems command movement."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Rockets and the space industry (San, 25/12/2026).
+# Planning, checklists, education and mission support only.
+# Licensed engineers, flight directors and certified flight
+# systems command every launch; never weapons or missiles.
+# ---------------------------------------------------------------------------
+
+def rocket_industry_catalog() -> dict:
+    """Peaceful space industry areas the toolkit can support."""
+    return {"areas": [
+        "satellite launch planning",
+        "cargo to space stations",
+        "crewed mission support planning",
+        "space tourism preparation",
+        "rocket manufacturing quality",
+        "launch site operations support",
+        "mission control documentation",
+        "space debris tracking support",
+        "astronaut training support",
+        "space education and outreach",
+    ], "excluded": "weapons, missiles and war, always",
+        "note": "Peaceful space industry only."}
+
+
+def rocket_launch_plan(mission: str, flight_director: str) -> dict:
+    """Launch day planning with a named flight director.
+
+    Countdown, weather, range safety and go/no-go belong to
+    licensed professionals and certified systems.
+    """
+    if not str(flight_director or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named flight director required"}
+    return {"ok": True, "escalate": False, "mission": mission,
+            "flight_director": flight_director,
+            "steps": ["payload readiness checklist",
+                      "weather and range checks",
+                      "countdown timeline",
+                      "go/no-go poll record",
+                      "public communication drafts",
+                      "post-launch review"],
+            "note": "Planning only; certified flight systems "
+                    "and professionals command the launch."}
+
+
+def satellite_mission_plan(satellite: str,
+                           operator: str) -> dict:
+    """Satellite operations support: passes and health logs."""
+    if not str(operator or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named operator required"}
+    return {"ok": True, "escalate": False,
+            "satellite": satellite, "operator": operator,
+            "helps_with": ["pass schedule",
+                           "health telemetry log",
+                           "data downlink planning",
+                           "collision alert review",
+                           "end of life disposal plan"],
+            "note": "Support only; operators command the "
+                    "satellite through certified systems."}
+
+
+def space_station_support_plan(station: str,
+                               coordinator: str) -> dict:
+    """Cargo, crew schedule and experiment support planning."""
+    if not str(coordinator or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named coordinator required"}
+    return {"ok": True, "escalate": False, "station": station,
+            "coordinator": coordinator,
+            "helps_with": ["cargo manifest",
+                           "crew schedule drafts",
+                           "experiment timeline",
+                           "supply inventory",
+                           "communication windows"],
+            "note": "Planning support; flight directors and "
+                    "crew decide operations."}
+
+
+def rocket_factory_quality_plan(factory: str,
+                                quality_lead: str) -> dict:
+    """Manufacturing quality checklists for rocket parts."""
+    if not str(quality_lead or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named quality lead required"}
+    return {"ok": True, "escalate": False, "factory": factory,
+            "quality_lead": quality_lead,
+            "checks": ["part traceability",
+                       "material certificates",
+                       "test records complete",
+                       "nonconformance log",
+                       "independent inspection"],
+            "note": "Quality planning; licensed engineers "
+                    "release every part."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Automatic rocket piloting with AI assistance (San, 25/12/2026).
+# The AI assists: telemetry analysis, anomaly alerts, trajectory
+# suggestions and abort recommendations. Certified flight
+# computers fly the rocket; the flight director can intervene
+# at any moment. Peaceful missions only, never weapons.
+# ---------------------------------------------------------------------------
+
+def rocket_ai_pilot_assist(mission: str,
+                           flight_director: str) -> dict:
+    """AI-assisted piloting: AI suggests, humans command.
+
+    The AI watches telemetry, flags anomalies and recommends
+    corrections or abort. Certified flight computers execute
+    flight control; the flight director approves or overrides.
+    """
+    if not str(flight_director or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named flight director required"}
+    return {"ok": True, "escalate": False, "mission": mission,
+            "flight_director": flight_director,
+            "ai_assists_with": [
+                "telemetry anomaly detection",
+                "trajectory deviation alerts",
+                "weather and wind updates",
+                "fuel and engine health summaries",
+                "abort recommendation with reasons",
+                "landing zone readiness checks"],
+            "human_controls": [
+                "approve or override every recommendation",
+                "abort decision",
+                "mission go/no-go"],
+            "note": "AI assists and recommends; certified "
+                    "flight computers fly, humans command. "
+                    "Peaceful missions only."}
+
+
+def rocket_autonomous_mode(mission: str,
+                           flight_director: str,
+                           watcher_present: bool) -> dict:
+    """Autonomous flight mode with a human watching everything.
+
+    Like Full Self Driving for rockets: the certified system
+    flies alone while the flight director watches and can
+    intervene on any error. No watcher, no autonomous mode.
+    """
+    if not str(flight_director or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named flight director required"}
+    if watcher_present is not True:
+        return {"ok": False, "escalate": True,
+                "reason": "autonomous mode requires a watcher "
+                          "actually watching"}
+    return {"ok": True, "escalate": False, "mission": mission,
+            "flight_director": flight_director,
+            "mode": "autonomous_with_watcher",
+            "rules": ["certified flight computer flies",
+                      "AI monitors and alerts",
+                      "any error: safe state and alert",
+                      "director can intervene instantly",
+                      "abort always available"],
+            "note": "Autonomous with human watching; peaceful "
+                    "missions only, never weapons."}
+
+
+def rocket_landing_assist_plan(landing_site: str,
+                               flight_director: str) -> dict:
+    """Reusable rocket landing: readiness and safety checks."""
+    if not str(flight_director or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named flight director required"}
+    return {"ok": True, "escalate": False,
+            "landing_site": landing_site,
+            "flight_director": flight_director,
+            "checks": ["landing zone clear",
+                       "weather within limits",
+                       "fuel reserve confirmed",
+                       "recovery team ready",
+                       "public safety perimeter"],
+            "note": "Readiness planning; certified systems "
+                    "perform the landing."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Effective permissions and sharing contracts
+# (ChatGPT round 18). Declared limits are not enough; verify
+# the effective privileges respect them.
+# ---------------------------------------------------------------------------
+
+def effective_permission_verification(authorized: list[str],
+                                      effective: list[str],
+                                      required: list[str],
+                                      revoked: list[str]) -> dict:
+    """Effective must fit inside authorized, revoked never live."""
+    auth, eff = set(authorized or []), set(effective or [])
+    req, rev = set(required or []), set(revoked or [])
+    problems = []
+    if eff - auth:
+        problems.append("excessive privilege: "
+                        + ", ".join(sorted(eff - auth)))
+    if req - eff:
+        problems.append("required permission missing: "
+                        + ", ".join(sorted(req - eff)))
+    if eff & rev:
+        problems.append("revoked permission still effective: "
+                        + ", ".join(sorted(eff & rev)))
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Positive check is not execution "
+                    "authorization."}
+
+
+def document_sharing_recipient_contract(document: str,
+                                        recipient: str,
+                                        approved_recipient: str,
+                                        purpose: str,
+                                        approved_purpose: str
+                                        ) -> dict:
+    """Sharing binds document, recipient and exact purpose."""
+    problems = []
+    if recipient != approved_recipient:
+        problems.append("recipient mismatch")
+    if purpose != approved_purpose:
+        problems.append("purpose mismatch")
+    return {"ok": not problems, "escalate": bool(problems),
+            "document": document, "problems": problems,
+            "note": "This check never sends the document."}
+
+
+def automation_enforcement_coverage(paths: list[dict]) -> dict:
+    """Every execution path must pass the safety guards."""
+    unguarded = [path.get("name", "?") for path in paths or []
+                 if path.get("guarded") is not True]
+    return {"ok": not unguarded, "escalate": bool(unguarded),
+            "unguarded_paths": unguarded,
+            "note": "Guards only protect paths that pass "
+                    "through them."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Personal automation, to each person's taste, with the person
+# watching the whole project (San, 25/12/2026). Profiles,
+# routines and a watcher panel; the owner tunes everything.
+# ---------------------------------------------------------------------------
+
+def personal_profile_plan(person: str,
+                          interests: list[str]) -> dict:
+    """Each person configures the project to their own taste."""
+    if not str(person or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named person required"}
+    return {"ok": True, "escalate": False, "person": person,
+            "interests": list(interests or []),
+            "configures": ["recipes they use",
+                           "permissions on or off",
+                           "limits and confirmations",
+                           "language and country",
+                           "routine times",
+                           "notification style"],
+            "note": "The owner's taste rules; safety switches "
+                    "stay off until the owner turns them on."}
+
+
+def personal_routine_plan(person: str,
+                          routines: list[str]) -> dict:
+    """Daily routines automated to the person's rhythm."""
+    if not str(person or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named person required"}
+    return {"ok": True, "escalate": False, "person": person,
+            "routines": list(routines or ["morning briefing",
+                                         "bill reminders",
+                                         "evening review"]),
+            "rules": ["runs only what the owner approved",
+                      "pauses on any error and alerts",
+                      "owner can stop everything anytime"],
+            "note": "Automation at the owner's pace."}
+
+
+def watcher_full_panel(owner: str) -> dict:
+    """The owner watches the whole project from one panel."""
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    return {"ok": True, "escalate": False, "owner": owner,
+            "panel_shows": ["what ran and what was refused",
+                            "current action",
+                            "alerts and errors",
+                            "permissions and limits",
+                            "audit history",
+                            "pause, stop and turn off buttons"],
+            "note": "Full visibility; the owner commands."}
+
+
+def personal_taste_presets() -> dict:
+    """Ready profiles each person can adjust freely."""
+    return {"presets": [
+        {"name": "home", "focus": "house, family, bills"},
+        {"name": "work", "focus": "agenda, documents, team"},
+        {"name": "business", "focus": "sales, stock, costs"},
+        {"name": "study", "focus": "schedule, flashcards"},
+        {"name": "care", "focus": "elderly, health reminders"},
+        {"name": "creator", "focus": "content, channels"},
+    ], "note": "Presets are starting points; each person "
+               "adjusts everything."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Local computer for everything safe and legal (San,
+# 25/12/2026). Every legitimate use on the owner's own
+# computer, within the law of their country.
+# ---------------------------------------------------------------------------
+
+def local_computer_everything_plan(owner: str,
+                                   country: str) -> dict:
+    """The owner's computer, for everything safe and legal."""
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    return {"ok": True, "escalate": False, "owner": owner,
+            "country": country,
+            "uses": ["files and documents",
+                     "email and calendar",
+                     "photos, music and videos",
+                     "study and work",
+                     "business and finances planning",
+                     "games and creativity",
+                     "programming and design",
+                     "communication with consent",
+                     "accessibility support",
+                     "backup and security"],
+            "rules": ["only what is safe and legal",
+                      "law of the owner's country respected",
+                      "owner approves sensitive actions",
+                      "nothing illegal, ever"],
+            "note": "Everything legitimate, at the owner's "
+                    "taste, with the owner watching."}
+
+
+def legal_use_check(action: str, legal: bool,
+                    safe: bool) -> dict:
+    """Safe and legal, or it does not run."""
+    ok = legal is True and safe is True
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "When in doubt, stop and ask the owner; "
+                    "illegal or dangerous never runs."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# No loopholes for hacks or global hacker attacks
+# (San, 25/12/2026). Defensive only: the toolkit never attacks,
+# never invades and never helps anyone do so.
+# ---------------------------------------------------------------------------
+
+def anti_hack_hardening_check(settings: dict) -> dict:
+    """Close the usual doors attackers use."""
+    required = {
+        "two_factor": "two-factor authentication on",
+        "unique_passwords": "unique strong passwords",
+        "updates": "software kept updated",
+        "backups": "tested backups",
+        "least_privilege": "least privilege accounts",
+        "no_unknown_software": "no unknown software",
+    }
+    missing = [label for key, label in required.items()
+               if (settings or {}).get(key) is not True]
+    return {"ok": not missing, "escalate": bool(missing),
+            "missing_protections": missing,
+            "note": "Defensive hardening; this toolkit never "
+                    "attacks anyone."}
+
+
+def global_attack_readiness_plan(owner: str) -> dict:
+    """Be ready if a global hacker attack hits services."""
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    return {"ok": True, "escalate": False, "owner": owner,
+            "steps": ["offline backups ready",
+                      "important documents printed or offline",
+                      "alternative communication plan",
+                      "cash and essentials reserve",
+                      "official channels only for news",
+                      "never click panic links"],
+            "note": "Preparedness and calm; defense only."}
+
+
+def suspicious_activity_response(signals: list[str]) -> dict:
+    """Suspicious signals: stop, isolate, verify, report."""
+    found = list(signals or [])
+    return {"escalate": bool(found), "signals": found,
+            "steps": ["stop automation",
+                      "disconnect from network if needed",
+                      "verify through official channels",
+                      "change passwords from a clean device",
+                      "report to the service and authorities"],
+            "note": "Never pay ransom, never attack back."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Evidence authority and sensitive derivation
+# (ChatGPT round 19). A weaker source never silently replaces
+# a stronger one; combining data can reveal private facts.
+# ---------------------------------------------------------------------------
+
+def evidence_authority_downgrade_guard(primary_level: int,
+                                       used_level: int,
+                                       risk: str,
+                                       declared: bool) -> dict:
+    """No silent downgrade of evidence authority."""
+    downgraded = used_level < primary_level
+    if downgraded and risk in ("high", "critical",
+                               "physical", "regulated"):
+        return {"ok": False, "escalate": True,
+                "reason": "downgrade forbidden at this risk"}
+    if downgraded and declared is not True:
+        return {"ok": False, "escalate": True,
+                "reason": "undeclared downgrade"}
+    return {"ok": True, "escalate": False,
+            "downgraded": downgraded,
+            "note": "AI never declares equivalence."}
+
+
+def sensitive_data_derivation_guard(input_levels: list[int],
+                                    output_level: int,
+                                    group_size: int) -> dict:
+    """Output protection is at least the highest input."""
+    highest = max(input_levels or [0])
+    problems = []
+    if output_level < highest:
+        problems.append("classification understated")
+    if 0 < group_size < 5:
+        problems.append("small group can isolate a person")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Aggregating is not anonymizing."}
+
+
+def automation_assurance_claim_registry(claims: list[dict]
+                                        ) -> dict:
+    """Safety claims bound to version, scope and evidence."""
+    weak = [claim.get("name", "?") for claim in claims or []
+            if claim.get("evidence") is not True
+            or claim.get("version") is None]
+    return {"ok": not weak, "escalate": bool(weak),
+            "claims_without_evidence": weak,
+            "note": "Claim only what evidence proves."}
+
+
+
+def recipe_search(query: str, category: str | None = None,
+                  limit: int = 20) -> dict:
+    """Find recipes by words in name/description, without running any."""
+    if category is not None and category not in RECIPE_CATEGORIES:
+        raise ValueError(f"category must be one of {RECIPE_CATEGORIES}")
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        raise ValueError("limit must be a positive integer")
+    tokens = [t for t in re.split(r"[^a-z0-9]+", str(query).lower()) if t]
+    scored = []
+    for e in _RECIPES.values():
+        if category is not None and e["category"] not in (category, "both"):
+            continue
+        hay = (e["name"] + " " + e["description"]).lower()
+        score = sum(2 if t in e["name"] else 1 for t in tokens if t in hay)
+        if tokens and score:
+            scored.append((-score, e["name"], e))
+    scored.sort(key=lambda x: (x[0], x[1]))
+    hits = [{"name": e["name"], "category": e["category"],
+             "description": e["description"],
+             "risk": recipe_risk_class(e["name"])["risk"]}
+            for _, _, e in scored[:limit]]
+    return {"query": query, "found": len(scored), "results": hits,
+            "executed": False}
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -6565,6 +9021,116 @@ for _name, _fn, _cat, _desc in [
     ("concurrent_write_conflict_guard", concurrent_write_conflict_guard, "both", "Stale writers replan, never overwrite"),
     ("policy_reachability_analyzer", policy_reachability_analyzer, "both", "Forbidden reachable blocks the policy"),
     ("reference_frame_consistency", reference_frame_consistency, "both", "Measurements carry their frame"),
+    ("vehicle_catalog", vehicle_catalog, "real-life", "Vehicles covered, planning only"),
+    ("vehicle_trip_plan", vehicle_trip_plan, "real-life", "Supervised trip plan, never drives"),
+    ("vehicle_maintenance_check", vehicle_maintenance_check, "real-life", "Maintenance due and critical alerts"),
+    ("fleet_dispatch_plan", fleet_dispatch_plan, "real-life", "Fleet dispatch, emergency first"),
+    ("communication_delay_contract", communication_delay_contract, "both", "Correct instruction, too late, blocks"),
+    ("independent_reality_baseline", independent_reality_baseline, "both", "Agreement is not independence"),
+    ("automation_composition_contract", automation_composition_contract, "both", "Guardians must work together"),
+    ("autonomous_mode_button", autonomous_mode_button, "both", "On/off button: alone under observation"),
+    ("watcher_dashboard", watcher_dashboard, "both", "What the watcher sees, with pause/stop"),
+    ("action_risk_taxonomy", action_risk_taxonomy, "both", "Reversible or irreversible, by impact"),
+    ("canary_rollout_plan", canary_rollout_plan, "both", "Small canary before real data"),
+    ("spectator_robot_plan", spectator_robot_plan, "real-life", "Robot observes before it acts"),
+    ("safe_profile_preset", safe_profile_preset, "both", "Safe starting profiles, switches off"),
+    ("full_self_driving_mode", full_self_driving_mode, "real-life", "Does everything alone, human watching"),
+    ("fsd_error_intervention", fsd_error_intervention, "real-life", "Error: safe stop, human intervenes"),
+    ("fsd_fleet_overview", fsd_fleet_overview, "real-life", "All machines in one watcher view"),
+    ("drone_catalog", drone_catalog, "real-life", "Drones designated for each service"),
+    ("drone_flight_plan", drone_flight_plan, "real-life", "Supervised flight plan, never flies"),
+    ("drone_fleet_dispatch", drone_fleet_dispatch, "real-life", "Drone dispatch, emergency first"),
+    ("simulation_boundary_seal", simulation_boundary_seal, "both", "Simulated never selects a real adapter"),
+    ("mission_objective_drift_detector", mission_objective_drift_detector, "both", "Auxiliary metrics never replace the goal"),
+    ("fleet_service_eligibility", fleet_service_eligibility, "real-life", "Documentary eligibility, never authorization"),
+    ("emergency_channel_boundary", emergency_channel_boundary, "real-life", "Planner is not an emergency service"),
+    ("elderly_companion_plan", elderly_companion_plan, "real-life", "Elderly companion, caregiver in loop"),
+    ("family_health_reminders", family_health_reminders, "real-life", "Appointments, exams, vaccines reminded"),
+    ("smart_home_safety_check", smart_home_safety_check, "real-life", "Leak, gas and door alerts"),
+    ("home_energy_saver_plan", home_energy_saver_plan, "real-life", "Home energy savings plan"),
+    ("city_traffic_plan", city_traffic_plan, "real-life", "Smart traffic, human watching"),
+    ("environment_watch_plan", environment_watch_plan, "real-life", "Flood, fire, pollution early warning"),
+    ("space_mission_support_plan", space_mission_support_plan, "real-life", "Space robots, mandate-limited"),
+    ("small_business_helper_plan", small_business_helper_plan, "real-life", "Small business help, owner controls"),
+    ("robot_work_training_plan", robot_work_training_plan, "real-life", "Train people to work with robots"),
+    ("deep_space_robot_plan", deep_space_robot_plan, "real-life", "Where no human would arrive"),
+    ("space_robot_self_repair_plan", space_robot_self_repair_plan, "real-life", "Self-repair only approved and rehearsed"),
+    ("interstellar_probe_plan", interstellar_probe_plan, "real-life", "Probe outliving its makers, peaceful"),
+    ("extreme_place_robot_plan", extreme_place_robot_plan, "real-life", "Deep sea, volcano, mine robots"),
+    ("disaster_rescue_support_plan", disaster_rescue_support_plan, "real-life", "Rescue support, official command"),
+    ("education_robot_plan", education_robot_plan, "real-life", "Teacher robot, guardian in loop"),
+    ("accessibility_helper_plan", accessibility_helper_plan, "real-life", "Sign language, reading, mobility"),
+    ("animal_care_plan", animal_care_plan, "real-life", "Animal care and wildlife watch"),
+    ("reforestation_plan", reforestation_plan, "real-life", "Reforestation with drones"),
+    ("culture_preservation_plan", culture_preservation_plan, "real-life", "Languages and heritage, with consent"),
+    ("policy_exception_debt_register", policy_exception_debt_register, "both", "Exceptions expire, never become the rule"),
+    ("negative_result_preservation", negative_result_preservation, "both", "Failures stay in the denominator"),
+    ("observation_coverage_contract", observation_coverage_contract, "both", "Missing channel is never normal"),
+    ("autonomy_state_confirmation", autonomy_state_confirmation, "both", "Off on screen is not stopped outside"),
+    ("test_oracle_integrity_contract", test_oracle_integrity_contract, "both", "AI cannot move the goalposts"),
+    ("public_claim_checker", public_claim_checker, "both", "Claims match evidence scope"),
+    ("automation_interaction_coverage", automation_interaction_coverage, "both", "Guardians tested combined, gaps visible"),
+    ("pc_automation_catalog", pc_automation_catalog, "internet", "Any computer automation, owner's choice"),
+    ("pc_task_plan", pc_task_plan, "internet", "Preview, approve, run, undo"),
+    ("pc_routine_plan", pc_routine_plan, "internet", "Personal routines off by default"),
+    ("pc_privacy_check", pc_privacy_check, "internet", "Data stays on owner's computer"),
+    ("failure_independence_contract", failure_independence_contract, "both", "Shared domain is not independence"),
+    ("deprecation_migration_evidence", deprecation_migration_evidence, "both", "Replacement never expands permissions"),
+    ("public_api_surface_lock", public_api_surface_lock, "both", "Removing an export breaks people"),
+    ("refactor_differential_check", refactor_differential_check, "both", "Correction is not regression"),
+    ("personal_workspace_consent_boundary", personal_workspace_consent_boundary, "internet", "Consent per resource and purpose"),
+    ("reversible_file_organization", reversible_file_organization, "internet", "Preview moves, zero deletions"),
+    ("backup_restore_readiness", backup_restore_readiness, "internet", "Integrity is not recoverability"),
+    ("personal_file_dependency_guardian", personal_file_dependency_guardian, "internet", "Moving breaks references"),
+    ("medicine_production_plan", medicine_production_plan, "real-life", "Medicine quality, licensed humans decide"),
+    ("disease_research_support_plan", disease_research_support_plan, "real-life", "Research support, no cure promised"),
+    ("clinical_trial_admin_plan", clinical_trial_admin_plan, "real-life", "Study administration, ethics first"),
+    ("medicine_cold_chain_plan", medicine_cold_chain_plan, "real-life", "Cold chain alerts, pharmacist decides"),
+    ("manager_daily_briefing", manager_daily_briefing, "real-life", "Manager day at a glance"),
+    ("secretary_assistant_plan", secretary_assistant_plan, "real-life", "Agenda, documents, follow-ups"),
+    ("business_owner_dashboard_plan", business_owner_dashboard_plan, "real-life", "Owner view, honest numbers"),
+    ("company_meeting_plan", company_meeting_plan, "real-life", "Agenda, decisions, owners"),
+    ("company_approval_flow_plan", company_approval_flow_plan, "real-life", "Who approves what, audited"),
+    ("document_hidden_data_inspector", document_hidden_data_inspector, "internet", "Hidden data checked before sharing"),
+    ("cloud_sync_conflict_planner", cloud_sync_conflict_planner, "internet", "Both changed: preserve both"),
+    ("automation_tenant_isolation_contract", automation_tenant_isolation_contract, "both", "One tenant never serves another"),
+    ("prosthesis_production_plan", prosthesis_production_plan, "real-life", "Prosthetics with qualified professionals"),
+    ("prosthesis_fitting_followup", prosthesis_fitting_followup, "real-life", "Comfort and adaptation follow-up"),
+    ("prosthesis_access_plan", prosthesis_access_plan, "real-life", "Access with dignity"),
+    ("flight_mode_check", flight_mode_check, "both", "Offline proven, not declared"),
+    ("observer_fatigue_check", observer_fatigue_check, "both", "Fast approvals pause the flow"),
+    ("switch_drift_check", switch_drift_check, "both", "Switches change only with approval"),
+    ("intent_bundle_check", intent_bundle_check, "both", "Effect, undo and approval declared"),
+    ("digital_twin_diff", digital_twin_diff, "both", "See exactly what changes"),
+    ("train_catalog", train_catalog, "real-life", "Metro to bullet train catalog"),
+    ("train_trip_plan", train_trip_plan, "real-life", "Trip plan, driver commands"),
+    ("metro_schedule_plan", metro_schedule_plan, "real-life", "Frequency and station flow"),
+    ("train_maintenance_plan", train_maintenance_plan, "real-life", "Maintenance calendar"),
+    ("bullet_train_plan", bullet_train_plan, "real-life", "High-speed safety margins"),
+    ("rocket_industry_catalog", rocket_industry_catalog, "real-life", "Peaceful space industry only"),
+    ("rocket_launch_plan", rocket_launch_plan, "real-life", "Launch day planning"),
+    ("satellite_mission_plan", satellite_mission_plan, "real-life", "Satellite operations support"),
+    ("space_station_support_plan", space_station_support_plan, "real-life", "Station cargo and crew support"),
+    ("rocket_factory_quality_plan", rocket_factory_quality_plan, "real-life", "Factory quality checklists"),
+    ("rocket_ai_pilot_assist", rocket_ai_pilot_assist, "real-life", "AI suggests, humans command"),
+    ("rocket_autonomous_mode", rocket_autonomous_mode, "real-life", "Autonomous with watcher"),
+    ("rocket_landing_assist_plan", rocket_landing_assist_plan, "real-life", "Reusable landing readiness"),
+    ("effective_permission_verification", effective_permission_verification, "both", "Effective fits authorized"),
+    ("document_sharing_recipient_contract", document_sharing_recipient_contract, "internet", "Document, recipient, purpose bound"),
+    ("automation_enforcement_coverage", automation_enforcement_coverage, "both", "Every path passes the guards"),
+    ("personal_profile_plan", personal_profile_plan, "both", "Configured to each taste"),
+    ("personal_routine_plan", personal_routine_plan, "both", "Routines at owner pace"),
+    ("watcher_full_panel", watcher_full_panel, "both", "Owner watches everything"),
+    ("personal_taste_presets", personal_taste_presets, "both", "Adjustable starting profiles"),
+    ("local_computer_everything_plan", local_computer_everything_plan, "internet", "Everything safe and legal"),
+    ("legal_use_check", legal_use_check, "both", "Safe and legal, or it does not run"),
+    ("anti_hack_hardening_check", anti_hack_hardening_check, "internet", "Close attacker doors"),
+    ("global_attack_readiness_plan", global_attack_readiness_plan, "both", "Ready for global attacks"),
+    ("suspicious_activity_response", suspicious_activity_response, "internet", "Stop, isolate, verify, report"),
+    ("evidence_authority_downgrade_guard", evidence_authority_downgrade_guard, "both", "No silent evidence downgrade"),
+    ("sensitive_data_derivation_guard", sensitive_data_derivation_guard, "both", "Combining data protects more"),
+    ("automation_assurance_claim_registry", automation_assurance_claim_registry, "both", "Claims bound to evidence"),
+    ("recipe_search", recipe_search, "both", "Find recipes without running them"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)
 del _name, _fn, _cat, _desc
@@ -6587,6 +9153,8 @@ def export_manifest() -> dict:
         "categories": list(RECIPE_CATEGORIES),
         "sectors": list(SECTORS),
         "recipes": list_recipes(),
+        "inventory": {k: recipe_inventory()[k] for k in
+                      ("total", "by_risk", "by_maturity")},
         "permissions": {
             "model": "opt-in switches, all off by default",
             "actions": list(ACTION_KINDS),
