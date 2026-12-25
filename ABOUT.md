@@ -2,7 +2,7 @@
 
 Open source (MIT), Python, zero dependencies, no API key, offline core.
 Install: `pip install ai-automation-toolkit`
-Code: https://github.com/SanFranciscoCostaDamascena/ai-automation-toolkit
+Code: https://github.com/SFCD-Global-AI/ai-automation-toolkit
 
 ## Vision
 One open safety-and-automation layer for every person, every country,
