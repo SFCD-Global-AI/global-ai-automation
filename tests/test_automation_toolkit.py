@@ -2,6 +2,13 @@ import unittest
 from datetime import datetime
 
 from automation_toolkit import (
+    redact_sensitive_data, check_scam, subscription_review,
+    research_plan, compare_texts, make_quote, schedule_conflicts,
+    flashcards, decision_matrix, inventory_plan,
+    industrial_maintenance_plan, production_shift_plan,
+    hospital_shift_handover, hospital_supply_check,
+    supermarket_stock_plan, supermarket_expiry_check,
+    service_order_plan, queue_plan,
     evaluate_rules, workflow_plan, format_value, clean_records,
     schedule_plan, smart_home_scene, form_to_rows, notification_plan,
     split_expense, pomodoro_plan, meeting_agenda, rename_plan,
@@ -375,3 +382,59 @@ class ActionSafetyTests(unittest.TestCase):
         out = perform_action("send", "hello", boom, perms)
         self.assertEqual(out["status"], "failed")
         self.assertEqual(perms.audit_log[-1]["status"], "failed")
+
+
+class SectorRecipeTests(unittest.TestCase):
+    def test_industry_plans(self):
+        plan = industrial_maintenance_plan(
+            [{"name": "press", "every_days": 30, "last_done": "2026-12-01"}])
+        self.assertEqual(plan["items"][0]["next_due"], "2026-12-31")
+        self.assertTrue(production_shift_plan(100, 20, 8)["feasible"])
+
+    def test_hospital_plans_no_patient_data(self):
+        self.assertIn("no patient data",
+                      hospital_shift_handover(["check supplies"])["safety"])
+        alerts = hospital_supply_check({"gloves": 5}, {"gloves": 20})
+        self.assertEqual(alerts[0]["missing"], 15)
+
+    def test_supermarket_and_services(self):
+        plan = supermarket_stock_plan(
+            [{"name": "milk", "stock": 10, "daily_sales": 10, "lead_days": 2}])
+        self.assertEqual(plan[0]["product"], "milk")
+        from datetime import date
+        alerts = supermarket_expiry_check(
+            [{"name": "yogurt", "expiry": "2026-12-27"}],
+            today=date(2026, 12, 25))
+        self.assertEqual(alerts[0]["days_to_expiry"], 2)
+        orders = service_order_plan([{"id": 1, "urgency": 3},
+                                     {"id": 2, "urgency": 1}])
+        self.assertEqual(orders[0]["id"], 2)
+        self.assertEqual(queue_plan(["a", "b"], 1, 10)["estimated_wait_minutes"],
+                         [0, 10])
+
+
+class AISuggestedTests(unittest.TestCase):
+    def test_redact_and_scam(self):
+        out = redact_sensitive_data("cpf 123.456.789-00 email a@b.com")
+        self.assertNotIn("123.456", out["redacted"])
+        self.assertEqual(check_scam("URGENTE clique agora bit.ly/x premio pix")["risk"], "high")
+
+    def test_subscriptions_quote_inventory(self):
+        self.assertEqual(subscription_review(
+            [{"name": "tv", "monthly": 30, "used": False}])["review_candidates"], ["tv"])
+        self.assertEqual(make_quote([{"name": "site", "price": 100}],
+                                    margin_percent=10)["total"], 110)
+        self.assertEqual(inventory_plan(
+            [{"name": "rice", "quantity": 1, "minimum": 3}])["reorder"], ["rice"])
+
+    def test_research_compare_schedule_cards_decision(self):
+        self.assertTrue(research_plan("solar")["questions"])
+        self.assertEqual(compare_texts("a\nb", "a\nc")["added"], ["c"])
+        self.assertEqual(len(schedule_conflicts(
+            [{"name": "x", "start": "09:00", "end": "10:00"},
+             {"name": "y", "start": "09:30", "end": "10:30"}])), 1)
+        self.assertTrue(flashcards("Water is wet."))
+        ranked = decision_matrix(
+            [{"name": "a", "scores": {"price": 5}},
+             {"name": "b", "scores": {"price": 9}}], {"price": 1})
+        self.assertEqual(ranked[0]["name"], "b")
