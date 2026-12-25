@@ -2,6 +2,10 @@ import unittest
 from datetime import datetime
 
 from automation_toolkit import (
+    export_manifest, ActionPermissions, perform_action,
+    list_recipes, register_recipe, run_recipe, home_routine, grocery_plan,
+    bill_reminders, travel_checklist, habit_plan, budget_plan,
+    web_watch_plan, backup_plan,
     Task,
     checklist,
     content_changed,
@@ -81,7 +85,8 @@ if __name__ == "__main__":
     unittest.main()
 
 
-from automation_toolkit import (  # noqa: E402
+from automation_toolkit import (
+    list_recipes, register_recipe, run_recipe,  # noqa: E402
     content_week,
     inbox_triage,
     price_watch,
@@ -195,3 +200,93 @@ class DemoPageTests(unittest.TestCase):
         self.assertNotIn("http://", html)
         self.assertNotIn("https://", html)
         self.assertNotIn("fetch(", html)
+
+
+class RecipeRegistryTests(unittest.TestCase):
+    def test_builtin_recipes_cover_internet_and_real_life(self):
+        cats = {r["category"] for r in list_recipes()}
+        self.assertIn("internet", cats)
+        self.assertIn("real-life", cats)
+        self.assertTrue(list_recipes("internet"))
+        self.assertTrue(list_recipes("real-life"))
+
+    def test_anyone_can_register_and_run_a_recipe(self):
+        register_recipe("water_plants_test",
+                        lambda days: {"water_every_days": days},
+                        category="real-life",
+                        description="Watering routine")
+        self.assertEqual(run_recipe("water_plants_test", 3),
+                         {"water_every_days": 3})
+
+    def test_duplicate_and_bad_category_rejected(self):
+        with self.assertRaises(ValueError):
+            register_recipe("price_watch", price_watch)
+        with self.assertRaises(ValueError):
+            register_recipe("new_one_x", price_watch, category="space")
+
+
+class GeneralPurposeRecipeTests(unittest.TestCase):
+    def test_home_and_grocery(self):
+        self.assertEqual(home_routine(["kitchen", "bath"], 10)["total_minutes"], 20)
+        self.assertEqual(grocery_plan(["rice", "Rice", " beans "])["count"], 2)
+
+    def test_bills_sorted_and_flagged(self):
+        from datetime import date
+        bills = bill_reminders(
+            [{"name": "rent", "due": "2026-12-30"},
+             {"name": "power", "due": "2026-12-20"}],
+            today=date(2026, 12, 25))
+        self.assertEqual(bills[0]["name"], "power")
+        self.assertEqual(bills[0]["status"], "overdue")
+
+    def test_travel_habit_budget(self):
+        self.assertEqual(travel_checklist("Beach", 2)["days"], 2)
+        self.assertEqual(habit_plan("read", 21, 10)[-1]["minutes"], 20)
+        self.assertEqual(budget_plan(1000, {"food": 300})["remaining"], 700)
+
+    def test_web_watch_and_backup_are_polite_plans(self):
+        self.assertEqual(web_watch_plan(["https://example.com"])["check_every_hours"], 24)
+        with self.assertRaises(ValueError):
+            web_watch_plan(["https://example.com"], 0)
+        self.assertEqual(backup_plan(["a.txt"])["copies"], 2)
+
+
+class OptInActionTests(unittest.TestCase):
+    def test_everything_off_by_default(self):
+        perms = ActionPermissions()
+        called = []
+        for kind in ("purchase", "payment", "send", "delete"):
+            out = perform_action(kind, "test", lambda: called.append(1), perms,
+                                 amount=10)
+            self.assertEqual(out["status"], "blocked")
+        self.assertEqual(called, [])
+        self.assertEqual(len(perms.audit_log), 4)
+
+    def test_owner_can_enable_each_switch_separately(self):
+        perms = ActionPermissions(allow_purchases=True, allow_sending=True)
+        self.assertEqual(perform_action("purchase", "book", lambda: "ok",
+                                        perms, amount=50)["status"], "executed")
+        self.assertEqual(perform_action("send", "hi", lambda: "ok",
+                                        perms)["status"], "executed")
+        self.assertEqual(perform_action("delete", "old", lambda: "ok",
+                                        perms)["status"], "blocked")
+
+    def test_spending_limit_and_confirmation_threshold(self):
+        perms = ActionPermissions(allow_payments=True, max_amount=100,
+                                  confirm_above=50)
+        self.assertEqual(perform_action("payment", "bill", lambda: 1, perms,
+                                        amount=150)["status"], "blocked")
+        self.assertEqual(perform_action("payment", "bill", lambda: 1, perms,
+                                        amount=80)["status"], "needs_confirmation")
+        self.assertEqual(perform_action("payment", "bill", lambda: 1, perms,
+                                        amount=80, confirmed=True)["status"],
+                         "executed")
+
+
+class ManifestTests(unittest.TestCase):
+    def test_manifest_for_ai_assistants_and_companies(self):
+        m = export_manifest()
+        self.assertEqual(m["license"], "MIT")
+        self.assertTrue(m["recipes"])
+        self.assertIn("purchase", m["permissions"]["actions"])
+        self.assertFalse(m["integration"]["network_calls_in_core"])
