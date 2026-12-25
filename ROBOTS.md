@@ -29,3 +29,23 @@ software decides where to go, the safety layer decides when to slow or
 stop. This toolkit never drives motors, never overrides safety systems,
 and is never for weapons. Follow your sector's robot safety standards
 and risk assessment for any real deployment.
+
+
+## Service robots: home to hazardous work
+
+The same model scales: home cleaning, laundry and organizing;
+supermarkets, hospitals and factories; and dangerous work such as
+power utilities. The robot inspects, records, carries and cleans from
+a safe position. Energized/high-voltage work, confined-space decisions,
+work-at-height anchoring and final safety sign-off remain with qualified
+professionals under local safety law. Risk assessment, tested emergency
+stop, rescue plan and stop-work authority for anyone are required.
+
+
+## Construction robots
+
+Bricklaying, earthworks, rebar, painting, drone inspection and
+demolition robots work automatically inside mapped zones under a named
+supervisor; licensed engineers approve structural/demolition work,
+licensed pilots fly drones, and quality is inspected by humans before
+the next phase. One command stops the whole fleet.

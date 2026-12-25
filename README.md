@@ -6,9 +6,13 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (0.18.0), built in the open. Anyone can add a new
+**Status:** early (0.33.0), built in the open. Anyone can add a new
 automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
+
+## Vision
+
+Big and ambitious: one open safety-and-automation layer for every person, every country, every AI and every robot. See [VISION.md](VISION.md).
 
 ## Principles
 
@@ -22,7 +26,7 @@ programmers everywhere: new recipes, translations, tests and ideas.
   calls. Outputs are plain data any AI assistant or script can consume.
 - **Zero required dependencies.** Pure Python 3.10+ standard library.
 
-## What's inside (0.18.0)
+## What's inside (0.33.0)
 
 | Helper | What it does |
 |---|---|

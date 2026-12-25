@@ -1,5 +1,103 @@
 # Changelog
 
+## [0.33.0] - 2026-12-25
+- GOVERNANCE.md: protecting the project from bad faith — protected
+  main, review + green tests, recipe trust tiers and revocation,
+  zero-dependency core, conduct/moderation, private security
+  disclosure, anti-abuse by design. New recipes:
+  contribution_trust_tier and abuse_report_triage.
+
+## [0.32.0] - 2026-12-25
+- ABOUT.md: detailed, complete explanation of the project for
+  promotion, ending with an explicit call for ideas to include.
+
+## [0.31.0] - 2026-12-25
+- Runnable sector examples (home, laundry, market, hospital, factory,
+  utility, construction, bank, quantum, global, AI) in
+  examples/sector_examples.py.
+
+## [0.30.0] - 2026-12-25
+- VISION.md: big and ambitious roadmap — foundation, adoption,
+  ecosystem, everywhere, trust standard — with non-negotiables.
+
+## [0.29.0] - 2026-12-25
+- New areas: supervised home care (no diagnosis), tutoring safeguards,
+  precision farming, community energy, family archive with consent,
+  urban accessibility audit, synthetic data governance and honest
+  impact metrics.
+
+## [0.28.0] - 2026-12-25
+- From the 5-AI future consultation: revocable delegation mandates bound
+  to scope/amount/expiry hash, honest action state machine
+  (outcome_unknown never becomes "failed"), taint/provenance labels,
+  goal contracts against drift, material passports, domain risk cards,
+  conformance levels and graceful shutdown plan.
+
+## [0.27.0] - 2026-12-25
+- For every country: country profiles (RTL-aware), currency formatting,
+  date-order hints with ISO 8601 exchange, emergency numbers for major
+  regions, metric/imperial/temperature conversion, timezone planning,
+  local-law checklist and global readiness report.
+
+## [0.26.0] - 2026-12-25
+- Reach everyone: offline mode, low-resource mode, official disaster
+  alerts, translation packs, printable sheets, open-format data export
+  (no lock-in), voice accessibility and community health report.
+
+## [0.25.0] - 2026-12-25
+- Construction robots working automatically under human supervision:
+  bricklaying, drone inspection, earthworks, rebar, painting and
+  demolition (licensed engineer required), plus site fleet coordination
+  with zone-conflict and supervisor-load checks.
+
+## [0.24.0] - 2026-12-25
+- Engineering/construction automation: budget estimate, material
+  takeoff, concrete volume, phase scheduling, site safety plan,
+  equipment maintenance by hours, quality inspection and construction
+  waste sorting. Regulated design stays with licensed engineers.
+
+## [0.23.0] - 2026-12-25
+- Security pack: bank security checklist, phishing guard, password
+  policy check, post-quantum readiness plan (NIST ML-KEM/ML-DSA),
+  3-2-1 backup plan, incident response plan, device security audit
+  and social-engineering guard. See SECURITY_GUIDE.md. Defensive only.
+
+## [0.22.0] - 2026-12-25
+- Mechanics for today's and future AIs: capability card, AI/human
+  handoff, recorded disagreement, prompt-injection guard, action/compute
+  budget, evaluation plan with shadow mode, human override and AI
+  identity disclosure.
+
+## [0.21.0] - 2026-12-25
+- Gates from the second 7-AI review (ChatGPT, Gemini, Grok, DeepSeek,
+  Qwen, Copilot, Kimi; Claude at free limit): zone gate (border stops),
+  hazard gate with default-deny, memory consent filter (IDs only,
+  derivatives inherit revocation), stale sensor check, supervisor load
+  check, safe stop plan, supermarket expiry triage and home fall-risk
+  audit. Implemented originally from their ideas.
+
+## [0.20.0] - 2026-12-25
+- Add-on positioning for existing and future projects: MCP-style tool
+  descriptions, OpenAPI fragments, JSON Schema, webhook event envelopes,
+  iCalendar export, plugin interface contract and compatibility report.
+  See COMPATIBILITY.md.
+
+## [0.19.0] - 2026-12-25
+- Lessons from robot/AI fiction and games, implemented originally
+  (no characters/text/assets): ethics charter with priority rules,
+  order-vs-safety conflict decision, companion robot boundaries,
+  memory consent, augmentation/connected-device risk check, identity
+  continuity log, protective alert plan and decision journal.
+  See FICTION_LESSONS.md.
+
+## [0.18.0] - 2026-12-25
+- Service robots for every setting, one idea: home robot (clean/tidy),
+  laundry robot, object organizer, general service robot plan for
+  supermarket/hospital/factory/utility/home, hazardous-work robot plan
+  (robot takes exposure; qualified professional stays in charge),
+  electrical utility inspection robot (never live-line work), zone maps
+  and supervisor handover.
+
 ## [0.18.0] - 2026-12-25
 - Retail, public services, small business and community: shelf vs
   system price check, public-service appointment/document checklist
