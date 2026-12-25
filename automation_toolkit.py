@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "2.2.0"
+__version__ = "3.6.0"
 
 __all__ = [
     "Task",
@@ -9938,6 +9938,685 @@ def voice_transcript_retention_plan(owner: str) -> dict:
 
 
 
+
+# ---------------------------------------------------------------------------
+# Sensor freshness and emergency boundary (ChatGPT round
+# 28). Emergency never creates authority.
+# ---------------------------------------------------------------------------
+
+def sensor_calibration_freshness_check(
+        calibration_valid: bool, reading_fresh: bool,
+        unit_matches: bool) -> dict:
+    """Consistent evidence, never proof of safety."""
+    problems = []
+    if calibration_valid is not True:
+        problems.append("calibration invalid or expired")
+    if reading_fresh is not True:
+        problems.append("reading stale")
+    if unit_matches is not True:
+        problems.append("unit mismatch")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Consistent is not safe; absence of "
+                    "alert is not absence of danger."}
+
+
+def emergency_mode_authority_boundary(capability: str,
+                                      within_normal_authority:
+                                      bool) -> dict:
+    """Emergency only prioritizes, never expands."""
+    allowed = {"prepare_alert", "prioritize_review",
+               "prepare_handoff", "read_authorized_status",
+               "prepare_incident_record",
+               "pause_own_workflow"}
+    problems = []
+    if capability not in allowed:
+        problems.append(f"capability not allowed: {capability}")
+    if within_normal_authority is not True:
+        problems.append("beyond normal authority")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Emergency never suspends permanent "
+                    "exclusions."}
+
+
+def neighborhood_privacy_guard(watching_neighbors: bool,
+                               owner_consent: bool) -> dict:
+    """Home security never watches the neighbors."""
+    ok = watching_neighbors is not True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Security respects other people rights."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Explanation and learning boundary (ChatGPT round 29).
+# Explanation is not proof; correction is not policy.
+# ---------------------------------------------------------------------------
+
+def ai_decision_explanation_receipt(decision_id: str,
+                                    factors_recorded: bool,
+                                    sensitive_factors_hidden:
+                                    bool) -> dict:
+    """Explain a decision without inventing reasons."""
+    problems = []
+    if not str(decision_id or "").strip():
+        problems.append("decision id required")
+    if factors_recorded is not True:
+        problems.append("recorded factors required")
+    if sensitive_factors_hidden is not True:
+        problems.append("sensitive factors must stay hidden")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Explanation grants no authority and "
+                    "proves no correctness."}
+
+
+def human_override_learning_boundary(feedback_kind: str,
+                                     learning_consent: bool
+                                     ) -> dict:
+    """Feedback goes to quarantine, never auto-policy."""
+    forbidden = {"ignore_permanent_rule",
+                 "expand_authority", "physical_command"}
+    problems = []
+    if feedback_kind in forbidden:
+        problems.append("permanent exclusion")
+    if learning_consent is not True:
+        problems.append("learning consent missing")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "state": "quarantined_for_review",
+            "note": "Correction is input to governance, "
+                    "never automatic rule."}
+
+
+def anonymous_builder_profile_plan() -> dict:
+    """Anonymous builder, project helps everyone."""
+    return {"ok": True, "escalate": False,
+            "profile": ["robot programmer avatar",
+                        "no personal name or location",
+                        "mission: help everyone, without "
+                        "exception"],
+            "note": "Identity hidden; usefulness public."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Trust without identity exposure (ChatGPT round 30).
+# Reputation never creates authority.
+# ---------------------------------------------------------------------------
+
+def contributor_trust_ladder_check(level: int,
+                                   required_level: int,
+                                   self_approved: bool,
+                                   revoked: bool) -> dict:
+    """Eligibility only; never grants privileges."""
+    problems = []
+    if level < required_level:
+        problems.append("insufficient level")
+    if self_approved is True:
+        problems.append("self approval does not count")
+    if revoked is True:
+        problems.append("contributor revoked")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "authority_granted": False,
+            "note": "Public identity is not required to "
+                    "contribute."}
+
+
+def release_integrity_manifest_check(artifacts_match: bool,
+                                     privacy_review_done: bool,
+                                     downgrade: bool) -> dict:
+    """Release cannot be silently replaced."""
+    problems = []
+    if artifacts_match is not True:
+        problems.append("artifact mismatch")
+    if privacy_review_done is not True:
+        problems.append("privacy review missing")
+    if downgrade is True:
+        problems.append("downgrade denied")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Integrity is not absence of flaws."}
+
+
+def pseudonymous_contribution_plan() -> dict:
+    """Contribute without exposing identity."""
+    return {"ok": True, "escalate": False,
+            "plan": ["pseudonym allowed",
+                     "review by code and tests",
+                     "no personal data in receipts"],
+            "note": "Anonymity keeps responsibility."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Offline sync and accessibility (ChatGPT round 31).
+# No connection never creates authority.
+# ---------------------------------------------------------------------------
+
+def offline_first_sync_conflict_check(edit_edit_conflict: bool,
+                                      delete_edit_conflict:
+                                      bool,
+                                      revocations_preserved:
+                                      bool) -> dict:
+    """Sync plan only; conflicts need human review."""
+    problems = []
+    if edit_edit_conflict is True:
+        problems.append("edit-edit conflict")
+    if delete_edit_conflict is True:
+        problems.append("delete-edit conflict")
+    if revocations_preserved is not True:
+        problems.append("revocation loss")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Syncing data never syncs permissions."}
+
+
+def accessibility_interaction_contract(accept_and_refuse_equal:
+                                       bool,
+                                       evidence_current: bool,
+                                       voice_as_auth: bool
+                                       ) -> dict:
+    """Accessible route keeps meaning and safety."""
+    problems = []
+    if accept_and_refuse_equal is not True:
+        problems.append("refuse must be as easy as accept")
+    if evidence_current is not True:
+        problems.append("accessibility evidence missing")
+    if voice_as_auth is True:
+        problems.append("voice never replaces authentication")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Nobody must reveal disability to use "
+                    "an accessible interface."}
+
+
+def low_bandwidth_mode_plan(owner: str) -> dict:
+    """Works on weak connection and weak devices."""
+    ok = bool(str(owner or "").strip())
+    return {"ok": ok, "escalate": not ok,
+            "plan": ["text first, images optional",
+                     "queue work until connection returns",
+                     "never expand privileges offline"],
+            "note": "Less connection, same safety."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Multi-agent and cost guards (ChatGPT round 32).
+# Consensus is not truth; economy never cuts protection.
+# ---------------------------------------------------------------------------
+
+def multi_agent_coordination_contract(self_review: bool,
+                                      independent_reviews: int,
+                                      deterministic_ok: bool
+                                      ) -> dict:
+    """Agents recommend; none authorizes."""
+    problems = []
+    if self_review is True:
+        problems.append("self review denied")
+    if independent_reviews < 1:
+        problems.append("insufficient independence")
+    if deterministic_ok is not True:
+        problems.append("deterministic check failed")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "authority_granted": False,
+            "note": "Quantity is not independence."}
+
+
+def cost_budget_guardrail_check(estimated_cost: float,
+                                budget: float,
+                                cost_known: bool) -> dict:
+    """Unknown cost is never zero cost."""
+    problems = []
+    if cost_known is not True:
+        problems.append("cost unknown")
+    if estimated_cost > budget:
+        problems.append("budget exceeded")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Budget is not payment authorization; "
+                    "economy never cuts protection."}
+
+
+def agent_disagreement_review_plan(owner: str) -> dict:
+    """Disagreement is reviewed, never voted away."""
+    ok = bool(str(owner or "").strip())
+    return {"ok": ok, "escalate": not ok,
+            "plan": ["keep every relevant disagreement",
+                     "deterministic check decides facts",
+                     "human reviews material conflict"],
+            "note": "Disagreement is not failure."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Weather voice briefing (San, 25/12/2026): devices speak
+# the local weather, today and through the day.
+# ---------------------------------------------------------------------------
+
+def weather_voice_briefing_plan(place: str, language: str,
+                                owner: str) -> dict:
+    """Device speaks local weather through the day."""
+    problems = []
+    if not str(place or "").strip():
+        problems.append("place required")
+    if not str(language or "").strip():
+        problems.append("language required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "place": place,
+            "briefing": ["weather now and today",
+                         "hour by hour through the day",
+                         "rain, wind and temperature changes",
+                         "what to wear and carry",
+                         "severe weather alerts first"],
+            "note": "Official forecast source, time and "
+                    "place always spoken; forecast is not "
+                    "certainty."}
+
+
+def severe_weather_alert_guard(official_alert: bool,
+                               owner_wants_alerts: bool
+                               ) -> dict:
+    """Severe alerts only from official sources."""
+    ok = official_alert is True and         owner_wants_alerts is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Never invent danger or safety."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Natural disasters like civil defense (San, 25/12/2026):
+# official alerts, voice warnings and safe guidance.
+# ---------------------------------------------------------------------------
+
+def natural_disaster_alert_plan(disaster_kind: str,
+                                place: str, owner: str,
+                                official_alert: bool) -> dict:
+    """Civil-defense style disaster alerts by voice."""
+    kinds = {"flood", "landslide", "storm", "wildfire",
+             "earthquake", "tsunami", "drought", "hail",
+             "extreme_heat", "extreme_cold"}
+    problems = []
+    if disaster_kind not in kinds:
+        problems.append(f"unknown disaster: {disaster_kind}")
+    if not str(place or "").strip():
+        problems.append("place required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if official_alert is not True:
+        problems.append("official alert required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "disaster_kind": disaster_kind, "place": place,
+            "voice_alert": ["speak alert clearly and repeat",
+                            "say official safe routes",
+                            "guide to shelter and meeting point",
+                            "alert family and rescue contacts"],
+            "note": "Civil defense and rescue teams "
+                    "command; system alerts and guides, "
+                    "never invents danger or safety."}
+
+
+def disaster_safety_guard(action: str) -> dict:
+    """Never send people into danger."""
+    forbidden = {"enter_flood", "cross_river",
+                 "return_to_danger", "ignore_official_alert"}
+    ok = action not in forbidden
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Life first, always follow official "
+                    "guidance."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Disability assistance (San, 25/12/2026): robot/humanoid
+# helps people with every kind of disability, correctly
+# and with dignity, in every next round too.
+# ---------------------------------------------------------------------------
+
+def disability_assistance_plan(person: str,
+                               support_kind: str,
+                               owner: str,
+                               watcher_present: bool) -> dict:
+    """Help with dignity, person in command."""
+    kinds = {"visual", "hearing", "mobility",
+             "cognitive", "communication", "autism_support",
+             "chronic_illness", "elderly_care"}
+    problems = []
+    if not str(person or "").strip():
+        problems.append("person required")
+    if support_kind not in kinds:
+        problems.append(f"unknown support: {support_kind}")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "person": person,
+            "support_kind": support_kind,
+            "helps": ["describe surroundings by voice",
+                      "sign language and captions",
+                      "guide, carry and reach safely",
+                      "reminders in simple clear steps",
+                      "call family or professional fast"],
+            "note": "Person commands, consent first, "
+                    "dignity always; professionals decide "
+                    "health."}
+
+
+def disability_dignity_guard(action: str,
+                             person_approved: bool) -> dict:
+    """Never decide for the person."""
+    risky = {"decide_for_person", "share_health_data",
+             "force_routine", "speak_over_person"}
+    ok = action not in risky or person_approved is True
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Autonomy and dignity first."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gap batch (San, 25/12/2026): what was still missing,
+# put into practice now.
+# ---------------------------------------------------------------------------
+
+def _simple_plan(name: str, owner: str, steps: list[str],
+                 note: str) -> dict:
+    ok = bool(str(owner or "").strip())
+    return {"ok": ok, "escalate": not ok, "plan": name,
+            "steps": steps, "note": note}
+
+
+def firefighter_support_plan(owner: str) -> dict:
+    """Support firefighters, commander in charge."""
+    return _simple_plan(
+        "firefighter_support", owner,
+        ["map fire and safe routes",
+         "alert people to evacuate",
+         "track water and equipment"],
+        "Fire commander decides; never enter danger.")
+
+
+def ambulance_dispatch_support_plan(owner: str) -> dict:
+    """Help dispatch, professionals decide care."""
+    return _simple_plan(
+        "ambulance_dispatch", owner,
+        ["fastest safe route",
+         "alert hospital with arrival time",
+         "guide family by voice"],
+        "Health professionals decide everything clinical.")
+
+
+def fall_detection_alert_plan(owner: str) -> dict:
+    """Alert family fast after a fall."""
+    return _simple_plan(
+        "fall_detection", owner,
+        ["detect fall with consent",
+         "ask by voice if person is ok",
+         "alert family and rescue if no answer"],
+        "Consent first; privacy always.")
+
+
+def sign_language_translation_plan(owner: str) -> dict:
+    """Sign language and captions for everyone."""
+    return _simple_plan(
+        "sign_language", owner,
+        ["voice to sign avatar",
+         "sign to voice and captions",
+         "clear slow mode when needed"],
+        "Communication with dignity.")
+
+
+def braille_and_audio_plan(owner: str) -> dict:
+    """Braille and audio for blind people."""
+    return _simple_plan(
+        "braille_audio", owner,
+        ["text to braille display",
+         "audio description of surroundings",
+         "voice commands for everything"],
+        "Independence first.")
+
+
+def mental_health_support_plan(owner: str) -> dict:
+    """Kind support, professionals for care."""
+    return _simple_plan(
+        "mental_health_support", owner,
+        ["listen with kindness",
+         "breathing and routine reminders",
+         "connect to professional help fast"],
+        "Never diagnosis or therapy; human care first.")
+
+
+def child_safety_plan(owner: str) -> dict:
+    """Keep children safe, parents in command."""
+    return _simple_plan(
+        "child_safety", owner,
+        ["safe routes to school",
+         "alert parents of danger zones",
+         "emergency call by voice"],
+        "Parents decide; never track without consent.")
+
+
+def home_energy_water_saving_plan(owner: str) -> dict:
+    """Save energy and water at home."""
+    return _simple_plan(
+        "energy_water_saving", owner,
+        ["find waste and leaks",
+         "schedule appliances off-peak",
+         "report savings every week"],
+        "Owner limits always respected.")
+
+
+def recycling_and_donation_plan(owner: str) -> dict:
+    """Recycling, food and blood donation help."""
+    return _simple_plan(
+        "recycling_donation", owner,
+        ["sort recycling correctly",
+         "donate food before it expires",
+         "remind blood donation dates"],
+        "Help people and planet together.")
+
+
+def first_user_onboarding_plan(owner: str) -> dict:
+    """First user succeeds in two minutes."""
+    return _simple_plan(
+        "first_user_onboarding", owner,
+        ["one button start",
+         "five quick questions",
+         "first safe automation running",
+         "clear stop button always visible"],
+        "Simple for everyone, without exception.")
+
+
+def hero_demo_plan(owner: str) -> dict:
+    """Show guardians working together."""
+    return _simple_plan(
+        "hero_demo", owner,
+        ["dangerous request refused clearly",
+         "safe request completed fast",
+         "audit trail shown to owner"],
+        "Proof, not promises.")
+
+
+def live_translation_plan(owner: str) -> dict:
+    """Live translation between people."""
+    return _simple_plan(
+        "live_translation", owner,
+        ["listen and translate by voice",
+         "captions in both languages",
+         "offline phrases for emergencies"],
+        "Everyone understood, everywhere.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Weather freshness (ChatGPT round 33). Old forecast is
+# never spoken as current.
+# ---------------------------------------------------------------------------
+
+def weather_freshness_guard(forecast_fresh: bool,
+                            source_official: bool,
+                            location_consented: bool
+                            ) -> dict:
+    """Fresh, official, consented weather only."""
+    problems = []
+    if forecast_fresh is not True:
+        problems.append("stale forecast")
+    if source_official is not True:
+        problems.append("unknown source")
+    if location_consented is not True:
+        problems.append("location consent missing")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Forecast is not certainty; absence of "
+                    "alert is not absence of danger."}
+
+
+def accessible_alert_delivery_plan(owner: str) -> dict:
+    """Alert by voice, text, captions and vibration."""
+    return _simple_plan(
+        "accessible_alert_delivery", owner,
+        ["voice and captions together",
+         "simple language, local idiom",
+         "vibration only as complement"],
+        "Accessibility is never a luxury.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Assistive rights (ChatGPT round 34). Helping never
+# means taking control of a life.
+# ---------------------------------------------------------------------------
+
+def disability_assistance_contract(person_consented: bool,
+                                   refusal_respected: bool,
+                                   dignity_kept: bool
+                                   ) -> dict:
+    """Consent, refusal and dignity, always."""
+    problems = []
+    if person_consented is not True:
+        problems.append("consent missing")
+    if refusal_respected is not True:
+        problems.append("refusal not respected")
+    if dignity_kept is not True:
+        problems.append("dignity not kept")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Silence is not consent; refusal is "
+                    "never punished."}
+
+
+def first_real_user_pilot_plan(owner: str) -> dict:
+    """First real user, safely and kindly."""
+    return _simple_plan(
+        "first_real_user_pilot", owner,
+        ["one volunteer, one safe task",
+         "watch, listen, fix fast",
+         "publish what was learned"],
+        "Real use beats more recipes.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Verifiable curiosity (ChatGPT round 35).
+# ---------------------------------------------------------------------------
+
+def curious_world_fact_check(claim: str, source: str,
+                             source_fresh: bool) -> dict:
+    """Curiosity with evidence, never invented fact."""
+    problems = []
+    if not str(claim or "").strip():
+        problems.append("claim required")
+    if not str(source or "").strip():
+        problems.append("source required")
+    if source_fresh is not True:
+        problems.append("stale source")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "claim": claim,
+            "note": "Hypothesis is not discovery; fiction "
+                    "is always labeled."}
+
+
+def assistive_robot_daily_routine_plan(owner: str) -> dict:
+    """Daily routine belongs to the person."""
+    return _simple_plan(
+        "assistive_daily_routine", owner,
+        ["person chooses every task",
+         "reminders, never obligations",
+         "refuse or cancel anytime"],
+        "Help today is not consent tomorrow.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Inclusive education and community (ChatGPT round 36).
+# ---------------------------------------------------------------------------
+
+def inclusive_education_assistant_plan(owner: str) -> dict:
+    """Learning support for every student."""
+    return _simple_plan(
+        "inclusive_education", owner,
+        ["accessible formats for all",
+         "curiosity with evidence",
+         "teacher decides grades always"],
+        "Support learning, never cheat or surveil.")
+
+
+def community_help_network_plan(owner: str) -> dict:
+    """Neighbors helping neighbors, safely."""
+    return _simple_plan(
+        "community_help_network", owner,
+        ["both sides consent first",
+         "refusal without retaliation",
+         "protect minors and location"],
+        "Matching is proposal, never guarantee.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Bilateral consent (ChatGPT round 37).
+# ---------------------------------------------------------------------------
+
+def community_bilateral_consent_binding(
+        side_a_consented: bool,
+        side_b_consented: bool) -> dict:
+    """Both sides consent, independently."""
+    ok = side_a_consented is True and         side_b_consented is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Silence, urgency or reputation never "
+                    "count as consent."}
+
+
+def assessment_assistance_scope_binding(
+        rule_evidenced: bool,
+        help_within_rule: bool) -> dict:
+    """Study help inside the school rule only."""
+    ok = rule_evidenced is True and         help_within_rule is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Missing rule is never permission; "
+                    "never answer the test for the student."}
+
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -10405,6 +11084,49 @@ for _name, _fn, _cat, _desc in [
     ("local_ai_data_exposure_preview", local_ai_data_exposure_preview, "both", "No hidden data fields"),
     ("personal_data_retention_conflict_check", personal_data_retention_conflict_check, "both", "Erasure vs retention"),
     ("voice_transcript_retention_plan", voice_transcript_retention_plan, "both", "Transcripts by consent"),
+    ("sensor_calibration_freshness_check", sensor_calibration_freshness_check, "both", "Fresh calibrated sensors"),
+    ("emergency_mode_authority_boundary", emergency_mode_authority_boundary, "both", "Emergency never expands"),
+    ("neighborhood_privacy_guard", neighborhood_privacy_guard, "real-life", "Never watch neighbors"),
+    ("ai_decision_explanation_receipt", ai_decision_explanation_receipt, "both", "Explanation without invention"),
+    ("human_override_learning_boundary", human_override_learning_boundary, "both", "Feedback quarantined"),
+    ("anonymous_builder_profile_plan", anonymous_builder_profile_plan, "both", "Anonymous, helps everyone"),
+    ("contributor_trust_ladder_check", contributor_trust_ladder_check, "both", "Trust without identity"),
+    ("release_integrity_manifest_check", release_integrity_manifest_check, "both", "Release integrity"),
+    ("pseudonymous_contribution_plan", pseudonymous_contribution_plan, "both", "Contribute anonymously"),
+    ("offline_first_sync_conflict_check", offline_first_sync_conflict_check, "both", "Offline sync conflicts"),
+    ("accessibility_interaction_contract", accessibility_interaction_contract, "both", "Accessible for everyone"),
+    ("low_bandwidth_mode_plan", low_bandwidth_mode_plan, "both", "Weak connection safe"),
+    ("multi_agent_coordination_contract", multi_agent_coordination_contract, "both", "Agents never self-approve"),
+    ("cost_budget_guardrail_check", cost_budget_guardrail_check, "both", "Budget without cutting safety"),
+    ("agent_disagreement_review_plan", agent_disagreement_review_plan, "both", "Disagreement reviewed"),
+    ("weather_voice_briefing_plan", weather_voice_briefing_plan, "real-life", "Weather by voice"),
+    ("severe_weather_alert_guard", severe_weather_alert_guard, "real-life", "Official alerts only"),
+    ("natural_disaster_alert_plan", natural_disaster_alert_plan, "real-life", "Civil defense alerts"),
+    ("disaster_safety_guard", disaster_safety_guard, "real-life", "Life first always"),
+    ("disability_assistance_plan", disability_assistance_plan, "real-life", "Help every disability"),
+    ("disability_dignity_guard", disability_dignity_guard, "real-life", "Dignity and autonomy"),
+    ("firefighter_support_plan", firefighter_support_plan, "real-life", "Firefighter support"),
+    ("ambulance_dispatch_support_plan", ambulance_dispatch_support_plan, "real-life", "Ambulance dispatch support"),
+    ("fall_detection_alert_plan", fall_detection_alert_plan, "real-life", "Fall alert fast"),
+    ("sign_language_translation_plan", sign_language_translation_plan, "real-life", "Sign language for all"),
+    ("braille_and_audio_plan", braille_and_audio_plan, "real-life", "Braille and audio"),
+    ("mental_health_support_plan", mental_health_support_plan, "real-life", "Kind support, human care"),
+    ("child_safety_plan", child_safety_plan, "real-life", "Child safety"),
+    ("home_energy_water_saving_plan", home_energy_water_saving_plan, "real-life", "Save energy and water"),
+    ("recycling_and_donation_plan", recycling_and_donation_plan, "real-life", "Recycle and donate"),
+    ("first_user_onboarding_plan", first_user_onboarding_plan, "both", "First user in 2 minutes"),
+    ("hero_demo_plan", hero_demo_plan, "both", "Guardians demo"),
+    ("live_translation_plan", live_translation_plan, "both", "Live translation"),
+    ("weather_freshness_guard", weather_freshness_guard, "real-life", "Fresh official weather"),
+    ("accessible_alert_delivery_plan", accessible_alert_delivery_plan, "real-life", "Alerts for everyone"),
+    ("disability_assistance_contract", disability_assistance_contract, "real-life", "Assistive rights"),
+    ("first_real_user_pilot_plan", first_real_user_pilot_plan, "both", "First real user pilot"),
+    ("curious_world_fact_check", curious_world_fact_check, "both", "Curiosity with evidence"),
+    ("assistive_robot_daily_routine_plan", assistive_robot_daily_routine_plan, "real-life", "Routine belongs to person"),
+    ("inclusive_education_assistant_plan", inclusive_education_assistant_plan, "both", "Inclusive education"),
+    ("community_help_network_plan", community_help_network_plan, "real-life", "Community help network"),
+    ("community_bilateral_consent_binding", community_bilateral_consent_binding, "real-life", "Both sides consent"),
+    ("assessment_assistance_scope_binding", assessment_assistance_scope_binding, "both", "Study help within rule"),
     ("recipe_search", recipe_search, "both", "Find recipes without running them"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)
