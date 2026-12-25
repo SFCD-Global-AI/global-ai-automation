@@ -155,6 +155,41 @@ from automation_toolkit import (
     local_ai_data_exposure_preview,
     personal_data_retention_conflict_check,
     voice_transcript_retention_plan,
+    sensor_calibration_freshness_check,
+    emergency_mode_authority_boundary,
+    neighborhood_privacy_guard,
+    ai_decision_explanation_receipt,
+    human_override_learning_boundary,
+    anonymous_builder_profile_plan,
+    contributor_trust_ladder_check,
+    release_integrity_manifest_check,
+    pseudonymous_contribution_plan,
+    offline_first_sync_conflict_check,
+    accessibility_interaction_contract,
+    low_bandwidth_mode_plan,
+    multi_agent_coordination_contract,
+    cost_budget_guardrail_check,
+    agent_disagreement_review_plan,
+    weather_voice_briefing_plan,
+    severe_weather_alert_guard,
+    natural_disaster_alert_plan,
+    disaster_safety_guard,
+    disability_assistance_plan,
+    disability_dignity_guard,
+    firefighter_support_plan,
+    fall_detection_alert_plan,
+    first_user_onboarding_plan,
+    live_translation_plan,
+    weather_freshness_guard,
+    accessible_alert_delivery_plan,
+    disability_assistance_contract,
+    first_real_user_pilot_plan,
+    curious_world_fact_check,
+    assistive_robot_daily_routine_plan,
+    inclusive_education_assistant_plan,
+    community_help_network_plan,
+    community_bilateral_consent_binding,
+    assessment_assistance_scope_binding,
     supermarket_expiry_check,
     hotel_housekeeping_order, robot_route_conflict_check,
     evidence_gate, impact_graph, reality_reconciliation,
@@ -2721,3 +2756,147 @@ class TestPrivacyLifecycle(unittest.TestCase):
                 True, True, True)["ok"])
         self.assertTrue(voice_transcript_retention_plan(
             "San")["ok"])
+
+
+class TestSensorEmergency(unittest.TestCase):
+    def test_emergency_never_expands(self):
+        self.assertTrue(sensor_calibration_freshness_check(
+            True, True, True)["ok"])
+        self.assertFalse(emergency_mode_authority_boundary(
+            "attack", True)["ok"])
+        self.assertFalse(neighborhood_privacy_guard(
+            True, True)["ok"])
+
+
+class TestExplanationLearning(unittest.TestCase):
+    def test_explanation_not_proof(self):
+        self.assertTrue(ai_decision_explanation_receipt(
+            "d1", True, True)["ok"])
+        self.assertFalse(human_override_learning_boundary(
+            "expand_authority", True)["ok"])
+        self.assertTrue(
+            anonymous_builder_profile_plan()["ok"])
+
+
+class TestTrustWithoutIdentity(unittest.TestCase):
+    def test_reputation_not_authority(self):
+        self.assertTrue(contributor_trust_ladder_check(
+            2, 2, False, False)["ok"])
+        self.assertFalse(release_integrity_manifest_check(
+            True, True, True)["ok"])
+        self.assertTrue(
+            pseudonymous_contribution_plan()["ok"])
+
+
+class TestOfflineAccessibility(unittest.TestCase):
+    def test_offline_never_expands(self):
+        self.assertTrue(offline_first_sync_conflict_check(
+            False, False, True)["ok"])
+        self.assertFalse(accessibility_interaction_contract(
+            True, True, True)["ok"])
+        self.assertTrue(low_bandwidth_mode_plan(
+            "SFCD")["ok"])
+
+
+class TestMultiAgentCost(unittest.TestCase):
+    def test_consensus_not_truth(self):
+        self.assertTrue(multi_agent_coordination_contract(
+            False, 2, True)["ok"])
+        self.assertFalse(cost_budget_guardrail_check(
+            30, 20, True)["ok"])
+        self.assertTrue(agent_disagreement_review_plan(
+            "SFCD")["ok"])
+
+
+class TestWeatherVoice(unittest.TestCase):
+    def test_weather_by_voice(self):
+        self.assertTrue(weather_voice_briefing_plan(
+            "Brasilia", "pt-BR", "SFCD")["ok"])
+        self.assertFalse(severe_weather_alert_guard(
+            False, True)["ok"])
+        self.assertTrue(severe_weather_alert_guard(
+            True, True)["ok"])
+
+
+class TestNaturalDisasters(unittest.TestCase):
+    def test_civil_defense_alerts(self):
+        for kind in ["flood", "landslide", "storm"]:
+            self.assertTrue(natural_disaster_alert_plan(
+                kind, "Brasilia", "SFCD", True)["ok"])
+        self.assertFalse(natural_disaster_alert_plan(
+            "flood", "Brasilia", "SFCD", False)["ok"])
+        self.assertFalse(disaster_safety_guard(
+            "enter_flood")["ok"])
+
+
+class TestDisabilityAssistance(unittest.TestCase):
+    def test_help_every_disability(self):
+        for kind in ["visual", "hearing", "mobility",
+                     "cognitive", "communication"]:
+            self.assertTrue(disability_assistance_plan(
+                "Pessoa", kind, "Familia", True)["ok"])
+        self.assertFalse(disability_dignity_guard(
+            "decide_for_person", False)["ok"])
+
+
+class TestGapBatch(unittest.TestCase):
+    def test_missing_pieces_now_present(self):
+        for fn in [firefighter_support_plan,
+                   fall_detection_alert_plan,
+                   first_user_onboarding_plan,
+                   live_translation_plan]:
+            self.assertTrue(fn("SFCD")["ok"])
+            self.assertFalse(fn("")["ok"])
+
+
+class TestWeatherFreshness(unittest.TestCase):
+    def test_fresh_official_consented(self):
+        self.assertTrue(weather_freshness_guard(
+            True, True, True)["ok"])
+        self.assertFalse(weather_freshness_guard(
+            False, True, True)["ok"])
+        self.assertTrue(accessible_alert_delivery_plan(
+            "SFCD")["ok"])
+
+
+class TestAssistiveRights(unittest.TestCase):
+    def test_consent_refusal_dignity(self):
+        self.assertTrue(disability_assistance_contract(
+            True, True, True)["ok"])
+        self.assertFalse(disability_assistance_contract(
+            False, True, True)["ok"])
+        self.assertTrue(first_real_user_pilot_plan(
+            "SFCD")["ok"])
+
+
+class TestCuriousWorld(unittest.TestCase):
+    def test_curiosity_with_evidence(self):
+        self.assertTrue(curious_world_fact_check(
+            "Lua", "NASA", True)["ok"])
+        self.assertFalse(curious_world_fact_check(
+            "Lua", "", True)["ok"])
+        self.assertTrue(
+            assistive_robot_daily_routine_plan("SFCD")["ok"])
+
+
+class TestInclusiveCommunity(unittest.TestCase):
+    def test_education_and_community(self):
+        self.assertTrue(
+            inclusive_education_assistant_plan("SFCD")["ok"])
+        self.assertTrue(
+            community_help_network_plan("SFCD")["ok"])
+        self.assertFalse(
+            community_help_network_plan("")["ok"])
+
+
+class TestBilateralConsent(unittest.TestCase):
+    def test_both_sides_and_school_rule(self):
+        self.assertTrue(
+            community_bilateral_consent_binding(
+                True, True)["ok"])
+        self.assertFalse(
+            community_bilateral_consent_binding(
+                True, False)["ok"])
+        self.assertFalse(
+            assessment_assistance_scope_binding(
+                True, False)["ok"])
