@@ -626,3 +626,39 @@ class SafetyFoundationTests(unittest.TestCase):
         self.assertFalse(verify_audit_chain(chained))
         self.assertFalse(heartbeat_check(0, 1000)["alive"])
         self.assertTrue(circuit_breaker(3)["open"])
+
+
+class CommunityRetailTests(unittest.TestCase):
+    def test_retail_and_public_service(self):
+        from automation_toolkit import retail_price_check, public_service_plan
+        r = retail_price_check([
+            {"name": "rice", "shelf_price": 10.0, "system_price": 10.0},
+            {"name": "beans", "shelf_price": 8.5, "system_price": 9.0}])
+        self.assertEqual(len(r["mismatches"]), 1)
+        self.assertEqual(r["mismatches"][0]["difference"], -0.5)
+        with self.assertRaises(ValueError):
+            retail_price_check([{"name": "x", "shelf_price": float("nan"),
+                                 "system_price": 1}])
+        plan = public_service_plan("ID renewal", ["photo", "proof of address"])
+        self.assertTrue(any("protocol" in s for s in plan["steps"]))
+
+    def test_cashflow_volunteer_lost_meal(self):
+        from automation_toolkit import (small_business_cashflow_plan,
+            volunteer_shift_plan, lost_and_found_plan, school_meal_plan,
+            list_recipes)
+        cf = small_business_cashflow_plan([
+            {"label": "rent", "amount": -500, "date": "2026-01-05"},
+            {"label": "sales", "amount": 800, "date": "2026-01-03"}],
+            starting_balance=100)
+        self.assertEqual(cf["final_balance"], 400)
+        self.assertFalse(cf["goes_negative"])
+        v = volunteer_shift_plan(["Ana", "Bob"], ["Mon", "Tue"], per_shift=1)
+        self.assertEqual(v["assignments"], {"Mon": ["Ana"], "Tue": ["Bob"]})
+        self.assertIn("umbrella", lost_and_found_plan(
+            "umbrella", "bus stop", ["bus company"])["item"])
+        self.assertEqual(school_meal_plan(100, 5)["total_food_kg"], 175.0)
+        names = {r["name"] for r in list_recipes()}
+        self.assertTrue({"retail_price_check", "public_service_plan",
+                         "small_business_cashflow_plan",
+                         "volunteer_shift_plan", "lost_and_found_plan",
+                         "school_meal_plan"} <= names)
