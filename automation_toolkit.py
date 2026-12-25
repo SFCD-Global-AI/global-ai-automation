@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.10.0"
+__version__ = "0.12.0"
 
 __all__ = [
     "Task",
@@ -65,6 +65,25 @@ __all__ = [
     "plant_watering_plan",
     "pet_care_plan",
     "document_expiry_plan",
+    "industrial_maintenance_plan",
+    "production_shift_plan",
+    "hospital_shift_handover",
+    "hospital_supply_check",
+    "supermarket_stock_plan",
+    "supermarket_expiry_check",
+    "service_order_plan",
+    "queue_plan",
+    "SECTORS",
+    "redact_sensitive_data",
+    "check_scam",
+    "subscription_review",
+    "research_plan",
+    "compare_texts",
+    "make_quote",
+    "schedule_conflicts",
+    "flashcards",
+    "decision_matrix",
+    "inventory_plan",
     "export_manifest",
     "RECIPE_CATEGORIES",
 ]
@@ -708,6 +727,260 @@ def document_expiry_plan(documents: list[dict], today=None,
     return sorted(plan, key=lambda d: d["days_left"])
 
 
+
+# --- Sector recipes: industry, hospitals, supermarkets, services ---------
+# Built for every audience, with a hard safety line: in hospitals and
+# industry this toolkit plans, checklists and drafts only. It never
+# controls medical devices or industrial machinery, never stores patient
+# data, and a qualified human supervises and approves every step.
+# Companies embed it as the planning/notification layer around their own
+# certified systems.
+
+SECTORS = ("industry", "hospital", "supermarket", "services",
+           "small-business", "home", "study", "internet")
+
+
+def industrial_maintenance_plan(machines: list[dict]) -> dict:
+    """Preventive-maintenance plan. Controls no machine.
+
+    Machine: {'name':..., 'every_days': int, 'last_done': 'YYYY-MM-DD'}
+    """
+    from datetime import date as _d, timedelta as _td
+    items = []
+    for m in machines:
+        due = _d.fromisoformat(str(m["last_done"])) + _td(days=int(m["every_days"]))
+        items.append({"machine": m["name"], "next_due": due.isoformat(),
+                      "checklist": ["lock out / tag out", "inspect",
+                                    "lubricate/replace wear parts",
+                                    "test run supervised", "sign off"]})
+    return {"items": sorted(items, key=lambda i: i["next_due"]),
+            "safety": "Qualified technician supervises; toolkit never "
+                      "starts, stops or adjusts machinery."}
+
+
+def production_shift_plan(target_units: int, units_per_hour: float,
+                          hours: float = 8) -> dict:
+    """Shift production target plan (planning only)."""
+    if target_units < 0 or units_per_hour <= 0 or hours <= 0:
+        raise ValueError("invalid production numbers")
+    capacity = units_per_hour * hours
+    return {"target": target_units, "capacity": capacity,
+            "feasible": capacity >= target_units,
+            "needed_hours": round(target_units / units_per_hour, 2)}
+
+
+def hospital_shift_handover(notes: list[str]) -> dict:
+    """Structure a shift handover checklist. No patient data, ever.
+
+    Notes must be operational (beds, supplies, equipment), never names,
+    diagnoses or records. A clinician reviews and owns the handover.
+    """
+    return {"checklist": checklist(notes),
+            "safety": "Operational notes only — no patient data. "
+                      "Clinical decisions stay with qualified staff."}
+
+
+def hospital_supply_check(supplies: dict, minimum: dict) -> list[dict]:
+    """Flag hospital supplies below minimum stock. Orders nothing."""
+    alerts = []
+    for item, qty in supplies.items():
+        min_qty = minimum.get(item, 0)
+        if qty < min_qty:
+            alerts.append({"item": item, "quantity": qty,
+                           "minimum": min_qty, "missing": min_qty - qty})
+    return sorted(alerts, key=lambda a: -a["missing"])
+
+
+def supermarket_stock_plan(products: list[dict]) -> list[dict]:
+    """Reorder plan for a supermarket. Buys nothing by itself.
+
+    Product: {'name':..., 'stock': int, 'daily_sales': float, 'lead_days': int}
+    """
+    plan = []
+    for prod in products:
+        days_left = (prod["stock"] / prod["daily_sales"]
+                     if prod.get("daily_sales") else float("inf"))
+        if days_left <= prod.get("lead_days", 2):
+            plan.append({"product": prod["name"], "stock": prod["stock"],
+                         "days_left": round(days_left, 1),
+                         "suggested_order": int(prod["daily_sales"] * 7)})
+    return sorted(plan, key=lambda i: i["days_left"])
+
+
+def supermarket_expiry_check(products: list[dict], within_days: int = 3,
+                             today=None) -> list[dict]:
+    """Flag products expiring soon (discount/donate plan, human decides)."""
+    from datetime import date as _d
+    today = today or _d.today()
+    alerts = []
+    for prod in products:
+        days = (_d.fromisoformat(str(prod["expiry"])) - today).days
+        if days <= within_days:
+            alerts.append({"product": prod["name"], "days_to_expiry": days,
+                           "suggestion": "discount or donate; human decides"})
+    return sorted(alerts, key=lambda a: a["days_to_expiry"])
+
+
+def service_order_plan(orders: list[dict]) -> list[dict]:
+    """Order general services by urgency then arrival. Dispatches nobody.
+
+    Order: {'id':..., 'urgency': 1-5 (1 highest), 'description':...}
+    """
+    return sorted(orders, key=lambda o: o.get("urgency", 3))
+
+
+def queue_plan(tickets: list[str], attendants: int = 1,
+               minutes_each: int = 10) -> dict:
+    """Estimate queue waiting time for any service desk."""
+    if attendants <= 0 or minutes_each <= 0:
+        raise ValueError("attendants and minutes_each must be > 0")
+    waits = [round((i // attendants) * minutes_each) for i in range(len(tickets))]
+    return {"tickets": tickets, "estimated_wait_minutes": waits,
+            "attendants": attendants}
+
+
+
+# --- Suggested by other AIs (ChatGPT, Claude, Gemini, Grok, DeepSeek,
+# Kimi consulted 2026-12-25; Qwen/Copilot blocked) — original code.
+
+def redact_sensitive_data(text: str) -> dict:
+    """Mask CPF, card numbers, emails, phones and tokens in text.
+
+    A checking aid, not a guarantee: always review before sharing.
+    """
+    patterns = {
+        "cpf": r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b",
+        "card": r"\b(?:\d[ -]?){13,19}\b",
+        "email": r"[\w.+-]+@[\w-]+\.[\w.]+",
+        "token": r"\b(?:sk|ghp|AKIA)[A-Za-z0-9_\-]{8,}\b",
+        "phone": r"\b\+?\d{2}\s?\(?\d{2}\)?\s?9?\d{4}-?\d{4}\b",
+    }
+    found, out = {}, text
+    for kind, pat in patterns.items():
+        hits = re.findall(pat, out)
+        if hits:
+            found[kind] = len(hits)
+            out = re.sub(pat, f"[{kind.upper()} REDACTED]", out)
+    return {"redacted": out, "found": found,
+            "warning": "Checking aid only — review before sharing."}
+
+
+def check_scam(text: str) -> dict:
+    """Flag scam signals in a pasted message/link. Never opens the link."""
+    low = text.lower()
+    signals = []
+    for word in ("urgente", "urgent", "clique agora", "click now",
+                 "prêmio", "prize", "senha", "password", "pix",
+                 "conta bloqueada", "account blocked", "última chance"):
+        if word in low:
+            signals.append(f"urgency/pressure word: {word}")
+    for short in ("bit.ly", "tinyurl", "t.co/", "encurtador"):
+        if short in low:
+            signals.append("shortened link hides destination")
+    if re.search(r"https?://\d+\.\d+\.\d+\.\d+", low):
+        signals.append("link uses raw IP address")
+    if re.search(r"(paypa1|g00gle|micros0ft|amaz0n|banc0)", low):
+        signals.append("look-alike brand name")
+    level = "high" if len(signals) >= 3 else "medium" if signals else "low"
+    return {"risk": level, "signals": signals,
+            "warning": "Signals only, not proof. Never open suspicious links."}
+
+
+def subscription_review(subscriptions: list[dict]) -> dict:
+    """Monthly/yearly subscription cost and review candidates. Cancels nothing.
+
+    Item: {'name':..., 'monthly': float, 'used': bool optional}
+    """
+    total = round(sum(s.get("monthly", 0) for s in subscriptions), 2)
+    return {"monthly_total": total, "yearly_total": round(total * 12, 2),
+            "review_candidates": [s["name"] for s in subscriptions
+                                  if not s.get("used", True)],
+            "note": "Draft only — cancelling is always your decision."}
+
+
+def research_plan(topic: str) -> dict:
+    """Questions and source criteria to research a topic well."""
+    return {"topic": topic,
+            "questions": [f"What is {topic}?", f"Who is affected by {topic}?",
+                          f"What evidence exists about {topic}?",
+                          f"What do critics say about {topic}?"],
+            "source_criteria": ["primary sources first", "recent dates",
+                                "named authors", "cross-check 2+ sources"],
+            "warning": "Plan only — it does not verify facts by itself."}
+
+
+def compare_texts(old: str, new: str) -> dict:
+    """Summarize line differences between two document versions (local)."""
+    import difflib
+    diff = list(difflib.unified_diff(old.splitlines(), new.splitlines(),
+                                     lineterm=""))
+    added = [d[1:] for d in diff if d.startswith("+") and not d.startswith("+++")]
+    removed = [d[1:] for d in diff if d.startswith("-") and not d.startswith("---")]
+    return {"added": added, "removed": removed,
+            "added_count": len(added), "removed_count": len(removed)}
+
+
+def make_quote(items: list[dict], hours: float = 0, hourly_rate: float = 0,
+               margin_percent: float = 0) -> dict:
+    """Build a price quote draft. Human reviews before sending.
+
+    Item: {'name':..., 'price': float, 'quantity': int optional}
+    """
+    subtotal = sum(i["price"] * i.get("quantity", 1) for i in items)
+    subtotal += hours * hourly_rate
+    total = round(subtotal * (1 + margin_percent / 100), 2)
+    return {"items": items, "subtotal": round(subtotal, 2),
+            "margin_percent": margin_percent, "total": total,
+            "note": "Draft — review prices before sending."}
+
+
+def schedule_conflicts(events: list[dict]) -> list[dict]:
+    """Find overlapping events. Event: {'name','start':'HH:MM','end':'HH:MM'}"""
+    def mins(t):
+        h, m = t.split(":"); return int(h) * 60 + int(m)
+    conflicts = []
+    ordered = sorted(events, key=lambda e: mins(e["start"]))
+    for a, b in zip(ordered, ordered[1:]):
+        if mins(b["start"]) < mins(a["end"]):
+            conflicts.append({"first": a["name"], "second": b["name"]})
+    return conflicts
+
+
+def flashcards(text: str, max_cards: int = 10) -> list[dict]:
+    """Turn study sentences into simple question/answer cards."""
+    cards = []
+    for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
+        if " is " in sentence or " é " in sentence:
+            sep = " is " if " is " in sentence else " é "
+            front, back = sentence.split(sep, 1)
+            cards.append({"front": f"What {sep.strip()} {front.strip()}?",
+                          "back": back.strip().rstrip(".")})
+        if len(cards) >= max_cards:
+            break
+    return cards
+
+
+def decision_matrix(options: list[dict], weights: dict) -> list[dict]:
+    """Rank options by weighted criteria. Option: {'name', 'scores': {...}}"""
+    ranked = []
+    for opt in options:
+        score = sum(opt["scores"].get(k, 0) * w for k, w in weights.items())
+        ranked.append({"name": opt["name"], "score": round(score, 2)})
+    return sorted(ranked, key=lambda r: -r["score"])
+
+
+def inventory_plan(items: list[dict]) -> dict:
+    """Home/business inventory: what to reorder, what expires first.
+
+    Item: {'name','quantity','minimum','expiry' optional}
+    """
+    reorder = [i["name"] for i in items if i["quantity"] < i.get("minimum", 1)]
+    expiring = sorted([i for i in items if i.get("expiry")],
+                      key=lambda i: i["expiry"])
+    return {"reorder": reorder,
+            "expiring_first": [i["name"] for i in expiring]}
+
+
 # --- Opt-in automatic actions ---------------------------------------------
 # Buying, paying, sending and deleting are OFF by default. The owner of
 # the automation turns each switch on explicitly, can set a maximum
@@ -856,6 +1129,24 @@ for _name, _fn, _cat, _desc in [
     ("budget_plan", budget_plan, "real-life", "Monthly budget summary, moves no money"),
     ("web_watch_plan", web_watch_plan, "internet", "Polite page-watching plan"),
     ("backup_plan", backup_plan, "both", "Backup plan for important files"),
+    ("industrial_maintenance_plan", industrial_maintenance_plan, "real-life", "Industry: preventive maintenance plan, controls no machine"),
+    ("production_shift_plan", production_shift_plan, "real-life", "Industry: shift production target plan"),
+    ("hospital_shift_handover", hospital_shift_handover, "real-life", "Hospital: shift handover checklist, no patient data"),
+    ("hospital_supply_check", hospital_supply_check, "real-life", "Hospital: supplies below minimum alert"),
+    ("supermarket_stock_plan", supermarket_stock_plan, "real-life", "Supermarket: reorder plan"),
+    ("supermarket_expiry_check", supermarket_expiry_check, "real-life", "Supermarket: expiry alerts"),
+    ("service_order_plan", service_order_plan, "both", "General services: orders by urgency"),
+    ("queue_plan", queue_plan, "both", "Service desk queue wait estimate"),
+    ("redact_sensitive_data", redact_sensitive_data, "internet", "Mask CPF/card/email/token in text (AI-suggested)"),
+    ("check_scam", check_scam, "internet", "Scam signals in a message/link, never opens it (AI-suggested)"),
+    ("subscription_review", subscription_review, "both", "Subscription costs and review candidates (AI-suggested)"),
+    ("research_plan", research_plan, "internet", "Research questions and source criteria (AI-suggested)"),
+    ("compare_texts", compare_texts, "both", "Differences between document versions (AI-suggested)"),
+    ("make_quote", make_quote, "real-life", "Price quote draft for services (AI-suggested)"),
+    ("schedule_conflicts", schedule_conflicts, "both", "Overlapping events finder (AI-suggested)"),
+    ("flashcards", flashcards, "real-life", "Study flashcards from text (AI-suggested)"),
+    ("decision_matrix", decision_matrix, "both", "Weighted decision ranking (AI-suggested)"),
+    ("inventory_plan", inventory_plan, "both", "Inventory reorder/expiry plan (AI-suggested)"),
     ("evaluate_rules", evaluate_rules, "both", "If-this-then-that rules plan"),
     ("workflow_plan", workflow_plan, "both", "Multi-step workflow with filters/branches"),
     ("format_value", format_value, "both", "Clean text, numbers and dates"),
@@ -893,6 +1184,7 @@ def export_manifest() -> dict:
         "purpose": "General-purpose automation for everyone, on the "
                    "internet and in everyday real life.",
         "categories": list(RECIPE_CATEGORIES),
+        "sectors": list(SECTORS),
         "recipes": list_recipes(),
         "permissions": {
             "model": "opt-in switches, all off by default",

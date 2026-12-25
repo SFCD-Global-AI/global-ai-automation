@@ -6,7 +6,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (0.10.0), built in the open. Anyone can add a new
+**Status:** early (0.12.0), built in the open. Anyone can add a new
 automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
@@ -22,7 +22,7 @@ programmers everywhere: new recipes, translations, tests and ideas.
   calls. Outputs are plain data any AI assistant or script can consume.
 - **Zero required dependencies.** Pure Python 3.10+ standard library.
 
-## What's inside (0.10.0)
+## What's inside (0.12.0)
 
 | Helper | What it does |
 |---|---|
@@ -48,6 +48,10 @@ programmers everywhere: new recipes, translations, tests and ideas.
 | `split_expense` / `pomodoro_plan` / `meeting_agenda` / `rename_plan` | Bill split, focus cycles, agendas, batch rename plan |
 | `link_list_plan` / `message_drafts_plan` | Clean link lists; personalized message drafts, never sent (internet) |
 | `plant_watering_plan` / `pet_care_plan` / `document_expiry_plan` | Plants, pets and document-expiry warnings (real life / both) |
+| `industrial_maintenance_plan` / `production_shift_plan` | Industry: maintenance and shift plans (controls no machine) |
+| `hospital_shift_handover` / `hospital_supply_check` | Hospitals: handover checklist and supply alerts (no patient data) |
+| `supermarket_stock_plan` / `supermarket_expiry_check` | Supermarkets: reorder and expiry plans |
+| `service_order_plan` / `queue_plan` | General services: urgency ordering and queue waits |
 | `register_recipe` / `list_recipes` / `run_recipe` | Open registry: anyone adds a general-purpose automation, tagged `internet`, `real-life` or `both` |
 
 ## Add your own automation (open to everyone)

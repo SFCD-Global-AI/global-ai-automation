@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.12.0] - 2026-12-25
+- Recipes suggested by other AIs (ChatGPT, Claude, Gemini, Grok,
+  DeepSeek and Kimi consulted; Qwen/Copilot blocked), implemented from
+  scratch: redact_sensitive_data, check_scam, subscription_review,
+  research_plan, compare_texts, make_quote, schedule_conflicts,
+  flashcards, decision_matrix, inventory_plan.
+
+## [0.11.0] - 2026-12-25
+- Sector recipes for every audience: industry (preventive maintenance,
+  shift production), hospitals (shift handover checklist with no patient
+  data, supply alerts), supermarkets (reorder and expiry plans) and
+  general services (urgency ordering, queue waits). Safety line: plans
+  and checklists only — never controls medical devices or industrial
+  machinery; qualified humans supervise. SECTORS added to the manifest.
+
 ## [0.10.0] - 2026-12-25
 - More everyday recipes for both worlds: `link_list_plan` and
   `message_drafts_plan` (internet, drafts only) and

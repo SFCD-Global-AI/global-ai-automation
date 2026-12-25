@@ -19,6 +19,14 @@ life.
   recipe, category and the permission model as plain data, so an AI
   assistant can offer the right automation at the right moment.
 
+## Sectors
+
+Industry, hospitals, supermarkets, general services, small business,
+home, study and internet — with a hard safety line for critical
+environments: planning, checklists, alerts and drafts only; never
+direct control of medical devices or industrial machinery, never
+patient data, always a qualified human supervising.
+
 ## Quick integration
 
 ```python
