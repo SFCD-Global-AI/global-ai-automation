@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-automation-toolkit — safe everyday automation</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:2rem;margin-bottom:4px} .sub{color:#94a3b8}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:20px;margin:18px 0}
+  label{display:block;margin:10px 0 4px;color:#cbd5e1}
+  input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+  button{margin-top:12px;padding:10px 18px;border:0;border-radius:8px;background:#38bdf8;color:#082f49;font-weight:700;cursor:pointer}
+  pre{white-space:pre-wrap;background:#0b1220;padding:14px;border-radius:8px;min-height:1.2em}
+  .rule{border-left:4px solid #38bdf8;padding-left:12px;color:#bae6fd}
+</style>
+</head>
+<body>
+<main>
+  <h1>ai-automation-toolkit</h1>
+  <p class="sub">Open-source helpers to automate everyday tasks in real life and on the internet.</p>
+  <p class="rule"><strong>Human always in control.</strong> These helpers only plan, draft and check.
+  They never spend money, send messages, delete files or run commands on their own.
+  This demo runs entirely in your browser — nothing you type leaves this page.</p>
+
+  <section class="card">
+    <h2>1. Reminder in plain words</h2>
+    <label for="reminder">Try: “call mom in 2 hours” or “ligar para a Ana em 30 minutos”</label>
+    <input id="reminder" value="call mom in 2 hours">
+    <button id="reminderBtn" type="button">Plan reminder</button>
+    <pre id="reminderOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. Price watch (no buying)</h2>
+    <label for="was">Previous price</label><input id="was" type="number" value="100">
+    <label for="now">Current price</label><input id="now" type="number" value="79.9">
+    <label for="target">Your target price</label><input id="target" type="number" value="85">
+    <button id="priceBtn" type="button">Check price</button>
+    <pre id="priceOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3. Study plan with spaced review</h2>
+    <label for="topics">Topics, separated by commas</label>
+    <input id="topics" value="math, history, english">
+    <label for="days">Days</label><input id="days" type="number" value="7" min="1" max="30">
+    <button id="studyBtn" type="button">Build plan</button>
+    <pre id="studyOut" aria-live="polite"></pre>
+  </section>
+
+  <p class="sub">Free and open source (MIT). Programmers everywhere are welcome to add
+  automations, translations and tests — see the repository README and CONTRIBUTING guide.</p>
+</main>
+<script>
+"use strict";
+const UNITS={minute:1,minutes:1,minuto:1,minutos:1,hour:60,hours:60,hora:60,horas:60,day:1440,days:1440,dia:1440,dias:1440,week:10080,weeks:10080,semana:10080,semanas:10080};
+document.getElementById("reminderBtn").addEventListener("click",()=>{
+  const text=document.getElementById("reminder").value.trim();
+  const m=text.match(/^(.*?)\s+(?:in|em)\s+(\d+)\s+([a-zç]+)\s*$/i);
+  const out=document.getElementById("reminderOut");
+  if(!m||!(m[3].toLowerCase() in UNITS)){out.textContent="Could not parse that yet. Try: call mom in 2 hours";return;}
+  const when=new Date(Date.now()+Number(m[2])*UNITS[m[3].toLowerCase()]*60000);
+  out.textContent="Reminder plan (not sent anywhere):\nWhat: "+m[1]+"\nWhen: "+when.toLocaleString();
+});
+document.getElementById("priceBtn").addEventListener("click",()=>{
+  const was=Number(document.getElementById("was").value),now=Number(document.getElementById("now").value),target=Number(document.getElementById("target").value);
+  const drop=was>0?((was-now)/was*100).toFixed(1):"0.0";
+  document.getElementById("priceOut").textContent=
+    "Price moved from "+was+" to "+now+" ("+drop+"% drop).\n"+
+    (now<=target?"Your target was reached. You decide whether to buy — nothing was bought.":"Target not reached yet. Nothing was bought.");
+});
+document.getElementById("studyBtn").addEventListener("click",()=>{
+  const topics=document.getElementById("topics").value.split(",").map(s=>s.trim()).filter(Boolean);
+  const days=Math.max(1,Math.min(30,Number(document.getElementById("days").value)||7));
+  const lines=[];
+  for(let d=1;d<=days;d++){
+    const topic=topics.length?topics[(d-1)%topics.length]:"review";
+    lines.push("Day "+d+": learn "+topic+" · review after +1, +3 and +7 days");
+  }
+  document.getElementById("studyOut").textContent=lines.join("\n");
+});
+</script>
+</body>
+</html>
