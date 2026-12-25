@@ -6,7 +6,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (0.8.0), built in the open. Anyone can add a new
+**Status:** early (0.10.0), built in the open. Anyone can add a new
 automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
@@ -22,7 +22,7 @@ programmers everywhere: new recipes, translations, tests and ideas.
   calls. Outputs are plain data any AI assistant or script can consume.
 - **Zero required dependencies.** Pure Python 3.10+ standard library.
 
-## What's inside (0.8.0)
+## What's inside (0.10.0)
 
 | Helper | What it does |
 |---|---|
@@ -42,6 +42,12 @@ programmers everywhere: new recipes, translations, tests and ideas.
 | `home_routine` / `grocery_plan` / `bill_reminders` | Home, shopping and bills plans (real life) |
 | `travel_checklist` / `habit_plan` / `budget_plan` | Trip, habit and budget plans (real life) |
 | `web_watch_plan` / `backup_plan` | Polite page watching and backup plans (internet) |
+| `evaluate_rules` / `workflow_plan` | If-this-then-that rules; workflows with filters and branches |
+| `format_value` / `clean_records` / `form_to_rows` | Formatter, data cleaning, forms to spreadsheet rows |
+| `schedule_plan` / `notification_plan` / `smart_home_scene` | Schedules, notifications, smart-home scenes (plans) |
+| `split_expense` / `pomodoro_plan` / `meeting_agenda` / `rename_plan` | Bill split, focus cycles, agendas, batch rename plan |
+| `link_list_plan` / `message_drafts_plan` | Clean link lists; personalized message drafts, never sent (internet) |
+| `plant_watering_plan` / `pet_care_plan` / `document_expiry_plan` | Plants, pets and document-expiry warnings (real life / both) |
 | `register_recipe` / `list_recipes` / `run_recipe` | Open registry: anyone adds a general-purpose automation, tagged `internet`, `real-life` or `both` |
 
 ## Add your own automation (open to everyone)

@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.10.0] - 2026-12-25
+- More everyday recipes for both worlds: `link_list_plan` and
+  `message_drafts_plan` (internet, drafts only) and
+  `plant_watering_plan`, `pet_care_plan`, `document_expiry_plan`
+  (real life / both) — all plans, human in control.
+- Safety hardening of `perform_action`: a purchase/payment with an
+  unknown amount can no longer bypass an owner limit (it asks for
+  confirmation), and a failing handler is recorded as `failed` in the
+  audit log instead of crashing silently. 41 tests.
+
+## [0.9.0] - 2026-12-25
+- Patterns people use most in popular automation tools, implemented
+  from scratch as safe plans: if-this-then-that rules, workflows with
+  filters/branches, formatter, data cleaning, schedules, smart-home
+  scenes, form-to-spreadsheet rows, notification plans, bill splitting,
+  pomodoro, meeting agendas and batch rename plans.
+
 ## [0.8.0] - 2026-12-25
 - Built to be embedded: `export_manifest()` machine-readable manifest
   for AI assistants and companies, plus INTEGRATION.md explaining safe

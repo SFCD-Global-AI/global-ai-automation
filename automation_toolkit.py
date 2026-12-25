@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.8.0"
+__version__ = "0.10.0"
 
 __all__ = [
     "Task",
@@ -48,6 +48,23 @@ __all__ = [
     "backup_plan",
     "ActionPermissions",
     "perform_action",
+    "evaluate_rules",
+    "workflow_plan",
+    "format_value",
+    "clean_records",
+    "schedule_plan",
+    "smart_home_scene",
+    "form_to_rows",
+    "notification_plan",
+    "split_expense",
+    "pomodoro_plan",
+    "meeting_agenda",
+    "rename_plan",
+    "link_list_plan",
+    "message_drafts_plan",
+    "plant_watering_plan",
+    "pet_care_plan",
+    "document_expiry_plan",
     "export_manifest",
     "RECIPE_CATEGORIES",
 ]
@@ -437,6 +454,260 @@ def backup_plan(paths: list[str], copies: int = 2) -> dict:
 
 
 
+
+# --- Patterns inspired by popular automation tools (original code) --------
+# Trigger -> condition/filter -> action, branching workflows, formatters,
+# schedules, data cleaning, smart-home scenes and notifications are the
+# patterns people use most in tools like Zapier, IFTTT, Make, n8n and
+# Home Assistant. Implemented here from scratch as safe plans: automatic
+# actions still go through perform_action and the owner's switches.
+
+def evaluate_rules(event: dict, rules: list[dict]) -> list[dict]:
+    """If-this-then-that: which rules fire for an event?
+
+    Rule: {'name':..., 'when': {'field': value, ...}, 'then': 'action text'}
+    A rule fires when every 'when' field equals the event's value.
+    Returns firing rules as plans; executes nothing.
+    """
+    fired = []
+    for rule in rules:
+        when = rule.get("when", {})
+        if all(event.get(k) == v for k, v in when.items()):
+            fired.append({"rule": rule.get("name", ""),
+                          "action": rule.get("then", ""),
+                          "status": "planned"})
+    return fired
+
+
+def workflow_plan(steps: list[dict]) -> dict:
+    """Validate a multi-step workflow with filters and branches.
+
+    Step: {'name':..., 'type': 'action'|'filter'|'branch', ...}
+    Returns the ordered plan; runs nothing.
+    """
+    allowed = {"action", "filter", "branch"}
+    for step in steps:
+        if step.get("type", "action") not in allowed:
+            raise ValueError(f"step type must be one of {allowed}")
+        if not step.get("name"):
+            raise ValueError("every step needs a name")
+    return {"steps": steps, "count": len(steps),
+            "note": "Filters stop the flow when a condition fails; "
+                    "branches choose a path. Automatic steps need the "
+                    "owner's switches via perform_action."}
+
+
+def format_value(value, kind: str = "text") -> str:
+    """Formatter: clean text, numbers and dates for other apps."""
+    if kind == "text":
+        return " ".join(str(value).split())
+    if kind == "number":
+        return f"{float(value):,.2f}"
+    if kind == "date":
+        from datetime import date as _d
+        return _d.fromisoformat(str(value)).strftime("%d/%m/%Y")
+    if kind == "upper":
+        return str(value).upper()
+    if kind == "lower":
+        return str(value).lower()
+    raise ValueError("kind must be text, number, date, upper or lower")
+
+
+def clean_records(records: list[dict], required: list[str] | None = None) -> dict:
+    """Data cleaning: trim strings, drop exact duplicates, flag missing."""
+    seen, clean, incomplete = set(), [], []
+    for rec in records:
+        row = {k: (v.strip() if isinstance(v, str) else v)
+               for k, v in rec.items()}
+        key = tuple(sorted((k, str(v)) for k, v in row.items()))
+        if key in seen:
+            continue
+        seen.add(key)
+        if required and any(not row.get(f) for f in required):
+            incomplete.append(row)
+        else:
+            clean.append(row)
+    return {"clean": clean, "incomplete": incomplete,
+            "removed_duplicates": len(records) - len(clean) - len(incomplete)}
+
+
+def schedule_plan(task: str, every: str = "day", at: str = "09:00") -> dict:
+    """Plan a recurring schedule (day/week/month). Runs nothing itself."""
+    if every not in ("day", "week", "month"):
+        raise ValueError("every must be day, week or month")
+    hh, _, mm = at.partition(":")
+    if not (hh.isdigit() and mm.isdigit() and 0 <= int(hh) < 24
+            and 0 <= int(mm) < 60):
+        raise ValueError("at must be HH:MM")
+    return {"task": task, "every": every, "at": at,
+            "note": "Hand this plan to your scheduler or AI assistant."}
+
+
+def smart_home_scene(name: str, devices: list[dict]) -> dict:
+    """Plan a smart-home scene. Controls no device by itself.
+
+    Device: {'device': 'living room light', 'set': 'on, warm, 60%'}
+    """
+    return {"scene": name, "devices": devices,
+            "note": "A human or their home hub applies the scene; "
+                    "review before anything switches."}
+
+
+def form_to_rows(submissions: list[dict], fields: list[str]) -> list[list]:
+    """Turn form submissions into spreadsheet rows (header first)."""
+    rows = [list(fields)]
+    for sub in submissions:
+        rows.append([sub.get(f, "") for f in fields])
+    return rows
+
+
+def notification_plan(message: str, channels: list[str],
+                      urgent: bool = False) -> dict:
+    """Plan who gets notified where. Sends nothing (see perform_action)."""
+    return {"message": message, "channels": list(dict.fromkeys(channels)),
+            "urgent": urgent,
+            "note": "Sending needs the owner's allow_sending switch."}
+
+
+def split_expense(total: float, people: list[str]) -> dict:
+    """Split a bill evenly, exact to the cent."""
+    if total < 0 or not people:
+        raise ValueError("total must be >= 0 and people non-empty")
+    cents = round(total * 100)
+    base, extra = divmod(cents, len(people))
+    return {person: (base + (1 if i < extra else 0)) / 100
+            for i, person in enumerate(people)}
+
+
+def pomodoro_plan(cycles: int = 4, focus: int = 25, rest: int = 5) -> list[dict]:
+    """Focus/rest cycles plan."""
+    if cycles <= 0 or focus <= 0 or rest < 0:
+        raise ValueError("cycles and focus must be > 0")
+    plan = []
+    for i in range(cycles):
+        plan.append({"cycle": i + 1, "focus_minutes": focus,
+                     "rest_minutes": rest if i < cycles - 1 else 15})
+    return plan
+
+
+def meeting_agenda(topic: str, items: list[str], minutes: int = 30) -> dict:
+    """Split meeting time across agenda items."""
+    if minutes <= 0 or not items:
+        raise ValueError("minutes must be > 0 and items non-empty")
+    each = round(minutes / len(items), 1)
+    return {"topic": topic, "total_minutes": minutes,
+            "items": [{"item": i, "minutes": each} for i in items]}
+
+
+def rename_plan(paths: list[str], prefix: str = "", start: int = 1) -> list[dict]:
+    """Plan batch file renaming. Renames nothing."""
+    plan = []
+    for i, path in enumerate(paths):
+        p = Path(path)
+        new = f"{prefix}{start + i:03d}{p.suffix}" if prefix else p.name
+        plan.append({"from": path, "to": str(p.with_name(new))})
+    return plan
+
+
+# --- More everyday recipes (internet + real life) ------------------------
+
+def link_list_plan(urls: list[str]) -> dict:
+    """Clean a list of links: trim, drop duplicates and tracking noise.
+
+    Fetches nothing. Returns the tidy list plus what was removed, so a
+    human can review before saving or sharing it anywhere.
+    """
+    from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+    tracking = {"utm_source", "utm_medium", "utm_campaign", "utm_term",
+                "utm_content", "fbclid", "gclid"}
+    clean, removed = [], 0
+    for raw in urls:
+        url = raw.strip()
+        if not url:
+            removed += 1
+            continue
+        parts = urlsplit(url)
+        if parts.scheme in ("http", "https") and parts.netloc:
+            query = urlencode([(k, v) for k, v in parse_qsl(parts.query)
+                               if k not in tracking])
+            url = urlunsplit((parts.scheme, parts.netloc, parts.path,
+                              query, ""))
+        if url in clean:
+            removed += 1
+        else:
+            clean.append(url)
+    return {"links": clean, "removed": removed,
+            "note": "Review before sharing; nothing was fetched."}
+
+
+def message_drafts_plan(template: str, people: list[dict]) -> list[dict]:
+    """Draft one personalized message per person. Sends nothing.
+
+    Template uses {name} placeholders filled from each dict; a missing
+    field is left visible as {field} so the human notices before sending.
+    """
+    drafts = []
+    for person in people:
+        text = template
+        for key, value in person.items():
+            text = text.replace("{" + key + "}", str(value))
+        drafts.append({"to": person.get("name", ""), "draft": text,
+                       "status": "draft_only"})
+    return drafts
+
+
+def plant_watering_plan(plants: list[dict]) -> list[dict]:
+    """Watering routine from each plant's interval in days.
+
+    Plant: {'name': 'fern', 'every_days': 3}. Plan only; a human or a
+    home hub the owner controls does the watering.
+    """
+    plan = []
+    for plant in plants:
+        days = int(plant.get("every_days", 7))
+        if days <= 0:
+            raise ValueError("every_days must be > 0")
+        plan.append({"plant": plant.get("name", ""),
+                     "water_every_days": days,
+                     "reminder": f"Water {plant.get('name', 'plant')} "
+                                 f"every {days} day(s); check the soil first."})
+    return sorted(plan, key=lambda p: p["water_every_days"])
+
+
+def pet_care_plan(pet: str, feedings_per_day: int = 2,
+                  walks_per_day: int = 2) -> dict:
+    """Simple daily pet-care checklist plan. A human does every step."""
+    if feedings_per_day <= 0 or walks_per_day < 0:
+        raise ValueError("feedings_per_day must be > 0, walks_per_day >= 0")
+    return {"pet": pet,
+            "checklist": [f"Feed {pet} ({feedings_per_day}x/day, fresh water)",
+                          f"Walk/play with {pet} ({walks_per_day}x/day)",
+                          "Check litter/bedding and clean if needed"],
+            "note": "Adjust to your vet's guidance; this is a reminder "
+                    "plan, not medical advice."}
+
+
+def document_expiry_plan(documents: list[dict], today=None,
+                         warn_days: int = 30) -> list[dict]:
+    """Flag documents expiring soon (ID, passport, license, warranty).
+
+    Document: {'name': 'passport', 'expires': '2027-01-31'}.
+    Renews nothing; it only sorts and warns so the human can act in time.
+    """
+    from datetime import date as _date
+    today = today or _date.today()
+    plan = []
+    for doc in documents:
+        expires = _date.fromisoformat(str(doc["expires"]))
+        days_left = (expires - today).days
+        plan.append({"name": doc.get("name", ""), "expires": str(expires),
+                     "days_left": days_left,
+                     "status": ("expired" if days_left < 0 else
+                                "renew_soon" if days_left <= warn_days
+                                else "ok")})
+    return sorted(plan, key=lambda d: d["days_left"])
+
+
 # --- Opt-in automatic actions ---------------------------------------------
 # Buying, paying, sending and deleting are OFF by default. The owner of
 # the automation turns each switch on explicitly, can set a maximum
@@ -491,6 +762,13 @@ def perform_action(kind: str, description: str, handler,
 
     if not permissions.allows(kind):
         return record("blocked", f"{kind} is switched off by the owner")
+    if kind in ("purchase", "payment") and amount is None and (
+            permissions.max_amount is not None
+            or permissions.confirm_above is not None):
+        # A limit the owner set must not be bypassed by omitting the amount.
+        return record("needs_confirmation",
+                      "amount unknown while the owner set a limit; "
+                      "confirm the amount first")
     if amount is not None and permissions.max_amount is not None \
             and amount > permissions.max_amount:
         return record("blocked",
@@ -500,7 +778,10 @@ def perform_action(kind: str, description: str, handler,
         return record("needs_confirmation",
                       f"amount {amount} above confirmation threshold "
                       f"{permissions.confirm_above}")
-    result = handler()
+    try:
+        result = handler()
+    except Exception as exc:  # audit the failure, never hide it
+        return record("failed", f"{type(exc).__name__}: {exc}")
     entry = record("executed")
     entry["result"] = result
     return entry
@@ -575,6 +856,23 @@ for _name, _fn, _cat, _desc in [
     ("budget_plan", budget_plan, "real-life", "Monthly budget summary, moves no money"),
     ("web_watch_plan", web_watch_plan, "internet", "Polite page-watching plan"),
     ("backup_plan", backup_plan, "both", "Backup plan for important files"),
+    ("evaluate_rules", evaluate_rules, "both", "If-this-then-that rules plan"),
+    ("workflow_plan", workflow_plan, "both", "Multi-step workflow with filters/branches"),
+    ("format_value", format_value, "both", "Clean text, numbers and dates"),
+    ("clean_records", clean_records, "internet", "Data cleaning and dedupe"),
+    ("schedule_plan", schedule_plan, "both", "Recurring schedule plan"),
+    ("smart_home_scene", smart_home_scene, "real-life", "Smart-home scene plan"),
+    ("form_to_rows", form_to_rows, "internet", "Form submissions to spreadsheet rows"),
+    ("notification_plan", notification_plan, "both", "Notification plan, sends nothing"),
+    ("split_expense", split_expense, "real-life", "Split a bill evenly"),
+    ("pomodoro_plan", pomodoro_plan, "real-life", "Focus/rest cycles"),
+    ("meeting_agenda", meeting_agenda, "real-life", "Meeting agenda with time per item"),
+    ("rename_plan", rename_plan, "both", "Batch file rename plan"),
+    ("link_list_plan", link_list_plan, "internet", "Clean a link list, fetch nothing"),
+    ("message_drafts_plan", message_drafts_plan, "internet", "Personalized message drafts, send nothing"),
+    ("plant_watering_plan", plant_watering_plan, "real-life", "Plant watering routine plan"),
+    ("pet_care_plan", pet_care_plan, "real-life", "Daily pet-care checklist plan"),
+    ("document_expiry_plan", document_expiry_plan, "both", "Warn before documents expire"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)
 del _name, _fn, _cat, _desc
