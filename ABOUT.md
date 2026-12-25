@@ -1,50 +1,29 @@
-# ai-automation-toolkit — everything, in detail
+# SFCD GLOBAL AI AUTOMATION for general-purpose use
 
-Open source (MIT), Python, zero dependencies, no API key, offline core.
-Install: `pip install ai-automation-toolkit`
-Code: https://github.com/SFCD-Global-AI/ai-automation-toolkit
+## One button. Every kind of help. Everyone in control.
 
-## Vision
-One open safety-and-automation layer for every person, every country,
-every AI and every robot — present and future. An add-on to existing
-and future projects, never a lock-in. Open to contributors.
+Imagine pressing one button, answering five quick questions, and having a trustworthy helper for almost everything in life: your home, your work, your studies, your pets, your health routines, your business, your city, your farm, your robots — and the internet. That is what this project is building, in the open, for everyone, without exception.
 
-## Areas
-- **General purpose:** internet + real life, home, shopping, bills,
-  travel, habits, budget, study, work, small business.
-- **Supervised robots:** cleaning homes, laundry, organizing objects,
-  supermarkets, hospitals, factories, general services — working alone
-  inside mapped zones under a named human supervisor.
-- **Dangerous work:** electrical utilities and hazardous jobs where
-  robots inspect and report, qualified humans execute.
-- **Engineering & construction:** estimates, materials, schedules,
-  site safety, construction robots (bricklaying, inspection drones,
-  earthworks, painting) with human supervision and licensed engineers.
-- **Security:** bank safety, anti-scam/phishing, passwords, backups,
-  incident response, post-quantum readiness (NIST ML-KEM/ML-DSA).
-- **For AIs, present and future:** capability cards, delegation
-  mandates, handoffs, disagreement records, prompt-injection guard,
-  budgets, evals, human override, conformance levels.
-- **Every country:** languages, RTL, currencies, date formats,
-  emergency numbers, unit conversion, time zones, local law checklists,
-  offline/low-end devices, voice accessibility.
-- **More:** health routines, education, agriculture, community energy,
-  urban accessibility, family archives with consent, disaster alerts.
-- **Fiction lessons:** ethics charter, consent and memory, companion
-  limits, identity transparency — original, no copied characters/text.
+SFCD GLOBAL AI AUTOMATION for general-purpose use is an open-source safety and automation layer: hundreds of small, tested building blocks called recipes that plan, check, remind, alert and supervise — while the human being always stays in command.
 
-## Safety and control
-- The person is always in control. Purchases, payments, sending and
-  deleting exist only as separate switches, off by default, with
-  limits, confirmation and audit.
-- Never controls medical devices, industrial machinery, robot motors
-  or energized networks. Certified safety layers and qualified humans
-  execute; the toolkit plans, checks, alerts and drafts.
-- No patient data. No weapons. Your data belongs to you.
+## Why this exists
 
-## We want your ideas
-What automation is missing? What would you automate in your home,
-work, city or country? Open an issue or comment where you found this —
-the best ideas enter the project with credit. Testers, translators and
-contributors welcome (issues #1 languages, #2 recipe ideas,
-#3 Windows/macOS testing).
+Automation is arriving everywhere: robot vacuums, delivery drones, autonomous buses, humanoid assistants, AI agents that read, write, buy and send. The missing piece is not power — it is trust. Who decides the limits? Who stops the machine when something looks wrong? Who protects a child, an elderly person, a person with a disability, a pet, a neighbor?
+
+This project answers with a simple philosophy: Automate what is useful. Verify what is uncertain. Stop what is unsafe. Keep humans in control.
+
+## What it already covers
+
+Home and daily life, pets with automatic food and water, health routines with the right medicine at the right time, people with every kind of disability with dignity and autonomy, farms with drones robots and humanoids, industry, hospitals, supermarkets, education, autonomous buses with a control center, fleets, public safety that protects and never attacks, internet and AI safety, and curiosity about the world and universe with evidence.
+
+## How it works
+
+Install: pip install ai-automation-toolkit. Start: automation-toolkit start. Answer five quick questions. Assign each device its service and supervise everything from one panel with pause, stop and off buttons. By default everything dangerous is off.
+
+## Built to be trusted
+
+Zero dependencies, pure Python 3.10+, no API key, offline core, hundreds of recipes and tests, open governance, permanent exclusions of weapons war and mass destruction, and an anonymous builder. The project speaks for itself and belongs to everyone who improves it.
+
+## The invitation
+
+Try the demo, install the package, open an issue with your idea, or add the recipe your community needs. Help us build the automation layer the whole world can trust.
