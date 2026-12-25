@@ -2,6 +2,11 @@ import unittest
 from datetime import datetime
 
 from automation_toolkit import (
+    evaluate_rules, workflow_plan, format_value, clean_records,
+    schedule_plan, smart_home_scene, form_to_rows, notification_plan,
+    split_expense, pomodoro_plan, meeting_agenda, rename_plan,
+    link_list_plan, message_drafts_plan, plant_watering_plan,
+    pet_care_plan, document_expiry_plan,
     export_manifest, ActionPermissions, perform_action,
     list_recipes, register_recipe, run_recipe, home_routine, grocery_plan,
     bill_reminders, travel_checklist, habit_plan, budget_plan,
@@ -290,3 +295,83 @@ class ManifestTests(unittest.TestCase):
         self.assertTrue(m["recipes"])
         self.assertIn("purchase", m["permissions"]["actions"])
         self.assertFalse(m["integration"]["network_calls_in_core"])
+
+
+class PopularPatternTests(unittest.TestCase):
+    def test_if_this_then_that(self):
+        fired = evaluate_rules({"temp": "cold"},
+                               [{"name": "heat", "when": {"temp": "cold"},
+                                 "then": "turn heater on"},
+                                {"name": "cool", "when": {"temp": "hot"},
+                                 "then": "turn fan on"}])
+        self.assertEqual([f["rule"] for f in fired], ["heat"])
+
+    def test_workflow_formatter_cleaning(self):
+        self.assertEqual(workflow_plan([{"name": "a", "type": "filter"}])["count"], 1)
+        self.assertEqual(format_value("  hi   there "), "hi there")
+        self.assertEqual(format_value(1234.5, "number"), "1,234.50")
+        out = clean_records([{"n": " Ana "}, {"n": "Ana"}, {"n": ""}],
+                            required=["n"])
+        self.assertEqual(len(out["clean"]), 1)
+        self.assertEqual(len(out["incomplete"]), 1)
+
+    def test_schedule_scene_forms_notifications(self):
+        self.assertEqual(schedule_plan("backup", "week", "08:30")["every"], "week")
+        self.assertEqual(smart_home_scene("movie", [{"device": "tv", "set": "on"}])["scene"], "movie")
+        self.assertEqual(form_to_rows([{"a": 1}], ["a", "b"]), [["a", "b"], [1, ""]])
+        self.assertEqual(notification_plan("hi", ["email", "email"])["channels"], ["email"])
+
+    def test_money_focus_meeting_rename(self):
+        self.assertEqual(sum(split_expense(10, ["a", "b", "c"]).values()), 10)
+        self.assertEqual(pomodoro_plan(2)[-1]["rest_minutes"], 15)
+        self.assertEqual(meeting_agenda("sync", ["x", "y"], 30)["items"][0]["minutes"], 15)
+        self.assertTrue(rename_plan(["photo.jpg"], "trip-")[0]["to"].endswith("trip-001.jpg"))
+
+
+class EverydayRecipeTests(unittest.TestCase):
+    def test_link_list_dedupes_and_strips_tracking(self):
+        out = link_list_plan([
+            "https://example.com/a?utm_source=x&id=1",
+            "https://example.com/a?id=1", "  ", "https://example.com/b"])
+        self.assertEqual(out["links"], ["https://example.com/a?id=1",
+                                        "https://example.com/b"])
+        self.assertEqual(out["removed"], 2)
+
+    def test_message_drafts_never_send(self):
+        drafts = message_drafts_plan("Hi {name}, your {item} is ready",
+                                     [{"name": "Ana", "item": "order"},
+                                      {"name": "Bob"}])
+        self.assertEqual(drafts[0]["draft"], "Hi Ana, your order is ready")
+        self.assertIn("{item}", drafts[1]["draft"])  # missing field stays visible
+        self.assertTrue(all(d["status"] == "draft_only" for d in drafts))
+
+    def test_plants_pets_documents(self):
+        from datetime import date
+        plan = plant_watering_plan([{"name": "fern", "every_days": 3},
+                                    {"name": "cactus", "every_days": 14}])
+        self.assertEqual(plan[0]["plant"], "fern")
+        self.assertIn("Feed Rex", pet_care_plan("Rex")["checklist"][0])
+        docs = document_expiry_plan(
+            [{"name": "passport", "expires": "2027-06-01"},
+             {"name": "license", "expires": "2026-12-20"}],
+            today=date(2026, 12, 25))
+        self.assertEqual(docs[0]["status"], "expired")
+        self.assertEqual(docs[1]["status"], "ok")
+
+
+class ActionSafetyTests(unittest.TestCase):
+    def test_unknown_amount_cannot_bypass_owner_limit(self):
+        perms = ActionPermissions(allow_purchases=True, max_amount=50)
+        calls = []
+        out = perform_action("purchase", "mystery", lambda: calls.append(1),
+                             perms)  # no amount given
+        self.assertEqual(out["status"], "needs_confirmation")
+        self.assertEqual(calls, [])
+
+    def test_handler_failure_is_audited_not_hidden(self):
+        perms = ActionPermissions(allow_sending=True)
+        def boom():
+            raise RuntimeError("network down")
+        out = perform_action("send", "hello", boom, perms)
+        self.assertEqual(out["status"], "failed")
+        self.assertEqual(perms.audit_log[-1]["status"], "failed")
