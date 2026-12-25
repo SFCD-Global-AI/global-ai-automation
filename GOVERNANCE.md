@@ -39,3 +39,15 @@ Open to everyone with good intent — and defended against bad faith.
 Report privately via SECURITY.md. Maintainers can revert, revoke
 recipes, block accounts and publish an advisory. The project stays
 open — bad-faith actors lose access, good contributors keep it.
+
+## Use policy (San, 2026-12-25)
+
+AI-Powered Automation for General Use is for everything legitimate:
+home, work, study, business, health routines, industry, hospitals
+(planning/supervision), supermarkets, services, robots with human
+supervision, internet tasks, accessibility, caregivers, communities.
+
+Never for harm: weapons, attacks, fraud/scams, theft, harassment,
+surveillance of people without consent, bypassing security, illegal
+activity, or anything designed to hurt people. Dangerous requests are
+refused by design (see `use_policy_check`), not by discretion.

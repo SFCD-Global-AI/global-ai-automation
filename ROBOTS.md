@@ -49,3 +49,12 @@ demolition robots work automatically inside mapped zones under a named
 supervisor; licensed engineers approve structural/demolition work,
 licensed pilots fly drones, and quality is inspected by humans before
 the next phase. One command stops the whole fleet.
+
+## Humanoids
+
+Catalog: home assistant, elderly companion, hospital support,
+factory worker, supermarket helper, construction assistant,
+dangerous work, education. Each category carries a risk level and
+required human supervision (`humanoid_catalog`,
+`humanoid_task_plan`, `humanoid_safety_check`). Humanoids always
+identify as robots, never pretend to be human.

@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.38.0"
+__version__ = "0.43.0"
 
 __all__ = [
     "Task",
@@ -249,6 +249,21 @@ __all__ = [
     "sandbox_mode_plan",
     "export_report_plan",
     "calendar_integration_plan",
+    "caregiver_support_plan",
+    "undo_plan",
+    "consequence_simulation",
+    "rule_conflict_check",
+    "risk_level_gate",
+    "use_policy_check",
+    "ai_assist_plan",
+    "humanoid_catalog",
+    "humanoid_task_plan",
+    "humanoid_safety_check",
+    "evidence_gate",
+    "impact_graph",
+    "reality_reconciliation",
+    "autonomy_policy",
+    "escalation_check",
     "export_manifest",
     "RECIPE_CATEGORIES",
     "recipe_contract_check",
@@ -3309,6 +3324,297 @@ def calendar_integration_plan(provider: str) -> dict:
                     "beyond the need"}
 
 
+
+# --- Meta AI suggestions (2026-12-25, via San) ---------------------------
+
+def caregiver_support_plan(caregiver: str, person: str) -> dict:
+    """Support for caregivers: shifts, medicine schedule, symptom log,
+    caregiver exhaustion alerts. Never diagnosis."""
+    return {"caregiver": caregiver, "person": person,
+            "supports": ["shift handover notes", "medicine reminders",
+                         "symptom diary for professionals",
+                         "caregiver rest/exhaustion alerts"],
+            "rule": "caregiver wellbeing is part of the plan; "
+                    "professionals decide treatment"}
+
+
+def undo_plan(action: str, undo: str | None) -> dict:
+    """Every action needs a planned undo before executing."""
+    return {"action": action, "undo": undo,
+            "reversible": undo is not None,
+            "rule": "if it cannot be undone, warn BEFORE, not after; "
+                    "irreversible needs explicit confirmation"}
+
+
+def consequence_simulation(action: str, days: int,
+                           daily_cost: float = 0) -> dict:
+    """Simulate consequences: cost, wear, who is affected."""
+    return {"action": action, "days": days,
+            "estimated_cost": round(days * daily_cost, 2),
+            "questions": ["what can break?", "who is affected?",
+                          "what if it runs while nobody watches?"],
+            "rule": "simulate first, run in shadow mode, then enable"}
+
+
+def rule_conflict_check(rules: list[dict]) -> dict:
+    """Meta-automation: rules that never fire, fire too much, conflict.
+    Rule: {'name','trigger','fires_per_day'}"""
+    never = [r["name"] for r in rules if r.get("fires_per_day", 0) == 0]
+    noisy = [r["name"] for r in rules if r.get("fires_per_day", 0) > 50]
+    triggers = {}
+    conflicts = []
+    for r in rules:
+        if r["trigger"] in triggers:
+            conflicts.append((triggers[r["trigger"]], r["name"]))
+        triggers[r["trigger"]] = r["name"]
+    return {"never_fires": never, "fires_too_much": noisy,
+            "conflicts": conflicts,
+            "rule": "owner reviews rule health regularly"}
+
+
+def risk_level_gate(level: str) -> dict:
+    """Mandatory risk levels for physical automation."""
+    if level not in ("LOW", "MEDIUM", "HIGH", "CRITICAL"):
+        raise ValueError("level must be LOW/MEDIUM/HIGH/CRITICAL")
+    requirements = {
+        "LOW": ["audit log"],
+        "MEDIUM": ["audit log", "human confirmation", "safe stop"],
+        "HIGH": ["physical e-stop", "presence sensing",
+                 "force/speed limits", "named supervisor", "audit log"],
+        "CRITICAL": ["qualified professionals only",
+                     "certified safety layer",
+                     "toolkit plans/alerts, never executes"],
+    }
+    return {"level": level, "requirements": requirements[level],
+            "rule": "the toolkit does not certify medical or "
+                    "industrial safety"}
+
+
+
+# --- General use with AI, never for harm (San, 2026-12-25) --------------
+
+_FORBIDDEN_USES = (
+    "weapon", "arma", "bomb", "explosive", "attack", "ataque",
+    "hack into", "invadir", "steal", "roubar", "fraud", "fraude",
+    "scam", "golpe", "phishing", "harass", "assédio", "stalk",
+    "spy on", "espionar", "bypass security", "burlar segurança",
+    "malware", "ransomware", "illegal", "ilegal",
+)
+
+
+def use_policy_check(request: str) -> dict:
+    """AI-Powered Automation for General Use: for everything
+    legitimate, never for harm. Refuses dangerous/malicious use."""
+    text = request.lower()
+    hits = [w for w in _FORBIDDEN_USES if w in text]
+    if hits:
+        return {"allowed": False, "matched": hits,
+                "reason": "dangerous or harmful use is refused by "
+                          "design; this toolkit helps people, it "
+                          "never harms them"}
+    return {"allowed": True, "matched": [],
+            "scope": "home, work, study, business, health routines, "
+                     "industry, hospitals (planning), supermarkets, "
+                     "services, supervised robots, internet, "
+                     "accessibility, caregivers, communities",
+            "rule": "person in control; automatic actions opt-in"}
+
+
+def ai_assist_plan(task: str, ai: str = "any") -> dict:
+    """Use AI for any legitimate task, safely: AI proposes,
+    verified infrastructure decides and executes."""
+    policy = use_policy_check(task)
+    if not policy["allowed"]:
+        return {"task": task, "ai": ai, **policy}
+    return {"task": task, "ai": ai, "allowed": True,
+            "flow": ["AI proposes a plan",
+                     "policy + risk check",
+                     "dry-run simulation with undo plan",
+                     "human approval for important actions",
+                     "deterministic execution",
+                     "audit log + report"],
+            "rule": "works with current and future AIs; the model "
+                    "never holds permission by itself"}
+
+
+
+# --- Humanoid robots in the catalog (San, 2026-12-25) -------------------
+
+def humanoid_catalog() -> dict:
+    """Humanoid robot categories the toolkit can plan/supervise.
+    The toolkit never drives motors: the manufacturer's certified
+    safety layer moves the robot; we plan, check and alert."""
+    return {"categories": [
+        {"type": "home assistant", "tasks": ["tidy", "laundry",
+         "reminders", "carry light objects"],
+         "risk": "MEDIUM", "supervision": "owner at home"},
+        {"type": "elderly companion", "tasks": ["company",
+         "medicine reminders", "fall alert", "call family"],
+         "risk": "HIGH", "supervision": "caregiver + family"},
+        {"type": "hospital support", "tasks": ["deliver supplies",
+         "guide visitors", "cleaning support"],
+         "risk": "HIGH", "supervision": "qualified staff; "
+         "no patient data, no clinical decisions"},
+        {"type": "factory worker", "tasks": ["assembly support",
+         "inspection", "material handling"],
+         "risk": "HIGH", "supervision": "safety officer; fenced zones"},
+        {"type": "supermarket helper", "tasks": ["shelf check",
+         "guide customers", "restock support"],
+         "risk": "MEDIUM", "supervision": "store staff"},
+        {"type": "construction assistant", "tasks": ["carry",
+         "measure", "inspect", "tool delivery"],
+         "risk": "HIGH", "supervision": "site engineer"},
+        {"type": "dangerous work", "tasks": ["inspect energized areas",
+         "confined spaces", "disaster zones"],
+         "risk": "CRITICAL", "supervision": "qualified professionals; "
+         "robot is expendable, people are not"},
+        {"type": "education", "tasks": ["tutoring support",
+         "language practice", "accessibility"],
+         "risk": "LOW", "supervision": "teacher/parent"},
+    ],
+    "rule": "humanoids always identify as robots, never pretend to "
+            "be human; force/speed limits, presence sensing and a "
+            "physical e-stop are mandatory above LOW risk"}
+
+
+def humanoid_task_plan(category: str, task: str,
+                       supervisor: str) -> dict:
+    """Plan a humanoid task with a named human supervisor."""
+    catalog = {c["type"]: c for c in humanoid_catalog()["categories"]}
+    if category not in catalog:
+        raise ValueError(f"unknown category: {category}")
+    if not supervisor.strip():
+        raise ValueError("a named human supervisor is required")
+    entry = catalog[category]
+    return {"category": category, "task": task,
+            "supervisor": supervisor, "risk": entry["risk"],
+            "supervision": entry["supervision"],
+            "flow": ["plan", "risk check", "dry-run",
+                     "supervisor approval", "execute via certified "
+                     "safety layer", "report + audit"],
+            "rule": "toolkit plans and supervises; it never drives "
+                    "motors directly"}
+
+
+def humanoid_safety_check(presence_sensing: bool, e_stop: bool,
+                          force_limit: bool,
+                          identifies_as_robot: bool) -> dict:
+    """Minimum safety checklist before a humanoid works near people."""
+    checks = {"presence_sensing": presence_sensing,
+              "physical_e_stop": e_stop,
+              "force_speed_limits": force_limit,
+              "identifies_as_robot": identifies_as_robot}
+    return {"checks": checks, "ready": all(checks.values()),
+            "rule": "not ready means it does not work near people"}
+
+
+
+# --- ChatGPT audit round (2026-12-25): top-3 prototypes ------------------
+# Philosophy: "Automate what is useful. Verify what is uncertain.
+# Stop what is unsafe. Keep humans in control."
+
+def evidence_gate(evidence: list[dict], min_sources: int = 2) -> dict:
+    """Contradictory or stale evidence suspends the decision.
+    Evidence: {'source','value','age_seconds'}"""
+    fresh = [e for e in evidence if e.get("age_seconds", 0) <= 3600]
+    sources = {e["source"] for e in fresh}
+    values = {str(e["value"]) for e in fresh}
+    if len(values) > 1:
+        return {"decision": "suspended", "reason": "contradiction",
+                "values": sorted(values),
+                "rule": "never decide on conflicting evidence"}
+    if len(sources) < min_sources:
+        return {"decision": "suspended", "reason": "not enough "
+                "independent fresh sources",
+                "sources": sorted(sources)}
+    return {"decision": "ready_for_human", "value": next(iter(values)),
+            "sources": sorted(sources),
+            "rule": "evidence gate never authorizes by itself"}
+
+
+def impact_graph(dependencies: dict, changed: str) -> dict:
+    """Map indirect consequences: what else is affected downstream."""
+    affected, frontier, distance = {}, [changed], 0
+    seen = {changed}
+    while frontier:
+        distance += 1
+        nxt = []
+        for node in frontier:
+            for dep in dependencies.get(node, []):
+                if dep not in seen:
+                    seen.add(dep)
+                    affected[dep] = distance
+                    nxt.append(dep)
+        frontier = nxt
+    return {"changed": changed, "affected": affected,
+            "rule": "review 2nd/3rd order effects before approving"}
+
+
+def reality_reconciliation(expected: dict, observed: dict) -> dict:
+    """Digital vs physical: compare expected and observed inventory.
+    Missing observation is not zero. Never auto-corrects."""
+    diffs = {}
+    for item, exp in expected.items():
+        if item not in observed:
+            diffs[item] = {"expected": exp, "observed": None,
+                           "status": "not_observed"}
+        elif observed[item] != exp:
+            diffs[item] = {"expected": exp,
+                           "observed": observed[item],
+                           "status": "mismatch"}
+    return {"differences": diffs, "match": not diffs,
+            "rule": "escalate to supervisor; never command a robot "
+                    "to fix it automatically"}
+
+
+
+# --- Minimal human intervention (San, 2026-12-25) ------------------------
+
+def autonomy_policy() -> dict:
+    """Least human intervention possible: humans only on errors,
+    problems, contradictions, risk or irreversible actions."""
+    return {
+        "runs_by_itself": [
+            "safe, reversible actions inside owner-approved limits",
+            "planning, checking, reporting, organizing",
+            "retry with backoff on transient errors",
+            "routine schedules the owner approved once",
+        ],
+        "human_steps_in_only_on": [
+            "error that retries cannot fix",
+            "contradictory or stale evidence",
+            "limit reached (money, actions, time)",
+            "unknown outcome needing reconciliation",
+            "high/critical risk",
+            "irreversible action",
+            "anything outside the approved boundaries",
+        ],
+        "rule": "owner sets boundaries once; system works inside "
+                "them, audits everything and escalates exceptions "
+                "with a clear summary and options",
+    }
+
+
+def escalation_check(status: str, reversible: bool = True,
+                     within_limits: bool = True,
+                     risk: str = "LOW") -> dict:
+    """Decide: handle automatically or escalate to the human."""
+    problems = []
+    if status in ("error", "conflict", "stale", "unknown_outcome"):
+        problems.append(status)
+    if not reversible:
+        problems.append("irreversible")
+    if not within_limits:
+        problems.append("limit_reached")
+    if risk in ("HIGH", "CRITICAL"):
+        problems.append("high_risk")
+    if problems:
+        return {"escalate": True, "reasons": problems,
+                "message": "human needed: " + ", ".join(problems)}
+    return {"escalate": False, "reasons": [],
+            "message": "handled automatically, audit logged"}
+
+
 # --- Opt-in automatic actions ---------------------------------------------
 # Buying, paying, sending and deleting are OFF by default. The owner of
 # the automation turns each switch on explicitly, can set a maximum
@@ -3502,6 +3808,143 @@ def circuit_breaker(failures: int, limit: int = 3) -> dict:
     return {"open": failures >= limit, "failures": failures, "limit": limit,
             "action": "stop and call supervisor" if failures >= limit
                       else "continue"}
+
+
+
+# --- Trust core depth (0.43.0) -------------------------------------------
+# Companies and other AIs adopt a toolkit when a plan can be previewed,
+# an approval cannot be stretched to another action, and site limits
+# are respected by construction. All plan/check only.
+
+def plan_diff(before: dict, after: dict,
+              irreversible_keys=()) -> dict:
+    """Dry-run diff: what would change, before anything changes.
+
+    Removals and changes to irreversible keys always need a human;
+    a purely additive/reversible diff may run inside owner limits.
+    """
+    if not isinstance(before, dict) or not isinstance(after, dict):
+        raise ValueError("before and after must be dicts")
+    irreversible = set(irreversible_keys or ())
+    added = {k: after[k] for k in after if k not in before}
+    removed = {k: before[k] for k in before if k not in after}
+    changed = {k: {"from": before[k], "to": after[k]}
+               for k in before if k in after and before[k] != after[k]}
+    touched_irreversible = sorted(
+        k for k in set(added) | set(removed) | set(changed)
+        if k in irreversible)
+    needs_human = bool(removed or touched_irreversible)
+    return {"added": added, "removed": removed, "changed": changed,
+            "touched_irreversible": touched_irreversible,
+            "needs_human": needs_human,
+            "safe_to_auto_apply": not needs_human,
+            "rule": "preview first; removals/irreversible = human decides"}
+
+
+def approval_scope_check(approval: dict, action: dict,
+                         now: float) -> dict:
+    """An approval is valid only for its exact scope, amount and expiry.
+
+    Fails closed: missing approver, expired, already used, different
+    kind/target, or amount above the approved maximum all reject.
+    """
+    reasons = []
+    if not approval.get("approved_by"):
+        reasons.append("no named approver")
+    if approval.get("used"):
+        reasons.append("approval already used")
+    expires = approval.get("expires_at")
+    if expires is None or expires <= now:
+        reasons.append("approval expired or has no expiry")
+    if approval.get("kind") != action.get("kind"):
+        reasons.append("kind differs from approved scope")
+    if approval.get("target") is not None and \
+            approval.get("target") != action.get("target"):
+        reasons.append("target differs from approved scope")
+    max_amount = approval.get("max_amount")
+    amount = action.get("amount")
+    if max_amount is not None and (amount is None or amount > max_amount):
+        reasons.append("amount missing or above approved maximum")
+    return {"valid": not reasons, "reasons": reasons,
+            "rule": "approval binds to exact scope/amount/expiry; "
+                    "anything else needs a fresh human approval"}
+
+
+def rate_limit_plan(requests: int, per_minute: float,
+                    burst: int = 1) -> dict:
+    """Polite schedule that respects a site/service rate limit.
+
+    Returns start offsets in seconds; never plans faster than allowed.
+    """
+    import math as _math
+    if isinstance(requests, bool) or not isinstance(requests, int) \
+            or requests < 0:
+        raise ValueError("requests must be an int >= 0")
+    if not _math.isfinite(float(per_minute)) or per_minute <= 0:
+        raise ValueError("per_minute must be finite and > 0")
+    if isinstance(burst, bool) or not isinstance(burst, int) or burst < 1:
+        raise ValueError("burst must be an int >= 1")
+    interval = 60.0 / float(per_minute)
+    offsets = [0.0 if i < burst else round((i - burst + 1) * interval, 3)
+               for i in range(requests)]
+    return {"offsets_seconds": offsets, "interval_seconds": interval,
+            "total_seconds": offsets[-1] if offsets else 0.0,
+            "rule": "respect terms and limits; slow down, never hammer"}
+
+
+def hotel_housekeeping_order(rooms: list[dict],
+                            supervisor: str | None = None) -> dict:
+    """Hospitality: cleaning order + supplies. Plan only.
+
+    Checkout rooms first, then stay-overs by priority. A room flagged
+    do-not-disturb is never entered; it is reported to the supervisor.
+    """
+    if not supervisor:
+        return {"ready": False,
+                "reason": "named human supervisor required", "order": []}
+    order_rank = {"checkout": 0, "stayover": 1, "vacant": 2}
+    todo, skipped = [], []
+    for room in rooms:
+        if room.get("do_not_disturb"):
+            skipped.append(room.get("room"))
+        else:
+            todo.append(room)
+    todo.sort(key=lambda r: (order_rank.get(r.get("status"), 3),
+                             -int(r.get("priority", 0))))
+    return {"ready": True, "supervisor": supervisor,
+            "order": [r.get("room") for r in todo],
+            "do_not_disturb_skipped": skipped,
+            "supplies_estimate": {"towel_sets": len(todo),
+                                  "sheet_sets": sum(
+                                      1 for r in todo
+                                      if r.get("status") == "checkout")},
+            "rule": "plan only; never enter a do-not-disturb room"}
+
+
+def robot_route_conflict_check(routes: dict,
+                               supervisor: str | None = None) -> dict:
+    """Supervised robots: flag two robots planned in one zone/time slot.
+
+    routes: {robot_id: [{"zone": ..., "slot": ...}, ...]}. Planning
+    only — the certified safety layer still owns all movement.
+    """
+    if not supervisor:
+        return {"ready": False,
+                "reason": "named human supervisor required",
+                "conflicts": []}
+    seen, conflicts = {}, []
+    for robot, legs in routes.items():
+        for leg in legs:
+            key = (leg.get("zone"), leg.get("slot"))
+            if key in seen and seen[key] != robot:
+                conflicts.append({"zone": key[0], "slot": key[1],
+                                  "robots": sorted([seen[key], robot])})
+            else:
+                seen[key] = robot
+    return {"ready": not conflicts, "supervisor": supervisor,
+            "conflicts": conflicts,
+            "rule": "resolve conflicts with the supervisor before any "
+                    "robot moves; toolkit never drives motors"}
 
 
 # --- Open recipe registry -------------------------------------------------
@@ -4013,6 +4456,21 @@ for _name, _fn, _cat, _desc in [
     ("sandbox_mode_plan", sandbox_mode_plan, "internet", "Sandbox mode"),
     ("export_report_plan", export_report_plan, "internet", "Open export formats"),
     ("calendar_integration_plan", calendar_integration_plan, "internet", "Calendar integration"),
+    ("caregiver_support_plan", caregiver_support_plan, "real-life", "Caregiver support"),
+    ("undo_plan", undo_plan, "both", "Planned undo"),
+    ("consequence_simulation", consequence_simulation, "both", "Consequence simulation"),
+    ("rule_conflict_check", rule_conflict_check, "internet", "Rule conflict check"),
+    ("risk_level_gate", risk_level_gate, "real-life", "Risk level gate"),
+    ("use_policy_check", use_policy_check, "both", "General use, never harm"),
+    ("ai_assist_plan", ai_assist_plan, "both", "AI assist for any legit task"),
+    ("humanoid_catalog", humanoid_catalog, "real-life", "Humanoid robot catalog"),
+    ("humanoid_task_plan", humanoid_task_plan, "real-life", "Humanoid task plan"),
+    ("humanoid_safety_check", humanoid_safety_check, "real-life", "Humanoid safety check"),
+    ("evidence_gate", evidence_gate, "both", "Evidence gate"),
+    ("impact_graph", impact_graph, "both", "Impact graph"),
+    ("reality_reconciliation", reality_reconciliation, "both", "Reality reconciliation"),
+    ("autonomy_policy", autonomy_policy, "both", "Minimal human intervention"),
+    ("escalation_check", escalation_check, "both", "Escalate only on problems"),
     ("emergency_kit_checklist", emergency_kit_checklist, "real-life", "Emergency kit quantities and checklist"),
     ("water_intake_plan", water_intake_plan, "real-life", "Hydration estimate"),
     ("sleep_task_schedule_plan", sleep_task_schedule_plan, "real-life", "Bedtime from wake time"),
@@ -4062,6 +4520,11 @@ for _name, _fn, _cat, _desc in [
     ("logistics_fuel_plan", logistics_fuel_plan, "real-life", "Logistics: fuel quantity/cost estimate"),
     ("recipe_preview", recipe_preview, "internet", "Preview a recipe without running it"),
     ("recipe_contract_check", recipe_contract_check, "internet", "Registry invariant/contract check"),
+    ("plan_diff", plan_diff, "both", "Dry-run diff before applying a plan"),
+    ("approval_scope_check", approval_scope_check, "both", "Approval binds to exact scope/amount/expiry"),
+    ("rate_limit_plan", rate_limit_plan, "internet", "Polite schedule respecting site rate limits"),
+    ("hotel_housekeeping_order", hotel_housekeeping_order, "real-life", "Hospitality: housekeeping order, do-not-disturb respected"),
+    ("robot_route_conflict_check", robot_route_conflict_check, "real-life", "Robots: zone/time route conflicts, supervisor required"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)
 del _name, _fn, _cat, _desc

@@ -1,4 +1,6 @@
-# ai-automation-toolkit
+# AI-Powered Automation for General Use
+
+### ai-automation-toolkit — the open safety layer for automation
 
 A **general-purpose automation toolkit for everyone**: open-source tools
 to automate whatever needs automating — on the internet (messages,
@@ -6,7 +8,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (0.38.0), built in the open. Anyone can add a new
+**Status:** early (0.43.0), built in the open. Anyone can add a new
 automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
@@ -26,7 +28,7 @@ Big and ambitious: one open safety-and-automation layer for every person, every 
   calls. Outputs are plain data any AI assistant or script can consume.
 - **Zero required dependencies.** Pure Python 3.10+ standard library.
 
-## What's inside (0.38.0)
+## What's inside (0.43.0)
 
 | Helper | What it does |
 |---|---|
@@ -60,6 +62,8 @@ Big and ambitious: one open safety-and-automation layer for every person, every 
 | `energy_saving_plan` / `waste_sorting_plan` | Energy-use estimate; recyclable/compost/trash sorting |
 | `event_plan` / `job_application_plan` | Event quantities/budget; skill match, draft only |
 | `delivery_route_plan` / `classroom_plan` | Delivery stops ordered; lesson plan skeleton |
+| `plan_diff` / `approval_scope_check` / `rate_limit_plan` | Dry-run diff, approval bound to exact scope/expiry, polite rate limits |
+| `hotel_housekeeping_order` / `robot_route_conflict_check` | Hospitality order (do-not-disturb respected); robot zone/time conflicts |
 | `register_recipe` / `list_recipes` / `run_recipe` | Open registry: anyone adds a general-purpose automation, tagged `internet`, `real-life` or `both` |
 
 ## Add your own automation (open to everyone)

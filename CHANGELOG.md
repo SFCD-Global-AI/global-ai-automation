@@ -1,5 +1,47 @@
 # Changelog
 
+## [0.43.0] - 2026-12-25
+- Trust core depth: plan_diff (dry-run preview; removals/irreversible
+  need a human), approval_scope_check (approval binds to exact
+  kind/target/amount/expiry, fails closed) and rate_limit_plan
+  (polite schedule respecting site limits).
+- Sector depth: hotel_housekeeping_order (checkout first,
+  do-not-disturb never entered, named supervisor) and
+  robot_route_conflict_check (zone/time conflicts flagged before any
+  robot moves; toolkit never drives motors).
+
+## [0.42.0] - 2026-12-25
+- Minimal human intervention: safe, reversible work inside
+  owner-approved limits runs by itself; humans step in only on
+  errors, problems, contradictions, limits, unknown outcomes,
+  high risk or irreversible actions (autonomy_policy,
+  escalation_check, CORE.md).
+
+## [0.41.0] - 2026-12-25
+- ChatGPT audit round: evidence gate (contradiction suspends),
+  impact graph (indirect consequences) and reality reconciliation
+  (digital vs physical, never auto-corrects). Philosophy: automate
+  what is useful, verify what is uncertain, stop what is unsafe,
+  keep humans in control.
+
+## [0.40.0] - 2026-12-25
+- Humanoid robots in the catalog: home assistant, elderly companion,
+  hospital support, factory worker, supermarket helper, construction
+  assistant, dangerous work and education — each with risk level and
+  named human supervision; safety checklist before working near
+  people. The toolkit plans/supervises, never drives motors.
+
+## [0.39.0] - 2026-12-25
+- General use with AI for everything legitimate, never for harm:
+  use_policy_check refuses dangerous/malicious requests by design;
+  ai_assist_plan works with current and future AIs. Use policy in
+  GOVERNANCE.md.
+
+## [0.38.0] - 2026-12-25
+- Meta AI suggestions (via San): THREAT_MODEL.md, caregiver support,
+  planned undo, consequence simulation, rule conflict check and
+  mandatory risk levels (LOW/MEDIUM/HIGH/CRITICAL).
+
 ## [0.38.0] - 2026-12-25
 - Registry contract: recipe_contract_check (unique names, valid
   categories, descriptions, callables, JSON manifest) and
