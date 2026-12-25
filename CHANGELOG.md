@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.38.0] - 2026-12-25
+- Registry contract: recipe_contract_check (unique names, valid
+  categories, descriptions, callables, JSON manifest) and
+  recipe_preview (inspect without executing third-party recipes).
+- Sector depth, plan/alert only: hospital bed turnover (counts, no
+  patient data), supermarket checkout staffing, farm harvest crew,
+  supervised robot charging rotation (named supervisor required),
+  library return drafts and logistics fuel estimate.
+
+## [0.37.0] - 2026-12-25
+- You.com suggestions: sandbox mode with fake data, open export
+  formats and calendar integration via iCalendar.
+
+## [0.36.0] - 2026-12-25
+- Character.AI, Arena AI and Mistral suggestions: clean text
+  extraction, prompt logging, reusable templates, scheduling plan
+  and provider fallback layer.
+
+## [0.35.0] - 2026-12-25
+- Pi and Poe suggestions: priority task queue, structured logging
+  without secrets, retry with backoff, input validation and safe
+  JSON config (pickle forbidden).
+
+## [0.34.0] - 2026-12-25
+- Flagship recipes from Perplexity, Mistral, gpt-oss, Gemma, Brave AI,
+  GLM and Alice (Yandex): cold chain guardian, family scam sentinel,
+  water leak detector, file integrity tripwire, medicine expiry FIFO
+  and utility bill auditor — plan/alert only, human decides.
+
 ## [0.33.0] - 2026-12-25
 - GOVERNANCE.md: protecting the project from bad faith — protected
   main, review + green tests, recipe trust tiers and revocation,

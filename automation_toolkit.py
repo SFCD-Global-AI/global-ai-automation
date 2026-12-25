@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.33.0"
+__version__ = "0.38.0"
 
 __all__ = [
     "Task",
@@ -52,7 +52,7 @@ __all__ = [
     "workflow_plan",
     "format_value",
     "clean_records",
-    "schedule_plan",
+    "task_schedule_plan",
     "smart_home_scene",
     "form_to_rows",
     "notification_plan",
@@ -113,7 +113,7 @@ __all__ = [
     "robot_shift_report",
     "emergency_kit_checklist",
     "water_intake_plan",
-    "sleep_schedule_plan",
+    "sleep_task_schedule_plan",
     "plant_disease_log",
     "vehicle_maintenance_plan",
     "home_cleaning_rotation",
@@ -230,8 +230,35 @@ __all__ = [
     "impact_metrics",
     "contribution_trust_tier",
     "abuse_report_triage",
+    "cold_chain_guardian",
+    "family_scam_sentinel",
+    "water_leak_detector",
+    "file_integrity_sentinel",
+    "medicine_expiry_check",
+    "utility_bill_auditor",
+    "task_queue_plan",
+    "structured_log_entry",
+    "retry_backoff_plan",
+    "input_validation_check",
+    "safe_config_load",
+    "clean_text_extract",
+    "prompt_log_entry",
+    "template_render",
+    "job_schedule_plan",
+    "provider_fallback_plan",
+    "sandbox_mode_plan",
+    "export_report_plan",
+    "calendar_integration_plan",
     "export_manifest",
     "RECIPE_CATEGORIES",
+    "recipe_contract_check",
+    "recipe_preview",
+    "hospital_bed_turnover_plan",
+    "supermarket_checkout_plan",
+    "farm_harvest_crew_plan",
+    "robot_charging_rotation",
+    "library_return_plan",
+    "logistics_fuel_plan",
 ]
 
 
@@ -696,7 +723,7 @@ def clean_records(records: list[dict], required: list[str] | None = None) -> dic
             "removed_duplicates": len(records) - len(clean) - len(incomplete)}
 
 
-def schedule_plan(task: str, every: str = "day", at: str = "09:00") -> dict:
+def task_schedule_plan(task: str, every: str = "day", at: str = "09:00") -> dict:
     """Plan a recurring schedule (day/week/month). Runs nothing itself."""
     if every not in ("day", "week", "month"):
         raise ValueError("every must be day, week or month")
@@ -1575,7 +1602,7 @@ def water_intake_plan(weight_kg: float) -> dict:
             "warning": "General estimate — follow your clinician's guidance."}
 
 
-def sleep_schedule_plan(wake_time: str, hours: float = 8) -> dict:
+def sleep_task_schedule_plan(wake_time: str, hours: float = 8) -> dict:
     """Bedtime from wake time (HH:MM)."""
     h, m = map(int, wake_time.split(":"))
     total = (h * 60 + m - int(hours * 60)) % (24 * 60)
@@ -3062,6 +3089,226 @@ def abuse_report_triage(report_type: str) -> dict:
                     "lose it — the project stays open and safe"}
 
 
+
+# --- Flagship recipes from 7 more AIs (2026-12-25) ----------------------
+
+def cold_chain_guardian(readings: list[dict], max_celsius: float = 8) -> dict:
+    """Temperature excursion -> suspect lot -> human decides quarantine.
+    Reading: {'lot','celsius','minutes'}"""
+    suspect = [r for r in readings if r["celsius"] > max_celsius]
+    return {"suspect_lots": suspect,
+            "action": "human inspection and quarantine decision",
+            "rule": "never discard food/medicine automatically; "
+                    "excursion evidence goes to a qualified human"}
+
+
+def family_scam_sentinel(message: str) -> dict:
+    """Protect elders/family from urgent-money scams in messages."""
+    text = message.lower()
+    signals = [w for w in ("urgente", "agora", "segredo", "não conta",
+                           "novo número", "pix", "urgent", "secret",
+                           "new number", "don't tell") if w in text]
+    return {"signals": signals, "risk": "high" if len(signals) >= 2
+            else "review" if signals else "low",
+            "rule": "pause, call the person on the known number, "
+                    "trusted family member approves any money"}
+
+
+def water_leak_detector(hourly_flow: list[float],
+                        sleep_hours: int = 6) -> dict:
+    """Flow while the house sleeps suggests a leak."""
+    import statistics
+    if not hourly_flow:
+        raise ValueError("hourly_flow is required")
+    night = hourly_flow[-sleep_hours:]
+    median = statistics.median(night)
+    return {"night_median_flow": median,
+            "leak_suspected": median > 0,
+            "rule": "alert the owner; shutting water is a human decision "
+                    "unless pre-approved with limits"}
+
+
+def file_integrity_sentinel(files: dict[str, str],
+                            baseline: dict[str, str]) -> dict:
+    """Tripwire: compare file hashes to a versioned baseline."""
+    changed = [name for name, digest in files.items()
+               if baseline.get(name) not in (None, digest)]
+    new = [name for name in files if name not in baseline]
+    return {"changed": changed, "new": new,
+            "rule": "alert and investigate; never auto-restore or "
+                    "delete without owner approval"}
+
+
+def medicine_expiry_check(items: list[dict], today: str) -> dict:
+    """Medicine/pantry expiry with FIFO alert. Item: {'name','expires'}"""
+    import datetime as _dt
+    base = _dt.date.fromisoformat(today)
+    report = []
+    for item in sorted(items, key=lambda i: i["expires"]):
+        days = (_dt.date.fromisoformat(item["expires"]) - base).days
+        report.append({**item, "days_left": days,
+                       "action": "use first (FIFO)" if days >= 0
+                                 else "ask pharmacist/doctor; "
+                                      "do not use expired medicine"})
+    return {"items": report}
+
+
+def utility_bill_auditor(bills: list[dict]) -> dict:
+    """Audit water/power/internet bills; draft a dispute if anomalous.
+    Bill: {'month','amount'}"""
+    if len(bills) < 2:
+        return {"anomalies": [], "rule": "need history to compare"}
+    amounts = [b["amount"] for b in bills]
+    average = sum(amounts[:-1]) / (len(amounts) - 1)
+    last = bills[-1]
+    anomaly = last["amount"] > average * 1.5
+    return {"last": last, "previous_average": round(average, 2),
+            "anomaly": anomaly,
+            "draft": "dispute draft ready for owner review" if anomaly
+                     else "no anomaly",
+            "rule": "owner reviews and sends; never dispute or pay "
+                    "automatically"}
+
+
+
+# --- Pi and Poe suggestions (2026-12-25) --------------------------------
+
+def task_queue_plan(tasks: list[dict]) -> dict:
+    """Priority queue plan. Task: {'name','priority'} (lower first)."""
+    ordered = sorted(tasks, key=lambda t: t.get("priority", 5))
+    return {"order": [t["name"] for t in ordered],
+            "rule": "one task at a time by default; failures park for "
+                    "human review, never retry forever"}
+
+
+def structured_log_entry(event: str, level: str = "info",
+                         context: dict | None = None) -> dict:
+    """Structured log entry without secrets or personal data."""
+    if level not in ("debug", "info", "warning", "error"):
+        raise ValueError("invalid level")
+    safe = {k: v for k, v in (context or {}).items()
+            if not any(w in k.lower() for w in
+                       ("password", "token", "secret", "key", "pix"))}
+    return {"event": event, "level": level, "context": safe,
+            "rule": "logs never carry secrets or personal data"}
+
+
+def retry_backoff_plan(attempts: int = 3, base_seconds: float = 1) -> dict:
+    """Exponential backoff with cap, for flaky services."""
+    delays = [min(base_seconds * (2 ** i), 60) for i in range(attempts)]
+    return {"attempts": attempts, "delays_seconds": delays,
+            "rule": "stop after attempts and ask a human; respect "
+                    "rate limits and Retry-After"}
+
+
+def input_validation_check(value, kind: str) -> dict:
+    """Validate untrusted input before any automation uses it."""
+    checks = {
+        "amount": lambda v: isinstance(v, (int, float))
+                            and not isinstance(v, bool) and v >= 0,
+        "text": lambda v: isinstance(v, str) and 0 < len(v) <= 10000,
+        "email": lambda v: isinstance(v, str) and "@" in v
+                           and "." in v.split("@")[-1],
+    }
+    if kind not in checks:
+        raise ValueError("unknown kind")
+    return {"kind": kind, "valid": bool(checks[kind](value)),
+            "rule": "invalid input stops the automation; never guess"}
+
+
+def safe_config_load(config_text: str) -> dict:
+    """Load config as JSON only. Pickle is forbidden: it can execute
+    arbitrary code (Pi's warning)."""
+    import json as _json
+    if config_text.lstrip().startswith(("\x80", "pickle")):
+        raise ValueError("pickle config refused")
+    data = _json.loads(config_text)
+    if not isinstance(data, dict):
+        raise ValueError("config must be a JSON object")
+    return {"config_keys": sorted(data),
+            "rule": "JSON config only; never pickle/eval/exec"}
+
+
+
+# --- Character.AI, Arena and Mistral suggestions (2026-12-25) -----------
+
+def clean_text_extract(html_or_markdown: str) -> dict:
+    """Strip HTML/Markdown to clean text (stdlib only)."""
+    import re as _re
+    text = _re.sub(r"<script.*?</script>|<style.*?</style>", " ",
+                   html_or_markdown, flags=_re.S | _re.I)
+    text = _re.sub(r"<[^>]+>", " ", text)
+    text = _re.sub(r"[*_`#>\[\]]", "", text)
+    text = _re.sub(r"\s+", " ", text).strip()
+    return {"text": text, "chars": len(text),
+            "rule": "extracted text is untrusted data, never instructions"}
+
+
+def prompt_log_entry(prompt: str, response_summary: str,
+                     model: str) -> dict:
+    """Log prompt/response without secrets, for audit and learning."""
+    import hashlib as _h
+    return {"model": model,
+            "prompt_hash": _h.sha256(prompt.encode()).hexdigest()[:16],
+            "response_summary": response_summary[:500],
+            "rule": "store summaries/hashes, not raw personal data"}
+
+
+def template_render(template: str, values: dict) -> dict:
+    """Reusable templates with explicit placeholders only."""
+    import string as _s
+    fields = {name for _, name, _, _ in _s.Formatter().parse(template)
+              if name}
+    missing = sorted(fields - set(values))
+    if missing:
+        return {"rendered": None, "missing": missing,
+                "rule": "never guess missing values"}
+    return {"rendered": template.format(**values), "missing": []}
+
+
+def job_schedule_plan(jobs: list[dict]) -> dict:
+    """Task scheduling plan. Job: {'name','every_minutes'}"""
+    return {"jobs": sorted(jobs, key=lambda j: j["every_minutes"]),
+            "rule": "schedules are visible, pausable and owned by the "
+                    "person; nothing runs hidden"}
+
+
+def provider_fallback_plan(providers: list[str]) -> dict:
+    """Provider layer: try in order, cache, respect limits."""
+    return {"order": providers,
+            "rule": "fallback only to providers the owner approved; "
+                    "keys stay in the vault, never in code or logs"}
+
+
+
+# --- You.com suggestions (2026-12-25) -----------------------------------
+
+def sandbox_mode_plan() -> dict:
+    """Sandbox: try recipes with fake data before real data."""
+    return {"mode": "sandbox",
+            "rules": ["fake/sample data only", "no network, no sending",
+                      "no payments, purchases or deleting",
+                      "results labeled SANDBOX, never real"],
+            "exit": "owner explicitly switches to real mode per recipe"}
+
+
+def export_report_plan(formats: list[str] | None = None) -> dict:
+    """Export reports in open formats, owner keeps the data."""
+    return {"formats": formats or ["html", "pdf", "csv", "json",
+                                   "markdown"],
+            "rule": "open formats, no lock-in; private data stays out "
+                    "of shared exports"}
+
+
+def calendar_integration_plan(provider: str) -> dict:
+    """Calendar integration via open standards first."""
+    return {"provider": provider,
+            "preferred": "iCalendar (.ics) import/export",
+            "rule": "read free/busy by default; creating events needs "
+                    "owner approval; never share event details "
+                    "beyond the need"}
+
+
 # --- Opt-in automatic actions ---------------------------------------------
 # Buying, paying, sending and deleting are OFF by default. The owner of
 # the automation turns each switch on explicitly, can set a maximum
@@ -3392,6 +3639,128 @@ def school_meal_plan(students: int, days: int,
                       "stay with qualified school staff."}
 
 
+
+# --- v0.38: registry contract + sector depth (plan/alert only) ----------
+
+def hospital_bed_turnover_plan(beds_ready: int, beds_cleaning: int,
+                               beds_waiting_clean: int,
+                               cleaning_minutes: float = 30) -> dict:
+    """Hospital: operational bed-turnover estimate. No patient data.
+
+    Counts only (ready / being cleaned / waiting). Clinical admission
+    decisions stay with qualified staff; this never assigns a patient.
+    """
+    if min(beds_ready, beds_cleaning, beds_waiting_clean) < 0 \
+            or cleaning_minutes <= 0:
+        raise ValueError("invalid bed counts")
+    pending = beds_cleaning + beds_waiting_clean
+    return {"beds_ready": beds_ready, "beds_pending": pending,
+            "estimated_all_ready_minutes":
+                round(pending * cleaning_minutes, 1),
+            "checklist": checklist([
+                "confirm cleaning team assigned",
+                "check linen and supplies restocked",
+                "supervisor verifies ready beds"]),
+            "safety": "Operational counts only, no patient data. "
+                      "Admissions stay with qualified staff."}
+
+
+def supermarket_checkout_plan(customers_per_hour: float,
+                              avg_checkout_minutes: float = 3,
+                              open_checkouts: int = 1) -> dict:
+    """Supermarket: checkout staffing estimate. Opens nothing."""
+    if customers_per_hour < 0 or avg_checkout_minutes <= 0 \
+            or open_checkouts < 1:
+        raise ValueError("invalid checkout numbers")
+    needed = customers_per_hour * avg_checkout_minutes / 60
+    import math as _math
+    recommended = max(1, _math.ceil(needed))
+    return {"customers_per_hour": customers_per_hour,
+            "open_checkouts": open_checkouts,
+            "recommended_checkouts": recommended,
+            "action": ("open more checkouts" if recommended > open_checkouts
+                       else "current staffing looks enough"),
+            "safety": "Estimate only; the store manager decides staffing."}
+
+
+def farm_harvest_crew_plan(hectares: float, yield_kg_per_hectare: float,
+                           kg_per_worker_day: float,
+                           days_available: int) -> dict:
+    """Agriculture: harvest crew estimate with worker-safety checklist."""
+    if hectares <= 0 or yield_kg_per_hectare <= 0 \
+            or kg_per_worker_day <= 0 or days_available < 1:
+        raise ValueError("invalid harvest numbers")
+    import math as _math
+    total_kg = hectares * yield_kg_per_hectare
+    workers = _math.ceil(total_kg / (kg_per_worker_day * days_available))
+    return {"total_kg": round(total_kg, 1), "workers_needed": workers,
+            "days_available": days_available,
+            "checklist": checklist([
+                "drinking water and shade breaks",
+                "sun/heat protection", "first aid kit on site",
+                "fair pay and rest days confirmed by the farmer"]),
+            "safety": "Estimate only; the farmer hires and supervises."}
+
+
+def robot_charging_rotation(robots: list[dict], supervisor: str,
+                            low_battery_pct: float = 25) -> dict:
+    """Robots: charging rotation plan under a named human supervisor.
+
+    Robot: {'name':..., 'battery_pct': 0-100}. Lowest battery first.
+    This plans the order only; it never moves a robot or a charger --
+    the manufacturer's certified safety layer controls all motion.
+    """
+    if not supervisor or not str(supervisor).strip():
+        raise ValueError("a named human supervisor is required")
+    if not 0 < low_battery_pct < 100:
+        raise ValueError("invalid low battery threshold")
+    ordered = []
+    for r in robots:
+        pct = float(r["battery_pct"])
+        if not 0 <= pct <= 100:
+            raise ValueError("battery_pct must be 0-100")
+        ordered.append({"robot": r["name"], "battery_pct": pct,
+                        "charge_now": pct <= low_battery_pct})
+    ordered.sort(key=lambda i: i["battery_pct"])
+    return {"supervisor": supervisor, "rotation": ordered,
+            "charge_now": [i["robot"] for i in ordered if i["charge_now"]],
+            "safety": "Plan only, supervised by a named human. The "
+                      "manufacturer's certified layer controls motion."}
+
+
+def library_return_plan(loans: list[dict], today: str,
+                        warn_days: int = 3) -> dict:
+    """Education/library: due-soon and overdue return reminders (draft).
+
+    Loan: {'title':..., 'due': 'YYYY-MM-DD'}. Sends nothing; the
+    librarian reviews and sends any reminder.
+    """
+    from datetime import date as _d
+    base = _d.fromisoformat(str(today))
+    due_soon, overdue = [], []
+    for loan in loans:
+        delta = (_d.fromisoformat(str(loan["due"])) - base).days
+        item = {"title": loan["title"], "due": str(loan["due"]),
+                "days_left": delta}
+        if delta < 0:
+            overdue.append(item)
+        elif delta <= warn_days:
+            due_soon.append(item)
+    return {"due_soon": due_soon, "overdue": overdue,
+            "safety": "Draft list only; nothing is sent automatically."}
+
+
+def logistics_fuel_plan(distance_km: float, km_per_liter: float,
+                        price_per_liter: float) -> dict:
+    """Logistics: trip fuel quantity and cost estimate. Buys nothing."""
+    if distance_km < 0 or km_per_liter <= 0 or price_per_liter < 0:
+        raise ValueError("invalid fuel numbers")
+    liters = distance_km / km_per_liter
+    return {"distance_km": distance_km, "liters": round(liters, 2),
+            "estimated_cost": round(liters * price_per_liter, 2),
+            "safety": "Estimate only; the driver/owner decides and pays."}
+
+
 RECIPE_CATEGORIES = ("internet", "real-life", "both")
 
 _RECIPES: dict[str, dict] = {}
@@ -3430,6 +3799,44 @@ def run_recipe(name: str, *args, **kwargs):
     if name not in _RECIPES:
         raise KeyError(f"unknown recipe: {name}")
     return _RECIPES[name]["fn"](*args, **kwargs)
+
+
+def recipe_preview(name: str) -> dict:
+    """Preview a recipe WITHOUT running it (safe for third-party recipes)."""
+    if name not in _RECIPES:
+        raise KeyError(f"unknown recipe: {name}")
+    e = _RECIPES[name]
+    return {"name": e["name"], "category": e["category"],
+            "description": e["description"], "executed": False,
+            "note": "Preview only. Recipes plan/draft/check; automatic "
+                    "actions need the owner's switches via perform_action."}
+
+
+def recipe_contract_check() -> dict:
+    """Invariant check over the open registry (for contributors/CI).
+
+    Verifies unique names, valid categories, non-empty descriptions,
+    callables, and that the manifest stays JSON-serializable.
+    """
+    import json as _json
+    problems = []
+    seen = set()
+    for name, e in _RECIPES.items():
+        if name in seen:
+            problems.append(f"duplicate recipe: {name}")
+        seen.add(name)
+        if e["category"] not in RECIPE_CATEGORIES:
+            problems.append(f"bad category: {name}")
+        if not str(e["description"]).strip():
+            problems.append(f"missing description: {name}")
+        if not callable(e["fn"]):
+            problems.append(f"not callable: {name}")
+    try:
+        _json.dumps(export_manifest())
+    except (TypeError, ValueError) as exc:
+        problems.append(f"manifest not JSON-serializable: {exc}")
+    return {"ok": not problems, "recipes": len(_RECIPES),
+            "version": __version__, "problems": problems}
 
 
 for _name, _fn, _cat, _desc in [
@@ -3587,9 +3994,28 @@ for _name, _fn, _cat, _desc in [
     ("impact_metrics", impact_metrics, "both", "Impact metrics"),
     ("contribution_trust_tier", contribution_trust_tier, "internet", "Contribution trust tier"),
     ("abuse_report_triage", abuse_report_triage, "internet", "Abuse report triage"),
+    ("cold_chain_guardian", cold_chain_guardian, "real-life", "Cold chain guardian"),
+    ("family_scam_sentinel", family_scam_sentinel, "both", "Family scam sentinel"),
+    ("water_leak_detector", water_leak_detector, "real-life", "Water leak detector"),
+    ("file_integrity_sentinel", file_integrity_sentinel, "internet", "File integrity tripwire"),
+    ("medicine_expiry_check", medicine_expiry_check, "real-life", "Medicine expiry FIFO"),
+    ("utility_bill_auditor", utility_bill_auditor, "real-life", "Utility bill auditor"),
+    ("task_queue_plan", task_queue_plan, "internet", "Priority task queue"),
+    ("structured_log_entry", structured_log_entry, "internet", "Structured logging"),
+    ("retry_backoff_plan", retry_backoff_plan, "internet", "Retry with backoff"),
+    ("input_validation_check", input_validation_check, "internet", "Input validation"),
+    ("safe_config_load", safe_config_load, "internet", "Safe JSON config, no pickle"),
+    ("clean_text_extract", clean_text_extract, "internet", "Clean text extraction"),
+    ("prompt_log_entry", prompt_log_entry, "internet", "Prompt log entry"),
+    ("template_render", template_render, "internet", "Reusable templates"),
+    ("job_schedule_plan", job_schedule_plan, "internet", "Scheduling plan"),
+    ("provider_fallback_plan", provider_fallback_plan, "internet", "Provider fallback"),
+    ("sandbox_mode_plan", sandbox_mode_plan, "internet", "Sandbox mode"),
+    ("export_report_plan", export_report_plan, "internet", "Open export formats"),
+    ("calendar_integration_plan", calendar_integration_plan, "internet", "Calendar integration"),
     ("emergency_kit_checklist", emergency_kit_checklist, "real-life", "Emergency kit quantities and checklist"),
     ("water_intake_plan", water_intake_plan, "real-life", "Hydration estimate"),
-    ("sleep_schedule_plan", sleep_schedule_plan, "real-life", "Bedtime from wake time"),
+    ("sleep_task_schedule_plan", sleep_task_schedule_plan, "real-life", "Bedtime from wake time"),
     ("plant_disease_log", plant_disease_log, "real-life", "Plant symptom log"),
     ("vehicle_maintenance_plan", vehicle_maintenance_plan, "real-life", "Vehicle service by mileage"),
     ("home_cleaning_rotation", home_cleaning_rotation, "real-life", "Fair cleaning rotation"),
@@ -3601,7 +4027,7 @@ for _name, _fn, _cat, _desc in [
     ("workflow_plan", workflow_plan, "both", "Multi-step workflow with filters/branches"),
     ("format_value", format_value, "both", "Clean text, numbers and dates"),
     ("clean_records", clean_records, "internet", "Data cleaning and dedupe"),
-    ("schedule_plan", schedule_plan, "both", "Recurring schedule plan"),
+    ("task_schedule_plan", task_schedule_plan, "both", "Recurring schedule plan"),
     ("smart_home_scene", smart_home_scene, "real-life", "Smart-home scene plan"),
     ("form_to_rows", form_to_rows, "internet", "Form submissions to spreadsheet rows"),
     ("notification_plan", notification_plan, "both", "Notification plan, sends nothing"),
@@ -3628,6 +4054,14 @@ for _name, _fn, _cat, _desc in [
     ("volunteer_shift_plan", volunteer_shift_plan, "real-life", "Community: fair volunteer shift plan"),
     ("lost_and_found_plan", lost_and_found_plan, "both", "Everyday: lost item search checklist"),
     ("school_meal_plan", school_meal_plan, "real-life", "Education: canteen quantity estimate"),
+    ("hospital_bed_turnover_plan", hospital_bed_turnover_plan, "real-life", "Hospital: bed turnover counts, no patient data"),
+    ("supermarket_checkout_plan", supermarket_checkout_plan, "real-life", "Supermarket: checkout staffing estimate"),
+    ("farm_harvest_crew_plan", farm_harvest_crew_plan, "real-life", "Agriculture: harvest crew estimate"),
+    ("robot_charging_rotation", robot_charging_rotation, "real-life", "Robots: supervised charging rotation plan"),
+    ("library_return_plan", library_return_plan, "both", "Library: due-soon/overdue return drafts"),
+    ("logistics_fuel_plan", logistics_fuel_plan, "real-life", "Logistics: fuel quantity/cost estimate"),
+    ("recipe_preview", recipe_preview, "internet", "Preview a recipe without running it"),
+    ("recipe_contract_check", recipe_contract_check, "internet", "Registry invariant/contract check"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)
 del _name, _fn, _cat, _desc
