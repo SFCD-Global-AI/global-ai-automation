@@ -79,3 +79,119 @@ class ChecklistAndBriefingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from automation_toolkit import (  # noqa: E402
+    content_week,
+    inbox_triage,
+    price_watch,
+    small_business_day,
+    study_plan,
+)
+
+
+class RecipeTests(unittest.TestCase):
+    def test_study_plan_spaced_review(self):
+        plan = study_plan(["algebra", "history"], days=4, minutes_per_day=30)
+        self.assertEqual(plan[0]["new"], ["algebra"])
+        self.assertIn("algebra", plan[1]["review"])  # +1 day review
+        self.assertEqual(plan[0]["minutes"], 30)
+        with self.assertRaises(ValueError):
+            study_plan([])
+
+    def test_small_business_day(self):
+        result = small_business_day(orders=["Ana - cake"], follow_ups=["Bob"])
+        labels = [row["item"] for row in result["items"]]
+        self.assertIn("Confirm order: Ana - cake", labels)
+        self.assertIn("Follow up: Bob", labels)
+        self.assertEqual(result["percent"], 0)
+
+    def test_content_week_cycles_ideas(self):
+        week = content_week(["tip A", "tip B"], posts_per_week=3)
+        self.assertEqual([w["idea"] for w in week], ["tip A", "tip B", "tip A"])
+        self.assertTrue(all(len(w["steps"]) == 4 for w in week))
+
+    def test_inbox_triage_never_sends(self):
+        result = inbox_triage([
+            {"subject": "URGENT: deadline today"},
+            {"subject": "Weekly newsletter", "body": "unsubscribe"},
+            {"subject": "Can you help?", "body": ""},
+            {"subject": "Hello"},
+        ])
+        self.assertEqual([r["category"] for r in result],
+                         ["urgent", "newsletter", "question", "other"])
+
+    def test_price_watch(self):
+        watch = price_watch(100.0, 80.0, target_price=85.0)
+        self.assertTrue(watch["dropped"])
+        self.assertTrue(watch["target_reached"])
+        self.assertEqual(watch["percent"], -20.0)
+        self.assertFalse(price_watch(50.0, 60.0)["target_reached"])
+
+    def test_reminder_spanish_and_weeks(self):
+        now = datetime(2026, 12, 25, 9, 0)
+        self.assertEqual(parse_reminder("llamar a mamá en 2 horas", now)["when"].hour, 11)
+        self.assertEqual(parse_reminder("revisar em 2 semanas", now)["when"].day, 8)
+        self.assertEqual(parse_reminder("check in 1 week", now)["when"].day, 1)
+
+
+class MoreLanguagesTests(unittest.TestCase):
+    def test_reminder_fr_de_it(self):
+        now = datetime(2026, 12, 25, 9, 0)
+        self.assertEqual(parse_reminder("appeler maman dans 2 heures", now)["when"].hour, 11)
+        self.assertEqual(parse_reminder("Mama anrufen in 3 Tagen", now)["when"].day, 28)
+        self.assertEqual(parse_reminder("chiamare mamma tra 2 ore", now)["when"].hour, 11)
+        self.assertEqual(parse_reminder("réviser dans 1 semaine", now)["when"].day, 1)
+        self.assertEqual(parse_reminder("leggere tra 30 minuti", now)["when"].minute, 30)
+
+    def test_action_items_more_languages(self):
+        notes = "à faire: appeler Ana\nzu tun: Bericht senden\nda fare: pagare la bolletta"
+        self.assertEqual(
+            extract_action_items(notes),
+            ["appeler Ana", "Bericht senden", "pagare la bolletta"],
+        )
+
+
+class CliTests(unittest.TestCase):
+    def run_cli(self, argv):
+        import io
+        from contextlib import redirect_stdout
+
+        from automation_cli import main
+
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            code = main(argv)
+        return code, buffer.getvalue()
+
+    def test_cli_price_and_organize(self):
+        import json
+
+        code, out = self.run_cli(["price", "100", "80", "--target", "85"])
+        self.assertEqual(code, 0)
+        self.assertTrue(json.loads(out)["target_reached"])
+        code, out = self.run_cli(["organize", "a.jpg", "b.pdf"])
+        self.assertEqual(json.loads(out)["images"], ["a.jpg"])
+
+    def test_cli_reminder_and_error(self):
+        import json
+
+        code, out = self.run_cli(["reminder", "call mom in 2 hours"])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["what"], "call mom")
+        code, _ = self.run_cli(["reminder", "someday maybe"])
+        self.assertEqual(code, 2)
+
+
+class DemoPageTests(unittest.TestCase):
+    def test_demo_is_self_contained_and_safe(self):
+        from pathlib import Path
+
+        demo = Path(__file__).resolve().parent.parent / "docs" / "index.html"
+        html = demo.read_text(encoding="utf-8")
+        self.assertIn("Human always in control", html)
+        self.assertIn("reminderBtn", html)
+        # No external resources: the demo must work offline and send nothing.
+        self.assertNotIn("http://", html)
+        self.assertNotIn("https://", html)
+        self.assertNotIn("fetch(", html)
