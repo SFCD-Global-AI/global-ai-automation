@@ -2,6 +2,19 @@ import unittest
 from datetime import datetime
 
 from automation_toolkit import (
+    ApprovalBox, audit_hash_chain, verify_audit_chain,
+    heartbeat_check, circuit_breaker,
+    emergency_kit_checklist, water_intake_plan, sleep_schedule_plan,
+    vehicle_maintenance_plan, home_cleaning_rotation,
+    study_revision_plan, invoice_due_plan, donation_plan,
+    accessibility_check,
+    RobotTask, robot_task_plan, robot_fleet_schedule,
+    robot_battery_plan, robot_safety_check, human_approval_gate,
+    robot_path_plan, robot_incident_log, robot_shift_report,
+    farm_irrigation_plan, construction_safety_checklist,
+    warehouse_pick_plan, hotel_housekeeping_plan, restaurant_shift_plan,
+    grade_tracker, workout_plan, unit_converter, password_strength,
+    csv_summary,
     redact_sensitive_data, check_scam, subscription_review,
     research_plan, compare_texts, make_quote, schedule_conflicts,
     flashcards, decision_matrix, inventory_plan,
@@ -477,3 +490,139 @@ class AudienceRecipeTests(unittest.TestCase):
         for name in ("medication_reminder_plan", "energy_saving_plan",
                      "job_application_plan", "classroom_plan"):
             self.assertIn(name, names)
+
+
+class WorldwideSectorTests(unittest.TestCase):
+    def test_agriculture_construction_logistics(self):
+        self.assertEqual(farm_irrigation_plan(
+            [{"name": "a", "area_ha": 2, "liters_per_ha": 1000}])[0]["water_liters"], 2000)
+        self.assertTrue(construction_safety_checklist()["checklist"])
+        self.assertEqual(warehouse_pick_plan(
+            [{"id": 2, "zone": "B"}, {"id": 1, "zone": "A"}])[0]["id"], 1)
+
+    def test_hospitality_education_fitness(self):
+        rooms = hotel_housekeeping_plan(
+            [{"number": 2, "status": "stay"}, {"number": 1, "status": "checkout"}])
+        self.assertEqual(rooms[0]["number"], 1)
+        self.assertTrue(restaurant_shift_plan(20, 10, 2)["overbooked"])
+        self.assertEqual(grade_tracker({"math": 6, "art": 9})["weakest"], "math")
+        self.assertEqual(len(workout_plan(3)["sessions"]), 3)
+
+    def test_units_password_csv(self):
+        self.assertEqual(unit_converter(100, "c", "f"), 212)
+        self.assertEqual(password_strength("Abcdef123!xy")["label"], "excellent")
+        self.assertEqual(csv_summary("a,b\n1,2\n3,4")["numeric_totals"]["a"], 4)
+
+
+class RobotSupervisionTests(unittest.TestCase):
+    def test_supervisor_required_and_approval(self):
+        task = RobotTask("t1", "deliver", "ward-3", "nurse-ana",
+                         needs_approval=True)
+        self.assertEqual(human_approval_gate(task)["state"], "waiting_approval")
+        self.assertEqual(
+            human_approval_gate(task, "nurse-ana")["state"], "approved")
+        with self.assertRaises(ValueError):
+            robot_task_plan([RobotTask("t2", "clean", "hall", "")])
+
+    def test_fleet_battery_safety(self):
+        task = RobotTask("t1", "restock", "aisle-4", "manager")
+        robots = [{"id": "r1", "battery": 80, "status": "idle"},
+                  {"id": "r2", "battery": 10, "status": "idle"}]
+        plan = robot_fleet_schedule(robots, [task])
+        self.assertEqual(plan["assignments"][0]["robot"], "r1")
+        self.assertEqual(robot_battery_plan(robots)["send_to_charge"], ["r2"])
+        check = robot_safety_check(
+            {"id": "r1", "allowed_zones": ["aisle-4"],
+             "sensors_ok": True, "estop_ok": True},
+            "aisle-4", people_nearby=True, speed_ms=0.4)
+        self.assertTrue(check["allowed"])
+        bad = robot_safety_check(
+            {"id": "r1", "allowed_zones": [], "sensors_ok": False,
+             "estop_ok": True}, "ward", False, 0.4)
+        self.assertFalse(bad["allowed"])
+
+    def test_path_and_report(self):
+        grid = ["....", ".##.", "...."]
+        route = robot_path_plan(grid, (0, 0), (2, 3))
+        self.assertTrue(route["found"])
+        report = robot_shift_report([{"robot": "r1"}],
+                                    [{"robot": "r1", "kind": "done"},
+                                     {"robot": "r1", "kind": "blocked"}])
+        self.assertEqual(report["needs_human_review"], 1)
+
+
+class EverydayTests(unittest.TestCase):
+    def test_health_home_study(self):
+        self.assertEqual(emergency_kit_checklist(2, 3)["water_liters"], 18)
+        self.assertEqual(water_intake_plan(70)["liters_per_day"], 2.45)
+        self.assertEqual(sleep_schedule_plan("07:00", 8)["bedtime"], "23:00")
+        self.assertTrue(vehicle_maintenance_plan(20000, 5000)["overdue"])
+        self.assertEqual(home_cleaning_rotation(["a", "b"], ["x", "y"])["x"], ["a"])
+        self.assertEqual(study_revision_plan(["math"])[0]["review_after_days"],
+                         [1, 3, 7, 14])
+
+    def test_money_donation_accessibility(self):
+        from datetime import date
+        plan = invoice_due_plan(
+            [{"name": "rent", "amount": 100, "due": "2026-12-20"}],
+            today=date(2026, 12, 25))
+        self.assertEqual(plan["overdue"], ["rent"])
+        self.assertEqual(donation_plan(
+            [{"name": "shirt", "decision": "donate"}])["donate"], ["shirt"])
+        self.assertTrue(accessibility_check("<html><img src=x>")["problems"])
+
+
+class SafetyFoundationTests(unittest.TestCase):
+    def test_nan_and_string_switch_never_execute(self):
+        import math
+        from automation_toolkit import ActionPermissions, perform_action
+        called = []
+        perms = ActionPermissions(allow_payments=True)
+        with self.assertRaises(ValueError):
+            perform_action("payment", "x", lambda: called.append(1),
+                           perms, amount=math.nan)
+        perms2 = ActionPermissions(allow_payments="false")
+        result = perform_action("payment", "x", lambda: called.append(1),
+                                perms2, amount=10)
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(called, [])
+
+    def test_idempotency_and_dry_run(self):
+        from automation_toolkit import ActionPermissions, perform_action
+        calls = []
+        perms = ActionPermissions(allow_sending=True)
+        perform_action("send", "hi", lambda: calls.append(1), perms,
+                       idempotency_key="k1")
+        again = perform_action("send", "hi", lambda: calls.append(1), perms,
+                               idempotency_key="k1")
+        self.assertEqual(again["status"], "duplicate")
+        self.assertEqual(len(calls), 1)
+        dry = perform_action("send", "hi", lambda: calls.append(1), perms,
+                             dry_run=True)
+        self.assertEqual(dry["status"], "dry_run")
+        self.assertEqual(len(calls), 1)
+
+    def test_bug_fixes_from_ai_review(self):
+        self.assertEqual(split_expense(100, ["a", "a", "b"]),
+                         {"a": 66.67, "b": 33.33})
+        conflicts = schedule_conflicts([
+            {"name": "long", "start": "09:00", "end": "12:00"},
+            {"name": "x", "start": "09:30", "end": "10:00"},
+            {"name": "y", "start": "11:00", "end": "11:30"}])
+        self.assertEqual(len(conflicts), 2)
+        redacted = redact_sensitive_data("token github_pat_abcdefgh12345678")
+        self.assertNotIn("github_pat_", redacted["redacted"])
+        self.assertEqual(check_scam("pixel art class")["risk"], "low")
+
+    def test_approval_box_audit_heartbeat(self):
+        box = ApprovalBox()
+        rid = box.request("payment", "pay supplier", amount=50,
+                          expires_at=100)
+        self.assertEqual(len(box.pending(now=50)), 1)
+        self.assertEqual(box.decide(rid, True, now=50)["state"], "approved")
+        chained = audit_hash_chain([{"a": 1}, {"b": 2}])
+        self.assertTrue(verify_audit_chain(chained))
+        chained[0]["a"] = 999
+        self.assertFalse(verify_audit_chain(chained))
+        self.assertFalse(heartbeat_check(0, 1000)["alive"])
+        self.assertTrue(circuit_breaker(3)["open"])
