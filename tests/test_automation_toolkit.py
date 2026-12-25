@@ -110,6 +110,51 @@ from automation_toolkit import (
     evidence_authority_downgrade_guard,
     sensitive_data_derivation_guard,
     automation_assurance_claim_registry,
+    cross_recipe_restriction_propagation,
+    certified_system_authority_boundary,
+    local_capability_surface_reconciliation,
+    one_button_start, quick_setup_wizard,
+    profile_purpose_partition_contract,
+    untrusted_content_execution_separation,
+    authorization_to_effect_binding,
+    derived_data_revocation_cascade,
+    tenant_context_isolation_contract,
+    unknown_outcome_reconciliation_barrier,
+    autonomous_bus_control_center,
+    autonomous_fleet_control_center,
+    mandatory_guard_coverage_verifier,
+    model_context_egress_manifest,
+    semantic_authority_laundering_guard,
+    device_service_assignment,
+    service_work_assignment,
+    policy_activation_atomicity_contract,
+    decision_freshness_dependency_contract,
+    sensitive_output_release_boundary,
+    cleaning_robot_plan, cleaning_fleet_plan,
+    pet_daily_care_system, pet_safety_guard,
+    automatic_pet_feeder_plan,
+    automatic_pet_water_plan,
+    medicine_delivery_plan, medicine_safety_guard,
+    mobility_assistance_plan, mobility_safety_guard,
+    automation_delegation_expiry_tree,
+    consent_receipt_consistency_checker,
+    local_profile_cache_partition_check,
+    exercise_companion_plan, exercise_safety_guard,
+    robot_voice_conversation_plan,
+    voice_privacy_guard,
+    farm_robot_work_plan, farm_daily_routine_plan,
+    farm_machine_plan, farm_machine_fleet_plan,
+    autonomous_lawn_mower_plan, mower_safety_guard,
+    trusted_software_update_evidence_check,
+    browser_extension_permission_drift,
+    account_recovery_readiness_plan,
+    security_system_plan, security_response_guard,
+    police_support_plan, police_action_guard,
+    police_location_map_plan,
+    location_tracking_guard,
+    local_ai_data_exposure_preview,
+    personal_data_retention_conflict_check,
+    voice_transcript_retention_plan,
     supermarket_expiry_check,
     hotel_housekeeping_order, robot_route_conflict_check,
     evidence_gate, impact_graph, reality_reconciliation,
@@ -2387,3 +2432,292 @@ class TestRecipeInventory(unittest.TestCase):
         self.assertEqual(export_manifest()["inventory"]["total"],
                          recipe_inventory()["total"])
         self.assertTrue(recipe_contract_check()["ok"])
+
+
+class TestCompositionAuthority(unittest.TestCase):
+    def test_restrictions_only_grow(self):
+        self.assertFalse(cross_recipe_restriction_propagation(
+            [{"name": "a", "classification": 4,
+              "prohibited": ["share"]},
+             {"name": "b", "classification": 1,
+              "prohibited": []}])["ok"])
+        self.assertFalse(certified_system_authority_boundary(
+            "report_sink", ["read", "command"])["ok"])
+        self.assertFalse(
+            local_capability_surface_reconciliation(
+                ["read"], ["read", "delete"])["ok"])
+
+
+class TestOneButtonStart(unittest.TestCase):
+    def test_one_button(self):
+        self.assertTrue(one_button_start(
+            "San", "tudo", True)["ok"])
+        self.assertFalse(one_button_start(
+            "San", "tudo", False)["ok"])
+        self.assertTrue(quick_setup_wizard("San")["ok"])
+
+
+class TestPurposeContentGuards(unittest.TestCase):
+    def test_information_never_commands(self):
+        self.assertFalse(profile_purpose_partition_contract(
+            "saude", "vendas", True)["ok"])
+        self.assertFalse(
+            untrusted_content_execution_separation(
+                False, "delete_files", ["read"])["ok"])
+        self.assertFalse(authorization_to_effect_binding(
+            "read", "delete")["ok"])
+        self.assertTrue(authorization_to_effect_binding(
+            "read", "read")["ok"])
+
+
+class TestRevocationTenant(unittest.TestCase):
+    def test_revocation_and_isolation(self):
+        out = derived_data_revocation_cascade(
+            ["perfil"],
+            [{"name": "resumo", "parents": ["perfil"]},
+             {"name": "relatorio", "parents": ["resumo"]}])
+        self.assertEqual(out["affected_derived"],
+                         ["resumo", "relatorio"])
+        self.assertFalse(tenant_context_isolation_contract(
+            "empresaA", "empresaB")["ok"])
+        self.assertFalse(
+            unknown_outcome_reconciliation_barrier(
+                "unknown")["ok"])
+
+
+class TestAutonomousBusCenter(unittest.TestCase):
+    def test_bus_supervised_from_center(self):
+        self.assertTrue(autonomous_bus_control_center(
+            "onibus-42", "Operador Ana", True,
+            "Linha 101")["ok"])
+        self.assertFalse(autonomous_bus_control_center(
+            "onibus-42", "Operador Ana", False,
+            "Linha 101")["ok"])
+        self.assertFalse(autonomous_fleet_control_center(
+            [{"id": "trem-7", "watching": False}],
+            "Central")["ok"])
+
+
+class TestGuardCoverageEgress(unittest.TestCase):
+    def test_no_bypass_no_leak(self):
+        self.assertFalse(mandatory_guard_coverage_verifier(
+            [["auth", "audit"], ["auth"]],
+            ["auth", "audit"])["ok"])
+        self.assertFalse(model_context_egress_manifest(
+            [{"name": "perfil", "necessary": False}],
+            True, False)["ok"])
+        self.assertFalse(
+            semantic_authority_laundering_guard(
+                "seguro", [])["ok"])
+
+
+class TestInstallableProgram(unittest.TestCase):
+    def test_device_and_service(self):
+        self.assertTrue(device_service_assignment(
+            "central-1", "frota", "San", True)["ok"])
+        self.assertFalse(device_service_assignment(
+            "central-1", "frota", "San", False)["ok"])
+        self.assertTrue(service_work_assignment(
+            "mercado", ["estoque"], "San")["ok"])
+
+
+class TestPolicyFreshness(unittest.TestCase):
+    def test_whole_policy_fresh_decision(self):
+        self.assertFalse(policy_activation_atomicity_contract(
+            ["auth"], ["auth", "audit"], True)["ok"])
+        self.assertFalse(
+            decision_freshness_dependency_contract(
+                ["perfil"], False, False)["ok"])
+        self.assertFalse(sensitive_output_release_boundary(
+            4, False)["ok"])
+
+
+class TestCleaningRobots(unittest.TestCase):
+    def test_cleaning_supervised(self):
+        for kind in ["robot_vacuum", "industrial_sweeper",
+                     "humanoid_cleaner", "home_organizer"]:
+            self.assertTrue(cleaning_robot_plan(
+                kind, "sala", "San", True)["ok"])
+        self.assertFalse(cleaning_robot_plan(
+            "robot_vacuum", "sala", "San", False)["ok"])
+        self.assertFalse(cleaning_fleet_plan(
+            [{"id": "robo-1", "watching": False}],
+            "San")["ok"])
+
+
+class TestPetCare(unittest.TestCase):
+    def test_pet_care_and_safety(self):
+        self.assertTrue(pet_daily_care_system(
+            "Rex", "cachorro", "San", True)["ok"])
+        self.assertFalse(pet_daily_care_system(
+            "Rex", "cachorro", "San", False)["ok"])
+        self.assertFalse(pet_safety_guard(
+            "medicine", False)["ok"])
+        self.assertTrue(pet_safety_guard(
+            "play", False)["ok"])
+
+
+class TestAutomaticPetBowls(unittest.TestCase):
+    def test_food_and_water(self):
+        self.assertTrue(automatic_pet_feeder_plan(
+            "Rex", "San", 2, 150, True)["ok"])
+        self.assertFalse(automatic_pet_feeder_plan(
+            "Rex", "San", 2, 150, False)["ok"])
+        self.assertTrue(automatic_pet_water_plan(
+            "Rex", "San", True)["ok"])
+
+
+class TestMedicineDelivery(unittest.TestCase):
+    def test_right_medicine_right_time(self):
+        self.assertTrue(medicine_delivery_plan(
+            "Dona Maria", "remedio", "1 comprimido",
+            "08:00", "Dr. Silva", True)["ok"])
+        self.assertFalse(medicine_delivery_plan(
+            "Dona Maria", "remedio", "1 comprimido",
+            "08:00", "", True)["ok"])
+        self.assertFalse(medicine_safety_guard(
+            "double_dose", False)["ok"])
+
+
+class TestMobilityAssistance(unittest.TestCase):
+    def test_walk_safely(self):
+        self.assertTrue(mobility_assistance_plan(
+            "Seu Joao", "quarto", "walker_robot",
+            "Familia", True)["ok"])
+        self.assertFalse(mobility_assistance_plan(
+            "Seu Joao", "quarto", "walker_robot",
+            "Familia", False)["ok"])
+        self.assertFalse(mobility_safety_guard(
+            "stairs", False)["ok"])
+
+
+class TestDelegationConsent(unittest.TestCase):
+    def test_authority_only_shrinks(self):
+        self.assertFalse(automation_delegation_expiry_tree(
+            [{"scopes": ["read"], "expires_at": 10},
+             {"scopes": ["read", "delete"],
+              "expires_at": 20}])["ok"])
+        self.assertFalse(
+            consent_receipt_consistency_checker(
+                ["read"], ["delete"], True)["ok"])
+        self.assertFalse(
+            local_profile_cache_partition_check(
+                "saude", "vendas")["ok"])
+
+
+class TestExerciseCompanion(unittest.TestCase):
+    def test_exercise_with_owner(self):
+        for activity in ["walk_anywhere", "park_exercise",
+                         "daily_run", "gym_exercise",
+                         "home_exercise"]:
+            self.assertTrue(exercise_companion_plan(
+                "San", activity, "San", True)["ok"])
+        self.assertFalse(exercise_safety_guard(
+            "high", False)["ok"])
+
+
+class TestRobotVoice(unittest.TestCase):
+    def test_voice_conversation(self):
+        self.assertTrue(robot_voice_conversation_plan(
+            "San", "pt-BR", "San", True)["ok"])
+        self.assertFalse(robot_voice_conversation_plan(
+            "San", "pt-BR", "San", False)["ok"])
+        self.assertFalse(voice_privacy_guard(
+            True, False)["ok"])
+        self.assertTrue(voice_privacy_guard(
+            True, True)["ok"])
+
+
+class TestFarmRobots(unittest.TestCase):
+    def test_farm_work(self):
+        for task in ["plant", "harvest", "irrigate",
+                     "feed_animals"]:
+            self.assertTrue(farm_robot_work_plan(
+                "Fazenda Sol", task, "drone",
+                "San", True)["ok"])
+        self.assertFalse(farm_robot_work_plan(
+            "Fazenda Sol", "plant", "drone",
+            "San", False)["ok"])
+        self.assertTrue(farm_daily_routine_plan(
+            "Fazenda Sol", "San")["ok"])
+
+
+class TestFarmMachines(unittest.TestCase):
+    def test_tractors_harvesters(self):
+        for kind in ["tractor", "harvester", "planter"]:
+            self.assertTrue(farm_machine_plan(
+                kind, "trabalho", "San", True)["ok"])
+        self.assertFalse(farm_machine_plan(
+            "tractor", "trabalho", "San", False)["ok"])
+        self.assertFalse(farm_machine_fleet_plan(
+            [{"id": "trator-1", "watching": False}],
+            "San")["ok"])
+
+
+class TestAutonomousMower(unittest.TestCase):
+    def test_mower_supervised(self):
+        self.assertTrue(autonomous_lawn_mower_plan(
+            "jardim", "San", True)["ok"])
+        self.assertFalse(autonomous_lawn_mower_plan(
+            "jardim", "San", False)["ok"])
+        self.assertFalse(mower_safety_guard(
+            True, False)["ok"])
+        self.assertTrue(mower_safety_guard(
+            False, False)["ok"])
+
+
+class TestUpdateExtensionTrust(unittest.TestCase):
+    def test_verified_update_no_drift(self):
+        self.assertTrue(
+            trusted_software_update_evidence_check(
+                "1.7.0", "1.8.0", True, True)["ok"])
+        self.assertFalse(browser_extension_permission_drift(
+            ["tabs"], ["tabs", "cookies"], ["tabs"])["ok"])
+        self.assertTrue(account_recovery_readiness_plan(
+            "San")["ok"])
+
+
+class TestSecuritySystem(unittest.TestCase):
+    def test_home_and_factory_security(self):
+        self.assertTrue(security_system_plan(
+            "Casa", "home", ["camera", "drone"],
+            "San", True)["ok"])
+        self.assertTrue(security_system_plan(
+            "Fabrica", "factory",
+            ["camera", "robot", "humanoid"],
+            "San", True)["ok"])
+        self.assertFalse(security_response_guard(
+            "attack")["ok"])
+
+
+class TestPoliceSupport(unittest.TestCase):
+    def test_police_support(self):
+        self.assertTrue(police_support_plan(
+            "drone-1", "search_missing_person",
+            "Capitao Silva", True)["ok"])
+        self.assertFalse(police_support_plan(
+            "drone-1", "search_missing_person",
+            "", True)["ok"])
+        self.assertFalse(police_action_guard("chase")["ok"])
+
+
+class TestPoliceLocationMap(unittest.TestCase):
+    def test_authorized_search_map(self):
+        self.assertTrue(police_location_map_plan(
+            "BO-123", "Capitao Silva", True, True)["ok"])
+        self.assertFalse(police_location_map_plan(
+            "BO-123", "Capitao Silva", False, True)["ok"])
+        self.assertFalse(location_tracking_guard(
+            False, "missing_person")["ok"])
+
+
+class TestPrivacyLifecycle(unittest.TestCase):
+    def test_no_hidden_exposure(self):
+        self.assertFalse(local_ai_data_exposure_preview(
+            ["nome"], ["nome", "localizacao"],
+            [], False)["ok"])
+        self.assertFalse(
+            personal_data_retention_conflict_check(
+                True, True, True)["ok"])
+        self.assertTrue(voice_transcript_retention_plan(
+            "San")["ok"])
