@@ -4,6 +4,40 @@ from datetime import datetime
 from automation_toolkit import (
     autonomy_policy, escalation_check,
     plan_diff, approval_scope_check, rate_limit_plan,
+    event_continuity_guard, data_contract_firewall,
+    semantic_unit_guard,
+    robot_payload_contract, cross_system_completion_contract,
+    human_preference_boundary,
+    exception_resolution_registry, robot_energy_reserve_planner,
+    ai_response_cache_plan, ai_context_trimmer, ai_model_router,
+    ai_parallel_batch_plan, ai_answer_verifier, ai_speed_report,
+    trusted_input_origin_contract, cumulative_effect_budget,
+    safety_drill, witness_receipt, check_witness_receipt,
+    attention_budget,
+    intent_mirror_code, intent_mirror_check,
+    novelty_quarantine_route, irreversibility_budget,
+    automation_blast_radius_estimator,
+    authorization_dependency_tracker,
+    negative_capability_contract, critical_context_integrity,
+    blind_second_opinion, absence_receipt, hero_recipes,
+    external_effect_receipt_validator, data_residency_boundary,
+    output_contract_check, refusal_record_report,
+    documented_names_check,
+    fiction_law_priority_check, guardian_control_check,
+    companion_attachment_guard, memory_loop_guard,
+    connected_augmentation_guard,
+    global_read_only_check, hero_expiry_report,
+    trust_changelog, duty_officer_check,
+    first_contact_quarantine, eject_button_plan,
+    two_person_rule_check, stale_map_check,
+    authorization_purpose_continuity,
+    automation_separation_of_duties,
+    automation_assumption_register,
+    rule_evaluation_order, captain_log_report,
+    concurrent_write_conflict_guard,
+    policy_reachability_analyzer,
+    reference_frame_consistency,
+    supermarket_expiry_check,
     hotel_housekeeping_order, robot_route_conflict_check,
     evidence_gate, impact_graph, reality_reconciliation,
     humanoid_catalog, humanoid_task_plan,
@@ -1232,3 +1266,507 @@ class TrustCoreTests(unittest.TestCase):
              "r2": [{"zone": "A", "slot": 1}]}, supervisor="Ana")
         self.assertFalse(clash["ready"])
         self.assertEqual(len(clash["conflicts"]), 1)
+
+
+class TestAutomationGuards(unittest.TestCase):
+    def test_event_continuity(self):
+        ok = event_continuity_guard(
+            [{"seq": 2}, {"seq": 1}, {"seq": 1}], 1, 2)
+        self.assertTrue(ok["ok"])
+        self.assertEqual(ok["duplicates_dropped"], 1)
+        gap = event_continuity_guard([{"seq": 1}, {"seq": 3}], 1, 3)
+        self.assertFalse(gap["ok"])
+        self.assertTrue(gap["escalate"])
+        self.assertEqual(gap["missing"], [2])
+        clash = event_continuity_guard(
+            [{"seq": 1, "v": "a"}, {"seq": 1, "v": "b"}], 1, 1)
+        self.assertFalse(clash["ok"])
+        self.assertEqual(clash["conflicts"], [1])
+        self.assertFalse(event_continuity_guard(
+            [{"seq": True}], 1, 1)["ok"])
+
+    def test_data_contract_firewall(self):
+        schema = {"quantity": {"type": "integer", "min": 0, "max": 100},
+                  "active": {"type": "boolean"},
+                  "product": {"type": "string", "max_length": 80}}
+        self.assertTrue(data_contract_firewall(
+            {"quantity": 3, "active": True, "product": "x"}, schema)["ok"])
+        bad = data_contract_firewall(
+            {"quantity": "false", "active": "false", "extra": 1}, schema)
+        self.assertFalse(bad["ok"])
+        self.assertTrue(bad["escalate"])
+        self.assertFalse(data_contract_firewall(
+            {"quantity": True, "active": True, "product": "x"},
+            schema)["ok"])
+        self.assertFalse(data_contract_firewall(
+            {"quantity": 101, "active": True, "product": "x"},
+            schema)["ok"])
+
+    def test_semantic_unit_guard(self):
+        self.assertEqual(
+            semantic_unit_guard(150, "cm", "m")["converted"], 1.5)
+        self.assertFalse(semantic_unit_guard(5, "kg", "m")["ok"])
+        over = semantic_unit_guard(2500, "g", "kg", maximum=2)
+        self.assertFalse(over["ok"])
+        self.assertTrue(over["escalate"])
+        self.assertFalse(semantic_unit_guard(1, "parsec", "m")["ok"])
+        self.assertFalse(semantic_unit_guard("nan", "m", "cm")["ok"])
+
+
+class TestStrictBooleans(unittest.TestCase):
+    """Bug hunt 25/12/2026: truthy strings must never approve."""
+
+    def test_confirmed_string_never_confirms(self):
+        from automation_toolkit import ActionPermissions, perform_action
+        called = []
+        perms = ActionPermissions(allow_payments=True, confirm_above=5)
+        result = perform_action("payment", "x",
+                                lambda: called.append(1), perms,
+                                amount=10, confirmed="yes")
+        self.assertEqual(result["status"], "needs_confirmation")
+        self.assertEqual(called, [])
+
+    def test_approval_box_string_never_approves(self):
+        box = ApprovalBox()
+        rid = box.request("payment", "pay", amount=10)
+        self.assertEqual(box.decide(rid, "false")["state"], "rejected")
+        box2 = ApprovalBox()
+        rid2 = box2.request("payment", "pay", amount=10)
+        self.assertEqual(box2.decide(rid2, True)["state"], "approved")
+
+    def test_approval_box_rejects_nan_amount(self):
+        box = ApprovalBox()
+        with self.assertRaises(ValueError):
+            box.request("payment", "pay", amount=float("nan"))
+
+
+class TestContracts(unittest.TestCase):
+    def test_robot_payload(self):
+        cap = {"max_mass_g": 5000, "margin_bps": 2000}
+        ok = robot_payload_contract({"mass_g": 3000}, cap,
+                                    supervisor="Ana")
+        self.assertTrue(ok["ok"])
+        self.assertFalse(ok["moves_robot"])
+        over = robot_payload_contract({"mass_g": 4500}, cap,
+                                      supervisor="Ana")
+        self.assertFalse(over["ok"])
+        self.assertEqual(over["reason"], "mass_limit_exceeded")
+        self.assertFalse(robot_payload_contract(
+            {"mass_g": 10, "hazardous": True}, cap,
+            supervisor="Ana")["ok"])
+        self.assertFalse(robot_payload_contract(
+            {"mass_g": 10}, cap)["ok"])  # no supervisor
+
+    def test_cross_system(self):
+        done = cross_system_completion_contract("op", ["a", "b"], [
+            {"operation_id": "op", "system_id": "a",
+             "status": "confirmed"},
+            {"operation_id": "op", "system_id": "b",
+             "status": "confirmed"}])
+        self.assertTrue(done["ok"])
+        partial = cross_system_completion_contract("op", ["a", "b"], [
+            {"operation_id": "op", "system_id": "a",
+             "status": "confirmed"}])
+        self.assertFalse(partial["ok"])
+        self.assertFalse(partial["escalate"])
+        unknown = cross_system_completion_contract("op", ["a"], [
+            {"operation_id": "op", "system_id": "a",
+             "status": "unknown"}])
+        self.assertTrue(unknown["escalate"])
+        self.assertFalse(unknown["retry_automatically"])
+
+    def test_preference_boundary(self):
+        consent = {"subject_id": "p1", "purpose": "home",
+                   "preference": "room_access", "value": "denied",
+                   "consented": True, "expires_at": 9999999999}
+        r = human_preference_boundary(consent, "p1", "home",
+                                      "room_access", True, now=100)
+        self.assertTrue(r["ok"])
+        self.assertFalse(r["escalate"])  # refusal is respected
+        self.assertFalse(human_preference_boundary(
+            consent, "p1", "other", "room_access", True,
+            now=100)["ok"])
+        self.assertFalse(human_preference_boundary(
+            None, "p1", "home", "room_access", True, now=100)["ok"])
+        self.assertFalse(human_preference_boundary(
+            consent, "p1", "home", "room_access", False,
+            now=100)["ok"])
+
+
+class TestRecoveryEnergy(unittest.TestCase):
+    def test_exception_registry(self):
+        plan = exception_resolution_registry(
+            "temporary_read_failure", "failed_without_effect", 1, 10,
+            True)
+        self.assertTrue(plan["ok"])
+        self.assertEqual(plan["plan"]["attempts_remaining"], 2)
+        self.assertFalse(exception_resolution_registry(
+            "temporary_read_failure", "unknown", 0, 0, True)["ok"])
+        self.assertFalse(exception_resolution_registry(
+            "temporary_read_failure", "failed_without_effect", 3, 10,
+            True)["ok"])
+        stopped = exception_resolution_registry(
+            "temporary_read_failure", "failed_without_effect", 0, 0,
+            True, kill_switch_active=True)
+        self.assertFalse(stopped["ok"])
+        self.assertFalse(stopped["escalate"])
+        self.assertFalse(exception_resolution_registry(
+            "made_up_error", "failed_without_effect", 0, 0, True)["ok"])
+
+    def test_energy_reserve(self):
+        ok = robot_energy_reserve_planner(
+            1_000_000, 8000, 9000, 300_000, 100_000, 100_000, 5,
+            True, True, supervisor="Ana")
+        self.assertTrue(ok["ok"])
+        self.assertEqual(ok["available_mwh"], 720_000)
+        self.assertEqual(ok["needed_mwh"], 580_000)
+        self.assertFalse(robot_energy_reserve_planner(
+            1_000_000, 8000, 9000, 300_000, 100_000, 0, 5, True, True,
+            supervisor="Ana")["ok"])  # zero reserve rejected
+        self.assertFalse(robot_energy_reserve_planner(
+            1_000_000, 8000, 9000, 300_000, 100_000, 100_000, 60,
+            True, True, supervisor="Ana")["ok"])  # stale reading
+
+
+class TestAiSpeed(unittest.TestCase):
+    def test_cache_and_router(self):
+        import hashlib
+        key = hashlib.sha256("ola".encode()).hexdigest()[:16]
+        plan = ai_response_cache_plan(["Ola", "nova"], {key: "Oi"})
+        self.assertEqual(plan["model_calls_saved"], 1)
+        models = [{"name": "fast", "quality_tier": 1, "speed_tier": 3},
+                  {"name": "strong", "quality_tier": 3,
+                   "speed_tier": 1}]
+        self.assertEqual(ai_model_router(
+            {"difficulty": "easy"}, models)["model"], "fast")
+        self.assertEqual(ai_model_router(
+            {"difficulty": "hard"}, models)["model"], "strong")
+        self.assertFalse(ai_model_router(
+            {"difficulty": "hard"}, models[:1])["ok"])
+
+    def test_parallel_and_verifier(self):
+        plan = ai_parallel_batch_plan(
+            [{"id": "a"}, {"id": "b"},
+             {"id": "c", "depends_on": ["a", "b"]}], max_parallel=2)
+        self.assertEqual(plan["waves"], [["a", "b"], ["c"]])
+        self.assertFalse(ai_parallel_batch_plan(
+            [{"id": "a", "depends_on": ["b"]},
+             {"id": "b", "depends_on": ["a"]}])["ok"])
+        self.assertTrue(ai_answer_verifier(
+            "tem preco", ["preco"], ["garantido"])["ok"])
+        self.assertFalse(ai_answer_verifier(
+            "lucro garantido", ["preco"], ["garantido"])["ok"])
+
+    def test_trimmer_and_report(self):
+        text = "inicio\n" + "x" * 500 + "\nlinha preco importante\nfim"
+        out = ai_context_trimmer(text, 200, ["preco"])
+        self.assertTrue(out["trimmed"])
+        self.assertLessEqual(out["chars_after"], 200)
+        report = ai_speed_report(
+            [{"model": "m", "latency_ms": 100, "ok": True},
+             {"model": "m", "latency_ms": 300, "ok": True}])
+        self.assertEqual(report["models"]["m"]["median_latency_ms"],
+                         200.0)
+
+
+class TestTrustBudget(unittest.TestCase):
+    def test_origin_contract(self):
+        self.assertFalse(trusted_input_origin_contract(
+            "confirmed", "advisory_ai", "authorize_operation", 0)["ok"])
+        self.assertTrue(trusted_input_origin_contract(
+            "confirmed", "approval_service", "authorize_operation",
+            10)["ok"])
+        self.assertFalse(trusted_input_origin_contract(
+            "kill_switch_active", "core_control", "operation_control",
+            60)["ok"])  # stale
+        self.assertTrue(trusted_input_origin_contract(
+            "suggested_procedure", "advisory_ai", "advice")["ok"])
+
+    def test_cumulative_budget(self):
+        ops = [{"operation_id": f"op{i}", "value_minor": 2500}
+               for i in range(5)]
+        result = cumulative_effect_budget(ops, 10000)
+        self.assertEqual(len(result["reserved"]), 4)
+        self.assertEqual(result["rejected"][0]["reason"],
+                         "budget_exceeded")
+        self.assertEqual(result["remaining_minor"], 0)
+        conflict = cumulative_effect_budget(
+            [{"operation_id": "a", "value_minor": 100},
+             {"operation_id": "a", "value_minor": 200}], 10000)
+        self.assertFalse(conflict["ok"])
+
+
+class TestClaudeAudit(unittest.TestCase):
+    def test_witness_receipt(self):
+        chained = audit_hash_chain([{"a": 1}, {"a": 2}, {"a": 3}])
+        receipt = witness_receipt(chained)["receipt"]
+        self.assertTrue(check_witness_receipt(receipt, chained)["ok"])
+        self.assertFalse(check_witness_receipt(
+            receipt, chained[:2])["ok"])  # truncated
+        rewritten = audit_hash_chain([{"a": 9}, {"a": 2}, {"a": 3}])
+        self.assertFalse(check_witness_receipt(
+            receipt, rewritten)["ok"])
+
+    def test_drill_and_attention(self):
+        failed = safety_drill("kill_after_effect", False, True,
+                              True, True)
+        self.assertFalse(failed["ok"])
+        self.assertTrue(failed["quarantine"])
+        self.assertTrue(safety_drill(
+            "deny_approval", False, False, True, True)["ok"])
+        budget = attention_budget(
+            20, 10, [{"id": 1, "risk": "LOW"},
+                     {"id": 2, "risk": "HIGH"}])
+        self.assertEqual([p["id"] for p in budget["surface_now"]], [2])
+        self.assertEqual([p["id"] for p in budget["defer_grouped"]],
+                         [1])
+
+
+class TestMirrorQuarantine(unittest.TestCase):
+    def test_intent_mirror(self):
+        code = intent_mirror_code("payment", "loja", 100,
+                                  {"item": "x"})
+        prop = {"kind": "payment", "target": "loja", "amount": 100,
+                "params": {"item": "x"}, "expires_at": 999}
+        self.assertTrue(intent_mirror_check(
+            prop, code, now=100, switch_on=True)["ok"])
+        changed = dict(prop, amount=999)
+        self.assertFalse(intent_mirror_check(
+            changed, code, now=100, switch_on=True)["ok"])
+        self.assertFalse(intent_mirror_check(
+            prop, code, now=100, switch_on=False)["ok"])
+        self.assertFalse(intent_mirror_check(
+            prop, code, now=100, switch_on=True,
+            already_used=True)["ok"])
+
+    def test_quarantine_and_budget(self):
+        self.assertEqual(novelty_quarantine_route(
+            "quarantine", 3, 0, True, True)["route"], "observe_only")
+        self.assertEqual(novelty_quarantine_route(
+            "quarantine", 12, 0, True, True)["route"], "real")
+        self.assertEqual(novelty_quarantine_route(
+            "trusted", 0, 0, False, False)["route"], "observe_only")
+        budget = irreversibility_budget(
+            [{"kind": "delete"}, {"kind": "send"},
+             {"kind": "payment", "amount_points": 50}], cap_points=20)
+        self.assertEqual(len(budget["accepted"]), 2)
+        self.assertEqual(len(budget["held"]), 1)
+
+
+class TestBlastAuthority(unittest.TestCase):
+    def test_blast_radius(self):
+        comps = {"orders": {"impact": {"records": 20},
+                            "depends_on": ["billing"]},
+                 "billing": {"impact": {"records": 120},
+                             "depends_on": []}}
+        over = automation_blast_radius_estimator(
+            comps, "orders", {"records": 100})
+        self.assertFalse(over["ok"])
+        self.assertEqual(over["totals"]["records"], 140)
+        self.assertTrue(automation_blast_radius_estimator(
+            comps, "orders", {"records": 200})["ok"])
+        self.assertFalse(automation_blast_radius_estimator(
+            comps, "orders", {})["ok"])  # no limit = zero
+
+    def test_authorization_chain_and_negative(self):
+        auths = {"root": {"parents": [], "scope": ["read", "pay"],
+                          "revoked": True},
+                 "child": {"parents": ["root"], "scope": ["read"]}}
+        result = authorization_dependency_tracker(auths, "child",
+                                                  now=100)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["reason"], "ancestor_revoked")
+        self.assertFalse(negative_capability_contract(
+            "pay", ["pay"], ["pay"])["ok"])
+        self.assertTrue(negative_capability_contract(
+            "read", ["read"], ["pay"])["ok"])
+        self.assertTrue(critical_context_integrity(
+            "regra A depois regra B", ["regra A", "regra B"])["ok"])
+        self.assertFalse(critical_context_integrity(
+            "só regra B", ["regra A", "regra B"])["ok"])
+
+
+class TestOpinionAbsenceHeroes(unittest.TestCase):
+    def test_second_opinion(self):
+        self.assertTrue(blind_second_opinion(100, 100)["ok"])
+        self.assertFalse(blind_second_opinion(100, 999)["ok"])
+        self.assertFalse(blind_second_opinion(
+            100, RuntimeError("x"))["ok"])
+
+    def test_absence_and_expiry_fix(self):
+        chained = audit_hash_chain(
+            [{"kind": "send", "status": "executed"}])
+        self.assertTrue(absence_receipt(chained, "payment")["ok"])
+        self.assertFalse(absence_receipt(chained, "send")["ok"])
+        from datetime import date
+        alerts = supermarket_expiry_check(
+            [{"name": "leite", "expiry": "2026-12-20"}],
+            within_days=3, today=date(2026, 12, 25))
+        self.assertIn("remove from shelf", alerts[0]["suggestion"])
+        with self.assertRaises(ValueError):
+            supermarket_expiry_check([], within_days=True)
+        self.assertEqual(len(hero_recipes()["heroes"]), 5)
+
+
+class TestReceiptResidencyContracts(unittest.TestCase):
+    def test_receipt_validator(self):
+        contract = {"operation_id": "op1", "namespace": "shop",
+                    "effect_type": "payment",
+                    "parameters_sha256": "abc",
+                    "expected_origin": "bank", "policy_version": "v1"}
+        receipt = {"operation_id": "op1", "namespace": "shop",
+                   "effect_type": "payment",
+                   "parameters_sha256": "abc", "origin": "bank",
+                   "policy_version": "v1", "status": "confirmed"}
+        self.assertTrue(external_effect_receipt_validator(
+            contract, receipt)["ok"])
+        self.assertFalse(external_effect_receipt_validator(
+            contract, dict(receipt, operation_id="op2"))["ok"])
+        self.assertFalse(external_effect_receipt_validator(
+            contract, dict(receipt, status="unknown"))["ok"])
+
+    def test_residency_and_contracts(self):
+        self.assertFalse(data_residency_boundary(
+            "personal",
+            [{"name": "local", "region": "BR"},
+             {"name": "backup", "region": "US"}],
+            {"personal": ["BR"]})["ok"])
+        self.assertTrue(output_contract_check(
+            "split_expense",
+            {"shares": {"a": 50, "b": 50}, "total": 100})["ok"])
+        self.assertFalse(output_contract_check(
+            "split_expense",
+            {"shares": {"a": 50, "b": 40}, "total": 100})["ok"])
+        report = refusal_record_report(
+            [{"recipe": "pay", "reason": "switch off"}] * 2)
+        self.assertEqual(report["total_refusals"], 2)
+        heroes = [h["name"] for h in hero_recipes()["heroes"]]
+        self.assertTrue(documented_names_check(heroes)["ok"])
+
+
+class TestFictionLessons2(unittest.TestCase):
+    def test_priorities_and_guardian(self):
+        self.assertEqual(fiction_law_priority_check(
+            True, False, False)["decision"], "refuse_and_escalate")
+        self.assertEqual(fiction_law_priority_check(
+            False, False, True)["decision"],
+            "yield_to_people_and_orders")
+        self.assertFalse(guardian_control_check(
+            True, False, False)["ok"])
+        self.assertTrue(guardian_control_check(
+            False, True, True)["ok"])
+
+    def test_companion_memory_augmentation(self):
+        self.assertFalse(companion_attachment_guard(
+            True, True, False, True)["ok"])
+        self.assertTrue(companion_attachment_guard(
+            False, False, True, True)["ok"])
+        self.assertFalse(memory_loop_guard(True, False, False)["ok"])
+        self.assertFalse(connected_augmentation_guard(
+            True, True, False, False)["ok"])
+        self.assertTrue(connected_augmentation_guard(
+            True, False, True, True)["ok"])
+
+
+class TestReadOnlyAndHeroExpiry(unittest.TestCase):
+    def test_read_only_ceiling(self):
+        self.assertFalse(global_read_only_check(True, "payment")["ok"])
+        self.assertTrue(global_read_only_check(True, "read")["ok"])
+        self.assertTrue(global_read_only_check(False, "payment")["ok"])
+
+    def test_hero_expiry(self):
+        report = hero_expiry_report(
+            [{"name": "a", "review_date": "2027-01-01"},
+             {"name": "b", "review_date": "2026-01-01"}],
+            "2026-12-25")
+        self.assertEqual(report["current"], ["a"])
+        self.assertEqual(report["expired_demoted"], ["b"])
+
+
+class TestTrustAndFiction3(unittest.TestCase):
+    def test_trust_changelog_honesty(self):
+        bad = trust_changelog(
+            "0.56.0",
+            [{"name": "split_expense", "status": "reverified"}], [])
+        self.assertFalse(bad["ok"])
+        good = trust_changelog(
+            "0.56.0",
+            [{"name": "split_expense", "status": "reverified",
+              "evidence": "test_split_expense"}],
+            ["Windows/macOS not verified"])
+        self.assertTrue(good["ok"])
+        self.assertIn("Not verified", good["markdown"])
+
+    def test_fiction_mechanisms(self):
+        self.assertFalse(duty_officer_check("", "payment")["ok"])
+        self.assertTrue(duty_officer_check("San", "payment")["ok"])
+        self.assertFalse(first_contact_quarantine(
+            "api", False, False)["may_influence"])
+        self.assertEqual(eject_button_plan(True, False)["decision"],
+                         "stop_now")
+        self.assertFalse(two_person_rule_check(
+            "critical", ["san", "san"])["ok"])
+        self.assertTrue(two_person_rule_check(
+            "critical", ["san", "maria"])["ok"])
+        self.assertFalse(stale_map_check(40, 30)["ok"])
+
+
+class TestPurposeDutiesAssumptions(unittest.TestCase):
+    def test_purpose_only_narrows(self):
+        self.assertTrue(authorization_purpose_continuity(
+            "document_organization", "document_indexing",
+            ["document_indexing"])["ok"])
+        self.assertFalse(authorization_purpose_continuity(
+            "document_organization", "marketing_campaign",
+            ["marketing_campaign"])["ok"])
+
+    def test_duties_and_assumptions(self):
+        self.assertFalse(automation_separation_of_duties(
+            {"creator": "a", "approver": "b"},
+            {"a": "san", "b": "san"})["ok"])
+        self.assertTrue(automation_separation_of_duties(
+            {"creator": "a", "approver": "b"},
+            {"a": "san", "b": "maria"})["ok"])
+        self.assertFalse(automation_assumption_register(
+            [{"condition_id": "x", "critical": True,
+              "status": "unverified"}])["ok"])
+        self.assertTrue(automation_assumption_register(
+            [{"condition_id": "x", "critical": True,
+              "status": "verified", "evidence_ref": "test_x"}])["ok"])
+
+
+class TestRuleOrderAndCaptainLog(unittest.TestCase):
+    def test_rule_order(self):
+        self.assertEqual(rule_evaluation_order(
+            {"global_read_only": "block",
+             "approval": "block"})["winning_rule"],
+            "global_read_only")
+        self.assertEqual(rule_evaluation_order(
+            {"prohibition": "block"})["winning_rule"], "prohibition")
+        self.assertEqual(rule_evaluation_order(
+            {})["decision"], "proceed")
+
+    def test_captain_log(self):
+        report = captain_log_report("2026-12-25", 10, 2, ["lesson"])
+        self.assertTrue(report["ok"])
+        self.assertIn("Refusals: 2", report["markdown"])
+        self.assertFalse(captain_log_report("x", -1, 0, [])["ok"])
+
+
+class TestConcurrencyPolicyFrames(unittest.TestCase):
+    def test_write_conflict(self):
+        self.assertFalse(concurrent_write_conflict_guard(10, 11)["ok"])
+        self.assertTrue(concurrent_write_conflict_guard(10, 10)["ok"])
+
+    def test_policy_and_frames(self):
+        self.assertFalse(policy_reachability_analyzer(
+            ["start", "ok", "forbidden"],
+            [{"from": "start", "to": "ok"},
+             {"from": "start", "to": "forbidden"}],
+            ["forbidden"], ["ok"])["ok"])
+        self.assertTrue(policy_reachability_analyzer(
+            ["start", "ok"], [{"from": "start", "to": "ok"}],
+            ["forbidden"], ["ok"])["ok"])
+        self.assertFalse(reference_frame_consistency(
+            {"frame_id": "a", "revision": "1"},
+            {"frame_id": "b", "revision": "1"})["ok"])
