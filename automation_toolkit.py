@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 
 __all__ = [
     "Task",
@@ -84,6 +84,14 @@ __all__ = [
     "flashcards",
     "decision_matrix",
     "inventory_plan",
+    "medication_reminder_plan",
+    "appointment_prep_plan",
+    "energy_saving_plan",
+    "waste_sorting_plan",
+    "event_plan",
+    "job_application_plan",
+    "delivery_route_plan",
+    "classroom_plan",
     "export_manifest",
     "RECIPE_CATEGORIES",
 ]
@@ -981,6 +989,135 @@ def inventory_plan(items: list[dict]) -> dict:
             "expiring_first": [i["name"] for i in expiring]}
 
 
+# --- More audiences: health routines, school, home, work, services ------
+# Plans and reminders only. Medication entries are the person's own
+# schedule copied back as reminders: no dosage advice, no diagnosis,
+# no patient data stored, and a qualified professional stays in charge.
+
+def medication_reminder_plan(medicines: list[dict]) -> dict:
+    """Reminder plan from the person's own schedule (name + times).
+
+    Medicine: {'name', 'times': ['08:00', ...], 'stock_days' optional}
+    Never suggests doses or changes; flags when stock may run low so
+    the person can talk to their pharmacist/doctor in time.
+    """
+    reminders, low_stock = [], []
+    for med in medicines:
+        for time in sorted(med.get("times", [])):
+            reminders.append({"time": time, "medicine": med["name"],
+                              "note": "as prescribed by your professional"})
+        if med.get("stock_days") is not None and med["stock_days"] <= 7:
+            low_stock.append({"medicine": med["name"],
+                              "stock_days": med["stock_days"],
+                              "action": "ask pharmacist/doctor about refill"})
+    reminders.sort(key=lambda r: r["time"])
+    return {"reminders": reminders, "low_stock_alerts": low_stock,
+            "safety": "reminders only; no dosage advice"}
+
+
+def appointment_prep_plan(appointment: str, documents: list[str] | None = None,
+                          questions: list[str] | None = None) -> dict:
+    """Prepare for a doctor, bank, school or office appointment."""
+    return {"appointment": appointment,
+            "bring": documents or ["photo ID", "appointment confirmation"],
+            "questions_to_ask": questions or [],
+            "before": ["confirm time and address", "plan transport",
+                       "arrive 15 minutes early"],
+            "after": ["write down what was decided",
+                      "note next steps and dates"]}
+
+
+def energy_saving_plan(appliances: list[dict],
+                       price_per_kwh: float | None = None) -> dict:
+    """Estimate home/business energy use and where to save first.
+
+    Appliance: {'name', 'watts', 'hours_per_day'}
+    """
+    rows = []
+    for a in appliances:
+        kwh_month = a["watts"] / 1000 * a.get("hours_per_day", 1) * 30
+        row = {"name": a["name"], "kwh_per_month": round(kwh_month, 2)}
+        if price_per_kwh is not None:
+            row["cost_per_month"] = round(kwh_month * price_per_kwh, 2)
+        rows.append(row)
+    rows.sort(key=lambda r: -r["kwh_per_month"])
+    return {"appliances_by_use": rows,
+            "total_kwh_per_month": round(sum(r["kwh_per_month"] for r in rows), 2),
+            "first_savings": [r["name"] for r in rows[:3]],
+            "note": "estimate only; check your bill/meter"}
+
+
+def waste_sorting_plan(items: list[str]) -> dict:
+    """Sort household items into common recycling/compost/trash groups."""
+    groups = {"recyclable": [], "compost": [], "trash": [], "check_local_rules": []}
+    hints = {"recyclable": ("bottle", "can", "cardboard", "paper", "glass", "plastic"),
+             "compost": ("banana", "apple core", "coffee grounds", "egg shell", "vegetable"),
+             "trash": ("diaper", "tissue", "broken ceramic")}
+    for item in items:
+        low = item.lower()
+        placed = "check_local_rules"
+        for group, words in hints.items():
+            if any(w in low for w in words):
+                placed = group
+                break
+        groups[placed].append(item)
+    groups["note"] = "local rules vary; when unsure, check your city guide"
+    return groups
+
+
+def event_plan(event: str, guests: int, budget: float | None = None) -> dict:
+    """Simple party/event plan: quantities, checklist and budget split."""
+    plan = {"event": event, "guests": guests,
+            "food_kg_estimate": round(guests * 0.4, 1),
+            "drinks_liters_estimate": round(guests * 0.6, 1),
+            "checklist": ["venue", "invitations (draft, human sends)",
+                          "food and drinks", "music", "clean-up plan"]}
+    if budget is not None and guests > 0:
+        plan["budget_per_guest"] = round(budget / guests, 2)
+    return plan
+
+
+def job_application_plan(job: str, skills: list[str],
+                         requirements: list[str]) -> dict:
+    """Match your skills to a job posting; drafts only, never applies."""
+    mine = {s.lower() for s in skills}
+    matched = [r for r in requirements if r.lower() in mine]
+    missing = [r for r in requirements if r.lower() not in mine]
+    return {"job": job, "matched_skills": matched,
+            "gaps_to_address": missing,
+            "cover_letter_outline": [
+                "who you are", "matched skills with examples",
+                "how you will close the gaps", "polite closing"],
+            "note": "draft only; the person reviews and sends"}
+
+
+def delivery_route_plan(stops: list[dict]) -> dict:
+    """Order delivery/service stops by priority then distance (plan only).
+
+    Stop: {'address', 'priority' 1=urgent.., 'km' from start optional}
+    """
+    ordered = sorted(stops, key=lambda s: (s.get("priority", 2),
+                                           s.get("km", 0)))
+    return {"route": [s["address"] for s in ordered],
+            "stops": len(ordered),
+            "total_km_estimate": round(sum(s.get("km", 0) for s in ordered), 1),
+            "note": "plan only; driver confirms traffic and safety"}
+
+
+def classroom_plan(topic: str, students: int, minutes: int = 45) -> dict:
+    """Lesson plan skeleton for teachers (any subject, any age)."""
+    intro = max(5, minutes // 6)
+    practice = max(10, minutes // 3)
+    closing = max(5, minutes // 9)
+    main = max(5, minutes - intro - practice - closing)
+    return {"topic": topic, "students": students,
+            "segments": [{"part": "warm-up/intro", "minutes": intro},
+                         {"part": "main explanation + examples", "minutes": main},
+                         {"part": "practice in pairs/groups", "minutes": practice},
+                         {"part": "check understanding + closing", "minutes": closing}],
+            "materials": ["board/slides", "practice sheet", "exit question"]}
+
+
 # --- Opt-in automatic actions ---------------------------------------------
 # Buying, paying, sending and deleting are OFF by default. The owner of
 # the automation turns each switch on explicitly, can set a maximum
@@ -1164,6 +1301,14 @@ for _name, _fn, _cat, _desc in [
     ("plant_watering_plan", plant_watering_plan, "real-life", "Plant watering routine plan"),
     ("pet_care_plan", pet_care_plan, "real-life", "Daily pet-care checklist plan"),
     ("document_expiry_plan", document_expiry_plan, "both", "Warn before documents expire"),
+    ("medication_reminder_plan", medication_reminder_plan, "real-life", "Own-schedule medicine reminders, no dosage advice"),
+    ("appointment_prep_plan", appointment_prep_plan, "both", "Prepare documents/questions for an appointment"),
+    ("energy_saving_plan", energy_saving_plan, "real-life", "Estimate energy use and first savings"),
+    ("waste_sorting_plan", waste_sorting_plan, "real-life", "Sort items: recyclable/compost/trash"),
+    ("event_plan", event_plan, "real-life", "Event quantities, checklist and budget per guest"),
+    ("job_application_plan", job_application_plan, "internet", "Skill match + cover-letter outline, draft only"),
+    ("delivery_route_plan", delivery_route_plan, "real-life", "Delivery/service stops ordered, plan only"),
+    ("classroom_plan", classroom_plan, "real-life", "Lesson plan skeleton for teachers"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)
 del _name, _fn, _cat, _desc

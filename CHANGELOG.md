@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0] - 2026-12-25
+- More audiences, plans/reminders only: medication_reminder_plan
+  (person's own schedule, no dosage advice, low-stock alert),
+  appointment_prep_plan, energy_saving_plan, waste_sorting_plan,
+  event_plan, job_application_plan (draft only), delivery_route_plan
+  and classroom_plan. Registered in the open recipe registry.
+
 ## [0.12.0] - 2026-12-25
 - Recipes suggested by other AIs (ChatGPT, Claude, Gemini, Grok,
   DeepSeek and Kimi consulted; Qwen/Copilot blocked), implemented from
