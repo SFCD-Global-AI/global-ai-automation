@@ -1,4 +1,4 @@
-# GLOBAL AI Automation
+# GLOBAL AI AUTOMATION for general-purpose use
 
 ### ai-automation-toolkit — the open safety layer for automation
 
