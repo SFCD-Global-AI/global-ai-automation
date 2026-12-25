@@ -4,8 +4,11 @@ Thank you for helping people automate everyday life, safely.
 
 ## Ways to help
 
-- **New automation recipe**: a small, original helper or example that saves
-  real time (home, study, work, small business, internet).
+- **New automation recipe**: this is a general-purpose toolkit for
+  everyone — add a small, original helper for anything that needs
+  automating, on the internet or in everyday real life (home, study,
+  work, small business, routines). Register it with `register_recipe`
+  (category `internet`, `real-life` or `both`) and ship a test.
 - **Translations**: reminder/action-item phrases in your language.
 - **Tests and bug reports**: especially edge cases.
 - **Docs**: clearer examples, in English or your language.

@@ -1,22 +1,28 @@
 # ai-automation-toolkit
 
-Open-source AI automation tools to help people automate everyday tasks in
-real life and on the internet — safely, with a human always in control.
+A **general-purpose automation toolkit for everyone**: open-source tools
+to automate whatever needs automating — on the internet (messages,
+prices, pages, content, files online) and in everyday real life (home,
+study, work, small business, routines, errands) — safely, with a human
+always in control.
 
-**Status:** early (0.4.0), built in the open. Contributions welcome from
-programmers everywhere: new automations, translations, tests and ideas.
+**Status:** early (0.8.0), built in the open. Anyone can add a new
+automation as a *recipe* (see below) — contributions welcome from
+programmers everywhere: new recipes, translations, tests and ideas.
 
 ## Principles
 
-- **Human in control.** Helpers plan, draft and check. They never spend
-  money, send messages, delete files or run arbitrary commands on their own.
+- **Human in control.** By default helpers only plan, draft and check.
+  Automatic actions — buying, paying, sending, deleting — are opt-in
+  switches the owner turns on, each separately, with optional spending
+  limits, a confirmation threshold and an audit log. Default: all off.
 - **Useful in real life.** Routines, reminders, notes, files, errands,
   study, small business and web watching — not only developer tasks.
 - **AI-ready, AI-optional.** The core needs no API key and makes no network
   calls. Outputs are plain data any AI assistant or script can consume.
 - **Zero required dependencies.** Pure Python 3.10+ standard library.
 
-## What's inside (0.4.0)
+## What's inside (0.8.0)
 
 | Helper | What it does |
 |---|---|
@@ -33,6 +39,35 @@ programmers everywhere: new automations, translations, tests and ideas.
 | `content_week` | Ideas → script → caption → review-then-post plan |
 | `inbox_triage` | Classifies messages, suggests action, never sends |
 | `price_watch` | Price drop / target check, no fetching, no buying |
+| `home_routine` / `grocery_plan` / `bill_reminders` | Home, shopping and bills plans (real life) |
+| `travel_checklist` / `habit_plan` / `budget_plan` | Trip, habit and budget plans (real life) |
+| `web_watch_plan` / `backup_plan` | Polite page watching and backup plans (internet) |
+| `register_recipe` / `list_recipes` / `run_recipe` | Open registry: anyone adds a general-purpose automation, tagged `internet`, `real-life` or `both` |
+
+## Add your own automation (open to everyone)
+
+```python
+from automation_toolkit import register_recipe, list_recipes, run_recipe
+
+register_recipe("water_plants", lambda days: {"water_every_days": days},
+                category="real-life", description="Watering routine")
+print(list_recipes("internet"))   # automations for the internet
+print(list_recipes("real-life"))  # automations for everyday life
+print(run_recipe("water_plants", 3))
+```
+
+Recipes plan, draft and check. Automatic actions run only through
+`perform_action` with the owner's switches on:
+
+```python
+from automation_toolkit import ActionPermissions, perform_action
+
+perms = ActionPermissions(allow_purchases=True, max_amount=100,
+                          confirm_above=50)  # sending/deleting stay off
+perform_action("purchase", "notebook", my_buy_function, perms, amount=79.9)
+# -> needs_confirmation (above 50); blocked if above 100 or switch off
+print(perms.audit_log)  # every attempt recorded
+```
 
 ## Quick start
 
@@ -68,6 +103,12 @@ python -m unittest discover -s tests -v
   study plan — runs fully in the browser, nothing is sent anywhere)
 - More recipes from the community (see the recipe-ideas issue)
 - Optional AI adapters (bring your own key) behind the same safe core
+
+## For companies and AI assistants
+
+Built to be embedded in AI assistants, apps and company tools:
+`export_manifest()` describes every recipe and the permission model as
+plain data. See [INTEGRATION.md](INTEGRATION.md).
 
 See [ROADMAP.md](ROADMAP.md). Ideas and pull requests are welcome —
 start with [CONTRIBUTING.md](CONTRIBUTING.md) and the good-first-issues.

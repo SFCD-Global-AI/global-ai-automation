@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.8.0] - 2026-12-25
+- Built to be embedded: `export_manifest()` machine-readable manifest
+  for AI assistants and companies, plus INTEGRATION.md explaining safe
+  embedding, the opt-in permission model and partnership paths.
+
+## [0.7.0] - 2026-12-25
+- Opt-in automatic actions requested by the owner: `ActionPermissions`
+  switches for purchases, payments, sending and deleting — each off by
+  default, enabled separately by whoever runs the automation, with
+  per-action spending limit, confirmation threshold and audit log.
+  `perform_action` never calls the handler when blocked/unconfirmed.
+
+## [0.6.0] - 2026-12-25
+- More general-purpose recipes for both worlds: `home_routine`,
+  `grocery_plan`, `bill_reminders`, `travel_checklist`, `habit_plan`,
+  `budget_plan` (real life) and `web_watch_plan`, `backup_plan`
+  (internet/both) — all plans only, human in control.
+
+## [0.5.0] - 2026-12-25
+- General-purpose vision: automation for everyone, on the internet and
+  in everyday real life. Open recipe registry (`register_recipe`,
+  `list_recipes`, `run_recipe`) with `internet` / `real-life` / `both`
+  categories, so any programmer can add a new automation without
+  editing the core. All built-in helpers pre-registered.
+
 ## [0.4.0] - 2026-12-25
 - Clickable demo page (`docs/index.html`): reminder, price-watch and
   study-plan tryouts that run fully in the browser — nothing typed is

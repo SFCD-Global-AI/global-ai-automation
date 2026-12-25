@@ -1,8 +1,10 @@
 """ai-automation-toolkit: safe, practical automation helpers for everyday life.
 
 Design principles:
-- Human in control: helpers plan, draft and check; they never spend money,
-  send messages, delete files or run arbitrary commands on their own.
+- Human in control: by default helpers only plan, draft and check.
+  Automatic actions (buying, paying, sending, deleting) exist only as
+  explicit opt-in switches the owner turns on, each one separately,
+  with optional spending limits and an audit log. Default: all off.
 - No required dependencies and no network calls in the core.
 - AI-ready: outputs are plain dicts/strings that any AI assistant, script
   or app can consume.
@@ -16,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.4.0"
+__version__ = "0.8.0"
 
 __all__ = [
     "Task",
@@ -33,6 +35,21 @@ __all__ = [
     "content_week",
     "inbox_triage",
     "price_watch",
+    "register_recipe",
+    "list_recipes",
+    "run_recipe",
+    "home_routine",
+    "grocery_plan",
+    "bill_reminders",
+    "travel_checklist",
+    "habit_plan",
+    "budget_plan",
+    "web_watch_plan",
+    "backup_plan",
+    "ActionPermissions",
+    "perform_action",
+    "export_manifest",
+    "RECIPE_CATEGORIES",
 ]
 
 
@@ -327,4 +344,267 @@ def price_watch(previous_price: float, current_price: float,
         "percent": percent,
         "dropped": current_price < previous_price,
         "target_reached": target_price is not None and current_price <= target_price,
+    }
+
+
+
+# --- General-purpose recipes: real life and internet ----------------------
+
+def home_routine(rooms: list[str], minutes_per_room: int = 15) -> dict:
+    """Plan a home cleaning/organizing round. Moves nothing."""
+    if minutes_per_room <= 0:
+        raise ValueError("minutes_per_room must be > 0")
+    steps = [{"room": r, "minutes": minutes_per_room,
+              "task": f"Tidy and clean: {r}"} for r in rooms]
+    return {"steps": steps, "total_minutes": minutes_per_room * len(rooms)}
+
+
+def grocery_plan(items: list[str], budget: float | None = None) -> dict:
+    """Organize a shopping list (dedupe, sort) with an optional budget note."""
+    seen = {}
+    for i in items:
+        if i.strip():
+            seen.setdefault(i.strip().lower(), i.strip())
+    clean = sorted(seen.values(), key=str.lower)
+    return {"items": clean, "count": len(clean), "budget": budget,
+            "note": "Check prices in store; nothing is bought automatically."}
+
+
+def bill_reminders(bills: list[dict], today=None) -> list[dict]:
+    """Sort bills by due date and flag what needs attention. Pays nothing.
+
+    Each bill: {'name': ..., 'due': 'YYYY-MM-DD', 'amount': optional}.
+    """
+    from datetime import date as _date
+    today = today or _date.today()
+    out = []
+    for b in bills:
+        due = _date.fromisoformat(str(b["due"]))
+        days = (due - today).days
+        out.append({**b, "days_until_due": days,
+                    "status": "overdue" if days < 0 else
+                              "due_soon" if days <= 3 else "scheduled"})
+    return sorted(out, key=lambda b: b["days_until_due"])
+
+
+def travel_checklist(destination: str, days: int = 3) -> dict:
+    """A packing/prep checklist plan for a trip. Books nothing."""
+    if days <= 0:
+        raise ValueError("days must be > 0")
+    base = ["documents", "phone charger", "medicines", "toiletries",
+            f"clothes for {days} days", "comfortable shoes"]
+    return {"destination": destination, "days": days,
+            "checklist": checklist(base)}
+
+
+def habit_plan(habit: str, days: int = 21, minutes: int = 10) -> list[dict]:
+    """A small daily habit plan that grows gently. Sends no reminders."""
+    if days <= 0 or minutes <= 0:
+        raise ValueError("days and minutes must be > 0")
+    return [{"day": d + 1, "habit": habit,
+             "minutes": minutes + (5 if d >= 7 else 0) + (5 if d >= 14 else 0)}
+            for d in range(days)]
+
+
+def budget_plan(income: float, expenses: dict) -> dict:
+    """Summarize a monthly budget. Moves no money, gives no financial advice."""
+    if income < 0 or any(v < 0 for v in expenses.values()):
+        raise ValueError("amounts must be >= 0")
+    total = round(sum(expenses.values()), 2)
+    return {"income": income, "expenses_total": total,
+            "remaining": round(income - total, 2),
+            "by_category": dict(sorted(expenses.items(),
+                                       key=lambda kv: -kv[1]))}
+
+
+def web_watch_plan(urls: list[str], check_every_hours: int = 24) -> dict:
+    """Plan polite page watching (respect site terms). Fetches nothing."""
+    if check_every_hours < 1:
+        raise ValueError("check at most once per hour per site")
+    return {"urls": list(dict.fromkeys(urls)),
+            "check_every_hours": check_every_hours,
+            "note": "Respect each site's terms and rate limits; "
+                    "a human reviews every change before acting."}
+
+
+def backup_plan(paths: list[str], copies: int = 2) -> dict:
+    """Plan backups of important files. Copies/deletes nothing."""
+    if copies < 1:
+        raise ValueError("copies must be >= 1")
+    return {"files": list(paths), "copies": copies,
+            "advice": "Keep one copy offline or in another place; "
+                      "test restoring before you need it."}
+
+
+
+# --- Opt-in automatic actions ---------------------------------------------
+# Buying, paying, sending and deleting are OFF by default. The owner of
+# the automation turns each switch on explicitly, can set a maximum
+# amount per action and a confirmation threshold, and every attempt is
+# written to an audit log. The toolkit itself has no bank/store/message
+# integration: the owner supplies the handler that performs the action
+# in their own system, and it only runs when permission allows.
+
+ACTION_KINDS = ("purchase", "payment", "send", "delete")
+
+
+@dataclass
+class ActionPermissions:
+    """Owner-controlled switches for automatic actions. All off by default."""
+    allow_purchases: bool = False
+    allow_payments: bool = False
+    allow_sending: bool = False
+    allow_deleting: bool = False
+    max_amount: float | None = None          # per purchase/payment
+    confirm_above: float | None = None       # ask again above this amount
+    audit_log: list = field(default_factory=list)
+
+    def allows(self, kind: str) -> bool:
+        return {
+            "purchase": self.allow_purchases,
+            "payment": self.allow_payments,
+            "send": self.allow_sending,
+            "delete": self.allow_deleting,
+        }[kind]
+
+
+def perform_action(kind: str, description: str, handler,
+                   permissions: ActionPermissions,
+                   amount: float | None = None,
+                   confirmed: bool = False) -> dict:
+    """Run an automatic action only if the owner enabled that switch.
+
+    Returns {'status': 'executed'|'blocked'|'needs_confirmation', ...}.
+    Blocked or unconfirmed actions never call the handler. Every attempt
+    is appended to permissions.audit_log.
+    """
+    if kind not in ACTION_KINDS:
+        raise ValueError(f"kind must be one of {ACTION_KINDS}")
+    if amount is not None and amount < 0:
+        raise ValueError("amount must be >= 0")
+
+    def record(status, reason=""):
+        entry = {"kind": kind, "description": description,
+                 "amount": amount, "status": status, "reason": reason}
+        permissions.audit_log.append(entry)
+        return entry
+
+    if not permissions.allows(kind):
+        return record("blocked", f"{kind} is switched off by the owner")
+    if amount is not None and permissions.max_amount is not None \
+            and amount > permissions.max_amount:
+        return record("blocked",
+                      f"amount {amount} above owner limit {permissions.max_amount}")
+    if amount is not None and permissions.confirm_above is not None \
+            and amount > permissions.confirm_above and not confirmed:
+        return record("needs_confirmation",
+                      f"amount {amount} above confirmation threshold "
+                      f"{permissions.confirm_above}")
+    result = handler()
+    entry = record("executed")
+    entry["result"] = result
+    return entry
+
+
+# --- Open recipe registry -------------------------------------------------
+# Anyone can add a general-purpose automation without editing this file:
+# register_recipe("water_plants", fn, category="real-life",
+#                 description="Plan a watering routine")
+# Categories keep the project's two worlds visible: the internet and
+# everyday real life. Recipes still only plan/draft/check: the human
+# approves anything that spends, sends, deletes or runs commands.
+
+RECIPE_CATEGORIES = ("internet", "real-life", "both")
+
+_RECIPES: dict[str, dict] = {}
+
+
+def register_recipe(name: str, fn, category: str = "both",
+                    description: str = "") -> dict:
+    """Register a community automation recipe under a unique name."""
+    if not name or not name.replace("_", "").isalnum():
+        raise ValueError("recipe name must be letters, digits or underscores")
+    if category not in RECIPE_CATEGORIES:
+        raise ValueError(f"category must be one of {RECIPE_CATEGORIES}")
+    if not callable(fn):
+        raise ValueError("recipe must be callable")
+    if name in _RECIPES:
+        raise ValueError(f"recipe already registered: {name}")
+    entry = {"name": name, "category": category,
+             "description": description, "fn": fn}
+    _RECIPES[name] = entry
+    return {k: entry[k] for k in ("name", "category", "description")}
+
+
+def list_recipes(category: str | None = None) -> list[dict]:
+    """List registered recipes, optionally only one category."""
+    if category is not None and category not in RECIPE_CATEGORIES:
+        raise ValueError(f"category must be one of {RECIPE_CATEGORIES}")
+    return [
+        {k: e[k] for k in ("name", "category", "description")}
+        for e in _RECIPES.values()
+        if category is None or e["category"] in (category, "both")
+    ]
+
+
+def run_recipe(name: str, *args, **kwargs):
+    """Run a registered recipe by name (plans/drafts only, by design)."""
+    if name not in _RECIPES:
+        raise KeyError(f"unknown recipe: {name}")
+    return _RECIPES[name]["fn"](*args, **kwargs)
+
+
+for _name, _fn, _cat, _desc in [
+    ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
+    ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
+    ("organize_files_plan", organize_files_plan, "real-life", "Plan file organization, move nothing"),
+    ("summarize_text", summarize_text, "both", "Offline summary of any text"),
+    ("extract_action_items", extract_action_items, "both", "Pull TODOs out of notes"),
+    ("content_changed", content_changed, "internet", "Detect changes in watched pages/text"),
+    ("daily_briefing", daily_briefing, "both", "Morning briefing from tasks and notes"),
+    ("study_plan", study_plan, "real-life", "Study topics with spaced review"),
+    ("small_business_day", small_business_day, "real-life", "Orders, follow-ups, closing checklist"),
+    ("content_week", content_week, "internet", "Content ideas into a weekly plan"),
+    ("inbox_triage", inbox_triage, "internet", "Classify messages, never send"),
+    ("price_watch", price_watch, "internet", "Price drop/target check, never buy"),
+    ("home_routine", home_routine, "real-life", "Home cleaning/organizing round plan"),
+    ("grocery_plan", grocery_plan, "real-life", "Shopping list organizer with budget note"),
+    ("bill_reminders", bill_reminders, "real-life", "Bills sorted by due date, pays nothing"),
+    ("travel_checklist", travel_checklist, "real-life", "Trip packing/prep checklist"),
+    ("habit_plan", habit_plan, "real-life", "Gentle daily habit plan"),
+    ("budget_plan", budget_plan, "real-life", "Monthly budget summary, moves no money"),
+    ("web_watch_plan", web_watch_plan, "internet", "Polite page-watching plan"),
+    ("backup_plan", backup_plan, "both", "Backup plan for important files"),
+]:
+    register_recipe(_name, _fn, category=_cat, description=_desc)
+del _name, _fn, _cat, _desc
+
+
+
+def export_manifest() -> dict:
+    """Machine-readable manifest for AI assistants and companies.
+
+    An AI assistant (or any app) can read this to discover every recipe,
+    its category and the permission model, then offer automations to its
+    users with the owner's switches respected.
+    """
+    return {
+        "name": "ai-automation-toolkit",
+        "version": __version__,
+        "license": "MIT",
+        "purpose": "General-purpose automation for everyone, on the "
+                   "internet and in everyday real life.",
+        "categories": list(RECIPE_CATEGORIES),
+        "recipes": list_recipes(),
+        "permissions": {
+            "model": "opt-in switches, all off by default",
+            "actions": list(ACTION_KINDS),
+            "controls": ["per-action switch", "max_amount",
+                         "confirm_above", "audit_log"],
+        },
+        "integration": {
+            "dependencies": "none (Python 3.10+ standard library)",
+            "network_calls_in_core": False,
+            "outputs": "plain dicts/strings (JSON-friendly)",
+        },
     }
