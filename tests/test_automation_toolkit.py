@@ -2,6 +2,8 @@ import unittest
 from datetime import datetime
 
 from automation_toolkit import (
+    warehouse_inventory_robot_plan, warehouse_inventory_safety_guard,
+    hotel_concierge_robot_plan, hotel_concierge_privacy_guard,
     recipe_risk_class, recipe_inventory, recipe_search,
     export_manifest, recipe_contract_check,
     autonomy_policy, escalation_check,
@@ -190,6 +192,12 @@ from automation_toolkit import (
     community_help_network_plan,
     community_bilateral_consent_binding,
     assessment_assistance_scope_binding,
+    learning_content_essential_unit_manifest,
+    community_minor_intermediation_contract,
+    store_attendant_robot_plan,
+    store_attendant_safety_guard,
+    community_refusal_nonretaliation_contract,
+    learning_unit_artifact_span_binding,
     supermarket_expiry_check,
     hotel_housekeeping_order, robot_route_conflict_check,
     evidence_gate, impact_graph, reality_reconciliation,
@@ -2900,3 +2908,50 @@ class TestBilateralConsent(unittest.TestCase):
         self.assertFalse(
             assessment_assistance_scope_binding(
                 True, False)["ok"])
+
+
+class TestLearningMinors(unittest.TestCase):
+    def test_learning_and_minors(self):
+        self.assertTrue(
+            learning_content_essential_unit_manifest(
+                "SFCD")["ok"])
+        self.assertTrue(
+            community_minor_intermediation_contract(
+                True, True)["ok"])
+        self.assertFalse(
+            community_minor_intermediation_contract(
+                True, False)["ok"])
+
+
+class TestStoreAttendant(unittest.TestCase):
+    def test_robot_attendant(self):
+        self.assertTrue(store_attendant_robot_plan(
+            "Loja", "Dono", True)["ok"])
+        self.assertFalse(store_attendant_safety_guard(
+            "charge_customer", False)["ok"])
+
+
+class TestRefusalNonretaliation(unittest.TestCase):
+    def test_saying_no_is_free(self):
+        self.assertTrue(
+            community_refusal_nonretaliation_contract(
+                True, True)["ok"])
+        self.assertFalse(
+            community_refusal_nonretaliation_contract(
+                True, False)["ok"])
+        self.assertTrue(
+            learning_unit_artifact_span_binding("SFCD")["ok"])
+
+
+class TestWarehouseHotelRobots(unittest.TestCase):
+    def test_warehouse_and_hotel(self):
+        self.assertTrue(warehouse_inventory_robot_plan(
+            "CD1", "Ana", True)["ok"])
+        self.assertFalse(warehouse_inventory_robot_plan(
+            "CD1", "", True)["ok"])
+        self.assertFalse(warehouse_inventory_safety_guard(
+            "override_safety_sensor", False)["ok"])
+        self.assertTrue(hotel_concierge_robot_plan(
+            "Hotel", "Mgr", True)["ok"])
+        self.assertFalse(hotel_concierge_privacy_guard(
+            "enter_guest_room", False)["ok"])
