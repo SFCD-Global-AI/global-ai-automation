@@ -1,0 +1,16 @@
+# ai-automation-toolkit
+
+> Open-source Python toolkit (MIT, zero dependencies) for general-purpose
+> automation on the internet and in real life: industry, hospitals,
+> supermarkets, services, agriculture, construction, logistics,
+> hospitality, education, fitness, home and study. Smart robots work
+> alone under human supervision (planning/supervision layer only).
+
+Safety model: human always in control. Automatic purchases, payments,
+sending and deleting are opt-in switches, all off by default, with
+amount limits, confirmation, idempotency, dry-run and audit log.
+Never controls medical devices, industrial machinery or robot motors
+directly. Never weapons.
+
+Install: pip install ai-automation-toolkit
+Docs: README.md, INTEGRATION.md, ROBOTS.md, CONTRIBUTING.md

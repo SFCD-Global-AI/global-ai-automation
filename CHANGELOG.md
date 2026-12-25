@@ -1,5 +1,37 @@
 # Changelog
 
+## [0.17.0] - 2026-12-25
+- Safety foundation from a 7-AI review (ChatGPT, Claude, Gemini, Grok,
+  DeepSeek, Qwen, Copilot): strict amount validation (NaN/inf/bool
+  rejected), fail-closed switches (only real True enables), idempotency
+  keys, universal dry-run, ApprovalBox with expiry, hash-chained audit
+  log, heartbeat/dead-man's switch and circuit breaker. Bug fixes:
+  split_expense duplicate names, schedule_conflicts long events,
+  redact github_pat_ tokens + Luhn card check, check_scam word
+  boundaries. Added llms.txt and AGENTS.md for AI adoption.
+
+## [0.16.0] - 2026-12-25
+- Everyday life: emergency kit, hydration estimate, sleep schedule,
+  plant symptom log, vehicle maintenance, cleaning rotation, spaced
+  study revision, invoice due plan, donation sorting and basic HTML
+  accessibility check.
+
+## [0.15.0] - 2026-12-25
+- Smart robots working alone under human supervision: RobotTask with a
+  named supervisor, fleet scheduling, battery/charging plan, safety
+  check (geofence zones, sensors, emergency stop, speed near people),
+  human approval gate for critical jobs, route planning (A*), incident
+  log and end-of-shift supervisor report. Planning/supervision layer
+  only — the robot vendor's certified safety system owns motion.
+  No weapons.
+
+## [0.14.0] - 2026-12-25
+- Worldwide sectors from global automation use cases: agriculture
+  (irrigation plan), construction (safety checklist), logistics
+  (warehouse picking), hospitality (housekeeping, restaurant shift),
+  education (grade tracker), fitness (workout plan), plus unit
+  converter, local password strength and CSV summary. SECTORS expanded.
+
 ## [0.13.0] - 2026-12-25
 - More audiences, plans/reminders only: medication_reminder_plan
   (person's own schedule, no dosage advice, low-stock alert),

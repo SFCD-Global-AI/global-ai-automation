@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.13.0"
+__version__ = "0.17.0"
 
 __all__ = [
     "Task",
@@ -92,6 +92,40 @@ __all__ = [
     "job_application_plan",
     "delivery_route_plan",
     "classroom_plan",
+    "farm_irrigation_plan",
+    "construction_safety_checklist",
+    "warehouse_pick_plan",
+    "hotel_housekeeping_plan",
+    "restaurant_shift_plan",
+    "grade_tracker",
+    "workout_plan",
+    "unit_converter",
+    "password_strength",
+    "csv_summary",
+    "RobotTask",
+    "robot_task_plan",
+    "robot_fleet_schedule",
+    "robot_battery_plan",
+    "robot_safety_check",
+    "human_approval_gate",
+    "robot_path_plan",
+    "robot_incident_log",
+    "robot_shift_report",
+    "emergency_kit_checklist",
+    "water_intake_plan",
+    "sleep_schedule_plan",
+    "plant_disease_log",
+    "vehicle_maintenance_plan",
+    "home_cleaning_rotation",
+    "study_revision_plan",
+    "invoice_due_plan",
+    "donation_plan",
+    "accessibility_check",
+    "ApprovalBox",
+    "audit_hash_chain",
+    "verify_audit_chain",
+    "heartbeat_check",
+    "circuit_breaker",
     "export_manifest",
     "RECIPE_CATEGORIES",
 ]
@@ -600,10 +634,16 @@ def split_expense(total: float, people: list[str]) -> dict:
     """Split a bill evenly, exact to the cent."""
     if total < 0 or not people:
         raise ValueError("total must be >= 0 and people non-empty")
+    import math as _m
+    if isinstance(total, bool) or not _m.isfinite(float(total)):
+        raise ValueError("total must be a finite number")
     cents = round(total * 100)
     base, extra = divmod(cents, len(people))
-    return {person: (base + (1 if i < extra else 0)) / 100
-            for i, person in enumerate(people)}
+    result: dict[str, float] = {}
+    for i, person in enumerate(people):
+        share = (base + (1 if i < extra else 0)) / 100
+        result[person] = round(result.get(person, 0) + share, 2)
+    return result
 
 
 def pomodoro_plan(cycles: int = 4, focus: int = 25, rest: int = 5) -> list[dict]:
@@ -745,7 +785,9 @@ def document_expiry_plan(documents: list[dict], today=None,
 # certified systems.
 
 SECTORS = ("industry", "hospital", "supermarket", "services",
-           "small-business", "home", "study", "internet")
+           "small-business", "home", "study", "internet",
+           "agriculture", "construction", "logistics", "hospitality",
+           "education", "fitness", "retail", "public-services")
 
 
 def industrial_maintenance_plan(machines: list[dict]) -> dict:
@@ -858,12 +900,29 @@ def redact_sensitive_data(text: str) -> dict:
     """
     patterns = {
         "cpf": r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b",
-        "card": r"\b(?:\d[ -]?){13,19}\b",
         "email": r"[\w.+-]+@[\w-]+\.[\w.]+",
-        "token": r"\b(?:sk|ghp|AKIA)[A-Za-z0-9_\-]{8,}\b",
-        "phone": r"\b\+?\d{2}\s?\(?\d{2}\)?\s?9?\d{4}-?\d{4}\b",
+        "token": r"\b(?:sk|ghp|github_pat_|gho_|AKIA|xox[bap]-)[A-Za-z0-9_\-]{8,}\b",
+        "phone": r"\+\d{1,3}[\s-]?\(?\d{2}\)?[\s-]?9?\d{4}-?\d{4}\b",
     }
     found, out = {}, text
+    # Cards: only mask digit runs that pass the Luhn check, so phone
+    # numbers and order ids are not mistaken for cards.
+    def _luhn(digits: str) -> bool:
+        total, alt = 0, False
+        for ch in reversed(digits):
+            d = int(ch)
+            if alt:
+                d = d * 2 - 9 if d * 2 > 9 else d * 2
+            total += d
+            alt = not alt
+        return total % 10 == 0
+    def _mask_card(match):
+        digits = re.sub(r"\D", "", match.group(0))
+        if 13 <= len(digits) <= 19 and _luhn(digits):
+            found["card"] = found.get("card", 0) + 1
+            return "[CARD REDACTED]"
+        return match.group(0)
+    out = re.sub(r"\b(?:\d[ -]?){13,19}\b", _mask_card, out)
     for kind, pat in patterns.items():
         hits = re.findall(pat, out)
         if hits:
@@ -880,7 +939,7 @@ def check_scam(text: str) -> dict:
     for word in ("urgente", "urgent", "clique agora", "click now",
                  "prêmio", "prize", "senha", "password", "pix",
                  "conta bloqueada", "account blocked", "última chance"):
-        if word in low:
+        if re.search(r"\b" + re.escape(word) + r"\b", low):
             signals.append(f"urgency/pressure word: {word}")
     for short in ("bit.ly", "tinyurl", "t.co/", "encurtador"):
         if short in low:
@@ -948,9 +1007,12 @@ def schedule_conflicts(events: list[dict]) -> list[dict]:
         h, m = t.split(":"); return int(h) * 60 + int(m)
     conflicts = []
     ordered = sorted(events, key=lambda e: mins(e["start"]))
-    for a, b in zip(ordered, ordered[1:]):
-        if mins(b["start"]) < mins(a["end"]):
-            conflicts.append({"first": a["name"], "second": b["name"]})
+    active = None  # event with the latest end so far
+    for event in ordered:
+        if active is not None and mins(event["start"]) < mins(active["end"]):
+            conflicts.append({"first": active["name"], "second": event["name"]})
+        if active is None or mins(event["end"]) > mins(active["end"]):
+            active = event
     return conflicts
 
 
@@ -1118,6 +1180,372 @@ def classroom_plan(topic: str, students: int, minutes: int = 45) -> dict:
             "materials": ["board/slides", "practice sheet", "exit question"]}
 
 
+
+# --- Worldwide sectors (patterns from global automation use cases) -----
+
+def farm_irrigation_plan(fields: list[dict]) -> list[dict]:
+    """Irrigation schedule plan. Controls no pump/valve.
+
+    Field: {'name','area_ha','liters_per_ha','last_watered'}
+    """
+    return [{"field": f["name"],
+             "water_liters": round(f["area_ha"] * f["liters_per_ha"]),
+             "last_watered": f.get("last_watered"),
+             "note": "Plan only — farmer checks soil/weather first."}
+            for f in fields]
+
+
+def construction_safety_checklist(site: str = "") -> dict:
+    """Daily construction safety checklist. Supervisor signs off."""
+    return {"site": site, "checklist": checklist([
+        "PPE for everyone (helmet, boots, gloves, vest)",
+        "scaffolds and ladders inspected",
+        "electrical tools and cables checked",
+        "fall protection in place",
+        "emergency exits and first aid clear",
+        "weather conditions reviewed"]),
+        "safety": "Checklist aid only — qualified supervisor owns safety."}
+
+
+def warehouse_pick_plan(orders: list[dict]) -> list[dict]:
+    """Order warehouse picking by zone to save walking. Moves nothing.
+
+    Order: {'id','zone','items'}
+    """
+    return sorted(orders, key=lambda o: (o.get("zone", ""), o["id"]))
+
+
+def hotel_housekeeping_plan(rooms: list[dict]) -> list[dict]:
+    """Room cleaning order: checkouts first. Assigns nobody automatically.
+
+    Room: {'number','status': 'checkout'|'stay'|'clean'}
+    """
+    rank = {"checkout": 0, "stay": 1, "clean": 2}
+    todo = [r for r in rooms if r.get("status") != "clean"]
+    return sorted(todo, key=lambda r: (rank.get(r.get("status"), 1), r["number"]))
+
+
+def restaurant_shift_plan(reservations: int, tables: int,
+                          staff: int) -> dict:
+    """Restaurant shift capacity plan (planning only)."""
+    if tables <= 0 or staff <= 0 or reservations < 0:
+        raise ValueError("invalid restaurant numbers")
+    return {"reservations": reservations, "tables": tables,
+            "tables_per_staff": round(tables / staff, 1),
+            "overbooked": reservations > tables}
+
+
+def grade_tracker(grades: dict) -> dict:
+    """Average grades and weakest subject. No academic decisions."""
+    if not grades:
+        return {"average": None, "weakest": None}
+    avg = round(sum(grades.values()) / len(grades), 2)
+    return {"average": avg, "weakest": min(grades, key=grades.get),
+            "strongest": max(grades, key=grades.get)}
+
+
+def workout_plan(days: int = 3, minutes: int = 30,
+                 level: str = "beginner") -> dict:
+    """Simple weekly workout structure. Not medical advice."""
+    focus = ["full body", "cardio + core", "strength", "mobility"]
+    return {"sessions": [{"day": i + 1, "focus": focus[i % len(focus)],
+                          "minutes": minutes} for i in range(days)],
+            "level": level,
+            "warning": "General fitness structure — consult a professional."}
+
+
+def unit_converter(value: float, from_unit: str, to_unit: str) -> float:
+    """Convert common units worldwide (length, weight, temperature)."""
+    factors = {("km", "mi"): 0.621371, ("mi", "km"): 1.60934,
+               ("kg", "lb"): 2.20462, ("lb", "kg"): 0.453592,
+               ("m", "ft"): 3.28084, ("ft", "m"): 0.3048,
+               ("l", "gal"): 0.264172, ("gal", "l"): 3.78541}
+    if (from_unit, to_unit) == ("c", "f"):
+        return round(value * 9 / 5 + 32, 2)
+    if (from_unit, to_unit) == ("f", "c"):
+        return round((value - 32) * 5 / 9, 2)
+    if (from_unit, to_unit) not in factors:
+        raise ValueError(f"unsupported conversion {from_unit}->{to_unit}")
+    return round(value * factors[(from_unit, to_unit)], 4)
+
+
+def password_strength(password: str) -> dict:
+    """Local password strength check. Never stores or sends it."""
+    checks = {"length_12": len(password) >= 12,
+              "upper": any(c.isupper() for c in password),
+              "lower": any(c.islower() for c in password),
+              "digit": any(c.isdigit() for c in password),
+              "symbol": any(not c.isalnum() for c in password)}
+    score = sum(checks.values())
+    return {"score": score, "max": 5, "checks": checks,
+            "label": ["weak", "weak", "fair", "good", "strong", "excellent"][score]}
+
+
+def csv_summary(csv_text: str) -> dict:
+    """Summarize CSV text locally: rows, columns, numeric totals."""
+    import csv as _csv, io as _io
+    rows = list(_csv.DictReader(_io.StringIO(csv_text)))
+    totals = {}
+    for row in rows:
+        for key, val in row.items():
+            try:
+                totals[key] = totals.get(key, 0) + float(val)
+            except (TypeError, ValueError):
+                pass
+    return {"rows": len(rows),
+            "columns": list(rows[0].keys()) if rows else [],
+            "numeric_totals": {k: round(v, 2) for k, v in totals.items()}}
+
+
+
+# --- Smart robots working alone, always under human supervision -------
+# Planning/supervision layer for autonomous robots (AMRs, service and
+# industrial robots) in industry, hospitals, supermarkets, logistics,
+# agriculture and services. This toolkit never drives motors directly:
+# the robot vendor's certified safety layer (laser scanners, protective
+# fields, emergency stop) stays in charge of motion. Here we assign
+# jobs, plan routes/batteries, enforce zones/speed/approval rules and
+# report to the human supervisor. No weapons, ever.
+
+from dataclasses import dataclass as _dc, field as _field
+
+
+@_dc
+class RobotTask:
+    """One autonomous job for a robot, supervised by a named human."""
+    task_id: str
+    kind: str                 # deliver, clean, inspect, restock, guide...
+    destination: str
+    supervisor: str           # human who can pause/stop/approve
+    priority: int = 3         # 1 highest
+    needs_approval: bool = False   # human approves before starting
+    max_speed_ms: float = 1.0      # slow near people by default
+    allowed_zones: list = _field(default_factory=list)
+
+
+def robot_task_plan(tasks: list) -> dict:
+    """Validate and order robot jobs. Refuses unsupervised work."""
+    for t in tasks:
+        if not t.supervisor:
+            raise ValueError(f"task {t.task_id}: a human supervisor is required")
+        if t.max_speed_ms > 2.0:
+            raise ValueError(f"task {t.task_id}: speed above safe limit")
+    ordered = sorted(tasks, key=lambda t: t.priority)
+    return {"tasks": [t.task_id for t in ordered],
+            "awaiting_approval": [t.task_id for t in ordered if t.needs_approval],
+            "rule": "Supervisor can pause/stop any robot at any time."}
+
+
+def robot_fleet_schedule(robots: list[dict], tasks: list) -> dict:
+    """Assign jobs to available robots (fleet manager pattern).
+
+    Robot: {'id','battery': 0-100,'status':'idle'|'busy'|'charging'}
+    """
+    available = [r for r in robots
+                 if r.get("status") == "idle" and r.get("battery", 0) >= 30]
+    assignments, unassigned = [], []
+    for task in sorted(tasks, key=lambda t: t.priority):
+        if available:
+            robot = available.pop(0)
+            assignments.append({"robot": robot["id"], "task": task.task_id,
+                                "supervisor": task.supervisor})
+        else:
+            unassigned.append(task.task_id)
+    return {"assignments": assignments, "unassigned": unassigned,
+            "note": "Low-battery/busy robots are never assigned."}
+
+
+def robot_battery_plan(robots: list[dict], low: int = 30) -> dict:
+    """Which robots should go charge, and in what order."""
+    charging = sorted([r for r in robots if r.get("battery", 100) < low],
+                      key=lambda r: r["battery"])
+    return {"send_to_charge": [r["id"] for r in charging],
+            "working": [r["id"] for r in robots if r.get("battery", 100) >= low]}
+
+
+def robot_safety_check(robot: dict, zone: str, people_nearby: bool,
+                       speed_ms: float) -> dict:
+    """Supervision rules check before/during a robot job.
+
+    Robot: {'id','allowed_zones':[...],'sensors_ok':bool,'estop_ok':bool}
+    """
+    problems = []
+    if zone not in robot.get("allowed_zones", []):
+        problems.append("zone not allowed (geofence)")
+    if not robot.get("sensors_ok", False):
+        problems.append("safety sensors not OK")
+    if not robot.get("estop_ok", False):
+        problems.append("emergency stop not OK")
+    limit = 0.5 if people_nearby else 1.0
+    if speed_ms > limit:
+        problems.append(f"speed {speed_ms} above limit {limit} m/s")
+    return {"robot": robot["id"], "allowed": not problems,
+            "problems": problems,
+            "action": "proceed" if not problems else "stop and call supervisor"}
+
+
+def human_approval_gate(task, approved_by: str | None = None) -> dict:
+    """Critical jobs wait for explicit human approval."""
+    if task.needs_approval and approved_by != task.supervisor:
+        return {"task": task.task_id, "state": "waiting_approval",
+                "waiting_for": task.supervisor}
+    return {"task": task.task_id, "state": "approved",
+            "approved_by": approved_by or "not required"}
+
+
+def robot_path_plan(grid: list[str], start: tuple, goal: tuple) -> dict:
+    """Shortest safe route on a map grid ('#' = blocked). A* search.
+
+    The robot's certified navigation still owns real motion; this is
+    the planning layer a supervisor can preview and approve.
+    """
+    import heapq
+    rows, cols = len(grid), len(grid[0]) if grid else 0
+    def free(cell):
+        r, c = cell
+        return 0 <= r < rows and 0 <= c < cols and grid[r][c] != "#"
+    if not free(start) or not free(goal):
+        return {"path": [], "found": False}
+    open_heap = [(0, start)]
+    came, cost = {start: None}, {start: 0}
+    while open_heap:
+        _, cell = heapq.heappop(open_heap)
+        if cell == goal:
+            break
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nxt = (cell[0] + dr, cell[1] + dc)
+            if free(nxt) and cost.get(nxt, 1e9) > cost[cell] + 1:
+                cost[nxt] = cost[cell] + 1
+                came[nxt] = cell
+                dist = abs(nxt[0] - goal[0]) + abs(nxt[1] - goal[1])
+                heapq.heappush(open_heap, (cost[nxt] + dist, nxt))
+    if goal not in came:
+        return {"path": [], "found": False}
+    path, cell = [], goal
+    while cell is not None:
+        path.append(cell); cell = came[cell]
+    return {"path": list(reversed(path)), "found": True,
+            "steps": len(path) - 1}
+
+
+def robot_incident_log(events: list[dict]) -> dict:
+    """Summarize robot incidents for the supervisor. Hides nothing.
+
+    Event: {'robot','kind','detail'} kind: stop|blocked|near_miss|error|done
+    """
+    summary = {}
+    for e in events:
+        summary[e["kind"]] = summary.get(e["kind"], 0) + 1
+    return {"summary": summary,
+            "needs_human": [e for e in events
+                            if e["kind"] in ("near_miss", "error", "blocked")]}
+
+
+def robot_shift_report(assignments: list[dict], events: list[dict]) -> dict:
+    """End-of-shift report a human supervisor reviews and signs."""
+    log = robot_incident_log(events)
+    return {"jobs_assigned": len(assignments),
+            "events": log["summary"],
+            "needs_human_review": len(log["needs_human"]),
+            "rule": "Supervisor reviews and signs before next shift."}
+
+
+
+# --- Everyday life, continued -------------------------------------------
+
+def emergency_kit_checklist(people: int = 1, days: int = 3) -> dict:
+    """Emergency kit quantities (water/food planning aid)."""
+    return {"water_liters": people * days * 3,
+            "checklist": checklist([
+                "water and non-perishable food", "flashlight and batteries",
+                "first aid kit", "copies of documents", "phone charger/power bank",
+                "medications people already use", "cash in small bills"])}
+
+
+def water_intake_plan(weight_kg: float) -> dict:
+    """General hydration estimate. Not medical advice."""
+    if weight_kg <= 0:
+        raise ValueError("weight must be > 0")
+    return {"liters_per_day": round(weight_kg * 0.035, 2),
+            "warning": "General estimate — follow your clinician's guidance."}
+
+
+def sleep_schedule_plan(wake_time: str, hours: float = 8) -> dict:
+    """Bedtime from wake time (HH:MM)."""
+    h, m = map(int, wake_time.split(":"))
+    total = (h * 60 + m - int(hours * 60)) % (24 * 60)
+    return {"wake": wake_time, "sleep_hours": hours,
+            "bedtime": f"{total // 60:02d}:{total % 60:02d}"}
+
+
+def plant_disease_log(observations: list[dict]) -> dict:
+    """Track plant symptoms over time. No diagnosis."""
+    return {"entries": len(observations),
+            "symptoms": sorted({o.get("symptom", "") for o in observations}),
+            "note": "Log only — confirm treatment with a specialist."}
+
+
+def vehicle_maintenance_plan(km_now: int, last_service_km: int,
+                             every_km: int = 10000) -> dict:
+    """Next vehicle service by mileage."""
+    due = last_service_km + every_km
+    return {"next_service_km": due, "km_remaining": due - km_now,
+            "overdue": km_now >= due}
+
+
+def home_cleaning_rotation(rooms: list[str], people: list[str]) -> dict:
+    """Rotate cleaning rooms among people fairly."""
+    if not people:
+        raise ValueError("need at least one person")
+    return {person: [r for i, r in enumerate(rooms)
+                     if i % len(people) == idx]
+            for idx, person in enumerate(people)}
+
+
+def study_revision_plan(topics: list[str]) -> list[dict]:
+    """Spaced revision schedule (1, 3, 7, 14 days)."""
+    return [{"topic": t, "review_after_days": [1, 3, 7, 14]} for t in topics]
+
+
+def invoice_due_plan(invoices: list[dict], today=None) -> dict:
+    """Invoices due soon/overdue. Pays nothing.
+
+    Invoice: {'name','amount','due':'YYYY-MM-DD'}
+    """
+    from datetime import date as _d
+    today = today or _d.today()
+    overdue, soon = [], []
+    for inv in invoices:
+        days = (_d.fromisoformat(str(inv["due"])) - today).days
+        if days < 0:
+            overdue.append(inv["name"])
+        elif days <= 7:
+            soon.append(inv["name"])
+    return {"overdue": overdue, "due_within_7_days": soon,
+            "total_open": round(sum(i["amount"] for i in invoices), 2)}
+
+
+def donation_plan(items: list[dict]) -> dict:
+    """Sort items to donate/keep/recycle. Discards nothing."""
+    groups = {"donate": [], "keep": [], "recycle": []}
+    for item in items:
+        groups[item.get("decision", "keep")].append(item["name"])
+    return groups
+
+
+def accessibility_check(html: str) -> dict:
+    """Basic accessibility problems in HTML (checking aid)."""
+    problems = []
+    if "<img" in html and "alt=" not in html:
+        problems.append("image without alt text")
+    if "<html" in html and "lang=" not in html:
+        problems.append("missing lang attribute")
+    if html.count("<h1") > 1:
+        problems.append("multiple h1 headings")
+    return {"problems": problems,
+            "warning": "Basic check only — not a compliance certification."}
+
+
 # --- Opt-in automatic actions ---------------------------------------------
 # Buying, paying, sending and deleting are OFF by default. The owner of
 # the automation turns each switch on explicitly, can set a maximum
@@ -1141,18 +1569,23 @@ class ActionPermissions:
     audit_log: list = field(default_factory=list)
 
     def allows(self, kind: str) -> bool:
-        return {
+        # Fail closed: only a real True enables an action. Strings like
+        # "false" from JSON/env must never switch anything on.
+        value = {
             "purchase": self.allow_purchases,
             "payment": self.allow_payments,
             "send": self.allow_sending,
             "delete": self.allow_deleting,
         }[kind]
+        return value is True
 
 
 def perform_action(kind: str, description: str, handler,
                    permissions: ActionPermissions,
                    amount: float | None = None,
-                   confirmed: bool = False) -> dict:
+                   confirmed: bool = False,
+                   idempotency_key: str | None = None,
+                   dry_run: bool = False) -> dict:
     """Run an automatic action only if the owner enabled that switch.
 
     Returns {'status': 'executed'|'blocked'|'needs_confirmation', ...}.
@@ -1161,14 +1594,33 @@ def perform_action(kind: str, description: str, handler,
     """
     if kind not in ACTION_KINDS:
         raise ValueError(f"kind must be one of {ACTION_KINDS}")
-    if amount is not None and amount < 0:
-        raise ValueError("amount must be >= 0")
+    import math as _math
+    from decimal import Decimal as _Dec
+    if amount is not None:
+        if isinstance(amount, bool) or not isinstance(amount, (int, float, _Dec)):
+            raise ValueError("amount must be a number")
+        if not _math.isfinite(float(amount)) or float(amount) < 0:
+            raise ValueError("amount must be finite and >= 0")
+    for _limit in (permissions.max_amount, permissions.confirm_above):
+        if _limit is not None and (isinstance(_limit, bool)
+                                   or not _math.isfinite(float(_limit))):
+            raise ValueError("owner limits must be finite numbers")
 
     def record(status, reason=""):
         entry = {"kind": kind, "description": description,
-                 "amount": amount, "status": status, "reason": reason}
+                 "amount": amount, "status": status, "reason": reason,
+                 "idempotency_key": idempotency_key}
         permissions.audit_log.append(entry)
         return entry
+
+    if idempotency_key is not None:
+        for past in permissions.audit_log:
+            if (past.get("idempotency_key") == idempotency_key
+                    and past.get("status") == "executed"):
+                return {**past, "status": "duplicate",
+                        "reason": "already executed; handler not called again"}
+    if dry_run:
+        return record("dry_run", "simulated; handler not called")
 
     if not permissions.allows(kind):
         return record("blocked", f"{kind} is switched off by the owner")
@@ -1195,6 +1647,98 @@ def perform_action(kind: str, description: str, handler,
     entry = record("executed")
     entry["result"] = result
     return entry
+
+
+
+# --- Safety foundation (consensus of 7 AIs, 2026-12-25) ----------------
+
+class ApprovalBox:
+    """Persistent approval queue: critical actions wait for the owner.
+
+    Requests expire; approving shows exactly what will happen.
+    """
+    def __init__(self):
+        self._pending: dict[str, dict] = {}
+        self._counter = 0
+
+    def request(self, kind: str, description: str, amount=None,
+                expires_at: float | None = None) -> str:
+        self._counter += 1
+        request_id = f"req-{self._counter}"
+        self._pending[request_id] = {
+            "id": request_id, "kind": kind, "description": description,
+            "amount": amount, "expires_at": expires_at, "state": "pending"}
+        return request_id
+
+    def pending(self, now: float | None = None) -> list[dict]:
+        import time as _t
+        now = _t.time() if now is None else now
+        return [r for r in self._pending.values()
+                if r["state"] == "pending"
+                and (r["expires_at"] is None or r["expires_at"] > now)]
+
+    def decide(self, request_id: str, approved: bool,
+               now: float | None = None) -> dict:
+        import time as _t
+        now = _t.time() if now is None else now
+        req = self._pending[request_id]
+        if req["expires_at"] is not None and req["expires_at"] <= now:
+            req["state"] = "expired"
+        elif req["state"] == "pending":
+            req["state"] = "approved" if approved else "rejected"
+        return req
+
+
+def audit_hash_chain(entries: list[dict]) -> list[dict]:
+    """Append-only audit: each entry hashes the previous one.
+
+    Tampering with an old entry breaks every later hash.
+    """
+    import hashlib as _h, json as _j
+    chained, previous = [], "genesis"
+    for entry in entries:
+        safe = {k: v for k, v in entry.items() if k != "hash"}
+        digest = _h.sha256(
+            (previous + _j.dumps(safe, sort_keys=True, default=str))
+            .encode()).hexdigest()
+        chained.append({**safe, "prev_hash": previous, "hash": digest})
+        previous = digest
+    return chained
+
+
+def verify_audit_chain(chained: list[dict]) -> bool:
+    """True only if the whole hash chain is intact."""
+    import hashlib as _h, json as _j
+    previous = "genesis"
+    for entry in chained:
+        if entry.get("prev_hash") != previous:
+            return False
+        safe = {k: v for k, v in entry.items()
+                if k not in ("hash", "prev_hash")}
+        digest = _h.sha256(
+            (previous + _j.dumps(safe, sort_keys=True, default=str))
+            .encode()).hexdigest()
+        if digest != entry.get("hash"):
+            return False
+        previous = digest
+    return True
+
+
+def heartbeat_check(last_seen: float, now: float,
+                    max_silence_seconds: float = 300) -> dict:
+    """Dead-man's switch: silence means stop and call a human."""
+    silence = now - last_seen
+    return {"alive": silence <= max_silence_seconds,
+            "silence_seconds": silence,
+            "action": "continue" if silence <= max_silence_seconds
+                      else "stop and call supervisor"}
+
+
+def circuit_breaker(failures: int, limit: int = 3) -> dict:
+    """Stop after repeated failures instead of retrying forever."""
+    return {"open": failures >= limit, "failures": failures, "limit": limit,
+            "action": "stop and call supervisor" if failures >= limit
+                      else "continue"}
 
 
 # --- Open recipe registry -------------------------------------------------
@@ -1284,6 +1828,34 @@ for _name, _fn, _cat, _desc in [
     ("flashcards", flashcards, "real-life", "Study flashcards from text (AI-suggested)"),
     ("decision_matrix", decision_matrix, "both", "Weighted decision ranking (AI-suggested)"),
     ("inventory_plan", inventory_plan, "both", "Inventory reorder/expiry plan (AI-suggested)"),
+    ("farm_irrigation_plan", farm_irrigation_plan, "real-life", "Agriculture: irrigation schedule plan"),
+    ("construction_safety_checklist", construction_safety_checklist, "real-life", "Construction: daily safety checklist"),
+    ("warehouse_pick_plan", warehouse_pick_plan, "real-life", "Logistics: warehouse picking by zone"),
+    ("hotel_housekeeping_plan", hotel_housekeeping_plan, "real-life", "Hospitality: room cleaning order"),
+    ("restaurant_shift_plan", restaurant_shift_plan, "real-life", "Restaurant shift capacity plan"),
+    ("grade_tracker", grade_tracker, "real-life", "Education: grade average and weakest subject"),
+    ("workout_plan", workout_plan, "real-life", "Fitness weekly structure"),
+    ("unit_converter", unit_converter, "both", "Worldwide unit conversion"),
+    ("password_strength", password_strength, "internet", "Local password strength check"),
+    ("csv_summary", csv_summary, "both", "Local CSV summary and totals"),
+    ("robot_task_plan", robot_task_plan, "both", "Robots: supervised autonomous job plan"),
+    ("robot_fleet_schedule", robot_fleet_schedule, "both", "Robots: fleet job assignment"),
+    ("robot_battery_plan", robot_battery_plan, "both", "Robots: charging plan"),
+    ("robot_safety_check", robot_safety_check, "both", "Robots: zone/sensor/speed safety check"),
+    ("human_approval_gate", human_approval_gate, "both", "Robots: critical jobs wait for human approval"),
+    ("robot_path_plan", robot_path_plan, "both", "Robots: route planning on a map"),
+    ("robot_incident_log", robot_incident_log, "both", "Robots: incident summary for supervisor"),
+    ("robot_shift_report", robot_shift_report, "both", "Robots: end-of-shift supervisor report"),
+    ("emergency_kit_checklist", emergency_kit_checklist, "real-life", "Emergency kit quantities and checklist"),
+    ("water_intake_plan", water_intake_plan, "real-life", "Hydration estimate"),
+    ("sleep_schedule_plan", sleep_schedule_plan, "real-life", "Bedtime from wake time"),
+    ("plant_disease_log", plant_disease_log, "real-life", "Plant symptom log"),
+    ("vehicle_maintenance_plan", vehicle_maintenance_plan, "real-life", "Vehicle service by mileage"),
+    ("home_cleaning_rotation", home_cleaning_rotation, "real-life", "Fair cleaning rotation"),
+    ("study_revision_plan", study_revision_plan, "real-life", "Spaced revision schedule"),
+    ("invoice_due_plan", invoice_due_plan, "both", "Invoices due soon/overdue"),
+    ("donation_plan", donation_plan, "real-life", "Donate/keep/recycle sorting"),
+    ("accessibility_check", accessibility_check, "internet", "Basic HTML accessibility check"),
     ("evaluate_rules", evaluate_rules, "both", "If-this-then-that rules plan"),
     ("workflow_plan", workflow_plan, "both", "Multi-step workflow with filters/branches"),
     ("format_value", format_value, "both", "Clean text, numbers and dates"),
