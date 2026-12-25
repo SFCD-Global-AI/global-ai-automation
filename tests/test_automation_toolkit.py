@@ -2,6 +2,8 @@ import unittest
 from datetime import datetime
 
 from automation_toolkit import (
+    recipe_risk_class, recipe_inventory, recipe_search,
+    export_manifest, recipe_contract_check,
     autonomy_policy, escalation_check,
     plan_diff, approval_scope_check, rate_limit_plan,
     event_continuity_guard, data_contract_firewall,
@@ -37,6 +39,77 @@ from automation_toolkit import (
     concurrent_write_conflict_guard,
     policy_reachability_analyzer,
     reference_frame_consistency,
+    vehicle_catalog, vehicle_trip_plan,
+    vehicle_maintenance_check, fleet_dispatch_plan,
+    communication_delay_contract,
+    independent_reality_baseline,
+    automation_composition_contract,
+    autonomous_mode_button, watcher_dashboard,
+    action_risk_taxonomy, canary_rollout_plan,
+    spectator_robot_plan, safe_profile_preset,
+    full_self_driving_mode, fsd_error_intervention,
+    fsd_fleet_overview,
+    drone_catalog, drone_flight_plan, drone_fleet_dispatch,
+    simulation_boundary_seal,
+    mission_objective_drift_detector,
+    fleet_service_eligibility, emergency_channel_boundary,
+    elderly_companion_plan, family_health_reminders,
+    smart_home_safety_check, home_energy_saver_plan,
+    city_traffic_plan, environment_watch_plan,
+    space_mission_support_plan, small_business_helper_plan,
+    robot_work_training_plan,
+    deep_space_robot_plan, space_robot_self_repair_plan,
+    interstellar_probe_plan,
+    extreme_place_robot_plan, disaster_rescue_support_plan,
+    education_robot_plan, accessibility_helper_plan,
+    animal_care_plan, reforestation_plan,
+    culture_preservation_plan,
+    policy_exception_debt_register,
+    negative_result_preservation,
+    observation_coverage_contract,
+    autonomy_state_confirmation,
+    test_oracle_integrity_contract, public_claim_checker,
+    automation_interaction_coverage,
+    pc_automation_catalog, pc_task_plan,
+    pc_routine_plan, pc_privacy_check,
+    failure_independence_contract,
+    deprecation_migration_evidence,
+    public_api_surface_lock, refactor_differential_check,
+    personal_workspace_consent_boundary,
+    reversible_file_organization, backup_restore_readiness,
+    personal_file_dependency_guardian,
+    medicine_production_plan, disease_research_support_plan,
+    clinical_trial_admin_plan, medicine_cold_chain_plan,
+    manager_daily_briefing, secretary_assistant_plan,
+    business_owner_dashboard_plan, company_meeting_plan,
+    company_approval_flow_plan,
+    document_hidden_data_inspector,
+    cloud_sync_conflict_planner,
+    automation_tenant_isolation_contract,
+    prosthesis_production_plan, prosthesis_fitting_followup,
+    prosthesis_access_plan,
+    flight_mode_check, observer_fatigue_check,
+    switch_drift_check, intent_bundle_check,
+    digital_twin_diff,
+    train_catalog, train_trip_plan, metro_schedule_plan,
+    train_maintenance_plan, bullet_train_plan,
+    rocket_industry_catalog, rocket_launch_plan,
+    satellite_mission_plan, space_station_support_plan,
+    rocket_factory_quality_plan,
+    rocket_ai_pilot_assist, rocket_autonomous_mode,
+    rocket_landing_assist_plan,
+    effective_permission_verification,
+    document_sharing_recipient_contract,
+    automation_enforcement_coverage,
+    personal_profile_plan, personal_routine_plan,
+    watcher_full_panel, personal_taste_presets,
+    local_computer_everything_plan, legal_use_check,
+    anti_hack_hardening_check,
+    global_attack_readiness_plan,
+    suspicious_activity_response,
+    evidence_authority_downgrade_guard,
+    sensitive_data_derivation_guard,
+    automation_assurance_claim_registry,
     supermarket_expiry_check,
     hotel_housekeeping_order, robot_route_conflict_check,
     evidence_gate, impact_graph, reality_reconciliation,
@@ -1770,3 +1843,547 @@ class TestConcurrencyPolicyFrames(unittest.TestCase):
         self.assertFalse(reference_frame_consistency(
             {"frame_id": "a", "revision": "1"},
             {"frame_id": "b", "revision": "1"})["ok"])
+
+
+class TestVehicles(unittest.TestCase):
+    def test_catalog_and_trip(self):
+        names = [v["name"] for v in vehicle_catalog()["vehicles"]]
+        for expected in ("ride_hailing", "taxi", "ambulance",
+                         "fire_truck", "garbage_truck", "airplane",
+                         "train", "boat", "ship"):
+            self.assertIn(expected, names)
+        plan = vehicle_trip_plan("ambulance", "Base", "Hospital",
+                                 "Maria", 1)
+        self.assertTrue(plan["ok"])
+        self.assertFalse(plan["drives_vehicle"])
+        self.assertFalse(vehicle_trip_plan(
+            "airplane", "BSB", "GRU", "")["ok"])
+
+    def test_maintenance_and_fleet(self):
+        self.assertFalse(vehicle_maintenance_check(
+            "garbage_truck", 40, 30, ["brake"])["ok"])
+        self.assertTrue(vehicle_maintenance_check(
+            "taxi", 5, 30, [])["ok"])
+        plan = fleet_dispatch_plan(
+            [{"name": "amb1", "kind": "emergency",
+              "available": True}],
+            [{"id": "r2", "kind": "emergency", "emergency": True}])
+        self.assertEqual(plan["assignments"][0]["vehicle"], "amb1")
+
+
+class TestDelayRealityComposition(unittest.TestCase):
+    def test_delay_contract(self):
+        self.assertFalse(communication_delay_contract(
+            100, 130, 200, 5, 30)["ok"])
+        self.assertTrue(communication_delay_contract(
+            100, 110, 200, 5, 30)["ok"])
+        self.assertFalse(communication_delay_contract(
+            100, 110, 200, None, 30)["ok"])
+
+    def test_reality_and_composition(self):
+        result = independent_reality_baseline(
+            [{"parents": ["a"], "failure_domain": "x",
+              "verified": True},
+             {"parents": ["a"], "failure_domain": "y",
+              "verified": True}], 2)
+        self.assertFalse(result["ok"])
+        self.assertFalse(automation_composition_contract(
+            [{"guardian": "origin", "ok": True},
+             {"guardian": "budget", "ok": False,
+              "reason": "exceeded"}])["ok"])
+        self.assertTrue(automation_composition_contract(
+            [{"guardian": "origin", "ok": True}])["ok"])
+
+
+class TestAutonomousButton(unittest.TestCase):
+    def test_button_on_off(self):
+        self.assertEqual(autonomous_mode_button(
+            False, "San", True)["autonomous_mode"], "off")
+        self.assertEqual(autonomous_mode_button(
+            True, "San", True)["autonomous_mode"], "on")
+        self.assertEqual(autonomous_mode_button(
+            True, "San", False)["autonomous_mode"], "paused")
+        self.assertEqual(autonomous_mode_button(
+            True, "", True)["autonomous_mode"], "off")
+
+    def test_watcher_dashboard(self):
+        board = watcher_dashboard(12, 1, "planning", ["alert"])
+        self.assertTrue(board["ok"])
+        self.assertIn("stop", board["controls"])
+
+
+class TestFreeAIsConsensus(unittest.TestCase):
+    def test_taxonomy_and_canary(self):
+        self.assertEqual(action_risk_taxonomy(
+            False, "critical")["approval"], "two_person_rule")
+        self.assertEqual(action_risk_taxonomy(
+            True, "low")["class"], "reversible")
+        self.assertEqual(canary_rollout_plan(
+            1000, 5)["canary_items"], 50)
+        self.assertFalse(canary_rollout_plan(1000, 90)["ok"])
+
+    def test_spectator_and_profiles(self):
+        self.assertFalse(spectator_robot_plan(
+            "robot", "San", 7)["acts_now"])
+        self.assertTrue(safe_profile_preset("home")[
+            "switches_start_off"])
+        self.assertFalse(safe_profile_preset("unknown")["ok"])
+
+
+class TestFullSelfDriving(unittest.TestCase):
+    def test_fsd_mode(self):
+        self.assertEqual(full_self_driving_mode(
+            True, "taxi-01", "San", True, True)["mode"],
+            "full_self_driving")
+        self.assertEqual(full_self_driving_mode(
+            True, "taxi-01", "San", False, True)["mode"],
+            "paused_safe_state")
+        self.assertEqual(full_self_driving_mode(
+            True, "taxi-01", "San", True, False)["mode"], "off")
+        self.assertEqual(full_self_driving_mode(
+            False, "taxi-01", "San", True, True)["mode"], "off")
+
+    def test_fsd_error_and_fleet(self):
+        self.assertEqual(fsd_error_intervention(
+            "sensor error", "San")["decision"], "safe_stop")
+        overview = fsd_fleet_overview(
+            [{"name": "robot-01", "kind": "robot",
+              "mode": "full_self_driving", "watcher": ""}])
+        self.assertTrue(overview["escalate"])
+
+
+class TestDrones(unittest.TestCase):
+    def test_catalog_and_flight(self):
+        names = [d["name"] for d in drone_catalog()["drones"]]
+        for expected in ("cargo_drone", "medical_delivery_drone",
+                         "inspection_drone", "agriculture_drone",
+                         "search_rescue_drone"):
+            self.assertIn(expected, names)
+        plan = drone_flight_plan("cargo_drone", "Centro", "San",
+                                 True, 5)
+        self.assertTrue(plan["ok"])
+        self.assertFalse(plan["flies_drone"])
+        self.assertFalse(drone_flight_plan(
+            "cargo_drone", "Centro", "San", False, 5)["ok"])
+        self.assertFalse(drone_flight_plan(
+            "cargo_drone", "Centro", "", True, 5)["ok"])
+
+    def test_dispatch(self):
+        plan = drone_fleet_dispatch(
+            [{"name": "d1", "service": "delivery of goods",
+              "available": True}],
+            [{"id": "r1", "service": "delivery of goods"}])
+        self.assertEqual(plan["assignments"][0]["drone"], "d1")
+
+
+class TestSimulationObjectiveFleet(unittest.TestCase):
+    def test_seal_and_drift(self):
+        self.assertFalse(simulation_boundary_seal(
+            "simulated", "real", True)["ok"])
+        self.assertTrue(simulation_boundary_seal(
+            "simulated", "mock", True)["ok"])
+        self.assertFalse(mission_objective_drift_detector(
+            100, 80, 50, 5)["ok"])
+        self.assertTrue(mission_objective_drift_detector(
+            100, 102, 50, 5)["ok"])
+
+    def test_eligibility_and_emergency(self):
+        self.assertEqual(fleet_service_eligibility(
+            "ambulance-01", True, False, True)[
+            "documentary_eligibility"], "pending")
+        boundary = emergency_channel_boundary(True)
+        self.assertFalse(boundary["dispatched"])
+        self.assertEqual(boundary["official_numbers"]["samu"],
+                         "192")
+
+
+class TestHealthHomeCitySpaceWork(unittest.TestCase):
+    def test_health_and_home(self):
+        self.assertTrue(elderly_companion_plan(
+            "Maria", "San", ["08:00"])["ok"])
+        self.assertFalse(elderly_companion_plan(
+            "Maria", "", [])["ok"])
+        self.assertEqual(family_health_reminders(
+            [{"date": "2027-01-10", "what": "exam"}])["total"], 1)
+        self.assertFalse(smart_home_safety_check(
+            True, False, False)["ok"])
+        self.assertEqual(home_energy_saver_plan(
+            300, 20)["estimated_saved_kwh"], 60.0)
+
+    def test_city_space_work(self):
+        self.assertFalse(city_traffic_plan(
+            ["A x B"], "San")["controls_signals"])
+        self.assertTrue(environment_watch_plan(
+            "Rio", ["flood"], "San")["ok"])
+        self.assertTrue(space_mission_support_plan(
+            "Lunar", "San", 3)["ok"])
+        self.assertTrue(small_business_helper_plan(
+            "Loja", "San")["ok"])
+        self.assertIn("watcher", " ".join(
+            robot_work_training_plan("Ana", "robots")["steps"]))
+
+
+class TestDeepSpaceRobots(unittest.TestCase):
+    def test_deep_space_and_repair(self):
+        self.assertTrue(deep_space_robot_plan(
+            "Europa", "San", 12, 1)["ok"])
+        self.assertFalse(deep_space_robot_plan(
+            "Europa", "", 12, 1)["ok"])
+        self.assertEqual(space_robot_self_repair_plan(
+            "camera", True, True)["decision"],
+            "approved_self_repair")
+        self.assertEqual(space_robot_self_repair_plan(
+            "camera", False, True)["decision"], "safe_pause")
+
+    def test_interstellar_probe(self):
+        plan = interstellar_probe_plan("Proxima", "San", 3)
+        self.assertTrue(plan["ok"])
+        self.assertIn("peaceful", " ".join(plan["carries"]))
+
+
+class TestExtremeRescueEducationCulture(unittest.TestCase):
+    def test_extreme_and_rescue(self):
+        self.assertTrue(extreme_place_robot_plan(
+            "deep sea", "San")["ok"])
+        self.assertFalse(extreme_place_robot_plan(
+            "deep sea", "")["ok"])
+        self.assertTrue(disaster_rescue_support_plan(
+            "flood", "San")["ok"])
+
+    def test_education_accessibility_animals_culture(self):
+        self.assertTrue(education_robot_plan(
+            "Ana", "math", "Maria")["ok"])
+        self.assertTrue(accessibility_helper_plan(
+            "Joao", "sign language", "San")["ok"])
+        self.assertTrue(animal_care_plan("dog", "San")["ok"])
+        self.assertTrue(reforestation_plan(
+            "Cerrado", "San", 1000)["ok"])
+        self.assertTrue(culture_preservation_plan(
+            "histories", "San")["ok"])
+
+
+class TestGovernanceObservation(unittest.TestCase):
+    def test_exceptions_and_negative_results(self):
+        self.assertFalse(policy_exception_debt_register(
+            [{"exception_id": "e1", "requester": "a",
+              "approver": "a"}])["ok"])
+        report = negative_result_preservation(
+            [{"state": "success"}] * 4
+            + [{"state": "failed"}] * 4
+            + [{"state": "unknown"}] * 2)
+        self.assertEqual(report["success_rate"], 0.4)
+
+    def test_observation_and_state(self):
+        self.assertFalse(observation_coverage_contract(
+            [{"name": "camera", "present": True,
+              "fresh": False}])["ok"])
+        self.assertFalse(autonomy_state_confirmation(
+            "off", "off", "moving")["confirmed"])
+        self.assertTrue(autonomy_state_confirmation(
+            "off", "off", "off")["confirmed"])
+
+
+class TestOracleClaimsInteractions(unittest.TestCase):
+    def test_oracle_and_claims(self):
+        self.assertFalse(test_oracle_integrity_contract(
+            [{"expectation_id": "e1"}], True,
+            [{"mutation_id": "m1",
+              "detected": False}])["ok"])
+        self.assertTrue(test_oracle_integrity_contract(
+            [{"expectation_id": "e1"}], True,
+            [{"mutation_id": "m1", "detected": True}])["ok"])
+        self.assertFalse(public_claim_checker(
+            [{"claim_id": "c1", "scope": "published_release",
+              "evidence_ids": ["ev1"]}],
+            [{"evidence_id": "ev1",
+              "scope": "local_development",
+              "successful": True}])["ok"])
+
+    def test_interaction_coverage(self):
+        report = automation_interaction_coverage(
+            ["a", "b", "c", "d"], [["a", "b"]])
+        self.assertEqual(report["total_pairs"], 6)
+        self.assertEqual(report["gap_pairs"], 5)
+
+
+class TestPersonalComputerAutomation(unittest.TestCase):
+    def test_catalog_and_task(self):
+        self.assertIn("files", pc_automation_catalog()["areas"])
+        self.assertTrue(pc_task_plan(
+            "organize downloads", "San", True)["ok"])
+        self.assertTrue(pc_task_plan(
+            "delete old files", "San", False)
+            ["needs_confirmation"])
+
+    def test_routines_and_privacy(self):
+        plan = pc_routine_plan("San", [
+            {"name": "morning", "enabled": True},
+            {"name": "night"}])
+        self.assertEqual(plan["disabled_by_default"], 1)
+        self.assertFalse(pc_privacy_check(
+            True, True, False)["ok"])
+        self.assertTrue(pc_privacy_check(
+            False, False, False)["ok"])
+
+
+class TestIndependenceMigration(unittest.TestCase):
+    def test_shared_failure_domain(self):
+        self.assertFalse(failure_independence_contract([
+            {"name": "a", "dependencies": ["clock"]},
+            {"name": "b", "dependencies": ["clock"]}])["ok"])
+        self.assertTrue(failure_independence_contract([
+            {"name": "a", "dependencies": ["clock_a"]},
+            {"name": "b", "dependencies": ["clock_b"]}])["ok"])
+
+    def test_migration_never_expands(self):
+        self.assertFalse(deprecation_migration_evidence(
+            "old", "new", ["read"], ["read", "pay"], [])["ok"])
+
+
+class TestApiLockDifferentialConsent(unittest.TestCase):
+    def test_api_lock_and_differential(self):
+        self.assertFalse(public_api_surface_lock(
+            ["a", "b"], ["a", "c"])["ok"])
+        self.assertTrue(public_api_surface_lock(
+            ["a"], ["a", "b"])["ok"])
+        self.assertTrue(refactor_differential_check([
+            {"old_correct": False, "new_correct": True}])["ok"])
+        self.assertFalse(refactor_differential_check([
+            {"old_correct": True, "new_correct": False}])["ok"])
+
+    def test_consent_boundary(self):
+        self.assertFalse(personal_workspace_consent_boundary(
+            "San", "Downloads", "organize", "read",
+            False)["ok"])
+        self.assertTrue(personal_workspace_consent_boundary(
+            "San", "Downloads", "organize", "read",
+            True)["ok"])
+
+
+class TestReversibleBackupDependencies(unittest.TestCase):
+    def test_organization_and_backup(self):
+        self.assertTrue(reversible_file_organization(
+            [{"source": "Downloads/a.pdf",
+              "destination": "Docs/a.pdf"}], "Downloads")["ok"])
+        self.assertFalse(reversible_file_organization(
+            [{"source": "../secret",
+              "destination": "Docs/a.pdf"}], "Downloads")["ok"])
+        self.assertTrue(backup_restore_readiness(
+            [{"name": "b.zip", "present": True,
+              "hash_recalculated": True,
+              "hash_matches": True}], True)["ok"])
+        self.assertFalse(backup_restore_readiness(
+            [{"name": "b.zip", "present": True}], True)["ok"])
+
+    def test_dependency_guardian(self):
+        self.assertFalse(personal_file_dependency_guardian(
+            "a.xlsx", ["main.py"])["safe_to_move"])
+        self.assertTrue(personal_file_dependency_guardian(
+            "a.xlsx", [])["safe_to_move"])
+
+
+class TestMedicineResearchSupport(unittest.TestCase):
+    def test_medicine_and_research(self):
+        self.assertTrue(medicine_production_plan(
+            "vaccine", "Dra. Ana")["ok"])
+        self.assertFalse(medicine_production_plan(
+            "vaccine", "")["ok"])
+        self.assertTrue(disease_research_support_plan(
+            "dengue", "Dr. Bruno")["ok"])
+        self.assertTrue(clinical_trial_admin_plan(
+            "study", "Carla")["ok"])
+        self.assertTrue(medicine_cold_chain_plan(
+            "insulin", "San")["ok"])
+
+
+class TestCompanyManagement(unittest.TestCase):
+    def test_management_roles(self):
+        self.assertTrue(manager_daily_briefing(
+            "San", ["Ana"], ["vender"])["ok"])
+        self.assertTrue(secretary_assistant_plan(
+            "Carla", "San")["ok"])
+        self.assertTrue(business_owner_dashboard_plan(
+            "San", [])["ok"])
+        self.assertTrue(company_meeting_plan(
+            "San", ["Ana"], ["metas"])["ok"])
+        self.assertTrue(company_approval_flow_plan(
+            "Empresa", "San")["ok"])
+        self.assertFalse(manager_daily_briefing(
+            "", [], [])["ok"])
+
+
+class TestHiddenDataSyncTenant(unittest.TestCase):
+    def test_hidden_data_and_sync(self):
+        self.assertFalse(document_hidden_data_inspector(
+            [{"name": "comments", "inspected": True,
+              "findings": 8}])["ok"])
+        self.assertTrue(document_hidden_data_inspector(
+            [{"name": "comments", "inspected": True,
+              "findings": 0}])["ok"])
+        self.assertEqual(cloud_sync_conflict_planner(
+            True, True, False)["decision"], "preserve_both")
+        self.assertEqual(cloud_sync_conflict_planner(
+            True, False, False)["decision"],
+            "propose_remote_update")
+
+    def test_tenant_isolation(self):
+        self.assertTrue(automation_tenant_isolation_contract(
+            "A", "B", [])["ok"])
+        self.assertFalse(automation_tenant_isolation_contract(
+            "A", "B", ["cache"])["ok"])
+
+
+class TestProsthetics(unittest.TestCase):
+    def test_prosthetics_support(self):
+        self.assertTrue(prosthesis_production_plan(
+            "Maria", "Dr. Carlos")["ok"])
+        self.assertFalse(prosthesis_production_plan(
+            "Maria", "")["ok"])
+        self.assertTrue(prosthesis_fitting_followup(
+            "Maria", "Ana")["ok"])
+        self.assertTrue(prosthesis_access_plan(
+            "Maria", "San")["ok"])
+
+
+class TestDeepConsultation(unittest.TestCase):
+    def test_consensus_guards(self):
+        self.assertTrue(flight_mode_check(0, False)["ok"])
+        self.assertFalse(flight_mode_check(3, False)["ok"])
+        self.assertFalse(observer_fatigue_check(
+            [{"seconds": 1}])["ok"])
+        self.assertFalse(switch_drift_check(
+            {"pay": False}, {"pay": True})["ok"])
+        self.assertFalse(intent_bundle_check(
+            [{"name": "x", "effect": "delete",
+              "undo": False}])["ok"])
+        self.assertEqual(digital_twin_diff(
+            {"a": 1}, {"a": 2})["changes"], 1)
+
+
+class TestTrains(unittest.TestCase):
+    def test_trains(self):
+        self.assertEqual(len(train_catalog()["types"]), 7)
+        self.assertTrue(train_trip_plan(
+            "bullet_train", "SP", "Rio", "Carlos")["ok"])
+        self.assertFalse(train_trip_plan(
+            "metro", "A", "B", "")["ok"])
+        self.assertTrue(metro_schedule_plan(
+            "Brasília", ["linha 1"], "Ana")["ok"])
+        self.assertTrue(train_maintenance_plan(
+            "T-101", "Bruno")["ok"])
+        self.assertTrue(bullet_train_plan(
+            "SP-Rio", "Carlos")["ok"])
+
+
+class TestRockets(unittest.TestCase):
+    def test_rockets_peaceful_only(self):
+        self.assertIn("weapons",
+                      rocket_industry_catalog()["excluded"])
+        self.assertTrue(rocket_launch_plan(
+            "Missão", "Ana")["ok"])
+        self.assertFalse(rocket_launch_plan(
+            "Missão", "")["ok"])
+        self.assertTrue(satellite_mission_plan(
+            "SAT-1", "Bruno")["ok"])
+        self.assertTrue(space_station_support_plan(
+            "Estação", "Carla")["ok"])
+        self.assertTrue(rocket_factory_quality_plan(
+            "Fábrica", "Diego")["ok"])
+
+
+class TestRocketAutoPilot(unittest.TestCase):
+    def test_ai_assisted_piloting(self):
+        self.assertTrue(rocket_ai_pilot_assist(
+            "Lua", "Ana")["ok"])
+        self.assertTrue(rocket_autonomous_mode(
+            "Lua", "Ana", True)["ok"])
+        self.assertFalse(rocket_autonomous_mode(
+            "Lua", "Ana", False)["ok"])
+        self.assertTrue(rocket_landing_assist_plan(
+            "Base", "Ana")["ok"])
+
+
+class TestPermissionsSharingCoverage(unittest.TestCase):
+    def test_permission_and_sharing_guards(self):
+        self.assertFalse(effective_permission_verification(
+            ["read"], ["read", "admin"], ["read"], [])["ok"])
+        self.assertTrue(effective_permission_verification(
+            ["read"], ["read"], ["read"], [])["ok"])
+        self.assertTrue(document_sharing_recipient_contract(
+            "doc", "ana", "ana", "review", "review")["ok"])
+        self.assertFalse(automation_enforcement_coverage(
+            [{"name": "b", "guarded": False}])["ok"])
+
+
+class TestPersonalAutomation(unittest.TestCase):
+    def test_personal_taste(self):
+        self.assertTrue(personal_profile_plan(
+            "San", ["empresa"])["ok"])
+        self.assertTrue(personal_routine_plan(
+            "San", [])["ok"])
+        self.assertTrue(watcher_full_panel("San")["ok"])
+        self.assertEqual(len(personal_taste_presets()
+                             ["presets"]), 6)
+
+
+class TestLocalComputerEverything(unittest.TestCase):
+    def test_safe_and_legal_only(self):
+        self.assertTrue(local_computer_everything_plan(
+            "San", "Brasil")["ok"])
+        self.assertTrue(legal_use_check(
+            "organizar", True, True)["ok"])
+        self.assertFalse(legal_use_check(
+            "ilegal", False, True)["ok"])
+        self.assertFalse(legal_use_check(
+            "perigoso", True, False)["ok"])
+
+
+class TestAntiHack(unittest.TestCase):
+    def test_defense_only(self):
+        self.assertFalse(anti_hack_hardening_check(
+            {"two_factor": True})["ok"])
+        self.assertTrue(global_attack_readiness_plan(
+            "San")["ok"])
+        self.assertTrue(suspicious_activity_response(
+            ["login estranho"])["escalate"])
+
+
+class TestEvidencePrivacyGuards(unittest.TestCase):
+    def test_no_silent_downgrade(self):
+        self.assertFalse(evidence_authority_downgrade_guard(
+            5, 1, "high", False)["ok"])
+        self.assertTrue(evidence_authority_downgrade_guard(
+            5, 5, "high", False)["ok"])
+        self.assertFalse(sensitive_data_derivation_guard(
+            [3, 4], 2, 3)["ok"])
+        self.assertFalse(automation_assurance_claim_registry(
+            [{"name": "x", "evidence": False}])["ok"])
+
+
+class TestRecipeInventory(unittest.TestCase):
+    def test_risk_classes(self):
+        self.assertEqual(recipe_risk_class(
+            "hospital_shift_handover")["risk"], "R4")
+        self.assertEqual(recipe_risk_class(
+            "bank_security_checklist")["risk"], "R2")
+        self.assertFalse(recipe_risk_class("recipe_search")["acts_alone"])
+
+    def test_inventory_counts_add_up(self):
+        inv = recipe_inventory()
+        self.assertEqual(sum(inv["by_risk"].values()), inv["total"])
+        self.assertEqual(sum(inv["by_maturity"].values()), inv["total"])
+        self.assertIn("experimental", inv["by_maturity"])
+
+    def test_search_finds_without_executing(self):
+        out = recipe_search("hospital shift")
+        self.assertFalse(out["executed"])
+        self.assertTrue(any(r["name"] == "hospital_shift_handover"
+                            for r in out["results"]))
+        self.assertEqual(recipe_search("zzzzqqqq")["found"], 0)
+        with self.assertRaises(ValueError):
+            recipe_search("x", category="nope")
+
+    def test_manifest_has_inventory_and_contract_ok(self):
+        self.assertEqual(export_manifest()["inventory"]["total"],
+                         recipe_inventory()["total"])
+        self.assertTrue(recipe_contract_check()["ok"])
