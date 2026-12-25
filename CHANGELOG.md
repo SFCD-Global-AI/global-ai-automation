@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.0] - 2026-12-25
+- Retail, public services, small business and community: shelf vs
+  system price check, public-service appointment/document checklist
+  (books/submits nothing, never asks for document numbers), small
+  business cashflow projection (moves no money), fair volunteer
+  shift plan, lost-and-found checklist and school canteen quantity
+  estimate (menu stays with qualified staff). 97 recipes, 65 tests.
+
 ## [0.17.0] - 2026-12-25
 - Safety foundation from a 7-AI review (ChatGPT, Claude, Gemini, Grok,
   DeepSeek, Qwen, Copilot): strict amount validation (NaN/inf/bool

@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.17.0"
+__version__ = "0.18.0"
 
 __all__ = [
     "Task",
@@ -126,6 +126,12 @@ __all__ = [
     "verify_audit_chain",
     "heartbeat_check",
     "circuit_breaker",
+    "retail_price_check",
+    "public_service_plan",
+    "small_business_cashflow_plan",
+    "volunteer_shift_plan",
+    "lost_and_found_plan",
+    "school_meal_plan",
     "export_manifest",
     "RECIPE_CATEGORIES",
 ]
@@ -1749,6 +1755,133 @@ def circuit_breaker(failures: int, limit: int = 3) -> dict:
 # everyday real life. Recipes still only plan/draft/check: the human
 # approves anything that spends, sends, deletes or runs commands.
 
+
+# --- v0.18.0: retail, public services, small business and community ---
+# Plans/checklists only. Nothing is bought, booked, sent or charged;
+# a person reviews and does the real-world step.
+
+def retail_price_check(items: list[dict]) -> dict:
+    """Retail: flag shelf prices that differ from the system price.
+
+    Item: {'name':..., 'shelf_price': float, 'system_price': float}.
+    Staff verify in person; this never changes any price.
+    """
+    import math
+    mismatches = []
+    for it in items:
+        shelf, system = it.get("shelf_price"), it.get("system_price")
+        for v in (shelf, system):
+            if isinstance(v, bool) or not isinstance(v, (int, float)) \
+                    or not math.isfinite(v) or v < 0:
+                raise ValueError("prices must be finite numbers >= 0")
+        if round(float(shelf), 2) != round(float(system), 2):
+            mismatches.append({"name": it.get("name", ""),
+                               "shelf_price": float(shelf),
+                               "system_price": float(system),
+                               "difference": round(float(shelf) - float(system), 2)})
+    return {"checked": len(items), "mismatches": mismatches,
+            "action": "Staff verify each mismatch in person before "
+                      "changing any price tag or system entry."}
+
+
+def public_service_plan(service: str, documents: list[str],
+                        deadline: str | None = None) -> dict:
+    """Public services: prepare for an appointment/application.
+
+    Draft checklist only — books nothing, submits nothing, and never
+    asks for document numbers or passwords.
+    """
+    steps = [f"Gather: {d}" for d in documents]
+    steps += ["Check opening hours and whether booking is required",
+              "Bring originals plus one copy of each document",
+              "Arrive 15 minutes early",
+              "Ask for a protocol/receipt number and keep it"]
+    return {"service": service, "deadline": deadline, "steps": steps,
+            "safety": "Never share document numbers or passwords with "
+                      "this toolkit; only show documents to the "
+                      "official service in person or on its official site."}
+
+
+def small_business_cashflow_plan(entries: list[dict],
+                                starting_balance: float = 0) -> dict:
+    """Small business: projected balance from expected in/out entries.
+
+    Entry: {'label':..., 'amount': float (+in/-out), 'date': 'YYYY-MM-DD'}.
+    Projection only — moves no money and pays nothing.
+    """
+    import math
+    if isinstance(starting_balance, bool) or \
+            not isinstance(starting_balance, (int, float)) or \
+            not math.isfinite(starting_balance):
+        raise ValueError("starting_balance must be a finite number")
+    balance = float(starting_balance)
+    timeline, lowest = [], balance
+    for e in sorted(entries, key=lambda x: str(x.get("date", ""))):
+        amt = e.get("amount")
+        if isinstance(amt, bool) or not isinstance(amt, (int, float)) \
+                or not math.isfinite(amt):
+            raise ValueError("amounts must be finite numbers")
+        balance = round(balance + float(amt), 2)
+        lowest = min(lowest, balance)
+        timeline.append({"date": e.get("date"), "label": e.get("label", ""),
+                         "amount": float(amt), "balance_after": balance})
+    return {"timeline": timeline, "final_balance": balance,
+            "lowest_balance": lowest, "goes_negative": lowest < 0,
+            "note": "Projection from your own estimates; the owner "
+                    "decides and makes every payment."}
+
+
+def volunteer_shift_plan(volunteers: list[str], shifts: list[str],
+                         per_shift: int = 1) -> dict:
+    """Community: fair round-robin volunteer shift assignment plan."""
+    if per_shift < 1:
+        raise ValueError("per_shift must be >= 1")
+    if not volunteers:
+        return {"assignments": {s: [] for s in shifts},
+                "unfilled": list(shifts)}
+    assignments, idx = {}, 0
+    for shift in shifts:
+        team = [volunteers[(idx + i) % len(volunteers)]
+                for i in range(min(per_shift, len(volunteers)))]
+        idx += per_shift
+        assignments[shift] = team
+    return {"assignments": assignments, "unfilled": [],
+            "note": "Draft plan — confirm availability with each "
+                    "volunteer before publishing."}
+
+
+def lost_and_found_plan(item: str, last_seen: str,
+                        places: list[str]) -> dict:
+    """Everyday: ordered search checklist for a lost item.
+
+    Suggests where to ask; posts nothing and shares no personal data.
+    """
+    steps = [f"Retrace your steps from: {last_seen}",
+             "Check bags, pockets and vehicle",
+             "Ask at the front desk / lost-and-found of each place"]
+    steps += [f"Contact: {p}" for p in places]
+    steps += ["Write a short description (color, size, marks) to share",
+              "Do not publish document numbers or home address in posts"]
+    return {"item": item, "steps": steps}
+
+
+def school_meal_plan(students: int, days: int,
+                     grams_per_student: float = 350) -> dict:
+    """Education: canteen quantity estimate (planning only).
+
+    A nutrition professional / school decides the actual menu; this
+    only estimates total quantity so nothing runs short or is wasted.
+    """
+    if students < 0 or days < 0 or grams_per_student <= 0:
+        raise ValueError("invalid meal numbers")
+    total_kg = round(students * days * grams_per_student / 1000, 2)
+    return {"students": students, "days": days,
+            "total_food_kg": total_kg,
+            "per_day_kg": round(total_kg / days, 2) if days else 0,
+            "safety": "Quantity estimate only; menu and nutrition "
+                      "stay with qualified school staff."}
+
+
 RECIPE_CATEGORIES = ("internet", "real-life", "both")
 
 _RECIPES: dict[str, dict] = {}
@@ -1881,6 +2014,12 @@ for _name, _fn, _cat, _desc in [
     ("job_application_plan", job_application_plan, "internet", "Skill match + cover-letter outline, draft only"),
     ("delivery_route_plan", delivery_route_plan, "real-life", "Delivery/service stops ordered, plan only"),
     ("classroom_plan", classroom_plan, "real-life", "Lesson plan skeleton for teachers"),
+    ("retail_price_check", retail_price_check, "real-life", "Retail: shelf vs system price mismatches"),
+    ("public_service_plan", public_service_plan, "both", "Public services: appointment/document checklist"),
+    ("small_business_cashflow_plan", small_business_cashflow_plan, "real-life", "Small business: cashflow projection, moves no money"),
+    ("volunteer_shift_plan", volunteer_shift_plan, "real-life", "Community: fair volunteer shift plan"),
+    ("lost_and_found_plan", lost_and_found_plan, "both", "Everyday: lost item search checklist"),
+    ("school_meal_plan", school_meal_plan, "real-life", "Education: canteen quantity estimate"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)
 del _name, _fn, _cat, _desc
