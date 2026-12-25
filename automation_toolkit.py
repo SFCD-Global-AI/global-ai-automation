@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "3.6.0"
+__version__ = "3.10.0"
 
 __all__ = [
     "Task",
@@ -10617,6 +10617,161 @@ def assessment_assistance_scope_binding(
 
 
 
+
+# ---------------------------------------------------------------------------
+# Learning units and minors (ChatGPT round 38).
+# ---------------------------------------------------------------------------
+
+def learning_content_essential_unit_manifest(
+        owner: str) -> dict:
+    """Essential learning, nothing silently lost."""
+    return _simple_plan(
+        "learning_essential_units", owner,
+        ["essential parts marked clearly",
+         "accessible formats keep meaning",
+         "corrections reach everyone"],
+        "Structure is not learning; teacher confirms.")
+
+
+def community_minor_intermediation_contract(
+        institution_mediates: bool,
+        guardian_authorized: bool) -> dict:
+    """Minors only through safe institutions."""
+    ok = institution_mediates is True and         guardian_authorized is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "No private contact, location or "
+                    "meetings; refusal never punished."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Store attendant robot (San, 25/12/2026): robot/humanoid
+# attends store customers automatically, kindly.
+# ---------------------------------------------------------------------------
+
+def store_attendant_robot_plan(store: str, owner: str,
+                               watcher_present: bool
+                               ) -> dict:
+    """Robot attendant for any store."""
+    problems = []
+    if not str(store or "").strip():
+        problems.append("store required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "store": store,
+            "attends": ["greet and ask what customer needs",
+                        "show products, prices and stock",
+                        "guide to shelf or fitting room",
+                        "queue, pickup and delivery help",
+                        "call human staff when needed"],
+            "note": "Kind, patient, accessible; human staff "
+                    "always reachable; never pressure "
+                    "anyone to buy."}
+
+
+def store_attendant_safety_guard(action: str,
+                                 owner_approved: bool
+                                 ) -> dict:
+    """Money and data only with approval."""
+    risky = {"charge_customer", "store_face_data",
+             "block_exit", "follow_customer_home"}
+    ok = action not in risky or owner_approved is True
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Customer privacy and freedom first."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Refusal without retaliation (ChatGPT round 39).
+# ---------------------------------------------------------------------------
+
+def community_refusal_nonretaliation_contract(
+        refusal_respected: bool,
+        no_penalty_applied: bool) -> dict:
+    """Saying no never costs anything."""
+    ok = refusal_respected is True and         no_penalty_applied is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "No justification owed, no reciprocity "
+                    "debt, no algorithmic penalty."}
+
+
+def learning_unit_artifact_span_binding(
+        owner: str) -> dict:
+    """Every learning part traced to its source."""
+    return _simple_plan(
+        "learning_artifact_binding", owner,
+        ["each part linked to exact source",
+         "uncertainty and fiction marked",
+         "corrections reach every copy"],
+        "Presence never proves understanding.")
+
+
+
+# ---------------------------------------------------------------------------
+# Warehouse + hotel robots (cycle 25/12/2026 20:38): supervised
+# planning only; manufacturer safety layer drives any movement.
+# ---------------------------------------------------------------------------
+
+def warehouse_inventory_robot_plan(warehouse: str, supervisor: str,
+                                   watcher_present: bool) -> dict:
+    """Inventory-counting robot rounds, human supervised."""
+    problems=[]
+    if not str(warehouse or "").strip(): problems.append("warehouse required")
+    if not str(supervisor or "").strip(): problems.append("named supervisor required")
+    if watcher_present is not True: problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "warehouse": warehouse,
+            "rounds": ["count shelves by zone, off-peak hours",
+                       "flag missing/damaged items with photo note",
+                       "expiry and low-stock alerts to supervisor",
+                       "charge between rounds, never block exits"],
+            "note": "Plan and count only; forklifts and heavy "
+                    "loads stay with qualified humans."}
+
+
+def warehouse_inventory_safety_guard(action: str,
+                                     supervisor_approved: bool) -> dict:
+    """Risky warehouse actions need the named supervisor."""
+    risky={"move_heavy_load","enter_restricted_zone",
+           "override_safety_sensor","work_without_watcher"}
+    ok = action not in risky or supervisor_approved is True
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Safety sensors and exits are never overridden."}
+
+
+def hotel_concierge_robot_plan(hotel: str, manager: str,
+                               watcher_present: bool) -> dict:
+    """Concierge robot help in hotels, staff always reachable."""
+    problems=[]
+    if not str(hotel or "").strip(): problems.append("hotel required")
+    if not str(manager or "").strip(): problems.append("named manager required")
+    if watcher_present is not True: problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "hotel": hotel,
+            "helps": ["greet in guest language, show directions",
+                      "check-in queue and luggage guidance",
+                      "local tips, weather and transport info",
+                      "call human staff for any complaint"],
+            "note": "Kind and accessible; never enter a guest "
+                    "room alone; do-not-disturb always respected."}
+
+
+def hotel_concierge_privacy_guard(action: str,
+                                  guest_consented: bool) -> dict:
+    """Guest data and room access only with consent/staff."""
+    risky={"enter_guest_room","store_face_data",
+           "share_guest_location","charge_guest"}
+    ok = action not in risky or guest_consented is True
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Guest privacy first; staff decide charges."}
+
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -11127,6 +11282,16 @@ for _name, _fn, _cat, _desc in [
     ("community_help_network_plan", community_help_network_plan, "real-life", "Community help network"),
     ("community_bilateral_consent_binding", community_bilateral_consent_binding, "real-life", "Both sides consent"),
     ("assessment_assistance_scope_binding", assessment_assistance_scope_binding, "both", "Study help within rule"),
+    ("learning_content_essential_unit_manifest", learning_content_essential_unit_manifest, "both", "Essential learning units"),
+    ("community_minor_intermediation_contract", community_minor_intermediation_contract, "real-life", "Minors safely mediated"),
+    ("store_attendant_robot_plan", store_attendant_robot_plan, "real-life", "Robot store attendant"),
+    ("store_attendant_safety_guard", store_attendant_safety_guard, "real-life", "Customer privacy first"),
+    ("community_refusal_nonretaliation_contract", community_refusal_nonretaliation_contract, "real-life", "Refusal without retaliation"),
+    ("learning_unit_artifact_span_binding", learning_unit_artifact_span_binding, "both", "Learning traced to source"),
+    ("warehouse_inventory_robot_plan", warehouse_inventory_robot_plan, "real-life", "Warehouse robot counting supervised"),
+    ("warehouse_inventory_safety_guard", warehouse_inventory_safety_guard, "real-life", "Warehouse safety first"),
+    ("hotel_concierge_robot_plan", hotel_concierge_robot_plan, "real-life", "Hotel concierge robot"),
+    ("hotel_concierge_privacy_guard", hotel_concierge_privacy_guard, "real-life", "Guest privacy first"),
     ("recipe_search", recipe_search, "both", "Find recipes without running them"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)

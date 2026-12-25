@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-automation-toolkit"
-version = "3.6.0"
+version = "3.10.0"
 description = "AI-powered automation for general use: open-source, human-in-control automation for the internet and real life"
 readme = "README.md"
 license = { text = "MIT" }

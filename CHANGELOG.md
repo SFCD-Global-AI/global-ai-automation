@@ -1,13 +1,11 @@
 # Changelog
 
-## [3.5.0] - 2026-12-25
-- Consolidation of local rounds 2.3.0-3.5.0: 508 recipes, 229 tests.
-  Highlights: weather voice briefing and severe-weather guard,
-  natural-disaster alerts (civil-defense style, planning only),
-  disability assistance with dignity guard (fixed theme), plus
-  sector/robot/vehicle/drone coverage from the same rounds.
-  Safety unchanged: planning/supervision only, human in control,
-  action switches off by default, no weapons.
+## [3.10.0] - 2026-12-25
+- Warehouse inventory robot + safety guard and hotel concierge
+  robot + privacy guard (supervised planning only, named human
+  supervisor/manager, watcher required). Consolidates local
+  0.90.0-3.9.0 rounds (robots, vehicles, drones, accessibility,
+  store attendant) into the public line; see IDEAS_BACKLOG.md.
 
 ## [0.89.0] - 2026-12-25
 - Consolidation: recipe_search (find recipes by words, with R0-R4 risk
