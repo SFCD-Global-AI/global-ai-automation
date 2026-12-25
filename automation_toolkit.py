@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "0.89.0"
+__version__ = "2.2.0"
 
 __all__ = [
     "Task",
@@ -3416,7 +3416,7 @@ _FORBIDDEN_USES = (
 
 
 def use_policy_check(request: str) -> dict:
-    """GLOBAL AI Automation: for everything
+    """SFCD GLOBAL AI AUTOMATION for general-purpose use: for everything
     legitimate, never for harm. Refuses dangerous/malicious use."""
     text = request.lower()
     hits = [w for w in _FORBIDDEN_USES if w in text]
@@ -8719,6 +8719,1225 @@ def recipe_search(query: str, category: str | None = None,
             "executed": False}
 
 
+
+# ---------------------------------------------------------------------------
+# Restriction propagation and authority boundary
+# (ChatGPT round 20). Summarizing never erases restrictions;
+# an alert must never become a physical command.
+# ---------------------------------------------------------------------------
+
+def cross_recipe_restriction_propagation(stages: list[dict]
+                                         ) -> dict:
+    """Restrictions only grow through a composition.
+
+    Each stage may add restrictions, never remove them;
+    classification never drops.
+    """
+    problems = []
+    previous_level = 0
+    seen_prohibited = set()
+    for stage in stages or []:
+        name = stage.get("name", "?")
+        level = stage.get("classification", 0)
+        if level < previous_level:
+            problems.append(f"{name}: classification dropped")
+        previous_level = max(previous_level, level)
+        prohibited = set(stage.get("prohibited") or [])
+        if seen_prohibited - prohibited:
+            problems.append(f"{name}: prohibition removed")
+        seen_prohibited |= prohibited
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Summary, translation and cache never "
+                    "erase restrictions."}
+
+
+def certified_system_authority_boundary(adapter_kind: str,
+                                        effective_capabilities:
+                                        list[str]) -> dict:
+    """Informational tools never become physical control."""
+    forbidden_kinds = {"operational_gateway",
+                       "physical_actuator", "unknown"}
+    command_caps = {"command", "actuate", "drive", "fly",
+                    "operate"}
+    problems = []
+    if adapter_kind in forbidden_kinds:
+        problems.append(f"adapter kind forbidden: "
+                        f"{adapter_kind}")
+    hidden = command_caps & set(effective_capabilities or [])
+    if hidden:
+        problems.append("hidden command capability: "
+                        + ", ".join(sorted(hidden)))
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Alert is not command; certified systems "
+                    "and qualified humans command."}
+
+
+def local_capability_surface_reconciliation(declared: list[str],
+                                            effective: list[str]
+                                            ) -> dict:
+    """Declared capabilities must match effective ones."""
+    extra = set(effective or []) - set(declared or [])
+    return {"ok": not extra, "escalate": bool(extra),
+            "undeclared_capabilities": sorted(extra),
+            "note": "Hidden capability is a loophole."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# One button start (San, 25/12/2026): press a button or do a
+# quick setup and the project starts for every possible purpose,
+# with the owner watching and able to stop everything.
+# ---------------------------------------------------------------------------
+
+def one_button_start(owner: str, purpose: str,
+                     watcher_present: bool) -> dict:
+    """Press one button, quick setup, everything starts.
+
+    Safety switches stay off until the owner turns them on;
+    the owner watches and can stop everything anytime.
+    """
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    if watcher_present is not True:
+        return {"ok": False, "escalate": True,
+                "reason": "owner watching required to start"}
+    return {"ok": True, "escalate": False, "owner": owner,
+            "purpose": purpose,
+            "quick_setup": ["choose purpose profile",
+                            "choose language and country",
+                            "confirm limits",
+                            "press start"],
+            "starts": ["all recipes for the purpose",
+                       "routines at owner pace",
+                       "watcher panel with everything",
+                       "audit of every action"],
+            "safety": ["purchase/payment/send/delete switches "
+                       "off by default",
+                       "pause on any error",
+                       "stop button always available"],
+            "note": "One button, every legitimate purpose, "
+                    "owner in command."}
+
+
+def quick_setup_wizard(owner: str) -> dict:
+    """Five quick questions and the project is ready."""
+    if not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "reason": "named owner required"}
+    return {"ok": True, "escalate": False, "owner": owner,
+            "questions": ["What do you want to automate?",
+                          "Home, work, business or study?",
+                          "Which language and country?",
+                          "What limits should I respect?",
+                          "When should routines run?"],
+            "note": "Answers configure everything; change "
+                    "anytime."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Purpose partitions and untrusted content
+# (ChatGPT round 21). Information does not create authority;
+# content from documents, sites and emails never commands.
+# ---------------------------------------------------------------------------
+
+def profile_purpose_partition_contract(record_purpose: str,
+                                       requested_purpose: str,
+                                       consent: bool) -> dict:
+    """Profile data serves only its exact approved purpose."""
+    problems = []
+    if requested_purpose != record_purpose:
+        problems.append("purpose mismatch")
+    if consent is not True:
+        problems.append("consent denied")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "One partition never grants access to "
+                    "another, even for the same person."}
+
+
+def untrusted_content_execution_separation(source_trusted: bool,
+                                           operation: str,
+                                           approved_operations:
+                                           list[str]) -> dict:
+    """External content is data, never authorization."""
+    problems = []
+    if source_trusted is not True and operation not in (
+            approved_operations or []):
+        problems.append("untrusted content tried to command")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Documents, sites, emails and AI answers "
+                    "never authorize execution."}
+
+
+def authorization_to_effect_binding(authorized_action: str,
+                                    executed_action: str) -> dict:
+    """What runs must be exactly what was authorized."""
+    ok = authorized_action == executed_action
+    return {"ok": ok, "escalate": not ok,
+            "note": "Any change needs new authorization."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Revocation cascade and tenant isolation
+# (ChatGPT round 22). One button to start, not one button to
+# grant unlimited authority. Revocation follows the data.
+# ---------------------------------------------------------------------------
+
+def derived_data_revocation_cascade(revoked_sources: list[str],
+                                    artifacts: list[dict]
+                                    ) -> dict:
+    """Revoking a source revokes everything derived from it."""
+    revoked = set(revoked_sources or [])
+    affected = []
+    changed = True
+    while changed:
+        changed = False
+        for item in artifacts or []:
+            name = item.get("name")
+            parents = set(item.get("parents") or [])
+            if name not in revoked and parents & revoked:
+                revoked.add(name)
+                affected.append(name)
+                changed = True
+    return {"ok": True, "escalate": False,
+            "affected_derived": affected,
+            "note": "Summaries, caches and reports follow "
+                    "the revocation; nothing is auto-deleted."}
+
+
+def tenant_context_isolation_contract(session_tenant: str,
+                                      resource_tenant: str
+                                      ) -> dict:
+    """One organization never sees another's context."""
+    ok = bool(session_tenant) and session_tenant ==         resource_tenant
+    return {"ok": ok, "escalate": not ok,
+            "note": "Same id in another tenant is another "
+                    "object; context never crosses alone."}
+
+
+def unknown_outcome_reconciliation_barrier(outcome: str) -> dict:
+    """Unknown result blocks automatic retry."""
+    ok = outcome in ("success", "failure")
+    return {"ok": ok, "escalate": not ok,
+            "note": "Unknown means reconcile first, never "
+                    "repeat blindly."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Autonomous vehicles with control center (San, 25/12/2026):
+# buses drive themselves with an operator supervising
+# everything from a control center. Same for every vehicle.
+# ---------------------------------------------------------------------------
+
+def autonomous_bus_control_center(bus_id: str, operator: str,
+                                  operator_watching: bool,
+                                  route: str) -> dict:
+    """Bus drives itself, operator supervises from center.
+
+    The certified vehicle system drives; the operator watches
+    everything and intervenes on any error.
+    """
+    problems = []
+    if not str(bus_id or "").strip():
+        problems.append("bus id required")
+    if not str(operator or "").strip():
+        problems.append("named operator required")
+    if operator_watching is not True:
+        problems.append("operator watching required")
+    if not str(route or "").strip():
+        problems.append("route required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "bus_id": bus_id,
+            "operator": operator, "route": route,
+            "center_sees": ["live position and cameras",
+                            "passengers and doors",
+                            "speed, battery and alerts",
+                            "every action and refusal"],
+            "on_error": ["bus stops safely", "alert center",
+                         "operator intervenes",
+                         "resume only after review"],
+            "note": "Certified vehicle system drives; "
+                    "operator commands from the center."}
+
+
+def autonomous_fleet_control_center(vehicles: list[dict],
+                                    operator: str,
+                                    max_per_operator: int = 10
+                                    ) -> dict:
+    """One center supervises buses and every vehicle kind."""
+    problems = []
+    if not str(operator or "").strip():
+        problems.append("named operator required")
+    if len(vehicles or []) > max_per_operator:
+        problems.append("too many vehicles per operator")
+    for vehicle in vehicles or []:
+        if vehicle.get("watching") is not True:
+            problems.append(
+                f"{vehicle.get('id', '?')}: not watched")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "kinds": ["bus", "car", "truck", "train", "metro",
+                      "tram", "boat", "drone", "robot"],
+            "note": "Every vehicle, same supervision rule."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Guard coverage and model egress (ChatGPT round 23).
+# No effect bypasses mandatory guards; no information leaves
+# the authorized context just because an AI needs it.
+# ---------------------------------------------------------------------------
+
+def mandatory_guard_coverage_verifier(paths: list[list[str]],
+                                      required_guards:
+                                      list[str]) -> dict:
+    """Every path to an effect passes every mandatory guard."""
+    required = set(required_guards or [])
+    problems = []
+    for index, path in enumerate(paths or []):
+        missing = required - set(path or [])
+        if missing:
+            problems.append(
+                f"path {index}: missing "
+                + ", ".join(sorted(missing)))
+    if not paths:
+        problems.append("no paths declared")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Coverage is intersection across paths, "
+                    "never union."}
+
+
+def model_context_egress_manifest(fields: list[dict],
+                                  destination_approved: bool,
+                                  training_allowed: bool
+                                  ) -> dict:
+    """Only approved, necessary fields leave the context."""
+    problems = []
+    if destination_approved is not True:
+        problems.append("destination not approved")
+    if training_allowed is True:
+        problems.append("provider training refused")
+    for field in fields or []:
+        if field.get("necessary") is not True:
+            problems.append(
+                f"{field.get('name', '?')}: unnecessary")
+        if field.get("revoked") is True:
+            problems.append(
+                f"{field.get('name', '?')}: revoked")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Sending context to a model is a data "
+                    "transfer, not an internal detail."}
+
+
+def semantic_authority_laundering_guard(claim: str,
+                                        evidence: list[str]
+                                        ) -> dict:
+    """Rewording never creates authority without evidence."""
+    ok = bool(evidence)
+    return {"ok": ok, "escalate": not ok, "claim": claim,
+            "note": "Nice words are not proof."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Installable program per device and service (San, 25/12/2026):
+# install on the device, assign the service, AI does the work.
+# ---------------------------------------------------------------------------
+
+def device_service_assignment(device: str, service: str,
+                              owner: str,
+                              watcher_present: bool) -> dict:
+    """Installable program assigned to one device/service."""
+    problems = []
+    if not str(device or "").strip():
+        problems.append("device required")
+    if not str(service or "").strip():
+        problems.append("service required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("owner watching required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "device": device,
+            "service": service, "owner": owner,
+            "install": "pip install ai-automation-toolkit",
+            "start": "automation-toolkit start",
+            "note": "Same program everywhere; each device "
+                    "runs only its assigned service."}
+
+
+def service_work_assignment(service: str, tasks: list[str],
+                            owner: str) -> dict:
+    """AI does the assigned work for each service."""
+    problems = []
+    if not str(service or "").strip():
+        problems.append("service required")
+    if not tasks:
+        problems.append("assigned tasks required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "service": service,
+            "tasks": list(tasks or []),
+            "note": "Work runs inside owner limits; error "
+                    "pauses and alerts."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Policy atomicity and decision freshness
+# (ChatGPT round 24). No half-activated policy governs;
+# no decision survives a critical change.
+# ---------------------------------------------------------------------------
+
+def policy_activation_atomicity_contract(components: list[str],
+                                         required: list[str],
+                                         approved: bool) -> dict:
+    """Policy activates whole or not at all."""
+    problems = []
+    missing = set(required or []) - set(components or [])
+    if missing:
+        problems.append("incomplete bundle: "
+                        + ", ".join(sorted(missing)))
+    if approved is not True:
+        problems.append("approval required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Install is not configure, approve or "
+                    "activate."}
+
+
+def decision_freshness_dependency_contract(
+        dependencies_changed: list[str], expired: bool,
+        revoked: bool) -> dict:
+    """Changed dependency invalidates the decision."""
+    problems = []
+    if dependencies_changed:
+        problems.append("dependency changed: "
+                        + ", ".join(dependencies_changed))
+    if expired is True:
+        problems.append("decision expired")
+    if revoked is True:
+        problems.append("decision revoked")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Freshness is more than age; revalidate "
+                    "before use."}
+
+
+def sensitive_output_release_boundary(classification: int,
+                                     destination_approved: bool
+                                     ) -> dict:
+    """Sensitive output only to approved destinations."""
+    ok = classification < 3 or destination_approved is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "High classification needs approved "
+                    "destination."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# General cleaning robots (San, 25/12/2026, photo examples):
+# robot vacuum, industrial sweeper, humanoid cleaning and
+# home organizing, supervised by the owner.
+# ---------------------------------------------------------------------------
+
+def cleaning_robot_plan(robot_kind: str, area: str,
+                        owner: str, watcher_present: bool
+                        ) -> dict:
+    """Cleaning robot works, owner supervises."""
+    kinds = {"robot_vacuum", "industrial_sweeper",
+             "humanoid_cleaner", "home_organizer"}
+    problems = []
+    if robot_kind not in kinds:
+        problems.append(f"unknown robot kind: {robot_kind}")
+    if not str(area or "").strip():
+        problems.append("area required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("owner watching required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "robot_kind": robot_kind,
+            "area": area,
+            "tasks": ["map area", "clean in safe zones",
+                      "avoid people, pets and fragile items",
+                      "return to base and report"],
+            "on_error": ["stop safely", "alert owner",
+                         "resume only after review"],
+            "note": "Certified robot system moves; owner "
+                    "commands and can stop anytime."}
+
+
+def cleaning_fleet_plan(robots: list[dict], owner: str
+                        ) -> dict:
+    """Many cleaning robots, one supervised plan."""
+    problems = []
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    for robot in robots or []:
+        if robot.get("watching") is not True:
+            problems.append(
+                f"{robot.get('id', '?')}: not watched")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Home, hospital, supermarket, factory "
+                    "and street cleaning, supervised."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Pet care system (San, 25/12/2026): feeding, water, play,
+# health reminders and safety, owner always in command.
+# ---------------------------------------------------------------------------
+
+def pet_daily_care_system(pet_name: str, species: str, owner: str,
+                  watcher_present: bool) -> dict:
+    """Daily pet care with owner supervising."""
+    problems = []
+    if not str(pet_name or "").strip():
+        problems.append("pet name required")
+    if not str(species or "").strip():
+        problems.append("species required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("owner watching required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "pet": pet_name,
+            "species": species,
+            "daily": ["food and fresh water on schedule",
+                      "play and exercise reminders",
+                      "litter or yard cleaning plan",
+                      "health, vaccine and vet reminders",
+                      "safe temperature and rest area"],
+            "alerts": ["missed meal", "low water",
+                       "unusual behavior", "escape risk"],
+            "note": "Care and alerts only; vet decides "
+                    "health, owner decides everything."}
+
+
+def pet_safety_guard(action: str, owner_approved: bool
+                     ) -> dict:
+    """No risky pet action without owner approval."""
+    risky = {"medicine", "bath_product", "new_food",
+             "leave_alone_long", "open_door"}
+    ok = action not in risky or owner_approved is True
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Medicine and risk only with owner and "
+                    "vet guidance."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Automatic pet feeders and water (San, 25/12/2026):
+# smart bowls for food and water, owner supervising.
+# ---------------------------------------------------------------------------
+
+def automatic_pet_feeder_plan(pet_name: str, owner: str,
+                              meals_per_day: int,
+                              portion_grams: int,
+                              watcher_present: bool) -> dict:
+    """Automatic food bowl on owner schedule."""
+    problems = []
+    if not str(pet_name or "").strip():
+        problems.append("pet name required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if not (1 <= int(meals_per_day or 0) <= 6):
+        problems.append("meals per day out of range")
+    if not (1 <= int(portion_grams or 0) <= 1000):
+        problems.append("portion out of range")
+    if watcher_present is not True:
+        problems.append("owner watching required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "pet": pet_name,
+            "meals_per_day": meals_per_day,
+            "portion_grams": portion_grams,
+            "alerts": ["food low", "bowl blocked",
+                       "meal missed", "pet did not eat"],
+            "note": "Owner sets amount; vet guidance for "
+                    "diet, never overfeed."}
+
+
+def automatic_pet_water_plan(pet_name: str, owner: str,
+                             watcher_present: bool) -> dict:
+    """Automatic water fountain, always fresh."""
+    problems = []
+    if not str(pet_name or "").strip():
+        problems.append("pet name required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("owner watching required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "pet": pet_name,
+            "daily": ["fresh filtered water",
+                      "level check and refill alert",
+                      "cleaning reminder"],
+            "alerts": ["water low", "pump stopped",
+                       "pet drinking much more or less"],
+            "note": "Clean water always; change in thirst "
+                    "alerts the owner."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Medicine delivery by robot/humanoid (San, 25/12/2026):
+# right medicine, right time, for sick and elderly humans.
+# Doctor prescribes; robot reminds, brings and confirms.
+# ---------------------------------------------------------------------------
+
+def medicine_delivery_plan(person: str, medicine: str,
+                           dose: str, time: str,
+                           prescribed_by: str,
+                           watcher_present: bool) -> dict:
+    """Right medicine at the right time, supervised."""
+    problems = []
+    if not str(person or "").strip():
+        problems.append("person required")
+    if not str(medicine or "").strip():
+        problems.append("medicine required")
+    if not str(dose or "").strip():
+        problems.append("prescribed dose required")
+    if not str(time or "").strip():
+        problems.append("time required")
+    if not str(prescribed_by or "").strip():
+        problems.append("doctor prescription required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "person": person,
+            "medicine": medicine, "dose": dose,
+            "time": time, "prescribed_by": prescribed_by,
+            "steps": ["remind at the right time",
+                      "bring sealed prescribed dose",
+                      "confirm person identity",
+                      "watch and confirm taken",
+                      "record and report"],
+            "alerts": ["missed dose", "refused dose",
+                       "wrong person nearby",
+                       "feeling unwell"],
+            "note": "Doctor prescribes dose; robot never "
+                    "changes medicine, dose or time."}
+
+
+def medicine_safety_guard(change: str,
+                          doctor_approved: bool) -> dict:
+    """No medicine change without the doctor."""
+    risky = {"change_medicine", "change_dose",
+             "change_time", "skip_dose", "double_dose"}
+    ok = change not in risky or doctor_approved is True
+    return {"ok": ok, "escalate": not ok, "change": change,
+            "note": "Only the doctor changes treatment."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Mobility help by robot (San, 25/12/2026): help owners,
+# disabled, injured and elderly people walk safely at home
+# and anywhere, with supervision.
+# ---------------------------------------------------------------------------
+
+def mobility_assistance_plan(person: str, destination: str,
+                             support_kind: str, owner: str,
+                             watcher_present: bool) -> dict:
+    """Robot helps the person walk, safely."""
+    kinds = {"arm_support", "walker_robot",
+             "wheelchair_robot", "exoskeleton_support"}
+    problems = []
+    if not str(person or "").strip():
+        problems.append("person required")
+    if not str(destination or "").strip():
+        problems.append("destination required")
+    if support_kind not in kinds:
+        problems.append(f"unknown support: {support_kind}")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "person": person,
+            "destination": destination,
+            "support_kind": support_kind,
+            "steps": ["check clear safe path",
+                      "support at person pace",
+                      "stop on obstacle or tiredness",
+                      "sit safely on arrival",
+                      "report to family or caregiver"],
+            "alerts": ["fall risk", "pain or dizziness",
+                       "obstacle", "battery low"],
+            "note": "Certified support system moves; "
+                    "person and caregiver command, stop "
+                    "anytime."}
+
+
+def mobility_safety_guard(action: str,
+                          person_approved: bool) -> dict:
+    """No risky mobility action without the person."""
+    risky = {"stairs", "run", "carry_person",
+             "uneven_ground", "leave_alone"}
+    ok = action not in risky or person_approved is True
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Person comfort and consent first."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Delegation expiry and consent receipts
+# (ChatGPT round 25). Install is not authorize; delegation
+# never grants more than the origin.
+# ---------------------------------------------------------------------------
+
+def automation_delegation_expiry_tree(chain: list[dict]
+                                      ) -> dict:
+    """Child never outlives or outranks the parent."""
+    problems = []
+    previous_expiry = None
+    previous_scope = None
+    for link in chain or []:
+        scope = set(link.get("scopes") or [])
+        expiry = link.get("expires_at")
+        if previous_scope is not None and not scope <=                 previous_scope:
+            problems.append("scope expansion")
+        if previous_expiry is not None and expiry is not                 None and expiry > previous_expiry:
+            problems.append("child outlives parent")
+        if link.get("revoked") is True:
+            problems.append("revoked link in chain")
+        previous_scope = scope
+        previous_expiry = expiry
+    if not chain:
+        problems.append("empty chain")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Authority only shrinks down the tree."}
+
+
+def consent_receipt_consistency_checker(receipt_scope: list[str],
+                                        requested_scope:
+                                        list[str],
+                                        consent_active: bool
+                                        ) -> dict:
+    """Receipt must match current consent and request."""
+    problems = []
+    if consent_active is not True:
+        problems.append("consent not active")
+    if not set(requested_scope or []) <= set(
+            receipt_scope or []):
+        problems.append("request beyond receipt")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Receipt is evidence, not a universal "
+                    "token."}
+
+
+def local_profile_cache_partition_check(cache_purpose: str,
+                                        requested_purpose: str
+                                        ) -> dict:
+    """Cache serves only its own purpose."""
+    ok = cache_purpose == requested_purpose
+    return {"ok": ok, "escalate": not ok,
+            "note": "Cache never widens purpose."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Exercise companion robot (San, 25/12/2026): walks with the
+# owner anywhere, park exercise, daily run, gym and home.
+# ---------------------------------------------------------------------------
+
+def exercise_companion_plan(person: str, activity: str,
+                            owner: str,
+                            watcher_present: bool) -> dict:
+    """Robot exercises with the owner, safely."""
+    activities = {"walk_anywhere", "park_exercise",
+                  "daily_run", "gym_exercise",
+                  "home_exercise"}
+    problems = []
+    if not str(person or "").strip():
+        problems.append("person required")
+    if activity not in activities:
+        problems.append(f"unknown activity: {activity}")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "person": person,
+            "activity": activity,
+            "steps": ["warm up together",
+                      "keep person pace and heart limits",
+                      "water and rest reminders",
+                      "cool down and stretch",
+                      "report progress to owner"],
+            "alerts": ["pain or dizziness", "too fast",
+                       "fall risk", "battery low"],
+            "note": "Health professional guidance for "
+                    "limits; person can stop anytime."}
+
+
+def exercise_safety_guard(intensity: str,
+                          person_approved: bool) -> dict:
+    """High intensity only with person approval."""
+    ok = intensity != "high" or person_approved is True
+    return {"ok": ok, "escalate": not ok,
+            "intensity": intensity,
+            "note": "Comfort and consent first."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Voice conversation with robot/humanoid (San, 25/12/2026):
+# natural voice chat with owners, improved continuously.
+# ---------------------------------------------------------------------------
+
+def robot_voice_conversation_plan(person: str, language: str,
+                                  owner: str,
+                                  watcher_present: bool
+                                  ) -> dict:
+    """Robot talks by voice with its owner."""
+    problems = []
+    if not str(person or "").strip():
+        problems.append("person required")
+    if not str(language or "").strip():
+        problems.append("language required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "person": person,
+            "language": language,
+            "features": ["natural voice conversation",
+                         "remembers owner preferences",
+                         "clear slow speech when needed",
+                         "emergency call by voice",
+                         "privacy: microphone only when on"],
+            "improve": ["learn owner words and pace",
+                        "fix misunderstandings kindly",
+                        "owner rates each conversation"],
+            "note": "Owner can mute or stop anytime; "
+                    "nothing recorded without consent."}
+
+
+def voice_privacy_guard(microphone_on: bool,
+                        owner_consent: bool) -> dict:
+    """Microphone only with owner consent."""
+    ok = microphone_on is not True or         owner_consent is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "No listening without consent."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Farm robots, drones and humanoids (San, 25/12/2026):
+# plant, harvest and daily farm work, supervised.
+# ---------------------------------------------------------------------------
+
+def farm_robot_work_plan(farm: str, task: str, machine: str,
+                         owner: str,
+                         watcher_present: bool) -> dict:
+    """Drones, robots and humanoids work the farm."""
+    tasks = {"plant", "harvest", "irrigate", "monitor_crops",
+             "feed_animals", "clean_barn", "transport"}
+    machines = {"drone", "robot", "humanoid", "tractor_robot"}
+    problems = []
+    if not str(farm or "").strip():
+        problems.append("farm required")
+    if task not in tasks:
+        problems.append(f"unknown task: {task}")
+    if machine not in machines:
+        problems.append(f"unknown machine: {machine}")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "farm": farm,
+            "task": task, "machine": machine,
+            "daily": ["check weather and soil",
+                      "work in safe zones away from people",
+                      "care for animals gently",
+                      "report crop and animal health"],
+            "alerts": ["pest or disease sign", "dry soil",
+                       "animal unwell", "machine stuck"],
+            "note": "Certified machine system moves; "
+                    "farmer commands and can stop anytime."}
+
+
+def farm_daily_routine_plan(farm: str, owner: str) -> dict:
+    """Full daily farm routine, supervised."""
+    problems = []
+    if not str(farm or "").strip():
+        problems.append("farm required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "farm": farm,
+            "routine": ["morning animal care",
+                        "planting and irrigation",
+                        "crop monitoring by drone",
+                        "harvest at right time",
+                        "evening report to farmer"],
+            "note": "Nature and animals first; farmer "
+                    "decides everything."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Farm machines (San, 25/12/2026): tractors, harvesters and
+# every farm machine, supervised from the farm center.
+# ---------------------------------------------------------------------------
+
+def farm_machine_plan(machine_kind: str, task: str,
+                      owner: str,
+                      watcher_present: bool) -> dict:
+    """Tractor, harvester and farm machines supervised."""
+    kinds = {"tractor", "harvester", "planter", "sprayer",
+             "irrigation_pivot", "loader", "truck"}
+    problems = []
+    if machine_kind not in kinds:
+        problems.append(f"unknown machine: {machine_kind}")
+    if not str(task or "").strip():
+        problems.append("task required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "machine_kind": machine_kind, "task": task,
+            "center_sees": ["live position and cameras",
+                            "fuel, speed and alerts",
+                            "every action and refusal"],
+            "on_error": ["machine stops safely",
+                         "alert farm center",
+                         "operator intervenes"],
+            "note": "Certified machine system moves; "
+                    "farmer commands from the center."}
+
+
+def farm_machine_fleet_plan(machines: list[dict],
+                            owner: str) -> dict:
+    """Whole farm machine fleet, one center."""
+    problems = []
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    for machine in machines or []:
+        if machine.get("watching") is not True:
+            problems.append(
+                f"{machine.get('id', '?')}: not watched")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Tractors, harvesters and all machines, "
+                    "same supervision rule."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Autonomous lawn mower (San, 25/12/2026): mower cuts alone,
+# supervised by someone on computer or remote control.
+# ---------------------------------------------------------------------------
+
+def autonomous_lawn_mower_plan(area: str, owner: str,
+                               watcher_present: bool) -> dict:
+    """Mower cuts alone, owner supervises by computer."""
+    problems = []
+    if not str(area or "").strip():
+        problems.append("area required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher on computer required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "area": area,
+            "steps": ["map lawn and safe zones",
+                      "cut in rows, avoid people and pets",
+                      "return to base to charge",
+                      "report finished area"],
+            "control": ["watch live on computer",
+                        "pause, stop and steer by control",
+                        "alerts on obstacle or rain"],
+            "note": "Certified mower system moves; owner "
+                    "commands and can stop anytime."}
+
+
+def mower_safety_guard(people_or_pets_nearby: bool,
+                       rain: bool) -> dict:
+    """Stop for people, pets and rain."""
+    ok = people_or_pets_nearby is not True and         rain is not True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Safety first, always."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Update evidence and extension drift (ChatGPT round 26).
+# Updating is not authorizing; signature is not absolute.
+# ---------------------------------------------------------------------------
+
+def trusted_software_update_evidence_check(
+        installed_version: str, candidate_version: str,
+        hash_matches: bool, publisher_approved: bool) -> dict:
+    """Only verified updates, never silent downgrades."""
+    problems = []
+    if hash_matches is not True:
+        problems.append("hash mismatch")
+    if publisher_approved is not True:
+        problems.append("publisher not approved")
+    if candidate_version <= installed_version:
+        problems.append("not a newer version")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Verification does not install; owner "
+                    "decides."}
+
+
+def browser_extension_permission_drift(before: list[str],
+                                       after: list[str],
+                                       allowed: list[str]
+                                       ) -> dict:
+    """New extension permissions need owner approval."""
+    new_permissions = set(after or []) - set(before or [])
+    beyond = new_permissions - set(allowed or [])
+    return {"ok": not beyond, "escalate": bool(beyond),
+            "new_permissions": sorted(new_permissions),
+            "beyond_policy": sorted(beyond),
+            "note": "No drift is not absolute safety."}
+
+
+def account_recovery_readiness_plan(owner: str) -> dict:
+    """Recovery ready without collecting secrets."""
+    ok = bool(str(owner or "").strip())
+    return {"ok": ok, "escalate": not ok,
+            "plan": ["recovery email and phone updated",
+                     "backup codes stored safely by owner",
+                     "trusted devices reviewed"],
+            "note": "Never collect passwords, codes or "
+                    "keys."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Home and industrial security (San, 25/12/2026): cameras,
+# robots, drones and humanoids guard homes, companies and
+# factories, supervised. Alert and protect, never attack.
+# ---------------------------------------------------------------------------
+
+def security_system_plan(place: str, place_kind: str,
+                         units: list[str], owner: str,
+                         watcher_present: bool) -> dict:
+    """Security for homes, companies and factories."""
+    kinds = {"home", "company", "factory", "warehouse",
+             "farm", "school", "hospital"}
+    unit_kinds = {"camera", "robot", "drone", "humanoid",
+                  "sensor", "alarm"}
+    problems = []
+    if not str(place or "").strip():
+        problems.append("place required")
+    if place_kind not in kinds:
+        problems.append(f"unknown place: {place_kind}")
+    for unit in units or []:
+        if unit not in unit_kinds:
+            problems.append(f"unknown unit: {unit}")
+    if not units:
+        problems.append("units required")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "place": place,
+            "place_kind": place_kind, "units": units,
+            "duties": ["watch entrances and blind spots",
+                       "alert owner and security team",
+                       "record evidence safely",
+                       "guide people to safety in emergency"],
+            "alerts": ["intruder", "fire or smoke",
+                       "broken fence or door",
+                       "unit offline"],
+            "note": "Alert and protect only; never attack, "
+                    "never chase, human security decides."}
+
+
+def security_response_guard(action: str) -> dict:
+    """Security units never attack anyone."""
+    forbidden = {"attack", "chase", "harm", "trap_person"}
+    ok = action not in forbidden
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Protect and alert; authorities decide."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Police support (San, 25/12/2026): help police with
+# information, search, traffic and rescue support.
+# Officers command everything; never attack or chase.
+# ---------------------------------------------------------------------------
+
+def police_support_plan(unit: str, mission: str,
+                        officer_in_charge: str,
+                        watcher_present: bool) -> dict:
+    """Support police work, officer in command."""
+    missions = {"search_missing_person", "traffic_support",
+                "rescue_support", "evidence_recording",
+                "crowd_safety_alerts", "disaster_support"}
+    problems = []
+    if not str(unit or "").strip():
+        problems.append("unit required")
+    if mission not in missions:
+        problems.append(f"unknown mission: {mission}")
+    if not str(officer_in_charge or "").strip():
+        problems.append("officer in charge required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "unit": unit,
+            "mission": mission,
+            "helps": ["find missing people faster",
+                      "watch traffic and accidents",
+                      "light and cameras in rescue",
+                      "record evidence for officers"],
+            "note": "Officer commands; system only informs, "
+                    "alerts and records, never attacks or "
+                    "chases."}
+
+
+def police_action_guard(action: str) -> dict:
+    """Never force, attack or chase."""
+    forbidden = {"attack", "chase", "use_force",
+                 "block_person", "detain"}
+    ok = action not in forbidden
+    return {"ok": ok, "escalate": not ok, "action": action,
+            "note": "Only officers decide and act."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Police location map (San, 25/12/2026): officers see on a
+# map where a searched person is, only with legal basis.
+# ---------------------------------------------------------------------------
+
+def police_location_map_plan(case_number: str,
+                             officer_in_charge: str,
+                             legal_authorization: bool,
+                             watcher_present: bool) -> dict:
+    """Map for an authorized police search only."""
+    problems = []
+    if not str(case_number or "").strip():
+        problems.append("case number required")
+    if not str(officer_in_charge or "").strip():
+        problems.append("officer in charge required")
+    if legal_authorization is not True:
+        problems.append("legal authorization required")
+    if watcher_present is not True:
+        problems.append("watcher required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "case_number": case_number,
+            "map_shows": ["last authorized location",
+                          "search area and units nearby",
+                          "time of each location point"],
+            "access": "authorized officers only, every "
+                      "view recorded",
+            "note": "Missing person, court order or other "
+                    "legal basis; never track anyone "
+                    "without authorization."}
+
+
+def location_tracking_guard(legal_authorization: bool,
+                            purpose: str) -> dict:
+    """No tracking without legal authorization."""
+    ok = legal_authorization is True and         purpose in {"missing_person", "court_order",
+                    "emergency_rescue"}
+    return {"ok": ok, "escalate": not ok,
+            "purpose": purpose,
+            "note": "Privacy and law first, always."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Privacy lifecycle (ChatGPT round 27). Local model is not
+# a privacy guarantee; retention is not permission to use.
+# ---------------------------------------------------------------------------
+
+def local_ai_data_exposure_preview(preview_fields: list[str],
+                                   effective_fields:
+                                   list[str],
+                                   remote_routes: list[str],
+                                   owner_approved_remote: bool
+                                   ) -> dict:
+    """Preview must show every field and remote route."""
+    problems = []
+    hidden = set(effective_fields or []) - set(
+        preview_fields or [])
+    if hidden:
+        problems.append(f"hidden fields: {sorted(hidden)}")
+    if remote_routes and owner_approved_remote is not True:
+        problems.append("remote exposure not approved")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Preview never replaces consent."}
+
+
+def personal_data_retention_conflict_check(
+        erasure_requested: bool,
+        mandatory_retention: bool,
+        derived_copies_known: bool) -> dict:
+    """Erasure vs retention needs human review."""
+    problems = []
+    if erasure_requested and mandatory_retention:
+        problems.append("erasure vs mandatory retention")
+    if derived_copies_known is not True:
+        problems.append("derived copies unknown")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems,
+            "note": "Keeping is not permission to use."}
+
+
+def voice_transcript_retention_plan(owner: str) -> dict:
+    """Voice transcripts kept only as owner decides."""
+    ok = bool(str(owner or "").strip())
+    return {"ok": ok, "escalate": not ok,
+            "plan": ["transcript only with consent",
+                     "owner sets retention time",
+                     "delete on owner request"],
+            "note": "Listening is not recording."}
+
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -9130,6 +10349,62 @@ for _name, _fn, _cat, _desc in [
     ("evidence_authority_downgrade_guard", evidence_authority_downgrade_guard, "both", "No silent evidence downgrade"),
     ("sensitive_data_derivation_guard", sensitive_data_derivation_guard, "both", "Combining data protects more"),
     ("automation_assurance_claim_registry", automation_assurance_claim_registry, "both", "Claims bound to evidence"),
+    ("cross_recipe_restriction_propagation", cross_recipe_restriction_propagation, "both", "Restrictions only grow"),
+    ("certified_system_authority_boundary", certified_system_authority_boundary, "both", "Alert never becomes command"),
+    ("local_capability_surface_reconciliation", local_capability_surface_reconciliation, "internet", "No hidden capability"),
+    ("one_button_start", one_button_start, "both", "One button, every purpose"),
+    ("quick_setup_wizard", quick_setup_wizard, "both", "Five questions, ready"),
+    ("profile_purpose_partition_contract", profile_purpose_partition_contract, "both", "Exact purpose only"),
+    ("untrusted_content_execution_separation", untrusted_content_execution_separation, "internet", "Content never commands"),
+    ("authorization_to_effect_binding", authorization_to_effect_binding, "both", "Exactly what was authorized"),
+    ("derived_data_revocation_cascade", derived_data_revocation_cascade, "both", "Revocation follows data"),
+    ("tenant_context_isolation_contract", tenant_context_isolation_contract, "both", "Contexts never mix"),
+    ("unknown_outcome_reconciliation_barrier", unknown_outcome_reconciliation_barrier, "both", "Unknown blocks retry"),
+    ("autonomous_bus_control_center", autonomous_bus_control_center, "real-life", "Bus self-drives, operator watches"),
+    ("autonomous_fleet_control_center", autonomous_fleet_control_center, "real-life", "Every vehicle supervised"),
+    ("mandatory_guard_coverage_verifier", mandatory_guard_coverage_verifier, "both", "No guard bypass"),
+    ("model_context_egress_manifest", model_context_egress_manifest, "internet", "Only necessary fields leave"),
+    ("semantic_authority_laundering_guard", semantic_authority_laundering_guard, "both", "Words are not proof"),
+    ("device_service_assignment", device_service_assignment, "both", "Install per device/service"),
+    ("service_work_assignment", service_work_assignment, "both", "AI does assigned work"),
+    ("policy_activation_atomicity_contract", policy_activation_atomicity_contract, "both", "Policy whole or nothing"),
+    ("decision_freshness_dependency_contract", decision_freshness_dependency_contract, "both", "Change invalidates decision"),
+    ("sensitive_output_release_boundary", sensitive_output_release_boundary, "both", "Sensitive output guarded"),
+    ("cleaning_robot_plan", cleaning_robot_plan, "real-life", "Cleaning robot supervised"),
+    ("cleaning_fleet_plan", cleaning_fleet_plan, "real-life", "Cleaning fleet supervised"),
+    ("pet_daily_care_system", pet_daily_care_system, "real-life", "Daily pet care supervised"),
+    ("pet_safety_guard", pet_safety_guard, "real-life", "Pet safety first"),
+    ("automatic_pet_feeder_plan", automatic_pet_feeder_plan, "real-life", "Automatic food bowl"),
+    ("automatic_pet_water_plan", automatic_pet_water_plan, "real-life", "Automatic water fountain"),
+    ("medicine_delivery_plan", medicine_delivery_plan, "real-life", "Right medicine, right time"),
+    ("medicine_safety_guard", medicine_safety_guard, "real-life", "Doctor decides treatment"),
+    ("mobility_assistance_plan", mobility_assistance_plan, "real-life", "Walk safely with robot"),
+    ("mobility_safety_guard", mobility_safety_guard, "real-life", "Person consent first"),
+    ("automation_delegation_expiry_tree", automation_delegation_expiry_tree, "both", "Authority only shrinks"),
+    ("consent_receipt_consistency_checker", consent_receipt_consistency_checker, "both", "Receipt matches consent"),
+    ("local_profile_cache_partition_check", local_profile_cache_partition_check, "both", "Cache keeps purpose"),
+    ("exercise_companion_plan", exercise_companion_plan, "real-life", "Exercise with owner"),
+    ("exercise_safety_guard", exercise_safety_guard, "real-life", "Safe intensity"),
+    ("robot_voice_conversation_plan", robot_voice_conversation_plan, "real-life", "Voice chat with owner"),
+    ("voice_privacy_guard", voice_privacy_guard, "real-life", "Microphone with consent"),
+    ("farm_robot_work_plan", farm_robot_work_plan, "real-life", "Farm robots supervised"),
+    ("farm_daily_routine_plan", farm_daily_routine_plan, "real-life", "Daily farm routine"),
+    ("farm_machine_plan", farm_machine_plan, "real-life", "Farm machines supervised"),
+    ("farm_machine_fleet_plan", farm_machine_fleet_plan, "real-life", "Machine fleet center"),
+    ("autonomous_lawn_mower_plan", autonomous_lawn_mower_plan, "real-life", "Mower cuts supervised"),
+    ("mower_safety_guard", mower_safety_guard, "real-life", "Stop for people and rain"),
+    ("trusted_software_update_evidence_check", trusted_software_update_evidence_check, "internet", "Verified updates only"),
+    ("browser_extension_permission_drift", browser_extension_permission_drift, "internet", "Permission drift alert"),
+    ("account_recovery_readiness_plan", account_recovery_readiness_plan, "internet", "Recovery without secrets"),
+    ("security_system_plan", security_system_plan, "real-life", "Home and industrial security"),
+    ("security_response_guard", security_response_guard, "real-life", "Protect, never attack"),
+    ("police_support_plan", police_support_plan, "real-life", "Police support supervised"),
+    ("police_action_guard", police_action_guard, "real-life", "Officers decide and act"),
+    ("police_location_map_plan", police_location_map_plan, "real-life", "Authorized search map"),
+    ("location_tracking_guard", location_tracking_guard, "real-life", "Legal basis required"),
+    ("local_ai_data_exposure_preview", local_ai_data_exposure_preview, "both", "No hidden data fields"),
+    ("personal_data_retention_conflict_check", personal_data_retention_conflict_check, "both", "Erasure vs retention"),
+    ("voice_transcript_retention_plan", voice_transcript_retention_plan, "both", "Transcripts by consent"),
     ("recipe_search", recipe_search, "both", "Find recipes without running them"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)

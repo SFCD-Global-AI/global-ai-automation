@@ -42,7 +42,7 @@ open — bad-faith actors lose access, good contributors keep it.
 
 ## Use policy (San, 2026-12-25)
 
-GLOBAL AI Automation is for everything legitimate:
+SFCD GLOBAL AI AUTOMATION for general-purpose use is for everything legitimate:
 home, work, study, business, health routines, industry, hospitals
 (planning/supervision), supermarkets, services, robots with human
 supervision, internet tasks, accessibility, caregivers, communities.

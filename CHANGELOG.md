@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.2.0] - 2026-12-25
+- Consolidation of fast local rounds 0.90.0-2.2.0 built with several AIs
+  on 2026-12-25: one-button start, autonomous fleet/bus control centers,
+  installable per-device service assignment, cleaning/pet/medicine/
+  mobility/exercise/voice/farm/lawn/security/police support plans —
+  all plan/supervise only, named human in control, never weapons,
+  never direct control of medical devices, industrial machines or
+  robot motors. 467 recipes, 216 tests.
+
 ## [0.89.0] - 2026-12-25
 - Consolidation: recipe_search (find recipes by words, with R0-R4 risk
   label, without running them); manifest now carries the inventory
