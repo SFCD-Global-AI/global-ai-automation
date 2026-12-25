@@ -2,6 +2,21 @@ import unittest
 from datetime import datetime
 
 from automation_toolkit import (
+    caregiver_support_plan, undo_plan, consequence_simulation,
+    rule_conflict_check, risk_level_gate,
+    recipe_contract_check, recipe_preview, list_recipes,
+    hospital_bed_turnover_plan, supermarket_checkout_plan,
+    farm_harvest_crew_plan, robot_charging_rotation,
+    library_return_plan, logistics_fuel_plan,
+    sandbox_mode_plan, export_report_plan,
+    calendar_integration_plan,
+    clean_text_extract, prompt_log_entry, template_render,
+    job_schedule_plan, provider_fallback_plan,
+    task_queue_plan, structured_log_entry, retry_backoff_plan,
+    input_validation_check, safe_config_load,
+    cold_chain_guardian, family_scam_sentinel, water_leak_detector,
+    file_integrity_sentinel, medicine_expiry_check,
+    utility_bill_auditor,
     contribution_trust_tier, abuse_report_triage,
     home_care_plan, tutoring_safeguards, precision_farming_plan,
     community_energy_plan, family_archive_plan,
@@ -46,7 +61,7 @@ from automation_toolkit import (
     electrical_utility_robot_plan, robot_zone_map, robot_handover,
     ApprovalBox, audit_hash_chain, verify_audit_chain,
     heartbeat_check, circuit_breaker,
-    emergency_kit_checklist, water_intake_plan, sleep_schedule_plan,
+    emergency_kit_checklist, water_intake_plan, sleep_task_schedule_plan,
     vehicle_maintenance_plan, home_cleaning_rotation,
     study_revision_plan, invoice_due_plan, donation_plan,
     accessibility_check,
@@ -65,7 +80,7 @@ from automation_toolkit import (
     supermarket_stock_plan, supermarket_expiry_check,
     service_order_plan, queue_plan,
     evaluate_rules, workflow_plan, format_value, clean_records,
-    schedule_plan, smart_home_scene, form_to_rows, notification_plan,
+    task_schedule_plan, smart_home_scene, form_to_rows, notification_plan,
     split_expense, pomodoro_plan, meeting_agenda, rename_plan,
     link_list_plan, message_drafts_plan, plant_watering_plan,
     pet_care_plan, document_expiry_plan,
@@ -381,7 +396,7 @@ class PopularPatternTests(unittest.TestCase):
         self.assertEqual(len(out["incomplete"]), 1)
 
     def test_schedule_scene_forms_notifications(self):
-        self.assertEqual(schedule_plan("backup", "week", "08:30")["every"], "week")
+        self.assertEqual(task_schedule_plan("backup", "week", "08:30")["every"], "week")
         self.assertEqual(smart_home_scene("movie", [{"device": "tv", "set": "on"}])["scene"], "movie")
         self.assertEqual(form_to_rows([{"a": 1}], ["a", "b"]), [["a", "b"], [1, ""]])
         self.assertEqual(notification_plan("hi", ["email", "email"])["channels"], ["email"])
@@ -597,7 +612,7 @@ class EverydayTests(unittest.TestCase):
     def test_health_home_study(self):
         self.assertEqual(emergency_kit_checklist(2, 3)["water_liters"], 18)
         self.assertEqual(water_intake_plan(70)["liters_per_day"], 2.45)
-        self.assertEqual(sleep_schedule_plan("07:00", 8)["bedtime"], "23:00")
+        self.assertEqual(sleep_task_schedule_plan("07:00", 8)["bedtime"], "23:00")
         self.assertTrue(vehicle_maintenance_plan(20000, 5000)["overdue"])
         self.assertEqual(home_cleaning_rotation(["a", "b"], ["x", "y"])["x"], ["a"])
         self.assertEqual(study_revision_plan(["math"])[0]["review_after_days"],
@@ -985,3 +1000,109 @@ class GovernanceTests(unittest.TestCase):
                          ["can_enable_actions"])
         self.assertIn("block account",
                       abuse_report_triage("scam")["actions"])
+
+
+class FlagshipTests(unittest.TestCase):
+    def test_flagships(self):
+        self.assertTrue(cold_chain_guardian(
+            [{"lot": "A", "celsius": 12, "minutes": 30}])["suspect_lots"])
+        self.assertEqual(family_scam_sentinel(
+            "urgente, pix agora, segredo")["risk"], "high")
+        self.assertTrue(water_leak_detector([0, 0, 2, 2, 2, 2, 2, 2])
+                        ["leak_suspected"])
+        self.assertEqual(file_integrity_sentinel(
+            {"a": "x"}, {"a": "y"})["changed"], ["a"])
+        self.assertTrue(medicine_expiry_check(
+            [{"name": "x", "expires": "2026-12-26"}], "2026-12-25")
+            ["items"])
+        self.assertTrue(utility_bill_auditor(
+            [{"month": "11", "amount": 100},
+             {"month": "12", "amount": 300}])["anomaly"])
+
+
+class PiPoeTests(unittest.TestCase):
+    def test_pi_poe(self):
+        self.assertEqual(task_queue_plan(
+            [{"name": "b", "priority": 2}, {"name": "a", "priority": 1}])
+            ["order"], ["a", "b"])
+        entry = structured_log_entry("x", context={"token": "s", "ok": 1})
+        self.assertNotIn("token", entry["context"])
+        self.assertEqual(retry_backoff_plan(3, 1)["delays_seconds"],
+                         [1, 2, 4])
+        self.assertFalse(input_validation_check(-1, "amount")["valid"])
+        self.assertEqual(safe_config_load('{"a": 1}')["config_keys"],
+                         ["a"])
+
+
+class ArenaMistralTests(unittest.TestCase):
+    def test_arena_mistral(self):
+        self.assertEqual(clean_text_extract("<p>Olá <b>mundo</b></p>")
+                         ["text"], "Olá mundo")
+        self.assertTrue(prompt_log_entry("oi", "resumo", "m")
+                        ["prompt_hash"])
+        self.assertEqual(template_render("Oi {name}", {"name": "San"})
+                         ["rendered"], "Oi San")
+        self.assertTrue(template_render("Oi {name}", {})["missing"])
+        self.assertTrue(job_schedule_plan(
+            [{"name": "x", "every_minutes": 60}])["jobs"])
+        self.assertEqual(provider_fallback_plan(["a", "b"])["order"],
+                         ["a", "b"])
+
+
+class YouTests(unittest.TestCase):
+    def test_you(self):
+        self.assertEqual(sandbox_mode_plan()["mode"], "sandbox")
+        self.assertIn("pdf", export_report_plan()["formats"])
+        self.assertIn("iCalendar",
+                      calendar_integration_plan("google")["preferred"])
+
+
+class ContractAndSectorDepthTests(unittest.TestCase):
+    def test_registry_contract(self):
+        report = recipe_contract_check()
+        self.assertTrue(report["ok"], report["problems"])
+        self.assertEqual(report["recipes"], len(list_recipes()))
+        self.assertGreaterEqual(report["recipes"], 222)
+
+    def test_preview_does_not_execute(self):
+        preview = recipe_preview("hospital_bed_turnover_plan")
+        self.assertFalse(preview["executed"])
+        with self.assertRaises(KeyError):
+            recipe_preview("does_not_exist")
+
+    def test_sector_depth(self):
+        beds = hospital_bed_turnover_plan(5, 2, 3, 30)
+        self.assertEqual(beds["beds_pending"], 5)
+        self.assertIn("no patient data", beds["safety"])
+        self.assertEqual(supermarket_checkout_plan(120, 3, 2)
+                         ["recommended_checkouts"], 6)
+        self.assertGreater(farm_harvest_crew_plan(10, 2000, 100, 5)
+                           ["workers_needed"], 0)
+        rotation = robot_charging_rotation(
+            [{"name": "a", "battery_pct": 80},
+             {"name": "b", "battery_pct": 10}], supervisor="Ana")
+        self.assertEqual(rotation["charge_now"], ["b"])
+        with self.assertRaises(ValueError):
+            robot_charging_rotation([], supervisor="")
+        loans = library_return_plan(
+            [{"title": "X", "due": "2026-12-24"},
+             {"title": "Y", "due": "2026-12-27"}], "2026-12-25")
+        self.assertEqual(len(loans["overdue"]), 1)
+        self.assertEqual(len(loans["due_soon"]), 1)
+        self.assertEqual(logistics_fuel_plan(100, 10, 6)
+                         ["estimated_cost"], 60.0)
+
+
+class MetaAiTests(unittest.TestCase):
+    def test_meta_ai(self):
+        self.assertTrue(caregiver_support_plan("Ana", "Maria")
+                        ["supports"])
+        self.assertFalse(undo_plan("pay", None)["reversible"])
+        self.assertEqual(consequence_simulation("x", 30, 2)
+                         ["estimated_cost"], 60)
+        check = rule_conflict_check([
+            {"name": "a", "trigger": "t", "fires_per_day": 0},
+            {"name": "b", "trigger": "t", "fires_per_day": 100}])
+        self.assertTrue(check["conflicts"] and check["never_fires"])
+        self.assertIn("physical e-stop",
+                      risk_level_gate("HIGH")["requirements"])
