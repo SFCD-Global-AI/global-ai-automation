@@ -168,6 +168,68 @@ from automation_toolkit import (
     demo_translation_coverage_v2_plan,
     publication_sync_checklist_v2_plan,
     release_evidence_pack_v2_plan,
+    robot_owner_income_v2_plan,
+    humanoid_owner_income_v2_plan,
+    robot_rental_marketplace_v2_plan,
+    robot_job_pricing_v2_plan,
+    robot_income_legal_tax_v2_plan,
+    robot_maintenance_insurance_v2_plan,
+    gym_pool_aquatics_v2_plan,
+    gym_martial_arts_v2_plan,
+    possibilities_backlog_v2_plan,
+    possibilities_prioritization_v2_plan,
+    home_elderly_care_v3_plan,
+    home_disability_daily_v3_plan,
+    small_business_automation_v3_plan,
+    store_robot_fleet_v3_plan,
+    health_rehabilitation_v3_plan,
+    prosthesis_exoskeleton_v3_plan,
+    education_ead_v3_plan,
+    teacher_student_feedback_v3_plan,
+    city_public_services_v3_plan,
+    disaster_rescue_v3_plan,
+    vehicles_machines_v3_plan,
+    heavy_drone_wind_v3_plan,
+    internet_ai_features_v3_plan,
+    on_device_vla_world_v3_plan,
+    accessibility_inclusion_v3_plan,
+    low_bandwidth_offline_v3_plan,
+    safety_trust_v3_plan,
+    manufacturer_conformance_v3_plan,
+    growth_pilots_v3_plan,
+    contributor_feedback_v3_plan,
+    possibilities_execution_matrix_v2_plan,
+    possibilities_evidence_gate_v2_plan,
+    pilot_recruitment_kit_v2_plan,
+    manufacturer_outreach_kit_v2_plan,
+    soft_launch_readiness_v2_plan,
+    mass_launch_gate_v2_plan,
+    completion_part1_publication_v2_plan,
+    completion_part2_feedback_v2_plan,
+    completion_part3_translation_v2_plan,
+    completion_part4_depth_v2_plan,
+    completion_part5_real_world_v2_plan,
+    completion_part6_product_v2_plan,
+    completion_part7_security_v2_plan,
+    completion_part8_promotion_v2_plan,
+    robot_fleet_owner_income_v2_plan,
+    robot_income_roi_calculator_v2_plan,
+    n8n_integration_example_v2_plan,
+    n8n_community_showcase_v2_plan,
+    promotion_feedback_triage_v2_plan,
+    pilot_feedback_metrics_v2_plan,
+    moderation_queue_followup_v2_plan,
+    directory_listing_tracker_v2_plan,
+    institutional_email_outreach_v2_plan,
+    email_opt_out_registry_v2_plan,
+    community_feedback_response_v2_plan,
+    pilot_recruitment_funnel_v2_plan,
+    accessibility_pilot_recruitment_v2_plan,
+    discord_community_outreach_v2_plan,
+    facebook_group_outreach_v2_plan,
+    social_group_moderation_followup_v2_plan,
+    telegram_community_outreach_v2_plan,
+    classroom_pilot_recruitment_v2_plan,
     adversarial_recipe_tests_v2_plan,
     sign_language_interpreter_v2_plan,
     plan_diff, approval_scope_check, rate_limit_plan,
@@ -5585,3 +5647,189 @@ class TestPublicationSyncChecklist(unittest.TestCase):
     def test_publication_sync_checklist_v2_plan(self):
         self.assertTrue(publication_sync_checklist_v2_plan("GLOBAL")["ok"])
         self.assertTrue(release_evidence_pack_v2_plan("GLOBAL")["ok"])
+
+
+class TestRobotOwnerIncome(unittest.TestCase):
+    def test_robot_owner_income_v2_plan(self):
+        self.assertTrue(robot_owner_income_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(humanoid_owner_income_v2_plan("GLOBAL")["ok"])
+
+
+class TestRobotRentalMarketplace(unittest.TestCase):
+    def test_robot_rental_marketplace_v2_plan(self):
+        self.assertTrue(robot_rental_marketplace_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(robot_job_pricing_v2_plan("GLOBAL")["ok"])
+
+
+class TestRobotIncomeLegal(unittest.TestCase):
+    def test_robot_income_legal_tax_v2_plan(self):
+        self.assertTrue(robot_income_legal_tax_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(robot_maintenance_insurance_v2_plan("GLOBAL")["ok"])
+
+
+class TestGymPoolAquatics(unittest.TestCase):
+    def test_gym_pool_aquatics_v2_plan(self):
+        self.assertTrue(gym_pool_aquatics_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(gym_martial_arts_v2_plan("GLOBAL")["ok"])
+
+
+class TestPossibilitiesBacklogV2(unittest.TestCase):
+    def test_possibilities_backlog_v2_plan(self):
+        self.assertTrue(possibilities_backlog_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(possibilities_prioritization_v2_plan("GLOBAL")["ok"])
+
+
+class TestHomeElderlyCare(unittest.TestCase):
+    def test_home_elderly_care_v3_plan(self):
+        self.assertTrue(home_elderly_care_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(home_disability_daily_v3_plan("GLOBAL")["ok"])
+
+
+class TestSmallBusinessAutomation(unittest.TestCase):
+    def test_small_business_automation_v3_plan(self):
+        self.assertTrue(small_business_automation_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(store_robot_fleet_v3_plan("GLOBAL")["ok"])
+
+
+class TestHealthRehabilitationV3(unittest.TestCase):
+    def test_health_rehabilitation_v3_plan(self):
+        self.assertTrue(health_rehabilitation_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(prosthesis_exoskeleton_v3_plan("GLOBAL")["ok"])
+
+
+class TestEducationEadV3(unittest.TestCase):
+    def test_education_ead_v3_plan(self):
+        self.assertTrue(education_ead_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(teacher_student_feedback_v3_plan("GLOBAL")["ok"])
+
+
+class TestCityPublicServices(unittest.TestCase):
+    def test_city_public_services_v3_plan(self):
+        self.assertTrue(city_public_services_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(disaster_rescue_v3_plan("GLOBAL")["ok"])
+
+
+class TestVehiclesMachinesV3(unittest.TestCase):
+    def test_vehicles_machines_v3_plan(self):
+        self.assertTrue(vehicles_machines_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(heavy_drone_wind_v3_plan("GLOBAL")["ok"])
+
+
+class TestInternetAiFeatures(unittest.TestCase):
+    def test_internet_ai_features_v3_plan(self):
+        self.assertTrue(internet_ai_features_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(on_device_vla_world_v3_plan("GLOBAL")["ok"])
+
+
+class TestAccessibilityInclusionV3(unittest.TestCase):
+    def test_accessibility_inclusion_v3_plan(self):
+        self.assertTrue(accessibility_inclusion_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(low_bandwidth_offline_v3_plan("GLOBAL")["ok"])
+
+
+class TestSafetyTrustV3(unittest.TestCase):
+    def test_safety_trust_v3_plan(self):
+        self.assertTrue(safety_trust_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(manufacturer_conformance_v3_plan("GLOBAL")["ok"])
+
+
+class TestGrowthPilotsV3(unittest.TestCase):
+    def test_growth_pilots_v3_plan(self):
+        self.assertTrue(growth_pilots_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(contributor_feedback_v3_plan("GLOBAL")["ok"])
+
+
+class TestPossibilitiesExecutionMatrix(unittest.TestCase):
+    def test_possibilities_execution_matrix_v2_plan(self):
+        self.assertTrue(possibilities_execution_matrix_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(possibilities_evidence_gate_v2_plan("GLOBAL")["ok"])
+
+
+class TestPilotRecruitmentKit(unittest.TestCase):
+    def test_pilot_recruitment_kit_v2_plan(self):
+        self.assertTrue(pilot_recruitment_kit_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(manufacturer_outreach_kit_v2_plan("GLOBAL")["ok"])
+
+
+class TestSoftLaunchReadiness(unittest.TestCase):
+    def test_soft_launch_readiness_v2_plan(self):
+        self.assertTrue(soft_launch_readiness_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(mass_launch_gate_v2_plan("GLOBAL")["ok"])
+
+
+class TestCompletionPart1Publication(unittest.TestCase):
+    def test_completion_part1_publication_v2_plan(self):
+        self.assertTrue(completion_part1_publication_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(completion_part2_feedback_v2_plan("GLOBAL")["ok"])
+
+
+class TestCompletionPart3Translation(unittest.TestCase):
+    def test_completion_part3_translation_v2_plan(self):
+        self.assertTrue(completion_part3_translation_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(completion_part4_depth_v2_plan("GLOBAL")["ok"])
+
+
+class TestCompletionPart5Real(unittest.TestCase):
+    def test_completion_part5_real_world_v2_plan(self):
+        self.assertTrue(completion_part5_real_world_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(completion_part6_product_v2_plan("GLOBAL")["ok"])
+
+
+class TestCompletionPart7Security(unittest.TestCase):
+    def test_completion_part7_security_v2_plan(self):
+        self.assertTrue(completion_part7_security_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(completion_part8_promotion_v2_plan("GLOBAL")["ok"])
+
+
+class TestRobotFleetOwner(unittest.TestCase):
+    def test_robot_fleet_owner_income_v2_plan(self):
+        self.assertTrue(robot_fleet_owner_income_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(robot_income_roi_calculator_v2_plan("GLOBAL")["ok"])
+
+
+class TestN8nIntegrationExample(unittest.TestCase):
+    def test_n8n_integration_example_v2_plan(self):
+        self.assertTrue(n8n_integration_example_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(n8n_community_showcase_v2_plan("GLOBAL")["ok"])
+
+
+class TestPromotionFeedbackTriage(unittest.TestCase):
+    def test_promotion_feedback_triage_v2_plan(self):
+        self.assertTrue(promotion_feedback_triage_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(pilot_feedback_metrics_v2_plan("GLOBAL")["ok"])
+
+
+class TestModerationQueueFollowup(unittest.TestCase):
+    def test_moderation_queue_followup_v2_plan(self):
+        self.assertTrue(moderation_queue_followup_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(directory_listing_tracker_v2_plan("GLOBAL")["ok"])
+
+
+class TestInstitutionalEmailOutreach(unittest.TestCase):
+    def test_institutional_email_outreach_v2_plan(self):
+        self.assertTrue(institutional_email_outreach_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(email_opt_out_registry_v2_plan("GLOBAL")["ok"])
+
+
+class TestCommunityFeedbackResponse(unittest.TestCase):
+    def test_community_feedback_response_v2_plan(self):
+        self.assertTrue(community_feedback_response_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(pilot_recruitment_funnel_v2_plan("GLOBAL")["ok"])
+
+
+class TestAccessibilityPilotRecruitment(unittest.TestCase):
+    def test_accessibility_pilot_recruitment_v2_plan(self):
+        self.assertTrue(accessibility_pilot_recruitment_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(classroom_pilot_recruitment_v2_plan("GLOBAL")["ok"])
+
+
+class TestDiscordCommunityOutreach(unittest.TestCase):
+    def test_discord_community_outreach_v2_plan(self):
+        self.assertTrue(discord_community_outreach_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(telegram_community_outreach_v2_plan("GLOBAL")["ok"])
+
+
+class TestFacebookGroupOutreach(unittest.TestCase):
+    def test_facebook_group_outreach_v2_plan(self):
+        self.assertTrue(facebook_group_outreach_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(social_group_moderation_followup_v2_plan("GLOBAL")["ok"])

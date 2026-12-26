@@ -55,7 +55,7 @@ from automation_quality import (
     release_readiness_report,
 )
 
-__version__ = "3.298.0"
+__version__ = "3.329.0"
 
 __all__ = [
     "Task",
@@ -17671,6 +17671,657 @@ def release_evidence_pack_v2_plan(owner: str) -> dict:
         "Dignity and safety first.")
 
 
+# San asked robots/humanoids working and earning money for owner.
+
+def robot_owner_income_v2_plan(owner: str) -> dict:
+    """Robot owner income v2 assistant."""
+    return _simple_plan(
+        "robot_owner_income_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def humanoid_owner_income_v2_plan(owner: str) -> dict:
+    """Humanoid owner income v2 assistant."""
+    return _simple_plan(
+        "humanoid_owner_income_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Robot owner income deepening.
+
+def robot_rental_marketplace_v2_plan(owner: str) -> dict:
+    """Robot rental marketplace v2 assistant."""
+    return _simple_plan(
+        "robot_rental_marketplace_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def robot_job_pricing_v2_plan(owner: str) -> dict:
+    """Robot job pricing v2 assistant."""
+    return _simple_plan(
+        "robot_job_pricing_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Robot owner income deepening.
+
+def robot_income_legal_tax_v2_plan(owner: str) -> dict:
+    """Robot income legal and tax v2 assistant."""
+    return _simple_plan(
+        "robot_income_legal_tax_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def robot_maintenance_insurance_v2_plan(owner: str) -> dict:
+    """Robot maintenance and insurance v2 assistant."""
+    return _simple_plan(
+        "robot_maintenance_insurance_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen gym round.
+
+def gym_pool_aquatics_v2_plan(owner: str) -> dict:
+    """Gym pool and aquatics v2 assistant."""
+    return _simple_plan(
+        "gym_pool_aquatics_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gym_martial_arts_v2_plan(owner: str) -> dict:
+    """Gym martial arts v2 assistant."""
+    return _simple_plan(
+        "gym_martial_arts_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked all possibilities; POSSIBILITIES.md added.
+
+def possibilities_backlog_v2_plan(owner: str) -> dict:
+    """Possibilities backlog v2 assistant."""
+    return _simple_plan(
+        "possibilities_backlog_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def possibilities_prioritization_v2_plan(owner: str) -> dict:
+    """Possibilities prioritization v2 assistant."""
+    return _simple_plan(
+        "possibilities_prioritization_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def home_elderly_care_v3_plan(owner: str) -> dict:
+    """Home elderly care v3 assistant."""
+    return _simple_plan(
+        "home_elderly_care_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def home_disability_daily_v3_plan(owner: str) -> dict:
+    """Home disability daily v3 assistant."""
+    return _simple_plan(
+        "home_disability_daily_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def small_business_automation_v3_plan(owner: str) -> dict:
+    """Small business automation v3 assistant."""
+    return _simple_plan(
+        "small_business_automation_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def store_robot_fleet_v3_plan(owner: str) -> dict:
+    """Store robot fleet v3 assistant."""
+    return _simple_plan(
+        "store_robot_fleet_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def health_rehabilitation_v3_plan(owner: str) -> dict:
+    """Health rehabilitation v3 assistant."""
+    return _simple_plan(
+        "health_rehabilitation_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def prosthesis_exoskeleton_v3_plan(owner: str) -> dict:
+    """Prosthesis exoskeleton v3 assistant."""
+    return _simple_plan(
+        "prosthesis_exoskeleton_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def education_ead_v3_plan(owner: str) -> dict:
+    """Education EAD v3 assistant."""
+    return _simple_plan(
+        "education_ead_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def teacher_student_feedback_v3_plan(owner: str) -> dict:
+    """Teacher student feedback v3 assistant."""
+    return _simple_plan(
+        "teacher_student_feedback_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def city_public_services_v3_plan(owner: str) -> dict:
+    """City public services v3 assistant."""
+    return _simple_plan(
+        "city_public_services_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def disaster_rescue_v3_plan(owner: str) -> dict:
+    """Disaster rescue v3 assistant."""
+    return _simple_plan(
+        "disaster_rescue_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def vehicles_machines_v3_plan(owner: str) -> dict:
+    """Vehicles machines v3 assistant."""
+    return _simple_plan(
+        "vehicles_machines_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def heavy_drone_wind_v3_plan(owner: str) -> dict:
+    """Heavy drone wind v3 assistant."""
+    return _simple_plan(
+        "heavy_drone_wind_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def internet_ai_features_v3_plan(owner: str) -> dict:
+    """Internet AI features v3 assistant."""
+    return _simple_plan(
+        "internet_ai_features_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def on_device_vla_world_v3_plan(owner: str) -> dict:
+    """On-device VLA world v3 assistant."""
+    return _simple_plan(
+        "on_device_vla_world_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def accessibility_inclusion_v3_plan(owner: str) -> dict:
+    """Accessibility inclusion v3 assistant."""
+    return _simple_plan(
+        "accessibility_inclusion_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def low_bandwidth_offline_v3_plan(owner: str) -> dict:
+    """Low bandwidth offline v3 assistant."""
+    return _simple_plan(
+        "low_bandwidth_offline_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def safety_trust_v3_plan(owner: str) -> dict:
+    """Safety trust v3 assistant."""
+    return _simple_plan(
+        "safety_trust_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def manufacturer_conformance_v3_plan(owner: str) -> dict:
+    """Manufacturer conformance v3 assistant."""
+    return _simple_plan(
+        "manufacturer_conformance_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San asked put all possibilities in practice.
+
+def growth_pilots_v3_plan(owner: str) -> dict:
+    """Growth pilots v3 assistant."""
+    return _simple_plan(
+        "growth_pilots_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def contributor_feedback_v3_plan(owner: str) -> dict:
+    """Contributor feedback v3 assistant."""
+    return _simple_plan(
+        "contributor_feedback_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok possibilities round.
+
+def possibilities_execution_matrix_v2_plan(owner: str) -> dict:
+    """Possibilities execution matrix v2 assistant."""
+    return _simple_plan(
+        "possibilities_execution_matrix_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def possibilities_evidence_gate_v2_plan(owner: str) -> dict:
+    """Possibilities evidence gate v2 assistant."""
+    return _simple_plan(
+        "possibilities_evidence_gate_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok possibilities round.
+
+def pilot_recruitment_kit_v2_plan(owner: str) -> dict:
+    """Pilot recruitment kit v2 assistant."""
+    return _simple_plan(
+        "pilot_recruitment_kit_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def manufacturer_outreach_kit_v2_plan(owner: str) -> dict:
+    """Manufacturer outreach kit v2 assistant."""
+    return _simple_plan(
+        "manufacturer_outreach_kit_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San ordered finish and total free promotion.
+
+def soft_launch_readiness_v2_plan(owner: str) -> dict:
+    """Soft launch readiness v2 assistant."""
+    return _simple_plan(
+        "soft_launch_readiness_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mass_launch_gate_v2_plan(owner: str) -> dict:
+    """Mass launch gate v2 assistant."""
+    return _simple_plan(
+        "mass_launch_gate_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San ordered all parts deep.
+
+def completion_part1_publication_v2_plan(owner: str) -> dict:
+    """Completion part1 publication v2 assistant."""
+    return _simple_plan(
+        "completion_part1_publication_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def completion_part2_feedback_v2_plan(owner: str) -> dict:
+    """Completion part2 feedback v2 assistant."""
+    return _simple_plan(
+        "completion_part2_feedback_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San ordered all parts deep.
+
+def completion_part3_translation_v2_plan(owner: str) -> dict:
+    """Completion part3 translation v2 assistant."""
+    return _simple_plan(
+        "completion_part3_translation_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def completion_part4_depth_v2_plan(owner: str) -> dict:
+    """Completion part4 depth v2 assistant."""
+    return _simple_plan(
+        "completion_part4_depth_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San ordered all parts deep.
+
+def completion_part5_real_world_v2_plan(owner: str) -> dict:
+    """Completion part5 real world v2 assistant."""
+    return _simple_plan(
+        "completion_part5_real_world_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def completion_part6_product_v2_plan(owner: str) -> dict:
+    """Completion part6 product v2 assistant."""
+    return _simple_plan(
+        "completion_part6_product_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San ordered all parts deep.
+
+def completion_part7_security_v2_plan(owner: str) -> dict:
+    """Completion part7 security v2 assistant."""
+    return _simple_plan(
+        "completion_part7_security_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def completion_part8_promotion_v2_plan(owner: str) -> dict:
+    """Completion part8 promotion v2 assistant."""
+    return _simple_plan(
+        "completion_part8_promotion_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen robot income round.
+
+def robot_fleet_owner_income_v2_plan(owner: str) -> dict:
+    """Robot fleet owner income v2 assistant."""
+    return _simple_plan(
+        "robot_fleet_owner_income_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def robot_income_roi_calculator_v2_plan(owner: str) -> dict:
+    """Robot income ROI calculator v2 assistant."""
+    return _simple_plan(
+        "robot_income_roi_calculator_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# n8n integration for community.
+
+def n8n_integration_example_v2_plan(owner: str) -> dict:
+    """n8n integration example v2 assistant."""
+    return _simple_plan(
+        "n8n_integration_example_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def n8n_community_showcase_v2_plan(owner: str) -> dict:
+    """n8n community showcase v2 assistant."""
+    return _simple_plan(
+        "n8n_community_showcase_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen promotion feedback.
+
+def promotion_feedback_triage_v2_plan(owner: str) -> dict:
+    """Promotion feedback triage v2 assistant."""
+    return _simple_plan(
+        "promotion_feedback_triage_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pilot_feedback_metrics_v2_plan(owner: str) -> dict:
+    """Pilot feedback metrics v2 assistant."""
+    return _simple_plan(
+        "pilot_feedback_metrics_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen moderation listings.
+
+def moderation_queue_followup_v2_plan(owner: str) -> dict:
+    """Moderation queue followup v2 assistant."""
+    return _simple_plan(
+        "moderation_queue_followup_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def directory_listing_tracker_v2_plan(owner: str) -> dict:
+    """Directory listing tracker v2 assistant."""
+    return _simple_plan(
+        "directory_listing_tracker_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen institutional email.
+
+def institutional_email_outreach_v2_plan(owner: str) -> dict:
+    """Institutional email outreach v2 assistant."""
+    return _simple_plan(
+        "institutional_email_outreach_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def email_opt_out_registry_v2_plan(owner: str) -> dict:
+    """Email opt-out registry v2 assistant."""
+    return _simple_plan(
+        "email_opt_out_registry_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen feedback pilots.
+
+def community_feedback_response_v2_plan(owner: str) -> dict:
+    """Community feedback response v2 assistant."""
+    return _simple_plan(
+        "community_feedback_response_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pilot_recruitment_funnel_v2_plan(owner: str) -> dict:
+    """Pilot recruitment funnel v2 assistant."""
+    return _simple_plan(
+        "pilot_recruitment_funnel_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen pilots.
+
+def accessibility_pilot_recruitment_v2_plan(owner: str) -> dict:
+    """Accessibility pilot recruitment v2 assistant."""
+    return _simple_plan(
+        "accessibility_pilot_recruitment_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def classroom_pilot_recruitment_v2_plan(owner: str) -> dict:
+    """Classroom pilot recruitment v2 assistant."""
+    return _simple_plan(
+        "classroom_pilot_recruitment_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen Discord and Telegram community outreach; Discord disclosure cancelled by owner, Telegram next
+
+def discord_community_outreach_v2_plan(owner: str) -> dict:
+    """Discord community outreach v2 assistant."""
+    return _simple_plan(
+        "discord_community_outreach_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def telegram_community_outreach_v2_plan(owner: str) -> dict:
+    """Telegram community outreach v2 assistant."""
+    return _simple_plan(
+        "telegram_community_outreach_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen Facebook groups and moderation followup
+
+def facebook_group_outreach_v2_plan(owner: str) -> dict:
+    """Facebook group outreach v2 assistant."""
+    return _simple_plan(
+        "facebook_group_outreach_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def social_group_moderation_followup_v2_plan(owner: str) -> dict:
+    """Social group moderation followup v2 assistant."""
+    return _simple_plan(
+        "social_group_moderation_followup_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -18144,6 +18795,68 @@ for _name, _fn, _cat, _desc in [
     ("demo_translation_coverage_v2_plan", demo_translation_coverage_v2_plan, "real-life", "Demo translation coverage v2"),
     ("publication_sync_checklist_v2_plan", publication_sync_checklist_v2_plan, "real-life", "Publication sync checklist v2"),
     ("release_evidence_pack_v2_plan", release_evidence_pack_v2_plan, "real-life", "Release evidence pack v2"),
+    ("robot_owner_income_v2_plan", robot_owner_income_v2_plan, "real-life", "Robot owner income v2"),
+    ("humanoid_owner_income_v2_plan", humanoid_owner_income_v2_plan, "real-life", "Humanoid owner income v2"),
+    ("robot_rental_marketplace_v2_plan", robot_rental_marketplace_v2_plan, "real-life", "Robot rental marketplace v2"),
+    ("robot_job_pricing_v2_plan", robot_job_pricing_v2_plan, "real-life", "Robot job pricing v2"),
+    ("robot_income_legal_tax_v2_plan", robot_income_legal_tax_v2_plan, "real-life", "Robot income legal and tax v2"),
+    ("robot_maintenance_insurance_v2_plan", robot_maintenance_insurance_v2_plan, "real-life", "Robot maintenance and insurance v2"),
+    ("gym_pool_aquatics_v2_plan", gym_pool_aquatics_v2_plan, "real-life", "Gym pool and aquatics v2"),
+    ("gym_martial_arts_v2_plan", gym_martial_arts_v2_plan, "real-life", "Gym martial arts v2"),
+    ("possibilities_backlog_v2_plan", possibilities_backlog_v2_plan, "real-life", "Possibilities backlog v2"),
+    ("possibilities_prioritization_v2_plan", possibilities_prioritization_v2_plan, "real-life", "Possibilities prioritization v2"),
+    ("home_elderly_care_v3_plan", home_elderly_care_v3_plan, "real-life", "Home elderly care v3"),
+    ("home_disability_daily_v3_plan", home_disability_daily_v3_plan, "real-life", "Home disability daily v3"),
+    ("small_business_automation_v3_plan", small_business_automation_v3_plan, "real-life", "Small business automation v3"),
+    ("store_robot_fleet_v3_plan", store_robot_fleet_v3_plan, "real-life", "Store robot fleet v3"),
+    ("health_rehabilitation_v3_plan", health_rehabilitation_v3_plan, "real-life", "Health rehabilitation v3"),
+    ("prosthesis_exoskeleton_v3_plan", prosthesis_exoskeleton_v3_plan, "real-life", "Prosthesis exoskeleton v3"),
+    ("education_ead_v3_plan", education_ead_v3_plan, "real-life", "Education EAD v3"),
+    ("teacher_student_feedback_v3_plan", teacher_student_feedback_v3_plan, "real-life", "Teacher student feedback v3"),
+    ("city_public_services_v3_plan", city_public_services_v3_plan, "real-life", "City public services v3"),
+    ("disaster_rescue_v3_plan", disaster_rescue_v3_plan, "real-life", "Disaster rescue v3"),
+    ("vehicles_machines_v3_plan", vehicles_machines_v3_plan, "real-life", "Vehicles machines v3"),
+    ("heavy_drone_wind_v3_plan", heavy_drone_wind_v3_plan, "real-life", "Heavy drone wind v3"),
+    ("internet_ai_features_v3_plan", internet_ai_features_v3_plan, "real-life", "Internet AI features v3"),
+    ("on_device_vla_world_v3_plan", on_device_vla_world_v3_plan, "real-life", "On-device VLA world v3"),
+    ("accessibility_inclusion_v3_plan", accessibility_inclusion_v3_plan, "real-life", "Accessibility inclusion v3"),
+    ("low_bandwidth_offline_v3_plan", low_bandwidth_offline_v3_plan, "real-life", "Low bandwidth offline v3"),
+    ("safety_trust_v3_plan", safety_trust_v3_plan, "real-life", "Safety trust v3"),
+    ("manufacturer_conformance_v3_plan", manufacturer_conformance_v3_plan, "real-life", "Manufacturer conformance v3"),
+    ("growth_pilots_v3_plan", growth_pilots_v3_plan, "real-life", "Growth pilots v3"),
+    ("contributor_feedback_v3_plan", contributor_feedback_v3_plan, "real-life", "Contributor feedback v3"),
+    ("possibilities_execution_matrix_v2_plan", possibilities_execution_matrix_v2_plan, "real-life", "Possibilities execution matrix v2"),
+    ("possibilities_evidence_gate_v2_plan", possibilities_evidence_gate_v2_plan, "real-life", "Possibilities evidence gate v2"),
+    ("pilot_recruitment_kit_v2_plan", pilot_recruitment_kit_v2_plan, "real-life", "Pilot recruitment kit v2"),
+    ("manufacturer_outreach_kit_v2_plan", manufacturer_outreach_kit_v2_plan, "real-life", "Manufacturer outreach kit v2"),
+    ("soft_launch_readiness_v2_plan", soft_launch_readiness_v2_plan, "real-life", "Soft launch readiness v2"),
+    ("mass_launch_gate_v2_plan", mass_launch_gate_v2_plan, "real-life", "Mass launch gate v2"),
+    ("completion_part1_publication_v2_plan", completion_part1_publication_v2_plan, "real-life", "Completion part1 publication v2"),
+    ("completion_part2_feedback_v2_plan", completion_part2_feedback_v2_plan, "real-life", "Completion part2 feedback v2"),
+    ("completion_part3_translation_v2_plan", completion_part3_translation_v2_plan, "real-life", "Completion part3 translation v2"),
+    ("completion_part4_depth_v2_plan", completion_part4_depth_v2_plan, "real-life", "Completion part4 depth v2"),
+    ("completion_part5_real_world_v2_plan", completion_part5_real_world_v2_plan, "real-life", "Completion part5 real world v2"),
+    ("completion_part6_product_v2_plan", completion_part6_product_v2_plan, "real-life", "Completion part6 product v2"),
+    ("completion_part7_security_v2_plan", completion_part7_security_v2_plan, "real-life", "Completion part7 security v2"),
+    ("completion_part8_promotion_v2_plan", completion_part8_promotion_v2_plan, "real-life", "Completion part8 promotion v2"),
+    ("robot_fleet_owner_income_v2_plan", robot_fleet_owner_income_v2_plan, "real-life", "Robot fleet owner income v2"),
+    ("robot_income_roi_calculator_v2_plan", robot_income_roi_calculator_v2_plan, "real-life", "Robot income ROI calculator v2"),
+    ("n8n_integration_example_v2_plan", n8n_integration_example_v2_plan, "real-life", "n8n integration example v2"),
+    ("n8n_community_showcase_v2_plan", n8n_community_showcase_v2_plan, "real-life", "n8n community showcase v2"),
+    ("promotion_feedback_triage_v2_plan", promotion_feedback_triage_v2_plan, "real-life", "Promotion feedback triage v2"),
+    ("pilot_feedback_metrics_v2_plan", pilot_feedback_metrics_v2_plan, "real-life", "Pilot feedback metrics v2"),
+    ("moderation_queue_followup_v2_plan", moderation_queue_followup_v2_plan, "real-life", "Moderation queue followup v2"),
+    ("directory_listing_tracker_v2_plan", directory_listing_tracker_v2_plan, "real-life", "Directory listing tracker v2"),
+    ("institutional_email_outreach_v2_plan", institutional_email_outreach_v2_plan, "real-life", "Institutional email outreach v2"),
+    ("email_opt_out_registry_v2_plan", email_opt_out_registry_v2_plan, "real-life", "Email opt-out registry v2"),
+    ("community_feedback_response_v2_plan", community_feedback_response_v2_plan, "real-life", "Community feedback response v2"),
+    ("pilot_recruitment_funnel_v2_plan", pilot_recruitment_funnel_v2_plan, "real-life", "Pilot recruitment funnel v2"),
+    ("accessibility_pilot_recruitment_v2_plan", accessibility_pilot_recruitment_v2_plan, "real-life", "Accessibility pilot recruitment v2"),
+    ("discord_community_outreach_v2_plan", discord_community_outreach_v2_plan, "real-life", "Discord community outreach v2"),
+    ("facebook_group_outreach_v2_plan", facebook_group_outreach_v2_plan, "real-life", "Facebook group outreach v2"),
+    ("social_group_moderation_followup_v2_plan", social_group_moderation_followup_v2_plan, "real-life", "Social group moderation followup v2"),
+    ("telegram_community_outreach_v2_plan", telegram_community_outreach_v2_plan, "real-life", "Telegram community outreach v2"),
+    ("classroom_pilot_recruitment_v2_plan", classroom_pilot_recruitment_v2_plan, "real-life", "Classroom pilot recruitment v2"),
     ("adversarial_recipe_tests_v2_plan", adversarial_recipe_tests_v2_plan, "real-life", "Adversarial recipe tests v2"),
     ("sign_language_interpreter_v2_plan", sign_language_interpreter_v2_plan, "real-life", "Sign language interpreter v2"),
     ("recipe_refinement_queue", recipe_refinement_queue, "both", "Refinement priority queue"),

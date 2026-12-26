@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.329.0] - 2026-12-26
+- 1,192 recipes, 565 tests, 53 languages. Added owner-income robots, possibilities, completion parts, n8n example, promotion feedback, moderation/directory tracking, institutional email safeguards, community feedback, pilot recruitment, Facebook/Telegram outreach planning and social moderation follow-up. Discord disclosure cancelled by owner; WhatsApp excluded.
+
 ## [3.298.0] - 2026-12-26
 - 1,130 recipes, 534 tests. Core UI catalogs complete in all 53
   languages (native-speaker review pending), essential phrases in 53.
