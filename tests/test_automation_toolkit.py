@@ -483,6 +483,8 @@ from automation_toolkit import (
     youth_mentor_v2_plan,
     botanical_garden_manager_v2_plan,
     national_park_ranger_v2_plan,
+    forest_ranger_v2_plan,
+    beach_lifeguard_coordinator_v2_plan,
     supermarket_expiry_check,
     hotel_housekeeping_order, robot_route_conflict_check,
     evidence_gate, impact_graph, reality_reconciliation,
@@ -4320,3 +4322,9 @@ class TestBotanicalGardenManager(unittest.TestCase):
     def test_botanical_garden_manager_v2_plan(self):
         self.assertTrue(botanical_garden_manager_v2_plan("GLOBAL")["ok"])
         self.assertTrue(national_park_ranger_v2_plan("GLOBAL")["ok"])
+
+
+class TestForestRangerV2(unittest.TestCase):
+    def test_forest_ranger_v2_plan(self):
+        self.assertTrue(forest_ranger_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(beach_lifeguard_coordinator_v2_plan("GLOBAL")["ok"])
