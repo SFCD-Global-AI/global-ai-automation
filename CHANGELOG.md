@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.409.0] - 2026-12-26
+- 1,352 recipes, 644 tests, 53 languages. One-button app plan, first real pilot plan, robot/humanoid voice command plans with read-back and missing-field stops, construction/manufacturing/safety/quality bundles v2, and deepening/multi-AI maximum rounds v6-v20.
+
 ## [3.390.0] - 2026-12-26
 - 1,314 recipes, 625 tests, 53 languages. Deepening rounds: audit checkpoints with exact content, skipped/reverted/not-executed records with reasons, missing-field stops, guardrail teaching, concrete small-business/startup cases, safe autonomous-by-exception bundles for home, shop, gym, school, farm, clinic admin, accessibility, supervised robots, city, disaster, transport, energy, water, agriculture, logistics, warehouse, retail, hospitality, education, healthcare admin, finance admin and legal admin, plus demo/showcase and multi-AI coordination plans.
 

@@ -312,6 +312,44 @@ from automation_toolkit import (
     multi_ai_max_round_v4_plan,
     deepening_max_v5_plan,
     multi_ai_max_round_v5_plan,
+    construction_bundle_v2_plan,
+    manufacturing_bundle_v2_plan,
+    safety_bundle_v2_plan,
+    quality_bundle_v2_plan,
+    robot_voice_command_plan,
+    humanoid_voice_task_plan,
+    one_button_app_plan,
+    first_real_pilot_plan,
+    deepening_max_v6_plan,
+    multi_ai_max_round_v6_plan,
+    deepening_max_v7_plan,
+    multi_ai_max_round_v7_plan,
+    deepening_max_v8_plan,
+    multi_ai_max_round_v8_plan,
+    deepening_max_v9_plan,
+    multi_ai_max_round_v9_plan,
+    deepening_max_v10_plan,
+    multi_ai_max_round_v10_plan,
+    deepening_max_v11_plan,
+    multi_ai_max_round_v11_plan,
+    deepening_max_v12_plan,
+    multi_ai_max_round_v12_plan,
+    deepening_max_v13_plan,
+    multi_ai_max_round_v13_plan,
+    deepening_max_v14_plan,
+    multi_ai_max_round_v14_plan,
+    deepening_max_v15_plan,
+    multi_ai_max_round_v15_plan,
+    deepening_max_v16_plan,
+    multi_ai_max_round_v16_plan,
+    deepening_max_v17_plan,
+    multi_ai_max_round_v17_plan,
+    deepening_max_v18_plan,
+    multi_ai_max_round_v18_plan,
+    deepening_max_v19_plan,
+    multi_ai_max_round_v19_plan,
+    deepening_max_v20_plan,
+    multi_ai_max_round_v20_plan,
     community_feedback_response_v2_plan,
     pilot_recruitment_funnel_v2_plan,
     accessibility_pilot_recruitment_v2_plan,
@@ -6315,3 +6353,117 @@ class TestDeepeningMaxV5(unittest.TestCase):
     def test_deepening_max_v5_plan(self):
         self.assertTrue(deepening_max_v5_plan("GLOBAL")["ok"])
         self.assertTrue(multi_ai_max_round_v5_plan("GLOBAL")["ok"])
+
+
+class TestConstructionBundleV2(unittest.TestCase):
+    def test_construction_bundle_v2_plan(self):
+        self.assertTrue(construction_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(manufacturing_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestSafetyBundleV2(unittest.TestCase):
+    def test_safety_bundle_v2_plan(self):
+        self.assertTrue(safety_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(quality_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestRobotVoiceCommand(unittest.TestCase):
+    def test_robot_voice_command_plan(self):
+        self.assertTrue(robot_voice_command_plan("GLOBAL")["ok"])
+        self.assertTrue(humanoid_voice_task_plan("GLOBAL")["ok"])
+
+
+class TestOneButtonApp(unittest.TestCase):
+    def test_one_button_app_plan(self):
+        self.assertTrue(one_button_app_plan("GLOBAL")["ok"])
+        self.assertTrue(first_real_pilot_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV6(unittest.TestCase):
+    def test_deepening_max_v6_plan(self):
+        self.assertTrue(deepening_max_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v6_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV7(unittest.TestCase):
+    def test_deepening_max_v7_plan(self):
+        self.assertTrue(deepening_max_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v7_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV8(unittest.TestCase):
+    def test_deepening_max_v8_plan(self):
+        self.assertTrue(deepening_max_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v8_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV9(unittest.TestCase):
+    def test_deepening_max_v9_plan(self):
+        self.assertTrue(deepening_max_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v9_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV10(unittest.TestCase):
+    def test_deepening_max_v10_plan(self):
+        self.assertTrue(deepening_max_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v10_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV11(unittest.TestCase):
+    def test_deepening_max_v11_plan(self):
+        self.assertTrue(deepening_max_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v11_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV12(unittest.TestCase):
+    def test_deepening_max_v12_plan(self):
+        self.assertTrue(deepening_max_v12_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v12_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV13(unittest.TestCase):
+    def test_deepening_max_v13_plan(self):
+        self.assertTrue(deepening_max_v13_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v13_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV14(unittest.TestCase):
+    def test_deepening_max_v14_plan(self):
+        self.assertTrue(deepening_max_v14_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v14_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV15(unittest.TestCase):
+    def test_deepening_max_v15_plan(self):
+        self.assertTrue(deepening_max_v15_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v15_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV16(unittest.TestCase):
+    def test_deepening_max_v16_plan(self):
+        self.assertTrue(deepening_max_v16_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v16_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV17(unittest.TestCase):
+    def test_deepening_max_v17_plan(self):
+        self.assertTrue(deepening_max_v17_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v17_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV18(unittest.TestCase):
+    def test_deepening_max_v18_plan(self):
+        self.assertTrue(deepening_max_v18_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v18_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV19(unittest.TestCase):
+    def test_deepening_max_v19_plan(self):
+        self.assertTrue(deepening_max_v19_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v19_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV20(unittest.TestCase):
+    def test_deepening_max_v20_plan(self):
+        self.assertTrue(deepening_max_v20_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v20_plan("GLOBAL")["ok"])

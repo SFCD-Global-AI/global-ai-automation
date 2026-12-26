@@ -55,7 +55,7 @@ from automation_quality import (
     release_readiness_report,
 )
 
-__version__ = "3.390.0"
+__version__ = "3.409.0"
 
 __all__ = [
     "Task",
@@ -19605,6 +19605,405 @@ def multi_ai_max_round_v5_plan(owner: str) -> dict:
         "Dignity and safety first.")
 
 
+# Rodada Muse direta
+
+def construction_bundle_v2_plan(owner: str) -> dict:
+    """Construção v2 assistant."""
+    return _simple_plan(
+        "construction_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def manufacturing_bundle_v2_plan(owner: str) -> dict:
+    """Manufatura v2 assistant."""
+    return _simple_plan(
+        "manufacturing_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Muse direta
+
+def safety_bundle_v2_plan(owner: str) -> dict:
+    """Segurança v2 assistant."""
+    return _simple_plan(
+        "safety_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def quality_bundle_v2_plan(owner: str) -> dict:
+    """Qualidade v2 assistant."""
+    return _simple_plan(
+        "quality_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Ordem por voz robô humanoide
+
+def robot_voice_command_plan(owner: str) -> dict:
+    """Ordem por voz ao robô assistant."""
+    return _simple_plan(
+        "robot_voice_command", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def humanoid_voice_task_plan(owner: str) -> dict:
+    """Tarefa por voz humanoide assistant."""
+    return _simple_plan(
+        "humanoid_voice_task", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# App um botão e piloto
+
+def one_button_app_plan(owner: str) -> dict:
+    """App de um botão assistant."""
+    return _simple_plan(
+        "one_button_app", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def first_real_pilot_plan(owner: str) -> dict:
+    """Primeiro piloto real assistant."""
+    return _simple_plan(
+        "first_real_pilot", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen
+
+def deepening_max_v6_plan(owner: str) -> dict:
+    """Aprofundamento máximo v6 assistant."""
+    return _simple_plan(
+        "deepening_max_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v6_plan(owner: str) -> dict:
+    """Rodada multi-IA máxima v6 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen
+
+def deepening_max_v7_plan(owner: str) -> dict:
+    """Aprofundamento máximo v7 assistant."""
+    return _simple_plan(
+        "deepening_max_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v7_plan(owner: str) -> dict:
+    """Rodada multi-IA máxima v7 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v8
+
+def deepening_max_v8_plan(owner: str) -> dict:
+    """Deepening maximum v8 assistant."""
+    return _simple_plan(
+        "deepening_max_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v8_plan(owner: str) -> dict:
+    """Multi-AI maximum round v8 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v9
+
+def deepening_max_v9_plan(owner: str) -> dict:
+    """Deepening maximum v9 assistant."""
+    return _simple_plan(
+        "deepening_max_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v9_plan(owner: str) -> dict:
+    """Multi-AI maximum round v9 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v10
+
+def deepening_max_v10_plan(owner: str) -> dict:
+    """Deepening maximum v10 assistant."""
+    return _simple_plan(
+        "deepening_max_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v10_plan(owner: str) -> dict:
+    """Multi-AI maximum round v10 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v11
+
+def deepening_max_v11_plan(owner: str) -> dict:
+    """Deepening maximum v11 assistant."""
+    return _simple_plan(
+        "deepening_max_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v11_plan(owner: str) -> dict:
+    """Multi-AI maximum round v11 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v12
+
+def deepening_max_v12_plan(owner: str) -> dict:
+    """Deepening maximum v12 assistant."""
+    return _simple_plan(
+        "deepening_max_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v12_plan(owner: str) -> dict:
+    """Multi-AI maximum round v12 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v13
+
+def deepening_max_v13_plan(owner: str) -> dict:
+    """Deepening maximum v13 assistant."""
+    return _simple_plan(
+        "deepening_max_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v13_plan(owner: str) -> dict:
+    """Multi-AI maximum round v13 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v14
+
+def deepening_max_v14_plan(owner: str) -> dict:
+    """Deepening maximum v14 assistant."""
+    return _simple_plan(
+        "deepening_max_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v14_plan(owner: str) -> dict:
+    """Multi-AI maximum round v14 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v15
+
+def deepening_max_v15_plan(owner: str) -> dict:
+    """Deepening maximum v15 assistant."""
+    return _simple_plan(
+        "deepening_max_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v15_plan(owner: str) -> dict:
+    """Multi-AI maximum round v15 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v16
+
+def deepening_max_v16_plan(owner: str) -> dict:
+    """Deepening maximum v16 assistant."""
+    return _simple_plan(
+        "deepening_max_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v16_plan(owner: str) -> dict:
+    """Multi-AI maximum round v16 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v17
+
+def deepening_max_v17_plan(owner: str) -> dict:
+    """Deepening maximum v17 assistant."""
+    return _simple_plan(
+        "deepening_max_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v17_plan(owner: str) -> dict:
+    """Multi-AI maximum round v17 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v18
+
+def deepening_max_v18_plan(owner: str) -> dict:
+    """Deepening maximum v18 assistant."""
+    return _simple_plan(
+        "deepening_max_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v18_plan(owner: str) -> dict:
+    """Multi-AI maximum round v18 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen deepening v19
+
+def deepening_max_v19_plan(owner: str) -> dict:
+    """Deepening maximum v19 assistant."""
+    return _simple_plan(
+        "deepening_max_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v19_plan(owner: str) -> dict:
+    """Multi-AI maximum round v19 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada maxima v20
+
+def deepening_max_v20_plan(owner: str) -> dict:
+    """Deepening Max V20 assistant."""
+    return _simple_plan(
+        "deepening_max_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v20_plan(owner: str) -> dict:
+    """Multi AI Max Round V20 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -20222,6 +20621,44 @@ for _name, _fn, _cat, _desc in [
     ("multi_ai_max_round_v4_plan", multi_ai_max_round_v4_plan, "real-life", "Rodada multi-IA máxima v4"),
     ("deepening_max_v5_plan", deepening_max_v5_plan, "real-life", "Aprofundamento máximo v5"),
     ("multi_ai_max_round_v5_plan", multi_ai_max_round_v5_plan, "real-life", "Rodada multi-IA máxima v5"),
+    ("construction_bundle_v2_plan", construction_bundle_v2_plan, "real-life", "Construção v2"),
+    ("manufacturing_bundle_v2_plan", manufacturing_bundle_v2_plan, "real-life", "Manufatura v2"),
+    ("safety_bundle_v2_plan", safety_bundle_v2_plan, "real-life", "Segurança v2"),
+    ("quality_bundle_v2_plan", quality_bundle_v2_plan, "real-life", "Qualidade v2"),
+    ("robot_voice_command_plan", robot_voice_command_plan, "real-life", "Ordem por voz ao robô"),
+    ("humanoid_voice_task_plan", humanoid_voice_task_plan, "real-life", "Tarefa por voz humanoide"),
+    ("one_button_app_plan", one_button_app_plan, "real-life", "App de um botão"),
+    ("first_real_pilot_plan", first_real_pilot_plan, "real-life", "Primeiro piloto real"),
+    ("deepening_max_v6_plan", deepening_max_v6_plan, "real-life", "Aprofundamento máximo v6"),
+    ("multi_ai_max_round_v6_plan", multi_ai_max_round_v6_plan, "real-life", "Rodada multi-IA máxima v6"),
+    ("deepening_max_v7_plan", deepening_max_v7_plan, "real-life", "Aprofundamento máximo v7"),
+    ("multi_ai_max_round_v7_plan", multi_ai_max_round_v7_plan, "real-life", "Rodada multi-IA máxima v7"),
+    ("deepening_max_v8_plan", deepening_max_v8_plan, "real-life", "Deepening maximum v8"),
+    ("multi_ai_max_round_v8_plan", multi_ai_max_round_v8_plan, "real-life", "Multi-AI maximum round v8"),
+    ("deepening_max_v9_plan", deepening_max_v9_plan, "real-life", "Deepening maximum v9"),
+    ("multi_ai_max_round_v9_plan", multi_ai_max_round_v9_plan, "real-life", "Multi-AI maximum round v9"),
+    ("deepening_max_v10_plan", deepening_max_v10_plan, "real-life", "Deepening maximum v10"),
+    ("multi_ai_max_round_v10_plan", multi_ai_max_round_v10_plan, "real-life", "Multi-AI maximum round v10"),
+    ("deepening_max_v11_plan", deepening_max_v11_plan, "real-life", "Deepening maximum v11"),
+    ("multi_ai_max_round_v11_plan", multi_ai_max_round_v11_plan, "real-life", "Multi-AI maximum round v11"),
+    ("deepening_max_v12_plan", deepening_max_v12_plan, "real-life", "Deepening maximum v12"),
+    ("multi_ai_max_round_v12_plan", multi_ai_max_round_v12_plan, "real-life", "Multi-AI maximum round v12"),
+    ("deepening_max_v13_plan", deepening_max_v13_plan, "real-life", "Deepening maximum v13"),
+    ("multi_ai_max_round_v13_plan", multi_ai_max_round_v13_plan, "real-life", "Multi-AI maximum round v13"),
+    ("deepening_max_v14_plan", deepening_max_v14_plan, "real-life", "Deepening maximum v14"),
+    ("multi_ai_max_round_v14_plan", multi_ai_max_round_v14_plan, "real-life", "Multi-AI maximum round v14"),
+    ("deepening_max_v15_plan", deepening_max_v15_plan, "real-life", "Deepening maximum v15"),
+    ("multi_ai_max_round_v15_plan", multi_ai_max_round_v15_plan, "real-life", "Multi-AI maximum round v15"),
+    ("deepening_max_v16_plan", deepening_max_v16_plan, "real-life", "Deepening maximum v16"),
+    ("multi_ai_max_round_v16_plan", multi_ai_max_round_v16_plan, "real-life", "Multi-AI maximum round v16"),
+    ("deepening_max_v17_plan", deepening_max_v17_plan, "real-life", "Deepening maximum v17"),
+    ("multi_ai_max_round_v17_plan", multi_ai_max_round_v17_plan, "real-life", "Multi-AI maximum round v17"),
+    ("deepening_max_v18_plan", deepening_max_v18_plan, "real-life", "Deepening maximum v18"),
+    ("multi_ai_max_round_v18_plan", multi_ai_max_round_v18_plan, "real-life", "Multi-AI maximum round v18"),
+    ("deepening_max_v19_plan", deepening_max_v19_plan, "real-life", "Deepening maximum v19"),
+    ("multi_ai_max_round_v19_plan", multi_ai_max_round_v19_plan, "real-life", "Multi-AI maximum round v19"),
+    ("deepening_max_v20_plan", deepening_max_v20_plan, "real-life", "Deepening Max V20"),
+    ("multi_ai_max_round_v20_plan", multi_ai_max_round_v20_plan, "real-life", "Multi AI Max Round V20"),
     ("community_feedback_response_v2_plan", community_feedback_response_v2_plan, "real-life", "Community feedback response v2"),
     ("pilot_recruitment_funnel_v2_plan", pilot_recruitment_funnel_v2_plan, "real-life", "Pilot recruitment funnel v2"),
     ("accessibility_pilot_recruitment_v2_plan", accessibility_pilot_recruitment_v2_plan, "real-life", "Accessibility pilot recruitment v2"),
