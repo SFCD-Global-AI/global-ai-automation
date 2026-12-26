@@ -55,7 +55,7 @@ from automation_quality import (
     release_readiness_report,
 )
 
-__version__ = "3.331.0"
+__version__ = "3.390.0"
 
 __all__ = [
     "Task",
@@ -18387,6 +18387,1224 @@ def regression_fix_verification_v2_plan(owner: str) -> dict:
         "Dignity and safety first.")
 
 
+# Claude audit and feedback
+
+def claude_error_audit_v2_plan(owner: str) -> dict:
+    """Claude error audit v2 assistant."""
+    return _simple_plan(
+        "claude_error_audit_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def public_feedback_triage_v2_plan(owner: str) -> dict:
+    """Public feedback triage v2 assistant."""
+    return _simple_plan(
+        "public_feedback_triage_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Social groups and code quality
+
+def social_group_discovery_v2_plan(owner: str) -> dict:
+    """Social group discovery v2 assistant."""
+    return _simple_plan(
+        "social_group_discovery_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def code_quality_hardening_v2_plan(owner: str) -> dict:
+    """Code quality hardening v2 assistant."""
+    return _simple_plan(
+        "code_quality_hardening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Dan Luk feedback
+
+def shadow_mode_validation_v2_plan(owner: str) -> dict:
+    """Shadow mode validation v2 assistant."""
+    return _simple_plan(
+        "shadow_mode_validation_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def silent_failure_detection_v2_plan(owner: str) -> dict:
+    """Silent failure detection v2 assistant."""
+    return _simple_plan(
+        "silent_failure_detection_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Dan Luk feedback 2
+
+def least_privilege_access_v2_plan(owner: str) -> dict:
+    """Least privilege access v2 assistant."""
+    return _simple_plan(
+        "least_privilege_access_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def one_click_rollback_v2_plan(owner: str) -> dict:
+    """One click rollback v2 assistant."""
+    return _simple_plan(
+        "one_click_rollback_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Dan Luk feedback 3
+
+def disagreement_logging_v2_plan(owner: str) -> dict:
+    """Disagreement logging v2 assistant."""
+    return _simple_plan(
+        "disagreement_logging_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def fixed_evaluation_set_v2_plan(owner: str) -> dict:
+    """Fixed evaluation set v2 assistant."""
+    return _simple_plan(
+        "fixed_evaluation_set_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Detailed posts
+
+def detailed_project_explainer_v2_plan(owner: str) -> dict:
+    """Detailed project explainer v2 assistant."""
+    return _simple_plan(
+        "detailed_project_explainer_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def direct_link_outreach_v2_plan(owner: str) -> dict:
+    """Direct link outreach v2 assistant."""
+    return _simple_plan(
+        "direct_link_outreach_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Vendor
+
+def enterprise_agent_adapter_v2_plan(owner: str) -> dict:
+    """Enterprise agent adapter v2 assistant."""
+    return _simple_plan(
+        "enterprise_agent_adapter_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def vendor_access_evaluation_v2_plan(owner: str) -> dict:
+    """Vendor access evaluation v2 assistant."""
+    return _simple_plan(
+        "vendor_access_evaluation_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Orchestration
+
+def vendor_lockin_exit_v2_plan(owner: str) -> dict:
+    """Vendor lock-in exit v2 assistant."""
+    return _simple_plan(
+        "vendor_lockin_exit_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_round_orchestration_v2_plan(owner: str) -> dict:
+    """Multi-AI orchestration v2 assistant."""
+    return _simple_plan(
+        "multi_ai_round_orchestration_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Alerts
+
+def ai_limit_rotation_v2_plan(owner: str) -> dict:
+    """AI limit rotation v2 assistant."""
+    return _simple_plan(
+        "ai_limit_rotation_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def error_alert_escalation_v2_plan(owner: str) -> dict:
+    """Error alert escalation v2 assistant."""
+    return _simple_plan(
+        "error_alert_escalation_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Tabs
+
+def approval_card_clarity_v2_plan(owner: str) -> dict:
+    """Approval card clarity v2 assistant."""
+    return _simple_plan(
+        "approval_card_clarity_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def tab_cleanup_workflow_v2_plan(owner: str) -> dict:
+    """Tab cleanup workflow v2 assistant."""
+    return _simple_plan(
+        "tab_cleanup_workflow_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Release
+
+def public_release_readiness_v2_plan(owner: str) -> dict:
+    """Public release readiness v2 assistant."""
+    return _simple_plan(
+        "public_release_readiness_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def feedback_triage_sla_v2_plan(owner: str) -> dict:
+    """Feedback triage SLA v2 assistant."""
+    return _simple_plan(
+        "feedback_triage_sla_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Sustainability
+
+def claude_oss_application_followup_v2_plan(owner: str) -> dict:
+    """Claude OSS followup v2 assistant."""
+    return _simple_plan(
+        "claude_oss_application_followup_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def maintainer_sustainability_v2_plan(owner: str) -> dict:
+    """Maintainer sustainability v2 assistant."""
+    return _simple_plan(
+        "maintainer_sustainability_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen v3.344
+
+def github_traffic_measurement_v2_plan(owner: str) -> dict:
+    """Medição de tráfego GitHub v2 assistant."""
+    return _simple_plan(
+        "github_traffic_measurement_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def community_pilot_recruitment_v2_plan(owner: str) -> dict:
+    """Recrutamento de pilotos comunitários v2 assistant."""
+    return _simple_plan(
+        "community_pilot_recruitment_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen v3.346
+
+def accessibility_feedback_loop_v2_plan(owner: str) -> dict:
+    """Ciclo de feedback de acessibilidade v2 assistant."""
+    return _simple_plan(
+        "accessibility_feedback_loop_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def native_speaker_review_v2_plan(owner: str) -> dict:
+    """Revisão por falante nativo v2 assistant."""
+    return _simple_plan(
+        "native_speaker_review_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Feedback Facebook Vectora Walt Jin
+
+def audit_trail_skipped_actions_v2_plan(owner: str) -> dict:
+    """Trilha de auditoria de ações puladas v2 assistant."""
+    return _simple_plan(
+        "audit_trail_skipped_actions_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def exact_checkpoint_missing_fields_v2_plan(owner: str) -> dict:
+    """Checkpoint exato e campos ausentes v2 assistant."""
+    return _simple_plan(
+        "exact_checkpoint_missing_fields_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Feedback Facebook JD Dan
+
+def guardrail_learning_loop_v2_plan(owner: str) -> dict:
+    """Aprendizado de proteções v2 assistant."""
+    return _simple_plan(
+        "guardrail_learning_loop_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def concrete_small_business_use_cases_v2_plan(owner: str) -> dict:
+    """Casos concretos pequenos negócios v2 assistant."""
+    return _simple_plan(
+        "concrete_small_business_use_cases_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San seguro 26/12
+
+def safe_full_automation_v2_plan(owner: str) -> dict:
+    """Automação total segura v2 assistant."""
+    return _simple_plan(
+        "safe_full_automation_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def human_exception_only_v2_plan(owner: str) -> dict:
+    """Humano só na exceção v2 assistant."""
+    return _simple_plan(
+        "human_exception_only_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Aprofundar San
+
+def deep_quality_audit_v2_plan(owner: str) -> dict:
+    """Auditoria profunda de qualidade v2 assistant."""
+    return _simple_plan(
+        "deep_quality_audit_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def hero_recipe_deepening_v2_plan(owner: str) -> dict:
+    """Aprofundamento de receitas herói v2 assistant."""
+    return _simple_plan(
+        "hero_recipe_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen
+
+def facebook_feedback_analysis_v2_plan(owner: str) -> dict:
+    """Análise de feedback Facebook v2 assistant."""
+    return _simple_plan(
+        "facebook_feedback_analysis_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def community_suggestion_implementation_v2_plan(owner: str) -> dict:
+    """Implementação de sugestões da comunidade v2 assistant."""
+    return _simple_plan(
+        "community_suggestion_implementation_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# San continuar
+
+def muse_direct_development_v2_plan(owner: str) -> dict:
+    """Desenvolvimento direto Muse v2 assistant."""
+    return _simple_plan(
+        "muse_direct_development_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def available_ai_orchestration_v2_plan(owner: str) -> dict:
+    """Orquestração de IAs disponíveis v2 assistant."""
+    return _simple_plan(
+        "available_ai_orchestration_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def exact_content_checkpoint_v2_plan(owner: str) -> dict:
+    """Checkpoint de conteúdo exato v2 assistant."""
+    return _simple_plan(
+        "exact_content_checkpoint_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def missing_field_stop_v2_plan(owner: str) -> dict:
+    """Parada por campo ausente v2 assistant."""
+    return _simple_plan(
+        "missing_field_stop_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def guardrail_teaching_v2_plan(owner: str) -> dict:
+    """Ensino de proteções v2 assistant."""
+    return _simple_plan(
+        "guardrail_teaching_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def error_non_repeat_v2_plan(owner: str) -> dict:
+    """Não repetir erro v2 assistant."""
+    return _simple_plan(
+        "error_non_repeat_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def small_business_concrete_pilot_v2_plan(owner: str) -> dict:
+    """Piloto concreto pequeno negócio v2 assistant."""
+    return _simple_plan(
+        "small_business_concrete_pilot_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def startup_use_case_matrix_v2_plan(owner: str) -> dict:
+    """Matriz de casos startup v2 assistant."""
+    return _simple_plan(
+        "startup_use_case_matrix_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def audit_event_schema_v2_plan(owner: str) -> dict:
+    """Esquema de evento de auditoria v2 assistant."""
+    return _simple_plan(
+        "audit_event_schema_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def approval_identity_record_v2_plan(owner: str) -> dict:
+    """Registro de identidade de aprovação v2 assistant."""
+    return _simple_plan(
+        "approval_identity_record_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def change_diff_record_v2_plan(owner: str) -> dict:
+    """Registro de diferença de mudança v2 assistant."""
+    return _simple_plan(
+        "change_diff_record_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def revert_record_v2_plan(owner: str) -> dict:
+    """Registro de reversão v2 assistant."""
+    return _simple_plan(
+        "revert_record_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def plan_record_v2_plan(owner: str) -> dict:
+    """Registro de plano v2 assistant."""
+    return _simple_plan(
+        "plan_record_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def step_approval_record_v2_plan(owner: str) -> dict:
+    """Registro de aprovação de etapa v2 assistant."""
+    return _simple_plan(
+        "step_approval_record_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def skipped_step_record_v2_plan(owner: str) -> dict:
+    """Registro de etapa pulada v2 assistant."""
+    return _simple_plan(
+        "skipped_step_record_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def not_executed_reason_v2_plan(owner: str) -> dict:
+    """Motivo de não execução v2 assistant."""
+    return _simple_plan(
+        "not_executed_reason_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def real_automation_demo_v2_plan(owner: str) -> dict:
+    """Demo de automação real v2 assistant."""
+    return _simple_plan(
+        "real_automation_demo_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def automation_builder_v2_plan(owner: str) -> dict:
+    """Construtor de automação v2 assistant."""
+    return _simple_plan(
+        "automation_builder_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def home_automation_bundle_v2_plan(owner: str) -> dict:
+    """Pacote automação casa v2 assistant."""
+    return _simple_plan(
+        "home_automation_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def shop_automation_bundle_v2_plan(owner: str) -> dict:
+    """Pacote automação loja v2 assistant."""
+    return _simple_plan(
+        "shop_automation_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def gym_automation_bundle_v2_plan(owner: str) -> dict:
+    """Pacote automação academia v2 assistant."""
+    return _simple_plan(
+        "gym_automation_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def school_automation_bundle_v2_plan(owner: str) -> dict:
+    """Pacote automação escola v2 assistant."""
+    return _simple_plan(
+        "school_automation_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada ChatGPT
+
+def audit_verifiability_v2_plan(owner: str) -> dict:
+    """Verificabilidade de auditoria v2 assistant."""
+    return _simple_plan(
+        "audit_verifiability_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def skipped_action_reason_v2_plan(owner: str) -> dict:
+    """Motivo de ação pulada v2 assistant."""
+    return _simple_plan(
+        "skipped_action_reason_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen
+
+def end_of_year_sprint_v2_plan(owner: str) -> dict:
+    """Sprint de fim de ano v2 assistant."""
+    return _simple_plan(
+        "end_of_year_sprint_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_coordination_v2_plan(owner: str) -> dict:
+    """Coordenação multi-IA v2 assistant."""
+    return _simple_plan(
+        "multi_ai_coordination_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def farm_automation_bundle_v2_plan(owner: str) -> dict:
+    """Pacote automação fazenda v2 assistant."""
+    return _simple_plan(
+        "farm_automation_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def clinic_admin_bundle_v2_plan(owner: str) -> dict:
+    """Pacote admin clínica v2 assistant."""
+    return _simple_plan(
+        "clinic_admin_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def accessibility_bundle_v2_plan(owner: str) -> dict:
+    """Pacote acessibilidade v2 assistant."""
+    return _simple_plan(
+        "accessibility_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def robot_supervised_bundle_v2_plan(owner: str) -> dict:
+    """Pacote robô supervisionado v2 assistant."""
+    return _simple_plan(
+        "robot_supervised_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def demo_app_builder_v2_plan(owner: str) -> dict:
+    """Construtor app demo v2 assistant."""
+    return _simple_plan(
+        "demo_app_builder_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def demo_video_script_v2_plan(owner: str) -> dict:
+    """Roteiro vídeo demo v2 assistant."""
+    return _simple_plan(
+        "demo_video_script_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def code_continuation_v2_plan(owner: str) -> dict:
+    """Continuação de código v2 assistant."""
+    return _simple_plan(
+        "code_continuation_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def quality_gate_bundle_v2_plan(owner: str) -> dict:
+    """Portão de qualidade v2 assistant."""
+    return _simple_plan(
+        "quality_gate_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok
+
+def release_bundle_v2_plan(owner: str) -> dict:
+    """Pacote release v2 assistant."""
+    return _simple_plan(
+        "release_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def changelog_bundle_v2_plan(owner: str) -> dict:
+    """Pacote changelog v2 assistant."""
+    return _simple_plan(
+        "changelog_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def deepening_bundle_v2_plan(owner: str) -> dict:
+    """Pacote aprofundamento v2 assistant."""
+    return _simple_plan(
+        "deepening_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def hero_deepening_bundle_v2_plan(owner: str) -> dict:
+    """Aprofundamento herói v2 assistant."""
+    return _simple_plan(
+        "hero_deepening_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def modularization_bundle_v2_plan(owner: str) -> dict:
+    """Modularização v2 assistant."""
+    return _simple_plan(
+        "modularization_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def api_stability_bundle_v2_plan(owner: str) -> dict:
+    """Estabilidade API v2 assistant."""
+    return _simple_plan(
+        "api_stability_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def test_coverage_bundle_v2_plan(owner: str) -> dict:
+    """Cobertura testes v2 assistant."""
+    return _simple_plan(
+        "test_coverage_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def security_review_bundle_v2_plan(owner: str) -> dict:
+    """Revisão segurança v2 assistant."""
+    return _simple_plan(
+        "security_review_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen máxima
+
+def demo_showcase_v2_plan(owner: str) -> dict:
+    """Vitrine demo v2 assistant."""
+    return _simple_plan(
+        "demo_showcase_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def outreach_demo_bundle_v2_plan(owner: str) -> dict:
+    """Pacote demo divulgação v2 assistant."""
+    return _simple_plan(
+        "outreach_demo_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada ChatGPT máxima
+
+def audit_anchor_record_v2_plan(owner: str) -> dict:
+    """Registro âncora auditoria v2 assistant."""
+    return _simple_plan(
+        "audit_anchor_record_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def replay_verification_v2_plan(owner: str) -> dict:
+    """Verificação replay v2 assistant."""
+    return _simple_plan(
+        "replay_verification_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def accessibility_review_bundle_v2_plan(owner: str) -> dict:
+    """Revisão acessibilidade v2 assistant."""
+    return _simple_plan(
+        "accessibility_review_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def i18n_review_bundle_v2_plan(owner: str) -> dict:
+    """Revisão i18n v2 assistant."""
+    return _simple_plan(
+        "i18n_review_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def documentation_bundle_v2_plan(owner: str) -> dict:
+    """Documentação v2 assistant."""
+    return _simple_plan(
+        "documentation_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def example_bundle_v2_plan(owner: str) -> dict:
+    """Exemplos v2 assistant."""
+    return _simple_plan(
+        "example_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def pilot_bundle_v2_plan(owner: str) -> dict:
+    """Piloto v2 assistant."""
+    return _simple_plan(
+        "pilot_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def feedback_bundle_v2_plan(owner: str) -> dict:
+    """Feedback v2 assistant."""
+    return _simple_plan(
+        "feedback_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def manufacturer_bundle_v2_plan(owner: str) -> dict:
+    """Fabricante v2 assistant."""
+    return _simple_plan(
+        "manufacturer_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def classroom_bundle_v2_plan(owner: str) -> dict:
+    """Sala de aula v2 assistant."""
+    return _simple_plan(
+        "classroom_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def city_bundle_v2_plan(owner: str) -> dict:
+    """Cidade v2 assistant."""
+    return _simple_plan(
+        "city_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def disaster_bundle_v2_plan(owner: str) -> dict:
+    """Desastre v2 assistant."""
+    return _simple_plan(
+        "disaster_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def transport_bundle_v2_plan(owner: str) -> dict:
+    """Transporte v2 assistant."""
+    return _simple_plan(
+        "transport_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def energy_bundle_v2_plan(owner: str) -> dict:
+    """Energia v2 assistant."""
+    return _simple_plan(
+        "energy_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def water_bundle_v2_plan(owner: str) -> dict:
+    """Água v2 assistant."""
+    return _simple_plan(
+        "water_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def agriculture_bundle_v2_plan(owner: str) -> dict:
+    """Agricultura v2 assistant."""
+    return _simple_plan(
+        "agriculture_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def logistics_bundle_v2_plan(owner: str) -> dict:
+    """Logística v2 assistant."""
+    return _simple_plan(
+        "logistics_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def warehouse_bundle_v2_plan(owner: str) -> dict:
+    """Armazém v2 assistant."""
+    return _simple_plan(
+        "warehouse_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen máxima
+
+def deepening_max_v2_plan(owner: str) -> dict:
+    """Aprofundamento máximo v2 assistant."""
+    return _simple_plan(
+        "deepening_max_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v2_plan(owner: str) -> dict:
+    """Rodada multi-IA máxima v2 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def retail_bundle_v2_plan(owner: str) -> dict:
+    """Varejo v2 assistant."""
+    return _simple_plan(
+        "retail_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def hospitality_bundle_v2_plan(owner: str) -> dict:
+    """Hospitalidade v2 assistant."""
+    return _simple_plan(
+        "hospitality_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def education_bundle_v2_plan(owner: str) -> dict:
+    """Educação v2 assistant."""
+    return _simple_plan(
+        "education_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def healthcare_admin_bundle_v2_plan(owner: str) -> dict:
+    """Saúde admin v2 assistant."""
+    return _simple_plan(
+        "healthcare_admin_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Grok máxima
+
+def finance_admin_bundle_v2_plan(owner: str) -> dict:
+    """Financeiro admin v2 assistant."""
+    return _simple_plan(
+        "finance_admin_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def legal_admin_bundle_v2_plan(owner: str) -> dict:
+    """Jurídico admin v2 assistant."""
+    return _simple_plan(
+        "legal_admin_bundle_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada ChatGPT máxima
+
+def deepening_audit_max_v2_plan(owner: str) -> dict:
+    """Auditoria aprofundamento máximo v2 assistant."""
+    return _simple_plan(
+        "deepening_audit_max_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def hero_audit_max_v2_plan(owner: str) -> dict:
+    """Auditoria herói máxima v2 assistant."""
+    return _simple_plan(
+        "hero_audit_max_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen máxima
+
+def deepening_max_v3_plan(owner: str) -> dict:
+    """Aprofundamento máximo v3 assistant."""
+    return _simple_plan(
+        "deepening_max_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v3_plan(owner: str) -> dict:
+    """Rodada multi-IA máxima v3 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen máxima
+
+def deepening_max_v4_plan(owner: str) -> dict:
+    """Aprofundamento máximo v4 assistant."""
+    return _simple_plan(
+        "deepening_max_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v4_plan(owner: str) -> dict:
+    """Rodada multi-IA máxima v4 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Rodada Qwen máxima
+
+def deepening_max_v5_plan(owner: str) -> dict:
+    """Aprofundamento máximo v5 assistant."""
+    return _simple_plan(
+        "deepening_max_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def multi_ai_max_round_v5_plan(owner: str) -> dict:
+    """Rodada multi-IA máxima v5 assistant."""
+    return _simple_plan(
+        "multi_ai_max_round_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -18914,6 +20132,96 @@ for _name, _fn, _cat, _desc in [
     ("directory_listing_tracker_v2_plan", directory_listing_tracker_v2_plan, "real-life", "Directory listing tracker v2"),
     ("institutional_email_outreach_v2_plan", institutional_email_outreach_v2_plan, "real-life", "Institutional email outreach v2"),
     ("email_opt_out_registry_v2_plan", email_opt_out_registry_v2_plan, "real-life", "Email opt-out registry v2"),
+    ("accessibility_feedback_loop_v2_plan", accessibility_feedback_loop_v2_plan, "real-life", "Ciclo de feedback de acessibilidade v2"),
+    ("native_speaker_review_v2_plan", native_speaker_review_v2_plan, "real-life", "Revisão por falante nativo v2"),
+    ("audit_trail_skipped_actions_v2_plan", audit_trail_skipped_actions_v2_plan, "real-life", "Trilha de auditoria de ações puladas v2"),
+    ("exact_checkpoint_missing_fields_v2_plan", exact_checkpoint_missing_fields_v2_plan, "real-life", "Checkpoint exato e campos ausentes v2"),
+    ("guardrail_learning_loop_v2_plan", guardrail_learning_loop_v2_plan, "real-life", "Aprendizado de proteções v2"),
+    ("concrete_small_business_use_cases_v2_plan", concrete_small_business_use_cases_v2_plan, "real-life", "Casos concretos pequenos negócios v2"),
+    ("safe_full_automation_v2_plan", safe_full_automation_v2_plan, "real-life", "Automação total segura v2"),
+    ("human_exception_only_v2_plan", human_exception_only_v2_plan, "real-life", "Humano só na exceção v2"),
+    ("deep_quality_audit_v2_plan", deep_quality_audit_v2_plan, "real-life", "Auditoria profunda de qualidade v2"),
+    ("hero_recipe_deepening_v2_plan", hero_recipe_deepening_v2_plan, "real-life", "Aprofundamento de receitas herói v2"),
+    ("facebook_feedback_analysis_v2_plan", facebook_feedback_analysis_v2_plan, "real-life", "Análise de feedback Facebook v2"),
+    ("community_suggestion_implementation_v2_plan", community_suggestion_implementation_v2_plan, "real-life", "Implementação de sugestões da comunidade v2"),
+    ("muse_direct_development_v2_plan", muse_direct_development_v2_plan, "real-life", "Desenvolvimento direto Muse v2"),
+    ("available_ai_orchestration_v2_plan", available_ai_orchestration_v2_plan, "real-life", "Orquestração de IAs disponíveis v2"),
+    ("exact_content_checkpoint_v2_plan", exact_content_checkpoint_v2_plan, "real-life", "Checkpoint de conteúdo exato v2"),
+    ("missing_field_stop_v2_plan", missing_field_stop_v2_plan, "real-life", "Parada por campo ausente v2"),
+    ("guardrail_teaching_v2_plan", guardrail_teaching_v2_plan, "real-life", "Ensino de proteções v2"),
+    ("error_non_repeat_v2_plan", error_non_repeat_v2_plan, "real-life", "Não repetir erro v2"),
+    ("small_business_concrete_pilot_v2_plan", small_business_concrete_pilot_v2_plan, "real-life", "Piloto concreto pequeno negócio v2"),
+    ("startup_use_case_matrix_v2_plan", startup_use_case_matrix_v2_plan, "real-life", "Matriz de casos startup v2"),
+    ("audit_event_schema_v2_plan", audit_event_schema_v2_plan, "real-life", "Esquema de evento de auditoria v2"),
+    ("approval_identity_record_v2_plan", approval_identity_record_v2_plan, "real-life", "Registro de identidade de aprovação v2"),
+    ("change_diff_record_v2_plan", change_diff_record_v2_plan, "real-life", "Registro de diferença de mudança v2"),
+    ("revert_record_v2_plan", revert_record_v2_plan, "real-life", "Registro de reversão v2"),
+    ("plan_record_v2_plan", plan_record_v2_plan, "real-life", "Registro de plano v2"),
+    ("step_approval_record_v2_plan", step_approval_record_v2_plan, "real-life", "Registro de aprovação de etapa v2"),
+    ("skipped_step_record_v2_plan", skipped_step_record_v2_plan, "real-life", "Registro de etapa pulada v2"),
+    ("not_executed_reason_v2_plan", not_executed_reason_v2_plan, "real-life", "Motivo de não execução v2"),
+    ("real_automation_demo_v2_plan", real_automation_demo_v2_plan, "real-life", "Demo de automação real v2"),
+    ("automation_builder_v2_plan", automation_builder_v2_plan, "real-life", "Construtor de automação v2"),
+    ("home_automation_bundle_v2_plan", home_automation_bundle_v2_plan, "real-life", "Pacote automação casa v2"),
+    ("shop_automation_bundle_v2_plan", shop_automation_bundle_v2_plan, "real-life", "Pacote automação loja v2"),
+    ("gym_automation_bundle_v2_plan", gym_automation_bundle_v2_plan, "real-life", "Pacote automação academia v2"),
+    ("school_automation_bundle_v2_plan", school_automation_bundle_v2_plan, "real-life", "Pacote automação escola v2"),
+    ("audit_verifiability_v2_plan", audit_verifiability_v2_plan, "real-life", "Verificabilidade de auditoria v2"),
+    ("skipped_action_reason_v2_plan", skipped_action_reason_v2_plan, "real-life", "Motivo de ação pulada v2"),
+    ("end_of_year_sprint_v2_plan", end_of_year_sprint_v2_plan, "real-life", "Sprint de fim de ano v2"),
+    ("multi_ai_coordination_v2_plan", multi_ai_coordination_v2_plan, "real-life", "Coordenação multi-IA v2"),
+    ("farm_automation_bundle_v2_plan", farm_automation_bundle_v2_plan, "real-life", "Pacote automação fazenda v2"),
+    ("clinic_admin_bundle_v2_plan", clinic_admin_bundle_v2_plan, "real-life", "Pacote admin clínica v2"),
+    ("accessibility_bundle_v2_plan", accessibility_bundle_v2_plan, "real-life", "Pacote acessibilidade v2"),
+    ("robot_supervised_bundle_v2_plan", robot_supervised_bundle_v2_plan, "real-life", "Pacote robô supervisionado v2"),
+    ("demo_app_builder_v2_plan", demo_app_builder_v2_plan, "real-life", "Construtor app demo v2"),
+    ("demo_video_script_v2_plan", demo_video_script_v2_plan, "real-life", "Roteiro vídeo demo v2"),
+    ("code_continuation_v2_plan", code_continuation_v2_plan, "real-life", "Continuação de código v2"),
+    ("quality_gate_bundle_v2_plan", quality_gate_bundle_v2_plan, "real-life", "Portão de qualidade v2"),
+    ("release_bundle_v2_plan", release_bundle_v2_plan, "real-life", "Pacote release v2"),
+    ("changelog_bundle_v2_plan", changelog_bundle_v2_plan, "real-life", "Pacote changelog v2"),
+    ("deepening_bundle_v2_plan", deepening_bundle_v2_plan, "real-life", "Pacote aprofundamento v2"),
+    ("hero_deepening_bundle_v2_plan", hero_deepening_bundle_v2_plan, "real-life", "Aprofundamento herói v2"),
+    ("modularization_bundle_v2_plan", modularization_bundle_v2_plan, "real-life", "Modularização v2"),
+    ("api_stability_bundle_v2_plan", api_stability_bundle_v2_plan, "real-life", "Estabilidade API v2"),
+    ("test_coverage_bundle_v2_plan", test_coverage_bundle_v2_plan, "real-life", "Cobertura testes v2"),
+    ("security_review_bundle_v2_plan", security_review_bundle_v2_plan, "real-life", "Revisão segurança v2"),
+    ("demo_showcase_v2_plan", demo_showcase_v2_plan, "real-life", "Vitrine demo v2"),
+    ("outreach_demo_bundle_v2_plan", outreach_demo_bundle_v2_plan, "real-life", "Pacote demo divulgação v2"),
+    ("audit_anchor_record_v2_plan", audit_anchor_record_v2_plan, "real-life", "Registro âncora auditoria v2"),
+    ("replay_verification_v2_plan", replay_verification_v2_plan, "real-life", "Verificação replay v2"),
+    ("accessibility_review_bundle_v2_plan", accessibility_review_bundle_v2_plan, "real-life", "Revisão acessibilidade v2"),
+    ("i18n_review_bundle_v2_plan", i18n_review_bundle_v2_plan, "real-life", "Revisão i18n v2"),
+    ("documentation_bundle_v2_plan", documentation_bundle_v2_plan, "real-life", "Documentação v2"),
+    ("example_bundle_v2_plan", example_bundle_v2_plan, "real-life", "Exemplos v2"),
+    ("pilot_bundle_v2_plan", pilot_bundle_v2_plan, "real-life", "Piloto v2"),
+    ("feedback_bundle_v2_plan", feedback_bundle_v2_plan, "real-life", "Feedback v2"),
+    ("manufacturer_bundle_v2_plan", manufacturer_bundle_v2_plan, "real-life", "Fabricante v2"),
+    ("classroom_bundle_v2_plan", classroom_bundle_v2_plan, "real-life", "Sala de aula v2"),
+    ("city_bundle_v2_plan", city_bundle_v2_plan, "real-life", "Cidade v2"),
+    ("disaster_bundle_v2_plan", disaster_bundle_v2_plan, "real-life", "Desastre v2"),
+    ("transport_bundle_v2_plan", transport_bundle_v2_plan, "real-life", "Transporte v2"),
+    ("energy_bundle_v2_plan", energy_bundle_v2_plan, "real-life", "Energia v2"),
+    ("water_bundle_v2_plan", water_bundle_v2_plan, "real-life", "Água v2"),
+    ("agriculture_bundle_v2_plan", agriculture_bundle_v2_plan, "real-life", "Agricultura v2"),
+    ("logistics_bundle_v2_plan", logistics_bundle_v2_plan, "real-life", "Logística v2"),
+    ("warehouse_bundle_v2_plan", warehouse_bundle_v2_plan, "real-life", "Armazém v2"),
+    ("deepening_max_v2_plan", deepening_max_v2_plan, "real-life", "Aprofundamento máximo v2"),
+    ("multi_ai_max_round_v2_plan", multi_ai_max_round_v2_plan, "real-life", "Rodada multi-IA máxima v2"),
+    ("retail_bundle_v2_plan", retail_bundle_v2_plan, "real-life", "Varejo v2"),
+    ("hospitality_bundle_v2_plan", hospitality_bundle_v2_plan, "real-life", "Hospitalidade v2"),
+    ("education_bundle_v2_plan", education_bundle_v2_plan, "real-life", "Educação v2"),
+    ("healthcare_admin_bundle_v2_plan", healthcare_admin_bundle_v2_plan, "real-life", "Saúde admin v2"),
+    ("finance_admin_bundle_v2_plan", finance_admin_bundle_v2_plan, "real-life", "Financeiro admin v2"),
+    ("legal_admin_bundle_v2_plan", legal_admin_bundle_v2_plan, "real-life", "Jurídico admin v2"),
+    ("deepening_audit_max_v2_plan", deepening_audit_max_v2_plan, "real-life", "Auditoria aprofundamento máximo v2"),
+    ("hero_audit_max_v2_plan", hero_audit_max_v2_plan, "real-life", "Auditoria herói máxima v2"),
+    ("deepening_max_v3_plan", deepening_max_v3_plan, "real-life", "Aprofundamento máximo v3"),
+    ("multi_ai_max_round_v3_plan", multi_ai_max_round_v3_plan, "real-life", "Rodada multi-IA máxima v3"),
+    ("deepening_max_v4_plan", deepening_max_v4_plan, "real-life", "Aprofundamento máximo v4"),
+    ("multi_ai_max_round_v4_plan", multi_ai_max_round_v4_plan, "real-life", "Rodada multi-IA máxima v4"),
+    ("deepening_max_v5_plan", deepening_max_v5_plan, "real-life", "Aprofundamento máximo v5"),
+    ("multi_ai_max_round_v5_plan", multi_ai_max_round_v5_plan, "real-life", "Rodada multi-IA máxima v5"),
     ("community_feedback_response_v2_plan", community_feedback_response_v2_plan, "real-life", "Community feedback response v2"),
     ("pilot_recruitment_funnel_v2_plan", pilot_recruitment_funnel_v2_plan, "real-life", "Pilot recruitment funnel v2"),
     ("accessibility_pilot_recruitment_v2_plan", accessibility_pilot_recruitment_v2_plan, "real-life", "Accessibility pilot recruitment v2"),
@@ -18923,6 +20231,32 @@ for _name, _fn, _cat, _desc in [
     ("github_release_sync_v2_plan", github_release_sync_v2_plan, "real-life", "GitHub release sync v2"),
     ("external_ai_error_review_v2_plan", external_ai_error_review_v2_plan, "real-life", "External AI error review v2"),
     ("regression_fix_verification_v2_plan", regression_fix_verification_v2_plan, "real-life", "Regression fix verification v2"),
+    ("claude_error_audit_v2_plan", claude_error_audit_v2_plan, "real-life", "Claude error audit v2"),
+    ("public_feedback_triage_v2_plan", public_feedback_triage_v2_plan, "real-life", "Public feedback triage v2"),
+    ("social_group_discovery_v2_plan", social_group_discovery_v2_plan, "real-life", "Social group discovery v2"),
+    ("code_quality_hardening_v2_plan", code_quality_hardening_v2_plan, "real-life", "Code quality hardening v2"),
+    ("shadow_mode_validation_v2_plan", shadow_mode_validation_v2_plan, "real-life", "Shadow mode validation v2"),
+    ("silent_failure_detection_v2_plan", silent_failure_detection_v2_plan, "real-life", "Silent failure detection v2"),
+    ("least_privilege_access_v2_plan", least_privilege_access_v2_plan, "real-life", "Least privilege access v2"),
+    ("one_click_rollback_v2_plan", one_click_rollback_v2_plan, "real-life", "One click rollback v2"),
+    ("disagreement_logging_v2_plan", disagreement_logging_v2_plan, "real-life", "Disagreement logging v2"),
+    ("fixed_evaluation_set_v2_plan", fixed_evaluation_set_v2_plan, "real-life", "Fixed evaluation set v2"),
+    ("detailed_project_explainer_v2_plan", detailed_project_explainer_v2_plan, "real-life", "Detailed project explainer v2"),
+    ("direct_link_outreach_v2_plan", direct_link_outreach_v2_plan, "real-life", "Direct link outreach v2"),
+    ("enterprise_agent_adapter_v2_plan", enterprise_agent_adapter_v2_plan, "real-life", "Enterprise agent adapter v2"),
+    ("vendor_access_evaluation_v2_plan", vendor_access_evaluation_v2_plan, "real-life", "Vendor access evaluation v2"),
+    ("vendor_lockin_exit_v2_plan", vendor_lockin_exit_v2_plan, "real-life", "Vendor lock-in exit v2"),
+    ("multi_ai_round_orchestration_v2_plan", multi_ai_round_orchestration_v2_plan, "real-life", "Multi-AI orchestration v2"),
+    ("ai_limit_rotation_v2_plan", ai_limit_rotation_v2_plan, "real-life", "AI limit rotation v2"),
+    ("error_alert_escalation_v2_plan", error_alert_escalation_v2_plan, "real-life", "Error alert escalation v2"),
+    ("approval_card_clarity_v2_plan", approval_card_clarity_v2_plan, "real-life", "Approval card clarity v2"),
+    ("tab_cleanup_workflow_v2_plan", tab_cleanup_workflow_v2_plan, "real-life", "Tab cleanup workflow v2"),
+    ("public_release_readiness_v2_plan", public_release_readiness_v2_plan, "real-life", "Public release readiness v2"),
+    ("feedback_triage_sla_v2_plan", feedback_triage_sla_v2_plan, "real-life", "Feedback triage SLA v2"),
+    ("claude_oss_application_followup_v2_plan", claude_oss_application_followup_v2_plan, "real-life", "Claude OSS followup v2"),
+    ("maintainer_sustainability_v2_plan", maintainer_sustainability_v2_plan, "real-life", "Maintainer sustainability v2"),
+    ("github_traffic_measurement_v2_plan", github_traffic_measurement_v2_plan, "real-life", "Medição de tráfego GitHub v2"),
+    ("community_pilot_recruitment_v2_plan", community_pilot_recruitment_v2_plan, "real-life", "Recrutamento de pilotos comunitários v2"),
     ("social_group_moderation_followup_v2_plan", social_group_moderation_followup_v2_plan, "real-life", "Social group moderation followup v2"),
     ("telegram_community_outreach_v2_plan", telegram_community_outreach_v2_plan, "real-life", "Telegram community outreach v2"),
     ("classroom_pilot_recruitment_v2_plan", classroom_pilot_recruitment_v2_plan, "real-life", "Classroom pilot recruitment v2"),

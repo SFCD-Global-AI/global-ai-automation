@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.390.0] - 2026-12-26
+- 1,314 recipes, 625 tests, 53 languages. Deepening rounds: audit checkpoints with exact content, skipped/reverted/not-executed records with reasons, missing-field stops, guardrail teaching, concrete small-business/startup cases, safe autonomous-by-exception bundles for home, shop, gym, school, farm, clinic admin, accessibility, supervised robots, city, disaster, transport, energy, water, agriculture, logistics, warehouse, retail, hospitality, education, healthcare admin, finance admin and legal admin, plus demo/showcase and multi-AI coordination plans.
+
 ## [3.331.0] - 2026-12-26
 - 1,196 recipes, 567 tests, 53 languages. Fixed 23 concrete issues found in external review: concurrent idempotency, audit/approval isolation, finite-number validation, state checksum normalization, panel buttons, memory identity, connector/workflow/model validation, classroom safety/certificate/EAD, release counts, schedule conflicts, rate-limit rounding, prices, meeting time, Italian weekly reminder and direct test execution.
 

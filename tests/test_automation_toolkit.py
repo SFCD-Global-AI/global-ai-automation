@@ -222,6 +222,96 @@ from automation_toolkit import (
     directory_listing_tracker_v2_plan,
     institutional_email_outreach_v2_plan,
     email_opt_out_registry_v2_plan,
+    accessibility_feedback_loop_v2_plan,
+    native_speaker_review_v2_plan,
+    audit_trail_skipped_actions_v2_plan,
+    exact_checkpoint_missing_fields_v2_plan,
+    guardrail_learning_loop_v2_plan,
+    concrete_small_business_use_cases_v2_plan,
+    safe_full_automation_v2_plan,
+    human_exception_only_v2_plan,
+    deep_quality_audit_v2_plan,
+    hero_recipe_deepening_v2_plan,
+    facebook_feedback_analysis_v2_plan,
+    community_suggestion_implementation_v2_plan,
+    muse_direct_development_v2_plan,
+    available_ai_orchestration_v2_plan,
+    exact_content_checkpoint_v2_plan,
+    missing_field_stop_v2_plan,
+    guardrail_teaching_v2_plan,
+    error_non_repeat_v2_plan,
+    small_business_concrete_pilot_v2_plan,
+    startup_use_case_matrix_v2_plan,
+    audit_event_schema_v2_plan,
+    approval_identity_record_v2_plan,
+    change_diff_record_v2_plan,
+    revert_record_v2_plan,
+    plan_record_v2_plan,
+    step_approval_record_v2_plan,
+    skipped_step_record_v2_plan,
+    not_executed_reason_v2_plan,
+    real_automation_demo_v2_plan,
+    automation_builder_v2_plan,
+    home_automation_bundle_v2_plan,
+    shop_automation_bundle_v2_plan,
+    gym_automation_bundle_v2_plan,
+    school_automation_bundle_v2_plan,
+    audit_verifiability_v2_plan,
+    skipped_action_reason_v2_plan,
+    end_of_year_sprint_v2_plan,
+    multi_ai_coordination_v2_plan,
+    farm_automation_bundle_v2_plan,
+    clinic_admin_bundle_v2_plan,
+    accessibility_bundle_v2_plan,
+    robot_supervised_bundle_v2_plan,
+    demo_app_builder_v2_plan,
+    demo_video_script_v2_plan,
+    code_continuation_v2_plan,
+    quality_gate_bundle_v2_plan,
+    release_bundle_v2_plan,
+    changelog_bundle_v2_plan,
+    deepening_bundle_v2_plan,
+    hero_deepening_bundle_v2_plan,
+    modularization_bundle_v2_plan,
+    api_stability_bundle_v2_plan,
+    test_coverage_bundle_v2_plan,
+    security_review_bundle_v2_plan,
+    demo_showcase_v2_plan,
+    outreach_demo_bundle_v2_plan,
+    audit_anchor_record_v2_plan,
+    replay_verification_v2_plan,
+    accessibility_review_bundle_v2_plan,
+    i18n_review_bundle_v2_plan,
+    documentation_bundle_v2_plan,
+    example_bundle_v2_plan,
+    pilot_bundle_v2_plan,
+    feedback_bundle_v2_plan,
+    manufacturer_bundle_v2_plan,
+    classroom_bundle_v2_plan,
+    city_bundle_v2_plan,
+    disaster_bundle_v2_plan,
+    transport_bundle_v2_plan,
+    energy_bundle_v2_plan,
+    water_bundle_v2_plan,
+    agriculture_bundle_v2_plan,
+    logistics_bundle_v2_plan,
+    warehouse_bundle_v2_plan,
+    deepening_max_v2_plan,
+    multi_ai_max_round_v2_plan,
+    retail_bundle_v2_plan,
+    hospitality_bundle_v2_plan,
+    education_bundle_v2_plan,
+    healthcare_admin_bundle_v2_plan,
+    finance_admin_bundle_v2_plan,
+    legal_admin_bundle_v2_plan,
+    deepening_audit_max_v2_plan,
+    hero_audit_max_v2_plan,
+    deepening_max_v3_plan,
+    multi_ai_max_round_v3_plan,
+    deepening_max_v4_plan,
+    multi_ai_max_round_v4_plan,
+    deepening_max_v5_plan,
+    multi_ai_max_round_v5_plan,
     community_feedback_response_v2_plan,
     pilot_recruitment_funnel_v2_plan,
     accessibility_pilot_recruitment_v2_plan,
@@ -231,6 +321,32 @@ from automation_toolkit import (
     github_release_sync_v2_plan,
     external_ai_error_review_v2_plan,
     regression_fix_verification_v2_plan,
+    claude_error_audit_v2_plan,
+    public_feedback_triage_v2_plan,
+    social_group_discovery_v2_plan,
+    code_quality_hardening_v2_plan,
+    shadow_mode_validation_v2_plan,
+    silent_failure_detection_v2_plan,
+    least_privilege_access_v2_plan,
+    one_click_rollback_v2_plan,
+    disagreement_logging_v2_plan,
+    fixed_evaluation_set_v2_plan,
+    detailed_project_explainer_v2_plan,
+    direct_link_outreach_v2_plan,
+    enterprise_agent_adapter_v2_plan,
+    vendor_access_evaluation_v2_plan,
+    vendor_lockin_exit_v2_plan,
+    multi_ai_round_orchestration_v2_plan,
+    ai_limit_rotation_v2_plan,
+    error_alert_escalation_v2_plan,
+    approval_card_clarity_v2_plan,
+    tab_cleanup_workflow_v2_plan,
+    public_release_readiness_v2_plan,
+    feedback_triage_sla_v2_plan,
+    claude_oss_application_followup_v2_plan,
+    maintainer_sustainability_v2_plan,
+    github_traffic_measurement_v2_plan,
+    community_pilot_recruitment_v2_plan,
     social_group_moderation_followup_v2_plan,
     telegram_community_outreach_v2_plan,
     classroom_pilot_recruitment_v2_plan,
@@ -5851,3 +5967,351 @@ class TestExternalAiError(unittest.TestCase):
     def test_external_ai_error_review_v2_plan(self):
         self.assertTrue(external_ai_error_review_v2_plan("GLOBAL")["ok"])
         self.assertTrue(regression_fix_verification_v2_plan("GLOBAL")["ok"])
+
+
+class TestClaudeErrorAudit(unittest.TestCase):
+    def test_claude_error_audit_v2_plan(self):
+        self.assertTrue(claude_error_audit_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(public_feedback_triage_v2_plan("GLOBAL")["ok"])
+
+
+class TestSocialGroupDiscovery(unittest.TestCase):
+    def test_social_group_discovery_v2_plan(self):
+        self.assertTrue(social_group_discovery_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(code_quality_hardening_v2_plan("GLOBAL")["ok"])
+
+
+class TestShadowModeValidation(unittest.TestCase):
+    def test_shadow_mode_validation_v2_plan(self):
+        self.assertTrue(shadow_mode_validation_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(silent_failure_detection_v2_plan("GLOBAL")["ok"])
+
+
+class TestLeastPrivilegeAccess(unittest.TestCase):
+    def test_least_privilege_access_v2_plan(self):
+        self.assertTrue(least_privilege_access_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(one_click_rollback_v2_plan("GLOBAL")["ok"])
+
+
+class TestDisagreementLoggingV2(unittest.TestCase):
+    def test_disagreement_logging_v2_plan(self):
+        self.assertTrue(disagreement_logging_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(fixed_evaluation_set_v2_plan("GLOBAL")["ok"])
+
+
+class TestDetailedProjectExplainer(unittest.TestCase):
+    def test_detailed_project_explainer_v2_plan(self):
+        self.assertTrue(detailed_project_explainer_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(direct_link_outreach_v2_plan("GLOBAL")["ok"])
+
+
+class TestEnterpriseAgentAdapter(unittest.TestCase):
+    def test_enterprise_agent_adapter_v2_plan(self):
+        self.assertTrue(enterprise_agent_adapter_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(vendor_access_evaluation_v2_plan("GLOBAL")["ok"])
+
+
+class TestVendorLockinExit(unittest.TestCase):
+    def test_vendor_lockin_exit_v2_plan(self):
+        self.assertTrue(vendor_lockin_exit_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_round_orchestration_v2_plan("GLOBAL")["ok"])
+
+
+class TestAiLimitRotation(unittest.TestCase):
+    def test_ai_limit_rotation_v2_plan(self):
+        self.assertTrue(ai_limit_rotation_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(error_alert_escalation_v2_plan("GLOBAL")["ok"])
+
+
+class TestApprovalCardClarity(unittest.TestCase):
+    def test_approval_card_clarity_v2_plan(self):
+        self.assertTrue(approval_card_clarity_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(tab_cleanup_workflow_v2_plan("GLOBAL")["ok"])
+
+
+class TestPublicReleaseReadiness(unittest.TestCase):
+    def test_public_release_readiness_v2_plan(self):
+        self.assertTrue(public_release_readiness_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(feedback_triage_sla_v2_plan("GLOBAL")["ok"])
+
+
+class TestClaudeOssApplication(unittest.TestCase):
+    def test_claude_oss_application_followup_v2_plan(self):
+        self.assertTrue(claude_oss_application_followup_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(maintainer_sustainability_v2_plan("GLOBAL")["ok"])
+
+
+class TestGithubTrafficMeasurement(unittest.TestCase):
+    def test_github_traffic_measurement_v2_plan(self):
+        self.assertTrue(github_traffic_measurement_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(community_pilot_recruitment_v2_plan("GLOBAL")["ok"])
+
+
+class TestAccessibilityFeedbackLoop(unittest.TestCase):
+    def test_accessibility_feedback_loop_v2_plan(self):
+        self.assertTrue(accessibility_feedback_loop_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(native_speaker_review_v2_plan("GLOBAL")["ok"])
+
+
+class TestAuditTrailSkipped(unittest.TestCase):
+    def test_audit_trail_skipped_actions_v2_plan(self):
+        self.assertTrue(audit_trail_skipped_actions_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(exact_checkpoint_missing_fields_v2_plan("GLOBAL")["ok"])
+
+
+class TestGuardrailLearningLoop(unittest.TestCase):
+    def test_guardrail_learning_loop_v2_plan(self):
+        self.assertTrue(guardrail_learning_loop_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(concrete_small_business_use_cases_v2_plan("GLOBAL")["ok"])
+
+
+class TestSafeFullAutomation(unittest.TestCase):
+    def test_safe_full_automation_v2_plan(self):
+        self.assertTrue(safe_full_automation_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(human_exception_only_v2_plan("GLOBAL")["ok"])
+
+
+class TestDeepQualityAudit(unittest.TestCase):
+    def test_deep_quality_audit_v2_plan(self):
+        self.assertTrue(deep_quality_audit_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(hero_recipe_deepening_v2_plan("GLOBAL")["ok"])
+
+
+class TestFacebookFeedbackAnalysis(unittest.TestCase):
+    def test_facebook_feedback_analysis_v2_plan(self):
+        self.assertTrue(facebook_feedback_analysis_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(community_suggestion_implementation_v2_plan("GLOBAL")["ok"])
+
+
+class TestMuseDirectDevelopment(unittest.TestCase):
+    def test_muse_direct_development_v2_plan(self):
+        self.assertTrue(muse_direct_development_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(available_ai_orchestration_v2_plan("GLOBAL")["ok"])
+
+
+class TestExactContentCheckpoint(unittest.TestCase):
+    def test_exact_content_checkpoint_v2_plan(self):
+        self.assertTrue(exact_content_checkpoint_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(missing_field_stop_v2_plan("GLOBAL")["ok"])
+
+
+class TestGuardrailTeachingV2(unittest.TestCase):
+    def test_guardrail_teaching_v2_plan(self):
+        self.assertTrue(guardrail_teaching_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(error_non_repeat_v2_plan("GLOBAL")["ok"])
+
+
+class TestSmallBusinessConcrete(unittest.TestCase):
+    def test_small_business_concrete_pilot_v2_plan(self):
+        self.assertTrue(small_business_concrete_pilot_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(startup_use_case_matrix_v2_plan("GLOBAL")["ok"])
+
+
+class TestAuditEventSchema(unittest.TestCase):
+    def test_audit_event_schema_v2_plan(self):
+        self.assertTrue(audit_event_schema_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(approval_identity_record_v2_plan("GLOBAL")["ok"])
+
+
+class TestChangeDiffRecord(unittest.TestCase):
+    def test_change_diff_record_v2_plan(self):
+        self.assertTrue(change_diff_record_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(revert_record_v2_plan("GLOBAL")["ok"])
+
+
+class TestPlanRecordV2(unittest.TestCase):
+    def test_plan_record_v2_plan(self):
+        self.assertTrue(plan_record_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(step_approval_record_v2_plan("GLOBAL")["ok"])
+
+
+class TestSkippedStepRecord(unittest.TestCase):
+    def test_skipped_step_record_v2_plan(self):
+        self.assertTrue(skipped_step_record_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(not_executed_reason_v2_plan("GLOBAL")["ok"])
+
+
+class TestRealAutomationDemo(unittest.TestCase):
+    def test_real_automation_demo_v2_plan(self):
+        self.assertTrue(real_automation_demo_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(automation_builder_v2_plan("GLOBAL")["ok"])
+
+
+class TestHomeAutomationBundle(unittest.TestCase):
+    def test_home_automation_bundle_v2_plan(self):
+        self.assertTrue(home_automation_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(shop_automation_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestGymAutomationBundle(unittest.TestCase):
+    def test_gym_automation_bundle_v2_plan(self):
+        self.assertTrue(gym_automation_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(school_automation_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestAuditVerifiabilityV2(unittest.TestCase):
+    def test_audit_verifiability_v2_plan(self):
+        self.assertTrue(audit_verifiability_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(skipped_action_reason_v2_plan("GLOBAL")["ok"])
+
+
+class TestEndOfYear(unittest.TestCase):
+    def test_end_of_year_sprint_v2_plan(self):
+        self.assertTrue(end_of_year_sprint_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_coordination_v2_plan("GLOBAL")["ok"])
+
+
+class TestFarmAutomationBundle(unittest.TestCase):
+    def test_farm_automation_bundle_v2_plan(self):
+        self.assertTrue(farm_automation_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(clinic_admin_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestAccessibilityBundleV2(unittest.TestCase):
+    def test_accessibility_bundle_v2_plan(self):
+        self.assertTrue(accessibility_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(robot_supervised_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestDemoAppBuilder(unittest.TestCase):
+    def test_demo_app_builder_v2_plan(self):
+        self.assertTrue(demo_app_builder_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(demo_video_script_v2_plan("GLOBAL")["ok"])
+
+
+class TestCodeContinuationV2(unittest.TestCase):
+    def test_code_continuation_v2_plan(self):
+        self.assertTrue(code_continuation_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(quality_gate_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestReleaseBundleV2(unittest.TestCase):
+    def test_release_bundle_v2_plan(self):
+        self.assertTrue(release_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(changelog_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningBundleV2(unittest.TestCase):
+    def test_deepening_bundle_v2_plan(self):
+        self.assertTrue(deepening_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(hero_deepening_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestModularizationBundleV2(unittest.TestCase):
+    def test_modularization_bundle_v2_plan(self):
+        self.assertTrue(modularization_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(api_stability_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestTestCoverageBundle(unittest.TestCase):
+    def test_test_coverage_bundle_v2_plan(self):
+        self.assertTrue(test_coverage_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(security_review_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestDemoShowcaseV2(unittest.TestCase):
+    def test_demo_showcase_v2_plan(self):
+        self.assertTrue(demo_showcase_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(outreach_demo_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestAuditAnchorRecord(unittest.TestCase):
+    def test_audit_anchor_record_v2_plan(self):
+        self.assertTrue(audit_anchor_record_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(replay_verification_v2_plan("GLOBAL")["ok"])
+
+
+class TestAccessibilityReviewBundle(unittest.TestCase):
+    def test_accessibility_review_bundle_v2_plan(self):
+        self.assertTrue(accessibility_review_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(i18n_review_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestDocumentationBundleV2(unittest.TestCase):
+    def test_documentation_bundle_v2_plan(self):
+        self.assertTrue(documentation_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(example_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestPilotBundleV2(unittest.TestCase):
+    def test_pilot_bundle_v2_plan(self):
+        self.assertTrue(pilot_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(feedback_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestManufacturerBundleV2(unittest.TestCase):
+    def test_manufacturer_bundle_v2_plan(self):
+        self.assertTrue(manufacturer_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(classroom_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestCityBundleV2(unittest.TestCase):
+    def test_city_bundle_v2_plan(self):
+        self.assertTrue(city_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(disaster_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestTransportBundleV2(unittest.TestCase):
+    def test_transport_bundle_v2_plan(self):
+        self.assertTrue(transport_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(energy_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestWaterBundleV2(unittest.TestCase):
+    def test_water_bundle_v2_plan(self):
+        self.assertTrue(water_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(agriculture_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestLogisticsBundleV2(unittest.TestCase):
+    def test_logistics_bundle_v2_plan(self):
+        self.assertTrue(logistics_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(warehouse_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV2(unittest.TestCase):
+    def test_deepening_max_v2_plan(self):
+        self.assertTrue(deepening_max_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v2_plan("GLOBAL")["ok"])
+
+
+class TestRetailBundleV2(unittest.TestCase):
+    def test_retail_bundle_v2_plan(self):
+        self.assertTrue(retail_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(hospitality_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestEducationBundleV2(unittest.TestCase):
+    def test_education_bundle_v2_plan(self):
+        self.assertTrue(education_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(healthcare_admin_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestFinanceAdminBundle(unittest.TestCase):
+    def test_finance_admin_bundle_v2_plan(self):
+        self.assertTrue(finance_admin_bundle_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(legal_admin_bundle_v2_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningAuditMax(unittest.TestCase):
+    def test_deepening_audit_max_v2_plan(self):
+        self.assertTrue(deepening_audit_max_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(hero_audit_max_v2_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV3(unittest.TestCase):
+    def test_deepening_max_v3_plan(self):
+        self.assertTrue(deepening_max_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v3_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV4(unittest.TestCase):
+    def test_deepening_max_v4_plan(self):
+        self.assertTrue(deepening_max_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v4_plan("GLOBAL")["ok"])
+
+
+class TestDeepeningMaxV5(unittest.TestCase):
+    def test_deepening_max_v5_plan(self):
+        self.assertTrue(deepening_max_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(multi_ai_max_round_v5_plan("GLOBAL")["ok"])
