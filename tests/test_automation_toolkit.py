@@ -198,6 +198,291 @@ from automation_toolkit import (
     store_attendant_safety_guard,
     community_refusal_nonretaliation_contract,
     learning_unit_artifact_span_binding,
+    store_attendant_accessibility_contract,
+    consent_presentation_artifact_binding,
+    assessment_final_artifact_scope_check,
+    minor_assent_presentation_binding,
+    store_attendant_queue_fairness_check,
+    assistive_home_safety_sweep_plan,
+    certified_system_integration_plan,
+    integration_command_guard,
+    bus_company_integration_kit_plan,
+    vehicle_safety_certification_boundary,
+    hospital_companion_robot_plan,
+    airport_assistant_robot_plan,
+    restaurant_waiter_robot_plan,
+    elderly_companion_daily_plan,
+    robot_manufacturer_integration_kit_plan,
+    drone_delivery_safety_boundary,
+    hospital_robot_integration_kit_plan,
+    supermarket_robot_integration_kit_plan,
+    farm_robot_integration_kit_plan,
+    school_robot_integration_kit_plan,
+    sector_useful_tools_pack_plan,
+    home_useful_tools_plan,
+    blind_navigation_companion_plan,
+    deaf_communication_bridge_plan,
+    autism_calm_routine_plan,
+    wheelchair_route_access_plan,
+    fire_rescue_support_plan,
+    small_business_daily_tools_plan,
+    first_user_two_minute_plan,
+    health_useful_tools_plan,
+    education_useful_tools_plan,
+    transport_useful_tools_plan,
+    industry_useful_tools_plan,
+    commerce_useful_tools_plan,
+    public_safety_useful_tools_plan,
+    agriculture_useful_tools_plan,
+    internet_useful_tools_plan,
+    accessibility_useful_tools_plan,
+    environment_useful_tools_plan,
+    logistics_useful_tools_plan,
+    tourism_useful_tools_plan,
+    sports_useful_tools_plan,
+    culture_useful_tools_plan,
+    recipe_improvement_audit_plan,
+    store_attendant_v2_plan,
+    disability_assistance_v2_plan,
+    bus_control_center_v2_plan,
+    claude_review_improvement_plan,
+    multi_ai_consensus_safety_plan,
+    accessibility_audit_v2_plan,
+    store_attendant_accessibility_v2_plan,
+    home_accessibility_sweep_v2_plan,
+    emergency_accessible_alert_v2_plan,
+    school_accessibility_v2_plan,
+    transport_accessibility_v2_plan,
+    hospital_accessibility_v2_plan,
+    supermarket_accessibility_v2_plan,
+    farm_accessibility_v2_plan,
+    industry_accessibility_v2_plan,
+    city_accessibility_v2_plan,
+    home_accessibility_v2_plan,
+    airport_accessibility_v2_plan,
+    hotel_accessibility_v2_plan,
+    store_accessibility_v2_plan,
+    restaurant_accessibility_v2_plan,
+    bank_accessibility_v2_plan,
+    pharmacy_accessibility_v2_plan,
+    university_accessibility_v2_plan,
+    library_accessibility_v2_plan,
+    museum_accessibility_v2_plan,
+    stadium_accessibility_v2_plan,
+    cinema_accessibility_v2_plan,
+    theater_accessibility_v2_plan,
+    gym_accessibility_v2_plan,
+    park_accessibility_v2_plan,
+    clinic_accessibility_v2_plan,
+    dentist_accessibility_v2_plan,
+    market_accessibility_v2_plan,
+    mall_accessibility_v2_plan,
+    bus_stop_accessibility_v2_plan,
+    subway_accessibility_v2_plan,
+    train_station_accessibility_v2_plan,
+    ferry_accessibility_v2_plan,
+    post_office_accessibility_v2_plan,
+    courthouse_accessibility_v2_plan,
+    shelter_accessibility_v2_plan,
+    nursing_home_accessibility_v2_plan,
+    daycare_accessibility_v2_plan,
+    veterinary_clinic_accessibility_v2_plan,
+    community_center_accessibility_v2_plan,
+    fire_station_public_accessibility_v2_plan,
+    humanoid_integration_v2_plan,
+    robot_sensor_actuator_bridge_v2_plan,
+    beach_accessibility_v2_plan,
+    mountain_trail_accessibility_v2_plan,
+    humanoid_home_assistant_v2_plan,
+    humanoid_store_attendant_v2_plan,
+    humanoid_hospital_assistant_v2_plan,
+    humanoid_farm_worker_v2_plan,
+    humanoid_school_assistant_v2_plan,
+    humanoid_supermarket_attendant_v2_plan,
+    humanoid_airport_assistant_v2_plan,
+    humanoid_hotel_concierge_v2_plan,
+    humanoid_warehouse_worker_v2_plan,
+    humanoid_restaurant_waiter_v2_plan,
+    humanoid_construction_worker_v2_plan,
+    humanoid_cleaning_fleet_v2_plan,
+    humanoid_security_patrol_v2_plan,
+    humanoid_rescue_support_v2_plan,
+    humanoid_pharmacy_assistant_v2_plan,
+    humanoid_library_assistant_v2_plan,
+    humanoid_museum_guide_v2_plan,
+    humanoid_stadium_assistant_v2_plan,
+    humanoid_cinema_assistant_v2_plan,
+    humanoid_theater_assistant_v2_plan,
+    humanoid_gym_coach_v2_plan,
+    humanoid_park_guide_v2_plan,
+    humanoid_clinic_assistant_v2_plan,
+    humanoid_dentist_assistant_v2_plan,
+    humanoid_market_assistant_v2_plan,
+    humanoid_mall_assistant_v2_plan,
+    humanoid_bus_stop_assistant_v2_plan,
+    humanoid_subway_assistant_v2_plan,
+    humanoid_train_station_assistant_v2_plan,
+    humanoid_ferry_assistant_v2_plan,
+    humanoid_post_office_assistant_v2_plan,
+    humanoid_courthouse_assistant_v2_plan,
+    humanoid_elder_companion_v2_plan,
+    humanoid_disability_guide_v2_plan,
+    humanoid_shelter_assistant_v2_plan,
+    humanoid_nursing_home_assistant_v2_plan,
+    humanoid_community_center_assistant_v2_plan,
+    humanoid_fire_station_public_assistant_v2_plan,
+    humanoid_beach_assistant_v2_plan,
+    humanoid_mountain_trail_assistant_v2_plan,
+    doctor_assistant_v2_plan,
+    surgeon_assistant_v2_plan,
+    autonomous_ambulance_v2_plan,
+    paramedic_assistant_v2_plan,
+    pharmacist_assistant_v2_plan,
+    psychologist_support_v2_plan,
+    veterinarian_assistant_v2_plan,
+    teacher_assistant_v2_plan,
+    nurse_assistant_v2_plan,
+    physiotherapist_assistant_v2_plan,
+    engineer_assistant_v2_plan,
+    architect_assistant_v2_plan,
+    speech_therapist_assistant_v2_plan,
+    occupational_therapist_assistant_v2_plan,
+    lawyer_assistant_v2_plan,
+    accountant_assistant_v2_plan,
+    humanoid_daycare_assistant_v2_plan,
+    humanoid_veterinary_assistant_v2_plan,
+    judge_assistant_v2_plan,
+    courtroom_assistant_v2_plan,
+    journalist_assistant_v2_plan,
+    researcher_assistant_v2_plan,
+    prosecutor_assistant_v2_plan,
+    public_defender_assistant_v2_plan,
+    police_officer_assistant_v2_plan,
+    firefighter_assistant_v2_plan,
+    pilot_assistant_v2_plan,
+    air_traffic_controller_assistant_v2_plan,
+    social_worker_assistant_v2_plan,
+    caregiver_assistant_v2_plan,
+    train_driver_assistant_v2_plan,
+    ship_captain_assistant_v2_plan,
+    astronaut_assistant_v2_plan,
+    rocket_mission_assistant_v2_plan,
+    farmer_assistant_v2_plan,
+    fisher_assistant_v2_plan,
+    construction_worker_assistant_v2_plan,
+    electrician_assistant_v2_plan,
+    plumber_assistant_v2_plan,
+    mechanic_assistant_v2_plan,
+    translator_interpreter_assistant_v2_plan,
+    sign_language_interpreter_v2_plan,
+    chef_assistant_v2_plan,
+    waiter_assistant_v2_plan,
+    humanoid_chef_assistant_v2_plan,
+    humanoid_driver_assistant_v2_plan,
+    driver_assistant_v2_plan,
+    delivery_rider_assistant_v2_plan,
+    warehouse_worker_assistant_v2_plan,
+    logistics_manager_assistant_v2_plan,
+    artist_assistant_v2_plan,
+    musician_assistant_v2_plan,
+    factory_worker_assistant_v2_plan,
+    quality_inspector_assistant_v2_plan,
+    miner_assistant_v2_plan,
+    energy_worker_assistant_v2_plan,
+    scientist_assistant_v2_plan,
+    lab_technician_assistant_v2_plan,
+    programmer_assistant_v2_plan,
+    cybersecurity_defender_v2_plan,
+    athlete_assistant_v2_plan,
+    coach_assistant_v2_plan,
+    entrepreneur_assistant_v2_plan,
+    small_business_owner_v2_plan,
+    mayor_city_manager_v2_plan,
+    civil_servant_assistant_v2_plan,
+    diplomat_assistant_v2_plan,
+    translator_diplomatic_v2_plan,
+    parent_assistant_v2_plan,
+    child_safety_assistant_v2_plan,
+    humanitarian_worker_v2_plan,
+    refugee_support_v2_plan,
+    humanoid_cleaner_v2_plan,
+    humanoid_gardener_v2_plan,
+    prison_administration_v2_plan,
+    correctional_officer_assistant_v2_plan,
+    volunteer_coordinator_v2_plan,
+    community_organizer_v2_plan,
+    inmate_rehabilitation_v2_plan,
+    prison_visitor_support_v2_plan,
+    religious_leader_assistant_v2_plan,
+    interfaith_dialogue_v2_plan,
+    elderly_person_assistant_v2_plan,
+    family_caregiver_v2_plan,
+    funeral_director_assistant_v2_plan,
+    grief_support_v2_plan,
+    wedding_planner_assistant_v2_plan,
+    event_organizer_v2_plan,
+    travel_agent_assistant_v2_plan,
+    tour_guide_assistant_v2_plan,
+    hotel_manager_assistant_v2_plan,
+    restaurant_manager_v2_plan,
+    student_assistant_v2_plan,
+    university_student_v2_plan,
+    supermarket_manager_v2_plan,
+    pharmacy_manager_v2_plan,
+    bank_manager_assistant_v2_plan,
+    insurance_agent_assistant_v2_plan,
+    real_estate_agent_v2_plan,
+    property_manager_v2_plan,
+    humanoid_nanny_support_v2_plan,
+    humanoid_tutor_v2_plan,
+    construction_manager_v2_plan,
+    safety_inspector_v2_plan,
+    hr_manager_assistant_v2_plan,
+    recruiter_assistant_v2_plan,
+    job_seeker_assistant_v2_plan,
+    career_counselor_v2_plan,
+    marketing_manager_v2_plan,
+    sales_manager_v2_plan,
+    five_questions_friendly_setup_v2_plan,
+    setup_summary_confirmation_v2_plan,
+    customer_service_manager_v2_plan,
+    support_agent_assistant_v2_plan,
+    it_support_manager_v2_plan,
+    helpdesk_assistant_v2_plan,
+    operations_manager_v2_plan,
+    project_manager_assistant_v2_plan,
+    retirement_planning_assistant_v2_plan,
+    pensioner_assistant_v2_plan,
+    quality_manager_v2_plan,
+    supply_chain_manager_v2_plan,
+    finance_manager_v2_plan,
+    auditor_assistant_v2_plan,
+    humanoid_coach_v2_plan,
+    humanoid_lifeguard_support_v2_plan,
+    ceo_assistant_v2_plan,
+    board_assistant_v2_plan,
+    founder_assistant_v2_plan,
+    investor_relations_assistant_v2_plan,
+    nonprofit_manager_v2_plan,
+    charity_fundraiser_v2_plan,
+    widow_support_v2_plan,
+    orphan_support_v2_plan,
+    ngo_field_worker_v2_plan,
+    disaster_relief_coordinator_v2_plan,
+    food_bank_manager_v2_plan,
+    homeless_shelter_manager_v2_plan,
+    animal_shelter_manager_v2_plan,
+    wildlife_rescue_support_v2_plan,
+    zoo_manager_assistant_v2_plan,
+    aquarium_manager_v2_plan,
+    single_parent_support_v2_plan,
+    foster_family_support_v2_plan,
+    adoptive_family_support_v2_plan,
+    grandparent_caregiver_v2_plan,
+    teen_support_v2_plan,
+    youth_mentor_v2_plan,
+    botanical_garden_manager_v2_plan,
+    national_park_ranger_v2_plan,
     supermarket_expiry_check,
     hotel_housekeeping_order, robot_route_conflict_check,
     evidence_gate, impact_graph, reality_reconciliation,
@@ -2803,7 +3088,7 @@ class TestOfflineAccessibility(unittest.TestCase):
         self.assertFalse(accessibility_interaction_contract(
             True, True, True)["ok"])
         self.assertTrue(low_bandwidth_mode_plan(
-            "SFCD")["ok"])
+            "GLOBAL")["ok"])
 
 
 class TestMultiAgentCost(unittest.TestCase):
@@ -2813,13 +3098,13 @@ class TestMultiAgentCost(unittest.TestCase):
         self.assertFalse(cost_budget_guardrail_check(
             30, 20, True)["ok"])
         self.assertTrue(agent_disagreement_review_plan(
-            "SFCD")["ok"])
+            "GLOBAL")["ok"])
 
 
 class TestWeatherVoice(unittest.TestCase):
     def test_weather_by_voice(self):
         self.assertTrue(weather_voice_briefing_plan(
-            "Brasilia", "pt-BR", "SFCD")["ok"])
+            "Brasilia", "pt-BR", "GLOBAL")["ok"])
         self.assertFalse(severe_weather_alert_guard(
             False, True)["ok"])
         self.assertTrue(severe_weather_alert_guard(
@@ -2830,9 +3115,9 @@ class TestNaturalDisasters(unittest.TestCase):
     def test_civil_defense_alerts(self):
         for kind in ["flood", "landslide", "storm"]:
             self.assertTrue(natural_disaster_alert_plan(
-                kind, "Brasilia", "SFCD", True)["ok"])
+                kind, "Brasilia", "GLOBAL", True)["ok"])
         self.assertFalse(natural_disaster_alert_plan(
-            "flood", "Brasilia", "SFCD", False)["ok"])
+            "flood", "Brasilia", "GLOBAL", False)["ok"])
         self.assertFalse(disaster_safety_guard(
             "enter_flood")["ok"])
 
@@ -2853,7 +3138,7 @@ class TestGapBatch(unittest.TestCase):
                    fall_detection_alert_plan,
                    first_user_onboarding_plan,
                    live_translation_plan]:
-            self.assertTrue(fn("SFCD")["ok"])
+            self.assertTrue(fn("GLOBAL")["ok"])
             self.assertFalse(fn("")["ok"])
 
 
@@ -2864,7 +3149,7 @@ class TestWeatherFreshness(unittest.TestCase):
         self.assertFalse(weather_freshness_guard(
             False, True, True)["ok"])
         self.assertTrue(accessible_alert_delivery_plan(
-            "SFCD")["ok"])
+            "GLOBAL")["ok"])
 
 
 class TestAssistiveRights(unittest.TestCase):
@@ -2874,7 +3159,7 @@ class TestAssistiveRights(unittest.TestCase):
         self.assertFalse(disability_assistance_contract(
             False, True, True)["ok"])
         self.assertTrue(first_real_user_pilot_plan(
-            "SFCD")["ok"])
+            "GLOBAL")["ok"])
 
 
 class TestCuriousWorld(unittest.TestCase):
@@ -2884,15 +3169,15 @@ class TestCuriousWorld(unittest.TestCase):
         self.assertFalse(curious_world_fact_check(
             "Lua", "", True)["ok"])
         self.assertTrue(
-            assistive_robot_daily_routine_plan("SFCD")["ok"])
+            assistive_robot_daily_routine_plan("GLOBAL")["ok"])
 
 
 class TestInclusiveCommunity(unittest.TestCase):
     def test_education_and_community(self):
         self.assertTrue(
-            inclusive_education_assistant_plan("SFCD")["ok"])
+            inclusive_education_assistant_plan("GLOBAL")["ok"])
         self.assertTrue(
-            community_help_network_plan("SFCD")["ok"])
+            community_help_network_plan("GLOBAL")["ok"])
         self.assertFalse(
             community_help_network_plan("")["ok"])
 
@@ -2914,7 +3199,7 @@ class TestLearningMinors(unittest.TestCase):
     def test_learning_and_minors(self):
         self.assertTrue(
             learning_content_essential_unit_manifest(
-                "SFCD")["ok"])
+                "GLOBAL")["ok"])
         self.assertTrue(
             community_minor_intermediation_contract(
                 True, True)["ok"])
@@ -2940,7 +3225,7 @@ class TestRefusalNonretaliation(unittest.TestCase):
             community_refusal_nonretaliation_contract(
                 True, False)["ok"])
         self.assertTrue(
-            learning_unit_artifact_span_binding("SFCD")["ok"])
+            learning_unit_artifact_span_binding("GLOBAL")["ok"])
 
 
 class TestWarehouseHotelRobots(unittest.TestCase):
@@ -2955,3 +3240,1083 @@ class TestWarehouseHotelRobots(unittest.TestCase):
             "Hotel", "Mgr", True)["ok"])
         self.assertFalse(hotel_concierge_privacy_guard(
             "enter_guest_room", False)["ok"])
+
+
+class TestAccessibleStore(unittest.TestCase):
+    def test_accessible_and_clear(self):
+        self.assertTrue(
+            store_attendant_accessibility_contract(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            consent_presentation_artifact_binding(
+                True, True)["ok"])
+        self.assertFalse(
+            consent_presentation_artifact_binding(
+                True, False)["ok"])
+
+
+class TestFinalArtifactMinor(unittest.TestCase):
+    def test_own_work_and_assent(self):
+        self.assertTrue(
+            assessment_final_artifact_scope_check(
+                True, True)["ok"])
+        self.assertFalse(
+            minor_assent_presentation_binding(
+                True, False)["ok"])
+
+
+class TestFairQueueHomeSafety(unittest.TestCase):
+    def test_fair_and_safe(self):
+        self.assertTrue(
+            store_attendant_queue_fairness_check(
+                True, True)["ok"])
+        self.assertTrue(
+            assistive_home_safety_sweep_plan("GLOBAL")["ok"])
+
+
+class TestCertifiedIntegration(unittest.TestCase):
+    def test_plug_into_certified(self):
+        for kind in ["bus", "robot", "drone"]:
+            self.assertTrue(
+                certified_system_integration_plan(
+                    kind, "GLOBAL")["ok"])
+        self.assertFalse(integration_command_guard(
+            "stop", False)["ok"])
+
+
+class TestBusKit(unittest.TestCase):
+    def test_bus_kit_and_boundary(self):
+        self.assertTrue(
+            bus_company_integration_kit_plan("GLOBAL")["ok"])
+        self.assertFalse(
+            vehicle_safety_certification_boundary(
+                True, False)["ok"])
+
+
+class TestMoreIdeas(unittest.TestCase):
+    def test_more_robots(self):
+        for fn in [hospital_companion_robot_plan,
+                   airport_assistant_robot_plan,
+                   restaurant_waiter_robot_plan,
+                   elderly_companion_daily_plan]:
+            self.assertTrue(fn("GLOBAL")["ok"])
+
+
+class TestRobotMakerDrone(unittest.TestCase):
+    def test_kit_and_drone(self):
+        self.assertTrue(
+            robot_manufacturer_integration_kit_plan(
+                "GLOBAL")["ok"])
+        self.assertFalse(drone_delivery_safety_boundary(
+            True, False)["ok"])
+
+
+class TestHospitalMarketKits(unittest.TestCase):
+    def test_kits(self):
+        self.assertTrue(
+            hospital_robot_integration_kit_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            supermarket_robot_integration_kit_plan(
+                "GLOBAL")["ok"])
+
+
+class TestFarmSchoolKits(unittest.TestCase):
+    def test_kits(self):
+        self.assertTrue(
+            farm_robot_integration_kit_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            school_robot_integration_kit_plan("GLOBAL")["ok"])
+
+
+class TestSectorTools(unittest.TestCase):
+    def test_sector_tools(self):
+        for sector in ["home", "store", "farm"]:
+            self.assertTrue(
+                sector_useful_tools_pack_plan(
+                    sector, "GLOBAL")["ok"])
+        self.assertTrue(home_useful_tools_plan("GLOBAL")["ok"])
+
+
+class TestAuditAdditions(unittest.TestCase):
+    def test_audit_batch(self):
+        for fn in [blind_navigation_companion_plan,
+                   deaf_communication_bridge_plan,
+                   autism_calm_routine_plan,
+                   wheelchair_route_access_plan,
+                   fire_rescue_support_plan,
+                   small_business_daily_tools_plan,
+                   first_user_two_minute_plan]:
+            self.assertTrue(fn("GLOBAL")["ok"])
+
+
+class TestHealthEducationTools(unittest.TestCase):
+    def test_tools(self):
+        self.assertTrue(health_useful_tools_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            education_useful_tools_plan("GLOBAL")["ok"])
+
+
+class TestTransportIndustryTools(unittest.TestCase):
+    def test_tools(self):
+        self.assertTrue(
+            transport_useful_tools_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            industry_useful_tools_plan("GLOBAL")["ok"])
+
+
+class TestCommerceSafetyTools(unittest.TestCase):
+    def test_tools(self):
+        self.assertTrue(
+            commerce_useful_tools_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            public_safety_useful_tools_plan("GLOBAL")["ok"])
+
+
+class TestAgriInternetTools(unittest.TestCase):
+    def test_tools(self):
+        self.assertTrue(
+            agriculture_useful_tools_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            internet_useful_tools_plan("GLOBAL")["ok"])
+
+
+class TestAccessEnvTools(unittest.TestCase):
+    def test_tools(self):
+        self.assertTrue(
+            accessibility_useful_tools_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            environment_useful_tools_plan("GLOBAL")["ok"])
+
+
+class TestMoreSectorTools(unittest.TestCase):
+    def test_tools(self):
+        for fn in [logistics_useful_tools_plan,
+                   tourism_useful_tools_plan,
+                   sports_useful_tools_plan,
+                   culture_useful_tools_plan]:
+            self.assertTrue(fn("GLOBAL")["ok"])
+
+
+class TestImprovements(unittest.TestCase):
+    def test_improved(self):
+        for fn in [recipe_improvement_audit_plan,
+                   store_attendant_v2_plan,
+                   disability_assistance_v2_plan,
+                   bus_control_center_v2_plan]:
+            self.assertTrue(fn("GLOBAL")["ok"])
+
+
+class TestClaudeRound(unittest.TestCase):
+    def test_claude_round(self):
+        self.assertTrue(
+            claude_review_improvement_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            multi_ai_consensus_safety_plan("GLOBAL")["ok"])
+
+
+class TestClaudeRound2(unittest.TestCase):
+    def test_claude_round2(self):
+        self.assertTrue(
+            accessibility_audit_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            store_attendant_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestClaudeRound3(unittest.TestCase):
+    def test_claude_round3(self):
+        self.assertTrue(
+            home_accessibility_sweep_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            emergency_accessible_alert_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound(unittest.TestCase):
+    def test_gemini_round(self):
+        self.assertTrue(
+            school_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            transport_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound2(unittest.TestCase):
+    def test_gemini_round2(self):
+        self.assertTrue(
+            hospital_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            supermarket_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound3(unittest.TestCase):
+    def test_gemini_round3(self):
+        self.assertTrue(
+            farm_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            industry_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound4(unittest.TestCase):
+    def test_gemini_round4(self):
+        self.assertTrue(
+            city_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            home_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound5(unittest.TestCase):
+    def test_gemini_round5(self):
+        self.assertTrue(
+            airport_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            hotel_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound6(unittest.TestCase):
+    def test_gemini_round6(self):
+        self.assertTrue(
+            store_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            restaurant_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound7(unittest.TestCase):
+    def test_gemini_round7(self):
+        self.assertTrue(
+            bank_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            pharmacy_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound8(unittest.TestCase):
+    def test_gemini_round8(self):
+        self.assertTrue(
+            university_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            library_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound9(unittest.TestCase):
+    def test_gemini_round9(self):
+        self.assertTrue(
+            museum_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            stadium_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound10(unittest.TestCase):
+    def test_gemini_round10(self):
+        self.assertTrue(
+            cinema_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            theater_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound11(unittest.TestCase):
+    def test_gemini_round11(self):
+        self.assertTrue(
+            gym_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            park_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestGeminiRound12(unittest.TestCase):
+    def test_gemini_round12(self):
+        self.assertTrue(
+            clinic_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            dentist_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestOwnRound13(unittest.TestCase):
+    def test_own_round13(self):
+        self.assertTrue(
+            market_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            mall_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestDeepSeekRound1(unittest.TestCase):
+    def test_deepseek_round1(self):
+        self.assertTrue(
+            bus_stop_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            subway_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestDeepSeekRound2(unittest.TestCase):
+    def test_deepseek_round2(self):
+        self.assertTrue(
+            train_station_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            ferry_accessibility_v2_plan("GLOBAL")["ok"])
+
+
+class TestDeepSeekRound3(unittest.TestCase):
+    def test_deepseek_round3(self):
+        self.assertTrue(
+            post_office_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            courthouse_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestDeepSeekRound4(unittest.TestCase):
+    def test_deepseek_round4(self):
+        self.assertTrue(
+            shelter_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            nursing_home_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestDeepSeekRound5(unittest.TestCase):
+    def test_deepseek_round5(self):
+        self.assertTrue(
+            daycare_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            veterinary_clinic_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestDeepSeekRound6(unittest.TestCase):
+    def test_deepseek_round6(self):
+        self.assertTrue(
+            community_center_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            fire_station_public_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestOwnHumanoidRound(unittest.TestCase):
+    def test_own_humanoid_round(self):
+        self.assertTrue(
+            humanoid_integration_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            robot_sensor_actuator_bridge_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestDeepSeekRound7(unittest.TestCase):
+    def test_deepseek_round7(self):
+        self.assertTrue(
+            beach_accessibility_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            mountain_trail_accessibility_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestDeepSeekRound8(unittest.TestCase):
+    def test_deepseek_round8(self):
+        self.assertTrue(
+            humanoid_home_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_store_attendant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestOwnHospFarmRound(unittest.TestCase):
+    def test_own_hospfarm_round(self):
+        self.assertTrue(
+            humanoid_hospital_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_farm_worker_v2_plan("GLOBAL")["ok"])
+
+
+class TestOwnSchoolSuperRound(unittest.TestCase):
+    def test_own_schoolsuper_round(self):
+        self.assertTrue(
+            humanoid_school_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_supermarket_attendant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestOwnAirHotelRound(unittest.TestCase):
+    def test_own_airhotel_round(self):
+        self.assertTrue(
+            humanoid_airport_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_hotel_concierge_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestGrokRound1(unittest.TestCase):
+    def test_grok_round1(self):
+        self.assertTrue(
+            humanoid_warehouse_worker_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_restaurant_waiter_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestGrokRound2(unittest.TestCase):
+    def test_grok_round2(self):
+        self.assertTrue(
+            humanoid_construction_worker_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_cleaning_fleet_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestGrokRound3(unittest.TestCase):
+    def test_grok_round3(self):
+        self.assertTrue(
+            humanoid_security_patrol_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_rescue_support_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestGrokRound4(unittest.TestCase):
+    def test_grok_round4(self):
+        self.assertTrue(
+            humanoid_pharmacy_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_library_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestGrokRound5(unittest.TestCase):
+    def test_grok_round5(self):
+        self.assertTrue(
+            humanoid_museum_guide_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_stadium_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestOwnCinemaTheater(unittest.TestCase):
+    def test_own_cinema_theater(self):
+        self.assertTrue(
+            humanoid_cinema_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_theater_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestRoundPlan1(unittest.TestCase):
+    def test_round_plan_1(self):
+        self.assertTrue(humanoid_gym_coach_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(humanoid_park_guide_v2_plan("GLOBAL")["ok"])
+
+
+class TestRoundPlan2(unittest.TestCase):
+    def test_round_plan_2(self):
+        self.assertTrue(
+            humanoid_clinic_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_dentist_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRoundPlan3(unittest.TestCase):
+    def test_round_plan_3(self):
+        self.assertTrue(
+            humanoid_market_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_mall_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRoundPlan4(unittest.TestCase):
+    def test_round_plan_4(self):
+        self.assertTrue(
+            humanoid_bus_stop_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_subway_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRoundPlan5(unittest.TestCase):
+    def test_round_plan_5(self):
+        self.assertTrue(
+            humanoid_train_station_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_ferry_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRoundPlan6(unittest.TestCase):
+    def test_round_plan_6(self):
+        self.assertTrue(
+            humanoid_post_office_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_courthouse_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestQwenRound1(unittest.TestCase):
+    def test_qwen_round_1(self):
+        self.assertTrue(
+            humanoid_elder_companion_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_disability_guide_v2_plan("GLOBAL")["ok"])
+
+
+class TestRoundPlan7(unittest.TestCase):
+    def test_round_plan_7(self):
+        self.assertTrue(
+            humanoid_shelter_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_nursing_home_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestRoundPlan8(unittest.TestCase):
+    def test_round_plan_8(self):
+        self.assertTrue(
+            humanoid_community_center_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_fire_station_public_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestRoundPlan9(unittest.TestCase):
+    def test_round_plan_9(self):
+        self.assertTrue(
+            humanoid_beach_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_mountain_trail_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestRound10(unittest.TestCase):
+    def test_round_10(self):
+        self.assertTrue(doctor_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(surgeon_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound11(unittest.TestCase):
+    def test_round_11(self):
+        self.assertTrue(
+            autonomous_ambulance_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            paramedic_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound12(unittest.TestCase):
+    def test_round_12(self):
+        self.assertTrue(
+            pharmacist_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            psychologist_support_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound13(unittest.TestCase):
+    def test_round_13(self):
+        self.assertTrue(
+            veterinarian_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            teacher_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound(unittest.TestCase):
+    def test_chatgpt_round(self):
+        self.assertTrue(nurse_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            physiotherapist_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound14(unittest.TestCase):
+    def test_round_14(self):
+        self.assertTrue(engineer_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(architect_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptAstraRound(unittest.TestCase):
+    def test_astra_round(self):
+        self.assertTrue(
+            speech_therapist_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            occupational_therapist_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestRound15(unittest.TestCase):
+    def test_round_15(self):
+        self.assertTrue(lawyer_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            accountant_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestQwenRound2(unittest.TestCase):
+    def test_qwen_round_2(self):
+        self.assertTrue(
+            humanoid_daycare_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_veterinary_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestJudgesBranch(unittest.TestCase):
+    def test_judges_branch(self):
+        self.assertTrue(judge_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            courtroom_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound16(unittest.TestCase):
+    def test_round_16(self):
+        self.assertTrue(
+            journalist_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            researcher_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound17(unittest.TestCase):
+    def test_round_17(self):
+        self.assertTrue(
+            prosecutor_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            public_defender_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound18(unittest.TestCase):
+    def test_round_18(self):
+        self.assertTrue(
+            police_officer_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            firefighter_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound19(unittest.TestCase):
+    def test_round_19(self):
+        self.assertTrue(pilot_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            air_traffic_controller_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestChatGptRound3(unittest.TestCase):
+    def test_chatgpt_round_3(self):
+        self.assertTrue(
+            social_worker_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            caregiver_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound20(unittest.TestCase):
+    def test_round_20(self):
+        self.assertTrue(
+            train_driver_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            ship_captain_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound21(unittest.TestCase):
+    def test_round_21(self):
+        self.assertTrue(
+            astronaut_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            rocket_mission_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound22(unittest.TestCase):
+    def test_round_22(self):
+        self.assertTrue(farmer_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(fisher_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound23(unittest.TestCase):
+    def test_round_23(self):
+        self.assertTrue(
+            construction_worker_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            electrician_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound24(unittest.TestCase):
+    def test_round_24(self):
+        self.assertTrue(plumber_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(mechanic_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound4(unittest.TestCase):
+    def test_chatgpt_round_4(self):
+        self.assertTrue(
+            translator_interpreter_assistant_v2_plan(
+                "GLOBAL")["ok"])
+        self.assertTrue(
+            sign_language_interpreter_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound25(unittest.TestCase):
+    def test_round_25(self):
+        self.assertTrue(chef_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(waiter_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestQwenRound3(unittest.TestCase):
+    def test_qwen_round_3(self):
+        self.assertTrue(
+            humanoid_chef_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_driver_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound26(unittest.TestCase):
+    def test_round_26(self):
+        self.assertTrue(driver_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            delivery_rider_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound27(unittest.TestCase):
+    def test_round_27(self):
+        self.assertTrue(
+            warehouse_worker_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            logistics_manager_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound5(unittest.TestCase):
+    def test_chatgpt_round_5(self):
+        self.assertTrue(artist_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(musician_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound28(unittest.TestCase):
+    def test_round_28(self):
+        self.assertTrue(
+            factory_worker_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            quality_inspector_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound29(unittest.TestCase):
+    def test_round_29(self):
+        self.assertTrue(miner_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            energy_worker_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound30(unittest.TestCase):
+    def test_round_30(self):
+        self.assertTrue(
+            scientist_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            lab_technician_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound31(unittest.TestCase):
+    def test_round_31(self):
+        self.assertTrue(
+            programmer_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            cybersecurity_defender_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound6(unittest.TestCase):
+    def test_chatgpt_round_6(self):
+        self.assertTrue(athlete_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(coach_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound32(unittest.TestCase):
+    def test_round_32(self):
+        self.assertTrue(
+            entrepreneur_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            small_business_owner_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound33(unittest.TestCase):
+    def test_round_33(self):
+        self.assertTrue(
+            mayor_city_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            civil_servant_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound34(unittest.TestCase):
+    def test_round_34(self):
+        self.assertTrue(
+            diplomat_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            translator_diplomatic_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound7(unittest.TestCase):
+    def test_chatgpt_round_7(self):
+        self.assertTrue(parent_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            child_safety_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound35(unittest.TestCase):
+    def test_round_35(self):
+        self.assertTrue(
+            humanitarian_worker_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(refugee_support_v2_plan("GLOBAL")["ok"])
+
+
+class TestQwenRound4(unittest.TestCase):
+    def test_qwen_round_4(self):
+        self.assertTrue(humanoid_cleaner_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(humanoid_gardener_v2_plan("GLOBAL")["ok"])
+
+
+class TestPrisonRequest(unittest.TestCase):
+    def test_prison_request(self):
+        self.assertTrue(
+            prison_administration_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            correctional_officer_assistant_v2_plan(
+                "GLOBAL")["ok"])
+
+
+class TestRound36(unittest.TestCase):
+    def test_round_36(self):
+        self.assertTrue(
+            volunteer_coordinator_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            community_organizer_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound37(unittest.TestCase):
+    def test_round_37(self):
+        self.assertTrue(
+            inmate_rehabilitation_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            prison_visitor_support_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound38(unittest.TestCase):
+    def test_round_38(self):
+        self.assertTrue(
+            religious_leader_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(interfaith_dialogue_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound8(unittest.TestCase):
+    def test_chatgpt_round_8(self):
+        self.assertTrue(
+            elderly_person_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(family_caregiver_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound39(unittest.TestCase):
+    def test_round_39(self):
+        self.assertTrue(
+            funeral_director_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(grief_support_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound40(unittest.TestCase):
+    def test_round_40(self):
+        self.assertTrue(
+            wedding_planner_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(event_organizer_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound41(unittest.TestCase):
+    def test_round_41(self):
+        self.assertTrue(
+            travel_agent_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(tour_guide_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound42(unittest.TestCase):
+    def test_round_42(self):
+        self.assertTrue(
+            hotel_manager_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(restaurant_manager_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound9(unittest.TestCase):
+    def test_chatgpt_round_9(self):
+        self.assertTrue(student_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            university_student_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound43(unittest.TestCase):
+    def test_round_43(self):
+        self.assertTrue(supermarket_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(pharmacy_manager_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound44(unittest.TestCase):
+    def test_round_44(self):
+        self.assertTrue(bank_manager_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            insurance_agent_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound45(unittest.TestCase):
+    def test_round_45(self):
+        self.assertTrue(real_estate_agent_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(property_manager_v2_plan("GLOBAL")["ok"])
+
+
+class TestQwenRound5(unittest.TestCase):
+    def test_qwen_round_5(self):
+        self.assertTrue(
+            humanoid_nanny_support_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(humanoid_tutor_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound46(unittest.TestCase):
+    def test_round_46(self):
+        self.assertTrue(construction_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(safety_inspector_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound47(unittest.TestCase):
+    def test_round_47(self):
+        self.assertTrue(hr_manager_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(recruiter_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound10(unittest.TestCase):
+    def test_chatgpt_round_10(self):
+        self.assertTrue(job_seeker_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(career_counselor_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound48(unittest.TestCase):
+    def test_round_48(self):
+        self.assertTrue(marketing_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(sales_manager_v2_plan("GLOBAL")["ok"])
+
+
+class TestSanIdeas1(unittest.TestCase):
+    def test_san_ideas_1(self):
+        self.assertTrue(
+            five_questions_friendly_setup_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            setup_summary_confirmation_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound49(unittest.TestCase):
+    def test_round_49(self):
+        self.assertTrue(
+            customer_service_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(support_agent_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound50(unittest.TestCase):
+    def test_round_50(self):
+        self.assertTrue(it_support_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(helpdesk_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound51(unittest.TestCase):
+    def test_round_51(self):
+        self.assertTrue(operations_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            project_manager_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound11(unittest.TestCase):
+    def test_chatgpt_round_11(self):
+        self.assertTrue(
+            retirement_planning_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(pensioner_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound52(unittest.TestCase):
+    def test_round_52(self):
+        self.assertTrue(quality_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(supply_chain_manager_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound53(unittest.TestCase):
+    def test_round_53(self):
+        self.assertTrue(finance_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(auditor_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestQwenRound6(unittest.TestCase):
+    def test_qwen_round_6(self):
+        self.assertTrue(humanoid_coach_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            humanoid_lifeguard_support_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound54(unittest.TestCase):
+    def test_round_54(self):
+        self.assertTrue(ceo_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(board_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound55(unittest.TestCase):
+    def test_round_55(self):
+        self.assertTrue(founder_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            investor_relations_assistant_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound56(unittest.TestCase):
+    def test_round_56(self):
+        self.assertTrue(nonprofit_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(charity_fundraiser_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound12(unittest.TestCase):
+    def test_chatgpt_round_12(self):
+        self.assertTrue(widow_support_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(orphan_support_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound57(unittest.TestCase):
+    def test_round_57(self):
+        self.assertTrue(ngo_field_worker_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            disaster_relief_coordinator_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound58(unittest.TestCase):
+    def test_round_58(self):
+        self.assertTrue(food_bank_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            homeless_shelter_manager_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound59(unittest.TestCase):
+    def test_round_59(self):
+        self.assertTrue(animal_shelter_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(
+            wildlife_rescue_support_v2_plan("GLOBAL")["ok"])
+
+
+class TestRound60(unittest.TestCase):
+    def test_round_60(self):
+        self.assertTrue(zoo_manager_assistant_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(aquarium_manager_v2_plan("GLOBAL")["ok"])
+
+
+class TestChatGptRound13(unittest.TestCase):
+    def test_chatgpt_round_13(self):
+        self.assertTrue(single_parent_support_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(foster_family_support_v2_plan("GLOBAL")["ok"])
+
+
+class TestAdoptiveFamilySupport(unittest.TestCase):
+    def test_adoptive_family_support_v2_plan(self):
+        self.assertTrue(adoptive_family_support_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(grandparent_caregiver_v2_plan("GLOBAL")["ok"])
+
+
+class TestTeenSupportV2(unittest.TestCase):
+    def test_teen_support_v2_plan(self):
+        self.assertTrue(teen_support_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(youth_mentor_v2_plan("GLOBAL")["ok"])
+
+
+class TestBotanicalGardenManager(unittest.TestCase):
+    def test_botanical_garden_manager_v2_plan(self):
+        self.assertTrue(botanical_garden_manager_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(national_park_ranger_v2_plan("GLOBAL")["ok"])
