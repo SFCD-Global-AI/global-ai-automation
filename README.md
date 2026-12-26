@@ -1,4 +1,4 @@
-# SFCD GLOBAL AI AUTOMATION for general-purpose use
+# GLOBAL AI AUTOMATION for general-purpose use
 
 ### ai-automation-toolkit — the open safety layer for automation
 
@@ -8,11 +8,11 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.10.0), built in the open. Anyone can add a new
+**Status:** early (3.147.0), built in the open. Anyone can add a new
 automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
-# SFCD GLOBAL AI AUTOMATION for general-purpose use
+# GLOBAL AI AUTOMATION for general-purpose use
 
 ## One button. Every kind of help. Everyone in control.
 
@@ -22,7 +22,7 @@ your studies, your pets, your health routines, your business, your city,
 your farm, your robots — and the internet. That is what this project is
 building, in the open, for everyone, without exception.
 
-**SFCD GLOBAL AI AUTOMATION for general-purpose use** is an open-source
+**GLOBAL AI AUTOMATION for general-purpose use** is an open-source
 safety and automation layer: hundreds of small, tested building blocks
 called *recipes* that plan, check, remind, alert and supervise — while the
 human being always stays in command.

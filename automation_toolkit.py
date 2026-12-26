@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
-__version__ = "3.10.0"
+__version__ = "3.147.0"
 
 __all__ = [
     "Task",
@@ -3416,7 +3416,7 @@ _FORBIDDEN_USES = (
 
 
 def use_policy_check(request: str) -> dict:
-    """SFCD GLOBAL AI AUTOMATION for general-purpose use: for everything
+    """GLOBAL AI AUTOMATION for general-purpose use: for everything
     legitimate, never for harm. Refuses dangerous/malicious use."""
     text = request.lower()
     hits = [w for w in _FORBIDDEN_USES if w in text]
@@ -10772,6 +10772,3621 @@ def hotel_concierge_privacy_guard(action: str,
 
 
 
+
+# ---------------------------------------------------------------------------
+# Accessible store attendant (ChatGPT round 40, code only).
+# ---------------------------------------------------------------------------
+
+def store_attendant_accessibility_contract(
+        owner: str) -> dict:
+    """Store help accessible to every customer."""
+    return _simple_plan(
+        "store_accessibility", owner,
+        ["voice, captions and sign language",
+         "step-free routes and low counters",
+         "patient, simple, clear help"],
+        "Every customer served with dignity.")
+
+
+def consent_presentation_artifact_binding(
+        shown_clearly: bool,
+        person_understood: bool) -> dict:
+    """Consent only after clear presentation."""
+    ok = shown_clearly is True and         person_understood is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Hidden terms never count."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Final artifact and minor assent (ChatGPT round 41).
+# ---------------------------------------------------------------------------
+
+def assessment_final_artifact_scope_check(
+        final_matches_rule: bool,
+        student_authored: bool) -> dict:
+    """Final work must be the student's own."""
+    ok = final_matches_rule is True and         student_authored is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Help study, never write the answer."}
+
+
+def minor_assent_presentation_binding(
+        explained_simply: bool,
+        minor_agreed: bool) -> dict:
+    """Minor understands and agrees, simply."""
+    ok = explained_simply is True and         minor_agreed is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Refusal never punished."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Fair queue and home safety (ChatGPT round 42).
+# ---------------------------------------------------------------------------
+
+def store_attendant_queue_fairness_check(
+        priority_respected: bool,
+        nobody_skipped_unfairly: bool) -> dict:
+    """Fair queue, priority for who needs it."""
+    ok = priority_respected is True and         nobody_skipped_unfairly is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Elderly, disabled and pregnant "
+                    "customers first, by law and kindness."}
+
+
+def assistive_home_safety_sweep_plan(owner: str) -> dict:
+    """Home safety sweep for assisted living."""
+    return _simple_plan(
+        "home_safety_sweep", owner,
+        ["trip hazards and loose rugs",
+         "smoke, gas and water leak checks",
+         "clear paths and night lights"],
+        "Person approves every change at home.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Certified system integration (San, 25/12/2026):
+# connect to the manufacturer's certified layer.
+# ---------------------------------------------------------------------------
+
+def certified_system_integration_plan(device_kind: str,
+                                      owner: str) -> dict:
+    """Plug into certified vehicle/robot systems."""
+    kinds = {"bus", "car", "truck", "train", "boat",
+             "drone", "robot", "humanoid", "machine"}
+    problems = []
+    if device_kind not in kinds:
+        problems.append(f"unknown device: {device_kind}")
+    if not str(owner or "").strip():
+        problems.append("named owner required")
+    return {"ok": not problems, "escalate": bool(problems),
+            "problems": problems, "device_kind": device_kind,
+            "integration": ["read certified system status",
+                            "send approved route and limits",
+                            "receive alerts and incidents",
+                            "emergency stop request channel",
+                            "audit every command and reply"],
+            "note": "Certified layer moves the machine; "
+                    "this layer commands, supervises and "
+                    "stops safely."}
+
+
+def integration_command_guard(command: str,
+                              watcher_present: bool
+                              ) -> dict:
+    """Commands only with watcher present."""
+    ok = watcher_present is True
+    return {"ok": ok, "escalate": not ok,
+            "command": command,
+            "note": "No watcher, no command."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Bus company kit (ChatGPT round 43, code only).
+# ---------------------------------------------------------------------------
+
+def bus_company_integration_kit_plan(owner: str) -> dict:
+    """Integration kit for bus companies."""
+    return _simple_plan(
+        "bus_company_kit", owner,
+        ["routes, stops and schedules",
+         "control center with watcher",
+         "passenger voice and accessibility",
+         "incidents and emergency stop request"],
+        "Certified vehicle system pilots; kit commands "
+        "and supervises.")
+
+
+def vehicle_safety_certification_boundary(
+        certified_system_present: bool,
+        watcher_present: bool) -> dict:
+    """No certified system, no movement."""
+    ok = certified_system_present is True and         watcher_present is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Law and safety first, always."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# More ideas batch (San, 25/12/2026).
+# ---------------------------------------------------------------------------
+
+def hospital_companion_robot_plan(owner: str) -> dict:
+    """Companion robot in hospitals, staff in charge."""
+    return _simple_plan(
+        "hospital_companion", owner,
+        ["guide visitors and patients",
+         "deliver sealed items to staff",
+         "comfort and clear information"],
+        "No patient data, staff decides everything.")
+
+
+def airport_assistant_robot_plan(owner: str) -> dict:
+    """Airport assistant for every traveler."""
+    return _simple_plan(
+        "airport_assistant", owner,
+        ["flight and gate guidance by voice",
+         "wheelchair and priority help",
+         "lost luggage and family reunion"],
+        "Security staff always in command.")
+
+
+def restaurant_waiter_robot_plan(owner: str) -> dict:
+    """Waiter robot, kind and safe."""
+    return _simple_plan(
+        "restaurant_waiter", owner,
+        ["menu in every language and format",
+         "carry dishes safely, stop for people",
+         "call human waiter anytime"],
+        "Food safety rules always first.")
+
+
+def construction_safety_robot_plan(owner: str) -> dict:
+    """Construction safety watcher."""
+    return _simple_plan(
+        "construction_safety", owner,
+        ["helmet and harness checks",
+         "danger zone alerts",
+         "heat, dust and fatigue warnings"],
+        "Engineer in command, life first.")
+
+
+def elderly_companion_daily_plan(owner: str) -> dict:
+    """Daily companion for elderly people."""
+    return _simple_plan(
+        "elderly_companion", owner,
+        ["morning greeting and weather",
+         "medicine, meals and walks",
+         "family video call help"],
+        "Dignity, autonomy and affection.")
+
+
+def smart_city_services_plan(owner: str) -> dict:
+    """Smart city services for everyone."""
+    return _simple_plan(
+        "smart_city", owner,
+        ["traffic and bus information",
+         "street light and pothole reports",
+         "accessible public services"],
+        "Citizen privacy first, always.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Robot maker kit and drone delivery (ChatGPT round 44).
+# ---------------------------------------------------------------------------
+
+def robot_manufacturer_integration_kit_plan(
+        owner: str) -> dict:
+    """Integration kit for robot manufacturers."""
+    return _simple_plan(
+        "robot_maker_kit", owner,
+        ["status, battery and sensors read",
+         "approved tasks and limits sent",
+         "emergency stop request channel",
+         "audit of every command"],
+        "Certified robot layer moves; kit commands.")
+
+
+def drone_delivery_safety_boundary(
+        certified_drone: bool,
+        watcher_present: bool) -> dict:
+    """Drone delivery only certified and watched."""
+    ok = certified_drone is True and         watcher_present is True
+    return {"ok": ok, "escalate": not ok,
+            "note": "Never over crowds without "
+                    "authorization; land safely on error."}
+
+
+
+
+# ---------------------------------------------------------------------------
+# Hospital and supermarket kits (ChatGPT round 45).
+# ---------------------------------------------------------------------------
+
+def hospital_robot_integration_kit_plan(
+        owner: str) -> dict:
+    """Integration kit for hospital robots."""
+    return _simple_plan(
+        "hospital_kit", owner,
+        ["guide, deliver sealed items, inform",
+         "staff supervision panel",
+         "emergency stop request channel"],
+        "No patient data; staff decides all clinical.")
+
+
+def supermarket_robot_integration_kit_plan(
+        owner: str) -> dict:
+    """Integration kit for supermarket robots."""
+    return _simple_plan(
+        "supermarket_kit", owner,
+        ["shelf stock and price checks",
+         "customer guidance and accessibility",
+         "queue and checkout help"],
+        "Manager supervises; customer privacy first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Farm and school kits (ChatGPT round 46).
+# ---------------------------------------------------------------------------
+
+def farm_robot_integration_kit_plan(owner: str) -> dict:
+    """Integration kit for farm robots."""
+    return _simple_plan(
+        "farm_kit", owner,
+        ["plant, water, harvest and animal care",
+         "machines supervised from center",
+         "weather and soil alerts"],
+        "Farmer in command, nature respected.")
+
+
+def school_robot_integration_kit_plan(
+        owner: str) -> dict:
+    """Integration kit for school robots."""
+    return _simple_plan(
+        "school_kit", owner,
+        ["inclusive lessons and Libras/braille",
+         "safe arrival and departure",
+         "teacher supervision panel"],
+        "Child safety and teacher command first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Useful tools per sector (ChatGPT round 47).
+# ---------------------------------------------------------------------------
+
+_SECTOR_TOOLS = {
+    "home": ["routine", "cleaning", "pets", "medicine"],
+    "store": ["attendant", "stock", "queue", "prices"],
+    "farm": ["planting", "water", "animals", "weather"],
+    "hospital": ["guide", "delivery", "comfort"],
+    "school": ["lessons", "accessibility", "safety"],
+    "transport": ["routes", "center", "alerts"],
+    "industry": ["safety", "inventory", "maintenance"],
+    "public": ["alerts", "accessibility", "services"],
+}
+
+
+def sector_useful_tools_pack_plan(sector: str,
+                                  owner: str) -> dict:
+    """Useful tools pack for each sector."""
+    tools = _SECTOR_TOOLS.get(sector)
+    if not tools or not str(owner or "").strip():
+        return {"ok": False, "escalate": True,
+                "problems": ["sector or owner missing"],
+                "tools": []}
+    return {"ok": True, "escalate": False,
+            "sector": sector, "tools": tools,
+            "note": "Every useful tool, safely."}
+
+
+def home_useful_tools_plan(owner: str) -> dict:
+    """Useful home tools."""
+    return sector_useful_tools_pack_plan("home", owner)
+
+
+
+
+# ---------------------------------------------------------------------------
+# Full audit additions (San, 25/12/2026): do not economize.
+# ---------------------------------------------------------------------------
+
+def blind_navigation_companion_plan(owner: str) -> dict:
+    """Navigation companion for blind people."""
+    return _simple_plan(
+        "blind_navigation", owner,
+        ["describe surroundings by voice",
+         "safe crossing and obstacle alerts",
+         "public transport guidance"],
+        "Person leads; companion only informs.")
+
+
+def deaf_communication_bridge_plan(owner: str) -> dict:
+    """Sign language and caption bridge."""
+    return _simple_plan(
+        "deaf_bridge", owner,
+        ["live captions in every format",
+         "sign language avatar and interpreter call",
+         "visual alarms everywhere"],
+        "Clear communication, full dignity.")
+
+
+def autism_calm_routine_plan(owner: str) -> dict:
+    """Calm predictable routine support."""
+    return _simple_plan(
+        "autism_calm", owner,
+        ["visual schedule, no surprises",
+         "sensory calm space alerts",
+         "gentle transition warnings"],
+        "Predictability and respect first.")
+
+
+def wheelchair_route_access_plan(owner: str) -> dict:
+    """Accessible routes for wheelchair users."""
+    return _simple_plan(
+        "wheelchair_route", owner,
+        ["step-free routes verified",
+         "elevator and ramp status",
+         "accessible bathroom map"],
+        "Real access, never a guess.")
+
+
+def fire_rescue_support_plan(owner: str) -> dict:
+    """Firefighter support, commander in charge."""
+    return _simple_plan(
+        "fire_rescue", owner,
+        ["smoke and heat mapping",
+         "missing people search support",
+         "water and crew safety alerts"],
+        "Commander decides; system informs.")
+
+
+def ambulance_dispatch_support_v2_plan(owner: str) -> dict:
+    """Ambulance dispatch support."""
+    return _simple_plan(
+        "ambulance_dispatch", owner,
+        ["fastest safe route",
+         "hospital readiness notice",
+         "family clear updates"],
+        "Medical team decides everything clinical.")
+
+
+def small_business_daily_tools_plan(owner: str) -> dict:
+    """Daily tools for small businesses."""
+    return _simple_plan(
+        "small_business", owner,
+        ["stock, prices and queue",
+         "customer kind messages",
+         "daily simple report"],
+        "Owner in command, honest prices.")
+
+
+def first_user_two_minute_plan(owner: str) -> dict:
+    """First user success in two minutes."""
+    return _simple_plan(
+        "first_user", owner,
+        ["install with one command",
+         "five quick questions",
+         "first useful result shown"],
+        "Simple for everyone, no code needed.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Health and education tools (ChatGPT round 48).
+# ---------------------------------------------------------------------------
+
+def health_useful_tools_plan(owner: str) -> dict:
+    """Useful health tools, professionals decide."""
+    return _simple_plan(
+        "health_tools", owner,
+        ["medicine and appointment reminders",
+         "fall detection and family alert",
+         "clear health information"],
+        "Never diagnosis or prescription.")
+
+
+def education_useful_tools_plan(owner: str) -> dict:
+    """Useful education tools for every student."""
+    return _simple_plan(
+        "education_tools", owner,
+        ["inclusive lessons in every format",
+         "homework guidance, student does the work",
+         "teacher and family reports"],
+        "Learning with dignity for all.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Transport and industry tools (ChatGPT round 49).
+# ---------------------------------------------------------------------------
+
+def transport_useful_tools_plan(owner: str) -> dict:
+    """Useful transport tools, certified systems pilot."""
+    return _simple_plan(
+        "transport_tools", owner,
+        ["routes, stops and schedules",
+         "control center with watcher",
+         "passenger voice and accessibility"],
+        "Certified layer moves; tools supervise.")
+
+
+def industry_useful_tools_plan(owner: str) -> dict:
+    """Useful industry tools, workers first."""
+    return _simple_plan(
+        "industry_tools", owner,
+        ["safety zones and protective equipment",
+         "inventory and maintenance alerts",
+         "shift reports and training"],
+        "Qualified humans command every machine.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Commerce and public safety tools (ChatGPT round 50).
+# ---------------------------------------------------------------------------
+
+def commerce_useful_tools_plan(owner: str) -> dict:
+    """Useful commerce tools, honest and kind."""
+    return _simple_plan(
+        "commerce_tools", owner,
+        ["robot attendant and fair queue",
+         "stock, prices and accessibility",
+         "customer privacy and no pressure"],
+        "Owner and customer in control.")
+
+
+def public_safety_useful_tools_plan(owner: str) -> dict:
+    """Useful public safety tools, protect and alert."""
+    return _simple_plan(
+        "public_safety_tools", owner,
+        ["disaster and weather alerts",
+         "missing people search support",
+         "traffic and rescue coordination"],
+        "Never attack or pursue; officials command.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Agriculture and internet tools (ChatGPT round 51).
+# ---------------------------------------------------------------------------
+
+def agriculture_useful_tools_plan(owner: str) -> dict:
+    """Useful agriculture tools, farmer in command."""
+    return _simple_plan(
+        "agriculture_tools", owner,
+        ["drones, robots and humanoids supervised",
+         "water, soil and weather alerts",
+         "animals and harvest care"],
+        "Nature and people respected.")
+
+
+def internet_useful_tools_plan(owner: str) -> dict:
+    """Useful internet tools, safe and honest."""
+    return _simple_plan(
+        "internet_tools", owner,
+        ["research with sources",
+         "messages with owner approval",
+         "scam and phishing protection"],
+        "Owner in control of every switch.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Accessibility and environment tools (ChatGPT round 52).
+# ---------------------------------------------------------------------------
+
+def accessibility_useful_tools_plan(owner: str) -> dict:
+    """Useful accessibility tools for every disability."""
+    return _simple_plan(
+        "accessibility_tools", owner,
+        ["voice, captions, sign language, braille",
+         "accessible routes and routines",
+         "consent and dignity first"],
+        "Person leads, always.")
+
+
+def environment_useful_tools_plan(owner: str) -> dict:
+    """Useful environment tools."""
+    return _simple_plan(
+        "environment_tools", owner,
+        ["water and energy saving",
+         "recycling and donations",
+         "fire, flood and pollution alerts"],
+        "Protect life and nature.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Continued evolution (San, 25/12/2026).
+# ---------------------------------------------------------------------------
+
+def logistics_useful_tools_plan(owner: str) -> dict:
+    """Useful logistics tools."""
+    return _simple_plan(
+        "logistics_tools", owner,
+        ["warehouse robots and fair routes",
+         "delivery tracking with privacy",
+         "worker safety alerts"],
+        "People first, cargo second.")
+
+
+def tourism_useful_tools_plan(owner: str) -> dict:
+    """Useful tourism tools for every traveler."""
+    return _simple_plan(
+        "tourism_tools", owner,
+        ["accessible guides in every language",
+         "hotel concierge robot",
+         "safe routes and weather"],
+        "Welcome everyone, without exception.")
+
+
+def sports_useful_tools_plan(owner: str) -> dict:
+    """Useful sports tools, health first."""
+    return _simple_plan(
+        "sports_tools", owner,
+        ["training companion robot",
+         "injury prevention alerts",
+         "accessible sports for all"],
+        "Health and fair play first.")
+
+
+def culture_useful_tools_plan(owner: str) -> dict:
+    """Useful culture tools."""
+    return _simple_plan(
+        "culture_tools", owner,
+        ["museum guide in every format",
+         "library and reading help",
+         "verified curiosities"],
+        "Culture for everyone.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Improve previous ideas (San, 25/12/2026).
+# ---------------------------------------------------------------------------
+
+def recipe_improvement_audit_plan(owner: str) -> dict:
+    """Audit and improve every previous recipe."""
+    return _simple_plan(
+        "recipe_audit", owner,
+        ["check safety, clarity and tests",
+         "improve weak recipes first",
+         "never remove without replacement"],
+        "Better every round, without breaking.")
+
+
+def store_attendant_v2_plan(owner: str) -> dict:
+    """Store attendant improved."""
+    return _simple_plan(
+        "store_attendant_v2", owner,
+        ["greet, ask, guide, fair queue",
+         "accessibility in every format",
+         "call human staff anytime"],
+        "Kind help, zero pressure.")
+
+
+def disability_assistance_v2_plan(owner: str) -> dict:
+    """Disability assistance improved."""
+    return _simple_plan(
+        "disability_v2", owner,
+        ["every disability, every format",
+         "consent, dignity, autonomy",
+         "family and professionals included"],
+        "Person leads, always.")
+
+
+def bus_control_center_v2_plan(owner: str) -> dict:
+    """Bus control center improved."""
+    return _simple_plan(
+        "bus_center_v2", owner,
+        ["fleet, routes and passengers",
+         "watcher and emergency stop request",
+         "accessibility voice for all"],
+        "Certified system pilots; center supervises.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Claude round: review and consensus (code only).
+# ---------------------------------------------------------------------------
+
+def claude_review_improvement_plan(owner: str) -> dict:
+    """Turn review findings into a tested fix plan."""
+    return _simple_plan(
+        "claude_review", owner,
+        ["reproduce before fixing",
+         "fix with regression test",
+         "block release on critical findings"],
+        "A review is a lead, not proof.")
+
+
+def multi_ai_consensus_safety_plan(owner: str) -> dict:
+    """Consensus never replaces tests or human review."""
+    return _simple_plan(
+        "multi_ai_consensus", owner,
+        ["two independent sources",
+         "passing tests required",
+         "human review required"],
+        "Disagreement blocks, never guesses.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Claude round 2: accessibility audit and attendant.
+# ---------------------------------------------------------------------------
+
+def accessibility_audit_v2_plan(owner: str) -> dict:
+    """Accessibility audit that fails closed."""
+    return _simple_plan(
+        "accessibility_audit_v2", owner,
+        ["unknown is a gap, never a pass",
+         "validate with disabled people",
+         "no plan certifies accessibility"],
+        "Real access, tested by real people.")
+
+
+def store_attendant_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Accessible store attendant conduct."""
+    return _simple_plan(
+        "store_accessibility_v2", owner,
+        ["ask before helping, respect refusal",
+         "never touch without consent",
+         "robot never bears person weight"],
+        "The person decides; ask, wait, respect.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Claude round 3: home sweep and emergency alert.
+# ---------------------------------------------------------------------------
+
+def home_accessibility_sweep_v2_plan(owner: str) -> dict:
+    """Home accessibility sweep that fails closed."""
+    return _simple_plan(
+        "home_sweep_v2", owner,
+        ["resident consent first",
+         "unknown is unverified, never ok",
+         "professional review on site"],
+        "The resident decides.")
+
+
+def emergency_accessible_alert_v2_plan(
+        owner: str) -> dict:
+    """Multi-format emergency alert."""
+    return _simple_plan(
+        "emergency_alert_v2", owner,
+        ["voice, visual, vibration, text, sign language",
+         "acknowledgment is not safety",
+         "official numbers only"],
+        "A person confirms safety.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round: school and transport accessibility.
+# ---------------------------------------------------------------------------
+
+def school_accessibility_v2_plan(owner: str) -> dict:
+    """School accessibility for every student."""
+    return _simple_plan(
+        "school_accessibility_v2", owner,
+        ["entry, rooms, bathrooms, library, lab",
+         "cafeteria, court and school transport",
+         "communication, emergency, staff training"],
+        "Every disability covered, certified systems.")
+
+
+def transport_accessibility_v2_plan(owner: str) -> dict:
+    """Transport accessibility for every passenger."""
+    return _simple_plan(
+        "transport_accessibility_v2", owner,
+        ["stops, stations, boarding and seats",
+         "real-time information and payment",
+         "attendant help and emergency"],
+        "Every disability covered, certified systems.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 2: hospital and supermarket accessibility.
+# ---------------------------------------------------------------------------
+
+def hospital_accessibility_v2_plan(owner: str) -> dict:
+    """Hospital accessibility for every patient."""
+    return _simple_plan(
+        "hospital_accessibility_v2", owner,
+        ["entry, triage, emergency, exams, ICU",
+         "pharmacy, bathrooms, communication",
+         "evacuation and staff training"],
+        "No patient data; staff decides clinical.")
+
+
+def supermarket_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Supermarket accessibility for every customer."""
+    return _simple_plan(
+        "supermarket_accessibility_v2", owner,
+        ["aisles, shelves, checkout, self-service",
+         "prices and offers in every format",
+         "store attendant help and emergency"],
+        "Customer autonomy and dignity first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 3: farm and industry accessibility.
+# ---------------------------------------------------------------------------
+
+def farm_accessibility_v2_plan(owner: str) -> dict:
+    """Farm accessibility for every worker."""
+    return _simple_plan(
+        "farm_accessibility_v2", owner,
+        ["gate, roads, barns, milking, machines",
+         "silos, shop counter, bathrooms",
+         "communication and evacuation"],
+        "Certified machines; people supervise.")
+
+
+def industry_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Industry accessibility for every worker."""
+    return _simple_plan(
+        "industry_accessibility_v2", owner,
+        ["entry, line, robots, warehouse",
+         "logistics, lab, offices, cafeteria",
+         "customer desk and evacuation"],
+        "Certified machines; people supervise.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 4: city and home accessibility.
+# ---------------------------------------------------------------------------
+
+def city_accessibility_v2_plan(owner: str) -> dict:
+    """City accessibility for every citizen."""
+    return _simple_plan(
+        "city_accessibility_v2", owner,
+        ["sidewalks, crossings, parks, buildings",
+         "shops, transport, signs, lighting",
+         "communication and evacuation"],
+        "Every disability covered citywide.")
+
+
+def home_accessibility_v2_plan(owner: str) -> dict:
+    """Home accessibility for every resident."""
+    return _simple_plan(
+        "home_accessibility_v2", owner,
+        ["entry, rooms, bathrooms, kitchen",
+         "stairs, yard, controls, alarms",
+         "deliveries and evacuation"],
+        "Resident in control, consent first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 5: airport and hotel accessibility.
+# ---------------------------------------------------------------------------
+
+def airport_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Airport accessibility for every passenger."""
+    return _simple_plan(
+        "airport_accessibility_v2", owner,
+        ["entry, check-in, security, gates",
+         "duty-free, lounges, baggage",
+         "ground transport and evacuation"],
+        "Priority boarding and clear alerts.")
+
+
+def hotel_accessibility_v2_plan(owner: str) -> dict:
+    """Hotel accessibility for every guest."""
+    return _simple_plan(
+        "hotel_accessibility_v2", owner,
+        ["entry, reception, rooms, bathrooms",
+         "restaurant, pool, elevators, parking",
+         "guest desk, alarms, evacuation"],
+        "Guest privacy and autonomy first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 6: store and restaurant accessibility.
+# ---------------------------------------------------------------------------
+
+def store_accessibility_v2_plan(owner: str) -> dict:
+    """Store accessibility for every customer."""
+    return _simple_plan(
+        "store_accessibility_v2", owner,
+        ["entry, windows, aisles, shelves",
+         "fitting rooms, checkout, self-service",
+         "store attendant help and prices"],
+        "No pressure to buy; privacy first.")
+
+
+def restaurant_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Restaurant accessibility for every guest."""
+    return _simple_plan(
+        "restaurant_accessibility_v2", owner,
+        ["entry, queue, tables, menu, orders",
+         "counter, payment, delivery pickup",
+         "communication and evacuation"],
+        "Menu, allergens and prices clear.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 7: bank and pharmacy accessibility.
+# ---------------------------------------------------------------------------
+
+def bank_accessibility_v2_plan(owner: str) -> dict:
+    """Bank accessibility for every customer."""
+    return _simple_plan(
+        "bank_accessibility_v2", owner,
+        ["entry, queue, counters, ATMs",
+         "digital self-service and attendant",
+         "fees and contracts in plain language"],
+        "No secret ever asked; privacy first.")
+
+
+def pharmacy_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Pharmacy accessibility for every customer."""
+    return _simple_plan(
+        "pharmacy_accessibility_v2", owner,
+        ["aisles, shelves, medicine counter",
+         "pharmacist and store attendant help",
+         "leaflets and prices in every format"],
+        "Pharmacist decides; double-check dose.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 8: university and library accessibility.
+# ---------------------------------------------------------------------------
+
+def university_accessibility_v2_plan(
+        owner: str) -> dict:
+    """University accessibility for every student."""
+    return _simple_plan(
+        "university_accessibility_v2", owner,
+        ["campus, classrooms, labs, library",
+         "restaurant, office, shop, housing",
+         "communication and evacuation"],
+        "Student own work; support only.")
+
+
+def library_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Library accessibility for every reader."""
+    return _simple_plan(
+        "library_accessibility_v2", owner,
+        ["entry, desk, shelves, study rooms",
+         "computers, loans, shop and cafe",
+         "catalog in every format"],
+        "Reader privacy and autonomy.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 9: museum and stadium accessibility.
+# ---------------------------------------------------------------------------
+
+def museum_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Museum accessibility for every visitor."""
+    return _simple_plan(
+        "museum_accessibility_v2", owner,
+        ["entry, tickets, galleries, auditorium",
+         "shop, cafe, audio guide",
+         "communication and evacuation"],
+        "Tactile, audio and sign formats.")
+
+
+def stadium_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Stadium accessibility for every fan."""
+    return _simple_plan(
+        "stadium_accessibility_v2", owner,
+        ["turnstiles, tickets, stands, boxes",
+         "food court, shops, parking",
+         "big screen captions and evacuation"],
+        "Safe routes and clear alerts.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 10: cinema and theater accessibility.
+# ---------------------------------------------------------------------------
+
+def cinema_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Cinema accessibility for every viewer."""
+    return _simple_plan(
+        "cinema_accessibility_v2", owner,
+        ["entry, tickets, snack shop, screens",
+         "seats, bathrooms, captions",
+         "audio description and evacuation"],
+        "Captions and audio description.")
+
+
+def theater_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Theater accessibility for every viewer."""
+    return _simple_plan(
+        "theater_accessibility_v2", owner,
+        ["entry, tickets, seats, boxes",
+         "stage, backstage, shop and cafe",
+         "sign language and captions"],
+        "Sign, captions, audio description.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 11: gym and park accessibility.
+# ---------------------------------------------------------------------------
+
+def gym_accessibility_v2_plan(owner: str) -> dict:
+    """Gym accessibility for every member."""
+    return _simple_plan(
+        "gym_accessibility_v2", owner,
+        ["entry, desk, weights, classes, pool",
+         "lockers, shop and snack bar",
+         "communication and evacuation"],
+        "Trainer decides; stop on pain.")
+
+
+def park_accessibility_v2_plan(owner: str) -> dict:
+    """Park accessibility for every visitor."""
+    return _simple_plan(
+        "park_accessibility_v2", owner,
+        ["entry, trails, playground, courts",
+         "lake, green areas, kiosks, shop",
+         "signs and evacuation"],
+        "Safe paths and clear signs.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Gemini round 12: clinic and dentist accessibility.
+# ---------------------------------------------------------------------------
+
+def clinic_accessibility_v2_plan(owner: str) -> dict:
+    """Clinic accessibility for every patient."""
+    return _simple_plan(
+        "clinic_accessibility_v2", owner,
+        ["entry, desk, triage, rooms, exams",
+         "waiting room, pharmacy shop",
+         "communication and evacuation"],
+        "No patient data; professional decides.")
+
+
+def dentist_accessibility_v2_plan(owner: str) -> dict:
+    """Dentist accessibility for every patient."""
+    return _simple_plan(
+        "dentist_accessibility_v2", owner,
+        ["entry, desk, chairs, x-ray",
+         "sterilization, shop service",
+         "communication and evacuation"],
+        "Dentist decides; clear consent.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Own round while Gemini rests: market and mall accessibility.
+# ---------------------------------------------------------------------------
+
+def market_accessibility_v2_plan(owner: str) -> dict:
+    """Market accessibility for every shopper."""
+    return _simple_plan(
+        "market_accessibility_v2", owner,
+        ["entry, aisles, shelves, checkout",
+         "bakery, butcher, produce, pharmacy",
+         "store attendant and evacuation"],
+        "Attendant helps; no pressure to buy.")
+
+
+def mall_accessibility_v2_plan(owner: str) -> dict:
+    """Mall accessibility for every visitor."""
+    return _simple_plan(
+        "mall_accessibility_v2", owner,
+        ["entry, stores, food court, cinema",
+         "elevators, bathrooms, parking",
+         "store attendant and evacuation"],
+        "Clear routes, signs and alerts.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# DeepSeek round 1: bus stop and subway accessibility.
+# ---------------------------------------------------------------------------
+
+def bus_stop_accessibility_v2_plan(owner: str) -> dict:
+    """Bus stop accessibility for every rider."""
+    return _simple_plan(
+        "bus_stop_accessibility_v2", owner,
+        ["shelter, bench, signs, tactile paving",
+         "audio next-bus, lighting, ramp",
+         "safe boarding and evacuation"],
+        "Operator supervises; clear alerts.")
+
+
+def subway_accessibility_v2_plan(owner: str) -> dict:
+    """Subway accessibility for every rider."""
+    return _simple_plan(
+        "subway_accessibility_v2", owner,
+        ["entry, gates, elevators, platforms",
+         "audio and visual next-train",
+         "tactile routes and evacuation"],
+        "Certified train system commands.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# DeepSeek round 2: train station and ferry accessibility.
+# ---------------------------------------------------------------------------
+
+def train_station_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Train station accessibility for riders."""
+    return _simple_plan(
+        "train_station_accessibility_v2", owner,
+        ["entry, tickets, platforms, elevators",
+         "audio and visual departures",
+         "tactile routes and evacuation"],
+        "Certified train system commands.")
+
+
+def ferry_accessibility_v2_plan(owner: str) -> dict:
+    """Ferry accessibility for every passenger."""
+    return _simple_plan(
+        "ferry_accessibility_v2", owner,
+        ["terminal, tickets, boarding ramp",
+         "deck, seats, bathrooms, shop",
+         "life jacket and evacuation"],
+        "Captain commands; crew assists.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# DeepSeek round 3: post office and courthouse access.
+# ---------------------------------------------------------------------------
+
+def post_office_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Post office accessibility for everyone."""
+    return _simple_plan(
+        "post_office_accessibility_v2", owner,
+        ["entry, queue, counters, pickup",
+         "forms in simple language, shop",
+         "attendant help and evacuation"],
+        "Attendant helps; privacy first.")
+
+
+def courthouse_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Courthouse accessibility for everyone."""
+    return _simple_plan(
+        "courthouse_accessibility_v2", owner,
+        ["entry, security, courtrooms, offices",
+         "sign language, captions, audio",
+         "waiting areas and evacuation"],
+        "Judge and staff decide; dignity.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# DeepSeek round 4: shelter and nursing home access.
+# ---------------------------------------------------------------------------
+
+def shelter_accessibility_v2_plan(owner: str) -> dict:
+    """Shelter accessibility for every resident."""
+    return _simple_plan(
+        "shelter_accessibility_v2", owner,
+        ["entry, intake, dorms, bathrooms",
+         "kitchen, dining, laundry, shop desk",
+         "communication and evacuation"],
+        "Dignity, consent, privacy first.")
+
+
+def nursing_home_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Nursing home accessibility for residents."""
+    return _simple_plan(
+        "nursing_home_accessibility_v2", owner,
+        ["entry, rooms, bathrooms, dining",
+         "medicine reminder, mobility help",
+         "family visits and evacuation"],
+        "Professional decides; no patient data.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# DeepSeek round 5: daycare and veterinary clinic access.
+# ---------------------------------------------------------------------------
+
+def daycare_accessibility_v2_plan(owner: str) -> dict:
+    """Daycare accessibility for children and staff."""
+    return _simple_plan(
+        "daycare_accessibility_v2", owner,
+        ["entry, classrooms, bathrooms, kitchen",
+         "playground, nap room, reception desk",
+         "communication and evacuation"],
+        "Guardian decides; child safety first.")
+
+
+def veterinary_clinic_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Veterinary clinic accessibility for all."""
+    return _simple_plan(
+        "veterinary_clinic_accessibility_v2", owner,
+        ["entry, waiting, exam rooms, shop",
+         "kennels, surgery support, pharmacy",
+         "communication and evacuation"],
+        "Vet decides; owner approves care.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# DeepSeek round 6: community center and fire station.
+# ---------------------------------------------------------------------------
+
+def community_center_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Community center accessibility for all."""
+    return _simple_plan(
+        "community_center_accessibility_v2", owner,
+        ["entry, reception, rooms, kitchen",
+         "sports, classes, shop desk, bathrooms",
+         "communication and evacuation"],
+        "Welcome everyone; consent first.")
+
+
+def fire_station_public_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Fire station public accessibility plan."""
+    return _simple_plan(
+        "fire_station_public_accessibility_v2", owner,
+        ["public entry, reception, training room",
+         "alerts in audio, visual and sign",
+         "safe routes and evacuation"],
+        "Firefighters command; support only.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Own round: humanoid integration and sensor bridge.
+# ---------------------------------------------------------------------------
+
+def humanoid_integration_v2_plan(owner: str) -> dict:
+    """Integrate this brain into a humanoid body."""
+    return _simple_plan(
+        "humanoid_integration_v2", owner,
+        ["certified body system, sensors, motors",
+         "voice, vision, hands, balance, battery",
+         "supervisor panel and safe stop"],
+        "Manufacturer commands movement.")
+
+
+def robot_sensor_actuator_bridge_v2_plan(
+        owner: str) -> dict:
+    """Bridge sensors and actuators safely."""
+    return _simple_plan(
+        "robot_sensor_actuator_bridge_v2", owner,
+        ["camera, microphone, touch, distance",
+         "arms, legs, wheels, gripper, speaker",
+         "limits, audit and emergency stop"],
+        "No observer, no command.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# DeepSeek round 7: beach and mountain trail access.
+# ---------------------------------------------------------------------------
+
+def beach_accessibility_v2_plan(owner: str) -> dict:
+    """Beach accessibility for every visitor."""
+    return _simple_plan(
+        "beach_accessibility_v2", owner,
+        ["boardwalk, sand chair, shade, showers",
+         "lifeguard alerts audio and visual",
+         "kiosks, shop desk and evacuation"],
+        "Lifeguard commands; safe water only.")
+
+
+def mountain_trail_accessibility_v2_plan(
+        owner: str) -> dict:
+    """Mountain trail accessibility for hikers."""
+    return _simple_plan(
+        "mountain_trail_accessibility_v2", owner,
+        ["trailhead, signs, rest points, water",
+         "audio guide, tactile markers, rescue",
+         "weather alerts and evacuation"],
+        "Guide and rescue team decide.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# DeepSeek round 8: humanoid home and store attendant.
+# ---------------------------------------------------------------------------
+
+def humanoid_home_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid assistant at home, person in control."""
+    return _simple_plan(
+        "humanoid_home_assistant_v2", owner,
+        ["cleaning, cooking help, medicine reminder",
+         "mobility help, voice, fall alert",
+         "pets, doors, lights and safe stop"],
+        "Owner commands; consent first.")
+
+
+def humanoid_store_attendant_v2_plan(owner: str) -> dict:
+    """Humanoid store attendant for every customer."""
+    return _simple_plan(
+        "humanoid_store_attendant_v2", owner,
+        ["greet, ask need, show products, prices",
+         "guide to shelf, queue, pickup, delivery",
+         "call human staff and safe stop"],
+        "No pressure to buy; privacy first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Own round while DeepSeek rests: humanoid hospital/farm.
+# ---------------------------------------------------------------------------
+
+def humanoid_hospital_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid hospital assistant, staff in control."""
+    return _simple_plan(
+        "humanoid_hospital_assistant_v2", owner,
+        ["guide visitors, carry sealed items",
+         "medicine reminder, mobility help, alerts",
+         "cleaning support and safe stop"],
+        "No patient data; professional decides.")
+
+
+def humanoid_farm_worker_v2_plan(owner: str) -> dict:
+    """Humanoid farm worker under supervision."""
+    return _simple_plan(
+        "humanoid_farm_worker_v2", owner,
+        ["planting help, harvest help, irrigation",
+         "animal care support, machine supervision",
+         "weather alerts and safe stop"],
+        "Certified machines command movement.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Own round: humanoid school and supermarket.
+# ---------------------------------------------------------------------------
+
+def humanoid_school_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid school assistant, teacher in control."""
+    return _simple_plan(
+        "humanoid_school_assistant_v2", owner,
+        ["guide students, reading help, sign language",
+         "accessible lessons, calm routine, alerts",
+         "library help and safe stop"],
+        "Teacher decides; child safety first.")
+
+
+def humanoid_supermarket_attendant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid supermarket attendant for shoppers."""
+    return _simple_plan(
+        "humanoid_supermarket_attendant_v2", owner,
+        ["greet, find products, read labels aloud",
+         "guide aisles, queue, pickup, delivery",
+         "call human staff and safe stop"],
+        "No pressure to buy; privacy first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Own round while Kimi is congested: airport/hotel humanoid.
+# ---------------------------------------------------------------------------
+
+def humanoid_airport_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid airport assistant for travelers."""
+    return _simple_plan(
+        "humanoid_airport_assistant_v2", owner,
+        ["check-in help, gates, baggage, shops",
+         "accessible routes, audio and visual alerts",
+         "call staff and safe stop"],
+        "Airport staff command; privacy first.")
+
+
+def humanoid_hotel_concierge_v2_plan(owner: str) -> dict:
+    """Humanoid hotel concierge for guests."""
+    return _simple_plan(
+        "humanoid_hotel_concierge_v2", owner,
+        ["welcome, check-in help, luggage, rooms",
+         "restaurant, tours, accessible routes",
+         "call staff and safe stop"],
+        "Guest privacy first; no pressure.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Grok round 1: humanoid warehouse and restaurant.
+# ---------------------------------------------------------------------------
+
+def humanoid_warehouse_worker_v2_plan(owner: str) -> dict:
+    """Humanoid warehouse worker, supervisor in control."""
+    return _simple_plan(
+        "humanoid_warehouse_worker_v2", owner,
+        ["pick, carry, sort, inventory, shelves",
+         "forklift and pedestrian safety zones",
+         "weight, speed and battery limits"],
+        "Certified system commands movement.")
+
+
+def humanoid_restaurant_waiter_v2_plan(owner: str) -> dict:
+    """Humanoid restaurant waiter for every guest."""
+    return _simple_plan(
+        "humanoid_restaurant_waiter_v2", owner,
+        ["accessible menu, order, serve, clear",
+         "allergies, hot items, alcohol rules",
+         "call human staff and safe stop"],
+        "No payment handling; consent first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Grok round 2: humanoid construction and cleaning fleet.
+# ---------------------------------------------------------------------------
+
+def humanoid_construction_worker_v2_plan(
+        owner: str) -> dict:
+    """Humanoid construction support, site in control."""
+    return _simple_plan(
+        "humanoid_construction_worker_v2", owner,
+        ["transport, inspection, marking, tools",
+         "PPE, height, weather, escape route",
+         "force, speed and battery limits"],
+        "Certified system commands movement.")
+
+
+def humanoid_cleaning_fleet_v2_plan(owner: str) -> dict:
+    """Humanoid cleaning fleet under supervision."""
+    return _simple_plan(
+        "humanoid_cleaning_fleet_v2", owner,
+        ["areas, chemicals, waste, wet floor signs",
+         "faulty unit isolation, private rooms",
+         "people, pets, children and safe stop"],
+        "Consent first; human alternative.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Grok round 3: humanoid security and rescue.
+# ---------------------------------------------------------------------------
+
+def humanoid_security_patrol_v2_plan(owner: str) -> dict:
+    """Humanoid security patrol, protect and alert only."""
+    return _simple_plan(
+        "humanoid_security_patrol_v2", owner,
+        ["patrol, cameras, alerts, evidence log",
+         "never attack, chase, detain or force",
+         "legal basis and recorded access"],
+        "Professional commands; consent first.")
+
+
+def humanoid_rescue_support_v2_plan(owner: str) -> dict:
+    """Humanoid rescue support under professionals."""
+    return _simple_plan(
+        "humanoid_rescue_support_v2", owner,
+        ["search, supplies, light, communication",
+         "hazards, unstable areas, safe distance",
+         "missing people and disaster alerts"],
+        "Rescuers command; life first.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Grok round 4: humanoid pharmacy and library.
+# ---------------------------------------------------------------------------
+
+def humanoid_pharmacy_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid pharmacy assistant, pharmacist in charge."""
+    return _simple_plan(
+        "humanoid_pharmacy_assistant_v2", owner,
+        ["reminders, sealed delivery, queue help",
+         "never prescribe or change dose",
+         "call pharmacist and safe stop"],
+        "Consent and privacy first.")
+
+
+def humanoid_library_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid library assistant for every reader."""
+    return _simple_plan(
+        "humanoid_library_assistant_v2", owner,
+        ["find, read aloud, accessible formats",
+         "quiet areas, children, study help",
+         "call librarian and safe stop"],
+        "Consent first; human alternative.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Grok round 5: humanoid museum and stadium.
+# ---------------------------------------------------------------------------
+
+def humanoid_museum_guide_v2_plan(owner: str) -> dict:
+    """Humanoid museum guide for every visitor."""
+    return _simple_plan(
+        "humanoid_museum_guide_v2", owner,
+        ["tours, audio description, languages",
+         "fragile exhibits, crowds, children",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+def humanoid_stadium_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid stadium assistant under supervision."""
+    return _simple_plan(
+        "humanoid_stadium_assistant_v2", owner,
+        ["seats, gates, food, accessible routes",
+         "crowds, emergencies, lost children",
+         "call stewards and safe stop"],
+        "Consent first; human alternative.")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Own code: humanoid cinema and theater.
+# ---------------------------------------------------------------------------
+
+def humanoid_cinema_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid cinema assistant for every viewer."""
+    return _simple_plan(
+        "humanoid_cinema_assistant_v2", owner,
+        ["seats, captions, audio description",
+         "dark rooms, crowds, children",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+def humanoid_theater_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid theater assistant under supervision."""
+    return _simple_plan(
+        "humanoid_theater_assistant_v2", owner,
+        ["seats, access, sign language support",
+         "stage safety, crowds, emergencies",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+
+
+# 30-round plan 1/30: gym and park humanoids.
+
+def humanoid_gym_coach_v2_plan(owner: str) -> dict:
+    """Humanoid gym coach, professional in charge."""
+    return _simple_plan(
+        "humanoid_gym_coach_v2", owner,
+        ["form, pace, hydration, rest",
+         "injury signs, equipment safety",
+         "call trainer and safe stop"],
+        "Consent first; no medical advice.")
+
+
+def humanoid_park_guide_v2_plan(owner: str) -> dict:
+    """Humanoid park guide for every visitor."""
+    return _simple_plan(
+        "humanoid_park_guide_v2", owner,
+        ["trails, shade, water, toilets",
+         "weather, crowds, lost children",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+
+
+# 30-round plan 2/30: clinic and dentist humanoids.
+
+def humanoid_clinic_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid clinic assistant, clinicians in charge."""
+    return _simple_plan(
+        "humanoid_clinic_assistant_v2", owner,
+        ["check-in, queue, accessible guidance",
+         "privacy, infection control, urgency signs",
+         "call clinician and safe stop"],
+        "No diagnosis or treatment.")
+
+
+def humanoid_dentist_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid dentist assistant under supervision."""
+    return _simple_plan(
+        "humanoid_dentist_assistant_v2", owner,
+        ["check-in, calm guidance, reminders",
+         "sterile areas, anxiety, children",
+         "call dentist and safe stop"],
+        "No clinical decisions.")
+
+
+
+
+# 30-round plan 3/30 (Grok Expert): market and mall.
+
+def humanoid_market_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid market assistant for every shopper."""
+    return _simple_plan(
+        "humanoid_market_assistant_v2", owner,
+        ["find, prices, queue, carry help",
+         "fresh food, crowds, children",
+         "call staff and safe stop"],
+        "Consent first; no pressure to buy.")
+
+
+def humanoid_mall_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid mall assistant under supervision."""
+    return _simple_plan(
+        "humanoid_mall_assistant_v2", owner,
+        ["stores, accessible routes, rest areas",
+         "crowds, lost children, emergencies",
+         "call security and safe stop"],
+        "Consent first; human alternative.")
+
+
+
+
+# 30-round plan 4/30 (Grok Expert): bus stop and subway.
+
+def humanoid_bus_stop_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid bus stop assistant for every rider."""
+    return _simple_plan(
+        "humanoid_bus_stop_assistant_v2", owner,
+        ["arrivals, accessible boarding, shade",
+         "traffic, crowds, children, weather",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+def humanoid_subway_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid subway assistant under supervision."""
+    return _simple_plan(
+        "humanoid_subway_assistant_v2", owner,
+        ["platforms, lifts, accessible routes",
+         "crowds, emergencies, lost children",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+
+
+# 30-round plan 5/30 (Grok Expert): train and ferry.
+
+def humanoid_train_station_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid train station assistant."""
+    return _simple_plan(
+        "humanoid_train_station_assistant_v2", owner,
+        ["platforms, lifts, accessible boarding",
+         "crowds, delays, lost children",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+def humanoid_ferry_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid ferry assistant under crew command."""
+    return _simple_plan(
+        "humanoid_ferry_assistant_v2", owner,
+        ["boarding, life jackets, accessible decks",
+         "weather, motion, emergencies",
+         "call crew and safe stop"],
+        "Crew commands; consent first.")
+
+
+
+
+# 30-round plan 6/30 (Grok Expert): post office, courthouse.
+
+def humanoid_post_office_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid post office assistant."""
+    return _simple_plan(
+        "humanoid_post_office_assistant_v2", owner,
+        ["queue, parcels, accessible counters",
+         "privacy, fragile items, crowds",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+def humanoid_courthouse_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid courthouse guide, public info only."""
+    return _simple_plan(
+        "humanoid_courthouse_assistant_v2", owner,
+        ["rooms, schedules, accessible routes",
+         "security checks, privacy, crowds",
+         "call staff and safe stop"],
+        "Never legal decisions or advice.")
+
+
+
+
+# Qwen round 1: elder companion and disability guide.
+
+def humanoid_elder_companion_v2_plan(owner: str) -> dict:
+    """Humanoid elder companion, person in control."""
+    return _simple_plan(
+        "humanoid_elder_companion_v2", owner,
+        ["routine, reminders, gentle conversation",
+         "fall signs, medicine reminders, family contact",
+         "call human help and safe stop"],
+        "Dignity, consent and privacy first.")
+
+
+def humanoid_disability_guide_v2_plan(owner: str) -> dict:
+    """Humanoid disability guide for every person."""
+    return _simple_plan(
+        "humanoid_disability_guide_v2", owner,
+        ["visual, auditory, mobility, cognition",
+         "communication, autism, chronic illness",
+         "call human help and safe stop"],
+        "Consent first; never decide for person.")
+
+
+
+
+# 30-round plan 7/30 (Grok Expert): shelter, nursing home.
+
+def humanoid_shelter_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid shelter assistant with dignity."""
+    return _simple_plan(
+        "humanoid_shelter_assistant_v2", owner,
+        ["beds, meals, hygiene, documents help",
+         "privacy, families, emergencies",
+         "call staff and safe stop"],
+        "Consent and dignity first.")
+
+
+def humanoid_nursing_home_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid nursing home assistant."""
+    return _simple_plan(
+        "humanoid_nursing_home_assistant_v2", owner,
+        ["routine, mobility, gentle company",
+         "fall signs, medicine reminders",
+         "call caregivers and safe stop"],
+        "Professionals command health.")
+
+
+
+
+# 30-round plan 8/30 (Grok Expert): community, fire station.
+
+def humanoid_community_center_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid community center assistant."""
+    return _simple_plan(
+        "humanoid_community_center_assistant_v2", owner,
+        ["activities, accessible rooms, sign-up help",
+         "children, elders, crowds",
+         "call staff and safe stop"],
+        "Consent first; human alternative.")
+
+
+def humanoid_fire_station_public_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid fire station public assistant."""
+    return _simple_plan(
+        "humanoid_fire_station_public_assistant_v2", owner,
+        ["prevention, visits, emergency guidance",
+         "alarms, evacuation, restricted areas",
+         "call firefighters and safe stop"],
+        "Firefighters command emergencies.")
+
+
+
+
+# 30-round plan 9/30 (Grok Expert): beach and trail.
+
+def humanoid_beach_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid beach assistant, lifeguards command."""
+    return _simple_plan(
+        "humanoid_beach_assistant_v2", owner,
+        ["shade, water, accessible sand routes",
+         "tides, heat, lost children",
+         "call lifeguards and safe stop"],
+        "Consent first; human alternative.")
+
+
+def humanoid_mountain_trail_assistant_v2_plan(
+        owner: str) -> dict:
+    """Humanoid mountain trail assistant."""
+    return _simple_plan(
+        "humanoid_mountain_trail_assistant_v2", owner,
+        ["trail, weather, water, rest points",
+         "falls, altitude, emergencies",
+         "call guides and safe stop"],
+        "Guides command safety.")
+
+
+
+
+# Round 10 (Grok Expert): doctor and surgeon assistants.
+
+def doctor_assistant_v2_plan(owner: str) -> dict:
+    """Doctor assistant, doctor in command."""
+    return _simple_plan(
+        "doctor_assistant_v2", owner,
+        ["agenda, notes draft, reminders",
+         "privacy, urgency signs, referrals",
+         "call doctor and safe stop"],
+        "Never diagnosis or prescription.")
+
+
+def surgeon_assistant_v2_plan(owner: str) -> dict:
+    """Surgeon assistant, surgeon in command."""
+    return _simple_plan(
+        "surgeon_assistant_v2", owner,
+        ["checklists, sterile support, counts",
+         "certified robotic assistance only",
+         "call surgeon and safe stop"],
+        "Never autonomous cutting or decisions.")
+
+
+
+
+# Round 11 (Grok Expert): ambulance and paramedic.
+
+def autonomous_ambulance_v2_plan(owner: str) -> dict:
+    """Autonomous ambulance, certified system drives."""
+    return _simple_plan(
+        "autonomous_ambulance_v2", owner,
+        ["dispatch, route, hospital handover",
+         "crew supervision, safe stop",
+         "alerts and audit trail"],
+        "Certified vehicle pilots; crew commands.")
+
+
+def paramedic_assistant_v2_plan(owner: str) -> dict:
+    """Paramedic assistant, paramedic in command."""
+    return _simple_plan(
+        "paramedic_assistant_v2", owner,
+        ["checklists, equipment, communication",
+         "scene safety, urgency signs",
+         "call paramedic and safe stop"],
+        "Never diagnosis, dose or treatment.")
+
+
+
+
+# Round 12 (Grok Expert): pharmacist and psychologist.
+
+def pharmacist_assistant_v2_plan(owner: str) -> dict:
+    """Pharmacist assistant, pharmacist in command."""
+    return _simple_plan(
+        "pharmacist_assistant_v2", owner,
+        ["stock, expiry, sealed delivery",
+         "privacy, queue, accessibility",
+         "call pharmacist and safe stop"],
+        "Never prescribe or change dose.")
+
+
+def psychologist_support_v2_plan(owner: str) -> dict:
+    """Psychologist support, professional in command."""
+    return _simple_plan(
+        "psychologist_support_v2", owner,
+        ["agenda, calm routines, resources",
+         "privacy, crisis referral to humans",
+         "call professional and safe stop"],
+        "Never replace professional care.")
+
+
+
+
+# Round 13 (Grok Expert): veterinarian and teacher.
+
+def veterinarian_assistant_v2_plan(owner: str) -> dict:
+    """Veterinarian assistant, vet in command."""
+    return _simple_plan(
+        "veterinarian_assistant_v2", owner,
+        ["agenda, calm handling, reminders",
+         "hygiene, urgency signs, owners",
+         "call veterinarian and safe stop"],
+        "Never diagnosis or treatment.")
+
+
+def teacher_assistant_v2_plan(owner: str) -> dict:
+    """Teacher assistant, teacher in command."""
+    return _simple_plan(
+        "teacher_assistant_v2", owner,
+        ["lessons, accessibility, practice",
+         "children safety, privacy",
+         "call teacher and safe stop"],
+        "Student does final work.")
+
+
+
+
+# ChatGPT round: nurse and physiotherapist.
+
+def nurse_assistant_v2_plan(owner: str) -> dict:
+    """Nurse assistant, nurse in command."""
+    return _simple_plan(
+        "nurse_assistant_v2", owner,
+        ["rounds, reminders, supplies",
+         "privacy, urgency signs, hygiene",
+         "call nurse and safe stop"],
+        "Never diagnosis, dose or treatment.")
+
+
+def physiotherapist_assistant_v2_plan(owner: str) -> dict:
+    """Physiotherapist assistant under supervision."""
+    return _simple_plan(
+        "physiotherapist_assistant_v2", owner,
+        ["exercises, pace, posture reminders",
+         "pain signs, falls, accessibility",
+         "call physiotherapist and safe stop"],
+        "Professional commands therapy.")
+
+
+
+
+# Round 14 (Grok Expert): engineer and architect.
+
+def engineer_assistant_v2_plan(owner: str) -> dict:
+    """Engineer assistant, engineer signs projects."""
+    return _simple_plan(
+        "engineer_assistant_v2", owner,
+        ["calculations draft, norms, checklists",
+         "structural safety, site risks",
+         "call engineer and safe stop"],
+        "Licensed engineer decides and signs.")
+
+
+def architect_assistant_v2_plan(owner: str) -> dict:
+    """Architect assistant under supervision."""
+    return _simple_plan(
+        "architect_assistant_v2", owner,
+        ["plans draft, accessibility, materials",
+         "local codes, safety, budgets",
+         "call architect and safe stop"],
+        "Licensed architect decides and signs.")
+
+
+
+
+# ChatGPT Astra round: speech and occupational therapy.
+
+def speech_therapist_assistant_v2_plan(owner: str) -> dict:
+    """Speech therapist assistant under supervision."""
+    return _simple_plan(
+        "speech_therapist_assistant_v2", owner,
+        ["speech practice, communication aids",
+         "swallowing safety signs, privacy",
+         "call therapist and safe stop"],
+        "Professional commands therapy.")
+
+
+def occupational_therapist_assistant_v2_plan(
+        owner: str) -> dict:
+    """Occupational therapist assistant."""
+    return _simple_plan(
+        "occupational_therapist_assistant_v2", owner,
+        ["daily tasks, adaptations, routines",
+         "accessibility, falls, dignity",
+         "call therapist and safe stop"],
+        "Professional commands therapy.")
+
+
+
+
+# Round 15 (Grok Expert): lawyer and accountant.
+
+def lawyer_assistant_v2_plan(owner: str) -> dict:
+    """Lawyer assistant, lawyer decides."""
+    return _simple_plan(
+        "lawyer_assistant_v2", owner,
+        ["documents draft, deadlines, research",
+         "confidentiality, conflicts, ethics",
+         "call lawyer and safe stop"],
+        "No final legal decision.")
+
+
+def accountant_assistant_v2_plan(owner: str) -> dict:
+    """Accountant assistant under supervision."""
+    return _simple_plan(
+        "accountant_assistant_v2", owner,
+        ["records, deadlines, reconciliation",
+         "tax rules draft, privacy, audit",
+         "call accountant and safe stop"],
+        "No final tax decision.")
+
+
+
+
+# Qwen round 2: daycare and veterinary humanoids.
+
+def humanoid_daycare_assistant_v2_plan(owner: str) -> dict:
+    """Daycare humanoid with educators in command."""
+    return _simple_plan(
+        "humanoid_daycare_assistant_v2", owner,
+        ["play, learning, routines, hygiene",
+         "children safety, guardians, privacy",
+         "call educator and safe stop"],
+        "Children always with responsible adults.")
+
+
+def humanoid_veterinary_assistant_v2_plan(
+        owner: str) -> dict:
+    """Veterinary humanoid with vet in command."""
+    return _simple_plan(
+        "humanoid_veterinary_assistant_v2", owner,
+        ["calm handling, hygiene, reminders",
+         "urgency signs, owners, privacy",
+         "call veterinarian and safe stop"],
+        "Pets always with veterinary team.")
+
+
+
+
+# Judges branch (user request).
+
+def judge_assistant_v2_plan(owner: str) -> dict:
+    """Judge assistant, judge decides alone."""
+    return _simple_plan(
+        "judge_assistant_v2", owner,
+        ["case organization, deadlines, summaries",
+         "law research draft, impartiality",
+         "call judge and safe stop"],
+        "Never sentence or decide cases.")
+
+
+def courtroom_assistant_v2_plan(owner: str) -> dict:
+    """Courtroom assistant under judge command."""
+    return _simple_plan(
+        "courtroom_assistant_v2", owner,
+        ["hearings, accessibility, records",
+         "privacy, order, clear communication",
+         "call judge and safe stop"],
+        "Judge commands the courtroom.")
+
+
+
+
+# Round 16 (Grok Expert): journalist and researcher.
+
+def journalist_assistant_v2_plan(owner: str) -> dict:
+    """Journalist assistant, verified sources."""
+    return _simple_plan(
+        "journalist_assistant_v2", owner,
+        ["research, fact check, drafts",
+         "source privacy, corrections",
+         "call journalist and safe stop"],
+        "Never invent facts.")
+
+
+def researcher_assistant_v2_plan(owner: str) -> dict:
+    """Researcher assistant under supervision."""
+    return _simple_plan(
+        "researcher_assistant_v2", owner,
+        ["literature, data organization, drafts",
+         "ethics, reproducibility, privacy",
+         "call researcher and safe stop"],
+        "Researcher decides conclusions.")
+
+
+
+
+# Round 17 (Grok Expert): prosecutor and defender.
+
+def prosecutor_assistant_v2_plan(owner: str) -> dict:
+    """Prosecutor assistant, prosecutor decides."""
+    return _simple_plan(
+        "prosecutor_assistant_v2", owner,
+        ["cases, deadlines, evidence organization",
+         "impartiality, confidentiality, ethics",
+         "call prosecutor and safe stop"],
+        "No final legal decision.")
+
+
+def public_defender_assistant_v2_plan(owner: str) -> dict:
+    """Public defender assistant under supervision."""
+    return _simple_plan(
+        "public_defender_assistant_v2", owner,
+        ["cases, deadlines, client communication",
+         "confidentiality, rights, accessibility",
+         "call defender and safe stop"],
+        "Defender decides defense.")
+
+
+
+
+# Round 18 (Grok Expert): police and firefighter.
+
+def police_officer_assistant_v2_plan(owner: str) -> dict:
+    """Police assistant, officer in command."""
+    return _simple_plan(
+        "police_officer_assistant_v2", owner,
+        ["reports, search, traffic, records",
+         "legal basis, privacy, evidence",
+         "call officer and safe stop"],
+        "Never force, attack or pursuit.")
+
+
+def firefighter_assistant_v2_plan(owner: str) -> dict:
+    """Firefighter assistant under command."""
+    return _simple_plan(
+        "firefighter_assistant_v2", owner,
+        ["rescue support, maps, equipment",
+         "smoke, heat, evacuation alerts",
+         "call commander and safe stop"],
+        "Firefighters command rescue.")
+
+
+
+
+# Round 19 (Grok Expert): pilot and controller.
+
+def pilot_assistant_v2_plan(owner: str) -> dict:
+    """Pilot assistant, pilot in command."""
+    return _simple_plan(
+        "pilot_assistant_v2", owner,
+        ["checklists, weather, routes draft",
+         "certified systems, alerts, fatigue",
+         "call pilot and safe stop"],
+        "Certified aircraft flies; pilot commands.")
+
+
+def air_traffic_controller_assistant_v2_plan(
+        owner: str) -> dict:
+    """Controller assistant under supervision."""
+    return _simple_plan(
+        "air_traffic_controller_assistant_v2", owner,
+        ["traffic picture, conflicts, weather",
+         "clearances draft, communication",
+         "call controller and safe stop"],
+        "Controller commands airspace.")
+
+
+
+
+# ChatGPT round: social worker and caregiver.
+
+def social_worker_assistant_v2_plan(owner: str) -> dict:
+    """Social worker assistant under supervision."""
+    return _simple_plan(
+        "social_worker_assistant_v2", owner,
+        ["cases, services, referrals draft",
+         "dignity, consent, confidentiality",
+         "call social worker and safe stop"],
+        "Professional commands care.")
+
+
+def caregiver_assistant_v2_plan(owner: str) -> dict:
+    """Caregiver assistant with dignity first."""
+    return _simple_plan(
+        "caregiver_assistant_v2", owner,
+        ["routines, reminders, mobility help",
+         "falls, privacy, family communication",
+         "call caregiver and safe stop"],
+        "Person commands own care.")
+
+
+
+
+# Round 20 (Grok Expert): train and ship.
+
+def train_driver_assistant_v2_plan(owner: str) -> dict:
+    """Train driver assistant, driver commands."""
+    return _simple_plan(
+        "train_driver_assistant_v2", owner,
+        ["signals, schedule, checklists",
+         "certified systems, fatigue, alerts",
+         "call driver and safe stop"],
+        "Certified train moves; driver commands.")
+
+
+def ship_captain_assistant_v2_plan(owner: str) -> dict:
+    """Ship captain assistant under command."""
+    return _simple_plan(
+        "ship_captain_assistant_v2", owner,
+        ["navigation draft, weather, crew",
+         "certified systems, safety, ports",
+         "call captain and safe stop"],
+        "Captain commands vessel.")
+
+
+
+
+# Round 21 (Grok Expert): astronaut and rocket.
+
+def astronaut_assistant_v2_plan(owner: str) -> dict:
+    """Astronaut assistant under mission command."""
+    return _simple_plan(
+        "astronaut_assistant_v2", owner,
+        ["checklists, health reminders, tasks",
+         "certified systems, alerts, crew",
+         "call mission control and safe stop"],
+        "Mission director commands.")
+
+
+def rocket_mission_assistant_v2_plan(owner: str) -> dict:
+    """Rocket mission assistant, no weapons."""
+    return _simple_plan(
+        "rocket_mission_assistant_v2", owner,
+        ["launch checklists, telemetry alerts",
+         "certified systems, abort criteria",
+         "call flight director and safe stop"],
+        "Certified rocket flies; humans command.")
+
+
+
+
+# Round 22 (Grok Expert): farmer and fisher.
+
+def farmer_assistant_v2_plan(owner: str) -> dict:
+    """Farmer assistant, farmer in command."""
+    return _simple_plan(
+        "farmer_assistant_v2", owner,
+        ["planting, irrigation, harvest plans",
+         "official weather, soil, animals",
+         "call farmer and safe stop"],
+        "Farmer decides farm work.")
+
+
+def fisher_assistant_v2_plan(owner: str) -> dict:
+    """Fisher assistant under supervision."""
+    return _simple_plan(
+        "fisher_assistant_v2", owner,
+        ["weather, tides, routes draft",
+         "safety, quotas, environment",
+         "call fisher and safe stop"],
+        "Fisher commands boat and catch.")
+
+
+
+
+# Round 23 (Grok Expert): construction and electrician.
+
+def construction_worker_assistant_v2_plan(
+        owner: str) -> dict:
+    """Construction assistant, safety first."""
+    return _simple_plan(
+        "construction_worker_assistant_v2", owner,
+        ["site plans, PPE, checklists",
+         "falls, weather, equipment risks",
+         "call foreman and safe stop"],
+        "Workers and foreman command site.")
+
+
+def electrician_assistant_v2_plan(owner: str) -> dict:
+    """Electrician assistant, professional only."""
+    return _simple_plan(
+        "electrician_assistant_v2", owner,
+        ["circuits draft, norms, lockout",
+         "shock risks, testing reminders",
+         "call electrician and safe stop"],
+        "Never energized network work.")
+
+
+
+
+# Round 24 (Grok Expert): plumber and mechanic.
+
+def plumber_assistant_v2_plan(owner: str) -> dict:
+    """Plumber assistant under supervision."""
+    return _simple_plan(
+        "plumber_assistant_v2", owner,
+        ["leaks, pipes, water saving plans",
+         "safety, hygiene, shutoff reminders",
+         "call plumber and safe stop"],
+        "Plumber decides repairs.")
+
+
+def mechanic_assistant_v2_plan(owner: str) -> dict:
+    """Mechanic assistant, mechanic decides."""
+    return _simple_plan(
+        "mechanic_assistant_v2", owner,
+        ["diagnosis draft, parts, checklists",
+         "safety, lifts, fluids, test limits",
+         "call mechanic and safe stop"],
+        "Mechanic decides repairs.")
+
+
+
+
+# ChatGPT round: translator and sign language.
+
+def translator_interpreter_assistant_v2_plan(
+        owner: str) -> dict:
+    """Translator assistant, human reviews meaning."""
+    return _simple_plan(
+        "translator_interpreter_assistant_v2", owner,
+        ["live translation draft, glossaries",
+         "privacy, culture, accessibility",
+         "call interpreter and safe stop"],
+        "Human confirms meaning.")
+
+
+def sign_language_interpreter_v2_plan(owner: str) -> dict:
+    """Sign language interpreter assistant."""
+    return _simple_plan(
+        "sign_language_interpreter_v2", owner,
+        ["Libras and sign languages bridge",
+         "deaf dignity, consent, privacy",
+         "call interpreter and safe stop"],
+        "Deaf person commands communication.")
+
+
+
+
+# Round 25 (Grok Expert): chef and waiter.
+
+def chef_assistant_v2_plan(owner: str) -> dict:
+    """Chef assistant, food safety first."""
+    return _simple_plan(
+        "chef_assistant_v2", owner,
+        ["menus, stock, temperatures, hygiene",
+         "allergies, waste, kitchen safety",
+         "call chef and safe stop"],
+        "Chef commands kitchen.")
+
+
+def waiter_assistant_v2_plan(owner: str) -> dict:
+    """Waiter assistant under supervision."""
+    return _simple_plan(
+        "waiter_assistant_v2", owner,
+        ["tables, orders, accessibility",
+         "allergies, privacy, queues",
+         "call waiter and safe stop"],
+        "Customer chooses freely.")
+
+
+
+
+# Qwen round 3: humanoid chef and driver.
+
+def humanoid_chef_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid chef, food safety first."""
+    return _simple_plan(
+        "humanoid_chef_assistant_v2", owner,
+        ["recipes, hygiene, temperatures",
+         "allergies, knives, heat safety",
+         "call chef and safe stop"],
+        "Chef commands kitchen.")
+
+
+def humanoid_driver_assistant_v2_plan(owner: str) -> dict:
+    """Humanoid driver supervisor, certified drives."""
+    return _simple_plan(
+        "humanoid_driver_assistant_v2", owner,
+        ["routes, passengers, accessibility",
+         "certified vehicle, fatigue alerts",
+         "call operator and safe stop"],
+        "Supervisor never pilots vehicle.")
+
+
+
+
+# Round 26 (Grok Expert): driver and rider.
+
+def driver_assistant_v2_plan(owner: str) -> dict:
+    """Driver assistant, certified vehicle drives."""
+    return _simple_plan(
+        "driver_assistant_v2", owner,
+        ["routes, passengers, accessibility",
+         "fatigue, traffic, safe stops",
+         "call driver and safe stop"],
+        "Driver or certified system pilots.")
+
+
+def delivery_rider_assistant_v2_plan(owner: str) -> dict:
+    """Delivery rider assistant, safety first."""
+    return _simple_plan(
+        "delivery_rider_assistant_v2", owner,
+        ["routes, orders, customer privacy",
+         "helmet, fatigue, weather alerts",
+         "call rider and safe stop"],
+        "Rider commands vehicle safely.")
+
+
+
+
+# Round 27 (Grok Expert): warehouse and logistics.
+
+def warehouse_worker_assistant_v2_plan(owner: str) -> dict:
+    """Warehouse assistant, safety first."""
+    return _simple_plan(
+        "warehouse_worker_assistant_v2", owner,
+        ["inventory, picking, forklifts alerts",
+         "safety, deadlines, damage records",
+         "call supervisor and safe stop"],
+        "Workers command warehouse.")
+
+
+def logistics_manager_assistant_v2_plan(
+        owner: str) -> dict:
+    """Logistics manager assistant."""
+    return _simple_plan(
+        "logistics_manager_assistant_v2", owner,
+        ["routes, fleets, deadlines draft",
+         "costs, risks, customer privacy",
+         "call manager and safe stop"],
+        "Manager decides logistics.")
+
+
+
+
+# ChatGPT round: artist and musician.
+
+def artist_assistant_v2_plan(owner: str) -> dict:
+    """Artist assistant, artist commands work."""
+    return _simple_plan(
+        "artist_assistant_v2", owner,
+        ["ideas draft, materials, portfolio",
+         "copyright, accessibility, exhibitions",
+         "call artist and safe stop"],
+        "Artist decides final work.")
+
+
+def musician_assistant_v2_plan(owner: str) -> dict:
+    """Musician assistant under supervision."""
+    return _simple_plan(
+        "musician_assistant_v2", owner,
+        ["practice, scores, recording draft",
+         "copyright, hearing safety, access",
+         "call musician and safe stop"],
+        "Musician decides final work.")
+
+
+
+
+# Round 28 (Grok Expert): factory and quality.
+
+def factory_worker_assistant_v2_plan(owner: str) -> dict:
+    """Factory assistant, safety first."""
+    return _simple_plan(
+        "factory_worker_assistant_v2", owner,
+        ["machines alerts, PPE, checklists",
+         "lockout, heat, noise, ergonomics",
+         "call supervisor and safe stop"],
+        "Workers command factory floor.")
+
+
+def quality_inspector_assistant_v2_plan(
+        owner: str) -> dict:
+    """Quality inspector assistant."""
+    return _simple_plan(
+        "quality_inspector_assistant_v2", owner,
+        ["sampling, defects, traceability",
+         "calibration, records, audits",
+         "call inspector and safe stop"],
+        "Inspector decides quality.")
+
+
+
+
+# Round 29 (Grok Expert): miner and energy.
+
+def miner_assistant_v2_plan(owner: str) -> dict:
+    """Miner assistant, extreme safety."""
+    return _simple_plan(
+        "miner_assistant_v2", owner,
+        ["gas, ventilation, collapse alerts",
+         "PPE, evacuation, environment",
+         "call supervisor and safe stop"],
+        "Miners and supervisors command mine.")
+
+
+def energy_worker_assistant_v2_plan(owner: str) -> dict:
+    """Energy worker assistant, safety first."""
+    return _simple_plan(
+        "energy_worker_assistant_v2", owner,
+        ["grid alerts draft, lockout, PPE",
+         "renewables, storage, outages",
+         "call operator and safe stop"],
+        "Never energized network work.")
+
+
+
+
+# Round 30 (Grok Expert): scientist and lab.
+
+def scientist_assistant_v2_plan(owner: str) -> dict:
+    """Scientist assistant, ethics first."""
+    return _simple_plan(
+        "scientist_assistant_v2", owner,
+        ["experiments draft, data, literature",
+         "ethics, reproducibility, safety",
+         "call scientist and safe stop"],
+        "Scientist decides conclusions.")
+
+
+def lab_technician_assistant_v2_plan(owner: str) -> dict:
+    """Lab technician assistant."""
+    return _simple_plan(
+        "lab_technician_assistant_v2", owner,
+        ["samples, calibration, records",
+         "chemical safety, PPE, waste",
+         "call technician and safe stop"],
+        "Technician commands lab work.")
+
+
+
+
+# Round 31 (Grok Expert): programmer and defender.
+
+def programmer_assistant_v2_plan(owner: str) -> dict:
+    """Programmer assistant, human reviews code."""
+    return _simple_plan(
+        "programmer_assistant_v2", owner,
+        ["code draft, tests, documentation",
+         "security, licenses, accessibility",
+         "call programmer and safe stop"],
+        "Programmer decides final code.")
+
+
+def cybersecurity_defender_v2_plan(owner: str) -> dict:
+    """Cybersecurity defender, defense only."""
+    return _simple_plan(
+        "cybersecurity_defender_v2", owner,
+        ["alerts, patching, backups, audits",
+         "phishing defense, access control",
+         "call defender and safe stop"],
+        "Never attack, invade or malware.")
+
+
+
+
+# ChatGPT round: athlete and coach.
+
+def athlete_assistant_v2_plan(owner: str) -> dict:
+    """Athlete assistant, health first."""
+    return _simple_plan(
+        "athlete_assistant_v2", owner,
+        ["training, recovery, nutrition reminders",
+         "injury signs, antidoping, privacy",
+         "call coach and safe stop"],
+        "No performance promises.")
+
+
+def coach_assistant_v2_plan(owner: str) -> dict:
+    """Coach assistant under supervision."""
+    return _simple_plan(
+        "coach_assistant_v2", owner,
+        ["sessions, tactics draft, load control",
+         "athlete dignity, safeguarding",
+         "call coach and safe stop"],
+        "Coach commands training.")
+
+
+
+
+# Round 32 (Grok Expert): entrepreneur and owner.
+
+def entrepreneur_assistant_v2_plan(owner: str) -> dict:
+    """Entrepreneur assistant, owner decides."""
+    return _simple_plan(
+        "entrepreneur_assistant_v2", owner,
+        ["ideas, customers, finance draft",
+         "risks, legal reminders, accessibility",
+         "call owner and safe stop"],
+        "No profit promises.")
+
+
+def small_business_owner_v2_plan(owner: str) -> dict:
+    """Small business owner assistant."""
+    return _simple_plan(
+        "small_business_owner_v2", owner,
+        ["sales, stock, staff, customers",
+         "cash flow draft, taxes reminders",
+         "call owner and safe stop"],
+        "Owner commands business.")
+
+
+
+
+# Round 33 (Grok Expert): mayor and civil servant.
+
+def mayor_city_manager_v2_plan(owner: str) -> dict:
+    """City manager assistant, transparent."""
+    return _simple_plan(
+        "mayor_city_manager_v2", owner,
+        ["services, budget draft, accessibility",
+         "citizen privacy, transparency, alerts",
+         "call mayor and safe stop"],
+        "Elected officials decide city.")
+
+
+def civil_servant_assistant_v2_plan(owner: str) -> dict:
+    """Civil servant assistant."""
+    return _simple_plan(
+        "civil_servant_assistant_v2", owner,
+        ["citizen service, queues, documents",
+         "privacy, impartiality, accessibility",
+         "call servant and safe stop"],
+        "Servant commands public service.")
+
+
+
+
+# Round 34 (Grok Expert): diplomat and translator.
+
+def diplomat_assistant_v2_plan(owner: str) -> dict:
+    """Diplomat assistant, peace first."""
+    return _simple_plan(
+        "diplomat_assistant_v2", owner,
+        ["meetings draft, culture, protocol",
+         "confidentiality, accessibility, peace",
+         "call diplomat and safe stop"],
+        "Diplomat decides diplomacy.")
+
+
+def translator_diplomatic_v2_plan(owner: str) -> dict:
+    """Diplomatic translator assistant."""
+    return _simple_plan(
+        "translator_diplomatic_v2", owner,
+        ["translation draft, nuance, terms",
+         "confidentiality, impartiality",
+         "call translator and safe stop"],
+        "Translator decides final words.")
+
+
+
+
+# ChatGPT round: parent and child safety.
+
+def parent_assistant_v2_plan(owner: str) -> dict:
+    """Parent assistant, guardians decide."""
+    return _simple_plan(
+        "parent_assistant_v2", owner,
+        ["routines, school, health reminders",
+         "child privacy, age-appropriate help",
+         "call guardian and safe stop"],
+        "Guardians command child care.")
+
+
+def child_safety_assistant_v2_plan(owner: str) -> dict:
+    """Child safety assistant."""
+    return _simple_plan(
+        "child_safety_assistant_v2", owner,
+        ["stranger contact block, safe routes",
+         "online safety, guardian alerts",
+         "call guardian and safe stop"],
+        "Never stranger contact.")
+
+
+
+
+# Round 35 (Grok Expert): humanitarian and refugee.
+
+def humanitarian_worker_v2_plan(owner: str) -> dict:
+    """Humanitarian worker assistant."""
+    return _simple_plan(
+        "humanitarian_worker_v2", owner,
+        ["aid logistics, shelter, water, food",
+         "dignity, safety, no sensitive data",
+         "call coordinator and safe stop"],
+        "Humans command humanitarian aid.")
+
+
+def refugee_support_v2_plan(owner: str) -> dict:
+    """Refugee support assistant."""
+    return _simple_plan(
+        "refugee_support_v2", owner,
+        ["documents guidance, language, shelter",
+         "privacy, dignity, family unity",
+         "call support worker and safe stop"],
+        "Refugee decides own path.")
+
+
+
+
+# Qwen round 4: humanoid cleaner and gardener.
+
+def humanoid_cleaner_v2_plan(owner: str) -> dict:
+    """Humanoid cleaner, owner supervises."""
+    return _simple_plan(
+        "humanoid_cleaner_v2", owner,
+        ["rooms, products safety, pets, children",
+         "privacy, no-go zones, charging",
+         "call owner and safe stop"],
+        "Owner supervises cleaning.")
+
+
+def humanoid_gardener_v2_plan(owner: str) -> dict:
+    """Humanoid gardener, owner supervises."""
+    return _simple_plan(
+        "humanoid_gardener_v2", owner,
+        ["plants, watering, tools safety",
+         "pets, children, weather, chemicals",
+         "call owner and safe stop"],
+        "Owner supervises garden.")
+
+
+
+
+# San request: jails and prisons.
+
+def prison_administration_v2_plan(owner: str) -> dict:
+    """Prison administration, human rights first."""
+    return _simple_plan(
+        "prison_administration_v2", owner,
+        ["routines, visits, health, education",
+         "rehabilitation, work, family contact",
+         "call director and safe stop"],
+        "Never punishment, force or abuse.")
+
+
+def correctional_officer_assistant_v2_plan(
+        owner: str) -> dict:
+    """Correctional officer assistant."""
+    return _simple_plan(
+        "correctional_officer_assistant_v2", owner,
+        ["counts, schedules, incident records",
+         "de-escalation, medical alerts, rights",
+         "call supervisor and safe stop"],
+        "Officers command, dignity always.")
+
+
+
+
+# Round 36 (Grok Expert): volunteer and community.
+
+def volunteer_coordinator_v2_plan(owner: str) -> dict:
+    """Volunteer coordinator assistant."""
+    return _simple_plan(
+        "volunteer_coordinator_v2", owner,
+        ["shifts, training, safety, inclusion",
+         "recognition, accessibility, privacy",
+         "call coordinator and safe stop"],
+        "Volunteers choose freely.")
+
+
+def community_organizer_v2_plan(owner: str) -> dict:
+    """Community organizer assistant."""
+    return _simple_plan(
+        "community_organizer_v2", owner,
+        ["meetings, needs, local resources",
+         "inclusion, conflict mediation draft",
+         "call organizer and safe stop"],
+        "Community decides together.")
+
+
+
+
+# Round 37 (Grok Expert): rehabilitation and visits.
+
+def inmate_rehabilitation_v2_plan(owner: str) -> dict:
+    """Inmate rehabilitation, dignity first."""
+    return _simple_plan(
+        "inmate_rehabilitation_v2", owner,
+        ["education, work, health, family",
+         "release planning, documents, housing",
+         "call coordinator and safe stop"],
+        "Never punishment, force or abuse.")
+
+
+def prison_visitor_support_v2_plan(owner: str) -> dict:
+    """Prison visitor support assistant."""
+    return _simple_plan(
+        "prison_visitor_support_v2", owner,
+        ["visit scheduling, transport, rules",
+         "children dignity, privacy, access",
+         "call support worker and safe stop"],
+        "Family contact with dignity.")
+
+
+
+
+# Round 38 (Grok Expert): faith and dialogue.
+
+def religious_leader_assistant_v2_plan(
+        owner: str) -> dict:
+    """Religious leader assistant, respect all."""
+    return _simple_plan(
+        "religious_leader_assistant_v2", owner,
+        ["services, visits, charity, accessibility",
+         "privacy, safeguarding, no imposition",
+         "call leader and safe stop"],
+        "Respect every belief and none.")
+
+
+def interfaith_dialogue_v2_plan(owner: str) -> dict:
+    """Interfaith dialogue assistant."""
+    return _simple_plan(
+        "interfaith_dialogue_v2", owner,
+        ["meetings, translation, common ground",
+         "respect, peace, no proselytizing force",
+         "call mediator and safe stop"],
+        "Dialogue without imposition.")
+
+
+
+
+# ChatGPT round: elderly and family caregiver.
+
+def elderly_person_assistant_v2_plan(owner: str) -> dict:
+    """Elderly assistant, dignity first."""
+    return _simple_plan(
+        "elderly_person_assistant_v2", owner,
+        ["routine, medicine reminders, mobility",
+         "fall alerts, family contact, access",
+         "call family and safe stop"],
+        "Elderly person commands own life.")
+
+
+def family_caregiver_v2_plan(owner: str) -> dict:
+    """Family caregiver assistant."""
+    return _simple_plan(
+        "family_caregiver_v2", owner,
+        ["schedules, respite, health records draft",
+         "caregiver wellbeing, professionals",
+         "call caregiver and safe stop"],
+        "Caregiver and person decide together.")
+
+
+
+
+# Round 39 (Grok Expert): funeral and grief.
+
+def funeral_director_assistant_v2_plan(
+        owner: str) -> dict:
+    """Funeral director assistant, dignity."""
+    return _simple_plan(
+        "funeral_director_assistant_v2", owner,
+        ["ceremony, documents, family wishes",
+         "cultural respect, accessibility, privacy",
+         "call director and safe stop"],
+        "Family decides farewell.")
+
+
+def grief_support_v2_plan(owner: str) -> dict:
+    """Grief support assistant, gentle."""
+    return _simple_plan(
+        "grief_support_v2", owner,
+        ["listening draft, memories, rituals",
+         "professional referral, crisis safety",
+         "call supporter and safe stop"],
+        "Never replace professionals.")
+
+
+
+
+# Round 40 (Grok Expert): wedding and events.
+
+def wedding_planner_assistant_v2_plan(owner: str) -> dict:
+    """Wedding planner assistant."""
+    return _simple_plan(
+        "wedding_planner_assistant_v2", owner,
+        ["guests, budget draft, accessibility",
+         "vendors, schedule, cultural respect",
+         "call couple and safe stop"],
+        "Couple decides celebration.")
+
+
+def event_organizer_v2_plan(owner: str) -> dict:
+    """Event organizer assistant."""
+    return _simple_plan(
+        "event_organizer_v2", owner,
+        ["venue, crowd safety, accessibility",
+         "schedule, vendors, emergency plan",
+         "call organizer and safe stop"],
+        "Organizer commands event.")
+
+
+
+
+# Round 41 (Grok Expert): travel and guide.
+
+def travel_agent_assistant_v2_plan(owner: str) -> dict:
+    """Travel agent assistant."""
+    return _simple_plan(
+        "travel_agent_assistant_v2", owner,
+        ["trips draft, accessibility, budget",
+         "documents reminders, safety, culture",
+         "call agent and safe stop"],
+        "Traveler decides trip.")
+
+
+def tour_guide_assistant_v2_plan(owner: str) -> dict:
+    """Tour guide assistant."""
+    return _simple_plan(
+        "tour_guide_assistant_v2", owner,
+        ["routes, stories, group safety",
+         "accessibility, languages, culture",
+         "call guide and safe stop"],
+        "Guide commands tour.")
+
+
+
+
+# Round 42 (Grok Expert): hotel and restaurant.
+
+def hotel_manager_assistant_v2_plan(owner: str) -> dict:
+    """Hotel manager assistant."""
+    return _simple_plan(
+        "hotel_manager_assistant_v2", owner,
+        ["rooms, guests privacy, accessibility",
+         "staff, safety, concierge support",
+         "call manager and safe stop"],
+        "Manager commands hotel.")
+
+
+def restaurant_manager_v2_plan(owner: str) -> dict:
+    """Restaurant manager assistant."""
+    return _simple_plan(
+        "restaurant_manager_v2", owner,
+        ["menu, stock, allergies, hygiene",
+         "staff, customers, accessibility",
+         "call manager and safe stop"],
+        "Manager commands restaurant.")
+
+
+
+
+# ChatGPT round: student and university.
+
+def student_assistant_v2_plan(owner: str) -> dict:
+    """Student assistant, own learning."""
+    return _simple_plan(
+        "student_assistant_v2", owner,
+        ["study plan, review, accessibility",
+         "own work, no cheating, wellbeing",
+         "call teacher and safe stop"],
+        "Student does own work.")
+
+
+def university_student_v2_plan(owner: str) -> dict:
+    """University student assistant."""
+    return _simple_plan(
+        "university_student_v2", owner,
+        ["courses, research draft, citations",
+         "academic integrity, accessibility",
+         "call professor and safe stop"],
+        "Student decides studies.")
+
+
+
+
+# Round 43 (Grok Expert): supermarket and pharmacy.
+
+def supermarket_manager_v2_plan(owner: str) -> dict:
+    """Supermarket manager assistant."""
+    return _simple_plan(
+        "supermarket_manager_v2", owner,
+        ["stock, expiry, queues, accessibility",
+         "staff, customers privacy, waste",
+         "call manager and safe stop"],
+        "Manager commands supermarket.")
+
+
+def pharmacy_manager_v2_plan(owner: str) -> dict:
+    """Pharmacy manager assistant."""
+    return _simple_plan(
+        "pharmacy_manager_v2", owner,
+        ["stock, expiry, cold chain alerts",
+         "pharmacist decides medicine matters",
+         "call pharmacist and safe stop"],
+        "Never medicine decisions.")
+
+
+
+
+# Round 44 (Grok Expert): bank and insurance.
+
+def bank_manager_assistant_v2_plan(owner: str) -> dict:
+    """Bank manager assistant, privacy first."""
+    return _simple_plan(
+        "bank_manager_assistant_v2", owner,
+        ["queues, accessibility, fraud alerts",
+         "customer privacy, no promises",
+         "call manager and safe stop"],
+        "Never financial promises.")
+
+
+def insurance_agent_assistant_v2_plan(owner: str) -> dict:
+    """Insurance agent assistant."""
+    return _simple_plan(
+        "insurance_agent_assistant_v2", owner,
+        ["policies draft, claims guidance",
+         "plain language, privacy, access",
+         "call agent and safe stop"],
+        "Agent decides coverage advice.")
+
+
+
+
+# Round 45 (Grok Expert): real estate and property.
+
+def real_estate_agent_v2_plan(owner: str) -> dict:
+    """Real estate agent assistant."""
+    return _simple_plan(
+        "real_estate_agent_v2", owner,
+        ["listings draft, visits, accessibility",
+         "no discrimination, plain contracts",
+         "call agent and safe stop"],
+        "Client decides home.")
+
+
+def property_manager_v2_plan(owner: str) -> dict:
+    """Property manager assistant."""
+    return _simple_plan(
+        "property_manager_v2", owner,
+        ["maintenance, tenants dignity, safety",
+         "rent records draft, accessibility",
+         "call manager and safe stop"],
+        "Tenants rights always.")
+
+
+
+
+# Qwen round 5: nanny and tutor humanoids.
+
+def humanoid_nanny_support_v2_plan(owner: str) -> dict:
+    """Nanny support humanoid, guardians supervise."""
+    return _simple_plan(
+        "humanoid_nanny_support_v2", owner,
+        ["play, routine, safety alerts only",
+         "guardians supervise, no strangers",
+         "call guardian and safe stop"],
+        "Guardians always supervise children.")
+
+
+def humanoid_tutor_v2_plan(owner: str) -> dict:
+    """Tutor humanoid, own learning."""
+    return _simple_plan(
+        "humanoid_tutor_v2", owner,
+        ["lessons, practice, accessibility",
+         "own work, no cheating, wellbeing",
+         "call teacher and safe stop"],
+        "Student does own work.")
+
+
+
+
+# Round 46 (Grok Expert): construction and safety.
+
+def construction_manager_v2_plan(owner: str) -> dict:
+    """Construction manager assistant."""
+    return _simple_plan(
+        "construction_manager_v2", owner,
+        ["site safety, schedule, materials",
+         "workers protection, accessibility",
+         "stop work and call manager"],
+        "Safety before schedule always.")
+
+
+def safety_inspector_v2_plan(owner: str) -> dict:
+    """Safety inspector assistant."""
+    return _simple_plan(
+        "safety_inspector_v2", owner,
+        ["hazard checklists, evidence draft",
+         "corrective actions, reinspection",
+         "stop danger and call inspector"],
+        "Inspector decides compliance.")
+
+
+
+
+# Round 47 (Grok Expert): HR and recruiter.
+
+def hr_manager_assistant_v2_plan(owner: str) -> dict:
+    """HR manager assistant."""
+    return _simple_plan(
+        "hr_manager_assistant_v2", owner,
+        ["people care, inclusion, privacy",
+         "no discrimination, wellbeing",
+         "call HR and safe stop"],
+        "People before process.")
+
+
+def recruiter_assistant_v2_plan(owner: str) -> dict:
+    """Recruiter assistant."""
+    return _simple_plan(
+        "recruiter_assistant_v2", owner,
+        ["fair screening draft, accessibility",
+         "candidate privacy, no bias",
+         "call recruiter and safe stop"],
+        "Human decides hiring.")
+
+
+
+
+# ChatGPT round: job seeker and career.
+
+def job_seeker_assistant_v2_plan(owner: str) -> dict:
+    """Job seeker assistant, honest resume."""
+    return _simple_plan(
+        "job_seeker_assistant_v2", owner,
+        ["honest resume, interview practice",
+         "accessibility, no job promises",
+         "call counselor and safe stop"],
+        "Person decides applications.")
+
+
+def career_counselor_v2_plan(owner: str) -> dict:
+    """Career counselor assistant."""
+    return _simple_plan(
+        "career_counselor_v2", owner,
+        ["options draft, skills, wellbeing",
+         "no discrimination, plain language",
+         "call counselor and safe stop"],
+        "Person decides career.")
+
+
+
+
+# Round 48 (Grok Expert): marketing and sales.
+
+def marketing_manager_v2_plan(owner: str) -> dict:
+    """Marketing manager assistant, honest ads."""
+    return _simple_plan(
+        "marketing_manager_v2", owner,
+        ["honest campaigns draft, accessibility",
+         "no spam, no false promises",
+         "call manager and safe stop"],
+        "Truth in advertising always.")
+
+
+def sales_manager_v2_plan(owner: str) -> dict:
+    """Sales manager assistant."""
+    return _simple_plan(
+        "sales_manager_v2", owner,
+        ["team support, customer dignity",
+         "no pressure, clear prices",
+         "call manager and safe stop"],
+        "Customer decides freely.")
+
+
+
+
+# San ideas: five questions made friendly.
+
+def five_questions_friendly_setup_v2_plan(owner: str) -> dict:
+    """Friendly five questions setup."""
+    return _simple_plan(
+        "five_questions_friendly_setup_v2", owner,
+        ["plain language, examples, voice",
+         "accessibility, skip and change later",
+         "confirm summary before start"],
+        "Person answers, program works.")
+
+
+def setup_summary_confirmation_v2_plan(owner: str) -> dict:
+    """Setup summary confirmation."""
+    return _simple_plan(
+        "setup_summary_confirmation_v2", owner,
+        ["show limits clearly, edit anytime",
+         "dangerous off by default shown",
+         "start only after confirmation"],
+        "No surprise settings ever.")
+
+
+
+
+# Round 49 (Grok Expert): customer service.
+
+def customer_service_manager_v2_plan(owner: str) -> dict:
+    """Customer service manager assistant."""
+    return _simple_plan(
+        "customer_service_manager_v2", owner,
+        ["queues, dignity, accessibility",
+         "complaints care, privacy",
+         "call manager and safe stop"],
+        "Customer dignity first.")
+
+
+def support_agent_assistant_v2_plan(owner: str) -> dict:
+    """Support agent assistant."""
+    return _simple_plan(
+        "support_agent_assistant_v2", owner,
+        ["answers draft, plain language",
+         "escalate human when needed",
+         "call supervisor and safe stop"],
+        "Human help always available.")
+
+
+
+
+# Round 50 (Grok Expert): IT support.
+
+def it_support_manager_v2_plan(owner: str) -> dict:
+    """IT support manager assistant."""
+    return _simple_plan(
+        "it_support_manager_v2", owner,
+        ["tickets, safety, privacy",
+         "never ask passwords ever",
+         "call manager and safe stop"],
+        "Passwords never requested.")
+
+
+def helpdesk_assistant_v2_plan(owner: str) -> dict:
+    """Helpdesk assistant."""
+    return _simple_plan(
+        "helpdesk_assistant_v2", owner,
+        ["plain steps, accessibility",
+         "escalate human, no secrets",
+         "call supervisor and safe stop"],
+        "Help without secrets.")
+
+
+
+
+# Round 51 (Grok Expert): operations and projects.
+
+def operations_manager_v2_plan(owner: str) -> dict:
+    """Operations manager assistant."""
+    return _simple_plan(
+        "operations_manager_v2", owner,
+        ["daily operations, safety, quality",
+         "team wellbeing, realistic deadlines",
+         "call manager and safe stop"],
+        "People before deadlines.")
+
+
+def project_manager_assistant_v2_plan(owner: str) -> dict:
+    """Project manager assistant."""
+    return _simple_plan(
+        "project_manager_assistant_v2", owner,
+        ["plan draft, risks, accessibility",
+         "team wellbeing, honest status",
+         "call manager and safe stop"],
+        "Honest status always.")
+
+
+
+
+# ChatGPT round: retirement and pensioner.
+
+def retirement_planning_assistant_v2_plan(owner: str) -> dict:
+    """Retirement planning assistant."""
+    return _simple_plan(
+        "retirement_planning_assistant_v2", owner,
+        ["options draft, plain language",
+         "no financial promises ever",
+         "call advisor and safe stop"],
+        "Person decides retirement.")
+
+
+def pensioner_assistant_v2_plan(owner: str) -> dict:
+    """Pensioner assistant, dignity first."""
+    return _simple_plan(
+        "pensioner_assistant_v2", owner,
+        ["benefits guidance, accessibility",
+         "scam protection alerts, dignity",
+         "call family and safe stop"],
+        "Dignity and safety first.")
+
+
+
+
+# Round 52 (Grok Expert): quality and supply.
+
+def quality_manager_v2_plan(owner: str) -> dict:
+    """Quality manager assistant."""
+    return _simple_plan(
+        "quality_manager_v2", owner,
+        ["quality checks, honest records",
+         "corrective actions, safety first",
+         "call manager and safe stop"],
+        "Quality without hiding errors.")
+
+
+def supply_chain_manager_v2_plan(owner: str) -> dict:
+    """Supply chain manager assistant."""
+    return _simple_plan(
+        "supply_chain_manager_v2", owner,
+        ["stock, suppliers fairness, waste",
+         "worker dignity, traceability",
+         "call manager and safe stop"],
+        "Fair chain, honest records.")
+
+
+
+
+# Round 53 (Grok Expert): finance and audit.
+
+def finance_manager_v2_plan(owner: str) -> dict:
+    """Finance manager assistant."""
+    return _simple_plan(
+        "finance_manager_v2", owner,
+        ["budgets draft, honest records",
+         "no promises, fraud alerts",
+         "call manager and safe stop"],
+        "Honesty, no promises.")
+
+
+def auditor_assistant_v2_plan(owner: str) -> dict:
+    """Auditor assistant."""
+    return _simple_plan(
+        "auditor_assistant_v2", owner,
+        ["evidence checklists, independence",
+         "findings draft, fairness",
+         "call auditor and safe stop"],
+        "Auditor decides findings.")
+
+
+
+
+# Qwen round 6: coach and lifeguard humanoids.
+
+def humanoid_coach_v2_plan(owner: str) -> dict:
+    """Coach humanoid, wellbeing first."""
+    return _simple_plan(
+        "humanoid_coach_v2", owner,
+        ["training draft, accessibility",
+         "wellbeing, no pressure ever",
+         "call coach and safe stop"],
+        "Athlete decides training.")
+
+
+def humanoid_lifeguard_support_v2_plan(owner: str) -> dict:
+    """Lifeguard support humanoid."""
+    return _simple_plan(
+        "humanoid_lifeguard_support_v2", owner,
+        ["watch alerts, throw aid guidance",
+         "human lifeguard decides rescue",
+         "call lifeguard and safe stop"],
+        "Never dangerous autonomous rescue.")
+
+
+
+
+# Round 54 (Grok Expert): CEO and board.
+
+def ceo_assistant_v2_plan(owner: str) -> dict:
+    """CEO assistant, people first."""
+    return _simple_plan(
+        "ceo_assistant_v2", owner,
+        ["briefings draft, honest status",
+         "people wellbeing, inclusion",
+         "call CEO and safe stop"],
+        "People before profit.")
+
+
+def board_assistant_v2_plan(owner: str) -> dict:
+    """Board assistant, honest governance."""
+    return _simple_plan(
+        "board_assistant_v2", owner,
+        ["minutes draft, risks, ethics",
+         "conflicts declared, transparency",
+         "call chair and safe stop"],
+        "Honest governance always.")
+
+
+
+
+# Round 55 (Grok Expert): founder and investors.
+
+def founder_assistant_v2_plan(owner: str) -> dict:
+    """Founder assistant, honest building."""
+    return _simple_plan(
+        "founder_assistant_v2", owner,
+        ["product draft, users feedback",
+         "honest metrics, wellbeing",
+         "call founder and safe stop"],
+        "Build honest, help people.")
+
+
+def investor_relations_assistant_v2_plan(owner: str) -> dict:
+    """Investor relations assistant."""
+    return _simple_plan(
+        "investor_relations_assistant_v2", owner,
+        ["updates draft, honest numbers",
+         "no return promises ever",
+         "call manager and safe stop"],
+        "Never promise returns.")
+
+
+
+
+# Round 56 (Grok Expert): nonprofit and charity.
+
+def nonprofit_manager_v2_plan(owner: str) -> dict:
+    """Nonprofit manager assistant."""
+    return _simple_plan(
+        "nonprofit_manager_v2", owner,
+        ["mission, volunteers, transparency",
+         "beneficiaries dignity first",
+         "call manager and safe stop"],
+        "Mission and dignity first.")
+
+
+def charity_fundraiser_v2_plan(owner: str) -> dict:
+    """Charity fundraiser assistant."""
+    return _simple_plan(
+        "charity_fundraiser_v2", owner,
+        ["honest campaigns, clear use",
+         "no pressure, donor privacy",
+         "call manager and safe stop"],
+        "Honest fundraising always.")
+
+
+
+
+# ChatGPT round: widow and orphan support.
+
+def widow_support_v2_plan(owner: str) -> dict:
+    """Widow support, grief dignity."""
+    return _simple_plan(
+        "widow_support_v2", owner,
+        ["grief support, practical help",
+         "benefits guidance, scam alerts",
+         "call family and safe stop"],
+        "Dignity in grief always.")
+
+
+def orphan_support_v2_plan(owner: str) -> dict:
+    """Orphan support, guardians supervise."""
+    return _simple_plan(
+        "orphan_support_v2", owner,
+        ["care, education, belonging",
+         "guardians supervise always",
+         "call guardian and safe stop"],
+        "Children protected always.")
+
+
+
+
+# Round 57 (Grok Expert): NGO and disaster relief.
+
+def ngo_field_worker_v2_plan(owner: str) -> dict:
+    """NGO field worker assistant."""
+    return _simple_plan(
+        "ngo_field_worker_v2", owner,
+        ["aid delivery, dignity, safety",
+         "local community respect",
+         "call coordinator and safe stop"],
+        "Help with dignity always.")
+
+
+def disaster_relief_coordinator_v2_plan(owner: str) -> dict:
+    """Disaster relief coordinator assistant."""
+    return _simple_plan(
+        "disaster_relief_coordinator_v2", owner,
+        ["life first, shelters, supplies",
+         "official alerts only, fairness",
+         "call authority and safe stop"],
+        "Life first, always.")
+
+
+
+
+# Round 58 (Grok Expert): food bank and shelter.
+
+def food_bank_manager_v2_plan(owner: str) -> dict:
+    """Food bank manager assistant."""
+    return _simple_plan(
+        "food_bank_manager_v2", owner,
+        ["food safety, fair distribution",
+         "dignity, no questions shame",
+         "call manager and safe stop"],
+        "Food with dignity.")
+
+
+def homeless_shelter_manager_v2_plan(owner: str) -> dict:
+    """Homeless shelter manager assistant."""
+    return _simple_plan(
+        "homeless_shelter_manager_v2", owner,
+        ["beds, safety, accessibility",
+         "dignity, privacy, belongings",
+         "call manager and safe stop"],
+        "Shelter with dignity.")
+
+
+
+
+# Round 59 (Grok Expert): animal shelter and wildlife.
+
+def animal_shelter_manager_v2_plan(owner: str) -> dict:
+    """Animal shelter manager assistant."""
+    return _simple_plan(
+        "animal_shelter_manager_v2", owner,
+        ["animal welfare, adoption care",
+         "vet decides health matters",
+         "call manager and safe stop"],
+        "Animal welfare first.")
+
+
+def wildlife_rescue_support_v2_plan(owner: str) -> dict:
+    """Wildlife rescue support assistant."""
+    return _simple_plan(
+        "wildlife_rescue_support_v2", owner,
+        ["alerts, safe distance guidance",
+         "professionals decide rescue",
+         "call professional and safe stop"],
+        "Never approach wildlife alone.")
+
+
+
+
+# Round 60 (Grok Expert): zoo and aquarium.
+
+def zoo_manager_assistant_v2_plan(owner: str) -> dict:
+    """Zoo manager assistant."""
+    return _simple_plan(
+        "zoo_manager_assistant_v2", owner,
+        ["animal welfare, enrichment, safety",
+         "vet decides health, visitors access",
+         "call manager and safe stop"],
+        "Animal welfare first.")
+
+
+def aquarium_manager_v2_plan(owner: str) -> dict:
+    """Aquarium manager assistant."""
+    return _simple_plan(
+        "aquarium_manager_v2", owner,
+        ["water quality alerts, welfare",
+         "specialists decide care matters",
+         "call manager and safe stop"],
+        "Aquatic life welfare first.")
+
+
+
+
+# ChatGPT round: single parent and foster family.
+
+def single_parent_support_v2_plan(owner: str) -> dict:
+    """Single parent support assistant."""
+    return _simple_plan(
+        "single_parent_support_v2", owner,
+        ["routine, childcare guidance, dignity",
+         "benefits guidance, wellbeing",
+         "call family and safe stop"],
+        "Parent and children dignity.")
+
+
+def foster_family_support_v2_plan(owner: str) -> dict:
+    """Foster family support assistant."""
+    return _simple_plan(
+        "foster_family_support_v2", owner,
+        ["belonging, education, stability",
+         "guardians and services decide",
+         "call guardian and safe stop"],
+        "Children protected always.")
+
+
+
+# ChatGPT round: adoptive family and grandparents.
+
+def adoptive_family_support_v2_plan(owner: str) -> dict:
+    """Adoptive family support v2 assistant."""
+    return _simple_plan(
+        "adoptive_family_support_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grandparent_caregiver_v2_plan(owner: str) -> dict:
+    """Grandparent caregiver v2 assistant."""
+    return _simple_plan(
+        "grandparent_caregiver_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# ChatGPT round: teens and youth mentors.
+
+def teen_support_v2_plan(owner: str) -> dict:
+    """Teen support v2 assistant."""
+    return _simple_plan(
+        "teen_support_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def youth_mentor_v2_plan(owner: str) -> dict:
+    """Youth mentor v2 assistant."""
+    return _simple_plan(
+        "youth_mentor_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok round: botanical garden and national park.
+
+def botanical_garden_manager_v2_plan(owner: str) -> dict:
+    """Botanical garden manager v2 assistant."""
+    return _simple_plan(
+        "botanical_garden_manager_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def national_park_ranger_v2_plan(owner: str) -> dict:
+    """National park ranger v2 assistant."""
+    return _simple_plan(
+        "national_park_ranger_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok round: forest and beach.
+
+def forest_ranger_v2_plan(owner: str) -> dict:
+    """Forest ranger v2 assistant."""
+    return _simple_plan(
+        "forest_ranger_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def beach_lifeguard_coordinator_v2_plan(owner: str) -> dict:
+    """Beach lifeguard coordinator v2 assistant."""
+    return _simple_plan(
+        "beach_lifeguard_coordinator_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -11288,6 +14903,296 @@ for _name, _fn, _cat, _desc in [
     ("store_attendant_safety_guard", store_attendant_safety_guard, "real-life", "Customer privacy first"),
     ("community_refusal_nonretaliation_contract", community_refusal_nonretaliation_contract, "real-life", "Refusal without retaliation"),
     ("learning_unit_artifact_span_binding", learning_unit_artifact_span_binding, "both", "Learning traced to source"),
+    ("store_attendant_accessibility_contract", store_attendant_accessibility_contract, "real-life", "Accessible store help"),
+    ("consent_presentation_artifact_binding", consent_presentation_artifact_binding, "both", "Clear consent only"),
+    ("assessment_final_artifact_scope_check", assessment_final_artifact_scope_check, "both", "Student own work"),
+    ("minor_assent_presentation_binding", minor_assent_presentation_binding, "real-life", "Minor understands and agrees"),
+    ("store_attendant_queue_fairness_check", store_attendant_queue_fairness_check, "real-life", "Fair queue always"),
+    ("assistive_home_safety_sweep_plan", assistive_home_safety_sweep_plan, "real-life", "Home safety sweep"),
+    ("certified_system_integration_plan", certified_system_integration_plan, "real-life", "Certified system integration"),
+    ("integration_command_guard", integration_command_guard, "real-life", "Watcher before command"),
+    ("bus_company_integration_kit_plan", bus_company_integration_kit_plan, "real-life", "Bus company kit"),
+    ("vehicle_safety_certification_boundary", vehicle_safety_certification_boundary, "real-life", "Certified or no movement"),
+    ("hospital_companion_robot_plan", hospital_companion_robot_plan, "real-life", "Hospital companion robot"),
+    ("airport_assistant_robot_plan", airport_assistant_robot_plan, "real-life", "Airport assistant robot"),
+    ("restaurant_waiter_robot_plan", restaurant_waiter_robot_plan, "real-life", "Waiter robot"),
+    ("construction_safety_robot_plan", construction_safety_robot_plan, "real-life", "Construction safety robot"),
+    ("elderly_companion_daily_plan", elderly_companion_daily_plan, "real-life", "Elderly daily companion"),
+    ("smart_city_services_plan", smart_city_services_plan, "real-life", "Smart city services"),
+    ("robot_manufacturer_integration_kit_plan", robot_manufacturer_integration_kit_plan, "real-life", "Robot maker kit"),
+    ("drone_delivery_safety_boundary", drone_delivery_safety_boundary, "real-life", "Drone delivery safety"),
+    ("hospital_robot_integration_kit_plan", hospital_robot_integration_kit_plan, "real-life", "Hospital robot kit"),
+    ("supermarket_robot_integration_kit_plan", supermarket_robot_integration_kit_plan, "real-life", "Supermarket robot kit"),
+    ("farm_robot_integration_kit_plan", farm_robot_integration_kit_plan, "real-life", "Farm robot kit"),
+    ("school_robot_integration_kit_plan", school_robot_integration_kit_plan, "real-life", "School robot kit"),
+    ("sector_useful_tools_pack_plan", sector_useful_tools_pack_plan, "real-life", "Useful tools per sector"),
+    ("home_useful_tools_plan", home_useful_tools_plan, "real-life", "Useful home tools"),
+    ("blind_navigation_companion_plan", blind_navigation_companion_plan, "real-life", "Blind navigation companion"),
+    ("deaf_communication_bridge_plan", deaf_communication_bridge_plan, "real-life", "Deaf communication bridge"),
+    ("autism_calm_routine_plan", autism_calm_routine_plan, "real-life", "Autism calm routine"),
+    ("wheelchair_route_access_plan", wheelchair_route_access_plan, "real-life", "Wheelchair accessible routes"),
+    ("fire_rescue_support_plan", fire_rescue_support_plan, "real-life", "Fire rescue support"),
+    ("ambulance_dispatch_support_v2_plan", ambulance_dispatch_support_v2_plan, "real-life", "Ambulance dispatch support"),
+    ("small_business_daily_tools_plan", small_business_daily_tools_plan, "real-life", "Small business daily tools"),
+    ("first_user_two_minute_plan", first_user_two_minute_plan, "both", "First user in two minutes"),
+    ("health_useful_tools_plan", health_useful_tools_plan, "real-life", "Useful health tools"),
+    ("education_useful_tools_plan", education_useful_tools_plan, "real-life", "Useful education tools"),
+    ("transport_useful_tools_plan", transport_useful_tools_plan, "real-life", "Useful transport tools"),
+    ("industry_useful_tools_plan", industry_useful_tools_plan, "real-life", "Useful industry tools"),
+    ("commerce_useful_tools_plan", commerce_useful_tools_plan, "real-life", "Useful commerce tools"),
+    ("public_safety_useful_tools_plan", public_safety_useful_tools_plan, "real-life", "Useful public safety tools"),
+    ("agriculture_useful_tools_plan", agriculture_useful_tools_plan, "real-life", "Useful agriculture tools"),
+    ("internet_useful_tools_plan", internet_useful_tools_plan, "internet", "Useful internet tools"),
+    ("accessibility_useful_tools_plan", accessibility_useful_tools_plan, "real-life", "Useful accessibility tools"),
+    ("environment_useful_tools_plan", environment_useful_tools_plan, "real-life", "Useful environment tools"),
+    ("logistics_useful_tools_plan", logistics_useful_tools_plan, "real-life", "Useful logistics tools"),
+    ("tourism_useful_tools_plan", tourism_useful_tools_plan, "real-life", "Useful tourism tools"),
+    ("sports_useful_tools_plan", sports_useful_tools_plan, "real-life", "Useful sports tools"),
+    ("culture_useful_tools_plan", culture_useful_tools_plan, "real-life", "Useful culture tools"),
+    ("recipe_improvement_audit_plan", recipe_improvement_audit_plan, "both", "Audit and improve recipes"),
+    ("store_attendant_v2_plan", store_attendant_v2_plan, "real-life", "Store attendant improved"),
+    ("disability_assistance_v2_plan", disability_assistance_v2_plan, "real-life", "Disability assistance improved"),
+    ("bus_control_center_v2_plan", bus_control_center_v2_plan, "real-life", "Bus center improved"),
+    ("claude_review_improvement_plan", claude_review_improvement_plan, "both", "Review findings to fix plan"),
+    ("multi_ai_consensus_safety_plan", multi_ai_consensus_safety_plan, "both", "Multi-AI consensus safety"),
+    ("accessibility_audit_v2_plan", accessibility_audit_v2_plan, "both", "Accessibility audit v2"),
+    ("store_attendant_accessibility_v2_plan", store_attendant_accessibility_v2_plan, "real-life", "Store attendant accessibility v2"),
+    ("home_accessibility_sweep_v2_plan", home_accessibility_sweep_v2_plan, "both", "Home accessibility sweep v2"),
+    ("emergency_accessible_alert_v2_plan", emergency_accessible_alert_v2_plan, "both", "Emergency accessible alert v2"),
+    ("school_accessibility_v2_plan", school_accessibility_v2_plan, "real-life", "School accessibility v2"),
+    ("transport_accessibility_v2_plan", transport_accessibility_v2_plan, "real-life", "Transport accessibility v2"),
+    ("hospital_accessibility_v2_plan", hospital_accessibility_v2_plan, "real-life", "Hospital accessibility v2"),
+    ("supermarket_accessibility_v2_plan", supermarket_accessibility_v2_plan, "real-life", "Supermarket accessibility v2"),
+    ("farm_accessibility_v2_plan", farm_accessibility_v2_plan, "real-life", "Farm accessibility v2"),
+    ("industry_accessibility_v2_plan", industry_accessibility_v2_plan, "real-life", "Industry accessibility v2"),
+    ("city_accessibility_v2_plan", city_accessibility_v2_plan, "real-life", "City accessibility v2"),
+    ("home_accessibility_v2_plan", home_accessibility_v2_plan, "real-life", "Home accessibility v2"),
+    ("airport_accessibility_v2_plan", airport_accessibility_v2_plan, "real-life", "Airport accessibility v2"),
+    ("hotel_accessibility_v2_plan", hotel_accessibility_v2_plan, "real-life", "Hotel accessibility v2"),
+    ("store_accessibility_v2_plan", store_accessibility_v2_plan, "real-life", "Store accessibility v2"),
+    ("restaurant_accessibility_v2_plan", restaurant_accessibility_v2_plan, "real-life", "Restaurant accessibility v2"),
+    ("bank_accessibility_v2_plan", bank_accessibility_v2_plan, "real-life", "Bank accessibility v2"),
+    ("pharmacy_accessibility_v2_plan", pharmacy_accessibility_v2_plan, "real-life", "Pharmacy accessibility v2"),
+    ("university_accessibility_v2_plan", university_accessibility_v2_plan, "real-life", "University accessibility v2"),
+    ("library_accessibility_v2_plan", library_accessibility_v2_plan, "real-life", "Library accessibility v2"),
+    ("museum_accessibility_v2_plan", museum_accessibility_v2_plan, "real-life", "Museum accessibility v2"),
+    ("stadium_accessibility_v2_plan", stadium_accessibility_v2_plan, "real-life", "Stadium accessibility v2"),
+    ("cinema_accessibility_v2_plan", cinema_accessibility_v2_plan, "real-life", "Cinema accessibility v2"),
+    ("theater_accessibility_v2_plan", theater_accessibility_v2_plan, "real-life", "Theater accessibility v2"),
+    ("gym_accessibility_v2_plan", gym_accessibility_v2_plan, "real-life", "Gym accessibility v2"),
+    ("park_accessibility_v2_plan", park_accessibility_v2_plan, "real-life", "Park accessibility v2"),
+    ("clinic_accessibility_v2_plan", clinic_accessibility_v2_plan, "real-life", "Clinic accessibility v2"),
+    ("dentist_accessibility_v2_plan", dentist_accessibility_v2_plan, "real-life", "Dentist accessibility v2"),
+    ("market_accessibility_v2_plan", market_accessibility_v2_plan, "real-life", "Market accessibility v2"),
+    ("mall_accessibility_v2_plan", mall_accessibility_v2_plan, "real-life", "Mall accessibility v2"),
+    ("bus_stop_accessibility_v2_plan", bus_stop_accessibility_v2_plan, "real-life", "Bus stop accessibility v2"),
+    ("subway_accessibility_v2_plan", subway_accessibility_v2_plan, "real-life", "Subway accessibility v2"),
+    ("train_station_accessibility_v2_plan", train_station_accessibility_v2_plan, "real-life", "Train station accessibility v2"),
+    ("ferry_accessibility_v2_plan", ferry_accessibility_v2_plan, "real-life", "Ferry accessibility v2"),
+    ("post_office_accessibility_v2_plan", post_office_accessibility_v2_plan, "real-life", "Post office accessibility v2"),
+    ("courthouse_accessibility_v2_plan", courthouse_accessibility_v2_plan, "real-life", "Courthouse accessibility v2"),
+    ("shelter_accessibility_v2_plan", shelter_accessibility_v2_plan, "real-life", "Shelter accessibility v2"),
+    ("nursing_home_accessibility_v2_plan", nursing_home_accessibility_v2_plan, "real-life", "Nursing home accessibility v2"),
+    ("daycare_accessibility_v2_plan", daycare_accessibility_v2_plan, "real-life", "Daycare accessibility v2"),
+    ("veterinary_clinic_accessibility_v2_plan", veterinary_clinic_accessibility_v2_plan, "real-life", "Veterinary clinic accessibility v2"),
+    ("community_center_accessibility_v2_plan", community_center_accessibility_v2_plan, "real-life", "Community center accessibility v2"),
+    ("fire_station_public_accessibility_v2_plan", fire_station_public_accessibility_v2_plan, "real-life", "Fire station public accessibility v2"),
+    ("humanoid_integration_v2_plan", humanoid_integration_v2_plan, "real-life", "Humanoid integration v2"),
+    ("robot_sensor_actuator_bridge_v2_plan", robot_sensor_actuator_bridge_v2_plan, "real-life", "Robot sensor actuator bridge v2"),
+    ("beach_accessibility_v2_plan", beach_accessibility_v2_plan, "real-life", "Beach accessibility v2"),
+    ("mountain_trail_accessibility_v2_plan", mountain_trail_accessibility_v2_plan, "real-life", "Mountain trail accessibility v2"),
+    ("humanoid_home_assistant_v2_plan", humanoid_home_assistant_v2_plan, "real-life", "Humanoid home assistant v2"),
+    ("humanoid_store_attendant_v2_plan", humanoid_store_attendant_v2_plan, "real-life", "Humanoid store attendant v2"),
+    ("humanoid_hospital_assistant_v2_plan", humanoid_hospital_assistant_v2_plan, "real-life", "Humanoid hospital assistant v2"),
+    ("humanoid_farm_worker_v2_plan", humanoid_farm_worker_v2_plan, "real-life", "Humanoid farm worker v2"),
+    ("humanoid_school_assistant_v2_plan", humanoid_school_assistant_v2_plan, "real-life", "Humanoid school assistant v2"),
+    ("humanoid_supermarket_attendant_v2_plan", humanoid_supermarket_attendant_v2_plan, "real-life", "Humanoid supermarket attendant v2"),
+    ("humanoid_airport_assistant_v2_plan", humanoid_airport_assistant_v2_plan, "real-life", "Humanoid airport assistant v2"),
+    ("humanoid_hotel_concierge_v2_plan", humanoid_hotel_concierge_v2_plan, "real-life", "Humanoid hotel concierge v2"),
+    ("humanoid_warehouse_worker_v2_plan", humanoid_warehouse_worker_v2_plan, "real-life", "Humanoid warehouse worker v2"),
+    ("humanoid_restaurant_waiter_v2_plan", humanoid_restaurant_waiter_v2_plan, "real-life", "Humanoid restaurant waiter v2"),
+    ("humanoid_construction_worker_v2_plan", humanoid_construction_worker_v2_plan, "real-life", "Humanoid construction worker v2"),
+    ("humanoid_cleaning_fleet_v2_plan", humanoid_cleaning_fleet_v2_plan, "real-life", "Humanoid cleaning fleet v2"),
+    ("humanoid_security_patrol_v2_plan", humanoid_security_patrol_v2_plan, "real-life", "Humanoid security patrol v2"),
+    ("humanoid_rescue_support_v2_plan", humanoid_rescue_support_v2_plan, "real-life", "Humanoid rescue support v2"),
+    ("humanoid_pharmacy_assistant_v2_plan", humanoid_pharmacy_assistant_v2_plan, "real-life", "Humanoid pharmacy assistant v2"),
+    ("humanoid_library_assistant_v2_plan", humanoid_library_assistant_v2_plan, "real-life", "Humanoid library assistant v2"),
+    ("humanoid_museum_guide_v2_plan", humanoid_museum_guide_v2_plan, "real-life", "Humanoid museum guide v2"),
+    ("humanoid_stadium_assistant_v2_plan", humanoid_stadium_assistant_v2_plan, "real-life", "Humanoid stadium assistant v2"),
+    ("humanoid_cinema_assistant_v2_plan", humanoid_cinema_assistant_v2_plan, "real-life", "Humanoid cinema assistant v2"),
+    ("humanoid_theater_assistant_v2_plan", humanoid_theater_assistant_v2_plan, "real-life", "Humanoid theater assistant v2"),
+    ("humanoid_gym_coach_v2_plan", humanoid_gym_coach_v2_plan, "real-life", "Humanoid gym coach v2"),
+    ("humanoid_park_guide_v2_plan", humanoid_park_guide_v2_plan, "real-life", "Humanoid park guide v2"),
+    ("humanoid_clinic_assistant_v2_plan", humanoid_clinic_assistant_v2_plan, "real-life", "Humanoid clinic assistant v2"),
+    ("humanoid_dentist_assistant_v2_plan", humanoid_dentist_assistant_v2_plan, "real-life", "Humanoid dentist assistant v2"),
+    ("humanoid_market_assistant_v2_plan", humanoid_market_assistant_v2_plan, "real-life", "Humanoid market assistant v2"),
+    ("humanoid_mall_assistant_v2_plan", humanoid_mall_assistant_v2_plan, "real-life", "Humanoid mall assistant v2"),
+    ("humanoid_bus_stop_assistant_v2_plan", humanoid_bus_stop_assistant_v2_plan, "real-life", "Humanoid bus stop assistant v2"),
+    ("humanoid_subway_assistant_v2_plan", humanoid_subway_assistant_v2_plan, "real-life", "Humanoid subway assistant v2"),
+    ("humanoid_train_station_assistant_v2_plan", humanoid_train_station_assistant_v2_plan, "real-life", "Humanoid train station assistant v2"),
+    ("humanoid_ferry_assistant_v2_plan", humanoid_ferry_assistant_v2_plan, "real-life", "Humanoid ferry assistant v2"),
+    ("humanoid_post_office_assistant_v2_plan", humanoid_post_office_assistant_v2_plan, "real-life", "Humanoid post office assistant v2"),
+    ("humanoid_courthouse_assistant_v2_plan", humanoid_courthouse_assistant_v2_plan, "real-life", "Humanoid courthouse assistant v2"),
+    ("humanoid_elder_companion_v2_plan", humanoid_elder_companion_v2_plan, "real-life", "Humanoid elder companion v2"),
+    ("humanoid_disability_guide_v2_plan", humanoid_disability_guide_v2_plan, "real-life", "Humanoid disability guide v2"),
+    ("humanoid_shelter_assistant_v2_plan", humanoid_shelter_assistant_v2_plan, "real-life", "Humanoid shelter assistant v2"),
+    ("humanoid_nursing_home_assistant_v2_plan", humanoid_nursing_home_assistant_v2_plan, "real-life", "Humanoid nursing home assistant v2"),
+    ("humanoid_community_center_assistant_v2_plan", humanoid_community_center_assistant_v2_plan, "real-life", "Humanoid community center assistant v2"),
+    ("humanoid_fire_station_public_assistant_v2_plan", humanoid_fire_station_public_assistant_v2_plan, "real-life", "Humanoid fire station public assistant v2"),
+    ("humanoid_beach_assistant_v2_plan", humanoid_beach_assistant_v2_plan, "real-life", "Humanoid beach assistant v2"),
+    ("humanoid_mountain_trail_assistant_v2_plan", humanoid_mountain_trail_assistant_v2_plan, "real-life", "Humanoid mountain trail assistant v2"),
+    ("doctor_assistant_v2_plan", doctor_assistant_v2_plan, "real-life", "Doctor assistant v2"),
+    ("surgeon_assistant_v2_plan", surgeon_assistant_v2_plan, "real-life", "Surgeon assistant v2"),
+    ("autonomous_ambulance_v2_plan", autonomous_ambulance_v2_plan, "real-life", "Autonomous ambulance v2"),
+    ("paramedic_assistant_v2_plan", paramedic_assistant_v2_plan, "real-life", "Paramedic assistant v2"),
+    ("pharmacist_assistant_v2_plan", pharmacist_assistant_v2_plan, "real-life", "Pharmacist assistant v2"),
+    ("psychologist_support_v2_plan", psychologist_support_v2_plan, "real-life", "Psychologist support v2"),
+    ("veterinarian_assistant_v2_plan", veterinarian_assistant_v2_plan, "real-life", "Veterinarian assistant v2"),
+    ("teacher_assistant_v2_plan", teacher_assistant_v2_plan, "real-life", "Teacher assistant v2"),
+    ("nurse_assistant_v2_plan", nurse_assistant_v2_plan, "real-life", "Nurse assistant v2"),
+    ("physiotherapist_assistant_v2_plan", physiotherapist_assistant_v2_plan, "real-life", "Physiotherapist assistant v2"),
+    ("engineer_assistant_v2_plan", engineer_assistant_v2_plan, "real-life", "Engineer assistant v2"),
+    ("architect_assistant_v2_plan", architect_assistant_v2_plan, "real-life", "Architect assistant v2"),
+    ("speech_therapist_assistant_v2_plan", speech_therapist_assistant_v2_plan, "real-life", "Speech therapist assistant v2"),
+    ("occupational_therapist_assistant_v2_plan", occupational_therapist_assistant_v2_plan, "real-life", "Occupational therapist assistant v2"),
+    ("lawyer_assistant_v2_plan", lawyer_assistant_v2_plan, "real-life", "Lawyer assistant v2"),
+    ("accountant_assistant_v2_plan", accountant_assistant_v2_plan, "real-life", "Accountant assistant v2"),
+    ("humanoid_daycare_assistant_v2_plan", humanoid_daycare_assistant_v2_plan, "real-life", "Humanoid daycare assistant v2"),
+    ("humanoid_veterinary_assistant_v2_plan", humanoid_veterinary_assistant_v2_plan, "real-life", "Humanoid veterinary assistant v2"),
+    ("judge_assistant_v2_plan", judge_assistant_v2_plan, "real-life", "Judge assistant v2"),
+    ("courtroom_assistant_v2_plan", courtroom_assistant_v2_plan, "real-life", "Courtroom assistant v2"),
+    ("journalist_assistant_v2_plan", journalist_assistant_v2_plan, "real-life", "Journalist assistant v2"),
+    ("researcher_assistant_v2_plan", researcher_assistant_v2_plan, "real-life", "Researcher assistant v2"),
+    ("prosecutor_assistant_v2_plan", prosecutor_assistant_v2_plan, "real-life", "Prosecutor assistant v2"),
+    ("public_defender_assistant_v2_plan", public_defender_assistant_v2_plan, "real-life", "Public defender assistant v2"),
+    ("police_officer_assistant_v2_plan", police_officer_assistant_v2_plan, "real-life", "Police officer assistant v2"),
+    ("firefighter_assistant_v2_plan", firefighter_assistant_v2_plan, "real-life", "Firefighter assistant v2"),
+    ("pilot_assistant_v2_plan", pilot_assistant_v2_plan, "real-life", "Pilot assistant v2"),
+    ("air_traffic_controller_assistant_v2_plan", air_traffic_controller_assistant_v2_plan, "real-life", "Air traffic controller assistant v2"),
+    ("social_worker_assistant_v2_plan", social_worker_assistant_v2_plan, "real-life", "Social worker assistant v2"),
+    ("caregiver_assistant_v2_plan", caregiver_assistant_v2_plan, "real-life", "Caregiver assistant v2"),
+    ("train_driver_assistant_v2_plan", train_driver_assistant_v2_plan, "real-life", "Train driver assistant v2"),
+    ("ship_captain_assistant_v2_plan", ship_captain_assistant_v2_plan, "real-life", "Ship captain assistant v2"),
+    ("astronaut_assistant_v2_plan", astronaut_assistant_v2_plan, "real-life", "Astronaut assistant v2"),
+    ("rocket_mission_assistant_v2_plan", rocket_mission_assistant_v2_plan, "real-life", "Rocket mission assistant v2"),
+    ("farmer_assistant_v2_plan", farmer_assistant_v2_plan, "real-life", "Farmer assistant v2"),
+    ("fisher_assistant_v2_plan", fisher_assistant_v2_plan, "real-life", "Fisher assistant v2"),
+    ("construction_worker_assistant_v2_plan", construction_worker_assistant_v2_plan, "real-life", "Construction worker assistant v2"),
+    ("electrician_assistant_v2_plan", electrician_assistant_v2_plan, "real-life", "Electrician assistant v2"),
+    ("plumber_assistant_v2_plan", plumber_assistant_v2_plan, "real-life", "Plumber assistant v2"),
+    ("mechanic_assistant_v2_plan", mechanic_assistant_v2_plan, "real-life", "Mechanic assistant v2"),
+    ("translator_interpreter_assistant_v2_plan", translator_interpreter_assistant_v2_plan, "real-life", "Translator interpreter assistant v2"),
+    ("sign_language_interpreter_v2_plan", sign_language_interpreter_v2_plan, "real-life", "Sign language interpreter v2"),
+    ("chef_assistant_v2_plan", chef_assistant_v2_plan, "real-life", "Chef assistant v2"),
+    ("waiter_assistant_v2_plan", waiter_assistant_v2_plan, "real-life", "Waiter assistant v2"),
+    ("humanoid_chef_assistant_v2_plan", humanoid_chef_assistant_v2_plan, "real-life", "Humanoid chef assistant v2"),
+    ("humanoid_driver_assistant_v2_plan", humanoid_driver_assistant_v2_plan, "real-life", "Humanoid driver assistant v2"),
+    ("driver_assistant_v2_plan", driver_assistant_v2_plan, "real-life", "Driver assistant v2"),
+    ("delivery_rider_assistant_v2_plan", delivery_rider_assistant_v2_plan, "real-life", "Delivery rider assistant v2"),
+    ("warehouse_worker_assistant_v2_plan", warehouse_worker_assistant_v2_plan, "real-life", "Warehouse worker assistant v2"),
+    ("logistics_manager_assistant_v2_plan", logistics_manager_assistant_v2_plan, "real-life", "Logistics manager assistant v2"),
+    ("artist_assistant_v2_plan", artist_assistant_v2_plan, "real-life", "Artist assistant v2"),
+    ("musician_assistant_v2_plan", musician_assistant_v2_plan, "real-life", "Musician assistant v2"),
+    ("factory_worker_assistant_v2_plan", factory_worker_assistant_v2_plan, "real-life", "Factory worker assistant v2"),
+    ("quality_inspector_assistant_v2_plan", quality_inspector_assistant_v2_plan, "real-life", "Quality inspector assistant v2"),
+    ("miner_assistant_v2_plan", miner_assistant_v2_plan, "real-life", "Miner assistant v2"),
+    ("energy_worker_assistant_v2_plan", energy_worker_assistant_v2_plan, "real-life", "Energy worker assistant v2"),
+    ("scientist_assistant_v2_plan", scientist_assistant_v2_plan, "real-life", "Scientist assistant v2"),
+    ("lab_technician_assistant_v2_plan", lab_technician_assistant_v2_plan, "real-life", "Lab technician assistant v2"),
+    ("programmer_assistant_v2_plan", programmer_assistant_v2_plan, "real-life", "Programmer assistant v2"),
+    ("cybersecurity_defender_v2_plan", cybersecurity_defender_v2_plan, "real-life", "Cybersecurity defender v2"),
+    ("athlete_assistant_v2_plan", athlete_assistant_v2_plan, "real-life", "Athlete assistant v2"),
+    ("coach_assistant_v2_plan", coach_assistant_v2_plan, "real-life", "Coach assistant v2"),
+    ("entrepreneur_assistant_v2_plan", entrepreneur_assistant_v2_plan, "real-life", "Entrepreneur assistant v2"),
+    ("small_business_owner_v2_plan", small_business_owner_v2_plan, "real-life", "Small business owner v2"),
+    ("mayor_city_manager_v2_plan", mayor_city_manager_v2_plan, "real-life", "Mayor city manager v2"),
+    ("civil_servant_assistant_v2_plan", civil_servant_assistant_v2_plan, "real-life", "Civil servant assistant v2"),
+    ("diplomat_assistant_v2_plan", diplomat_assistant_v2_plan, "real-life", "Diplomat assistant v2"),
+    ("translator_diplomatic_v2_plan", translator_diplomatic_v2_plan, "real-life", "Translator diplomatic v2"),
+    ("parent_assistant_v2_plan", parent_assistant_v2_plan, "real-life", "Parent assistant v2"),
+    ("child_safety_assistant_v2_plan", child_safety_assistant_v2_plan, "real-life", "Child safety assistant v2"),
+    ("humanitarian_worker_v2_plan", humanitarian_worker_v2_plan, "real-life", "Humanitarian worker v2"),
+    ("refugee_support_v2_plan", refugee_support_v2_plan, "real-life", "Refugee support v2"),
+    ("humanoid_cleaner_v2_plan", humanoid_cleaner_v2_plan, "real-life", "Humanoid cleaner v2"),
+    ("humanoid_gardener_v2_plan", humanoid_gardener_v2_plan, "real-life", "Humanoid gardener v2"),
+    ("prison_administration_v2_plan", prison_administration_v2_plan, "real-life", "Prison administration v2"),
+    ("correctional_officer_assistant_v2_plan", correctional_officer_assistant_v2_plan, "real-life", "Correctional officer assistant v2"),
+    ("volunteer_coordinator_v2_plan", volunteer_coordinator_v2_plan, "real-life", "Volunteer coordinator v2"),
+    ("community_organizer_v2_plan", community_organizer_v2_plan, "real-life", "Community organizer v2"),
+    ("inmate_rehabilitation_v2_plan", inmate_rehabilitation_v2_plan, "real-life", "Inmate rehabilitation v2"),
+    ("prison_visitor_support_v2_plan", prison_visitor_support_v2_plan, "real-life", "Prison visitor support v2"),
+    ("religious_leader_assistant_v2_plan", religious_leader_assistant_v2_plan, "real-life", "Religious leader assistant v2"),
+    ("interfaith_dialogue_v2_plan", interfaith_dialogue_v2_plan, "real-life", "Interfaith dialogue v2"),
+    ("elderly_person_assistant_v2_plan", elderly_person_assistant_v2_plan, "real-life", "Elderly person assistant v2"),
+    ("family_caregiver_v2_plan", family_caregiver_v2_plan, "real-life", "Family caregiver v2"),
+    ("funeral_director_assistant_v2_plan", funeral_director_assistant_v2_plan, "real-life", "Funeral director assistant v2"),
+    ("grief_support_v2_plan", grief_support_v2_plan, "real-life", "Grief support v2"),
+    ("wedding_planner_assistant_v2_plan", wedding_planner_assistant_v2_plan, "real-life", "Wedding planner assistant v2"),
+    ("event_organizer_v2_plan", event_organizer_v2_plan, "real-life", "Event organizer v2"),
+    ("travel_agent_assistant_v2_plan", travel_agent_assistant_v2_plan, "real-life", "Travel agent assistant v2"),
+    ("tour_guide_assistant_v2_plan", tour_guide_assistant_v2_plan, "real-life", "Tour guide assistant v2"),
+    ("hotel_manager_assistant_v2_plan", hotel_manager_assistant_v2_plan, "real-life", "Hotel manager assistant v2"),
+    ("restaurant_manager_v2_plan", restaurant_manager_v2_plan, "real-life", "Restaurant manager v2"),
+    ("student_assistant_v2_plan", student_assistant_v2_plan, "real-life", "Student assistant v2"),
+    ("university_student_v2_plan", university_student_v2_plan, "real-life", "University student v2"),
+    ("supermarket_manager_v2_plan", supermarket_manager_v2_plan, "real-life", "Supermarket manager v2"),
+    ("pharmacy_manager_v2_plan", pharmacy_manager_v2_plan, "real-life", "Pharmacy manager v2"),
+    ("bank_manager_assistant_v2_plan", bank_manager_assistant_v2_plan, "real-life", "Bank manager assistant v2"),
+    ("insurance_agent_assistant_v2_plan", insurance_agent_assistant_v2_plan, "real-life", "Insurance agent assistant v2"),
+    ("real_estate_agent_v2_plan", real_estate_agent_v2_plan, "real-life", "Real estate agent v2"),
+    ("property_manager_v2_plan", property_manager_v2_plan, "real-life", "Property manager v2"),
+    ("humanoid_nanny_support_v2_plan", humanoid_nanny_support_v2_plan, "real-life", "Humanoid nanny support v2"),
+    ("humanoid_tutor_v2_plan", humanoid_tutor_v2_plan, "real-life", "Humanoid tutor v2"),
+    ("construction_manager_v2_plan", construction_manager_v2_plan, "real-life", "Construction manager v2"),
+    ("safety_inspector_v2_plan", safety_inspector_v2_plan, "real-life", "Safety inspector v2"),
+    ("hr_manager_assistant_v2_plan", hr_manager_assistant_v2_plan, "real-life", "HR manager assistant v2"),
+    ("recruiter_assistant_v2_plan", recruiter_assistant_v2_plan, "real-life", "Recruiter assistant v2"),
+    ("job_seeker_assistant_v2_plan", job_seeker_assistant_v2_plan, "real-life", "Job seeker assistant v2"),
+    ("career_counselor_v2_plan", career_counselor_v2_plan, "real-life", "Career counselor v2"),
+    ("marketing_manager_v2_plan", marketing_manager_v2_plan, "real-life", "Marketing manager v2"),
+    ("sales_manager_v2_plan", sales_manager_v2_plan, "real-life", "Sales manager v2"),
+    ("five_questions_friendly_setup_v2_plan", five_questions_friendly_setup_v2_plan, "real-life", "Five questions friendly setup v2"),
+    ("setup_summary_confirmation_v2_plan", setup_summary_confirmation_v2_plan, "real-life", "Setup summary confirmation v2"),
+    ("customer_service_manager_v2_plan", customer_service_manager_v2_plan, "real-life", "Customer service manager v2"),
+    ("support_agent_assistant_v2_plan", support_agent_assistant_v2_plan, "real-life", "Support agent assistant v2"),
+    ("it_support_manager_v2_plan", it_support_manager_v2_plan, "real-life", "IT support manager v2"),
+    ("helpdesk_assistant_v2_plan", helpdesk_assistant_v2_plan, "real-life", "Helpdesk assistant v2"),
+    ("operations_manager_v2_plan", operations_manager_v2_plan, "real-life", "Operations manager v2"),
+    ("project_manager_assistant_v2_plan", project_manager_assistant_v2_plan, "real-life", "Project manager assistant v2"),
+    ("retirement_planning_assistant_v2_plan", retirement_planning_assistant_v2_plan, "real-life", "Retirement planning assistant v2"),
+    ("pensioner_assistant_v2_plan", pensioner_assistant_v2_plan, "real-life", "Pensioner assistant v2"),
+    ("quality_manager_v2_plan", quality_manager_v2_plan, "real-life", "Quality manager v2"),
+    ("supply_chain_manager_v2_plan", supply_chain_manager_v2_plan, "real-life", "Supply chain manager v2"),
+    ("finance_manager_v2_plan", finance_manager_v2_plan, "real-life", "Finance manager v2"),
+    ("auditor_assistant_v2_plan", auditor_assistant_v2_plan, "real-life", "Auditor assistant v2"),
+    ("humanoid_coach_v2_plan", humanoid_coach_v2_plan, "real-life", "Humanoid coach v2"),
+    ("humanoid_lifeguard_support_v2_plan", humanoid_lifeguard_support_v2_plan, "real-life", "Humanoid lifeguard support v2"),
+    ("ceo_assistant_v2_plan", ceo_assistant_v2_plan, "real-life", "CEO assistant v2"),
+    ("board_assistant_v2_plan", board_assistant_v2_plan, "real-life", "Board assistant v2"),
+    ("founder_assistant_v2_plan", founder_assistant_v2_plan, "real-life", "Founder assistant v2"),
+    ("investor_relations_assistant_v2_plan", investor_relations_assistant_v2_plan, "real-life", "Investor relations assistant v2"),
+    ("nonprofit_manager_v2_plan", nonprofit_manager_v2_plan, "real-life", "Nonprofit manager v2"),
+    ("charity_fundraiser_v2_plan", charity_fundraiser_v2_plan, "real-life", "Charity fundraiser v2"),
+    ("widow_support_v2_plan", widow_support_v2_plan, "real-life", "Widow support v2"),
+    ("orphan_support_v2_plan", orphan_support_v2_plan, "real-life", "Orphan support v2"),
+    ("ngo_field_worker_v2_plan", ngo_field_worker_v2_plan, "real-life", "NGO field worker v2"),
+    ("disaster_relief_coordinator_v2_plan", disaster_relief_coordinator_v2_plan, "real-life", "Disaster relief coordinator v2"),
+    ("food_bank_manager_v2_plan", food_bank_manager_v2_plan, "real-life", "Food bank manager v2"),
+    ("homeless_shelter_manager_v2_plan", homeless_shelter_manager_v2_plan, "real-life", "Homeless shelter manager v2"),
+    ("animal_shelter_manager_v2_plan", animal_shelter_manager_v2_plan, "real-life", "Animal shelter manager v2"),
+    ("wildlife_rescue_support_v2_plan", wildlife_rescue_support_v2_plan, "real-life", "Wildlife rescue support v2"),
+    ("zoo_manager_assistant_v2_plan", zoo_manager_assistant_v2_plan, "real-life", "Zoo manager assistant v2"),
+    ("aquarium_manager_v2_plan", aquarium_manager_v2_plan, "real-life", "Aquarium manager v2"),
+    ("single_parent_support_v2_plan", single_parent_support_v2_plan, "real-life", "Single parent support v2"),
+    ("foster_family_support_v2_plan", foster_family_support_v2_plan, "real-life", "Foster family support v2"),
+    ("adoptive_family_support_v2_plan", adoptive_family_support_v2_plan, "real-life", "Adoptive family support v2"),
+    ("grandparent_caregiver_v2_plan", grandparent_caregiver_v2_plan, "real-life", "Grandparent caregiver v2"),
+    ("teen_support_v2_plan", teen_support_v2_plan, "real-life", "Teen support v2"),
+    ("youth_mentor_v2_plan", youth_mentor_v2_plan, "real-life", "Youth mentor v2"),
+    ("botanical_garden_manager_v2_plan", botanical_garden_manager_v2_plan, "real-life", "Botanical garden manager v2"),
+    ("national_park_ranger_v2_plan", national_park_ranger_v2_plan, "real-life", "National park ranger v2"),
+    ("forest_ranger_v2_plan", forest_ranger_v2_plan, "real-life", "Forest ranger v2"),
+    ("beach_lifeguard_coordinator_v2_plan", beach_lifeguard_coordinator_v2_plan, "real-life", "Beach lifeguard coordinator v2"),
     ("warehouse_inventory_robot_plan", warehouse_inventory_robot_plan, "real-life", "Warehouse robot counting supervised"),
     ("warehouse_inventory_safety_guard", warehouse_inventory_safety_guard, "real-life", "Warehouse safety first"),
     ("hotel_concierge_robot_plan", hotel_concierge_robot_plan, "real-life", "Hotel concierge robot"),

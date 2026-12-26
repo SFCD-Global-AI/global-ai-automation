@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.147.0] - 2026-12-26
+- Consolidates local rounds 3.11.0-3.147.0 into the public line:
+  810 recipes, 372 tests. New coverage includes professions and
+  public services, disability and store attendants as fixed themes,
+  humanoids for many places, judges and courts, prisons with human
+  rights and resocialization, families, youth, nonprofits, disaster
+  relief, food banks, shelters, animal welfare, zoos and aquariums.
+  Planning, drafts, checklists and alerts only, with a named human
+  supervisor; never weapons, war or mass destruction.
+
 ## [3.10.0] - 2026-12-25
 - Warehouse inventory robot + safety guard and hotel concierge
   robot + privacy guard (supervised planning only, named human

@@ -1,4 +1,4 @@
-# Install SFCD GLOBAL AI AUTOMATION
+# Install GLOBAL AI AUTOMATION
 
 One installable program for every device and service.
 The AI does the assigned work; the owner watches and commands.
