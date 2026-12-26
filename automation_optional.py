@@ -28,7 +28,7 @@ class OwnerMemoryStore:
         if consent is not True or not _text(text) or not _text(source):
             return {"ok": False, "escalate": True,
                     "problems": ["consent, text and source required"]}
-        item = {"id": hashlib.sha256(text.encode()).hexdigest()[:12],
+        item = {"id": hashlib.sha256((source+"\0"+text).encode()).hexdigest()[:12],
                 "text": text, "source": source}
         if item not in self.items:
             self.items.append(item)
@@ -75,7 +75,12 @@ def workflow_builder_plan(steps) -> dict:
         if not isinstance(step, dict) or not _text(step.get("name")):
             problems.append("every step needs a name")
             continue
-        names.append(step["name"])
+        name = step["name"].strip() if isinstance(step["name"], str) else ""
+        if not name:
+            problems.append("every step needs a name"); continue
+        names.append(name)
+        if "dangerous" in step and not isinstance(step.get("dangerous"), bool):
+            problems.append(f"dangerous flag for {name} must be boolean")
         if step.get("dangerous") is True and step.get("confirmation") is not True:
             problems.append(f"dangerous step {step['name']} needs confirmation")
     if len(names) != len(set(names)):
@@ -87,7 +92,7 @@ def workflow_builder_plan(steps) -> dict:
 
 def connector_dry_run_plan(connector: str, action: str, allowlist,
                            owner_approved: bool = False) -> dict:
-    allowed = action in (allowlist or [])
+    allowed = isinstance(allowlist, (list,tuple,set)) and action in allowlist
     problems = []
     if not _text(connector) or not _text(action):
         problems.append("connector and action required")
@@ -184,7 +189,9 @@ def local_model_adapter_plan(model_name: str, offline: bool = True,
         problems.append("model name required")
     if consent is not True:
         problems.append("owner consent required")
+    if not isinstance(offline, bool):
+        problems.append("offline must be boolean")
     return {"ok": not problems, "escalate": bool(problems), "problems": problems,
-            "model_name": model_name, "offline": bool(offline),
+            "model_name": model_name, "offline": offline is True,
             "rule": "provider/manufacturer supplies model; core gates consent, limits and audit",
             "never_claim": "capability not tested on the owner device"}

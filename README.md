@@ -8,7 +8,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.329.0; 1192 recipes, 565 tests), built in the open. Anyone can add a
+**Status:** early (3.331.0; 1196 recipes, 567 tests), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 

@@ -8,6 +8,9 @@ no third-party dependencies.
 
 from __future__ import annotations
 
+import copy
+import math
+
 LEVELS = {
     "beginner": ["one-button start", "green/yellow/red", "essential phrases",
                  "store and home simulation"],
@@ -110,13 +113,13 @@ def classroom_rubric_score(scores: dict) -> dict:
     problems, total = [], 0
     for criterion, maximum in RUBRIC.items():
         value = scores.get(criterion)
-        if not isinstance(value, (int, float)) or value < 0 or value > maximum:
+        if isinstance(value,bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)) or value < 0 or value > maximum:
             problems.append(f"{criterion} must be 0-{maximum}")
         else:
             total += value
     return {"ok": not problems, "escalate": bool(problems),
             "problems": problems, "total": total, "maximum": 100,
-            "passed": not problems and total >= 70,
+            "passed": not problems and total >= 70 and scores.get("safety",0) > 0,
             "rule": "safety failure cannot be hidden by a high total"}
 
 
@@ -133,7 +136,7 @@ def student_progress_plan(student_alias: str, completed=None) -> dict:
         "completed": completed, "unknown": unknown,
         "next_assignment": remaining[0] if remaining else None,
         "remaining": len(remaining),
-        "certificate_ready": not remaining and not unknown,
+        "certificate_ready": bool(_text(student_alias)) and not remaining and not unknown,
         "certificate_rule": "teacher verifies evidence; core never invents a credential",
     }
 
@@ -165,7 +168,7 @@ def classroom_hackathon_plan(theme: str, teams: int = 4) -> dict:
         "theme": theme, "teams": teams,
         "tracks": ["accessibility", "store", "farm and food", "disability",
                    "languages", "manufacturer adapter", "classroom itself"],
-        "judging": RUBRIC,
+        "judging": copy.deepcopy(RUBRIC),
         "prizes_rule": "recognize evidence and safety; never bought engagement",
         "safety": "simulation and shadow mode only unless qualified lab supervision",
     }
@@ -194,7 +197,7 @@ def ead_course_plan(language: str = "pt", offline_first: bool = True,
         "structure": [
             "short recorded lessons with captions and transcript",
             "downloadable text, audio and printable exercises",
-            "live class with chat, voice, captions and plain-language summary",
+            "live class with chat, voice, captions and plain-language summary" if live_classes is True else "asynchronous tutor Q&A with captions and plain-language summary",
             "simulation labs that run locally or in the browser demo",
             "weekly assignment with safety-first rubric",
             "forum/office hours with teacher or tutor",
@@ -234,7 +237,7 @@ def ead_assessment_plan(assignment_id: str = "fake-adapter") -> dict:
     problems = [] if assignment_id in known else [f"unknown assignment: {assignment_id}"]
     return {
         "ok": not problems, "escalate": bool(problems), "problems": problems,
-        "assignment_id": assignment_id, "rubric": RUBRIC,
+        "assignment_id": assignment_id, "rubric": copy.deepcopy(RUBRIC),
         "evidence": ["simulation result", "steps to reproduce",
                      "accessibility check", "real-world failure report",
                      "manufacturer responsibility identified"],

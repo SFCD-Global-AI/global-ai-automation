@@ -227,6 +227,10 @@ from automation_toolkit import (
     accessibility_pilot_recruitment_v2_plan,
     discord_community_outreach_v2_plan,
     facebook_group_outreach_v2_plan,
+    telegram_group_discovery_v2_plan,
+    github_release_sync_v2_plan,
+    external_ai_error_review_v2_plan,
+    regression_fix_verification_v2_plan,
     social_group_moderation_followup_v2_plan,
     telegram_community_outreach_v2_plan,
     classroom_pilot_recruitment_v2_plan,
@@ -1002,8 +1006,6 @@ class ChecklistAndBriefingTests(unittest.TestCase):
         self.assertIn("call Ana", text)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 from automation_toolkit import (
@@ -5833,3 +5835,19 @@ class TestFacebookGroupOutreach(unittest.TestCase):
     def test_facebook_group_outreach_v2_plan(self):
         self.assertTrue(facebook_group_outreach_v2_plan("GLOBAL")["ok"])
         self.assertTrue(social_group_moderation_followup_v2_plan("GLOBAL")["ok"])
+
+
+class TestTelegramGroupDiscovery(unittest.TestCase):
+    def test_telegram_group_discovery_v2_plan(self):
+        self.assertTrue(telegram_group_discovery_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(github_release_sync_v2_plan("GLOBAL")["ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TestExternalAiError(unittest.TestCase):
+    def test_external_ai_error_review_v2_plan(self):
+        self.assertTrue(external_ai_error_review_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(regression_fix_verification_v2_plan("GLOBAL")["ok"])

@@ -26,6 +26,7 @@ class ControlPanelState:
     audit: list[dict] = field(default_factory=list)
 
     def set_mode(self, mode: str, actor: str) -> dict:
+        mode = {"pause":"paused","stop":"stopped","resume":"running"}.get(mode, mode)
         if mode not in {"running", "paused", "stopped", "off"}:
             return {"ok": False, "escalate": True, "reason": "unknown mode"}
         if not str(actor or "").strip():
@@ -56,6 +57,8 @@ class LocalStateStore:
 
     def save(self, state: dict) -> dict:
         self.directory.mkdir(parents=True, exist_ok=True)
+        # Normalize through JSON first so numeric keys checksum identically after load.
+        state = json.loads(json.dumps(state, ensure_ascii=False, sort_keys=True))
         payload = json.dumps(state, ensure_ascii=False, sort_keys=True)
         digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
         fd, tmp = tempfile.mkstemp(dir=str(self.directory), suffix=".tmp")

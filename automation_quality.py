@@ -17,9 +17,9 @@ def release_readiness_report(version: str, recipes: int, tests: int,
     problems = []
     if not str(version or "").strip():
         problems.append("version required")
-    if not isinstance(recipes, int) or recipes <= 0:
+    if isinstance(recipes,bool) or not isinstance(recipes, int) or recipes <= 0:
         problems.append("positive recipe count required")
-    if not isinstance(tests, int) or tests <= 0:
+    if isinstance(tests,bool) or not isinstance(tests, int) or tests <= 0:
         problems.append("positive test count required")
     evidence = {
         "ci_green": ci_green is True,

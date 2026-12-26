@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.331.0] - 2026-12-26
+- 1,196 recipes, 567 tests, 53 languages. Fixed 23 concrete issues found in external review: concurrent idempotency, audit/approval isolation, finite-number validation, state checksum normalization, panel buttons, memory identity, connector/workflow/model validation, classroom safety/certificate/EAD, release counts, schedule conflicts, rate-limit rounding, prices, meeting time, Italian weekly reminder and direct test execution.
+
 ## [3.329.0] - 2026-12-26
 - 1,192 recipes, 565 tests, 53 languages. Added owner-income robots, possibilities, completion parts, n8n example, promotion feedback, moderation/directory tracking, institutional email safeguards, community feedback, pilot recruitment, Facebook/Telegram outreach planning and social moderation follow-up. Discord disclosure cancelled by owner; WhatsApp excluded.
 

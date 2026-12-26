@@ -55,7 +55,7 @@ from automation_quality import (
     release_readiness_report,
 )
 
-__version__ = "3.329.0"
+__version__ = "3.331.0"
 
 __all__ = [
     "Task",
@@ -389,7 +389,7 @@ _REMINDER_RE = re.compile(
     r"(?P<unit>min|minutes?|minutos?|minuten|minuti|"
     r"h|hours?|horas?|heures?|stunden|ore|ora|"
     r"d|days?|dias?|días?|jours?|tage?n?|giorni|giorno|"
-    r"weeks?|semanas?|semaines?|wochen|settimane?)$",
+    r"weeks?|semanas?|semaines?|wochen|settimana|settimane)$",
     re.IGNORECASE,
 )
 
@@ -624,8 +624,9 @@ def price_watch(previous_price: float, current_price: float,
 
     No fetching and no buying: just tells whether the target was reached.
     """
-    if previous_price < 0 or current_price < 0:
-        raise ValueError("prices must be >= 0")
+    import math as _math
+    if any(isinstance(v,bool) or not isinstance(v,(int,float)) or not _math.isfinite(float(v)) or v<0 for v in (previous_price,current_price)) or (target_price is not None and (isinstance(target_price,bool) or not isinstance(target_price,(int,float)) or not _math.isfinite(float(target_price)) or target_price<0)):
+        raise ValueError("prices must be finite and >= 0")
     change = current_price - previous_price
     percent = round(100 * change / previous_price, 2) if previous_price else 0.0
     return {
@@ -874,9 +875,9 @@ def meeting_agenda(topic: str, items: list[str], minutes: int = 30) -> dict:
     """Split meeting time across agenda items."""
     if minutes <= 0 or not items:
         raise ValueError("minutes must be > 0 and items non-empty")
-    each = round(minutes / len(items), 1)
+    base = minutes // len(items); extra = minutes % len(items)
     return {"topic": topic, "total_minutes": minutes,
-            "items": [{"item": i, "minutes": each} for i in items]}
+            "items": [{"item": i, "minutes": base + (1 if n < extra else 0)} for n,i in enumerate(items)]}
 
 
 def rename_plan(paths: list[str], prefix: str = "", start: int = 1) -> list[dict]:
@@ -1229,15 +1230,8 @@ def schedule_conflicts(events: list[dict]) -> list[dict]:
     """Find overlapping events. Event: {'name','start':'HH:MM','end':'HH:MM'}"""
     def mins(t):
         h, m = t.split(":"); return int(h) * 60 + int(m)
-    conflicts = []
     ordered = sorted(events, key=lambda e: mins(e["start"]))
-    active = None  # event with the latest end so far
-    for event in ordered:
-        if active is not None and mins(event["start"]) < mins(active["end"]):
-            conflicts.append({"first": active["name"], "second": event["name"]})
-        if active is None or mins(event["end"]) > mins(active["end"]):
-            active = event
-    return conflicts
+    return [{"first": a["name"], "second": b["name"]} for i,a in enumerate(ordered) for b in ordered[i+1:] if mins(b["start"]) < mins(a["end"]) and mins(a["start"]) < mins(b["end"])]
 
 
 def flashcards(text: str, max_cards: int = 10) -> list[dict]:
@@ -3932,14 +3926,24 @@ def perform_action(kind: str, description: str, handler,
                  "amount": amount, "status": status, "reason": reason,
                  "idempotency_key": idempotency_key}
         permissions.audit_log.append(entry)
-        return entry
+        import copy as _copy
+        return _copy.deepcopy(entry)
 
+    import threading as _threading
+    _lock = getattr(permissions, "_idempotency_lock", None)
+    if _lock is None:
+        _lock = _threading.RLock(); permissions._idempotency_lock = _lock
+        permissions._pending_idempotency_keys = set()
     if idempotency_key is not None:
-        for past in permissions.audit_log:
-            if (past.get("idempotency_key") == idempotency_key
-                    and past.get("status") == "executed"):
-                return {**past, "status": "duplicate",
-                        "reason": "already executed; handler not called again"}
+        with _lock:
+            if idempotency_key in permissions._pending_idempotency_keys:
+                return record("duplicate", "already in progress; handler not called again")
+            for past in permissions.audit_log:
+                if (past.get("idempotency_key") == idempotency_key
+                        and past.get("status") == "executed"):
+                    import copy as _copy
+                    return {**_copy.deepcopy(past), "status": "duplicate",
+                            "reason": "already executed; handler not called again"}
     if dry_run:
         return record("dry_run", "simulated; handler not called")
 
@@ -3962,13 +3966,22 @@ def perform_action(kind: str, description: str, handler,
         return record("needs_confirmation",
                       f"amount {amount} above confirmation threshold "
                       f"{permissions.confirm_above}")
+    if idempotency_key is not None:
+        with _lock:
+            if idempotency_key in permissions._pending_idempotency_keys:
+                return record("duplicate", "already in progress; handler not called again")
+            permissions._pending_idempotency_keys.add(idempotency_key)
     try:
         result = handler()
-    except Exception as exc:  # audit the failure, never hide it
+    except Exception as exc:
         return record("failed", f"{type(exc).__name__}: {exc}")
     entry = record("executed")
-    entry["result"] = result
-    return entry
+    # store result in audit entry, return isolated copy
+    permissions.audit_log[-1]["result"] = result
+    if idempotency_key is not None:
+        with _lock: permissions._pending_idempotency_keys.discard(idempotency_key)
+    import copy as _copy
+    out = _copy.deepcopy(permissions.audit_log[-1]); return out
 
 
 
@@ -3991,6 +4004,8 @@ class ApprovalBox:
                                    or not _math.isfinite(float(amount))
                                    or float(amount) < 0):
             raise ValueError("amount must be finite and >= 0")
+        if expires_at is not None and (isinstance(expires_at,bool) or not isinstance(expires_at,(int,float)) or not _math.isfinite(float(expires_at))):
+            raise ValueError("expires_at must be finite")
         self._counter += 1
         request_id = f"req-{self._counter}"
         self._pending[request_id] = {
@@ -4001,7 +4016,8 @@ class ApprovalBox:
     def pending(self, now: float | None = None) -> list[dict]:
         import time as _t
         now = _t.time() if now is None else now
-        return [r for r in self._pending.values()
+        import copy as _copy
+        return [_copy.deepcopy(r) for r in self._pending.values()
                 if r["state"] == "pending"
                 and (r["expires_at"] is None or r["expires_at"] > now)]
 
@@ -4015,7 +4031,8 @@ class ApprovalBox:
         elif req["state"] == "pending":
             # Only a real True approves; "false"/"yes"/1 never do.
             req["state"] = "approved" if approved is True else "rejected"
-        return req
+        import copy as _copy
+        return _copy.deepcopy(req)
 
 
 def audit_hash_chain(entries: list[dict]) -> list[dict]:
@@ -4026,7 +4043,7 @@ def audit_hash_chain(entries: list[dict]) -> list[dict]:
     import hashlib as _h, json as _j
     chained, previous = [], "genesis"
     for entry in entries:
-        safe = {k: v for k, v in entry.items() if k != "hash"}
+        safe = {k: v for k, v in entry.items() if k not in ("hash","prev_hash")}
         digest = _h.sha256(
             (previous + _j.dumps(safe, sort_keys=True, default=str))
             .encode()).hexdigest()
@@ -4109,6 +4126,12 @@ def approval_scope_check(approval: dict, action: dict,
     kind/target, or amount above the approved maximum all reject.
     """
     reasons = []
+    import math as _math
+    def _finite(v): return not isinstance(v,bool) and isinstance(v,(int,float)) and _math.isfinite(float(v))
+    if not _finite(now): reasons.append("now must be finite")
+    if approval.get("expires_at") is not None and not _finite(approval.get("expires_at")): reasons.append("expiry must be finite")
+    if approval.get("max_amount") is not None and not _finite(approval.get("max_amount")): reasons.append("max amount must be finite")
+    if action.get("amount") is not None and not _finite(action.get("amount")): reasons.append("amount must be finite")
     if not approval.get("approved_by"):
         reasons.append("no named approver")
     if approval.get("used"):
@@ -4145,7 +4168,7 @@ def rate_limit_plan(requests: int, per_minute: float,
     if isinstance(burst, bool) or not isinstance(burst, int) or burst < 1:
         raise ValueError("burst must be an int >= 1")
     interval = 60.0 / float(per_minute)
-    offsets = [0.0 if i < burst else round((i - burst + 1) * interval, 3)
+    offsets = [0.0 if i < burst else _math.ceil((i - burst + 1) * interval * 1000) / 1000
                for i in range(requests)]
     return {"offsets_seconds": offsets, "interval_seconds": interval,
             "total_seconds": offsets[-1] if offsets else 0.0,
@@ -18322,6 +18345,48 @@ def social_group_moderation_followup_v2_plan(owner: str) -> dict:
         "Dignity and safety first.")
 
 
+# Qwen Telegram discovery and GitHub sync
+
+def telegram_group_discovery_v2_plan(owner: str) -> dict:
+    """Telegram group discovery v2 assistant."""
+    return _simple_plan(
+        "telegram_group_discovery_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def github_release_sync_v2_plan(owner: str) -> dict:
+    """GitHub release sync v2 assistant."""
+    return _simple_plan(
+        "github_release_sync_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen error review; ChatGPT 23 fixes
+
+def external_ai_error_review_v2_plan(owner: str) -> dict:
+    """External AI error review v2 assistant."""
+    return _simple_plan(
+        "external_ai_error_review_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def regression_fix_verification_v2_plan(owner: str) -> dict:
+    """Regression fix verification v2 assistant."""
+    return _simple_plan(
+        "regression_fix_verification_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -18854,6 +18919,10 @@ for _name, _fn, _cat, _desc in [
     ("accessibility_pilot_recruitment_v2_plan", accessibility_pilot_recruitment_v2_plan, "real-life", "Accessibility pilot recruitment v2"),
     ("discord_community_outreach_v2_plan", discord_community_outreach_v2_plan, "real-life", "Discord community outreach v2"),
     ("facebook_group_outreach_v2_plan", facebook_group_outreach_v2_plan, "real-life", "Facebook group outreach v2"),
+    ("telegram_group_discovery_v2_plan", telegram_group_discovery_v2_plan, "real-life", "Telegram group discovery v2"),
+    ("github_release_sync_v2_plan", github_release_sync_v2_plan, "real-life", "GitHub release sync v2"),
+    ("external_ai_error_review_v2_plan", external_ai_error_review_v2_plan, "real-life", "External AI error review v2"),
+    ("regression_fix_verification_v2_plan", regression_fix_verification_v2_plan, "real-life", "Regression fix verification v2"),
     ("social_group_moderation_followup_v2_plan", social_group_moderation_followup_v2_plan, "real-life", "Social group moderation followup v2"),
     ("telegram_community_outreach_v2_plan", telegram_community_outreach_v2_plan, "real-life", "Telegram community outreach v2"),
     ("classroom_pilot_recruitment_v2_plan", classroom_pilot_recruitment_v2_plan, "real-life", "Classroom pilot recruitment v2"),
