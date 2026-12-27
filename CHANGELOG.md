@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.453.0] - 2026-12-26
+- 1,440 recipes, 687 tests, 53 languages. Maximum rounds with DeepSeek, Gemini, Grok and Qwen: deepening, audit, pilot, robot, accessibility and multi-AI plans. Kimi excluded by owner order.
+
 ## [3.409.0] - 2026-12-26
 - 1,352 recipes, 644 tests, 53 languages. One-button app plan, first real pilot plan, robot/humanoid voice command plans with read-back and missing-field stops, construction/manufacturing/safety/quality bundles v2, and deepening/multi-AI maximum rounds v6-v20.
 

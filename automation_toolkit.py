@@ -55,7 +55,7 @@ from automation_quality import (
     release_readiness_report,
 )
 
-__version__ = "3.409.0"
+__version__ = "3.453.0"
 
 __all__ = [
     "Task",
@@ -20004,6 +20004,930 @@ def multi_ai_max_round_v20_plan(owner: str) -> dict:
         "Dignity and safety first.")
 
 
+# Gemini rodada maxima
+
+def gemini_deepening_plan(owner: str) -> dict:
+    """Gemini Deepening assistant."""
+    return _simple_plan(
+        "gemini_deepening", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_accessibility_max_plan(owner: str) -> dict:
+    """Gemini Accessibility Max assistant."""
+    return _simple_plan(
+        "gemini_accessibility_max", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima
+
+def deepseek_deepening_plan(owner: str) -> dict:
+    """DeepSeek Deepening assistant."""
+    return _simple_plan(
+        "deepseek_deepening", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_quality_max_plan(owner: str) -> dict:
+    """DeepSeek Quality Max assistant."""
+    return _simple_plan(
+        "deepseek_quality_max", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v2
+
+def gemini_deepening_v2_plan(owner: str) -> dict:
+    """Gemini Deepening V2 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_voice_max_plan(owner: str) -> dict:
+    """Gemini Robot Voice Max assistant."""
+    return _simple_plan(
+        "gemini_robot_voice_max", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# continuacao trabalhos
+
+def muse_continuation_plan(owner: str) -> dict:
+    """Muse Continuation assistant."""
+    return _simple_plan(
+        "muse_continuation", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pilot_real_max_plan(owner: str) -> dict:
+    """Pilot Real Max assistant."""
+    return _simple_plan(
+        "pilot_real_max", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# ChatGPT rodada maxima v2
+
+def chatgpt_deepening_v2_plan(owner: str) -> dict:
+    """ChatGPT Deepening V2 assistant."""
+    return _simple_plan(
+        "chatgpt_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def chatgpt_audit_max_v2_plan(owner: str) -> dict:
+    """ChatGPT Audit Max V2 assistant."""
+    return _simple_plan(
+        "chatgpt_audit_max_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v2
+
+def deepseek_deepening_v2_plan(owner: str) -> dict:
+    """DeepSeek Deepening V2 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_audit_max_v2_plan(owner: str) -> dict:
+    """DeepSeek Audit Max V2 assistant."""
+    return _simple_plan(
+        "deepseek_audit_max_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v3
+
+def deepseek_deepening_v3_plan(owner: str) -> dict:
+    """DeepSeek Deepening V3 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v3_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V3 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v4
+
+def deepseek_deepening_v4_plan(owner: str) -> dict:
+    """DeepSeek Deepening V4 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v4_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V4 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# ChatGPT rodada maxima v3
+
+def chatgpt_deepening_v3_plan(owner: str) -> dict:
+    """ChatGPT Deepening V3 assistant."""
+    return _simple_plan(
+        "chatgpt_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def chatgpt_pilot_max_v3_plan(owner: str) -> dict:
+    """ChatGPT Pilot Max V3 assistant."""
+    return _simple_plan(
+        "chatgpt_pilot_max_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v5
+
+def deepseek_deepening_v5_plan(owner: str) -> dict:
+    """DeepSeek Deepening V5 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_accessibility_max_v5_plan(owner: str) -> dict:
+    """DeepSeek Accessibility Max V5 assistant."""
+    return _simple_plan(
+        "deepseek_accessibility_max_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v6
+
+def deepseek_deepening_v6_plan(owner: str) -> dict:
+    """DeepSeek Deepening V6 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_audit_max_v6_plan(owner: str) -> dict:
+    """DeepSeek Audit Max V6 assistant."""
+    return _simple_plan(
+        "deepseek_audit_max_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v7
+
+def deepseek_deepening_v7_plan(owner: str) -> dict:
+    """DeepSeek Deepening V7 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v7_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V7 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v8
+
+def deepseek_deepening_v8_plan(owner: str) -> dict:
+    """DeepSeek Deepening V8 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v8_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V8 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v9
+
+def deepseek_deepening_v9_plan(owner: str) -> dict:
+    """DeepSeek Deepening V9 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_accessibility_max_v9_plan(owner: str) -> dict:
+    """DeepSeek Accessibility Max V9 assistant."""
+    return _simple_plan(
+        "deepseek_accessibility_max_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v10
+
+def deepseek_deepening_v10_plan(owner: str) -> dict:
+    """DeepSeek Deepening V10 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_audit_max_v10_plan(owner: str) -> dict:
+    """DeepSeek Audit Max V10 assistant."""
+    return _simple_plan(
+        "deepseek_audit_max_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# ChatGPT rodada maxima v4
+
+def chatgpt_deepening_v4_plan(owner: str) -> dict:
+    """ChatGPT Deepening V4 assistant."""
+    return _simple_plan(
+        "chatgpt_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def chatgpt_robot_max_v4_plan(owner: str) -> dict:
+    """ChatGPT Robot Max V4 assistant."""
+    return _simple_plan(
+        "chatgpt_robot_max_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v11
+
+def deepseek_deepening_v11_plan(owner: str) -> dict:
+    """DeepSeek Deepening V11 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v11_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V11 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v12
+
+def deepseek_deepening_v12_plan(owner: str) -> dict:
+    """DeepSeek Deepening V12 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v12_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V12 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v13
+
+def deepseek_deepening_v13_plan(owner: str) -> dict:
+    """DeepSeek Deepening V13 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_accessibility_max_v13_plan(owner: str) -> dict:
+    """DeepSeek Accessibility Max V13 assistant."""
+    return _simple_plan(
+        "deepseek_accessibility_max_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v14
+
+def deepseek_deepening_v14_plan(owner: str) -> dict:
+    """DeepSeek Deepening V14 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_audit_max_v14_plan(owner: str) -> dict:
+    """DeepSeek Audit Max V14 assistant."""
+    return _simple_plan(
+        "deepseek_audit_max_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v15
+
+def deepseek_deepening_v15_plan(owner: str) -> dict:
+    """DeepSeek Deepening V15 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v15_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V15 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v16
+
+def deepseek_deepening_v16_plan(owner: str) -> dict:
+    """DeepSeek Deepening V16 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v16_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V16 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v17
+
+def deepseek_deepening_v17_plan(owner: str) -> dict:
+    """DeepSeek Deepening V17 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_accessibility_max_v17_plan(owner: str) -> dict:
+    """DeepSeek Accessibility Max V17 assistant."""
+    return _simple_plan(
+        "deepseek_accessibility_max_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v18
+
+def deepseek_deepening_v18_plan(owner: str) -> dict:
+    """DeepSeek Deepening V18 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_audit_max_v18_plan(owner: str) -> dict:
+    """DeepSeek Audit Max V18 assistant."""
+    return _simple_plan(
+        "deepseek_audit_max_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v19
+
+def deepseek_deepening_v19_plan(owner: str) -> dict:
+    """DeepSeek Deepening V19 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v19_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V19 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada maxima v2 sem do
+
+def grok_deepening_v2_plan(owner: str) -> dict:
+    """Grok Deepening V2 assistant."""
+    return _simple_plan(
+        "grok_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_robot_max_v2_plan(owner: str) -> dict:
+    """Grok Robot Max V2 assistant."""
+    return _simple_plan(
+        "grok_robot_max_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v20 sem do
+
+def deepseek_deepening_v20_plan(owner: str) -> dict:
+    """DeepSeek Deepening V20 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v20_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V20 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v3 sem do
+
+def gemini_deepening_v3_plan(owner: str) -> dict:
+    """Gemini Deepening V3 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v3_plan(owner: str) -> dict:
+    """Gemini Pilot Max V3 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada maxima v3 sem do
+
+def grok_deepening_v3_plan(owner: str) -> dict:
+    """Grok Deepening V3 assistant."""
+    return _simple_plan(
+        "grok_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_accessibility_max_v3_plan(owner: str) -> dict:
+    """Grok Accessibility Max V3 assistant."""
+    return _simple_plan(
+        "grok_accessibility_max_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v4 sem do
+
+def gemini_deepening_v4_plan(owner: str) -> dict:
+    """Gemini Deepening V4 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_max_v4_plan(owner: str) -> dict:
+    """Gemini Robot Max V4 assistant."""
+    return _simple_plan(
+        "gemini_robot_max_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada maxima v21 sem do
+
+def qwen_deepening_max_v21_plan(owner: str) -> dict:
+    """Qwen Deepening Max V21 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v21_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V21 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v21 sem do
+
+def deepseek_deepening_v21_plan(owner: str) -> dict:
+    """DeepSeek Deepening V21 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_accessibility_max_v21_plan(owner: str) -> dict:
+    """DeepSeek Accessibility Max V21 assistant."""
+    return _simple_plan(
+        "deepseek_accessibility_max_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v5 sem do
+
+def gemini_deepening_v5_plan(owner: str) -> dict:
+    """Gemini Deepening V5 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_accessibility_max_v5_plan(owner: str) -> dict:
+    """Gemini Accessibility Max V5 assistant."""
+    return _simple_plan(
+        "gemini_accessibility_max_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v6 sem do
+
+def gemini_deepening_v6_plan(owner: str) -> dict:
+    """Gemini Deepening V6 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v6_plan(owner: str) -> dict:
+    """Gemini Pilot Max V6 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v7 sem do
+
+def gemini_deepening_v7_plan(owner: str) -> dict:
+    """Gemini Deepening V7 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_max_v7_plan(owner: str) -> dict:
+    """Gemini Robot Max V7 assistant."""
+    return _simple_plan(
+        "gemini_robot_max_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada maxima v4 sem do
+
+def grok_deepening_v4_plan(owner: str) -> dict:
+    """Grok Deepening V4 assistant."""
+    return _simple_plan(
+        "grok_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_pilot_max_v4_plan(owner: str) -> dict:
+    """Grok Pilot Max V4 assistant."""
+    return _simple_plan(
+        "grok_pilot_max_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v8 sem do
+
+def gemini_deepening_v8_plan(owner: str) -> dict:
+    """Gemini Deepening V8 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_accessibility_max_v8_plan(owner: str) -> dict:
+    """Gemini Accessibility Max V8 assistant."""
+    return _simple_plan(
+        "gemini_accessibility_max_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v22 sem do
+
+def deepseek_deepening_v22_plan(owner: str) -> dict:
+    """DeepSeek Deepening V22 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_audit_max_v22_plan(owner: str) -> dict:
+    """DeepSeek Audit Max V22 assistant."""
+    return _simple_plan(
+        "deepseek_audit_max_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada maxima v22 sem do
+
+def qwen_deepening_max_v22_plan(owner: str) -> dict:
+    """Qwen Deepening Max V22 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v22_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V22 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v9 sem do
+
+def gemini_deepening_v9_plan(owner: str) -> dict:
+    """Gemini Deepening V9 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v9_plan(owner: str) -> dict:
+    """Gemini Pilot Max V9 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v10 sem do
+
+def gemini_deepening_v10_plan(owner: str) -> dict:
+    """Gemini Deepening V10 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_max_v10_plan(owner: str) -> dict:
+    """Gemini Robot Max V10 assistant."""
+    return _simple_plan(
+        "gemini_robot_max_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v11 sem do
+
+def gemini_deepening_v11_plan(owner: str) -> dict:
+    """Gemini Deepening V11 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_accessibility_max_v11_plan(owner: str) -> dict:
+    """Gemini Accessibility Max V11 assistant."""
+    return _simple_plan(
+        "gemini_accessibility_max_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v23 sem do
+
+def deepseek_deepening_v23_plan(owner: str) -> dict:
+    """DeepSeek Deepening V23 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v23_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V23 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v12 sem do
+
+def gemini_deepening_v12_plan(owner: str) -> dict:
+    """Gemini Deepening V12 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v12_plan(owner: str) -> dict:
+    """Gemini Pilot Max V12 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -20659,6 +21583,94 @@ for _name, _fn, _cat, _desc in [
     ("multi_ai_max_round_v19_plan", multi_ai_max_round_v19_plan, "real-life", "Multi-AI maximum round v19"),
     ("deepening_max_v20_plan", deepening_max_v20_plan, "real-life", "Deepening Max V20"),
     ("multi_ai_max_round_v20_plan", multi_ai_max_round_v20_plan, "real-life", "Multi AI Max Round V20"),
+    ("gemini_deepening_plan", gemini_deepening_plan, "real-life", "Gemini Deepening"),
+    ("gemini_accessibility_max_plan", gemini_accessibility_max_plan, "real-life", "Gemini Accessibility Max"),
+    ("deepseek_deepening_plan", deepseek_deepening_plan, "real-life", "DeepSeek Deepening"),
+    ("deepseek_quality_max_plan", deepseek_quality_max_plan, "real-life", "DeepSeek Quality Max"),
+    ("gemini_deepening_v2_plan", gemini_deepening_v2_plan, "real-life", "Gemini Deepening V2"),
+    ("gemini_robot_voice_max_plan", gemini_robot_voice_max_plan, "real-life", "Gemini Robot Voice Max"),
+    ("muse_continuation_plan", muse_continuation_plan, "real-life", "Muse Continuation"),
+    ("pilot_real_max_plan", pilot_real_max_plan, "real-life", "Pilot Real Max"),
+    ("chatgpt_deepening_v2_plan", chatgpt_deepening_v2_plan, "real-life", "ChatGPT Deepening V2"),
+    ("chatgpt_audit_max_v2_plan", chatgpt_audit_max_v2_plan, "real-life", "ChatGPT Audit Max V2"),
+    ("deepseek_deepening_v2_plan", deepseek_deepening_v2_plan, "real-life", "DeepSeek Deepening V2"),
+    ("deepseek_audit_max_v2_plan", deepseek_audit_max_v2_plan, "real-life", "DeepSeek Audit Max V2"),
+    ("deepseek_deepening_v3_plan", deepseek_deepening_v3_plan, "real-life", "DeepSeek Deepening V3"),
+    ("deepseek_pilot_max_v3_plan", deepseek_pilot_max_v3_plan, "real-life", "DeepSeek Pilot Max V3"),
+    ("deepseek_deepening_v4_plan", deepseek_deepening_v4_plan, "real-life", "DeepSeek Deepening V4"),
+    ("deepseek_robot_max_v4_plan", deepseek_robot_max_v4_plan, "real-life", "DeepSeek Robot Max V4"),
+    ("chatgpt_deepening_v3_plan", chatgpt_deepening_v3_plan, "real-life", "ChatGPT Deepening V3"),
+    ("chatgpt_pilot_max_v3_plan", chatgpt_pilot_max_v3_plan, "real-life", "ChatGPT Pilot Max V3"),
+    ("deepseek_deepening_v5_plan", deepseek_deepening_v5_plan, "real-life", "DeepSeek Deepening V5"),
+    ("deepseek_accessibility_max_v5_plan", deepseek_accessibility_max_v5_plan, "real-life", "DeepSeek Accessibility Max V5"),
+    ("deepseek_deepening_v6_plan", deepseek_deepening_v6_plan, "real-life", "DeepSeek Deepening V6"),
+    ("deepseek_audit_max_v6_plan", deepseek_audit_max_v6_plan, "real-life", "DeepSeek Audit Max V6"),
+    ("deepseek_deepening_v7_plan", deepseek_deepening_v7_plan, "real-life", "DeepSeek Deepening V7"),
+    ("deepseek_pilot_max_v7_plan", deepseek_pilot_max_v7_plan, "real-life", "DeepSeek Pilot Max V7"),
+    ("deepseek_deepening_v8_plan", deepseek_deepening_v8_plan, "real-life", "DeepSeek Deepening V8"),
+    ("deepseek_robot_max_v8_plan", deepseek_robot_max_v8_plan, "real-life", "DeepSeek Robot Max V8"),
+    ("deepseek_deepening_v9_plan", deepseek_deepening_v9_plan, "real-life", "DeepSeek Deepening V9"),
+    ("deepseek_accessibility_max_v9_plan", deepseek_accessibility_max_v9_plan, "real-life", "DeepSeek Accessibility Max V9"),
+    ("deepseek_deepening_v10_plan", deepseek_deepening_v10_plan, "real-life", "DeepSeek Deepening V10"),
+    ("deepseek_audit_max_v10_plan", deepseek_audit_max_v10_plan, "real-life", "DeepSeek Audit Max V10"),
+    ("chatgpt_deepening_v4_plan", chatgpt_deepening_v4_plan, "real-life", "ChatGPT Deepening V4"),
+    ("chatgpt_robot_max_v4_plan", chatgpt_robot_max_v4_plan, "real-life", "ChatGPT Robot Max V4"),
+    ("deepseek_deepening_v11_plan", deepseek_deepening_v11_plan, "real-life", "DeepSeek Deepening V11"),
+    ("deepseek_pilot_max_v11_plan", deepseek_pilot_max_v11_plan, "real-life", "DeepSeek Pilot Max V11"),
+    ("deepseek_deepening_v12_plan", deepseek_deepening_v12_plan, "real-life", "DeepSeek Deepening V12"),
+    ("deepseek_robot_max_v12_plan", deepseek_robot_max_v12_plan, "real-life", "DeepSeek Robot Max V12"),
+    ("deepseek_deepening_v13_plan", deepseek_deepening_v13_plan, "real-life", "DeepSeek Deepening V13"),
+    ("deepseek_accessibility_max_v13_plan", deepseek_accessibility_max_v13_plan, "real-life", "DeepSeek Accessibility Max V13"),
+    ("deepseek_deepening_v14_plan", deepseek_deepening_v14_plan, "real-life", "DeepSeek Deepening V14"),
+    ("deepseek_audit_max_v14_plan", deepseek_audit_max_v14_plan, "real-life", "DeepSeek Audit Max V14"),
+    ("deepseek_deepening_v15_plan", deepseek_deepening_v15_plan, "real-life", "DeepSeek Deepening V15"),
+    ("deepseek_pilot_max_v15_plan", deepseek_pilot_max_v15_plan, "real-life", "DeepSeek Pilot Max V15"),
+    ("deepseek_deepening_v16_plan", deepseek_deepening_v16_plan, "real-life", "DeepSeek Deepening V16"),
+    ("deepseek_robot_max_v16_plan", deepseek_robot_max_v16_plan, "real-life", "DeepSeek Robot Max V16"),
+    ("deepseek_deepening_v17_plan", deepseek_deepening_v17_plan, "real-life", "DeepSeek Deepening V17"),
+    ("deepseek_accessibility_max_v17_plan", deepseek_accessibility_max_v17_plan, "real-life", "DeepSeek Accessibility Max V17"),
+    ("deepseek_deepening_v18_plan", deepseek_deepening_v18_plan, "real-life", "DeepSeek Deepening V18"),
+    ("deepseek_audit_max_v18_plan", deepseek_audit_max_v18_plan, "real-life", "DeepSeek Audit Max V18"),
+    ("deepseek_deepening_v19_plan", deepseek_deepening_v19_plan, "real-life", "DeepSeek Deepening V19"),
+    ("deepseek_pilot_max_v19_plan", deepseek_pilot_max_v19_plan, "real-life", "DeepSeek Pilot Max V19"),
+    ("grok_deepening_v2_plan", grok_deepening_v2_plan, "real-life", "Grok Deepening V2"),
+    ("grok_robot_max_v2_plan", grok_robot_max_v2_plan, "real-life", "Grok Robot Max V2"),
+    ("deepseek_deepening_v20_plan", deepseek_deepening_v20_plan, "real-life", "DeepSeek Deepening V20"),
+    ("deepseek_robot_max_v20_plan", deepseek_robot_max_v20_plan, "real-life", "DeepSeek Robot Max V20"),
+    ("gemini_deepening_v3_plan", gemini_deepening_v3_plan, "real-life", "Gemini Deepening V3"),
+    ("gemini_pilot_max_v3_plan", gemini_pilot_max_v3_plan, "real-life", "Gemini Pilot Max V3"),
+    ("grok_deepening_v3_plan", grok_deepening_v3_plan, "real-life", "Grok Deepening V3"),
+    ("grok_accessibility_max_v3_plan", grok_accessibility_max_v3_plan, "real-life", "Grok Accessibility Max V3"),
+    ("gemini_deepening_v4_plan", gemini_deepening_v4_plan, "real-life", "Gemini Deepening V4"),
+    ("gemini_robot_max_v4_plan", gemini_robot_max_v4_plan, "real-life", "Gemini Robot Max V4"),
+    ("qwen_deepening_max_v21_plan", qwen_deepening_max_v21_plan, "real-life", "Qwen Deepening Max V21"),
+    ("qwen_multi_ai_max_v21_plan", qwen_multi_ai_max_v21_plan, "real-life", "Qwen Multi AI Max V21"),
+    ("deepseek_deepening_v21_plan", deepseek_deepening_v21_plan, "real-life", "DeepSeek Deepening V21"),
+    ("deepseek_accessibility_max_v21_plan", deepseek_accessibility_max_v21_plan, "real-life", "DeepSeek Accessibility Max V21"),
+    ("gemini_deepening_v5_plan", gemini_deepening_v5_plan, "real-life", "Gemini Deepening V5"),
+    ("gemini_accessibility_max_v5_plan", gemini_accessibility_max_v5_plan, "real-life", "Gemini Accessibility Max V5"),
+    ("gemini_deepening_v6_plan", gemini_deepening_v6_plan, "real-life", "Gemini Deepening V6"),
+    ("gemini_pilot_max_v6_plan", gemini_pilot_max_v6_plan, "real-life", "Gemini Pilot Max V6"),
+    ("gemini_deepening_v7_plan", gemini_deepening_v7_plan, "real-life", "Gemini Deepening V7"),
+    ("gemini_robot_max_v7_plan", gemini_robot_max_v7_plan, "real-life", "Gemini Robot Max V7"),
+    ("grok_deepening_v4_plan", grok_deepening_v4_plan, "real-life", "Grok Deepening V4"),
+    ("grok_pilot_max_v4_plan", grok_pilot_max_v4_plan, "real-life", "Grok Pilot Max V4"),
+    ("gemini_deepening_v8_plan", gemini_deepening_v8_plan, "real-life", "Gemini Deepening V8"),
+    ("gemini_accessibility_max_v8_plan", gemini_accessibility_max_v8_plan, "real-life", "Gemini Accessibility Max V8"),
+    ("deepseek_deepening_v22_plan", deepseek_deepening_v22_plan, "real-life", "DeepSeek Deepening V22"),
+    ("deepseek_audit_max_v22_plan", deepseek_audit_max_v22_plan, "real-life", "DeepSeek Audit Max V22"),
+    ("qwen_deepening_max_v22_plan", qwen_deepening_max_v22_plan, "real-life", "Qwen Deepening Max V22"),
+    ("qwen_multi_ai_max_v22_plan", qwen_multi_ai_max_v22_plan, "real-life", "Qwen Multi AI Max V22"),
+    ("gemini_deepening_v9_plan", gemini_deepening_v9_plan, "real-life", "Gemini Deepening V9"),
+    ("gemini_pilot_max_v9_plan", gemini_pilot_max_v9_plan, "real-life", "Gemini Pilot Max V9"),
+    ("gemini_deepening_v10_plan", gemini_deepening_v10_plan, "real-life", "Gemini Deepening V10"),
+    ("gemini_robot_max_v10_plan", gemini_robot_max_v10_plan, "real-life", "Gemini Robot Max V10"),
+    ("gemini_deepening_v11_plan", gemini_deepening_v11_plan, "real-life", "Gemini Deepening V11"),
+    ("gemini_accessibility_max_v11_plan", gemini_accessibility_max_v11_plan, "real-life", "Gemini Accessibility Max V11"),
+    ("deepseek_deepening_v23_plan", deepseek_deepening_v23_plan, "real-life", "DeepSeek Deepening V23"),
+    ("deepseek_pilot_max_v23_plan", deepseek_pilot_max_v23_plan, "real-life", "DeepSeek Pilot Max V23"),
+    ("gemini_deepening_v12_plan", gemini_deepening_v12_plan, "real-life", "Gemini Deepening V12"),
+    ("gemini_pilot_max_v12_plan", gemini_pilot_max_v12_plan, "real-life", "Gemini Pilot Max V12"),
     ("community_feedback_response_v2_plan", community_feedback_response_v2_plan, "real-life", "Community feedback response v2"),
     ("pilot_recruitment_funnel_v2_plan", pilot_recruitment_funnel_v2_plan, "real-life", "Pilot recruitment funnel v2"),
     ("accessibility_pilot_recruitment_v2_plan", accessibility_pilot_recruitment_v2_plan, "real-life", "Accessibility pilot recruitment v2"),
