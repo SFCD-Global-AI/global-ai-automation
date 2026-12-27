@@ -55,7 +55,7 @@ from automation_quality import (
     release_readiness_report,
 )
 
-__version__ = "3.453.0"
+__version__ = "3.491.0"
 
 __all__ = [
     "Task",
@@ -20928,6 +20928,1756 @@ def gemini_pilot_max_v12_plan(owner: str) -> dict:
         "Dignity and safety first.")
 
 
+# Grok rodada maxima v5 sem do
+
+def grok_deepening_v5_plan(owner: str) -> dict:
+    """Grok Deepening V5 assistant."""
+    return _simple_plan(
+        "grok_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_robot_max_v5_plan(owner: str) -> dict:
+    """Grok Robot Max V5 assistant."""
+    return _simple_plan(
+        "grok_robot_max_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v13 sem do
+
+def gemini_deepening_v13_plan(owner: str) -> dict:
+    """Gemini Deepening V13 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_max_v13_plan(owner: str) -> dict:
+    """Gemini Robot Max V13 assistant."""
+    return _simple_plan(
+        "gemini_robot_max_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada maxima v23 sem do
+
+def qwen_deepening_max_v23_plan(owner: str) -> dict:
+    """Qwen Deepening Max V23 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v23_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V23 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada maxima v24 sem do
+
+def deepseek_deepening_v24_plan(owner: str) -> dict:
+    """DeepSeek Deepening V24 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v24_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V24 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v14 sem do
+
+def gemini_deepening_v14_plan(owner: str) -> dict:
+    """Gemini Deepening V14 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_accessibility_max_v14_plan(owner: str) -> dict:
+    """Gemini Accessibility Max V14 assistant."""
+    return _simple_plan(
+        "gemini_accessibility_max_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada maxima v15 sem do
+
+def gemini_deepening_v15_plan(owner: str) -> dict:
+    """Gemini Deepening V15 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v15_plan(owner: str) -> dict:
+    """Gemini Pilot Max V15 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada maxima v6 sem do
+
+def grok_deepening_v6_plan(owner: str) -> dict:
+    """Grok Deepening V6 assistant."""
+    return _simple_plan(
+        "grok_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_accessibility_max_v6_plan(owner: str) -> dict:
+    """Grok Accessibility Max V6 assistant."""
+    return _simple_plan(
+        "grok_accessibility_max_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Muse rodada profunda propria 12h dia
+
+def muse_deep_complex_v1_plan(owner: str) -> dict:
+    """Muse Deep Complex V1 assistant."""
+    return _simple_plan(
+        "muse_deep_complex_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def muse_solo_continuation_v1_plan(owner: str) -> dict:
+    """Muse Solo Continuation V1 assistant."""
+    return _simple_plan(
+        "muse_solo_continuation_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v24 12h dia
+
+def qwen_deepening_max_v24_plan(owner: str) -> dict:
+    """Qwen Deepening Max V24 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v24_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V24 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v7 12h dia
+
+def grok_deepening_v7_plan(owner: str) -> dict:
+    """Grok Deepening V7 assistant."""
+    return _simple_plan(
+        "grok_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_pilot_max_v7_plan(owner: str) -> dict:
+    """Grok Pilot Max V7 assistant."""
+    return _simple_plan(
+        "grok_pilot_max_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v8 bloco 12h
+
+def grok_deepening_v8_plan(owner: str) -> dict:
+    """Grok Deepening V8 assistant."""
+    return _simple_plan(
+        "grok_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_robot_max_v8_plan(owner: str) -> dict:
+    """Grok Robot Max V8 assistant."""
+    return _simple_plan(
+        "grok_robot_max_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+
+# Deep complex rounds (solo continuation): real logic, fail-closed guards.
+# Every function below only plans/checks/alerts. None of them spends,
+# sends, deletes or moves anything; each returns the decision a human
+# or a certified manufacturer layer would still have to approve.
+
+def _deep_owner_ok(owner) -> bool:
+    return bool(str(owner or "").strip())
+
+
+def _deep_finite(value) -> bool:
+    import math as _math
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and _math.isfinite(float(value)))
+
+
+def audit_chain_verify_plan(owner: str, entries=None) -> dict:
+    """Verify a tamper-evident audit chain built by audit_chain_append.
+
+    Recomputes every hash from the exact stored payload. Any broken
+    link, missing field or reordered entry fails closed: the plan is
+    to safe-stop, keep the evidence untouched and call the owner.
+    """
+    import json as _json
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    rows = list(entries or [])
+    previous = "GENESIS"
+    broken_at = None
+    for index, entry in enumerate(rows):
+        if not isinstance(entry, dict) or not {"previous", "event", "hash"} <= set(entry):
+            problems.append(f"entry {index}: missing previous/event/hash")
+            broken_at = index
+            break
+        if entry["previous"] != previous:
+            problems.append(f"entry {index}: previous link does not match")
+            broken_at = index
+            break
+        payload = _json.dumps({"previous": entry["previous"],
+                               "event": entry["event"]},
+                              ensure_ascii=False, sort_keys=True)
+        digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+        if digest != entry["hash"]:
+            problems.append(f"entry {index}: hash mismatch (tampered or corrupted)")
+            broken_at = index
+            break
+        previous = entry["hash"]
+    ok = not problems
+    return {"ok": ok, "plan": "audit_chain_verify", "owner": owner,
+            "entries_checked": len(rows) if ok else (broken_at or 0),
+            "broken_at": broken_at, "problems": problems,
+            "decision": "chain intact; keep appending" if ok else
+                        "safe-stop; preserve evidence; call the owner",
+            "escalate": not ok, "executes": False}
+
+
+def approval_expiry_guard(owner: str, approval=None, now_iso: str = "",
+                          required_scope: str = "") -> dict:
+    """Fail-closed check that an approval is exact, scoped and unexpired.
+
+    Approval must name the exact scope it covers; a broader, expired,
+    malformed or future-dated approval never authorizes anything.
+    """
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    data = approval if isinstance(approval, dict) else {}
+    if not data:
+        problems.append("approval missing")
+    scope = str(data.get("scope") or "")
+    if required_scope and scope != required_scope:
+        problems.append("approval scope does not match the exact action")
+    if data.get("approved") is not True:
+        problems.append("approval is not explicitly approved")
+    try:
+        expires = datetime.fromisoformat(str(data.get("expires_at") or ""))
+        now = datetime.fromisoformat(str(now_iso or ""))
+        if (expires.tzinfo is None) != (now.tzinfo is None):
+            problems.append("expiry and now must both carry a timezone or neither")
+        elif now >= expires:
+            problems.append("approval expired")
+    except ValueError:
+        problems.append("expires_at/now_iso must be ISO-8601 timestamps")
+    ok = not problems
+    return {"ok": ok, "plan": "approval_expiry_guard", "owner": owner,
+            "scope": scope, "problems": problems, "escalate": not ok,
+            "decision": "approval valid for this exact scope only" if ok else
+                        "do not act; ask the owner for a fresh exact approval",
+            "executes": False}
+
+
+def robot_voice_command_guard(owner: str, transcript: str = "",
+                              confidence=None, allowed_zones=None,
+                              confirmed: bool = False) -> dict:
+    """Guard a spoken robot/humanoid order before any movement exists.
+
+    Low confidence, an unknown zone, a dangerous verb or a missing
+    read-back confirmation all stop the plan. Even a clean order is
+    only a draft for the certified manufacturer layer and the
+    responsible human; this function moves nothing.
+    """
+    text = " ".join(str(transcript or "").lower().split())
+    zones = [str(z).lower() for z in (allowed_zones or []) if str(z).strip()]
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not text:
+        problems.append("empty transcript: ask the person to repeat")
+    if not _deep_finite(confidence) or not 0 <= float(confidence) <= 1:
+        problems.append("confidence must be a number between 0 and 1")
+    elif float(confidence) < 0.85:
+        problems.append("confidence below 0.85: repeat and confirm, do not move")
+    dangerous = ("run", "jump", "throw", "hit", "push", "speed", "correr",
+                 "pular", "jogar", "bater", "empurrar")
+    if any(word in text.split() for word in dangerous):
+        problems.append("dangerous verb in order: refuse and call responsible human")
+    movement = ("go", "move", "bring", "take", "ir", "mover", "trazer", "levar")
+    needs_zone = any(word in text.split() for word in movement)
+    zone = next((z for z in zones if z in text), "")
+    if needs_zone and not zone:
+        problems.append("movement order without an allowed zone")
+    read_back = f"I understood: {text}. Confirm?" if text else ""
+    if not confirmed:
+        problems.append("read-back not confirmed by the person yet")
+    ok = not problems
+    return {"ok": ok, "plan": "robot_voice_command_guard", "owner": owner,
+            "transcript": text, "zone": zone, "read_back": read_back,
+            "problems": problems, "escalate": not ok,
+            "decision": "draft ready for certified layer + responsible human" if ok
+                        else "safe-stop; nothing moves",
+            "moves_anything": False, "executes": False}
+
+
+def accessibility_profile_plan(owner: str, needs=None) -> dict:
+    """Turn stated accessibility needs into concrete, checkable settings.
+
+    Needs are taken only from what the person states (never inferred
+    diagnosis). Unknown need keys are reported, not silently dropped.
+    """
+    stated = needs if isinstance(needs, dict) else {}
+    known = {"vision", "hearing", "motor", "cognitive", "language"}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    unknown = sorted(set(stated) - known)
+    if unknown:
+        problems.append(f"unknown need keys: {', '.join(unknown)}")
+    settings = {"text_size_pt": 16, "contrast_ratio_min": 4.5,
+                "captions": False, "voice_input": False, "voice_output": False,
+                "plain_language": False, "sign_language": "ask local preference",
+                "target_size_px": 44, "timeouts": "generous, extendable"}
+    if stated.get("vision"):
+        settings.update(text_size_pt=24, contrast_ratio_min=7.0,
+                        voice_output=True, target_size_px=56)
+    if stated.get("hearing"):
+        settings.update(captions=True, voice_output=False)
+    if stated.get("motor"):
+        settings.update(voice_input=True, target_size_px=64)
+    if stated.get("cognitive"):
+        settings.update(plain_language=True, text_size_pt=max(settings["text_size_pt"], 20))
+    if stated.get("language"):
+        settings.update(plain_language=True)
+    ok = not problems
+    return {"ok": ok, "plan": "accessibility_profile", "owner": owner,
+            "stated_needs": sorted(k for k, v in stated.items() if v),
+            "settings": settings, "problems": problems, "escalate": not ok,
+            "rules": ["consent first; refusal as easy as acceptance",
+                      "never infer diagnosis; person chooses the channel",
+                      "local sign language via qualified people; never invent signs"],
+            "executes": False}
+
+
+def pilot_success_gate(owner: str, metrics=None, thresholds=None) -> dict:
+    """Go/no-go gate for a supervised real pilot, from measured numbers.
+
+    Missing metrics never pass. Any safety incident stops the pilot
+    regardless of averages; success needs every threshold met.
+    """
+    data = metrics if isinstance(metrics, dict) else {}
+    limits = thresholds if isinstance(thresholds, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    required = ("tasks_attempted", "tasks_completed", "safety_incidents",
+                "human_interventions")
+    for key in required:
+        if not _deep_finite(data.get(key)) or float(data[key]) < 0:
+            problems.append(f"metric {key} missing or invalid")
+    rates = {}
+    if not problems:
+        attempted = float(data["tasks_attempted"])
+        if attempted == 0:
+            problems.append("no tasks attempted: pilot proved nothing")
+        else:
+            rates["completion_rate"] = round(float(data["tasks_completed"]) / attempted, 4)
+            rates["intervention_rate"] = round(float(data["human_interventions"]) / attempted, 4)
+        if float(data["safety_incidents"]) > 0:
+            problems.append("safety incident recorded: stop and review before any restart")
+        min_completion = limits.get("min_completion_rate", 0.9)
+        max_intervention = limits.get("max_intervention_rate", 0.2)
+        if rates.get("completion_rate", 0) < float(min_completion):
+            problems.append("completion rate below threshold")
+        if rates.get("intervention_rate", 1) > float(max_intervention):
+            problems.append("human intervention rate above threshold")
+    ok = not problems
+    return {"ok": ok, "plan": "pilot_success_gate", "owner": owner,
+            "rates": rates, "problems": problems, "escalate": not ok,
+            "decision": "pilot may expand one supervised step" if ok else
+                        "do not expand; fix, retest in simulation, pilot again",
+            "executes": False}
+
+
+def one_button_setup_deep_plan(owner: str, answers=None) -> dict:
+    """Five-question one-button setup with every switch off by default.
+
+    Answers: purpose, language, country, autonomy (green/yellow/red
+    ceiling) and responsible human. Spending/sending/deleting/moving
+    switches are never turned on by setup; each is a later, separate
+    owner decision.
+    """
+    data = answers if isinstance(answers, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    for key in ("purpose", "language", "country", "responsible_human"):
+        if not str(data.get(key) or "").strip():
+            problems.append(f"answer required: {key}")
+    autonomy = str(data.get("autonomy") or "green").lower()
+    if autonomy not in ("green", "yellow", "red"):
+        problems.append("autonomy ceiling must be green, yellow or red")
+    ok = not problems
+    return {"ok": ok, "plan": "one_button_setup_deep", "owner": owner,
+            "purpose": data.get("purpose", ""), "language": data.get("language", ""),
+            "country": data.get("country", ""),
+            "responsible_human": data.get("responsible_human", ""),
+            "autonomy_ceiling": autonomy if autonomy in ("green", "yellow", "red") else "green",
+            "switches": {"buy": False, "pay": False, "send": False,
+                         "delete": False, "move": False},
+            "problems": problems, "escalate": not ok,
+            "next": "preview one safe task together before anything runs alone",
+            "executes": False}
+
+
+def spending_limit_guard(owner: str, amount=None, limit=None,
+                         confirm_above=None, switch_on: bool = False) -> dict:
+    """Fail-closed spending check. Approves nothing by itself.
+
+    The owner's separate switch must be on, the amount finite and
+    positive, inside the limit, and confirmed above the threshold.
+    """
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if switch_on is not True:
+        problems.append("spending switch is off (default): owner must enable it separately")
+    for label, value in (("amount", amount), ("limit", limit)):
+        if not _deep_finite(value) or float(value) <= 0:
+            problems.append(f"{label} must be a finite positive number")
+    if not problems and float(amount) > float(limit):
+        problems.append("amount above the owner's limit")
+    needs_confirmation = bool(_deep_finite(confirm_above)
+                              and _deep_finite(amount)
+                              and float(amount) > float(confirm_above))
+    if needs_confirmation:
+        problems.append("amount above confirmation threshold: owner confirms this exact purchase")
+    ok = not problems
+    return {"ok": ok, "plan": "spending_limit_guard", "owner": owner,
+            "amount": amount, "limit": limit,
+            "needs_confirmation": needs_confirmation,
+            "problems": problems, "escalate": not ok,
+            "decision": "inside owner limits; checkout still needs its own approval" if ok
+                        else "do not spend",
+            "spends_anything": False, "executes": False}
+
+
+def recipe_contract_deep_check(owner: str, recipe_name: str = "") -> dict:
+    """Deep contract check for one registered recipe, without running it."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    entry = _RECIPES.get(str(recipe_name or ""))
+    if entry is None:
+        problems.append("unknown recipe")
+        entry = {}
+    else:
+        if entry.get("category") not in RECIPE_CATEGORIES:
+            problems.append("invalid category")
+        if not str(entry.get("description") or "").strip():
+            problems.append("empty description")
+        if not callable(entry.get("fn")):
+            problems.append("recipe is not callable")
+    ok = not problems
+    return {"ok": ok, "plan": "recipe_contract_deep_check", "owner": owner,
+            "recipe": recipe_name, "category": entry.get("category", ""),
+            "description": entry.get("description", ""),
+            "problems": problems, "escalate": not ok, "executed": False,
+            "executes": False}
+
+
+def offline_sync_conflict_plan(owner: str, local=None, remote=None) -> dict:
+    """Plan an offline sync without ever silently overwriting anything.
+
+    Compares version numbers per key. Equal versions with different
+    content, and keys changed on both sides, become conflicts for the
+    person to resolve; newer-only keys are listed as safe to copy.
+    """
+    left = local if isinstance(local, dict) else {}
+    right = remote if isinstance(remote, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    conflicts, copy_to_remote, copy_to_local, identical = [], [], [], []
+    for key in sorted(set(left) | set(right)):
+        a, b = left.get(key), right.get(key)
+        if a == b:
+            identical.append(key)
+        elif a is None:
+            copy_to_local.append(key)
+        elif b is None:
+            copy_to_remote.append(key)
+        elif isinstance(a, dict) and isinstance(b, dict) \
+                and _deep_finite(a.get("version")) and _deep_finite(b.get("version")) \
+                and a["version"] != b["version"]:
+            (copy_to_remote if a["version"] > b["version"] else copy_to_local).append(key)
+        else:
+            conflicts.append(key)
+    ok = not problems and not conflicts
+    return {"ok": ok, "plan": "offline_sync_conflict", "owner": owner,
+            "conflicts": conflicts, "copy_to_remote": copy_to_remote,
+            "copy_to_local": copy_to_local, "identical": identical,
+            "problems": problems, "escalate": bool(conflicts or problems),
+            "decision": "safe copies listed; conflicts wait for the person" if conflicts
+                        else "no conflicts; copies still previewed before applying",
+            "overwrites_anything": False, "executes": False}
+
+
+def emergency_safe_stop_plan(owner: str, device_kind: str = "",
+                             signals=None) -> dict:
+    """Map emergency signals to a safe-stop plan for any device kind.
+
+    Critical signals stop first and explain later. Unknown device
+    kinds still get the generic stop/alert/responsible-human plan;
+    this function commands no real device.
+    """
+    seen = [str(s).lower() for s in (signals or []) if str(s).strip()]
+    critical = {"fire", "smoke", "fall", "collision", "person_trapped",
+                "medical_alarm", "gas_leak", "flood"}
+    warning = {"low_battery", "sensor_offline", "unusual_noise",
+               "temperature_high", "door_open"}
+    hits_critical = sorted(set(seen) & critical)
+    hits_warning = sorted(set(seen) & warning)
+    unknown = sorted(set(seen) - critical - warning)
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if unknown:
+        problems.append(f"unknown signals treated as warning: {', '.join(unknown)}")
+    level = "red" if hits_critical else ("yellow" if (hits_warning or unknown) else "green")
+    steps = {"red": ["safe-stop now", "alert responsible human and emergency service",
+                     "keep people away; do not restart without qualified review"],
+             "yellow": ["pause and verify", "alert responsible human",
+                        "resume only after the cause is understood"],
+             "green": ["no emergency signal; keep monitoring"]}[level]
+    return {"ok": level == "green" and not problems,
+            "plan": "emergency_safe_stop", "owner": owner,
+            "device_kind": device_kind or "generic", "level": level,
+            "critical": hits_critical, "warning": hits_warning,
+            "unknown": unknown, "steps": steps, "problems": problems,
+            "escalate": level != "green",
+            "commands_real_device": False, "executes": False}
+
+
+def language_fallback_plan(owner: str, language: str = "",
+                           available=None) -> dict:
+    """Honest language fallback: never claim a translation that is absent.
+
+    Returns the exact chain that would be used and whether native
+    review is still required before calling the language supported.
+    """
+    wanted = str(language or "").strip().lower()
+    have = [str(x).strip().lower() for x in (available or []) if str(x).strip()]
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not wanted:
+        problems.append("language required")
+    base = wanted.split("-")[0] if wanted else ""
+    chain = []
+    for candidate in (wanted, base, "en"):
+        if candidate and candidate in have and candidate not in chain:
+            chain.append(candidate)
+    exact = bool(wanted and wanted in have)
+    if wanted and not chain:
+        problems.append("no usable language pack available")
+    ok = not problems
+    return {"ok": ok, "plan": "language_fallback", "owner": owner,
+            "wanted": wanted, "fallback_chain": chain,
+            "exact_match": exact,
+            "native_review_required": not exact,
+            "claim": "supported in the exact language" if exact else
+                     "fallback only; do not claim full support yet",
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def data_minimization_check(owner: str, fields=None) -> dict:
+    """Flag fields that should not be collected or must stay local.
+
+    Sensitive identifiers, health, precise location and credentials
+    are never needed by a plan; each flagged field needs removal or a
+    written, consented reason kept by the owner.
+    """
+    names = [str(f).strip().lower() for f in (fields or []) if str(f).strip()]
+    sensitive = {"password", "token", "secret", "cpf", "ssn", "passport",
+                 "health_record", "diagnosis", "precise_location",
+                 "biometric", "bank_account", "card_number"}
+    flagged = sorted(set(names) & sensitive)
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if flagged:
+        problems.append("sensitive fields present: remove or justify with consent")
+    ok = not problems
+    return {"ok": ok, "plan": "data_minimization_check", "owner": owner,
+            "fields": names, "flagged": flagged,
+            "kept": [f for f in names if f not in sensitive],
+            "problems": problems, "escalate": not ok,
+            "rules": ["collect the minimum", "keep local when possible",
+                      "never share without consent", "delete on request"],
+            "executes": False}
+
+
+
+# Deep complex rounds, part 2: concrete calculations, still plan-only.
+
+def contrast_ratio_check(owner: str, foreground: str = "",
+                         background: str = "") -> dict:
+    """WCAG contrast ratio between two #RRGGBB colors, computed exactly."""
+    def luminance(color):
+        text = str(color or "").strip().lstrip("#")
+        if len(text) != 6:
+            return None
+        try:
+            channels = [int(text[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        except ValueError:
+            return None
+        linear = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+                  for c in channels]
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    fg, bg = luminance(foreground), luminance(background)
+    if fg is None or bg is None:
+        problems.append("colors must be #RRGGBB")
+    ratio = None
+    if fg is not None and bg is not None:
+        lighter, darker = max(fg, bg), min(fg, bg)
+        ratio = round((lighter + 0.05) / (darker + 0.05), 2)
+    ok = not problems and ratio is not None and ratio >= 4.5
+    if ratio is not None and ratio < 4.5:
+        problems.append("contrast below WCAG AA 4.5 for normal text")
+    return {"ok": ok, "plan": "contrast_ratio_check", "owner": owner,
+            "ratio": ratio, "passes_aa": bool(ratio and ratio >= 4.5),
+            "passes_aaa": bool(ratio and ratio >= 7.0),
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def rate_limit_window_plan(owner: str, requests=None, limit=None,
+                           window_seconds=None) -> dict:
+    """Polite rate-limit plan: how long to wait before the next request."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    for label, value in (("requests", requests), ("limit", limit),
+                         ("window_seconds", window_seconds)):
+        if not _deep_finite(value) or float(value) < 0:
+            problems.append(f"{label} must be a finite non-negative number")
+    wait = 0.0
+    if not problems:
+        if float(limit) == 0 or float(window_seconds) == 0:
+            problems.append("limit and window_seconds must be positive")
+        elif float(requests) >= float(limit):
+            wait = round(float(window_seconds) / float(limit)
+                         * (float(requests) - float(limit) + 1), 3)
+    ok = not problems
+    return {"ok": ok, "plan": "rate_limit_window", "owner": owner,
+            "wait_seconds": wait, "may_request_now": ok and wait == 0,
+            "problems": problems, "escalate": not ok,
+            "rules": ["respect the service limit and Retry-After",
+                      "never rotate identities to evade limits"],
+            "executes": False}
+
+
+def backup_restore_verify_plan(owner: str, manifest=None,
+                               actual=None) -> dict:
+    """Verify a backup manifest against actual file checksums, read-only."""
+    expected = manifest if isinstance(manifest, dict) else {}
+    found = actual if isinstance(actual, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not expected:
+        problems.append("empty manifest proves nothing")
+    missing = sorted(set(expected) - set(found))
+    extra = sorted(set(found) - set(expected))
+    mismatched = sorted(k for k in set(expected) & set(found)
+                        if str(expected[k]) != str(found[k]))
+    if missing:
+        problems.append(f"missing files: {', '.join(missing)}")
+    if mismatched:
+        problems.append(f"checksum mismatch: {', '.join(mismatched)}")
+    ok = not problems
+    return {"ok": ok, "plan": "backup_restore_verify", "owner": owner,
+            "missing": missing, "extra": extra, "mismatched": mismatched,
+            "verified": sorted(set(expected) & set(found)) - set(mismatched)
+            if False else [k for k in sorted(set(expected) & set(found))
+                           if k not in mismatched],
+            "problems": problems, "escalate": not ok,
+            "decision": "backup verified; restore still previewed first" if ok
+                        else "do not restore over good data; investigate",
+            "restores_anything": False, "executes": False}
+
+
+def schedule_conflict_deep_check(owner: str, events=None) -> dict:
+    """Find overlapping events from ISO start/end pairs, exactly."""
+    rows = events if isinstance(events, list) else []
+    problems, parsed = [], []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    for index, event in enumerate(rows):
+        if not isinstance(event, dict):
+            problems.append(f"event {index}: must be a dict")
+            continue
+        try:
+            start = datetime.fromisoformat(str(event.get("start") or ""))
+            end = datetime.fromisoformat(str(event.get("end") or ""))
+        except ValueError:
+            problems.append(f"event {index}: start/end must be ISO-8601")
+            continue
+        if end <= start:
+            problems.append(f"event {index}: end must be after start")
+            continue
+        parsed.append((start, end, str(event.get("title") or index)))
+    conflicts = []
+    for i in range(len(parsed)):
+        for j in range(i + 1, len(parsed)):
+            a, b = parsed[i], parsed[j]
+            try:
+                overlap = a[0] < b[1] and b[0] < a[1]
+            except TypeError:
+                problems.append("mixing timezone-aware and naive times")
+                overlap = False
+            if overlap:
+                conflicts.append([a[2], b[2]])
+    ok = not problems and not conflicts
+    return {"ok": ok, "plan": "schedule_conflict_deep_check", "owner": owner,
+            "events_checked": len(parsed), "conflicts": conflicts,
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def budget_category_guard(owner: str, income=None, categories=None) -> dict:
+    """Budget guard: categories must fit income, with an emergency margin."""
+    data = categories if isinstance(categories, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not _deep_finite(income) or float(income) <= 0:
+        problems.append("income must be a finite positive number")
+    total = 0.0
+    for name, value in data.items():
+        if not _deep_finite(value) or float(value) < 0:
+            problems.append(f"category {name}: invalid amount")
+        else:
+            total += float(value)
+    remaining = round(float(income) - total, 2) if _deep_finite(income) else None
+    if remaining is not None and remaining < 0:
+        problems.append("categories exceed income")
+    margin_rate = round(remaining / float(income), 4) \
+        if remaining is not None and _deep_finite(income) and float(income) else None
+    ok = not problems
+    return {"ok": ok, "plan": "budget_category_guard", "owner": owner,
+            "total_planned": round(total, 2), "remaining": remaining,
+            "margin_rate": margin_rate,
+            "healthy_margin": bool(margin_rate is not None and margin_rate >= 0.1),
+            "problems": problems, "escalate": not ok,
+            "note": "education and planning only; no personalized investment advice",
+            "executes": False}
+
+
+def inventory_reorder_deep_plan(owner: str, stock=None, daily_use=None,
+                                lead_days=None, safety_days=None) -> dict:
+    """Reorder point from real usage: lead-time demand plus safety stock."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    for label, value in (("stock", stock), ("daily_use", daily_use),
+                         ("lead_days", lead_days)):
+        if not _deep_finite(value) or float(value) < 0:
+            problems.append(f"{label} must be a finite non-negative number")
+    safety = float(safety_days) if _deep_finite(safety_days) else 2.0
+    reorder_point = days_left = None
+    if not problems:
+        reorder_point = round(float(daily_use) * (float(lead_days) + safety), 2)
+        days_left = round(float(stock) / float(daily_use), 2) if float(daily_use) else None
+    needs_reorder = bool(reorder_point is not None and float(stock) <= reorder_point)
+    ok = not problems
+    return {"ok": ok, "plan": "inventory_reorder_deep", "owner": owner,
+            "reorder_point": reorder_point, "days_of_stock_left": days_left,
+            "needs_reorder": needs_reorder, "problems": problems,
+            "escalate": not ok,
+            "decision": "draft the order for owner approval" if needs_reorder
+                        else "stock covers lead time plus safety",
+            "buys_anything": False, "executes": False}
+
+
+def delivery_route_time_plan(owner: str, stops=None,
+                             average_speed_kmh=None) -> dict:
+    """Estimate route time from stop distances; orders nothing, drives nothing."""
+    rows = stops if isinstance(stops, list) else []
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not _deep_finite(average_speed_kmh) or float(average_speed_kmh) <= 0:
+        problems.append("average_speed_kmh must be finite and positive")
+    total_km, service_minutes = 0.0, 0.0
+    for index, stop in enumerate(rows):
+        if not isinstance(stop, dict) or not _deep_finite(stop.get("distance_km")) \
+                or float(stop["distance_km"]) < 0:
+            problems.append(f"stop {index}: distance_km required")
+            continue
+        total_km += float(stop["distance_km"])
+        if _deep_finite(stop.get("service_minutes")):
+            service_minutes += float(stop["service_minutes"])
+    travel_minutes = round(total_km / float(average_speed_kmh) * 60, 1) \
+        if _deep_finite(average_speed_kmh) and float(average_speed_kmh) else None
+    ok = not problems
+    return {"ok": ok, "plan": "delivery_route_time", "owner": owner,
+            "stops": len(rows), "total_km": round(total_km, 2),
+            "travel_minutes": travel_minutes,
+            "service_minutes": service_minutes,
+            "total_minutes": round(travel_minutes + service_minutes, 1)
+            if travel_minutes is not None else None,
+            "problems": problems, "escalate": not ok,
+            "rules": ["licensed driver decides; rest and traffic rules first",
+                      "never pressure speed over safety"],
+            "executes": False}
+
+
+def study_spaced_review_deep_plan(owner: str, topics=None,
+                                  recall_scores=None) -> dict:
+    """Spaced-review intervals from recall scores: weak topics return sooner."""
+    names = [str(t) for t in (topics or []) if str(t).strip()]
+    scores = recall_scores if isinstance(recall_scores, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not names:
+        problems.append("at least one topic required")
+    schedule = []
+    for topic in names:
+        score = scores.get(topic)
+        if not _deep_finite(score) or not 0 <= float(score) <= 1:
+            problems.append(f"topic {topic}: recall score 0..1 required")
+            continue
+        days = 1 if float(score) < 0.5 else (3 if float(score) < 0.8 else 7)
+        schedule.append({"topic": topic, "review_in_days": days,
+                         "recall": float(score)})
+    schedule.sort(key=lambda row: (row["review_in_days"], row["topic"]))
+    ok = not problems
+    return {"ok": ok, "plan": "study_spaced_review_deep", "owner": owner,
+            "schedule": schedule, "problems": problems, "escalate": not ok,
+            "executes": False}
+
+
+def text_readability_plan(owner: str, text: str = "") -> dict:
+    """Plain-language check: sentence length and long-word share."""
+    body = str(text or "").strip()
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not body:
+        problems.append("text required")
+    sentences = [s for s in re.split(r"[.!?]+", body) if s.strip()]
+    words = re.findall(r"[^\W\d_]+", body, flags=re.UNICODE)
+    avg_sentence = round(len(words) / len(sentences), 2) if sentences else None
+    long_words = [w for w in words if len(w) > 12]
+    long_share = round(len(long_words) / len(words), 4) if words else None
+    plain = bool(avg_sentence is not None and avg_sentence <= 20
+                 and long_share is not None and long_share <= 0.1)
+    if body and not plain:
+        problems.append("text is hard to read: shorten sentences, simplify words")
+    ok = not problems
+    return {"ok": ok, "plan": "text_readability", "owner": owner,
+            "words": len(words), "sentences": len(sentences),
+            "avg_words_per_sentence": avg_sentence,
+            "long_word_share": long_share, "plain_language": plain,
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def energy_usage_deep_plan(owner: str, devices=None,
+                           price_per_kwh=None) -> dict:
+    """Estimate energy use and cost from watts and hours, exactly."""
+    rows = devices if isinstance(devices, list) else []
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not _deep_finite(price_per_kwh) or float(price_per_kwh) < 0:
+        problems.append("price_per_kwh must be finite and non-negative")
+    total_kwh, detail = 0.0, []
+    for index, device in enumerate(rows):
+        if not isinstance(device, dict) or not _deep_finite(device.get("watts")) \
+                or not _deep_finite(device.get("hours_per_day")):
+            problems.append(f"device {index}: watts and hours_per_day required")
+            continue
+        kwh = float(device["watts"]) * float(device["hours_per_day"]) * 30 / 1000
+        total_kwh += kwh
+        detail.append({"name": str(device.get("name") or index),
+                       "kwh_per_month": round(kwh, 3)})
+    ok = not problems
+    return {"ok": ok, "plan": "energy_usage_deep", "owner": owner,
+            "devices": detail, "total_kwh_per_month": round(total_kwh, 3),
+            "estimated_cost": round(total_kwh * float(price_per_kwh), 2)
+            if _deep_finite(price_per_kwh) else None,
+            "problems": problems, "escalate": not ok,
+            "note": "estimate only; the meter and the bill decide",
+            "executes": False}
+
+
+def queue_wait_estimate_plan(owner: str, people_ahead=None,
+                             minutes_per_person=None,
+                             service_points=None) -> dict:
+    """Honest queue wait estimate with parallel service points."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    for label, value in (("people_ahead", people_ahead),
+                         ("minutes_per_person", minutes_per_person),
+                         ("service_points", service_points)):
+        if not _deep_finite(value) or float(value) < 0:
+            problems.append(f"{label} must be a finite non-negative number")
+    wait = None
+    if not problems:
+        if float(service_points) == 0:
+            problems.append("at least one service point required")
+        else:
+            import math as _math
+            rounds = _math.ceil(float(people_ahead) / float(service_points))
+            wait = round(rounds * float(minutes_per_person), 1)
+    ok = not problems
+    return {"ok": ok, "plan": "queue_wait_estimate", "owner": owner,
+            "estimated_wait_minutes": wait, "problems": problems,
+            "escalate": not ok,
+            "rules": ["priority attendance where the law requires it",
+                      "tell people the honest estimate, update it"],
+            "executes": False}
+
+
+def form_validation_deep_check(owner: str, values=None,
+                               required_fields=None) -> dict:
+    """Validate form values before anything is sent anywhere.
+
+    Checks required fields, e-mail shape and length limits only.
+    Sending remains a separate, approved action.
+    """
+    data = values if isinstance(values, dict) else {}
+    required = [str(f) for f in (required_fields or []) if str(f).strip()]
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    for field_name in required:
+        if not str(data.get(field_name) or "").strip():
+            problems.append(f"required field empty: {field_name}")
+    email = str(data.get("email") or "")
+    if email and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        problems.append("email shape invalid")
+    for field_name, value in data.items():
+        if isinstance(value, str) and len(value) > 5000:
+            problems.append(f"field {field_name}: over 5000 characters")
+    ok = not problems
+    return {"ok": ok, "plan": "form_validation_deep_check", "owner": owner,
+            "fields_checked": sorted(data), "problems": problems,
+            "escalate": not ok, "sends_anything": False, "executes": False}
+
+
+# Qwen rodada profunda v25 24h dia 2 semanas
+
+def qwen_deepening_max_v25_plan(owner: str) -> dict:
+    """Qwen Deepening Max V25 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v25_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V25 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v9 24h dia 2 semanas
+
+def grok_deepening_v9_plan(owner: str) -> dict:
+    """Grok Deepening V9 assistant."""
+    return _simple_plan(
+        "grok_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_accessibility_max_v9_plan(owner: str) -> dict:
+    """Grok Accessibility Max V9 assistant."""
+    return _simple_plan(
+        "grok_accessibility_max_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+
+# Deep complex rounds, part 3: concrete sector cases, plan/check only.
+# Critical sectors stay plans, checklists and alerts with a qualified
+# professional responsible; no patient data, no machine command.
+
+def hospital_shift_coverage_check(owner: str, required=None,
+                                  scheduled=None) -> dict:
+    """Shift coverage gaps by role. Counts only; never patient data."""
+    need = required if isinstance(required, dict) else {}
+    have = scheduled if isinstance(scheduled, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    gaps = {}
+    for role, count in need.items():
+        if not _deep_finite(count) or not _deep_finite(have.get(role, 0)):
+            problems.append(f"role {role}: counts must be numbers")
+            continue
+        gap = int(count) - int(have.get(role, 0))
+        if gap > 0:
+            gaps[str(role)] = gap
+    if gaps:
+        problems.append("uncovered roles: qualified manager must resolve")
+    ok = not problems
+    return {"ok": ok, "plan": "hospital_shift_coverage_check", "owner": owner,
+            "gaps": gaps, "problems": problems, "escalate": not ok,
+            "rules": ["no patient data in this plan",
+                      "qualified professional decides every clinical step"],
+            "executes": False}
+
+
+def supermarket_expiry_deep_check(owner: str, products=None,
+                                  today_iso: str = "") -> dict:
+    """Expiry triage by real dates: expired, today, soon, fine."""
+    rows = products if isinstance(products, list) else []
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    try:
+        today = datetime.fromisoformat(str(today_iso)).date()
+    except ValueError:
+        today = None
+        problems.append("today_iso must be an ISO date")
+    buckets = {"expired": [], "expires_today": [], "within_3_days": [], "fine": []}
+    if today:
+        for index, product in enumerate(rows):
+            if not isinstance(product, dict):
+                problems.append(f"product {index}: must be a dict")
+                continue
+            try:
+                expiry = datetime.fromisoformat(str(product.get("expiry") or "")).date()
+            except ValueError:
+                problems.append(f"product {index}: expiry must be an ISO date")
+                continue
+            days = (expiry - today).days
+            name = str(product.get("name") or index)
+            key = ("expired" if days < 0 else "expires_today" if days == 0
+                   else "within_3_days" if days <= 3 else "fine")
+            buckets[key].append(name)
+    if buckets["expired"]:
+        problems.append("expired products must leave the shelf per local rules")
+    ok = not problems
+    return {"ok": ok, "plan": "supermarket_expiry_deep_check", "owner": owner,
+            "buckets": buckets, "problems": problems, "escalate": not ok,
+            "executes": False}
+
+
+def classroom_attendance_deep_plan(owner: str, enrolled=None,
+                                   present=None) -> dict:
+    """Attendance rate and absence follow-up list, teacher in charge."""
+    roster = [str(x) for x in (enrolled or []) if str(x).strip()]
+    here = [str(x) for x in (present or []) if str(x).strip()]
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not roster:
+        problems.append("enrolled list required")
+    unknown = sorted(set(here) - set(roster))
+    if unknown:
+        problems.append(f"present but not enrolled: {', '.join(unknown)}")
+    absent = [name for name in roster if name not in set(here)]
+    rate = round((len(roster) - len(absent)) / len(roster), 4) if roster else None
+    ok = not problems
+    return {"ok": ok, "plan": "classroom_attendance_deep", "owner": owner,
+            "attendance_rate": rate, "absent": absent,
+            "follow_up": "teacher contacts guardians through official channels"
+            if absent else "full attendance",
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def farm_irrigation_water_plan(owner: str, area_m2=None,
+                               liters_per_m2=None, rain_mm=None) -> dict:
+    """Irrigation water estimate minus expected rain, farmer decides."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    for label, value in (("area_m2", area_m2), ("liters_per_m2", liters_per_m2)):
+        if not _deep_finite(value) or float(value) <= 0:
+            problems.append(f"{label} must be finite and positive")
+    rain = float(rain_mm) if _deep_finite(rain_mm) else 0.0
+    needed = rain_liters = net = None
+    if not problems:
+        needed = round(float(area_m2) * float(liters_per_m2), 1)
+        rain_liters = round(float(area_m2) * rain, 1)
+        net = round(max(0.0, needed - rain_liters), 1)
+    ok = not problems
+    return {"ok": ok, "plan": "farm_irrigation_water", "owner": owner,
+            "needed_liters": needed, "rain_liters": rain_liters,
+            "net_liters": net, "problems": problems, "escalate": not ok,
+            "rules": ["check soil moisture before watering",
+                      "follow local water rules and drought restrictions"],
+            "executes": False}
+
+
+def small_business_cash_closing_check(owner: str, opening=None,
+                                      sales=None, expenses=None,
+                                      counted=None) -> dict:
+    """Cash closing reconciliation: expected versus counted, exact."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    values = {}
+    for label, value in (("opening", opening), ("sales", sales),
+                         ("expenses", expenses), ("counted", counted)):
+        if not _deep_finite(value) or float(value) < 0:
+            problems.append(f"{label} must be finite and non-negative")
+        else:
+            values[label] = float(value)
+    expected = difference = None
+    if not problems:
+        expected = round(values["opening"] + values["sales"] - values["expenses"], 2)
+        difference = round(values["counted"] - expected, 2)
+        if difference != 0:
+            problems.append("cash difference: recount and record before closing")
+    ok = not problems
+    return {"ok": ok, "plan": "small_business_cash_closing_check", "owner": owner,
+            "expected": expected, "counted": counted, "difference": difference,
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def hotel_housekeeping_priority_plan(owner: str, rooms=None) -> dict:
+    """Housekeeping order: departures first, do-not-disturb respected."""
+    rows = rooms if isinstance(rooms, list) else []
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    order, skipped = [], []
+    rank = {"departure": 0, "arrival_today": 1, "stayover": 2}
+    for index, room in enumerate(rows):
+        if not isinstance(room, dict) or not str(room.get("room") or "").strip():
+            problems.append(f"room {index}: room id required")
+            continue
+        if room.get("do_not_disturb"):
+            skipped.append(str(room["room"]))
+            continue
+        order.append((rank.get(str(room.get("status") or "stayover"), 2),
+                      str(room["room"])))
+    order = [room for _, room in sorted(order)]
+    ok = not problems
+    return {"ok": ok, "plan": "hotel_housekeeping_priority", "owner": owner,
+            "cleaning_order": order, "do_not_disturb": skipped,
+            "problems": problems, "escalate": not ok,
+            "rules": ["guest privacy first", "knock and announce; never enter on DND"],
+            "executes": False}
+
+
+def warehouse_picking_deep_plan(owner: str, orders=None, stock=None) -> dict:
+    """Picking feasibility against stock, shortfalls named exactly."""
+    wanted = orders if isinstance(orders, dict) else {}
+    have = stock if isinstance(stock, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    shortfalls, pick = {}, {}
+    for item, quantity in wanted.items():
+        if not _deep_finite(quantity) or float(quantity) < 0:
+            problems.append(f"item {item}: invalid quantity")
+            continue
+        available = float(have.get(item, 0)) if _deep_finite(have.get(item, 0)) else 0
+        pick[str(item)] = min(float(quantity), available)
+        if float(quantity) > available:
+            shortfalls[str(item)] = float(quantity) - available
+    if shortfalls:
+        problems.append("shortfalls need owner decision before promising delivery")
+    ok = not problems
+    return {"ok": ok, "plan": "warehouse_picking_deep", "owner": owner,
+            "pick": pick, "shortfalls": shortfalls, "problems": problems,
+            "escalate": not ok,
+            "rules": ["supervised robot/human picking; safety zones first"],
+            "executes": False}
+
+
+def gym_equipment_maintenance_check(owner: str, equipment=None) -> dict:
+    """Equipment due for maintenance by days since last service."""
+    rows = equipment if isinstance(equipment, list) else []
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    due, ok_list = [], []
+    for index, item in enumerate(rows):
+        if not isinstance(item, dict) or not _deep_finite(item.get("days_since_service")):
+            problems.append(f"equipment {index}: days_since_service required")
+            continue
+        interval = item.get("service_interval_days", 90)
+        if not _deep_finite(interval) or float(interval) <= 0:
+            problems.append(f"equipment {index}: invalid service interval")
+            continue
+        name = str(item.get("name") or index)
+        (due if float(item["days_since_service"]) >= float(interval)
+         else ok_list).append(name)
+    if due:
+        problems.append("equipment due: take out of use until serviced")
+    ok = not problems
+    return {"ok": ok, "plan": "gym_equipment_maintenance_check", "owner": owner,
+            "due": due, "in_date": ok_list, "problems": problems,
+            "escalate": not ok, "executes": False}
+
+
+def elder_care_routine_check(owner: str, routine=None, done=None) -> dict:
+    """Daily routine completion check with consent and dignity first."""
+    planned = [str(x) for x in (routine or []) if str(x).strip()]
+    finished = [str(x) for x in (done or []) if str(x).strip()]
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not planned:
+        problems.append("routine required")
+    pending = [item for item in planned if item not in set(finished)]
+    rate = round((len(planned) - len(pending)) / len(planned), 4) if planned else None
+    ok = not problems
+    return {"ok": ok, "plan": "elder_care_routine_check", "owner": owner,
+            "completion_rate": rate, "pending": pending,
+            "alert": "kind check-in with the person, then family if agreed"
+            if pending else "routine complete",
+            "problems": problems, "escalate": not ok,
+            "rules": ["consent and dignity first", "never decide for the person",
+                      "health questions go to qualified professionals"],
+            "executes": False}
+
+
+def school_pickup_authorization_guard(owner: str, authorized=None,
+                                      person: str = "") -> dict:
+    """Child pickup guard: only pre-authorized people, fail closed."""
+    allowed = [str(x).strip().lower() for x in (authorized or []) if str(x).strip()]
+    who = str(person or "").strip().lower()
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not allowed:
+        problems.append("no authorized list: school office must resolve")
+    if not who:
+        problems.append("person not identified")
+    elif who not in allowed:
+        problems.append("person not on the authorized list: do not release")
+    ok = not problems
+    return {"ok": ok, "plan": "school_pickup_authorization_guard", "owner": owner,
+            "authorized": ok, "problems": problems, "escalate": not ok,
+            "decision": "release per school procedure" if ok
+                        else "keep child supervised; call guardian and office",
+            "executes": False}
+
+
+def pet_care_schedule_deep_plan(owner: str, feedings_per_day=None,
+                                walk_minutes=None, vet_due_days=None) -> dict:
+    """Pet care daily plan with vet reminder; no diagnosis, ever."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not _deep_finite(feedings_per_day) or not 1 <= float(feedings_per_day) <= 6:
+        problems.append("feedings_per_day must be between 1 and 6")
+    if not _deep_finite(walk_minutes) or float(walk_minutes) < 0:
+        problems.append("walk_minutes must be finite and non-negative")
+    vet_alert = bool(_deep_finite(vet_due_days) and float(vet_due_days) <= 7)
+    ok = not problems
+    return {"ok": ok, "plan": "pet_care_schedule_deep", "owner": owner,
+            "feedings_per_day": feedings_per_day, "walk_minutes": walk_minutes,
+            "vet_alert": vet_alert, "problems": problems, "escalate": not ok,
+            "rules": ["fresh water always", "health signs go to a veterinarian"],
+            "executes": False}
+
+
+def home_leak_alert_deep_plan(owner: str, flow_liters_per_hour=None,
+                              threshold=None, nobody_home: bool = False) -> dict:
+    """Water leak alert plan from flow versus the owner's threshold."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    for label, value in (("flow_liters_per_hour", flow_liters_per_hour),
+                         ("threshold", threshold)):
+        if not _deep_finite(value) or float(value) < 0:
+            problems.append(f"{label} must be finite and non-negative")
+    alert = bool(not problems and float(flow_liters_per_hour) > float(threshold))
+    level = "red" if alert and nobody_home else ("yellow" if alert else "green")
+    ok = not problems and not alert
+    return {"ok": ok, "plan": "home_leak_alert_deep", "owner": owner,
+            "level": level, "alert": alert, "problems": problems,
+            "escalate": alert or bool(problems),
+            "steps": ["alert owner now", "suggest closing the main valve",
+                      "call a plumber; owner decides"] if alert
+                     else ["flow inside the owner's threshold; keep monitoring"],
+            "closes_valve_itself": False, "executes": False}
+
+
+
+# External AI round (ChatGPT + Gemini, code only, verified locally).
+# Claude was rate-limited, DeepSeek congested, Grok logged out in that
+# window and Qwen asked for an age confirmation that was not given.
+
+def _external_canon(value):
+    import json as _json
+    return _json.dumps(value, ensure_ascii=False, sort_keys=True,
+                       separators=(",", ":"))
+
+
+def _external_digest(value):
+    return hashlib.sha256(_external_canon(value).encode("utf-8")).hexdigest()
+
+
+def verifiable_audit_safe_stop_plan(owner: str) -> dict:
+    """ChatGPT round: hash-chained audit trail with armed safe stop."""
+    from datetime import timezone as _tz
+    owner = (owner or "").strip() or "owner"
+    created_at = datetime.now(_tz.utc).isoformat()
+    events = [
+        ("plan_created", {"owner": owner, "mode": "plan_only"}),
+        ("risk_review", {"critical_domains": "plan_checklist_alert_only"}),
+        ("approval_gate", {"required_for": ["spend", "send", "delete", "move"]}),
+        ("safe_stop_armed", {"default_state": "stopped", "fail_closed": True}),
+    ]
+    trail, previous = [], "0" * 64
+    for index, (event, payload) in enumerate(events, 1):
+        entry = {"sequence": index, "event": event, "payload": payload,
+                 "previous_hash": previous, "created_at": created_at}
+        entry["hash"] = _external_digest(entry)
+        trail.append(entry)
+        previous = entry["hash"]
+    return {"ok": True, "owner": owner, "mode": "plan_only",
+            "executes_actions": False, "uses_network": False,
+            "human_approval_required_for": ["spend", "send", "delete", "move"],
+            "audit_trail": trail,
+            "verification": {"algorithm": "sha256", "canonical_json": True,
+                             "head_hash": previous,
+                             "verify_rule": "recompute each hash and compare previous_hash chain"},
+            "safe_stop": {"default_state": "stopped",
+                          "triggers": ["approval_missing", "hash_mismatch",
+                                       "policy_violation",
+                                       "critical_domain_action_requested",
+                                       "owner_cancel"],
+                          "on_trigger": ["halt_plan", "preserve_audit_trail",
+                                         "alert_owner"],
+                          "resume_rule": "new explicit human approval required"},
+            "prohibited": ["weapons", "war", "dangerous_use",
+                           "autonomous_real_action"],
+            "executes": False}
+
+
+def voice_robot_readback_confirmation_plan(owner: str) -> dict:
+    """ChatGPT round: voice order read-back; silence/timeout means no."""
+    owner = (owner or "").strip() or "owner"
+    steps = [
+        {"step": 1, "action": "listen_voice_order", "executes_movement": False},
+        {"step": 2, "action": "transcribe_and_classify_intent", "executes_movement": False},
+        {"step": 3, "action": "safety_screen", "executes_movement": False,
+         "blocks": ["dangerous_use", "weapon", "war", "unclear_target", "person_in_path"]},
+        {"step": 4, "action": "read_back_order_aloud_and_on_screen",
+         "executes_movement": False},
+        {"step": 5, "action": "wait_explicit_human_confirmation",
+         "accepted": ["confirm", "yes_confirm", "approved"],
+         "rejected": ["cancel", "stop", "no", "silence", "timeout"],
+         "executes_movement": False},
+        {"step": 6, "action": "prepare_movement_plan_only", "executes_movement": False},
+        {"step": 7, "action": "final_human_approval_before_any_movement",
+         "executes_movement": False},
+    ]
+    confirmation_payload = {"owner": owner, "steps": steps, "movement_allowed": False}
+    return {"ok": True, "owner": owner, "mode": "plan_only",
+            "executes_actions": False, "executes_movement": False,
+            "uses_network": False, "voice_flow": steps,
+            "readback": {"required": True, "channels": ["voice", "large_text"],
+                         "must_include": ["target", "action", "limits",
+                                          "stop_condition"]},
+            "confirmation": {"required_before_any_movement": True,
+                             "silence_means": "no", "timeout_means": "no",
+                             "payload_hash": _external_digest(confirmation_payload)},
+            "safe_stop": {"voice_commands": ["stop", "cancel", "emergency_stop"],
+                          "on_stop": ["cancel_plan", "alert_owner",
+                                      "require_new_confirmation"]},
+            "prohibited": ["weapons", "war", "dangerous_use",
+                           "movement_without_confirmation"],
+            "executes": False}
+
+
+def one_button_app_five_questions_plan(owner: str) -> dict:
+    """Gemini round: one-button app, five questions, draft only."""
+    owner = owner.strip() if owner else "global_user"
+    questions = [
+        {"id": "q1_intent", "prompt": "O que você deseja planejar ou automatizar agora?",
+         "type": "text_or_voice", "validation": "non_empty_string"},
+        {"id": "q2_scope", "prompt": "Qual o setor ou domínio de aplicação?",
+         "type": "choice",
+         "options": ["geral", "educação", "saúde", "finanças", "segurança", "outro"],
+         "validation": "critical_sector_triggers_checklist_only"},
+        {"id": "q3_risk_level",
+         "prompt": "Esta ação envolve gasto, envio, exclusão ou movimento físico?",
+         "type": "boolean",
+         "validation": "if_true_requires_human_approval_gate"},
+        {"id": "q4_urgency", "prompt": "Qual a prioridade e o prazo desejado?",
+         "type": "choice", "options": ["baixa", "média", "alta", "crítica"],
+         "validation": "critical_requires_immediate_alert_plan"},
+        {"id": "q5_confirmation",
+         "prompt": "Você confirma a geração do plano de rascunho para revisão?",
+         "type": "boolean", "validation": "must_be_true_to_proceed"},
+    ]
+    state_machine = {
+        "initial_state": "idle_waiting_button_press",
+        "transitions": [
+            {"from": "idle_waiting_button_press", "event": "button_pressed", "to": "collecting_q1"},
+            {"from": "collecting_q1", "event": "answered", "to": "collecting_q2"},
+            {"from": "collecting_q2", "event": "answered", "to": "collecting_q3"},
+            {"from": "collecting_q3", "event": "answered", "to": "collecting_q4"},
+            {"from": "collecting_q4", "event": "answered", "to": "collecting_q5"},
+            {"from": "collecting_q5", "event": "confirmed", "to": "generating_draft_plan"},
+            {"from": "collecting_q5", "event": "cancelled", "to": "idle_waiting_button_press"},
+            {"from": "generating_draft_plan", "event": "plan_ready", "to": "awaiting_human_approval"},
+        ],
+    }
+    safety_rules = [
+        "never_execute_real_actions_automatically",
+        "require_explicit_human_approval_for_spending_sending_deleting_moving",
+        "critical_sectors_limited_to_plans_checklists_and_alerts",
+        "prohibit_weapons_warfare_and_dangerous_use",
+        "no_network_calls_during_planning_phase",
+    ]
+    plan_payload = {"owner": owner, "app_concept": "single_button_interface",
+                    "questions": questions, "state_machine": state_machine,
+                    "safety_rules": safety_rules,
+                    "output_format": "draft_plan_dict_for_review"}
+    return {"ok": True, "owner": owner,
+            "plan_type": "one_button_app_five_questions",
+            "plan_hash": _external_digest(plan_payload),
+            "details": plan_payload, "requires_human_approval": True,
+            "executes_real_actions": False, "executes": False}
+
+
+def quality_modularization_api_stability_plan(owner: str) -> dict:
+    """Gemini round: modularization without breaking the public API."""
+    owner = owner.strip() if owner else "global_user"
+    modules = [
+        {"name": "core", "responsibility": "plan_generation_and_safety_gates",
+         "public_api": ["create_plan", "validate_plan"]},
+        {"name": "recipes", "responsibility": "domain_specific_planning_recipes",
+         "public_api": ["register_recipe", "list_recipes"]},
+        {"name": "audit", "responsibility": "verifiable_trail_and_logging",
+         "public_api": ["log_event", "verify_trail"]},
+        {"name": "accessibility",
+         "responsibility": "voice_large_text_contrast_sign_language_plans",
+         "public_api": ["adapt_output"]},
+        {"name": "approval", "responsibility": "human_confirmation_workflows",
+         "public_api": ["request_approval", "check_approval"]},
+    ]
+    api_stability_rules = [
+        "never_remove_or_rename_public_functions_without_deprecation_period",
+        "add_new_parameters_only_with_default_values",
+        "maintain_return_dict_structure_with_ok_key",
+        "use_semantic_versioning_major_minor_patch",
+        "keep_backward_compatibility_for_at_least_two_minor_versions",
+    ]
+    quality_checks = [
+        {"check": "unit_tests_coverage", "target": ">=90%", "tool": "unittest_stdlib"},
+        {"check": "type_hints_present", "target": "all_public_functions", "tool": "ast_stdlib"},
+        {"check": "no_external_dependencies", "target": "stdlib_only", "tool": "import_scanner"},
+        {"check": "no_network_calls_in_recipes", "target": "zero_socket_usage", "tool": "static_analysis"},
+        {"check": "docstrings_complete", "target": "all_modules_and_functions", "tool": "inspect_stdlib"},
+    ]
+    refactoring_steps = [
+        "identify_coupled_code_and_extract_to_dedicated_module",
+        "define_clear_public_api_boundary_with___all__",
+        "write_characterization_tests_before_refactoring",
+        "refactor_in_small_incremental_steps",
+        "verify_api_contract_unchanged_after_each_step",
+        "update_documentation_and_changelog",
+    ]
+    plan_payload = {"owner": owner, "modules": modules,
+                    "api_stability_rules": api_stability_rules,
+                    "quality_checks": quality_checks,
+                    "refactoring_steps": refactoring_steps,
+                    "versioning_strategy": "semantic_versioning"}
+    return {"ok": True, "owner": owner,
+            "plan_type": "quality_modularization_api_stability",
+            "plan_hash": _external_digest(plan_payload),
+            "details": plan_payload, "requires_human_approval": True,
+            "executes_real_actions": False, "executes": False}
+
+
+# Grok rodada profunda v10 24h dia 2 semanas
+
+def grok_deepening_v10_plan(owner: str) -> dict:
+    """Grok Deepening V10 assistant."""
+    return _simple_plan(
+        "grok_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_pilot_max_v10_plan(owner: str) -> dict:
+    """Grok Pilot Max V10 assistant."""
+    return _simple_plan(
+        "grok_pilot_max_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+
+# Deep complex rounds, part 5: quality invariants over the whole registry.
+
+def registry_invariant_deep_check(owner: str) -> dict:
+    """Every recipe: unique name, valid category, description, callable."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    names = list(_RECIPES)
+    if len(names) != len(set(names)):
+        problems.append("duplicate recipe names")
+    for name, entry in _RECIPES.items():
+        if entry.get("category") not in RECIPE_CATEGORIES:
+            problems.append(f"{name}: invalid category")
+        if not str(entry.get("description") or "").strip():
+            problems.append(f"{name}: empty description")
+        if not callable(entry.get("fn")):
+            problems.append(f"{name}: not callable")
+    ok = not problems
+    return {"ok": ok, "plan": "registry_invariant_deep_check", "owner": owner,
+            "recipes": len(names), "problems": problems[:20],
+            "problem_count": len(problems), "escalate": not ok,
+            "executes": False}
+
+
+def manifest_json_deep_check(owner: str) -> dict:
+    """The export manifest must stay plain JSON data for any AI/app."""
+    import json as _json
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    manifest = export_manifest()
+    try:
+        encoded = _json.dumps(manifest, ensure_ascii=False)
+    except (TypeError, ValueError) as error:
+        encoded = ""
+        problems.append(f"manifest is not JSON-serializable: {error}")
+    if manifest.get("version") != __version__:
+        problems.append("manifest version differs from package version")
+    ok = not problems
+    return {"ok": ok, "plan": "manifest_json_deep_check", "owner": owner,
+            "version": __version__, "manifest_bytes": len(encoded.encode("utf-8")),
+            "recipes": len(manifest.get("recipes") or []),
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def version_consistency_deep_check(owner: str, pyproject_text: str = "") -> dict:
+    """Package version in code and pyproject must match exactly."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    match = re.search(r'version\s*=\s*"(\d+\.\d+\.\d+)"', str(pyproject_text or ""))
+    declared = match.group(1) if match else ""
+    if not declared:
+        problems.append("no version found in pyproject text")
+    elif declared != __version__:
+        problems.append(f"pyproject {declared} != code {__version__}")
+    ok = not problems
+    return {"ok": ok, "plan": "version_consistency_deep_check", "owner": owner,
+            "code_version": __version__, "pyproject_version": declared,
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def no_network_core_deep_check(owner: str, source_text: str = "") -> dict:
+    """Scan core source for network imports; the core must stay offline."""
+    banned = ("import socket", "import urllib", "import requests",
+              "from socket", "from urllib", "http.client")
+    text = str(source_text or "")
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not text:
+        problems.append("source text required")
+    found = [token for token in banned if token in text]
+    if found:
+        problems.append(f"network imports found: {', '.join(found)}")
+    ok = not problems
+    return {"ok": ok, "plan": "no_network_core_deep_check", "owner": owner,
+            "found": found, "problems": problems, "escalate": not ok,
+            "executes": False}
+
+
+def recipe_search_deep_plan(owner: str, query: str = "", limit=None) -> dict:
+    """Search recipes by words in name/description, bounded and ranked."""
+    words = [w for w in re.split(r"\W+", str(query or "").lower()) if w]
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not words:
+        problems.append("query required")
+    cap = int(limit) if _deep_finite(limit) and float(limit) > 0 else 10
+    scored = []
+    for name, entry in _RECIPES.items():
+        haystack = f"{name} {entry.get('description', '')}".lower()
+        score = sum(1 for word in words if word in haystack)
+        if score:
+            scored.append((-score, name))
+    scored.sort()
+    results = [name for _, name in scored[:cap]]
+    ok = not problems
+    return {"ok": ok, "plan": "recipe_search_deep", "owner": owner,
+            "query": query, "results": results, "total_matches": len(scored),
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def autonomy_ceiling_deep_check(owner: str, ceiling: str = "",
+                                action_risk: str = "") -> dict:
+    """Green/yellow/red ceiling: risk above the ceiling escalates."""
+    order = {"green": 0, "yellow": 1, "red": 2}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if ceiling not in order:
+        problems.append("ceiling must be green, yellow or red")
+    if action_risk not in order:
+        problems.append("action_risk must be green, yellow or red")
+    allowed = bool(not problems and order[action_risk] <= order[ceiling])
+    if not problems and not allowed:
+        problems.append("action risk above the owner's autonomy ceiling")
+    ok = allowed
+    return {"ok": ok, "plan": "autonomy_ceiling_deep_check", "owner": owner,
+            "ceiling": ceiling, "action_risk": action_risk,
+            "allowed_alone": allowed, "problems": problems,
+            "escalate": not ok,
+            "decision": "runs alone inside the ceiling" if allowed
+                        else "safe-stop and call the responsible human",
+            "executes": False}
+
+
+def contributor_recipe_review_plan(owner: str, recipe_name: str = "",
+                                   has_tests: bool = False,
+                                   has_description: bool = False) -> dict:
+    """Review checklist for a contributed recipe before it is merged."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", str(recipe_name or "")):
+        problems.append("recipe name must be snake_case")
+    if recipe_name in _RECIPES:
+        problems.append("recipe name already registered")
+    if not has_tests:
+        problems.append("tests required")
+    if not has_description:
+        problems.append("description required")
+    ok = not problems
+    return {"ok": ok, "plan": "contributor_recipe_review", "owner": owner,
+            "recipe": recipe_name, "problems": problems, "escalate": not ok,
+            "checklist": ["plan/draft/check only, or opt-in switch with limits",
+                          "no network in core", "accessibility and privacy noted",
+                          "critical sectors: plans/checklists/alerts only"],
+            "executes": False}
+
+
+def release_gate_deep_check(owner: str, tests_passed=None,
+                            recipes=None, changelog_updated: bool = False,
+                            readme_updated: bool = False) -> dict:
+    """Release gate: real numbers, green tests, docs updated, then publish."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not _deep_finite(tests_passed) or float(tests_passed) <= 0:
+        problems.append("a real passing test count is required")
+    if not _deep_finite(recipes) or float(recipes) <= 0:
+        problems.append("a real recipe count is required")
+    if not changelog_updated:
+        problems.append("CHANGELOG not updated with real numbers")
+    if not readme_updated:
+        problems.append("README not updated with real numbers")
+    ok = not problems
+    return {"ok": ok, "plan": "release_gate_deep_check", "owner": owner,
+            "version": __version__, "tests_passed": tests_passed,
+            "recipes": recipes, "problems": problems, "escalate": not ok,
+            "decision": "ready to publish and verify publicly" if ok
+                        else "do not publish yet",
+            "executes": False}
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -21671,6 +23421,82 @@ for _name, _fn, _cat, _desc in [
     ("deepseek_pilot_max_v23_plan", deepseek_pilot_max_v23_plan, "real-life", "DeepSeek Pilot Max V23"),
     ("gemini_deepening_v12_plan", gemini_deepening_v12_plan, "real-life", "Gemini Deepening V12"),
     ("gemini_pilot_max_v12_plan", gemini_pilot_max_v12_plan, "real-life", "Gemini Pilot Max V12"),
+    ("grok_deepening_v5_plan", grok_deepening_v5_plan, "real-life", "Grok Deepening V5"),
+    ("grok_robot_max_v5_plan", grok_robot_max_v5_plan, "real-life", "Grok Robot Max V5"),
+    ("gemini_deepening_v13_plan", gemini_deepening_v13_plan, "real-life", "Gemini Deepening V13"),
+    ("gemini_robot_max_v13_plan", gemini_robot_max_v13_plan, "real-life", "Gemini Robot Max V13"),
+    ("qwen_deepening_max_v23_plan", qwen_deepening_max_v23_plan, "real-life", "Qwen Deepening Max V23"),
+    ("qwen_multi_ai_max_v23_plan", qwen_multi_ai_max_v23_plan, "real-life", "Qwen Multi AI Max V23"),
+    ("deepseek_deepening_v24_plan", deepseek_deepening_v24_plan, "real-life", "DeepSeek Deepening V24"),
+    ("deepseek_robot_max_v24_plan", deepseek_robot_max_v24_plan, "real-life", "DeepSeek Robot Max V24"),
+    ("gemini_deepening_v14_plan", gemini_deepening_v14_plan, "real-life", "Gemini Deepening V14"),
+    ("gemini_accessibility_max_v14_plan", gemini_accessibility_max_v14_plan, "real-life", "Gemini Accessibility Max V14"),
+    ("gemini_deepening_v15_plan", gemini_deepening_v15_plan, "real-life", "Gemini Deepening V15"),
+    ("gemini_pilot_max_v15_plan", gemini_pilot_max_v15_plan, "real-life", "Gemini Pilot Max V15"),
+    ("grok_deepening_v6_plan", grok_deepening_v6_plan, "real-life", "Grok Deepening V6"),
+    ("grok_accessibility_max_v6_plan", grok_accessibility_max_v6_plan, "real-life", "Grok Accessibility Max V6"),
+    ("muse_deep_complex_v1_plan", muse_deep_complex_v1_plan, "real-life", "Muse Deep Complex V1"),
+    ("muse_solo_continuation_v1_plan", muse_solo_continuation_v1_plan, "real-life", "Muse Solo Continuation V1"),
+    ("qwen_deepening_max_v24_plan", qwen_deepening_max_v24_plan, "real-life", "Qwen Deepening Max V24"),
+    ("qwen_multi_ai_max_v24_plan", qwen_multi_ai_max_v24_plan, "real-life", "Qwen Multi AI Max V24"),
+    ("grok_deepening_v7_plan", grok_deepening_v7_plan, "real-life", "Grok Deepening V7"),
+    ("grok_pilot_max_v7_plan", grok_pilot_max_v7_plan, "real-life", "Grok Pilot Max V7"),
+    ("audit_chain_verify_plan", audit_chain_verify_plan, "both", "Verify audit chain, fail closed"),
+    ("approval_expiry_guard", approval_expiry_guard, "both", "Exact scoped unexpired approval guard"),
+    ("robot_voice_command_guard", robot_voice_command_guard, "both", "Robot voice order guard with read-back"),
+    ("accessibility_profile_plan", accessibility_profile_plan, "both", "Accessibility settings from stated needs"),
+    ("pilot_success_gate", pilot_success_gate, "both", "Supervised pilot go/no-go gate"),
+    ("one_button_setup_deep_plan", one_button_setup_deep_plan, "both", "One-button setup, switches off by default"),
+    ("spending_limit_guard", spending_limit_guard, "both", "Spending limit guard, spends nothing"),
+    ("recipe_contract_deep_check", recipe_contract_deep_check, "both", "Deep recipe contract check, runs nothing"),
+    ("offline_sync_conflict_plan", offline_sync_conflict_plan, "both", "Offline sync conflicts, overwrites nothing"),
+    ("emergency_safe_stop_plan", emergency_safe_stop_plan, "both", "Emergency safe-stop plan by signal level"),
+    ("language_fallback_plan", language_fallback_plan, "both", "Honest language fallback chain"),
+    ("data_minimization_check", data_minimization_check, "both", "Data minimization sensitive-field check"),
+    ("contrast_ratio_check", contrast_ratio_check, "both", "Contrast ratio check"),
+    ("rate_limit_window_plan", rate_limit_window_plan, "both", "Rate limit window plan"),
+    ("backup_restore_verify_plan", backup_restore_verify_plan, "both", "Backup restore verify plan"),
+    ("schedule_conflict_deep_check", schedule_conflict_deep_check, "both", "Schedule conflict deep check"),
+    ("budget_category_guard", budget_category_guard, "both", "Budget category guard"),
+    ("inventory_reorder_deep_plan", inventory_reorder_deep_plan, "both", "Inventory reorder deep plan"),
+    ("delivery_route_time_plan", delivery_route_time_plan, "both", "Delivery route time plan"),
+    ("study_spaced_review_deep_plan", study_spaced_review_deep_plan, "both", "Study spaced review deep plan"),
+    ("text_readability_plan", text_readability_plan, "both", "Text readability plan"),
+    ("energy_usage_deep_plan", energy_usage_deep_plan, "both", "Energy usage deep plan"),
+    ("queue_wait_estimate_plan", queue_wait_estimate_plan, "both", "Queue wait estimate plan"),
+    ("form_validation_deep_check", form_validation_deep_check, "both", "Form validation deep check"),
+    ("hospital_shift_coverage_check", hospital_shift_coverage_check, "both", "Hospital shift coverage check"),
+    ("supermarket_expiry_deep_check", supermarket_expiry_deep_check, "both", "Supermarket expiry deep check"),
+    ("classroom_attendance_deep_plan", classroom_attendance_deep_plan, "both", "Classroom attendance deep plan"),
+    ("farm_irrigation_water_plan", farm_irrigation_water_plan, "both", "Farm irrigation water plan"),
+    ("small_business_cash_closing_check", small_business_cash_closing_check, "both", "Small business cash closing check"),
+    ("hotel_housekeeping_priority_plan", hotel_housekeeping_priority_plan, "both", "Hotel housekeeping priority plan"),
+    ("warehouse_picking_deep_plan", warehouse_picking_deep_plan, "both", "Warehouse picking deep plan"),
+    ("gym_equipment_maintenance_check", gym_equipment_maintenance_check, "both", "Gym equipment maintenance check"),
+    ("elder_care_routine_check", elder_care_routine_check, "both", "Elder care routine check"),
+    ("school_pickup_authorization_guard", school_pickup_authorization_guard, "both", "School pickup authorization guard"),
+    ("pet_care_schedule_deep_plan", pet_care_schedule_deep_plan, "both", "Pet care schedule deep plan"),
+    ("home_leak_alert_deep_plan", home_leak_alert_deep_plan, "both", "Home leak alert deep plan"),
+    ("verifiable_audit_safe_stop_plan", verifiable_audit_safe_stop_plan, "both", "Verifiable audit safe stop plan"),
+    ("voice_robot_readback_confirmation_plan", voice_robot_readback_confirmation_plan, "both", "Voice robot readback confirmation plan"),
+    ("one_button_app_five_questions_plan", one_button_app_five_questions_plan, "both", "One button app five questions plan"),
+    ("quality_modularization_api_stability_plan", quality_modularization_api_stability_plan, "both", "Quality modularization api stability plan"),
+    ("registry_invariant_deep_check", registry_invariant_deep_check, "both", "Registry invariant deep check"),
+    ("manifest_json_deep_check", manifest_json_deep_check, "both", "Manifest json deep check"),
+    ("version_consistency_deep_check", version_consistency_deep_check, "both", "Version consistency deep check"),
+    ("no_network_core_deep_check", no_network_core_deep_check, "both", "No network core deep check"),
+    ("recipe_search_deep_plan", recipe_search_deep_plan, "both", "Recipe search deep plan"),
+    ("autonomy_ceiling_deep_check", autonomy_ceiling_deep_check, "both", "Autonomy ceiling deep check"),
+    ("contributor_recipe_review_plan", contributor_recipe_review_plan, "both", "Contributor recipe review plan"),
+    ("release_gate_deep_check", release_gate_deep_check, "both", "Release gate deep check"),
+    ("grok_deepening_v10_plan", grok_deepening_v10_plan, "real-life", "Grok Deepening V10"),
+    ("grok_pilot_max_v10_plan", grok_pilot_max_v10_plan, "real-life", "Grok Pilot Max V10"),
+    ("grok_deepening_v8_plan", grok_deepening_v8_plan, "real-life", "Grok Deepening V8"),
+    ("grok_robot_max_v8_plan", grok_robot_max_v8_plan, "real-life", "Grok Robot Max V8"),
+    ("qwen_deepening_max_v25_plan", qwen_deepening_max_v25_plan, "real-life", "Qwen Deepening Max V25"),
+    ("qwen_multi_ai_max_v25_plan", qwen_multi_ai_max_v25_plan, "real-life", "Qwen Multi AI Max V25"),
+    ("grok_deepening_v9_plan", grok_deepening_v9_plan, "real-life", "Grok Deepening V9"),
+    ("grok_accessibility_max_v9_plan", grok_accessibility_max_v9_plan, "real-life", "Grok Accessibility Max V9"),
     ("community_feedback_response_v2_plan", community_feedback_response_v2_plan, "real-life", "Community feedback response v2"),
     ("pilot_recruitment_funnel_v2_plan", pilot_recruitment_funnel_v2_plan, "real-life", "Pilot recruitment funnel v2"),
     ("accessibility_pilot_recruitment_v2_plan", accessibility_pilot_recruitment_v2_plan, "real-life", "Accessibility pilot recruitment v2"),

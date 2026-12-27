@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.491.0] - 2026-12-26
+- 1,514 recipes, 739 tests, 53 languages. Deep complex rounds: real fail-closed guards (audit-chain verification, exact approval expiry, robot voice read-back, spending limits, emergency safe-stop), concrete calculations (WCAG contrast, reorder point, cash closing, expiry triage, queue/route/energy estimates), sector cases, registry/manifest/release invariants, plus ChatGPT and Gemini code rounds verified locally. Recipes only plan/draft/check/alert; spending, sending, deleting and movement require human approval. Kimi excluded by owner order.
+
 ## [3.453.0] - 2026-12-26
 - 1,440 recipes, 687 tests, 53 languages. Maximum rounds with DeepSeek, Gemini, Grok and Qwen: deepening, audit, pilot, robot, accessibility and multi-AI plans. Kimi excluded by owner order.
 

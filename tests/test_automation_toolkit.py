@@ -438,6 +438,82 @@ from automation_toolkit import (
     deepseek_pilot_max_v23_plan,
     gemini_deepening_v12_plan,
     gemini_pilot_max_v12_plan,
+    grok_deepening_v5_plan,
+    grok_robot_max_v5_plan,
+    gemini_deepening_v13_plan,
+    gemini_robot_max_v13_plan,
+    qwen_deepening_max_v23_plan,
+    qwen_multi_ai_max_v23_plan,
+    deepseek_deepening_v24_plan,
+    deepseek_robot_max_v24_plan,
+    gemini_deepening_v14_plan,
+    gemini_accessibility_max_v14_plan,
+    gemini_deepening_v15_plan,
+    gemini_pilot_max_v15_plan,
+    grok_deepening_v6_plan,
+    grok_accessibility_max_v6_plan,
+    muse_deep_complex_v1_plan,
+    muse_solo_continuation_v1_plan,
+    qwen_deepening_max_v24_plan,
+    qwen_multi_ai_max_v24_plan,
+    grok_deepening_v7_plan,
+    grok_pilot_max_v7_plan,
+    audit_chain_verify_plan,
+    approval_expiry_guard,
+    robot_voice_command_guard,
+    accessibility_profile_plan,
+    pilot_success_gate,
+    one_button_setup_deep_plan,
+    spending_limit_guard,
+    recipe_contract_deep_check,
+    offline_sync_conflict_plan,
+    emergency_safe_stop_plan,
+    language_fallback_plan,
+    data_minimization_check,
+    contrast_ratio_check,
+    rate_limit_window_plan,
+    backup_restore_verify_plan,
+    schedule_conflict_deep_check,
+    budget_category_guard,
+    inventory_reorder_deep_plan,
+    delivery_route_time_plan,
+    study_spaced_review_deep_plan,
+    text_readability_plan,
+    energy_usage_deep_plan,
+    queue_wait_estimate_plan,
+    form_validation_deep_check,
+    hospital_shift_coverage_check,
+    supermarket_expiry_deep_check,
+    classroom_attendance_deep_plan,
+    farm_irrigation_water_plan,
+    small_business_cash_closing_check,
+    hotel_housekeeping_priority_plan,
+    warehouse_picking_deep_plan,
+    gym_equipment_maintenance_check,
+    elder_care_routine_check,
+    school_pickup_authorization_guard,
+    pet_care_schedule_deep_plan,
+    home_leak_alert_deep_plan,
+    verifiable_audit_safe_stop_plan,
+    voice_robot_readback_confirmation_plan,
+    one_button_app_five_questions_plan,
+    quality_modularization_api_stability_plan,
+    registry_invariant_deep_check,
+    manifest_json_deep_check,
+    version_consistency_deep_check,
+    no_network_core_deep_check,
+    recipe_search_deep_plan,
+    autonomy_ceiling_deep_check,
+    contributor_recipe_review_plan,
+    release_gate_deep_check,
+    grok_deepening_v10_plan,
+    grok_pilot_max_v10_plan,
+    grok_deepening_v8_plan,
+    grok_robot_max_v8_plan,
+    qwen_deepening_max_v25_plan,
+    qwen_multi_ai_max_v25_plan,
+    grok_deepening_v9_plan,
+    grok_accessibility_max_v9_plan,
     community_feedback_response_v2_plan,
     pilot_recruitment_funnel_v2_plan,
     accessibility_pilot_recruitment_v2_plan,
@@ -6819,3 +6895,400 @@ class TestGeminiDeepeningV12(unittest.TestCase):
     def test_gemini_deepening_v12_plan(self):
         self.assertTrue(gemini_deepening_v12_plan("GLOBAL")["ok"])
         self.assertTrue(gemini_pilot_max_v12_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV5(unittest.TestCase):
+    def test_grok_deepening_v5_plan(self):
+        self.assertTrue(grok_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_robot_max_v5_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV13(unittest.TestCase):
+    def test_gemini_deepening_v13_plan(self):
+        self.assertTrue(gemini_deepening_v13_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_robot_max_v13_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v23_plan(self):
+        self.assertTrue(qwen_deepening_max_v23_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v23_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV24(unittest.TestCase):
+    def test_deepseek_deepening_v24_plan(self):
+        self.assertTrue(deepseek_deepening_v24_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_robot_max_v24_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV14(unittest.TestCase):
+    def test_gemini_deepening_v14_plan(self):
+        self.assertTrue(gemini_deepening_v14_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_accessibility_max_v14_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV15(unittest.TestCase):
+    def test_gemini_deepening_v15_plan(self):
+        self.assertTrue(gemini_deepening_v15_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_pilot_max_v15_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV6(unittest.TestCase):
+    def test_grok_deepening_v6_plan(self):
+        self.assertTrue(grok_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_accessibility_max_v6_plan("GLOBAL")["ok"])
+
+
+class TestMuseDeepComplex(unittest.TestCase):
+    def test_muse_deep_complex_v1_plan(self):
+        self.assertTrue(muse_deep_complex_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(muse_solo_continuation_v1_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v24_plan(self):
+        self.assertTrue(qwen_deepening_max_v24_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v24_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV7(unittest.TestCase):
+    def test_grok_deepening_v7_plan(self):
+        self.assertTrue(grok_deepening_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_pilot_max_v7_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV8(unittest.TestCase):
+    def test_grok_deepening_v8_plan(self):
+        self.assertTrue(grok_deepening_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_robot_max_v8_plan("GLOBAL")["ok"])
+
+
+class TestDeepComplexGuards(unittest.TestCase):
+    def test_audit_chain_verify_intact_and_tampered(self):
+        built = audit_chain_append([], {"event": "start"})
+        built = audit_chain_append(built["entries"], {"event": "check"})
+        self.assertTrue(audit_chain_verify_plan("GLOBAL", built["entries"])["ok"])
+        tampered = [dict(e) for e in built["entries"]]
+        tampered[0]["event"] = {"event": "changed"}
+        result = audit_chain_verify_plan("GLOBAL", tampered)
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["broken_at"], 0)
+        self.assertFalse(audit_chain_verify_plan("", [])["ok"])
+
+    def test_approval_expiry_guard_fails_closed(self):
+        good = {"scope": "send:one", "approved": True,
+                "expires_at": "2027-01-01T00:00:00+00:00"}
+        self.assertTrue(approval_expiry_guard(
+            "GLOBAL", good, "2026-12-26T00:00:00+00:00", "send:one")["ok"])
+        self.assertFalse(approval_expiry_guard(
+            "GLOBAL", good, "2027-06-01T00:00:00+00:00", "send:one")["ok"])
+        self.assertFalse(approval_expiry_guard(
+            "GLOBAL", good, "2026-12-26T00:00:00+00:00", "send:all")["ok"])
+        self.assertFalse(approval_expiry_guard("GLOBAL", {}, "x", "y")["ok"])
+
+    def test_robot_voice_command_guard(self):
+        ok = robot_voice_command_guard("GLOBAL", "bring water kitchen", 0.95,
+                                       ["kitchen"], confirmed=True)
+        self.assertTrue(ok["ok"])
+        self.assertFalse(ok["moves_anything"])
+        self.assertFalse(robot_voice_command_guard(
+            "GLOBAL", "bring water kitchen", 0.5, ["kitchen"], True)["ok"])
+        self.assertFalse(robot_voice_command_guard(
+            "GLOBAL", "go bedroom", 0.99, ["kitchen"], True)["ok"])
+        self.assertFalse(robot_voice_command_guard(
+            "GLOBAL", "run kitchen", 0.99, ["kitchen"], True)["ok"])
+        self.assertFalse(robot_voice_command_guard(
+            "GLOBAL", "bring water kitchen", 0.95, ["kitchen"], False)["ok"])
+
+    def test_accessibility_profile_plan(self):
+        result = accessibility_profile_plan("GLOBAL", {"vision": True, "motor": True})
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["settings"]["contrast_ratio_min"], 7.0)
+        self.assertTrue(result["settings"]["voice_input"])
+        self.assertFalse(accessibility_profile_plan("GLOBAL", {"unknown": True})["ok"])
+
+    def test_pilot_success_gate(self):
+        good = {"tasks_attempted": 100, "tasks_completed": 95,
+                "safety_incidents": 0, "human_interventions": 10}
+        self.assertTrue(pilot_success_gate("GLOBAL", good)["ok"])
+        bad = dict(good, safety_incidents=1)
+        self.assertFalse(pilot_success_gate("GLOBAL", bad)["ok"])
+        self.assertFalse(pilot_success_gate("GLOBAL", {})["ok"])
+        self.assertFalse(pilot_success_gate(
+            "GLOBAL", dict(good, tasks_attempted=0, tasks_completed=0))["ok"])
+
+    def test_one_button_setup_deep_plan_switches_off(self):
+        result = one_button_setup_deep_plan("GLOBAL", {
+            "purpose": "home", "language": "Portuguese", "country": "Brazil",
+            "autonomy": "yellow", "responsible_human": "owner"})
+        self.assertTrue(result["ok"])
+        self.assertFalse(any(result["switches"].values()))
+        self.assertFalse(one_button_setup_deep_plan("GLOBAL", {})["ok"])
+
+    def test_spending_limit_guard(self):
+        self.assertTrue(spending_limit_guard("GLOBAL", 10, 50, 100, True)["ok"])
+        self.assertFalse(spending_limit_guard("GLOBAL", 10, 50, 100, False)["ok"])
+        self.assertFalse(spending_limit_guard("GLOBAL", 60, 50, 100, True)["ok"])
+        self.assertFalse(spending_limit_guard("GLOBAL", float("inf"), 50, 100, True)["ok"])
+        confirm = spending_limit_guard("GLOBAL", 40, 50, 30, True)
+        self.assertFalse(confirm["ok"])
+        self.assertTrue(confirm["needs_confirmation"])
+
+    def test_recipe_contract_deep_check(self):
+        self.assertTrue(recipe_contract_deep_check("GLOBAL", "plan_tasks")["ok"])
+        self.assertFalse(recipe_contract_deep_check("GLOBAL", "no_such_recipe")["ok"])
+
+    def test_offline_sync_conflict_plan(self):
+        result = offline_sync_conflict_plan(
+            "GLOBAL",
+            {"a": {"version": 2, "v": "new"}, "b": {"version": 1, "v": "x"}},
+            {"a": {"version": 1, "v": "old"}, "b": {"version": 1, "v": "y"}})
+        self.assertEqual(result["copy_to_remote"], ["a"])
+        self.assertEqual(result["conflicts"], ["b"])
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["overwrites_anything"])
+
+    def test_emergency_safe_stop_plan(self):
+        self.assertEqual(emergency_safe_stop_plan("GLOBAL", "robot", [])["level"], "green")
+        red = emergency_safe_stop_plan("GLOBAL", "robot", ["smoke"])
+        self.assertEqual(red["level"], "red")
+        self.assertTrue(red["escalate"])
+        self.assertFalse(red["commands_real_device"])
+
+    def test_language_fallback_plan(self):
+        exact = language_fallback_plan("GLOBAL", "pt-BR", ["pt-br", "en"])
+        self.assertTrue(exact["exact_match"])
+        fallback = language_fallback_plan("GLOBAL", "pt-BR", ["pt", "en"])
+        self.assertEqual(fallback["fallback_chain"], ["pt", "en"])
+        self.assertTrue(fallback["native_review_required"])
+        self.assertFalse(language_fallback_plan("GLOBAL", "xx", ["en"])["exact_match"])
+
+    def test_data_minimization_check(self):
+        self.assertTrue(data_minimization_check("GLOBAL", ["name", "city"])["ok"])
+        flagged = data_minimization_check("GLOBAL", ["name", "password", "cpf"])
+        self.assertFalse(flagged["ok"])
+        self.assertEqual(flagged["flagged"], ["cpf", "password"])
+
+
+class TestDeepComplexCalculations(unittest.TestCase):
+    def test_contrast_ratio_check(self):
+        self.assertEqual(contrast_ratio_check("GLOBAL", "#000000", "#ffffff")["ratio"], 21.0)
+        self.assertTrue(contrast_ratio_check("GLOBAL", "#000000", "#ffffff")["passes_aaa"])
+        self.assertFalse(contrast_ratio_check("GLOBAL", "#777777", "#888888")["ok"])
+        self.assertFalse(contrast_ratio_check("GLOBAL", "red", "#ffffff")["ok"])
+
+    def test_rate_limit_window_plan(self):
+        self.assertTrue(rate_limit_window_plan("GLOBAL", 1, 10, 60)["may_request_now"])
+        waiting = rate_limit_window_plan("GLOBAL", 10, 10, 60)
+        self.assertEqual(waiting["wait_seconds"], 6.0)
+        self.assertFalse(rate_limit_window_plan("GLOBAL", 1, 0, 60)["ok"])
+
+    def test_backup_restore_verify_plan(self):
+        self.assertTrue(backup_restore_verify_plan(
+            "GLOBAL", {"a": "1", "b": "2"}, {"a": "1", "b": "2"})["ok"])
+        bad = backup_restore_verify_plan("GLOBAL", {"a": "1"}, {"a": "9"})
+        self.assertFalse(bad["ok"])
+        self.assertEqual(bad["mismatched"], ["a"])
+        self.assertFalse(backup_restore_verify_plan("GLOBAL", {}, {})["ok"])
+
+    def test_schedule_conflict_deep_check(self):
+        events = [{"title": "a", "start": "2026-12-26T10:00:00",
+                   "end": "2026-12-26T11:00:00"},
+                  {"title": "b", "start": "2026-12-26T10:30:00",
+                   "end": "2026-12-26T11:30:00"}]
+        result = schedule_conflict_deep_check("GLOBAL", events)
+        self.assertEqual(result["conflicts"], [["a", "b"]])
+        self.assertTrue(schedule_conflict_deep_check("GLOBAL", events[:1])["ok"])
+
+    def test_budget_category_guard(self):
+        result = budget_category_guard("GLOBAL", 1000, {"rent": 400, "food": 300})
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["remaining"], 300.0)
+        self.assertFalse(budget_category_guard("GLOBAL", 100, {"rent": 200})["ok"])
+
+    def test_inventory_reorder_deep_plan(self):
+        result = inventory_reorder_deep_plan("GLOBAL", 5, 2, 3, 2)
+        self.assertEqual(result["reorder_point"], 10.0)
+        self.assertTrue(result["needs_reorder"])
+        self.assertFalse(result["buys_anything"])
+
+    def test_delivery_route_time_plan(self):
+        result = delivery_route_time_plan(
+            "GLOBAL", [{"distance_km": 30, "service_minutes": 10}], 60)
+        self.assertEqual(result["travel_minutes"], 30.0)
+        self.assertEqual(result["total_minutes"], 40.0)
+
+    def test_study_spaced_review_deep_plan(self):
+        result = study_spaced_review_deep_plan(
+            "GLOBAL", ["math", "history"], {"math": 0.4, "history": 0.9})
+        self.assertEqual(result["schedule"][0]["topic"], "math")
+        self.assertEqual(result["schedule"][0]["review_in_days"], 1)
+        self.assertFalse(study_spaced_review_deep_plan("GLOBAL", ["x"], {})["ok"])
+
+    def test_text_readability_plan(self):
+        self.assertTrue(text_readability_plan("GLOBAL", "Short clear text. Easy to read.")["ok"])
+        self.assertFalse(text_readability_plan("GLOBAL", "")["ok"])
+
+    def test_energy_usage_deep_plan(self):
+        result = energy_usage_deep_plan(
+            "GLOBAL", [{"name": "lamp", "watts": 100, "hours_per_day": 10}], 1.0)
+        self.assertEqual(result["total_kwh_per_month"], 30.0)
+        self.assertEqual(result["estimated_cost"], 30.0)
+
+    def test_queue_wait_estimate_plan(self):
+        self.assertEqual(queue_wait_estimate_plan("GLOBAL", 10, 5, 2)
+                         ["estimated_wait_minutes"], 25.0)
+        self.assertFalse(queue_wait_estimate_plan("GLOBAL", 10, 5, 0)["ok"])
+
+    def test_form_validation_deep_check(self):
+        self.assertTrue(form_validation_deep_check(
+            "GLOBAL", {"name": "Ana", "email": "ana@example.com"}, ["name"])["ok"])
+        self.assertFalse(form_validation_deep_check(
+            "GLOBAL", {"email": "not-an-email"}, ["name"])["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v25_plan(self):
+        self.assertTrue(qwen_deepening_max_v25_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v25_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV9(unittest.TestCase):
+    def test_grok_deepening_v9_plan(self):
+        self.assertTrue(grok_deepening_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_accessibility_max_v9_plan("GLOBAL")["ok"])
+
+
+class TestDeepComplexSectors(unittest.TestCase):
+    def test_hospital_shift_coverage_check(self):
+        self.assertTrue(hospital_shift_coverage_check(
+            "GLOBAL", {"nurse": 4}, {"nurse": 4})["ok"])
+        gap = hospital_shift_coverage_check("GLOBAL", {"nurse": 4}, {"nurse": 3})
+        self.assertEqual(gap["gaps"], {"nurse": 1})
+
+    def test_supermarket_expiry_deep_check(self):
+        result = supermarket_expiry_deep_check("GLOBAL", [
+            {"name": "milk", "expiry": "2026-12-25"},
+            {"name": "bread", "expiry": "2026-12-28"},
+            {"name": "rice", "expiry": "2027-06-01"}], "2026-12-26")
+        self.assertEqual(result["buckets"]["expired"], ["milk"])
+        self.assertEqual(result["buckets"]["within_3_days"], ["bread"])
+        self.assertFalse(result["ok"])
+
+    def test_classroom_attendance_deep_plan(self):
+        result = classroom_attendance_deep_plan("GLOBAL", ["a", "b"], ["a"])
+        self.assertEqual(result["absent"], ["b"])
+        self.assertEqual(result["attendance_rate"], 0.5)
+
+    def test_farm_irrigation_water_plan(self):
+        result = farm_irrigation_water_plan("GLOBAL", 1000, 5, 2)
+        self.assertEqual(result["needed_liters"], 5000.0)
+        self.assertEqual(result["net_liters"], 3000.0)
+
+    def test_small_business_cash_closing_check(self):
+        self.assertTrue(small_business_cash_closing_check(
+            "GLOBAL", 100, 500, 50, 550)["ok"])
+        bad = small_business_cash_closing_check("GLOBAL", 100, 500, 50, 540)
+        self.assertEqual(bad["difference"], -10.0)
+        self.assertFalse(bad["ok"])
+
+    def test_hotel_housekeeping_priority_plan(self):
+        result = hotel_housekeeping_priority_plan("GLOBAL", [
+            {"room": "101", "status": "stayover"},
+            {"room": "102", "status": "departure"},
+            {"room": "103", "status": "departure", "do_not_disturb": True}])
+        self.assertEqual(result["cleaning_order"], ["102", "101"])
+        self.assertEqual(result["do_not_disturb"], ["103"])
+
+    def test_warehouse_picking_deep_plan(self):
+        result = warehouse_picking_deep_plan("GLOBAL", {"a": 5}, {"a": 3})
+        self.assertEqual(result["shortfalls"], {"a": 2.0})
+        self.assertTrue(warehouse_picking_deep_plan("GLOBAL", {"a": 2}, {"a": 3})["ok"])
+
+    def test_gym_equipment_maintenance_check(self):
+        result = gym_equipment_maintenance_check("GLOBAL", [
+            {"name": "treadmill", "days_since_service": 100},
+            {"name": "bike", "days_since_service": 10}])
+        self.assertEqual(result["due"], ["treadmill"])
+
+    def test_elder_care_routine_check(self):
+        result = elder_care_routine_check("GLOBAL", ["walk", "lunch"], ["walk"])
+        self.assertEqual(result["pending"], ["lunch"])
+        self.assertEqual(result["completion_rate"], 0.5)
+
+    def test_school_pickup_authorization_guard(self):
+        self.assertTrue(school_pickup_authorization_guard(
+            "GLOBAL", ["Maria"], "maria")["ok"])
+        self.assertFalse(school_pickup_authorization_guard(
+            "GLOBAL", ["Maria"], "Unknown")["ok"])
+        self.assertFalse(school_pickup_authorization_guard("GLOBAL", [], "Maria")["ok"])
+
+    def test_pet_care_schedule_deep_plan(self):
+        self.assertTrue(pet_care_schedule_deep_plan("GLOBAL", 2, 30, 30)["ok"])
+        self.assertTrue(pet_care_schedule_deep_plan("GLOBAL", 2, 30, 3)["vet_alert"])
+        self.assertFalse(pet_care_schedule_deep_plan("GLOBAL", 0, 30, 30)["ok"])
+
+    def test_home_leak_alert_deep_plan(self):
+        self.assertEqual(home_leak_alert_deep_plan("GLOBAL", 1, 5)["level"], "green")
+        red = home_leak_alert_deep_plan("GLOBAL", 50, 5, nobody_home=True)
+        self.assertEqual(red["level"], "red")
+        self.assertFalse(red["closes_valve_itself"])
+
+
+class TestExternalAiRound(unittest.TestCase):
+    def test_chatgpt_audit_and_voice_plans(self):
+        audit = verifiable_audit_safe_stop_plan("GLOBAL")
+        self.assertTrue(audit["ok"])
+        self.assertEqual(len(audit["audit_trail"]), 4)
+        self.assertEqual(audit["audit_trail"][1]["previous_hash"],
+                         audit["audit_trail"][0]["hash"])
+        voice = voice_robot_readback_confirmation_plan("GLOBAL")
+        self.assertTrue(voice["ok"])
+        self.assertEqual(voice["confirmation"]["silence_means"], "no")
+        self.assertFalse(voice["executes_movement"])
+
+    def test_gemini_one_button_and_quality_plans(self):
+        app = one_button_app_five_questions_plan("GLOBAL")
+        self.assertTrue(app["ok"])
+        self.assertEqual(len(app["details"]["questions"]), 5)
+        self.assertFalse(app["executes_real_actions"])
+        quality = quality_modularization_api_stability_plan("GLOBAL")
+        self.assertTrue(quality["ok"])
+        self.assertEqual(len(quality["details"]["modules"]), 5)
+
+
+class TestGrokDeepeningV10(unittest.TestCase):
+    def test_grok_deepening_v10_plan(self):
+        self.assertTrue(grok_deepening_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_pilot_max_v10_plan("GLOBAL")["ok"])
+
+
+class TestDeepComplexQuality(unittest.TestCase):
+    def test_registry_and_manifest_invariants(self):
+        self.assertTrue(registry_invariant_deep_check("GLOBAL")["ok"])
+        manifest = manifest_json_deep_check("GLOBAL")
+        self.assertTrue(manifest["ok"])
+        self.assertGreater(manifest["recipes"], 1000)
+
+    def test_version_and_network_checks(self):
+        import automation_toolkit as toolkit
+        text = f'version = "{toolkit.__version__}"'
+        self.assertTrue(version_consistency_deep_check("GLOBAL", text)["ok"])
+        self.assertFalse(version_consistency_deep_check(
+            "GLOBAL", 'version = "0.0.1"')["ok"])
+        self.assertTrue(no_network_core_deep_check("GLOBAL", "import re")["ok"])
+        self.assertFalse(no_network_core_deep_check(
+            "GLOBAL", "import socket")["ok"])
+
+    def test_search_ceiling_contributor_release_gate(self):
+        found = recipe_search_deep_plan("GLOBAL", "robot voice", 5)
+        self.assertTrue(found["ok"])
+        self.assertLessEqual(len(found["results"]), 5)
+        self.assertTrue(autonomy_ceiling_deep_check("GLOBAL", "yellow", "green")["ok"])
+        self.assertFalse(autonomy_ceiling_deep_check("GLOBAL", "green", "red")["ok"])
+        self.assertTrue(contributor_recipe_review_plan(
+            "GLOBAL", "new_recipe_example", True, True)["ok"])
+        self.assertFalse(contributor_recipe_review_plan(
+            "GLOBAL", "plan_tasks", True, True)["ok"])
+        self.assertTrue(release_gate_deep_check("GLOBAL", 700, 1500, True, True)["ok"])
+        self.assertFalse(release_gate_deep_check("GLOBAL", 0, 1500, True, True)["ok"])
