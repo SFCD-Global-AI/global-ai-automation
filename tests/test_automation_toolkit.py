@@ -506,6 +506,128 @@ from automation_toolkit import (
     autonomy_ceiling_deep_check,
     contributor_recipe_review_plan,
     release_gate_deep_check,
+    bill_due_deep_plan,
+    grocery_list_deep_plan,
+    habit_streak_deep_plan,
+    meeting_time_deep_plan,
+    document_expiry_deep_check,
+    water_intake_deep_plan,
+    travel_budget_deep_plan,
+    plant_watering_deep_plan,
+    grok_deepening_v11_plan,
+    grok_robot_max_v11_plan,
+    qwen_deepening_max_v26_plan,
+    qwen_multi_ai_max_v26_plan,
+    grok_deepening_v12_plan,
+    grok_accessibility_max_v12_plan,
+    grok_deepening_v13_plan,
+    grok_pilot_max_v13_plan,
+    qwen_deepening_max_v27_plan,
+    qwen_multi_ai_max_v27_plan,
+    grok_deepening_v14_plan,
+    grok_robot_max_v14_plan,
+    grok_deepening_v15_plan,
+    grok_accessibility_max_v15_plan,
+    qwen_deepening_max_v28_plan,
+    qwen_multi_ai_max_v28_plan,
+    grok_deepening_v16_plan,
+    grok_pilot_max_v16_plan,
+    grok_deepening_v17_plan,
+    grok_robot_max_v17_plan,
+    gemini_deepening_v16_plan,
+    gemini_pilot_max_v16_plan,
+    deepseek_deepening_v25_plan,
+    deepseek_pilot_max_v25_plan,
+    gemini_deepening_v17_plan,
+    gemini_robot_max_v17_plan,
+    qwen_deepening_max_v29_plan,
+    qwen_multi_ai_max_v29_plan,
+    grok_deepening_v18_plan,
+    grok_accessibility_max_v18_plan,
+    gemini_deepening_v18_plan,
+    gemini_accessibility_max_v18_plan,
+    deepseek_deepening_v26_plan,
+    deepseek_robot_max_v26_plan,
+    gemini_deepening_v19_plan,
+    gemini_pilot_max_v19_plan,
+    grok_deepening_v19_plan,
+    grok_pilot_max_v19_plan,
+    gemini_deepening_v20_plan,
+    gemini_robot_max_v20_plan,
+    deepseek_deepening_v27_plan,
+    deepseek_accessibility_max_v27_plan,
+    gemini_deepening_v21_plan,
+    gemini_accessibility_max_v21_plan,
+    grok_deepening_v20_plan,
+    grok_robot_max_v20_plan,
+    gemini_deepening_v22_plan,
+    gemini_pilot_max_v22_plan,
+    qwen_deepening_max_v30_plan,
+    qwen_multi_ai_max_v30_plan,
+    deepseek_deepening_v28_plan,
+    deepseek_pilot_max_v28_plan,
+    gemini_deepening_v23_plan,
+    gemini_robot_max_v23_plan,
+    gemini_deepening_v24_plan,
+    gemini_accessibility_max_v24_plan,
+    grok_deepening_v21_plan,
+    grok_accessibility_max_v21_plan,
+    deepseek_deepening_v29_plan,
+    deepseek_robot_max_v29_plan,
+    gemini_deepening_v25_plan,
+    gemini_pilot_max_v25_plan,
+    gemini_deepening_v26_plan,
+    gemini_robot_max_v26_plan,
+    grok_deepening_v22_plan,
+    grok_pilot_max_v22_plan,
+    deepseek_deepening_v30_plan,
+    deepseek_accessibility_max_v30_plan,
+    qwen_deepening_max_v31_plan,
+    qwen_multi_ai_max_v31_plan,
+    deepseek_deepening_v31_plan,
+    deepseek_pilot_max_v31_plan,
+    grok_deepening_v23_plan,
+    grok_robot_max_v23_plan,
+    deepseek_deepening_v32_plan,
+    deepseek_robot_max_v32_plan,
+    qwen_deepening_max_v32_plan,
+    qwen_multi_ai_max_v32_plan,
+    deepseek_deepening_v33_plan,
+    deepseek_accessibility_max_v33_plan,
+    deepseek_deepening_v34_plan,
+    deepseek_pilot_max_v34_plan,
+    qwen_deepening_max_v33_plan,
+    qwen_multi_ai_max_v33_plan,
+    qwen_deepening_max_v34_plan,
+    qwen_multi_ai_max_v34_plan,
+    qwen_deepening_max_v35_plan,
+    qwen_multi_ai_max_v35_plan,
+    qwen_deepening_max_v36_plan,
+    qwen_multi_ai_max_v36_plan,
+    qwen_deepening_max_v37_plan,
+    qwen_multi_ai_max_v37_plan,
+    duck_deepening_v1_plan,
+    duck_multi_ai_v1_plan,
+    qwen_deepening_max_v38_plan,
+    qwen_multi_ai_max_v38_plan,
+    duck_deepening_v2_plan,
+    duck_multi_ai_v2_plan,
+    perplexity_deepening_v1_plan,
+    perplexity_multi_ai_v1_plan,
+    duck_deepening_v3_plan,
+    duck_multi_ai_v3_plan,
+    poe_deepening_v1_plan,
+    poe_multi_ai_v1_plan,
+    perplexity_deepening_v2_plan,
+    perplexity_multi_ai_v2_plan,
+    duck_deepening_v4_plan,
+    duck_multi_ai_v4_plan,
+    poe_deepening_v2_plan,
+    poe_multi_ai_v2_plan,
+    perplexity_deepening_v3_plan,
+    perplexity_multi_ai_v3_plan,
+    mistral_deepening_v1_plan,
+    mistral_multi_ai_v1_plan,
     grok_deepening_v10_plan,
     grok_pilot_max_v10_plan,
     grok_deepening_v8_plan,
@@ -7292,3 +7414,381 @@ class TestDeepComplexQuality(unittest.TestCase):
             "GLOBAL", "plan_tasks", True, True)["ok"])
         self.assertTrue(release_gate_deep_check("GLOBAL", 700, 1500, True, True)["ok"])
         self.assertFalse(release_gate_deep_check("GLOBAL", 0, 1500, True, True)["ok"])
+
+
+class TestDeepComplexEveryday(unittest.TestCase):
+    def test_bill_and_grocery_plans(self):
+        bills = bill_due_deep_plan("GLOBAL", [
+            {"name": "rent", "due": "2026-12-20", "amount": 1000},
+            {"name": "internet", "due": "2026-12-30", "amount": 100}],
+            "2026-12-26")
+        self.assertEqual(bills["overdue"], ["rent"])
+        self.assertEqual(bills["total_due_soon"], 1100.0)
+        grocery = grocery_list_deep_plan("GLOBAL", {"rice": 1}, {"rice": 3, "beans": 2})
+        self.assertEqual(grocery["shopping_list"], {"rice": 2.0, "beans": 2.0})
+
+    def test_habit_meeting_document_plans(self):
+        habit = habit_streak_deep_plan(
+            "GLOBAL", ["2026-12-24", "2026-12-25", "2026-12-26"])
+        self.assertEqual(habit["current_streak"], 3)
+        meeting = meeting_time_deep_plan("GLOBAL", {
+            "ana": [["2026-12-27T10:00:00", "2026-12-27T11:00:00"]],
+            "bob": [["2026-12-27T10:30:00", "2026-12-27T12:00:00"]]}, 60)
+        self.assertEqual(len(meeting["busy_blocks"]), 1)
+        docs = document_expiry_deep_check("GLOBAL", [
+            {"name": "passport", "expiry": "2027-01-10"}], "2026-12-26")
+        self.assertEqual(docs["buckets"]["within_30_days"], ["passport"])
+
+    def test_water_travel_plant_plans(self):
+        self.assertEqual(water_intake_deep_plan("GLOBAL", 70, "light")
+                         ["estimated_liters_per_day"], 2.1)
+        trip = travel_budget_deep_plan("GLOBAL", 500, 600, 100, 3, 2000)
+        self.assertEqual(trip["estimated_total"], 1400.0)
+        self.assertTrue(trip["ok"])
+        plants = plant_watering_deep_plan("GLOBAL", [
+            {"name": "fern", "every_days": 3, "last_watered": "2026-12-22"},
+            {"name": "cactus", "every_days": 14, "last_watered": "2026-12-22"}],
+            "2026-12-26")
+        self.assertEqual(plants["water_today"], ["fern"])
+
+
+class TestGrokDeepeningV11(unittest.TestCase):
+    def test_grok_deepening_v11_plan(self):
+        self.assertTrue(grok_deepening_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_robot_max_v11_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v26_plan(self):
+        self.assertTrue(qwen_deepening_max_v26_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v26_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV12(unittest.TestCase):
+    def test_grok_deepening_v12_plan(self):
+        self.assertTrue(grok_deepening_v12_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_accessibility_max_v12_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV13(unittest.TestCase):
+    def test_grok_deepening_v13_plan(self):
+        self.assertTrue(grok_deepening_v13_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_pilot_max_v13_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v27_plan(self):
+        self.assertTrue(qwen_deepening_max_v27_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v27_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV14(unittest.TestCase):
+    def test_grok_deepening_v14_plan(self):
+        self.assertTrue(grok_deepening_v14_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_robot_max_v14_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV15(unittest.TestCase):
+    def test_grok_deepening_v15_plan(self):
+        self.assertTrue(grok_deepening_v15_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_accessibility_max_v15_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v28_plan(self):
+        self.assertTrue(qwen_deepening_max_v28_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v28_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV16(unittest.TestCase):
+    def test_grok_deepening_v16_plan(self):
+        self.assertTrue(grok_deepening_v16_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_pilot_max_v16_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV17(unittest.TestCase):
+    def test_grok_deepening_v17_plan(self):
+        self.assertTrue(grok_deepening_v17_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_robot_max_v17_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV16(unittest.TestCase):
+    def test_gemini_deepening_v16_plan(self):
+        self.assertTrue(gemini_deepening_v16_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_pilot_max_v16_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV25(unittest.TestCase):
+    def test_deepseek_deepening_v25_plan(self):
+        self.assertTrue(deepseek_deepening_v25_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_pilot_max_v25_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV17(unittest.TestCase):
+    def test_gemini_deepening_v17_plan(self):
+        self.assertTrue(gemini_deepening_v17_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_robot_max_v17_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v29_plan(self):
+        self.assertTrue(qwen_deepening_max_v29_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v29_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV18(unittest.TestCase):
+    def test_grok_deepening_v18_plan(self):
+        self.assertTrue(grok_deepening_v18_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_accessibility_max_v18_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV18(unittest.TestCase):
+    def test_gemini_deepening_v18_plan(self):
+        self.assertTrue(gemini_deepening_v18_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_accessibility_max_v18_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV26(unittest.TestCase):
+    def test_deepseek_deepening_v26_plan(self):
+        self.assertTrue(deepseek_deepening_v26_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_robot_max_v26_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV19(unittest.TestCase):
+    def test_gemini_deepening_v19_plan(self):
+        self.assertTrue(gemini_deepening_v19_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_pilot_max_v19_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV19(unittest.TestCase):
+    def test_grok_deepening_v19_plan(self):
+        self.assertTrue(grok_deepening_v19_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_pilot_max_v19_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV20(unittest.TestCase):
+    def test_gemini_deepening_v20_plan(self):
+        self.assertTrue(gemini_deepening_v20_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_robot_max_v20_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV27(unittest.TestCase):
+    def test_deepseek_deepening_v27_plan(self):
+        self.assertTrue(deepseek_deepening_v27_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_accessibility_max_v27_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV21(unittest.TestCase):
+    def test_gemini_deepening_v21_plan(self):
+        self.assertTrue(gemini_deepening_v21_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_accessibility_max_v21_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV20(unittest.TestCase):
+    def test_grok_deepening_v20_plan(self):
+        self.assertTrue(grok_deepening_v20_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_robot_max_v20_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV22(unittest.TestCase):
+    def test_gemini_deepening_v22_plan(self):
+        self.assertTrue(gemini_deepening_v22_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_pilot_max_v22_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v30_plan(self):
+        self.assertTrue(qwen_deepening_max_v30_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v30_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV28(unittest.TestCase):
+    def test_deepseek_deepening_v28_plan(self):
+        self.assertTrue(deepseek_deepening_v28_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_pilot_max_v28_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV23(unittest.TestCase):
+    def test_gemini_deepening_v23_plan(self):
+        self.assertTrue(gemini_deepening_v23_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_robot_max_v23_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV24(unittest.TestCase):
+    def test_gemini_deepening_v24_plan(self):
+        self.assertTrue(gemini_deepening_v24_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_accessibility_max_v24_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV21(unittest.TestCase):
+    def test_grok_deepening_v21_plan(self):
+        self.assertTrue(grok_deepening_v21_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_accessibility_max_v21_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV29(unittest.TestCase):
+    def test_deepseek_deepening_v29_plan(self):
+        self.assertTrue(deepseek_deepening_v29_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_robot_max_v29_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV25(unittest.TestCase):
+    def test_gemini_deepening_v25_plan(self):
+        self.assertTrue(gemini_deepening_v25_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_pilot_max_v25_plan("GLOBAL")["ok"])
+
+
+class TestGeminiDeepeningV26(unittest.TestCase):
+    def test_gemini_deepening_v26_plan(self):
+        self.assertTrue(gemini_deepening_v26_plan("GLOBAL")["ok"])
+        self.assertTrue(gemini_robot_max_v26_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV22(unittest.TestCase):
+    def test_grok_deepening_v22_plan(self):
+        self.assertTrue(grok_deepening_v22_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_pilot_max_v22_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV30(unittest.TestCase):
+    def test_deepseek_deepening_v30_plan(self):
+        self.assertTrue(deepseek_deepening_v30_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_accessibility_max_v30_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v31_plan(self):
+        self.assertTrue(qwen_deepening_max_v31_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v31_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV31(unittest.TestCase):
+    def test_deepseek_deepening_v31_plan(self):
+        self.assertTrue(deepseek_deepening_v31_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_pilot_max_v31_plan("GLOBAL")["ok"])
+
+
+class TestGrokDeepeningV23(unittest.TestCase):
+    def test_grok_deepening_v23_plan(self):
+        self.assertTrue(grok_deepening_v23_plan("GLOBAL")["ok"])
+        self.assertTrue(grok_robot_max_v23_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV32(unittest.TestCase):
+    def test_deepseek_deepening_v32_plan(self):
+        self.assertTrue(deepseek_deepening_v32_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_robot_max_v32_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v32_plan(self):
+        self.assertTrue(qwen_deepening_max_v32_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v32_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV33(unittest.TestCase):
+    def test_deepseek_deepening_v33_plan(self):
+        self.assertTrue(deepseek_deepening_v33_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_accessibility_max_v33_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV34(unittest.TestCase):
+    def test_deepseek_deepening_v34_plan(self):
+        self.assertTrue(deepseek_deepening_v34_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_pilot_max_v34_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v33_plan(self):
+        self.assertTrue(qwen_deepening_max_v33_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v33_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v34_plan(self):
+        self.assertTrue(qwen_deepening_max_v34_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v34_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v35_plan(self):
+        self.assertTrue(qwen_deepening_max_v35_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v35_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v36_plan(self):
+        self.assertTrue(qwen_deepening_max_v36_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v36_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v37_plan(self):
+        self.assertTrue(qwen_deepening_max_v37_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v37_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV1(unittest.TestCase):
+    def test_duck_deepening_v1_plan(self):
+        self.assertTrue(duck_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v38_plan(self):
+        self.assertTrue(qwen_deepening_max_v38_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v38_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV2(unittest.TestCase):
+    def test_duck_deepening_v2_plan(self):
+        self.assertTrue(duck_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV1(unittest.TestCase):
+    def test_perplexity_deepening_v1_plan(self):
+        self.assertTrue(perplexity_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV3(unittest.TestCase):
+    def test_duck_deepening_v3_plan(self):
+        self.assertTrue(duck_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestPoeDeepeningV1(unittest.TestCase):
+    def test_poe_deepening_v1_plan(self):
+        self.assertTrue(poe_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(poe_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV2(unittest.TestCase):
+    def test_perplexity_deepening_v2_plan(self):
+        self.assertTrue(perplexity_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV4(unittest.TestCase):
+    def test_duck_deepening_v4_plan(self):
+        self.assertTrue(duck_deepening_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v4_plan("GLOBAL")["ok"])
+
+
+class TestPoeDeepeningV2(unittest.TestCase):
+    def test_poe_deepening_v2_plan(self):
+        self.assertTrue(poe_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(poe_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV3(unittest.TestCase):
+    def test_perplexity_deepening_v3_plan(self):
+        self.assertTrue(perplexity_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV1(unittest.TestCase):
+    def test_mistral_deepening_v1_plan(self):
+        self.assertTrue(mistral_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v1_plan("GLOBAL")["ok"])

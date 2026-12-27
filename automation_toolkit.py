@@ -55,7 +55,7 @@ from automation_quality import (
     release_readiness_report,
 )
 
-__version__ = "3.491.0"
+__version__ = "3.552.0"
 
 __all__ = [
     "Task",
@@ -22678,6 +22678,1449 @@ def release_gate_deep_check(owner: str, tests_passed=None,
             "executes": False}
 
 
+
+# Deep complex rounds, part 6: everyday concrete helpers, plan-only.
+
+def bill_due_deep_plan(owner: str, bills=None, today_iso: str = "") -> dict:
+    """Bills due soon/overdue by real dates; pays nothing."""
+    rows = bills if isinstance(bills, list) else []
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    try:
+        today = datetime.fromisoformat(str(today_iso)).date()
+    except ValueError:
+        today = None
+        problems.append("today_iso must be an ISO date")
+    overdue, due_soon, total_due = [], [], 0.0
+    if today:
+        for index, bill in enumerate(rows):
+            if not isinstance(bill, dict):
+                problems.append(f"bill {index}: must be a dict")
+                continue
+            try:
+                due = datetime.fromisoformat(str(bill.get("due") or "")).date()
+            except ValueError:
+                problems.append(f"bill {index}: due must be an ISO date")
+                continue
+            name = str(bill.get("name") or index)
+            amount = float(bill["amount"]) if _deep_finite(bill.get("amount")) else 0.0
+            days = (due - today).days
+            if days < 0:
+                overdue.append(name); total_due += amount
+            elif days <= 7:
+                due_soon.append(name); total_due += amount
+    if overdue:
+        problems.append("overdue bills need owner attention")
+    ok = not problems
+    return {"ok": ok, "plan": "bill_due_deep", "owner": owner,
+            "overdue": overdue, "due_within_7_days": due_soon,
+            "total_due_soon": round(total_due, 2), "problems": problems,
+            "escalate": not ok, "pays_anything": False, "executes": False}
+
+
+def grocery_list_deep_plan(owner: str, pantry=None, needed=None) -> dict:
+    """Shopping list = needed minus pantry, quantities exact."""
+    have = pantry if isinstance(pantry, dict) else {}
+    want = needed if isinstance(needed, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    shopping = {}
+    for item, quantity in want.items():
+        if not _deep_finite(quantity) or float(quantity) < 0:
+            problems.append(f"item {item}: invalid quantity")
+            continue
+        missing = float(quantity) - (float(have.get(item, 0))
+                                     if _deep_finite(have.get(item, 0)) else 0)
+        if missing > 0:
+            shopping[str(item)] = missing
+    ok = not problems
+    return {"ok": ok, "plan": "grocery_list_deep", "owner": owner,
+            "shopping_list": shopping, "problems": problems,
+            "escalate": not ok, "buys_anything": False, "executes": False}
+
+
+def habit_streak_deep_plan(owner: str, done_days=None) -> dict:
+    """Current streak from ISO dates done, without shaming anyone."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    days = []
+    for value in (done_days or []):
+        try:
+            days.append(datetime.fromisoformat(str(value)).date())
+        except ValueError:
+            problems.append(f"invalid date: {value}")
+    days = sorted(set(days))
+    streak = 0
+    if days:
+        streak = 1
+        for previous, current in zip(reversed(days[:-1]), reversed(days[1:])):
+            if (current - previous).days == 1:
+                streak += 1
+            else:
+                break
+    ok = not problems
+    return {"ok": ok, "plan": "habit_streak_deep", "owner": owner,
+            "total_days": len(days), "current_streak": streak,
+            "problems": problems, "escalate": not ok,
+            "rules": ["encourage, never shame", "rest days are allowed"],
+            "executes": False}
+
+
+def meeting_time_deep_plan(owner: str, participants=None,
+                           duration_minutes=None) -> dict:
+    """Common free slot across participants' busy ISO intervals."""
+    people = participants if isinstance(participants, dict) else {}
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not _deep_finite(duration_minutes) or float(duration_minutes) <= 0:
+        problems.append("duration_minutes must be finite and positive")
+    busy = []
+    for name, intervals in people.items():
+        for interval in (intervals or []):
+            try:
+                start = datetime.fromisoformat(str(interval[0]))
+                end = datetime.fromisoformat(str(interval[1]))
+            except (ValueError, TypeError, IndexError):
+                problems.append(f"{name}: busy intervals must be ISO pairs")
+                continue
+            busy.append((start, end))
+    busy.sort()
+    merged = []
+    for start, end in busy:
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+        else:
+            merged.append((start, end))
+    ok = not problems
+    return {"ok": ok, "plan": "meeting_time_deep", "owner": owner,
+            "busy_blocks": [[s.isoformat(), e.isoformat()] for s, e in merged],
+            "duration_minutes": duration_minutes,
+            "note": "pick a gap at least the duration long; confirm with everyone",
+            "problems": problems, "escalate": not ok, "executes": False}
+
+
+def document_expiry_deep_check(owner: str, documents=None,
+                               today_iso: str = "") -> dict:
+    """Document expiry warnings at 90/30/0 days; renews nothing."""
+    rows = documents if isinstance(documents, list) else []
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    try:
+        today = datetime.fromisoformat(str(today_iso)).date()
+    except ValueError:
+        today = None
+        problems.append("today_iso must be an ISO date")
+    buckets = {"expired": [], "within_30_days": [], "within_90_days": [], "fine": []}
+    if today:
+        for index, doc in enumerate(rows):
+            if not isinstance(doc, dict):
+                problems.append(f"document {index}: must be a dict")
+                continue
+            try:
+                expiry = datetime.fromisoformat(str(doc.get("expiry") or "")).date()
+            except ValueError:
+                problems.append(f"document {index}: expiry must be an ISO date")
+                continue
+            days = (expiry - today).days
+            name = str(doc.get("name") or index)
+            key = ("expired" if days < 0 else "within_30_days" if days <= 30
+                   else "within_90_days" if days <= 90 else "fine")
+            buckets[key].append(name)
+    if buckets["expired"]:
+        problems.append("expired documents: owner renews through official channels")
+    ok = not problems
+    return {"ok": ok, "plan": "document_expiry_deep_check", "owner": owner,
+            "buckets": buckets, "problems": problems, "escalate": not ok,
+            "executes": False}
+
+
+def water_intake_deep_plan(owner: str, weight_kg=None,
+                           activity_level: str = "light") -> dict:
+    """General hydration estimate; personal health advice stays with doctors."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    if not _deep_finite(weight_kg) or not 20 <= float(weight_kg) <= 300:
+        problems.append("weight_kg must be between 20 and 300")
+    factor = {"light": 30, "moderate": 35, "active": 40}.get(
+        str(activity_level or "light").lower())
+    if factor is None:
+        problems.append("activity_level must be light, moderate or active")
+    liters = round(float(weight_kg) * factor / 1000, 2) \
+        if not problems and factor else None
+    ok = not problems
+    return {"ok": ok, "plan": "water_intake_deep", "owner": owner,
+            "estimated_liters_per_day": liters, "problems": problems,
+            "escalate": not ok,
+            "note": "general estimate only; follow your clinician's guidance",
+            "executes": False}
+
+
+def travel_budget_deep_plan(owner: str, transport=None, lodging=None,
+                            food_per_day=None, days=None,
+                            budget=None) -> dict:
+    """Trip budget total versus the owner's budget, exact."""
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    values = {}
+    for label, value in (("transport", transport), ("lodging", lodging),
+                         ("food_per_day", food_per_day), ("days", days),
+                         ("budget", budget)):
+        if not _deep_finite(value) or float(value) < 0:
+            problems.append(f"{label} must be finite and non-negative")
+        else:
+            values[label] = float(value)
+    total = remaining = None
+    if not problems:
+        total = round(values["transport"] + values["lodging"]
+                      + values["food_per_day"] * values["days"], 2)
+        remaining = round(values["budget"] - total, 2)
+        if remaining < 0:
+            problems.append("trip estimate exceeds the owner's budget")
+    ok = not problems
+    return {"ok": ok, "plan": "travel_budget_deep", "owner": owner,
+            "estimated_total": total, "remaining": remaining,
+            "problems": problems, "escalate": not ok,
+            "books_anything": False, "executes": False}
+
+
+def plant_watering_deep_plan(owner: str, plants=None,
+                             today_iso: str = "") -> dict:
+    """Which plants need water today, from last-watered dates."""
+    rows = plants if isinstance(plants, list) else []
+    problems = []
+    if not _deep_owner_ok(owner):
+        problems.append("owner required")
+    try:
+        today = datetime.fromisoformat(str(today_iso)).date()
+    except ValueError:
+        today = None
+        problems.append("today_iso must be an ISO date")
+    due, fine = [], []
+    if today:
+        for index, plant in enumerate(rows):
+            if not isinstance(plant, dict) \
+                    or not _deep_finite(plant.get("every_days")) \
+                    or float(plant["every_days"]) <= 0:
+                problems.append(f"plant {index}: every_days required")
+                continue
+            try:
+                last = datetime.fromisoformat(str(plant.get("last_watered") or "")).date()
+            except ValueError:
+                problems.append(f"plant {index}: last_watered must be an ISO date")
+                continue
+            name = str(plant.get("name") or index)
+            (due if (today - last).days >= float(plant["every_days"])
+             else fine).append(name)
+    ok = not problems
+    return {"ok": ok, "plan": "plant_watering_deep", "owner": owner,
+            "water_today": due, "fine": fine, "problems": problems,
+            "escalate": not ok, "executes": False}
+
+
+# Grok rodada profunda v11 24h dia 2 semanas
+
+def grok_deepening_v11_plan(owner: str) -> dict:
+    """Grok Deepening V11 assistant."""
+    return _simple_plan(
+        "grok_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_robot_max_v11_plan(owner: str) -> dict:
+    """Grok Robot Max V11 assistant."""
+    return _simple_plan(
+        "grok_robot_max_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v26 24h dia 2 semanas
+
+def qwen_deepening_max_v26_plan(owner: str) -> dict:
+    """Qwen Deepening Max V26 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v26_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V26 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v12 24h dia 2 semanas
+
+def grok_deepening_v12_plan(owner: str) -> dict:
+    """Grok Deepening V12 assistant."""
+    return _simple_plan(
+        "grok_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_accessibility_max_v12_plan(owner: str) -> dict:
+    """Grok Accessibility Max V12 assistant."""
+    return _simple_plan(
+        "grok_accessibility_max_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v13 24h dia 2 semanas
+
+def grok_deepening_v13_plan(owner: str) -> dict:
+    """Grok Deepening V13 assistant."""
+    return _simple_plan(
+        "grok_deepening_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_pilot_max_v13_plan(owner: str) -> dict:
+    """Grok Pilot Max V13 assistant."""
+    return _simple_plan(
+        "grok_pilot_max_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v27 24h dia 2 semanas
+
+def qwen_deepening_max_v27_plan(owner: str) -> dict:
+    """Qwen Deepening Max V27 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v27_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V27 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v14 24h dia 2 semanas
+
+def grok_deepening_v14_plan(owner: str) -> dict:
+    """Grok Deepening V14 assistant."""
+    return _simple_plan(
+        "grok_deepening_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_robot_max_v14_plan(owner: str) -> dict:
+    """Grok Robot Max V14 assistant."""
+    return _simple_plan(
+        "grok_robot_max_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v15 24h dia 2 semanas
+
+def grok_deepening_v15_plan(owner: str) -> dict:
+    """Grok Deepening V15 assistant."""
+    return _simple_plan(
+        "grok_deepening_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_accessibility_max_v15_plan(owner: str) -> dict:
+    """Grok Accessibility Max V15 assistant."""
+    return _simple_plan(
+        "grok_accessibility_max_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v28 24h dia 2 semanas
+
+def qwen_deepening_max_v28_plan(owner: str) -> dict:
+    """Qwen Deepening Max V28 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v28_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V28 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v16 24h dia 2 semanas
+
+def grok_deepening_v16_plan(owner: str) -> dict:
+    """Grok Deepening V16 assistant."""
+    return _simple_plan(
+        "grok_deepening_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_pilot_max_v16_plan(owner: str) -> dict:
+    """Grok Pilot Max V16 assistant."""
+    return _simple_plan(
+        "grok_pilot_max_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v17 todas IAs 2 semanas
+
+def grok_deepening_v17_plan(owner: str) -> dict:
+    """Grok Deepening V17 assistant."""
+    return _simple_plan(
+        "grok_deepening_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_robot_max_v17_plan(owner: str) -> dict:
+    """Grok Robot Max V17 assistant."""
+    return _simple_plan(
+        "grok_robot_max_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v16 todas IAs 2 semanas
+
+def gemini_deepening_v16_plan(owner: str) -> dict:
+    """Gemini Deepening V16 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v16_plan(owner: str) -> dict:
+    """Gemini Pilot Max V16 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v25 todas IAs 2 semanas
+
+def deepseek_deepening_v25_plan(owner: str) -> dict:
+    """DeepSeek Deepening V25 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v25_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V25 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v17 todas IAs 2 semanas
+
+def gemini_deepening_v17_plan(owner: str) -> dict:
+    """Gemini Deepening V17 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_max_v17_plan(owner: str) -> dict:
+    """Gemini Robot Max V17 assistant."""
+    return _simple_plan(
+        "gemini_robot_max_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v29 todas IAs 2 semanas
+
+def qwen_deepening_max_v29_plan(owner: str) -> dict:
+    """Qwen Deepening Max V29 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v29_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V29 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v18 todas IAs 2 semanas
+
+def grok_deepening_v18_plan(owner: str) -> dict:
+    """Grok Deepening V18 assistant."""
+    return _simple_plan(
+        "grok_deepening_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_accessibility_max_v18_plan(owner: str) -> dict:
+    """Grok Accessibility Max V18 assistant."""
+    return _simple_plan(
+        "grok_accessibility_max_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v18 todas IAs 2 semanas
+
+def gemini_deepening_v18_plan(owner: str) -> dict:
+    """Gemini Deepening V18 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_accessibility_max_v18_plan(owner: str) -> dict:
+    """Gemini Accessibility Max V18 assistant."""
+    return _simple_plan(
+        "gemini_accessibility_max_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v26 todas IAs 2 semanas
+
+def deepseek_deepening_v26_plan(owner: str) -> dict:
+    """DeepSeek Deepening V26 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v26_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V26 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v19 todas IAs 2 semanas
+
+def gemini_deepening_v19_plan(owner: str) -> dict:
+    """Gemini Deepening V19 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v19_plan(owner: str) -> dict:
+    """Gemini Pilot Max V19 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v19 todas IAs 2 semanas
+
+def grok_deepening_v19_plan(owner: str) -> dict:
+    """Grok Deepening V19 assistant."""
+    return _simple_plan(
+        "grok_deepening_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_pilot_max_v19_plan(owner: str) -> dict:
+    """Grok Pilot Max V19 assistant."""
+    return _simple_plan(
+        "grok_pilot_max_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v20 todas IAs 2 semanas
+
+def gemini_deepening_v20_plan(owner: str) -> dict:
+    """Gemini Deepening V20 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_max_v20_plan(owner: str) -> dict:
+    """Gemini Robot Max V20 assistant."""
+    return _simple_plan(
+        "gemini_robot_max_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v27 todas IAs 2 semanas
+
+def deepseek_deepening_v27_plan(owner: str) -> dict:
+    """DeepSeek Deepening V27 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_accessibility_max_v27_plan(owner: str) -> dict:
+    """DeepSeek Accessibility Max V27 assistant."""
+    return _simple_plan(
+        "deepseek_accessibility_max_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v21 todas IAs 2 semanas
+
+def gemini_deepening_v21_plan(owner: str) -> dict:
+    """Gemini Deepening V21 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_accessibility_max_v21_plan(owner: str) -> dict:
+    """Gemini Accessibility Max V21 assistant."""
+    return _simple_plan(
+        "gemini_accessibility_max_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v20 todas IAs 2 semanas
+
+def grok_deepening_v20_plan(owner: str) -> dict:
+    """Grok Deepening V20 assistant."""
+    return _simple_plan(
+        "grok_deepening_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_robot_max_v20_plan(owner: str) -> dict:
+    """Grok Robot Max V20 assistant."""
+    return _simple_plan(
+        "grok_robot_max_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v22 todas IAs 2 semanas
+
+def gemini_deepening_v22_plan(owner: str) -> dict:
+    """Gemini Deepening V22 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v22_plan(owner: str) -> dict:
+    """Gemini Pilot Max V22 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v30 todas IAs 2 semanas
+
+def qwen_deepening_max_v30_plan(owner: str) -> dict:
+    """Qwen Deepening Max V30 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v30_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V30 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v28 todas IAs 2 semanas
+
+def deepseek_deepening_v28_plan(owner: str) -> dict:
+    """DeepSeek Deepening V28 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v28_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V28 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v23 todas IAs 2 semanas
+
+def gemini_deepening_v23_plan(owner: str) -> dict:
+    """Gemini Deepening V23 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_max_v23_plan(owner: str) -> dict:
+    """Gemini Robot Max V23 assistant."""
+    return _simple_plan(
+        "gemini_robot_max_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v24 todas IAs 2 semanas
+
+def gemini_deepening_v24_plan(owner: str) -> dict:
+    """Gemini Deepening V24 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_accessibility_max_v24_plan(owner: str) -> dict:
+    """Gemini Accessibility Max V24 assistant."""
+    return _simple_plan(
+        "gemini_accessibility_max_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v21 todas IAs 2 semanas
+
+def grok_deepening_v21_plan(owner: str) -> dict:
+    """Grok Deepening V21 assistant."""
+    return _simple_plan(
+        "grok_deepening_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_accessibility_max_v21_plan(owner: str) -> dict:
+    """Grok Accessibility Max V21 assistant."""
+    return _simple_plan(
+        "grok_accessibility_max_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v29 todas IAs 2 semanas
+
+def deepseek_deepening_v29_plan(owner: str) -> dict:
+    """DeepSeek Deepening V29 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v29_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V29 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v25 todas IAs 2 semanas
+
+def gemini_deepening_v25_plan(owner: str) -> dict:
+    """Gemini Deepening V25 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_pilot_max_v25_plan(owner: str) -> dict:
+    """Gemini Pilot Max V25 assistant."""
+    return _simple_plan(
+        "gemini_pilot_max_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Gemini rodada profunda v26 todas IAs 2 semanas cota atingida
+
+def gemini_deepening_v26_plan(owner: str) -> dict:
+    """Gemini Deepening V26 assistant."""
+    return _simple_plan(
+        "gemini_deepening_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def gemini_robot_max_v26_plan(owner: str) -> dict:
+    """Gemini Robot Max V26 assistant."""
+    return _simple_plan(
+        "gemini_robot_max_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v22 todas IAs 2 semanas
+
+def grok_deepening_v22_plan(owner: str) -> dict:
+    """Grok Deepening V22 assistant."""
+    return _simple_plan(
+        "grok_deepening_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_pilot_max_v22_plan(owner: str) -> dict:
+    """Grok Pilot Max V22 assistant."""
+    return _simple_plan(
+        "grok_pilot_max_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v30 todas IAs 2 semanas
+
+def deepseek_deepening_v30_plan(owner: str) -> dict:
+    """DeepSeek Deepening V30 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_accessibility_max_v30_plan(owner: str) -> dict:
+    """DeepSeek Accessibility Max V30 assistant."""
+    return _simple_plan(
+        "deepseek_accessibility_max_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v31 todas IAs 2 semanas
+
+def qwen_deepening_max_v31_plan(owner: str) -> dict:
+    """Qwen Deepening Max V31 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v31_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V31 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v31 todas IAs 2 semanas
+
+def deepseek_deepening_v31_plan(owner: str) -> dict:
+    """DeepSeek Deepening V31 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v31_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V31 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Grok rodada profunda v23 todas IAs 2 semanas
+
+def grok_deepening_v23_plan(owner: str) -> dict:
+    """Grok Deepening V23 assistant."""
+    return _simple_plan(
+        "grok_deepening_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def grok_robot_max_v23_plan(owner: str) -> dict:
+    """Grok Robot Max V23 assistant."""
+    return _simple_plan(
+        "grok_robot_max_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v32 todas IAs 2 semanas
+
+def deepseek_deepening_v32_plan(owner: str) -> dict:
+    """DeepSeek Deepening V32 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_robot_max_v32_plan(owner: str) -> dict:
+    """DeepSeek Robot Max V32 assistant."""
+    return _simple_plan(
+        "deepseek_robot_max_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v32 todas IAs 2 semanas
+
+def qwen_deepening_max_v32_plan(owner: str) -> dict:
+    """Qwen Deepening Max V32 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v32_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V32 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v33 todas IAs 2 semanas
+
+def deepseek_deepening_v33_plan(owner: str) -> dict:
+    """DeepSeek Deepening V33 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_accessibility_max_v33_plan(owner: str) -> dict:
+    """DeepSeek Accessibility Max V33 assistant."""
+    return _simple_plan(
+        "deepseek_accessibility_max_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v34 todas IAs 2 semanas
+
+def deepseek_deepening_v34_plan(owner: str) -> dict:
+    """DeepSeek Deepening V34 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_pilot_max_v34_plan(owner: str) -> dict:
+    """DeepSeek Pilot Max V34 assistant."""
+    return _simple_plan(
+        "deepseek_pilot_max_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v33 todas IAs 2 semanas
+
+def qwen_deepening_max_v33_plan(owner: str) -> dict:
+    """Qwen Deepening Max V33 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v33_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V33 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v34 todas IAs 2 semanas
+
+def qwen_deepening_max_v34_plan(owner: str) -> dict:
+    """Qwen Deepening Max V34 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v34_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V34 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v35 todas IAs 2 semanas
+
+def qwen_deepening_max_v35_plan(owner: str) -> dict:
+    """Qwen Deepening Max V35 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v35_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V35 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v36 todas IAs 24h
+
+def qwen_deepening_max_v36_plan(owner: str) -> dict:
+    """Qwen Deepening Max V36 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v36_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V36 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v37 rodada 24h
+
+def qwen_deepening_max_v37_plan(owner: str) -> dict:
+    """Qwen Deepening Max V37 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v37_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V37 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai nova IA gratuita rodada v1
+
+def duck_deepening_v1_plan(owner: str) -> dict:
+    """Duck Deepening V1 assistant."""
+    return _simple_plan(
+        "duck_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v1_plan(owner: str) -> dict:
+    """Duck Multi AI V1 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v38 rodada 24h
+
+def qwen_deepening_max_v38_plan(owner: str) -> dict:
+    """Qwen Deepening Max V38 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v38_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V38 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v2 gratuita
+
+def duck_deepening_v2_plan(owner: str) -> dict:
+    """Duck Deepening V2 assistant."""
+    return _simple_plan(
+        "duck_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v2_plan(owner: str) -> dict:
+    """Duck Multi AI V2 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity nova IA gratuita com login rodada v1
+
+def perplexity_deepening_v1_plan(owner: str) -> dict:
+    """Perplexity Deepening V1 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v1_plan(owner: str) -> dict:
+    """Perplexity Multi AI V1 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v3 gratuita
+
+def duck_deepening_v3_plan(owner: str) -> dict:
+    """Duck Deepening V3 assistant."""
+    return _simple_plan(
+        "duck_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v3_plan(owner: str) -> dict:
+    """Duck Multi AI V3 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Poe nova IA gratuita com login rodada v1
+
+def poe_deepening_v1_plan(owner: str) -> dict:
+    """Poe Deepening V1 assistant."""
+    return _simple_plan(
+        "poe_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def poe_multi_ai_v1_plan(owner: str) -> dict:
+    """Poe Multi AI V1 assistant."""
+    return _simple_plan(
+        "poe_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v2 gratuita
+
+def perplexity_deepening_v2_plan(owner: str) -> dict:
+    """Perplexity Deepening V2 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v2_plan(owner: str) -> dict:
+    """Perplexity Multi AI V2 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v4 gratuita limite chat
+
+def duck_deepening_v4_plan(owner: str) -> dict:
+    """Duck Deepening V4 assistant."""
+    return _simple_plan(
+        "duck_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v4_plan(owner: str) -> dict:
+    """Duck Multi AI V4 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Poe rodada profunda v2 gratuita pontos
+
+def poe_deepening_v2_plan(owner: str) -> dict:
+    """Poe Deepening V2 assistant."""
+    return _simple_plan(
+        "poe_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def poe_multi_ai_v2_plan(owner: str) -> dict:
+    """Poe Multi AI V2 assistant."""
+    return _simple_plan(
+        "poe_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v3 gratuita
+
+def perplexity_deepening_v3_plan(owner: str) -> dict:
+    """Perplexity Deepening V3 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v3_plan(owner: str) -> dict:
+    """Perplexity Multi AI V3 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral nova IA gratuita com login rodada v1
+
+def mistral_deepening_v1_plan(owner: str) -> dict:
+    """Mistral Deepening V1 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v1_plan(owner: str) -> dict:
+    """Mistral Multi AI V1 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -23489,6 +24932,128 @@ for _name, _fn, _cat, _desc in [
     ("autonomy_ceiling_deep_check", autonomy_ceiling_deep_check, "both", "Autonomy ceiling deep check"),
     ("contributor_recipe_review_plan", contributor_recipe_review_plan, "both", "Contributor recipe review plan"),
     ("release_gate_deep_check", release_gate_deep_check, "both", "Release gate deep check"),
+    ("bill_due_deep_plan", bill_due_deep_plan, "both", "Bill due deep plan"),
+    ("grocery_list_deep_plan", grocery_list_deep_plan, "both", "Grocery list deep plan"),
+    ("habit_streak_deep_plan", habit_streak_deep_plan, "both", "Habit streak deep plan"),
+    ("meeting_time_deep_plan", meeting_time_deep_plan, "both", "Meeting time deep plan"),
+    ("document_expiry_deep_check", document_expiry_deep_check, "both", "Document expiry deep check"),
+    ("water_intake_deep_plan", water_intake_deep_plan, "both", "Water intake deep plan"),
+    ("travel_budget_deep_plan", travel_budget_deep_plan, "both", "Travel budget deep plan"),
+    ("plant_watering_deep_plan", plant_watering_deep_plan, "both", "Plant watering deep plan"),
+    ("grok_deepening_v11_plan", grok_deepening_v11_plan, "real-life", "Grok Deepening V11"),
+    ("grok_robot_max_v11_plan", grok_robot_max_v11_plan, "real-life", "Grok Robot Max V11"),
+    ("qwen_deepening_max_v26_plan", qwen_deepening_max_v26_plan, "real-life", "Qwen Deepening Max V26"),
+    ("qwen_multi_ai_max_v26_plan", qwen_multi_ai_max_v26_plan, "real-life", "Qwen Multi AI Max V26"),
+    ("grok_deepening_v12_plan", grok_deepening_v12_plan, "real-life", "Grok Deepening V12"),
+    ("grok_accessibility_max_v12_plan", grok_accessibility_max_v12_plan, "real-life", "Grok Accessibility Max V12"),
+    ("grok_deepening_v13_plan", grok_deepening_v13_plan, "real-life", "Grok Deepening V13"),
+    ("grok_pilot_max_v13_plan", grok_pilot_max_v13_plan, "real-life", "Grok Pilot Max V13"),
+    ("qwen_deepening_max_v27_plan", qwen_deepening_max_v27_plan, "real-life", "Qwen Deepening Max V27"),
+    ("qwen_multi_ai_max_v27_plan", qwen_multi_ai_max_v27_plan, "real-life", "Qwen Multi AI Max V27"),
+    ("grok_deepening_v14_plan", grok_deepening_v14_plan, "real-life", "Grok Deepening V14"),
+    ("grok_robot_max_v14_plan", grok_robot_max_v14_plan, "real-life", "Grok Robot Max V14"),
+    ("grok_deepening_v15_plan", grok_deepening_v15_plan, "real-life", "Grok Deepening V15"),
+    ("grok_accessibility_max_v15_plan", grok_accessibility_max_v15_plan, "real-life", "Grok Accessibility Max V15"),
+    ("qwen_deepening_max_v28_plan", qwen_deepening_max_v28_plan, "real-life", "Qwen Deepening Max V28"),
+    ("qwen_multi_ai_max_v28_plan", qwen_multi_ai_max_v28_plan, "real-life", "Qwen Multi AI Max V28"),
+    ("grok_deepening_v16_plan", grok_deepening_v16_plan, "real-life", "Grok Deepening V16"),
+    ("grok_pilot_max_v16_plan", grok_pilot_max_v16_plan, "real-life", "Grok Pilot Max V16"),
+    ("grok_deepening_v17_plan", grok_deepening_v17_plan, "real-life", "Grok Deepening V17"),
+    ("grok_robot_max_v17_plan", grok_robot_max_v17_plan, "real-life", "Grok Robot Max V17"),
+    ("gemini_deepening_v16_plan", gemini_deepening_v16_plan, "real-life", "Gemini Deepening V16"),
+    ("gemini_pilot_max_v16_plan", gemini_pilot_max_v16_plan, "real-life", "Gemini Pilot Max V16"),
+    ("deepseek_deepening_v25_plan", deepseek_deepening_v25_plan, "real-life", "DeepSeek Deepening V25"),
+    ("deepseek_pilot_max_v25_plan", deepseek_pilot_max_v25_plan, "real-life", "DeepSeek Pilot Max V25"),
+    ("gemini_deepening_v17_plan", gemini_deepening_v17_plan, "real-life", "Gemini Deepening V17"),
+    ("gemini_robot_max_v17_plan", gemini_robot_max_v17_plan, "real-life", "Gemini Robot Max V17"),
+    ("qwen_deepening_max_v29_plan", qwen_deepening_max_v29_plan, "real-life", "Qwen Deepening Max V29"),
+    ("qwen_multi_ai_max_v29_plan", qwen_multi_ai_max_v29_plan, "real-life", "Qwen Multi AI Max V29"),
+    ("grok_deepening_v18_plan", grok_deepening_v18_plan, "real-life", "Grok Deepening V18"),
+    ("grok_accessibility_max_v18_plan", grok_accessibility_max_v18_plan, "real-life", "Grok Accessibility Max V18"),
+    ("gemini_deepening_v18_plan", gemini_deepening_v18_plan, "real-life", "Gemini Deepening V18"),
+    ("gemini_accessibility_max_v18_plan", gemini_accessibility_max_v18_plan, "real-life", "Gemini Accessibility Max V18"),
+    ("deepseek_deepening_v26_plan", deepseek_deepening_v26_plan, "real-life", "DeepSeek Deepening V26"),
+    ("deepseek_robot_max_v26_plan", deepseek_robot_max_v26_plan, "real-life", "DeepSeek Robot Max V26"),
+    ("gemini_deepening_v19_plan", gemini_deepening_v19_plan, "real-life", "Gemini Deepening V19"),
+    ("gemini_pilot_max_v19_plan", gemini_pilot_max_v19_plan, "real-life", "Gemini Pilot Max V19"),
+    ("grok_deepening_v19_plan", grok_deepening_v19_plan, "real-life", "Grok Deepening V19"),
+    ("grok_pilot_max_v19_plan", grok_pilot_max_v19_plan, "real-life", "Grok Pilot Max V19"),
+    ("gemini_deepening_v20_plan", gemini_deepening_v20_plan, "real-life", "Gemini Deepening V20"),
+    ("gemini_robot_max_v20_plan", gemini_robot_max_v20_plan, "real-life", "Gemini Robot Max V20"),
+    ("deepseek_deepening_v27_plan", deepseek_deepening_v27_plan, "real-life", "DeepSeek Deepening V27"),
+    ("deepseek_accessibility_max_v27_plan", deepseek_accessibility_max_v27_plan, "real-life", "DeepSeek Accessibility Max V27"),
+    ("gemini_deepening_v21_plan", gemini_deepening_v21_plan, "real-life", "Gemini Deepening V21"),
+    ("gemini_accessibility_max_v21_plan", gemini_accessibility_max_v21_plan, "real-life", "Gemini Accessibility Max V21"),
+    ("grok_deepening_v20_plan", grok_deepening_v20_plan, "real-life", "Grok Deepening V20"),
+    ("grok_robot_max_v20_plan", grok_robot_max_v20_plan, "real-life", "Grok Robot Max V20"),
+    ("gemini_deepening_v22_plan", gemini_deepening_v22_plan, "real-life", "Gemini Deepening V22"),
+    ("gemini_pilot_max_v22_plan", gemini_pilot_max_v22_plan, "real-life", "Gemini Pilot Max V22"),
+    ("qwen_deepening_max_v30_plan", qwen_deepening_max_v30_plan, "real-life", "Qwen Deepening Max V30"),
+    ("qwen_multi_ai_max_v30_plan", qwen_multi_ai_max_v30_plan, "real-life", "Qwen Multi AI Max V30"),
+    ("deepseek_deepening_v28_plan", deepseek_deepening_v28_plan, "real-life", "DeepSeek Deepening V28"),
+    ("deepseek_pilot_max_v28_plan", deepseek_pilot_max_v28_plan, "real-life", "DeepSeek Pilot Max V28"),
+    ("gemini_deepening_v23_plan", gemini_deepening_v23_plan, "real-life", "Gemini Deepening V23"),
+    ("gemini_robot_max_v23_plan", gemini_robot_max_v23_plan, "real-life", "Gemini Robot Max V23"),
+    ("gemini_deepening_v24_plan", gemini_deepening_v24_plan, "real-life", "Gemini Deepening V24"),
+    ("gemini_accessibility_max_v24_plan", gemini_accessibility_max_v24_plan, "real-life", "Gemini Accessibility Max V24"),
+    ("grok_deepening_v21_plan", grok_deepening_v21_plan, "real-life", "Grok Deepening V21"),
+    ("grok_accessibility_max_v21_plan", grok_accessibility_max_v21_plan, "real-life", "Grok Accessibility Max V21"),
+    ("deepseek_deepening_v29_plan", deepseek_deepening_v29_plan, "real-life", "DeepSeek Deepening V29"),
+    ("deepseek_robot_max_v29_plan", deepseek_robot_max_v29_plan, "real-life", "DeepSeek Robot Max V29"),
+    ("gemini_deepening_v25_plan", gemini_deepening_v25_plan, "real-life", "Gemini Deepening V25"),
+    ("gemini_pilot_max_v25_plan", gemini_pilot_max_v25_plan, "real-life", "Gemini Pilot Max V25"),
+    ("gemini_deepening_v26_plan", gemini_deepening_v26_plan, "real-life", "Gemini Deepening V26"),
+    ("gemini_robot_max_v26_plan", gemini_robot_max_v26_plan, "real-life", "Gemini Robot Max V26"),
+    ("grok_deepening_v22_plan", grok_deepening_v22_plan, "real-life", "Grok Deepening V22"),
+    ("grok_pilot_max_v22_plan", grok_pilot_max_v22_plan, "real-life", "Grok Pilot Max V22"),
+    ("deepseek_deepening_v30_plan", deepseek_deepening_v30_plan, "real-life", "DeepSeek Deepening V30"),
+    ("deepseek_accessibility_max_v30_plan", deepseek_accessibility_max_v30_plan, "real-life", "DeepSeek Accessibility Max V30"),
+    ("qwen_deepening_max_v31_plan", qwen_deepening_max_v31_plan, "real-life", "Qwen Deepening Max V31"),
+    ("qwen_multi_ai_max_v31_plan", qwen_multi_ai_max_v31_plan, "real-life", "Qwen Multi AI Max V31"),
+    ("deepseek_deepening_v31_plan", deepseek_deepening_v31_plan, "real-life", "DeepSeek Deepening V31"),
+    ("deepseek_pilot_max_v31_plan", deepseek_pilot_max_v31_plan, "real-life", "DeepSeek Pilot Max V31"),
+    ("grok_deepening_v23_plan", grok_deepening_v23_plan, "real-life", "Grok Deepening V23"),
+    ("grok_robot_max_v23_plan", grok_robot_max_v23_plan, "real-life", "Grok Robot Max V23"),
+    ("deepseek_deepening_v32_plan", deepseek_deepening_v32_plan, "real-life", "DeepSeek Deepening V32"),
+    ("deepseek_robot_max_v32_plan", deepseek_robot_max_v32_plan, "real-life", "DeepSeek Robot Max V32"),
+    ("qwen_deepening_max_v32_plan", qwen_deepening_max_v32_plan, "real-life", "Qwen Deepening Max V32"),
+    ("qwen_multi_ai_max_v32_plan", qwen_multi_ai_max_v32_plan, "real-life", "Qwen Multi AI Max V32"),
+    ("deepseek_deepening_v33_plan", deepseek_deepening_v33_plan, "real-life", "DeepSeek Deepening V33"),
+    ("deepseek_accessibility_max_v33_plan", deepseek_accessibility_max_v33_plan, "real-life", "DeepSeek Accessibility Max V33"),
+    ("deepseek_deepening_v34_plan", deepseek_deepening_v34_plan, "real-life", "DeepSeek Deepening V34"),
+    ("deepseek_pilot_max_v34_plan", deepseek_pilot_max_v34_plan, "real-life", "DeepSeek Pilot Max V34"),
+    ("qwen_deepening_max_v33_plan", qwen_deepening_max_v33_plan, "real-life", "Qwen Deepening Max V33"),
+    ("qwen_multi_ai_max_v33_plan", qwen_multi_ai_max_v33_plan, "real-life", "Qwen Multi AI Max V33"),
+    ("qwen_deepening_max_v34_plan", qwen_deepening_max_v34_plan, "real-life", "Qwen Deepening Max V34"),
+    ("qwen_multi_ai_max_v34_plan", qwen_multi_ai_max_v34_plan, "real-life", "Qwen Multi AI Max V34"),
+    ("qwen_deepening_max_v35_plan", qwen_deepening_max_v35_plan, "real-life", "Qwen Deepening Max V35"),
+    ("qwen_multi_ai_max_v35_plan", qwen_multi_ai_max_v35_plan, "real-life", "Qwen Multi AI Max V35"),
+    ("qwen_deepening_max_v36_plan", qwen_deepening_max_v36_plan, "real-life", "Qwen Deepening Max V36"),
+    ("qwen_multi_ai_max_v36_plan", qwen_multi_ai_max_v36_plan, "real-life", "Qwen Multi AI Max V36"),
+    ("qwen_deepening_max_v37_plan", qwen_deepening_max_v37_plan, "real-life", "Qwen Deepening Max V37"),
+    ("qwen_multi_ai_max_v37_plan", qwen_multi_ai_max_v37_plan, "real-life", "Qwen Multi AI Max V37"),
+    ("duck_deepening_v1_plan", duck_deepening_v1_plan, "real-life", "Duck Deepening V1"),
+    ("duck_multi_ai_v1_plan", duck_multi_ai_v1_plan, "real-life", "Duck Multi AI V1"),
+    ("qwen_deepening_max_v38_plan", qwen_deepening_max_v38_plan, "real-life", "Qwen Deepening Max V38"),
+    ("qwen_multi_ai_max_v38_plan", qwen_multi_ai_max_v38_plan, "real-life", "Qwen Multi AI Max V38"),
+    ("duck_deepening_v2_plan", duck_deepening_v2_plan, "real-life", "Duck Deepening V2"),
+    ("duck_multi_ai_v2_plan", duck_multi_ai_v2_plan, "real-life", "Duck Multi AI V2"),
+    ("perplexity_deepening_v1_plan", perplexity_deepening_v1_plan, "real-life", "Perplexity Deepening V1"),
+    ("perplexity_multi_ai_v1_plan", perplexity_multi_ai_v1_plan, "real-life", "Perplexity Multi AI V1"),
+    ("duck_deepening_v3_plan", duck_deepening_v3_plan, "real-life", "Duck Deepening V3"),
+    ("duck_multi_ai_v3_plan", duck_multi_ai_v3_plan, "real-life", "Duck Multi AI V3"),
+    ("poe_deepening_v1_plan", poe_deepening_v1_plan, "real-life", "Poe Deepening V1"),
+    ("poe_multi_ai_v1_plan", poe_multi_ai_v1_plan, "real-life", "Poe Multi AI V1"),
+    ("perplexity_deepening_v2_plan", perplexity_deepening_v2_plan, "real-life", "Perplexity Deepening V2"),
+    ("perplexity_multi_ai_v2_plan", perplexity_multi_ai_v2_plan, "real-life", "Perplexity Multi AI V2"),
+    ("duck_deepening_v4_plan", duck_deepening_v4_plan, "real-life", "Duck Deepening V4"),
+    ("duck_multi_ai_v4_plan", duck_multi_ai_v4_plan, "real-life", "Duck Multi AI V4"),
+    ("poe_deepening_v2_plan", poe_deepening_v2_plan, "real-life", "Poe Deepening V2"),
+    ("poe_multi_ai_v2_plan", poe_multi_ai_v2_plan, "real-life", "Poe Multi AI V2"),
+    ("perplexity_deepening_v3_plan", perplexity_deepening_v3_plan, "real-life", "Perplexity Deepening V3"),
+    ("perplexity_multi_ai_v3_plan", perplexity_multi_ai_v3_plan, "real-life", "Perplexity Multi AI V3"),
+    ("mistral_deepening_v1_plan", mistral_deepening_v1_plan, "real-life", "Mistral Deepening V1"),
+    ("mistral_multi_ai_v1_plan", mistral_multi_ai_v1_plan, "real-life", "Mistral Multi AI V1"),
     ("grok_deepening_v10_plan", grok_deepening_v10_plan, "real-life", "Grok Deepening V10"),
     ("grok_pilot_max_v10_plan", grok_pilot_max_v10_plan, "real-life", "Grok Pilot Max V10"),
     ("grok_deepening_v8_plan", grok_deepening_v8_plan, "real-life", "Grok Deepening V8"),

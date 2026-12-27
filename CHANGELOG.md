@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.552.0] - 2026-12-27
+- 1,636 recipes, 786 tests, 53 languages. 24-hour deep-round cycle published at 00:00 America/Sao_Paulo: additional verified code rounds from multiple free AIs (DeepSeek, Gemini, Grok, Qwen, Duck.ai, Perplexity and Poe) plus local deepening, each checked for duplicates and covered by tests before applying. Recipes only plan/draft/check/alert; spending, sending, deleting and movement require human approval. Critical sectors stay plans/checklists/alerts with a qualified professional responsible. Kimi excluded by owner order; You.com excluded by owner order.
+
 ## [3.491.0] - 2026-12-26
 - 1,514 recipes, 739 tests, 53 languages. Deep complex rounds: real fail-closed guards (audit-chain verification, exact approval expiry, robot voice read-back, spending limits, emergency safe-stop), concrete calculations (WCAG contrast, reorder point, cash closing, expiry triage, queue/route/energy estimates), sector cases, registry/manifest/release invariants, plus ChatGPT and Gemini code rounds verified locally. Recipes only plan/draft/check/alert; spending, sending, deleting and movement require human approval. Kimi excluded by owner order.
 
