@@ -8,8 +8,11 @@ They do not buy, pay, send, delete or move a real machine by default.
 
 ```bash
 pip install ai-automation-toolkit
-automation-toolkit start --owner "Your Name" --purpose home --language Portuguese --country Brazil
+automation-toolkit app
 ```
+
+Then open http://127.0.0.1:8765/ — the one-button local app. It runs
+only on your computer and calls the real project code.
 
 Answer the five setup questions: purpose; home, work, business or
 study; language and country; limits; routine times. Dangerous switches

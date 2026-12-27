@@ -28,7 +28,7 @@ el movimiento de un robot.
 
 ```bash
 pip install ai-automation-toolkit
-automation-toolkit start --owner "Tu Nombre" --purpose home --language Spanish --country Spain
+automation-toolkit app   # app local de un botón: http://127.0.0.1:8765/
 ```
 
 Responde cinco preguntas: finalidad; casa, trabajo, empresa o estudio;
@@ -37,10 +37,9 @@ idioma y país; límites; horarios de rutinas. Consulta también
 
 ## Idiomas y accesibilidad
 
-Frases esenciales en 53 idiomas, marcadas para revisión de hablantes
-nativos antes de un uso crítico. Catálogo principal completo en inglés,
-portugués y español; otros idiomas usan frases esenciales y una reserva
-explícita hasta completar la traducción nativa. La lengua de señas es la
+Frases esenciales y catálogo principal (26 textos) completos en 100
+idiomas, marcados para revisión de hablantes nativos antes de un uso
+crítico. Documentos completos en inglés, portugués y español. La lengua de señas es la
 local, con intérpretes calificados; el proyecto nunca inventa señas.
 Consentimiento primero; el silencio no es consentimiento; negarse nunca
 se castiga.

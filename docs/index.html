@@ -123,7 +123,7 @@
 
   <section class="card" aria-labelledby="phrase-title">
     <h2 id="phrase-title">4. Essential phrases</h2>
-    <p class="sub">Essential phrases in 53 languages, marked for native-speaker review before safety-critical use. Local sign language is never invented.</p>
+    <p class="sub">Essential phrases in 275 languages, marked for native-speaker review before safety-critical use. Local sign language is never invented.</p>
     <button id="phraseBtn" type="button">Show phrases for selected language</button>
     <pre id="phraseOut" aria-live="polite"></pre>
   </section>
@@ -152,6 +152,45 @@
     <label for="days">Days</label><input id="days" type="number" value="7" min="1" max="30">
     <button id="studyBtn" type="button">Build plan</button>
     <pre id="studyOut" aria-live="polite"></pre>
+  </section>
+
+
+  <section class="card">
+    <h2>8. Safety lab (duplicates, undo, audit, priority)</h2>
+    <p class="sub">Same ideas as the Python safety lab, simulated in your browser.
+    Planning only: nothing is executed, sent or deleted.</p>
+    <button id="safetyBtn" type="button">Run safety lab</button>
+    <pre id="safetyOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card">
+    <h2>9. Sectors</h2>
+    <label for="sector">Sector</label>
+    <select id="sector">
+      <option>home</option><option>small-business</option><option>school</option>
+      <option>hospital-admin</option><option>supermarket</option><option>farm</option>
+      <option>accessibility</option><option>robot-supervision</option>
+      <option>internet</option><option>transport-admin</option>
+    </select>
+    <button id="sectorBtn" type="button">Show sector</button>
+    <pre id="sectorOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card">
+    <h2>10. Install the real app (one button)</h2>
+    <pre>pip install ai-automation-toolkit
+automation-toolkit app</pre>
+    <p class="sub">Then open 127.0.0.1:8765 in your browser — it runs only on your
+    computer and calls the real project code. Easy installers:
+    install.sh (Linux/macOS) and install.ps1 (Windows) in the repository.</p>
+    <p>Project: github.com/SFCD-Global-AI/global-ai-automation-project<br>
+    Support (optional, no pressure): ko-fi.com/globalaiautomation ·
+    liberapay.com/GlobalAIAutomation ·
+    patreon.com/c/GlobalAIAutomation</p>
+    <p class="sub">Open for everyone to help build: code, tests, translations,
+    ideas, documentation, feedback and pilots. Donations, when given, are
+    invested in the best AI plans used to improve the project, plus
+    development, testing, documentation, demo and pilots — with reports.</p>
   </section>
 
   <p class="sub">Free and open source (MIT). Programmers everywhere are welcome to add
@@ -220,6 +259,34 @@ $("studyBtn").addEventListener("click",()=>{
     lines.push("Day "+d+": learn "+topic+" · review after +1, +3 and +7 days");
   }
   $("studyOut").textContent=lines.join("\n");
+});
+
+$("safetyBtn").addEventListener("click",()=>{
+  const actions=[{id:"a",type:"email",target:"ana"},{id:"b",type:"email",target:"ana"},{id:"c",type:"email",target:"bob"}];
+  const seen=new Set(),kept=[],dups=[];
+  actions.forEach(a=>{const k=a.type+"|"+a.target;
+    if(seen.has(k))dups.push(a.id);else{seen.add(k);kept.push(a.id);}});
+  $("safetyOut").textContent=
+`Deduplicate: kept ${kept.join(", ")}; duplicates ${dups.join(", ")||"none"}.
+Rollback: undo steps planned in reverse order; irreversible actions go to manual review.
+Audit: SHA-256 hash chain in the Python lab; verify() detects tampering.
+Priority: impact/urgency/effort/risk/deadline; high risk is penalized and needs approval.
+Nothing was executed, sent or deleted.`;
+});
+$("sectorBtn").addEventListener("click",()=>{
+  const notes={"home":"Routines, reminders, grocery and bill plans.",
+  "small-business":"Orders, follow-ups, stock and closing checklist.",
+  "school":"Lesson and study plans, classroom checklists.",
+  "hospital-admin":"Shift handover and supply alerts. No patient data, no device control.",
+  "supermarket":"Stock, expiry and accessible attendant simulation.",
+  "farm":"Plant, animal-care and weather routine plans.",
+  "accessibility":"Consent-first voice, text, captions and plain language.",
+  "robot-supervision":"Route/conflict plans and safe stop; certified layer moves real robots.",
+  "internet":"Price watch and message drafts. Never sends.",
+  "transport-admin":"Route and schedule plans. Never drives a vehicle."};
+  const name=$("sector").value;
+  $("sectorOut").textContent=name+": "+notes[name]+
+"\nGuardrails: human in control; dangerous switches off by default; critical sectors are plans/checklists/alerts only.";
 });
 </script>
 </body>

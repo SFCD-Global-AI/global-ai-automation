@@ -7,7 +7,13 @@ The AI does the assigned work autonomously by exception; the owner commands the 
 
 ```bash
 pip install ai-automation-toolkit
+automation-toolkit app
 ```
+
+Easy installers (current user, no admin): `sh install.sh` on
+Linux/macOS, `install.ps1` on Windows PowerShell. Add `--dry-run`
+(`-DryRun`) to preview, `--app` (`-App`) to open the app right after.
+Check any install with `automation-toolkit doctor`.
 
 ## One button start
 

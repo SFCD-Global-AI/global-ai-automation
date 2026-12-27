@@ -12,14 +12,21 @@ Design principles:
 
 from __future__ import annotations
 
+import copy
 import hashlib
+import json
+import math
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any, Iterable, Mapping, Sequence
 
 from automation_adapters import run_simulated_adapter, simulator_adapter_plan
 from automation_languages import essential_phrase_pack, locale_format_plan
+from automation_language_registry import (
+    language_registry_report, language_status, parse_iso6393_table,
+)
 from automation_refinement import hero_refinement_plan, recipe_refinement_queue
 from automation_i18n import (
     translate_ui_string, translation_coverage_report,
@@ -54,8 +61,41 @@ from automation_quality import (
     recipe_depth_audit,
     release_readiness_report,
 )
+from automation_complete import (
+    redact as complete_redact,
+    audit_event as complete_audit_event,
+    verify_audit as complete_verify_audit,
+    classify_action as complete_classify_action,
+    onboarding_plan as complete_onboarding_plan,
+    accessibility_check as complete_accessibility_check,
+    offline_queue_plan as complete_offline_queue_plan,
+    backup_plan as complete_backup_plan,
+    restore_plan as complete_restore_plan,
+    update_plan as complete_update_plan,
+    plugin_manifest_check as complete_plugin_manifest_check,
+    connector_catalog as complete_connector_catalog,
+    workflow_export as complete_workflow_export,
+    workflow_import_check as complete_workflow_import_check,
+    schedule_plan as complete_schedule_plan,
+    multi_agent_plan as complete_multi_agent_plan,
+    memory_privacy_plan as complete_memory_privacy_plan,
+    file_search_plan as complete_file_search_plan,
+    research_plan as complete_research_plan,
+    voice_vision_adapter_plan as complete_voice_vision_adapter_plan,
+    language_gap_plan as complete_language_gap_plan,
+    demo_data as complete_demo_data,
+    self_test_plan as complete_self_test_plan,
+    diagnostics_bundle as complete_diagnostics_bundle,
+    release_checklist as complete_release_checklist,
+    pilot_readiness as complete_pilot_readiness,
+    feedback_triage as complete_feedback_triage,
+    donation_transparency as complete_donation_transparency,
+    promotion_kit as complete_promotion_kit,
+    docs_completeness as complete_docs_completeness,
+    completeness_report as complete_completeness_report,
+)
 
-__version__ = "3.1645.0"
+__version__ = "3.1660.0"
 
 __all__ = [
     "Task",
@@ -323,6 +363,7 @@ __all__ = [
     "hero_refinement_plan", "release_readiness_report",
     "dissemination_readiness_plan", "recipe_depth_audit",
     "translate_ui_string", "translation_coverage_report",
+    "language_registry_report", "language_status", "parse_iso6393_table",
     "translation_quality_check", "ControlPanelState",
     "LocalStateStore", "routine_due_plan", "audit_chain_append",
     "optional_adapter_contract", "voice_interface_plan",
@@ -341,6 +382,66 @@ __all__ = [
     "connector_dry_run_plan", "scheduled_routine_tick",
     "multi_agent_task_board", "eval_suite_plan", "personalization_plan",
     "deep_research_plan", "canvas_artifact_plan", "local_model_adapter_plan",
+    "DeduplicationResult", "RollbackStep", "RollbackPlan",
+    "deduplicate_actions", "rollback_plan",
+    "AuditRecord", "AuditChain", "PrioritizedAction",
+    "build_audit_chain", "prioritize_actions",
+    "SupervisionPolicy", "ExecutionGateDecision",
+    "SupervisedTransactionResult",
+    "assess_execution_gate", "run_supervised_transaction",
+    "BatchWave", "SupervisedBatchPlan",
+    "ReconciliationStep", "SupervisedReconciliationResult",
+    "plan_supervised_batch", "reconcile_supervised_state",
+    "AccessGrantStep", "SupervisedAccessResult",
+    "ConflictResolutionStep", "SupervisedConflictResult",
+    "grant_supervised_access", "resolve_supervised_conflicts",
+    "NotificationStep", "SupervisedNotificationResult",
+    "CapacityReservationStep", "SupervisedCapacityResult",
+    "dispatch_supervised_notifications", "reserve_supervised_capacity",
+    "SupervisedStep", "SupervisedWorkflowResult", "SUPERVISED_SECTORS",
+    "SECTOR_PROFILES", "authorize_supervised_payments",
+    "transfer_supervised_data", "run_sector_workflow",
+    "supervise_healthcare", "supervise_education", "supervise_agriculture",
+    "supervise_energy", "supervise_water", "supervise_transport",
+    "supervise_logistics", "supervise_retail", "supervise_manufacturing",
+    "supervise_construction", "supervise_real_estate", "supervise_legal",
+    "supervise_government", "supervise_environment", "supervise_tourism",
+    "supervise_hospitality", "supervise_media", "supervise_sports",
+    "supervise_nonprofit", "supervise_human_resources",
+    "supervise_customer_support", "supervise_cybersecurity",
+    "supervise_data_science", "supervise_iot", "supervise_robotics",
+    "supervise_space", "supervise_ocean", "supervise_food_service",
+    "supervise_fashion", "supervise_beauty", "supervise_pets",
+    "supervise_accessibility", "supervise_finance", "supervise_insurance",
+    "supervise_procurement", "supervise_maintenance", "supervise_research",
+    "supervise_childcare", "supervise_elder_care",
+    "supervise_disaster_relief",
+    "WORKFLOW_SPECS", "SUPERVISED_WORKFLOWS", "schedule_supervised_jobs", "rotate_supervised_secrets", "deploy_supervised_releases", "restore_supervised_backups", "moderate_supervised_content", "approve_supervised_documents", "manage_supervised_inventory", "plan_supervised_routes", "monitor_supervised_sensors", "run_supervised_experiments", "manage_supervised_subscriptions", "coordinate_supervised_incidents",
+    "supervise_aviation",
+    "supervise_rail",
+    "supervise_postal",
+    "supervise_waste_management",
+    "supervise_recycling",
+    "supervise_forestry",
+    "supervise_fisheries",
+    "supervise_wildlife",
+    "supervise_pharmaceuticals",
+    "supervise_biotechnology",
+    "supervise_veterinary",
+    "supervise_telecommunications",
+    "supervise_software",
+    "supervise_electronics",
+    "supervise_textiles",
+    "supervise_chemicals",
+    "supervise_mining",
+    "supervise_weather",
+    "supervise_climate",
+    "supervise_libraries",
+    "supervise_museums",
+    "supervise_accounting",
+    "supervise_marketing",
+    "supervise_public_safety",
+    "complete_redact", "complete_audit_event", "complete_verify_audit", "complete_classify_action", "complete_onboarding_plan", "complete_accessibility_check", "complete_offline_queue_plan", "complete_backup_plan", "complete_restore_plan", "complete_update_plan", "complete_plugin_manifest_check", "complete_connector_catalog", "complete_workflow_export", "complete_workflow_import_check", "complete_schedule_plan", "complete_multi_agent_plan", "complete_memory_privacy_plan", "complete_file_search_plan", "complete_research_plan", "complete_voice_vision_adapter_plan", "complete_language_gap_plan", "complete_demo_data", "complete_self_test_plan", "complete_diagnostics_bundle", "complete_release_checklist", "complete_pilot_readiness", "complete_feedback_triage", "complete_donation_transparency", "complete_promotion_kit", "complete_docs_completeness", "complete_completeness_report",
 ]
 
 
@@ -47074,6 +47175,4145 @@ def pi_multi_ai_v280_plan(owner: str) -> dict:
         "Dignity and safety first.")
 
 
+
+# ---------------------------------------------------------------------------
+# Meta AI round (27/12/2026, sent by the owner): action deduplication and
+# rollback planning. Pure computation: nothing is executed, sent, deleted
+# or undone here. Rollback steps are a plan for the owner to approve;
+# irreversible or unknown-undo actions go to manual review.
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class DeduplicationResult:
+    kept: tuple[dict[str, Any], ...]
+    duplicates: tuple[dict[str, Any], ...]
+    duplicate_of: dict[Any, Any]
+
+    @property
+    def total(self) -> int:
+        return len(self.kept) + len(self.duplicates)
+
+    @property
+    def kept_count(self) -> int:
+        return len(self.kept)
+
+    @property
+    def duplicate_count(self) -> int:
+        return len(self.duplicates)
+
+
+def _canonical_value(value: Any) -> str:
+    try:
+        return json.dumps(
+            value, sort_keys=True, ensure_ascii=False, default=str,
+            separators=(",", ":"))
+    except (TypeError, ValueError):
+        return repr(value)
+
+
+def _parse_action_timestamp(value: Any) -> float:
+    if isinstance(value, bool):
+        raise ValueError(f"invalid timestamp: {value!r}")
+    if isinstance(value, (int, float)):
+        return float(value)
+    if isinstance(value, str):
+        text = value.strip()
+        if not text:
+            raise ValueError(f"invalid timestamp: {value!r}")
+        try:
+            return float(text)
+        except ValueError:
+            pass
+        try:
+            parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError as error:
+            raise ValueError(f"invalid timestamp: {value!r}") from error
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.timestamp()
+    raise ValueError(f"invalid timestamp: {value!r}")
+
+
+def _action_id(action: Mapping[str, Any], index: int) -> Any:
+    action_id = action.get("id", index)
+    try:
+        hash(action_id)
+    except TypeError:
+        return index
+    return action_id
+
+
+def _action_fingerprint(
+        action: Mapping[str, Any],
+        key_fields: Sequence[str]) -> tuple[str, ...]:
+    parts: list[str] = []
+    for field_name in key_fields:
+        value = action.get(field_name, "")
+        if isinstance(value, str):
+            parts.append(value.strip().casefold())
+        else:
+            parts.append(_canonical_value(value))
+    parts.append(_canonical_value(action.get("payload", {})))
+    return tuple(parts)
+
+
+def deduplicate_actions(
+        actions: Iterable[Mapping[str, Any]], *,
+        window_seconds: float = 300,
+        key_fields: Sequence[str] = ("type", "target"),
+        ) -> DeduplicationResult:
+    """Drop repeated actions inside a time window, keeping the first.
+
+    Planning/checking only: the input is never mutated and nothing runs.
+    Each duplicate points to the kept action it duplicates.
+    """
+    if (isinstance(window_seconds, bool)
+            or not isinstance(window_seconds, (int, float))
+            or window_seconds < 0):
+        raise ValueError("window_seconds must be a number >= 0")
+    if isinstance(key_fields, str) or not key_fields:
+        raise ValueError("key_fields must contain at least one field")
+    normalized_key_fields = tuple(key_fields)
+    if any(not isinstance(f, str) or not f.strip()
+           for f in normalized_key_fields):
+        raise ValueError("key_fields must contain only valid names")
+
+    kept: list[dict[str, Any]] = []
+    duplicates: list[dict[str, Any]] = []
+    duplicate_of: dict[Any, Any] = {}
+    last_kept: dict[tuple[str, ...], tuple[float, Any]] = {}
+
+    for index, action in enumerate(actions):
+        if not isinstance(action, Mapping):
+            raise TypeError("each action must be a Mapping")
+        timestamp = _parse_action_timestamp(
+            action.get("timestamp", action.get("created_at", 0)))
+        fingerprint = _action_fingerprint(action, normalized_key_fields)
+        action_id = _action_id(action, index)
+        previous = last_kept.get(fingerprint)
+        if previous is not None and abs(timestamp - previous[0]) <= window_seconds:
+            duplicates.append(copy.deepcopy(dict(action)))
+            duplicate_of[action_id] = previous[1]
+        else:
+            kept.append(copy.deepcopy(dict(action)))
+            last_kept[fingerprint] = (timestamp, action_id)
+
+    return DeduplicationResult(
+        kept=tuple(kept), duplicates=tuple(duplicates),
+        duplicate_of=duplicate_of)
+
+
+@dataclass(frozen=True)
+class RollbackStep:
+    order: int
+    source_id: Any
+    type: str
+    target: str
+    payload: dict[str, Any]
+    requires_approval: bool
+    manual: bool = False
+
+
+@dataclass(frozen=True)
+class RollbackPlan:
+    steps: tuple[RollbackStep, ...]
+    manual_review: tuple[dict[str, Any], ...]
+    skipped: tuple[dict[str, Any], ...]
+
+    @property
+    def step_count(self) -> int:
+        return len(self.steps)
+
+    @property
+    def can_rollback_fully(self) -> bool:
+        return not self.manual_review
+
+
+def _validate_action_risk(value: Any) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError("risk must be a number between 0 and 5")
+    if not 0 <= value <= 5:
+        raise ValueError("risk must be between 0 and 5")
+    return float(value)
+
+
+def rollback_plan(
+        executed_actions: Iterable[Mapping[str, Any]], *,
+        include_irreversible: bool = False) -> RollbackPlan:
+    """Plan compensating steps, in reverse order, for completed actions.
+
+    Plan only: no step is executed here. Irreversible actions and actions
+    without a known undo go to manual review; high-risk steps require the
+    owner's approval before anyone runs them.
+    """
+    steps: list[RollbackStep] = []
+    manual_review: list[dict[str, Any]] = []
+    skipped: list[dict[str, Any]] = []
+    completed_statuses = {"completed", "success", "succeeded", "done"}
+
+    for index, action in reversed(list(enumerate(executed_actions))):
+        if not isinstance(action, Mapping):
+            raise TypeError("each action must be a Mapping")
+        status = str(action.get("status", "completed")).strip().casefold()
+        if status not in completed_statuses:
+            skipped.append(copy.deepcopy(dict(action)))
+            continue
+
+        risk = _validate_action_risk(action.get("risk", 0))
+        undo = action.get("undo")
+        if undo is not None and not isinstance(undo, Mapping):
+            raise ValueError("undo must be a Mapping")
+        undo_type = (undo.get("type") if undo else None) or action.get("undo_type")
+        reversible = action.get("reversible", undo_type is not None)
+        if not isinstance(reversible, bool):
+            raise ValueError("reversible must be bool")
+
+        if not reversible or not undo_type:
+            manual_review.append(copy.deepcopy(dict(action)))
+            if include_irreversible:
+                steps.append(RollbackStep(
+                    order=len(steps) + 1,
+                    source_id=_action_id(action, index),
+                    type="manual_review",
+                    target=str(action.get("target", "")),
+                    payload={
+                        "source_type": str(action.get("type", "")),
+                        "reason": ("irreversible" if not reversible
+                                   else "missing_undo"),
+                    },
+                    requires_approval=True,
+                    manual=True))
+            continue
+
+        undo_target = ((undo.get("target") if undo else None)
+                       or action.get("undo_target")
+                       or action.get("target", ""))
+        payload = undo.get("payload") if undo else None
+        if payload is None:
+            payload = action.get("undo_payload", {})
+        if not isinstance(payload, Mapping):
+            raise ValueError("undo payload must be a Mapping")
+
+        steps.append(RollbackStep(
+            order=len(steps) + 1,
+            source_id=_action_id(action, index),
+            type=str(undo_type),
+            target=str(undo_target),
+            payload=copy.deepcopy(dict(payload)),
+            requires_approval=risk >= 3,
+            manual=False))
+
+    return RollbackPlan(
+        steps=tuple(steps), manual_review=tuple(manual_review),
+        skipped=tuple(skipped))
+
+
+# ---------------------------------------------------------------------------
+# Meta AI round 2 (27/12/2026, sent by the owner): hash-chained audit trail
+# and action prioritization. Pure computation: nothing is executed, sent,
+# deleted or stored here. The audit chain only proves records were not
+# altered after chaining; prioritization only ranks, high-risk actions
+# still require the owner's approval before anyone runs them.
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class AuditRecord:
+    index: int
+    event_id: Any
+    event_type: str
+    actor: str
+    timestamp: float
+    payload: dict[str, Any]
+    previous_hash: str
+    record_hash: str
+
+
+@dataclass(frozen=True)
+class AuditChain:
+    records: tuple[AuditRecord, ...]
+    genesis_hash: str
+
+    @property
+    def head_hash(self) -> str:
+        if not self.records:
+            return self.genesis_hash
+        return self.records[-1].record_hash
+
+    def __len__(self) -> int:
+        return len(self.records)
+
+    def verify(self) -> bool:
+        previous_hash = self.genesis_hash
+        for expected_index, record in enumerate(self.records):
+            if record.index != expected_index:
+                return False
+            if record.previous_hash != previous_hash:
+                return False
+            expected_hash = _audit_record_hash(
+                previous_hash, record.event_id, record.event_type,
+                record.actor, record.timestamp, record.payload)
+            if record.record_hash != expected_hash:
+                return False
+            previous_hash = record.record_hash
+        return True
+
+
+def _audit_record_hash(previous_hash, event_id, event_type, actor,
+                       timestamp, payload) -> str:
+    canonical = _canonical_value({
+        "actor": actor, "event_id": event_id, "event_type": event_type,
+        "payload": dict(payload), "timestamp": timestamp})
+    return hashlib.sha256(
+        f"{previous_hash}:{canonical}".encode("utf-8")).hexdigest()
+
+
+def build_audit_chain(
+        events: Iterable[Mapping[str, Any]], *,
+        genesis_hash: str = "0" * 64) -> AuditChain:
+    """Chain events with SHA-256 so later tampering is detectable.
+
+    Checking only: events are deep-copied, never mutated, and nothing is
+    stored or sent. Call ``verify()`` on the result to re-check the chain.
+    """
+    if (not isinstance(genesis_hash, str) or len(genesis_hash) != 64
+            or any(c not in "0123456789abcdefABCDEF"
+                   for c in genesis_hash)):
+        raise ValueError("genesis_hash must be 64 hexadecimal characters")
+    normalized_genesis = genesis_hash.casefold()
+    records: list[AuditRecord] = []
+    previous_hash = normalized_genesis
+    for index, event in enumerate(events):
+        if not isinstance(event, Mapping):
+            raise TypeError("each event must be a Mapping")
+        payload = event.get("payload", {})
+        if not isinstance(payload, Mapping):
+            raise ValueError("payload must be a Mapping")
+        event_id = _action_id(event, index)
+        event_type = str(event.get("type", "event")).strip() or "event"
+        actor = str(event.get("actor", "system")).strip() or "system"
+        timestamp = _parse_action_timestamp(
+            event.get("timestamp", event.get("created_at", 0)))
+        payload_copy = copy.deepcopy(dict(payload))
+        record_hash = _audit_record_hash(
+            previous_hash, event_id, event_type, actor, timestamp,
+            payload_copy)
+        records.append(AuditRecord(
+            index=index, event_id=event_id, event_type=event_type,
+            actor=actor, timestamp=timestamp, payload=payload_copy,
+            previous_hash=previous_hash, record_hash=record_hash))
+        previous_hash = record_hash
+    return AuditChain(records=tuple(records),
+                      genesis_hash=normalized_genesis)
+
+
+@dataclass(frozen=True)
+class PrioritizedAction:
+    rank: int
+    action: dict[str, Any]
+    score: float
+    overdue: bool
+    requires_approval: bool
+    reasons: tuple[str, ...]
+    deadline: float | None
+
+
+def _validate_score_field(value: Any, field_name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{field_name} must be a number between 0 and 5")
+    if not 0 <= value <= 5:
+        raise ValueError(f"{field_name} must be between 0 and 5")
+    return float(value)
+
+
+def prioritize_actions(
+        actions: Iterable[Mapping[str, Any]], *,
+        now: Any = None) -> tuple[PrioritizedAction, ...]:
+    """Rank actions by impact, urgency, effort, risk and deadline.
+
+    Planning only: nothing runs. High-risk actions are penalized in the
+    score and flagged ``requires_approval`` for the owner.
+    """
+    current_time = (datetime.now(timezone.utc).timestamp() if now is None
+                    else _parse_action_timestamp(now))
+    scored: list[tuple[Any, ...]] = []
+    for index, action in enumerate(actions):
+        if not isinstance(action, Mapping):
+            raise TypeError("each action must be a Mapping")
+        impact = _validate_score_field(action.get("impact", 3), "impact")
+        urgency = _validate_score_field(action.get("urgency", 3), "urgency")
+        effort = _validate_score_field(action.get("effort", 3), "effort")
+        risk = _validate_action_risk(action.get("risk", 0))
+        raw_deadline = action.get("deadline", action.get("due_at"))
+        deadline = (None if raw_deadline is None
+                    else _parse_action_timestamp(raw_deadline))
+        reasons: list[str] = []
+        overdue = False
+        deadline_bonus = 0
+        if deadline is not None:
+            seconds_left = deadline - current_time
+            if seconds_left < 0:
+                overdue = True
+                deadline_bonus = 25
+                reasons.append("overdue")
+            elif seconds_left <= 3600:
+                deadline_bonus = 15
+                reasons.append("due_within_1h")
+            elif seconds_left <= 86400:
+                deadline_bonus = 8
+                reasons.append("due_within_24h")
+            elif seconds_left <= 604800:
+                deadline_bonus = 3
+                reasons.append("due_within_7d")
+        if impact >= 4:
+            reasons.append("high_impact")
+        if urgency >= 4:
+            reasons.append("high_urgency")
+        if risk >= 3:
+            reasons.append("high_risk")
+        if effort <= 1:
+            reasons.append("low_effort")
+        score = round(impact * 10 + urgency * 8 + (5 - effort) * 2
+                      - risk * 3 + deadline_bonus, 2)
+        scored.append((
+            -score, deadline is None,
+            deadline if deadline is not None else float("inf"), index,
+            copy.deepcopy(dict(action)), score, overdue, risk >= 3,
+            tuple(reasons), deadline))
+    scored.sort(key=lambda item: item[:4])
+    return tuple(
+        PrioritizedAction(
+            rank=rank, action=item[4], score=item[5], overdue=item[6],
+            requires_approval=item[7], reasons=item[8], deadline=item[9])
+        for rank, item in enumerate(scored, start=1))
+
+
+
+# ---------------------------------------------------------------------------
+# Meta AI round 3 (27/12/2026, sent by the owner): green/yellow/red execution
+# gate and supervised transaction with audit chain and safe undo. Adapted to
+# the local project, not a wholesale replacement. Dry-run is the default and
+# nothing runs without caller-supplied handlers; yellow needs a valid human
+# approval, red never runs, blocked types stay blocked, and audit payloads
+# are redacted. Handlers are the caller's own code: this only gates, audits
+# and rolls back, it never sends/pays/deletes by itself.
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class SupervisionPolicy:
+    green_max_risk: float = 2
+    yellow_max_risk: float = 4
+    max_amount_without_approval: float = 1000
+    max_amount_with_approval: float = 10000
+    max_blast_radius_without_approval: int = 10
+    max_blast_radius_with_approval: int = 100
+    min_confidence_green: float = 0.8
+    min_confidence_yellow: float = 0.5
+    approval_ttl_seconds: float = 3600
+    require_undo_for_risk_at_least: float = 3
+    blocked_types: frozenset[str] = frozenset(
+        {
+            "delete_account",
+            "disable_security",
+            "export_credentials",
+            "transfer_ownership",
+        }
+    )
+
+@dataclass(frozen=True)
+class ExecutionGateDecision:
+    action_id: Any
+    action_type: str
+    target: str
+    level: str
+    color_pt: str
+    score: float
+    reasons: tuple[str, ...]
+    blockers: tuple[str, ...]
+    warnings: tuple[str, ...]
+    requires_human_approval: bool
+    approval_satisfied: bool
+    allowed_to_execute: bool
+    manual_review_required: bool
+    undo_status: str
+    environment: str
+    risk: float
+    audit_event: dict[str, Any]
+
+    @property
+    def is_green(self) -> bool:
+        return self.level == "green"
+
+    @property
+    def is_yellow(self) -> bool:
+        return self.level == "yellow"
+
+    @property
+    def is_red(self) -> bool:
+        return self.level == "red"
+
+@dataclass(frozen=True)
+class SupervisedTransactionResult:
+    status: str
+    decisions: tuple[ExecutionGateDecision, ...]
+    completed_ids: tuple[Any, ...]
+    simulated_ids: tuple[Any, ...]
+    pending_approval_ids: tuple[Any, ...]
+    blocked_ids: tuple[Any, ...]
+    failed_id: Any
+    error: str | None
+    rollback_completed_ids: tuple[Any, ...]
+    manual_review_ids: tuple[Any, ...]
+    warnings: tuple[str, ...]
+    results: tuple[dict[str, Any], ...]
+    audit_chain: AuditChain
+
+    @property
+    def green_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_green)
+
+    @property
+    def yellow_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_yellow)
+
+    @property
+    def red_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_red)
+
+    @property
+    def audit_verified(self) -> bool:
+        return self.audit_chain.verify()
+
+_SENSITIVE_KEY_FRAGMENTS = (
+    "password",
+    "passwd",
+    "token",
+    "secret",
+    "credential",
+    "api_key",
+    "apikey",
+    "private_key",
+    "authorization",
+    "cookie",
+    "cpf",
+    "ssn",
+)
+
+def _redact_for_audit(
+    value: Any,
+    _depth: int = 0,
+    _seen: frozenset[int] = frozenset(),
+) -> Any:
+    if _depth > 6:
+        return "<max_depth>"
+    if isinstance(value, Mapping):
+        if id(value) in _seen:
+            return "<circular>"
+        seen = _seen | {id(value)}
+        redacted: dict[str, Any] = {}
+        for key, item in value.items():
+            key_text = str(key)
+            if any(
+                fragment in key_text.casefold()
+                for fragment in _SENSITIVE_KEY_FRAGMENTS
+            ):
+                redacted[key_text] = "***"
+            else:
+                redacted[key_text] = _redact_for_audit(item, _depth + 1, seen)
+        return redacted
+    if isinstance(value, (list, tuple, set, frozenset)):
+        if id(value) in _seen:
+            return "<circular>"
+        seen = _seen | {id(value)}
+        items = list(value)
+        if isinstance(value, (set, frozenset)):
+            items.sort(key=repr)
+        return [_redact_for_audit(item, _depth + 1, seen) for item in items]
+    if isinstance(value, str):
+        text = re.sub(
+            r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
+            "***@***",
+            value,
+        )
+        text = re.sub(r"(?i)bearer\s+\S+", "Bearer ***", text)
+        if len(text) > 200:
+            return text[:200] + "...<truncated>"
+        return text
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    text = repr(value)
+    if len(text) > 200:
+        return text[:200] + "...<truncated>"
+    return text
+
+def _validate_policy(policy: SupervisionPolicy) -> frozenset[str]:
+    if not isinstance(policy, SupervisionPolicy):
+        raise TypeError("policy deve ser SupervisionPolicy")
+    numeric_fields = (
+        policy.green_max_risk,
+        policy.yellow_max_risk,
+        policy.max_amount_without_approval,
+        policy.max_amount_with_approval,
+        policy.min_confidence_green,
+        policy.min_confidence_yellow,
+        policy.approval_ttl_seconds,
+        policy.require_undo_for_risk_at_least,
+    )
+    if any(
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        for value in numeric_fields
+    ):
+        raise ValueError("policy contém valor numérico inválido")
+    if not 0 <= policy.green_max_risk <= policy.yellow_max_risk <= 5:
+        raise ValueError("limites de risco da policy são inválidos")
+    if not (
+        0
+        <= policy.max_amount_without_approval
+        <= policy.max_amount_with_approval
+    ):
+        raise ValueError("limites de valor da policy são inválidos")
+    if (
+        isinstance(policy.max_blast_radius_without_approval, bool)
+        or isinstance(policy.max_blast_radius_with_approval, bool)
+        or not isinstance(policy.max_blast_radius_without_approval, int)
+        or not isinstance(policy.max_blast_radius_with_approval, int)
+        or not (
+            0
+            <= policy.max_blast_radius_without_approval
+            <= policy.max_blast_radius_with_approval
+        )
+    ):
+        raise ValueError("limites de blast_radius da policy são inválidos")
+    if not 0 <= policy.min_confidence_yellow <= policy.min_confidence_green <= 1:
+        raise ValueError("limites de confiança da policy são inválidos")
+    if policy.approval_ttl_seconds <= 0:
+        raise ValueError("approval_ttl_seconds deve ser positivo")
+    if not 0 <= policy.require_undo_for_risk_at_least <= 5:
+        raise ValueError("require_undo_for_risk_at_least é inválido")
+    if isinstance(policy.blocked_types, str):
+        raise ValueError("blocked_types deve ser uma coleção de strings")
+    blocked_types = frozenset(policy.blocked_types)
+    if any(not isinstance(item, str) or not item.strip() for item in blocked_types):
+        raise ValueError("blocked_types deve conter apenas strings válidas")
+    return frozenset(item.strip().casefold() for item in blocked_types)
+
+def _optional_text(
+    action: Mapping[str, Any],
+    names: Sequence[str],
+    field_name: str,
+) -> str | None:
+    for name in names:
+        if name in action:
+            value = action[name]
+            if value is None:
+                return None
+            if not isinstance(value, str):
+                raise ValueError(f"{field_name} deve ser str")
+            stripped = value.strip()
+            return stripped or None
+    return None
+
+def _optional_bool(
+    action: Mapping[str, Any],
+    names: Sequence[str],
+    field_name: str,
+    default: bool | None = None,
+) -> bool | None:
+    for name in names:
+        if name in action and action[name] is not None:
+            value = action[name]
+            if not isinstance(value, bool):
+                raise ValueError(f"{field_name} deve ser bool")
+            return value
+    return default
+
+def _numeric_field(
+    action: Mapping[str, Any],
+    names: Sequence[str],
+    field_name: str,
+    default: float,
+) -> float:
+    for name in names:
+        if name in action and action[name] is not None:
+            value = action[name]
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+            ):
+                raise ValueError(f"{field_name} deve ser um número finito")
+            return float(value)
+    return float(default)
+
+def _integer_field(
+    action: Mapping[str, Any],
+    names: Sequence[str],
+    field_name: str,
+    default: int,
+) -> int:
+    value = _numeric_field(action, names, field_name, default)
+    if not value.is_integer():
+        raise ValueError(f"{field_name} deve ser um inteiro")
+    return int(value)
+
+def _infer_risk(action_type: str) -> float:
+    normalized = action_type.casefold()
+    if normalized in {"read", "search", "list", "get", "fetch"}:
+        return 1
+    if normalized in {
+        "delete",
+        "share",
+        "revoke",
+        "export",
+        "payment",
+        "pay",
+        "transfer",
+    }:
+        return 4
+    if normalized in {"send_email", "send_message", "notify_external"}:
+        return 3
+    if normalized.startswith(("create", "update", "notify", "schedule")):
+        return 2
+    return 3
+
+def _normalize_environment(
+    action: Mapping[str, Any],
+) -> tuple[str, bool, bool]:
+    raw_environment = _optional_text(
+        action, ("environment", "env"), "environment"
+    )
+    if raw_environment is None:
+        return "production", True, False
+    aliases = {
+        "prod": "production",
+        "production": "production",
+        "producao": "production",
+        "produção": "production",
+        "dev": "development",
+        "development": "development",
+        "desenvolvimento": "development",
+        "stage": "staging",
+        "staging": "staging",
+        "homologacao": "staging",
+        "homologação": "staging",
+        "test": "staging",
+        "teste": "staging",
+    }
+    normalized = raw_environment.casefold()
+    if normalized in aliases:
+        return aliases[normalized], False, False
+    return normalized, False, True
+
+def assess_execution_gate(
+    action: Mapping[str, Any],
+    *,
+    policy: SupervisionPolicy | None = None,
+    now: Any = None,
+) -> ExecutionGateDecision:
+    """Classifica uma ação em verde, amarelo ou vermelho para supervisão."""
+    if not isinstance(action, Mapping):
+        raise TypeError("action deve ser um Mapping")
+    active_policy = SupervisionPolicy() if policy is None else policy
+    blocked_types = _validate_policy(active_policy)
+    current_time = datetime.now(timezone.utc).timestamp() if now is None else _parse_action_timestamp(now)
+
+    action_id = _action_id(action, 0)
+    action_type = _optional_text(action, ("type", "action_type"), "type") or ""
+    normalized_type = action_type.casefold()
+    target = _optional_text(action, ("target",), "target") or ""
+    requested_by = _optional_text(
+        action, ("requested_by", "requester", "actor"), "requested_by"
+    )
+    approved_by = _optional_text(
+        action, ("approved_by", "approver"), "approved_by"
+    )
+    approver_role = (
+        _optional_text(action, ("approver_role", "approval_role"), "approver_role")
+        or ""
+    ).casefold()
+    source = (_optional_text(action, ("source",), "source") or "").casefold()
+    environment, environment_missing, environment_unknown = (
+        _normalize_environment(action)
+    )
+
+    if action.get("risk") is None:
+        risk = _infer_risk(action_type)
+    else:
+        risk = _validate_action_risk(action.get("risk"))
+    amount = _numeric_field(
+        action, ("amount", "value", "cost"), "amount", 0
+    )
+    if amount < 0:
+        raise ValueError("amount não pode ser negativo")
+    blast_radius = _integer_field(
+        action,
+        ("blast_radius", "affected_count"),
+        "blast_radius",
+        1,
+    )
+    if blast_radius < 0:
+        raise ValueError("blast_radius não pode ser negativo")
+    confidence_missing_for_ai = (
+        action.get("confidence") is None
+        and source in {"ai", "model", "llm"}
+    )
+    if action.get("confidence") is None:
+        confidence = 0.75 if confidence_missing_for_ai else 1.0
+    else:
+        confidence = _numeric_field(
+            action, ("confidence",), "confidence", 1
+        )
+        if not 0 <= confidence <= 1:
+            raise ValueError("confidence deve estar entre 0 e 1")
+    previous_failures = _integer_field(
+        action, ("previous_failures",), "previous_failures", 0
+    )
+    if previous_failures < 0:
+        raise ValueError("previous_failures não pode ser negativo")
+
+    reversible = _optional_bool(action, ("reversible",), "reversible")
+    undo = action.get("undo")
+    if undo is not None and not isinstance(undo, Mapping):
+        raise ValueError("undo deve ser um Mapping")
+    undo_type = None
+    if undo:
+        undo_type = _optional_text(undo, ("type",), "undo.type")
+    if undo_type is None:
+        undo_type = _optional_text(action, ("undo_type",), "undo_type")
+    if reversible is False:
+        undo_status = "irreversible"
+    elif undo_type:
+        undo_status = "available"
+    elif risk == 0:
+        undo_status = "not_required"
+    else:
+        undo_status = "missing"
+
+    sensitive_data = bool(
+        _optional_bool(
+            action,
+            ("sensitive_data", "contains_sensitive_data"),
+            "sensitive_data",
+            False,
+        )
+    )
+    external_target = bool(
+        _optional_bool(
+            action, ("external_target", "external"), "external_target", False
+        )
+    )
+    freeze_window = bool(
+        _optional_bool(
+            action, ("freeze_window", "during_freeze"), "freeze_window", False
+        )
+    )
+    emergency = bool(
+        _optional_bool(action, ("emergency",), "emergency", False)
+    )
+    requires_target = bool(
+        _optional_bool(
+            action, ("requires_target",), "requires_target", True
+        )
+    )
+    explicitly_blocked = bool(
+        _optional_bool(action, ("blocked",), "blocked", False)
+    )
+
+    approved_at = None
+    for field_name in ("approved_at", "approval_at"):
+        if action.get(field_name) is not None:
+            approved_at = _parse_action_timestamp(action[field_name])
+            break
+    approval_expires_at = None
+    for field_name in ("approval_expires_at", "expires_at"):
+        if action.get(field_name) is not None:
+            approval_expires_at = _parse_action_timestamp(action[field_name])
+            break
+
+    approval_invalid_reasons: list[str] = []
+    if approved_by:
+        if requested_by and approved_by.casefold() == requested_by.casefold():
+            approval_invalid_reasons.append("self_approval_invalid")
+        if approved_at is not None and approved_at > current_time + 300:
+            approval_invalid_reasons.append("approval_in_future")
+        if approval_expires_at is not None and approval_expires_at <= current_time:
+            approval_invalid_reasons.append("approval_expired")
+        elif (
+            approved_at is not None
+            and approval_expires_at is None
+            and current_time - approved_at
+            > active_policy.approval_ttl_seconds
+        ):
+            approval_invalid_reasons.append("approval_expired")
+    approval_satisfied = bool(approved_by and not approval_invalid_reasons)
+
+    blockers: list[str] = []
+    warnings: list[str] = []
+    yellow_triggers: list[str] = []
+
+    def add_blocker(reason: str) -> None:
+        if reason not in blockers:
+            blockers.append(reason)
+
+    def add_warning(reason: str, *, yellow: bool = True) -> None:
+        if reason not in warnings:
+            warnings.append(reason)
+        if yellow and reason not in yellow_triggers:
+            yellow_triggers.append(reason)
+
+    if not action_type:
+        add_blocker("missing_type")
+    if normalized_type in blocked_types:
+        add_blocker("blocked_type")
+    if explicitly_blocked:
+        add_blocker("action_blocked")
+    if requires_target and not target:
+        add_blocker("missing_target")
+    if environment_unknown:
+        add_blocker("unknown_environment")
+    elif environment_missing:
+        add_warning("missing_environment_assumed_production")
+    if not requested_by:
+        if risk >= 4:
+            add_blocker("missing_requester")
+        else:
+            add_warning("missing_requester")
+    if confidence < active_policy.min_confidence_yellow:
+        add_blocker("confidence_too_low")
+    elif confidence < active_policy.min_confidence_green:
+        add_warning("low_confidence")
+    if confidence_missing_for_ai:
+        add_warning("confidence_missing_for_ai")
+    if amount > active_policy.max_amount_with_approval:
+        add_blocker("amount_above_limit")
+    elif amount > active_policy.max_amount_without_approval:
+        add_warning("amount_requires_approval")
+    if blast_radius > active_policy.max_blast_radius_with_approval:
+        add_blocker("blast_radius_above_limit")
+    elif blast_radius > active_policy.max_blast_radius_without_approval:
+        add_warning("blast_radius_requires_approval")
+    if risk > active_policy.green_max_risk:
+        add_warning("high_risk")
+    if previous_failures >= 5:
+        add_blocker("repeated_failures")
+    elif previous_failures >= 2:
+        add_warning("previous_failures")
+    if freeze_window:
+        if emergency and approval_satisfied and approver_role == "admin":
+            add_warning("freeze_window_emergency_override")
+        else:
+            add_blocker("freeze_window")
+    if sensitive_data and external_target:
+        if approval_satisfied:
+            add_warning("sensitive_external_action")
+        else:
+            add_blocker("sensitive_external_without_approval")
+    elif sensitive_data:
+        add_warning("sensitive_data")
+    elif external_target:
+        add_warning("external_target")
+
+    if undo_status == "irreversible":
+        add_warning("irreversible_action")
+        if risk >= 4 and environment == "production":
+            add_blocker("irreversible_high_risk_in_production")
+    elif undo_status == "missing":
+        if risk >= 4:
+            add_blocker("missing_safe_undo")
+        elif risk >= active_policy.require_undo_for_risk_at_least:
+            add_warning("missing_safe_undo")
+        elif risk >= 2:
+            add_warning("missing_safe_undo")
+        else:
+            add_warning("missing_safe_undo", yellow=False)
+
+    for reason in approval_invalid_reasons:
+        add_warning(reason)
+    if yellow_triggers and not approved_by:
+        add_warning("human_approval_required")
+
+    if blockers:
+        level = "red"
+        color_pt = "vermelho"
+    elif yellow_triggers:
+        level = "yellow"
+        color_pt = "amarelo"
+    else:
+        level = "green"
+        color_pt = "verde"
+
+    amount_ratio = (
+        min(amount / active_policy.max_amount_with_approval, 1)
+        if active_policy.max_amount_with_approval
+        else 0
+    )
+    blast_ratio = (
+        min(
+            blast_radius
+            / active_policy.max_blast_radius_with_approval,
+            1,
+        )
+        if active_policy.max_blast_radius_with_approval
+        else 0
+    )
+    score = (
+        risk * 15
+        + amount_ratio * 15
+        + blast_ratio * 10
+        + (1 - confidence) * 20
+        + (15 if undo_status == "irreversible" else 8 if undo_status == "missing" else 0)
+        + (10 if sensitive_data else 0)
+        + (10 if external_target else 0)
+        + (5 if environment == "production" else 0)
+        + min(previous_failures * 2, 10)
+    )
+    if level == "red":
+        score = max(score, 80)
+    score = round(min(score, 100), 2)
+
+    reasons = tuple(dict.fromkeys(blockers + warnings))
+    requires_human_approval = level == "yellow"
+    allowed_to_execute = level == "green" or (
+        level == "yellow" and approval_satisfied
+    )
+    audit_event = {
+        "id": f"gate:{action_id}",
+        "type": "execution_gate",
+        "actor": requested_by or "system",
+        "timestamp": current_time,
+        "payload": {
+            "action_id": _redact_for_audit(action_id),
+            "action_type": action_type or "unknown",
+            "target": target,
+            "level": level,
+            "color_pt": color_pt,
+            "score": score,
+            "reasons": list(reasons),
+            "risk": risk,
+            "amount": amount,
+            "blast_radius": blast_radius,
+            "confidence": confidence,
+            "environment": environment,
+            "undo_status": undo_status,
+            "requested_by": requested_by,
+            "approved_by": approved_by,
+            "approval_satisfied": approval_satisfied,
+            "allowed_to_execute": allowed_to_execute,
+            "action_payload": _redact_for_audit(action.get("payload", {})),
+        },
+    }
+    return ExecutionGateDecision(
+        action_id=action_id,
+        action_type=action_type or "unknown",
+        target=target,
+        level=level,
+        color_pt=color_pt,
+        score=score,
+        reasons=reasons,
+        blockers=tuple(blockers),
+        warnings=tuple(warnings),
+        requires_human_approval=requires_human_approval,
+        approval_satisfied=approval_satisfied,
+        allowed_to_execute=allowed_to_execute,
+        manual_review_required=level == "red",
+        undo_status=undo_status,
+        environment=environment,
+        risk=risk,
+        audit_event=audit_event,
+    )
+
+def _blocked_gate_decision(
+    action: Any,
+    index: int,
+    error: Exception,
+    current_time: float,
+) -> ExecutionGateDecision:
+    if isinstance(action, Mapping):
+        action_id = _action_id(action, index)
+        raw_type = action.get("type", "unknown")
+        action_type = raw_type if isinstance(raw_type, str) and raw_type else "unknown"
+        raw_target = action.get("target", "")
+        target = raw_target if isinstance(raw_target, str) else ""
+        raw_actor = action.get("requested_by", "system")
+        actor = raw_actor if isinstance(raw_actor, str) and raw_actor else "system"
+    else:
+        action_id = index
+        action_type = "unknown"
+        target = ""
+        actor = "system"
+    error_text = f"{type(error).__name__}: {error}"[:500]
+    audit_event = {
+        "id": f"gate:{action_id}",
+        "type": "execution_gate",
+        "actor": actor,
+        "timestamp": current_time,
+        "payload": {
+            "action_id": _redact_for_audit(action_id),
+            "action_type": action_type,
+            "target": target,
+            "level": "red",
+            "color_pt": "vermelho",
+            "score": 100,
+            "reasons": ["invalid_action"],
+            "error": error_text,
+        },
+    }
+    return ExecutionGateDecision(
+        action_id=action_id,
+        action_type=action_type,
+        target=target,
+        level="red",
+        color_pt="vermelho",
+        score=100,
+        reasons=("invalid_action",),
+        blockers=("invalid_action",),
+        warnings=(),
+        requires_human_approval=False,
+        approval_satisfied=False,
+        allowed_to_execute=False,
+        manual_review_required=True,
+        undo_status="unknown",
+        environment="unknown",
+        risk=5,
+        audit_event=audit_event,
+    )
+
+def _normalize_handlers(
+    handlers: Mapping[str, Any | None],
+    field_name: str,
+) -> dict[str, Any]:
+    if handlers is None:
+        return {}
+    if not isinstance(handlers, Mapping):
+        raise TypeError(f"{field_name} deve ser um Mapping")
+    normalized: dict[str, Any] = {}
+    for key, handler in handlers.items():
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError(f"{field_name} deve usar chaves str válidas")
+        normalized[key.strip().casefold()] = handler
+    return normalized
+
+def run_supervised_transaction(
+    actions: Iterable[Mapping[str, Any]],
+    handlers: Mapping[str, Any | None] = None,
+    undo_handlers: Mapping[str, Any | None] = None,
+    *,
+    approvals: Mapping[Any, Any | None] = None,
+    dry_run: bool = True,
+    policy: SupervisionPolicy | None = None,
+    now: Any = None,
+) -> SupervisedTransactionResult:
+    """Executa uma transação supervisionada com auditoria e desfazer seguro."""
+    if isinstance(actions, (str, bytes, Mapping)):
+        raise TypeError("actions deve ser uma coleção de ações")
+    action_list = list(actions)
+    handlers_map = _normalize_handlers(handlers, "handlers")
+    undo_handlers_map = _normalize_handlers(undo_handlers, "undo_handlers")
+    if approvals is None:
+        approvals_map: Mapping[Any, Any] = {}
+    elif isinstance(approvals, Mapping):
+        approvals_map = approvals
+    else:
+        raise TypeError("approvals deve ser um Mapping")
+    current_time = datetime.now(timezone.utc).timestamp() if now is None else _parse_action_timestamp(now)
+
+    warnings: list[str] = []
+    decisions: list[ExecutionGateDecision] = []
+    prepared_actions: list[dict[str, Any]] = []
+
+    for index, original_action in enumerate(action_list):
+        if not isinstance(original_action, Mapping):
+            error = TypeError("cada ação deve ser um Mapping")
+            decisions.append(
+                _blocked_gate_decision(
+                    original_action, index, error, current_time
+                )
+            )
+            prepared_actions.append({})
+            warnings.append(f"invalid_action:{index}:TypeError")
+            continue
+        try:
+            action = copy.deepcopy(dict(original_action))
+        except Exception:
+            action = dict(original_action)
+        action_id = _action_id(action, index)
+        if action_id in approvals_map:
+            approval = approvals_map[action_id]
+            if isinstance(approval, str):
+                action["approved_by"] = approval
+            elif isinstance(approval, Mapping):
+                action["approved_by"] = approval.get(
+                    "approved_by", approval.get("approver")
+                )
+                if approval.get("approved_at") is not None:
+                    action["approved_at"] = approval["approved_at"]
+                expires_at = approval.get(
+                    "approval_expires_at", approval.get("expires_at")
+                )
+                if expires_at is not None:
+                    action["approval_expires_at"] = expires_at
+                role = approval.get("approver_role", approval.get("role"))
+                if role is not None:
+                    action["approver_role"] = role
+            else:
+                action["approved_by"] = approval
+        try:
+            decision = assess_execution_gate(
+                action, policy=policy, now=current_time
+            )
+        except Exception as error:
+            decision = _blocked_gate_decision(
+                action, index, error, current_time
+            )
+            warnings.append(
+                f"invalid_action:{action_id}:{type(error).__name__}"
+            )
+        decisions.append(decision)
+        prepared_actions.append(action)
+
+    action_ids = [decision.action_id for decision in decisions]
+    duplicate_ids: list[Any] = []
+    seen_ids: set[Any] = set()
+    for action_id in action_ids:
+        if action_id in seen_ids and action_id not in duplicate_ids:
+            duplicate_ids.append(action_id)
+        seen_ids.add(action_id)
+    for action_id in duplicate_ids:
+        warnings.append(f"duplicate_action_id:{action_id}")
+    for approval_id in approvals_map:
+        if approval_id not in seen_ids:
+            warnings.append(f"unknown_approval:{approval_id}")
+
+    audit_events: list[dict[str, Any]] = [
+        copy.deepcopy(decision.audit_event) for decision in decisions
+    ]
+    completed_ids: list[Any] = []
+    simulated_ids: list[Any] = []
+    results: list[dict[str, Any]] = []
+    rollback_completed_ids: list[Any] = []
+    manual_review_ids: list[Any] = []
+    failed_id: Any = None
+    error_text: str | None = None
+
+    pending_approval_ids = tuple(
+        decision.action_id
+        for decision in decisions
+        if decision.is_yellow and not decision.allowed_to_execute
+    )
+    blocked_ids_list = [
+        decision.action_id for decision in decisions if decision.is_red
+    ]
+    for action_id in duplicate_ids:
+        if action_id not in blocked_ids_list:
+            blocked_ids_list.append(action_id)
+    blocked_ids = tuple(blocked_ids_list)
+
+    def append_audit_event(
+        event_type: str,
+        action_id: Any,
+        actor: str,
+        payload: Mapping[str, Any],
+    ) -> None:
+        audit_events.append(
+            {
+                "id": f"tx:{len(audit_events)}:{event_type}:{action_id}",
+                "type": event_type,
+                "actor": actor or "system",
+                "timestamp": current_time,
+                "payload": _redact_for_audit(dict(payload)),
+            }
+        )
+
+    def finish(status: str) -> SupervisedTransactionResult:
+        append_audit_event(
+            "transaction_finished",
+            "transaction",
+            "system",
+            {
+                "status": status,
+                "completed_ids": list(completed_ids),
+                "simulated_ids": list(simulated_ids),
+                "pending_approval_ids": list(pending_approval_ids),
+                "blocked_ids": list(blocked_ids),
+                "failed_id": failed_id,
+                "error": error_text,
+                "rollback_completed_ids": list(rollback_completed_ids),
+                "manual_review_ids": list(manual_review_ids),
+                "warnings": list(warnings),
+                "green_count": sum(
+                    1 for decision in decisions if decision.is_green
+                ),
+                "yellow_count": sum(
+                    1 for decision in decisions if decision.is_yellow
+                ),
+                "red_count": sum(
+                    1 for decision in decisions if decision.is_red
+                ),
+            },
+        )
+        return SupervisedTransactionResult(
+            status=status,
+            decisions=tuple(decisions),
+            completed_ids=tuple(completed_ids),
+            simulated_ids=tuple(simulated_ids),
+            pending_approval_ids=pending_approval_ids,
+            blocked_ids=blocked_ids,
+            failed_id=failed_id,
+            error=error_text,
+            rollback_completed_ids=tuple(rollback_completed_ids),
+            manual_review_ids=tuple(manual_review_ids),
+            warnings=tuple(warnings),
+            results=tuple(results),
+            audit_chain=build_audit_chain(audit_events),
+        )
+
+    if not action_list:
+        return finish("empty")
+    if blocked_ids:
+        return finish("blocked")
+    if pending_approval_ids:
+        return finish("awaiting_approval")
+    if dry_run:
+        simulated_ids.extend(action_ids)
+        return finish("simulated")
+
+    completed_records: list[
+        tuple[dict[str, Any], ExecutionGateDecision, Any]
+    ] = []
+
+    for action, decision in zip(prepared_actions, decisions):
+        actor = str(action.get("requested_by") or "system")
+        handler = handlers_map.get(decision.action_type.casefold())
+        if handler is None:
+            handler = handlers_map.get(str(decision.action_id).casefold())
+        if handler is None:
+            handler = handlers_map.get("default")
+        if handler is None or not callable(handler):
+            failed_id = decision.action_id
+            error_text = "missing_handler"
+            append_audit_event(
+                "execution_failed",
+                decision.action_id,
+                actor,
+                {"error": error_text, "action_type": decision.action_type},
+            )
+            break
+        append_audit_event(
+            "execution_started",
+            decision.action_id,
+            actor,
+            {"action_type": decision.action_type, "target": decision.target},
+        )
+        try:
+            handler_input = copy.deepcopy(action)
+        except Exception:
+            handler_input = dict(action)
+        try:
+            result = handler(handler_input)
+        except Exception as error:
+            failed_id = decision.action_id
+            error_text = f"{type(error).__name__}: {error}"[:500]
+            append_audit_event(
+                "execution_failed",
+                decision.action_id,
+                actor,
+                {"error": error_text, "action_type": decision.action_type},
+            )
+            break
+
+        try:
+            result_for_undo = copy.deepcopy(result)
+        except Exception:
+            result_for_undo = result
+        completed_records.append((action, decision, result_for_undo))
+        completed_ids.append(decision.action_id)
+        result_summary = _redact_for_audit(result)
+        results.append(
+            {
+                "id": decision.action_id,
+                "type": decision.action_type,
+                "result": result_summary,
+            }
+        )
+        if "expected_result" in action:
+            expected = action["expected_result"]
+            try:
+                if isinstance(expected, Mapping) and isinstance(result, Mapping):
+                    matches = all(
+                        result.get(key) == value
+                        for key, value in expected.items()
+                    )
+                else:
+                    matches = result == expected
+            except Exception:
+                matches = False
+            if not matches:
+                failed_id = decision.action_id
+                error_text = "expected_result_mismatch"
+                append_audit_event(
+                    "execution_failed",
+                    decision.action_id,
+                    actor,
+                    {
+                        "error": error_text,
+                        "expected_result": _redact_for_audit(expected),
+                        "result": result_summary,
+                    },
+                )
+                break
+        append_audit_event(
+            "execution_completed",
+            decision.action_id,
+            actor,
+            {"action_type": decision.action_type, "result": result_summary},
+        )
+    else:
+        return finish("completed")
+
+    for action, decision, result_for_undo in reversed(completed_records):
+        actor = str(action.get("requested_by") or "system")
+        if decision.undo_status == "irreversible":
+            manual_review_ids.append(decision.action_id)
+            append_audit_event(
+                "manual_review",
+                decision.action_id,
+                actor,
+                {"reason": "irreversible"},
+            )
+            continue
+        undo = action.get("undo")
+        undo_type = None
+        if isinstance(undo, Mapping):
+            raw_undo_type = undo.get("type")
+            if isinstance(raw_undo_type, str):
+                undo_type = raw_undo_type
+        if undo_type is None and isinstance(action.get("undo_type"), str):
+            undo_type = action["undo_type"]
+        undo_handler = None
+        if undo_type:
+            undo_handler = undo_handlers_map.get(undo_type.casefold())
+        if undo_handler is None:
+            undo_handler = undo_handlers_map.get(
+                decision.action_type.casefold()
+            )
+        if undo_handler is None:
+            undo_handler = undo_handlers_map.get("default")
+        if undo_handler is None or not callable(undo_handler):
+            manual_review_ids.append(decision.action_id)
+            append_audit_event(
+                "manual_review",
+                decision.action_id,
+                actor,
+                {"reason": "missing_undo_handler", "undo_type": undo_type},
+            )
+            continue
+        try:
+            undo_input = copy.deepcopy(action)
+        except Exception:
+            undo_input = dict(action)
+        try:
+            undo_input["_result"] = copy.deepcopy(result_for_undo)
+        except Exception:
+            undo_input["_result"] = result_for_undo
+        try:
+            undo_handler(undo_input)
+        except Exception as error:
+            manual_review_ids.append(decision.action_id)
+            append_audit_event(
+                "undo_failed",
+                decision.action_id,
+                actor,
+                {
+                    "error": f"{type(error).__name__}: {error}"[:500],
+                    "undo_type": undo_type,
+                },
+            )
+            continue
+        rollback_completed_ids.append(decision.action_id)
+        append_audit_event(
+            "undo_completed",
+            decision.action_id,
+            actor,
+            {"undo_type": undo_type},
+        )
+
+    if manual_review_ids:
+        return finish("failed_rollback_incomplete")
+    if completed_records:
+        return finish("failed_rolled_back")
+    return finish("failed")
+
+
+@dataclass(frozen=True)
+class BatchWave:
+    index: int
+    action_ids: tuple[Any, ...]
+    estimated_seconds: float
+    resources: tuple[str, ...]
+
+@dataclass(frozen=True)
+class SupervisedBatchPlan:
+    status: str
+    decisions: tuple[ExecutionGateDecision, ...]
+    waves: tuple[BatchWave, ...]
+    ready_ids: tuple[Any, ...]
+    pending_approval_ids: tuple[Any, ...]
+    blocked_ids: tuple[Any, ...]
+    cycle_ids: tuple[Any, ...]
+    unknown_dependencies: tuple[tuple[Any, Any], ...]
+    warnings: tuple[str, ...]
+    critical_path: tuple[Any, ...]
+    critical_path_seconds: float
+    total_estimated_seconds: float
+    rollback_order: tuple[Any, ...]
+    manual_review_ids: tuple[Any, ...]
+    audit_chain: AuditChain
+
+    @property
+    def green_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_green)
+
+    @property
+    def yellow_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_yellow)
+
+    @property
+    def red_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_red)
+
+    @property
+    def audit_verified(self) -> bool:
+        return self.audit_chain.verify()
+
+    @property
+    def is_executable(self) -> bool:
+        return self.status == "ready"
+
+@dataclass(frozen=True)
+class ReconciliationStep:
+    resource_id: Any
+    operation: str
+    resource_type: str
+    target: str
+    level: str
+    color_pt: str
+    reasons: tuple[str, ...]
+    changed_fields: tuple[str, ...]
+    before: dict[str, Any] | None
+    after: dict[str, Any] | None
+    requires_approval: bool
+    allowed_to_execute: bool
+    undo_type: str | None
+
+@dataclass(frozen=True)
+class SupervisedReconciliationResult:
+    status: str
+    steps: tuple[ReconciliationStep, ...]
+    decisions: tuple[ExecutionGateDecision, ...]
+    created_ids: tuple[Any, ...]
+    updated_ids: tuple[Any, ...]
+    deleted_ids: tuple[Any, ...]
+    noop_ids: tuple[Any, ...]
+    simulated_ids: tuple[Any, ...]
+    pending_approval_ids: tuple[Any, ...]
+    blocked_ids: tuple[Any, ...]
+    failed_id: Any
+    error: str | None
+    rollback_completed_ids: tuple[Any, ...]
+    manual_review_ids: tuple[Any, ...]
+    warnings: tuple[str, ...]
+    final_state: tuple[dict[str, Any], ...]
+    audit_chain: AuditChain
+
+    @property
+    def green_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_green)
+
+    @property
+    def yellow_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_yellow)
+
+    @property
+    def red_count(self) -> int:
+        return sum(1 for decision in self.decisions if decision.is_red)
+
+    @property
+    def change_count(self) -> int:
+        return sum(
+            1
+            for step in self.steps
+            if step.operation in {"create", "update", "delete"}
+        )
+
+    @property
+    def audit_verified(self) -> bool:
+        return self.audit_chain.verify()
+
+def _apply_approval(
+    action: dict[str, Any],
+    approvals_map: Mapping[Any, Any],
+    keys: Sequence[Any],
+) -> Any:
+    for key in keys:
+        if key not in approvals_map:
+            continue
+        approval = approvals_map[key]
+        if isinstance(approval, str):
+            action["approved_by"] = approval
+        elif isinstance(approval, Mapping):
+            action["approved_by"] = approval.get(
+                "approved_by", approval.get("approver")
+            )
+            if approval.get("approved_at") is not None:
+                action["approved_at"] = approval["approved_at"]
+            expires_at = approval.get(
+                "approval_expires_at", approval.get("expires_at")
+            )
+            if expires_at is not None:
+                action["approval_expires_at"] = expires_at
+            role = approval.get("approver_role", approval.get("role"))
+            if role is not None:
+                action["approver_role"] = role
+        else:
+            action["approved_by"] = approval
+        return key
+    return None
+
+def _force_red_decision(
+    decision: ExecutionGateDecision, reason: str
+) -> ExecutionGateDecision:
+    audit_event = copy.deepcopy(decision.audit_event)
+    payload = audit_event.setdefault("payload", {})
+    reasons = tuple(dict.fromkeys((reason,) + decision.reasons))
+    payload.update(
+        {
+            "level": "red",
+            "color_pt": "vermelho",
+            "score": max(decision.score, 80),
+            "reasons": list(reasons),
+            "allowed_to_execute": False,
+        }
+    )
+    from dataclasses import replace as _dc_replace
+    return _dc_replace(
+        decision,
+        level="red",
+        color_pt="vermelho",
+        score=max(decision.score, 80),
+        reasons=reasons,
+        blockers=tuple(dict.fromkeys((reason,) + decision.blockers)),
+        requires_human_approval=False,
+        allowed_to_execute=False,
+        manual_review_required=True,
+        audit_event=audit_event,
+    )
+
+def _parse_dependencies(action: Mapping[str, Any]) -> tuple[Any, ...]:
+    raw = None
+    for field_name in ("depends_on", "dependencies", "after"):
+        if field_name in action:
+            raw = action[field_name]
+            break
+    if raw is None:
+        return ()
+    if isinstance(raw, (str, int)) and not isinstance(raw, bool):
+        values = [raw]
+    elif isinstance(raw, (list, tuple)):
+        values = list(raw)
+    elif isinstance(raw, (set, frozenset)):
+        values = sorted(raw, key=repr)
+    else:
+        raise ValueError("depends_on deve ser um id ou uma coleção de ids")
+    dependencies: list[Any] = []
+    for value in values:
+        if isinstance(value, bool) or value is None:
+            raise ValueError("depends_on contém id inválido")
+        try:
+            hash(value)
+        except TypeError as error:
+            raise ValueError("depends_on contém id inválido") from error
+        if value not in dependencies:
+            dependencies.append(value)
+    return tuple(dependencies)
+
+def _parse_resources(
+    action: Mapping[str, Any], target: str
+) -> tuple[str, ...]:
+    raw = None
+    found = False
+    for field_name in ("resources", "resource", "locks"):
+        if field_name in action:
+            raw = action[field_name]
+            found = True
+            break
+    if not found or raw is None:
+        return (target.casefold(),) if target else ()
+    if isinstance(raw, str):
+        values = [raw]
+    elif isinstance(raw, (list, tuple, set, frozenset)):
+        values = list(raw)
+    else:
+        raise ValueError("resources deve ser str ou coleção de str")
+    resources: list[str] = []
+    for value in values:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("resources deve conter apenas str válidas")
+        normalized = value.strip().casefold()
+        if normalized not in resources:
+            resources.append(normalized)
+    return tuple(resources)
+
+def plan_supervised_batch(
+    actions: Iterable[Mapping[str, Any]],
+    *,
+    approvals: Mapping[Any, Any] | None = None,
+    policy: SupervisionPolicy | None = None,
+    now: Any = None,
+    max_parallel: int = 4,
+) -> SupervisedBatchPlan:
+    """Planeja ondas supervisionadas respeitando dependências e recursos."""
+    if isinstance(actions, (str, bytes, Mapping)):
+        raise TypeError("actions deve ser uma coleção de ações")
+    if (
+        isinstance(max_parallel, bool)
+        or not isinstance(max_parallel, int)
+        or max_parallel <= 0
+    ):
+        raise ValueError("max_parallel deve ser um inteiro positivo")
+    if approvals is None:
+        approvals_map: Mapping[Any, Any] = {}
+    elif isinstance(approvals, Mapping):
+        approvals_map = approvals
+    else:
+        raise TypeError("approvals deve ser um Mapping")
+    action_list = list(actions)
+    current_time = datetime.now(timezone.utc).timestamp() if now is None else _parse_action_timestamp(now)
+    warnings: list[str] = []
+    decisions: list[ExecutionGateDecision] = []
+    dependencies: dict[Any, tuple[Any, ...]] = {}
+    resources_by_id: dict[Any, tuple[str, ...]] = {}
+    durations: dict[Any, float] = {}
+    deadlines: dict[Any, float | None] = {}
+    priorities: dict[Any, float] = {}
+    input_index: dict[Any, int] = {}
+    used_approvals: set[Any] = set()
+
+    for index, original_action in enumerate(action_list):
+        if not isinstance(original_action, Mapping):
+            error = TypeError("cada ação deve ser um Mapping")
+            decision = _blocked_gate_decision(
+                original_action, index, error, current_time
+            )
+            decisions.append(decision)
+            warnings.append(f"invalid_action:{index}:TypeError")
+            dependencies.setdefault(decision.action_id, ())
+            resources_by_id.setdefault(decision.action_id, ())
+            durations.setdefault(decision.action_id, 0)
+            deadlines.setdefault(decision.action_id, None)
+            priorities.setdefault(decision.action_id, -999)
+            input_index.setdefault(decision.action_id, index)
+            continue
+        try:
+            action = copy.deepcopy(dict(original_action))
+        except Exception:
+            action = dict(original_action)
+        action_id = _action_id(action, index)
+        used_key = _apply_approval(action, approvals_map, (action_id,))
+        if used_key is not None:
+            used_approvals.add(used_key)
+        try:
+            parsed_dependencies = _parse_dependencies(action)
+            duration = _numeric_field(
+                action,
+                ("duration_seconds", "estimated_seconds", "duration"),
+                "duration_seconds",
+                0,
+            )
+            if duration < 0:
+                raise ValueError("duration_seconds não pode ser negativo")
+            impact = _validate_score_field(action.get("impact", 3), "impact")
+            urgency = _validate_score_field(
+                action.get("urgency", 3), "urgency"
+            )
+            effort = _validate_score_field(action.get("effort", 3), "effort")
+            raw_deadline = action.get("deadline", action.get("due_at"))
+            deadline = (
+                None
+                if raw_deadline is None
+                else _parse_action_timestamp(raw_deadline)
+            )
+            decision = assess_execution_gate(
+                action, policy=policy, now=current_time
+            )
+            parsed_resources = _parse_resources(action, decision.target)
+        except Exception as error:
+            decision = _blocked_gate_decision(
+                action, index, error, current_time
+            )
+            parsed_dependencies = ()
+            parsed_resources = ()
+            duration = 0
+            deadline = None
+            impact = urgency = effort = 0
+            warnings.append(
+                f"invalid_action:{action_id}:{type(error).__name__}"
+            )
+        deadline_bonus = 0
+        if deadline is not None:
+            seconds_left = deadline - current_time
+            if seconds_left < 0:
+                deadline_bonus = 25
+            elif seconds_left <= 3600:
+                deadline_bonus = 15
+            elif seconds_left <= 86400:
+                deadline_bonus = 8
+            elif seconds_left <= 604800:
+                deadline_bonus = 3
+        decisions.append(decision)
+        if action_id not in input_index:
+            dependencies[action_id] = parsed_dependencies
+            resources_by_id[action_id] = parsed_resources
+            durations[action_id] = duration
+            deadlines[action_id] = deadline
+            priorities[action_id] = (
+                impact * 10
+                + urgency * 8
+                + (5 - effort) * 2
+                - decision.risk * 3
+                + deadline_bonus
+            )
+            input_index[action_id] = index
+
+    action_ids = [decision.action_id for decision in decisions]
+    unique_ids = list(dict.fromkeys(action_ids))
+    duplicate_ids = [
+        action_id
+        for action_id in unique_ids
+        if action_ids.count(action_id) > 1
+    ]
+    for action_id in duplicate_ids:
+        warnings.append(f"duplicate_action_id:{action_id}")
+    for approval_id in approvals_map:
+        if approval_id not in used_approvals:
+            warnings.append(f"unknown_approval:{approval_id}")
+    decision_by_id = {}
+    for decision in decisions:
+        decision_by_id.setdefault(decision.action_id, decision)
+    id_set = set(unique_ids)
+    unknown_dependencies = tuple(
+        (action_id, dependency)
+        for action_id in unique_ids
+        for dependency in dependencies.get(action_id, ())
+        if dependency not in id_set
+    )
+    for action_id, dependency in unknown_dependencies:
+        warnings.append(f"unknown_dependency:{action_id}->{dependency}")
+
+    def reaches_self(start: Any) -> bool:
+        stack = list(dependencies.get(start, ()))
+        visited: set[Any] = set()
+        while stack:
+            current = stack.pop()
+            if current == start:
+                return True
+            if current in visited or current not in id_set:
+                continue
+            visited.add(current)
+            stack.extend(dependencies.get(current, ()))
+        return False
+
+    cycle_ids = tuple(
+        action_id for action_id in unique_ids if reaches_self(action_id)
+    )
+    for action_id in cycle_ids:
+        warnings.append(f"dependency_cycle:{action_id}")
+    unknown_sources = {action_id for action_id, _ in unknown_dependencies}
+    effective: dict[Any, str] = {}
+    for action_id in unique_ids:
+        decision = decision_by_id[action_id]
+        if (
+            action_id in duplicate_ids
+            or action_id in cycle_ids
+            or action_id in unknown_sources
+            or decision.is_red
+        ):
+            effective[action_id] = "blocked"
+        elif decision.is_yellow and not decision.allowed_to_execute:
+            effective[action_id] = "pending"
+        else:
+            effective[action_id] = "ready"
+    changed = True
+    while changed:
+        changed = False
+        for action_id in unique_ids:
+            if effective[action_id] == "blocked":
+                continue
+            dependency_states = [
+                effective.get(dependency, "blocked")
+                for dependency in dependencies.get(action_id, ())
+            ]
+            if "blocked" in dependency_states:
+                effective[action_id] = "blocked"
+                warning = f"dependency_blocked:{action_id}"
+                if warning not in warnings:
+                    warnings.append(warning)
+                changed = True
+            elif "pending" in dependency_states and effective[action_id] == "ready":
+                effective[action_id] = "pending"
+                warning = f"dependency_pending:{action_id}"
+                if warning not in warnings:
+                    warnings.append(warning)
+                changed = True
+
+    waves: list[BatchWave] = []
+    scheduled: set[Any] = set()
+    remaining = {
+        action_id
+        for action_id in unique_ids
+        if effective[action_id] != "blocked"
+    }
+    while remaining:
+        available = [
+            action_id
+            for action_id in remaining
+            if set(dependencies.get(action_id, ())) <= scheduled
+        ]
+        if not available:
+            break
+        available.sort(
+            key=lambda action_id: (
+                -priorities[action_id],
+                deadlines[action_id] is None,
+                deadlines[action_id]
+                if deadlines[action_id] is not None
+                else float("inf"),
+                input_index[action_id],
+            )
+        )
+        wave_ids: list[Any] = []
+        used_resources: set[str] = set()
+        for action_id in available:
+            if len(wave_ids) >= max_parallel:
+                break
+            action_resources = set(resources_by_id.get(action_id, ()))
+            if action_resources & used_resources:
+                continue
+            wave_ids.append(action_id)
+            used_resources.update(action_resources)
+        if not wave_ids:
+            wave_ids = [available[0]]
+            used_resources = set(resources_by_id.get(available[0], ()))
+        waves.append(
+            BatchWave(
+                index=len(waves) + 1,
+                action_ids=tuple(wave_ids),
+                estimated_seconds=max(
+                    (durations[action_id] for action_id in wave_ids),
+                    default=0,
+                ),
+                resources=tuple(sorted(used_resources)),
+            )
+        )
+        scheduled.update(wave_ids)
+        remaining.difference_update(wave_ids)
+
+    scheduled_order = [
+        action_id for wave in waves for action_id in wave.action_ids
+    ]
+    ready_ids = tuple(
+        action_id
+        for action_id in (waves[0].action_ids if waves else ())
+        if effective[action_id] == "ready"
+        and decision_by_id[action_id].allowed_to_execute
+    )
+    pending_ids = tuple(
+        action_id
+        for action_id in unique_ids
+        if effective[action_id] == "pending"
+    )
+    blocked_ids = tuple(
+        action_id
+        for action_id in unique_ids
+        if effective[action_id] == "blocked"
+    )
+    best_path: dict[Any, tuple[Any, ...]] = {}
+    best_seconds: dict[Any, float] = {}
+    for action_id in scheduled_order:
+        candidates = [
+            dependency
+            for dependency in dependencies.get(action_id, ())
+            if dependency in best_path
+        ]
+        if candidates:
+            parent = max(
+                candidates,
+                key=lambda dependency: (
+                    best_seconds[dependency],
+                    -input_index[dependency],
+                ),
+            )
+            best_path[action_id] = best_path[parent] + (action_id,)
+            best_seconds[action_id] = (
+                best_seconds[parent] + durations[action_id]
+            )
+        else:
+            best_path[action_id] = (action_id,)
+            best_seconds[action_id] = durations[action_id]
+    if scheduled_order:
+        critical_end = max(
+            scheduled_order,
+            key=lambda action_id: (
+                best_seconds[action_id],
+                -input_index[action_id],
+            ),
+        )
+        critical_path = best_path[critical_end]
+        critical_seconds = best_seconds[critical_end]
+    else:
+        critical_path = ()
+        critical_seconds = 0
+    rollback_order = tuple(
+        action_id
+        for action_id in reversed(scheduled_order)
+        if decision_by_id[action_id].undo_status == "available"
+    )
+    manual_review_ids = tuple(
+        action_id
+        for action_id in reversed(scheduled_order)
+        if decision_by_id[action_id].undo_status
+        in {"irreversible", "missing"}
+    )
+    if not action_list:
+        status = "empty"
+    elif blocked_ids:
+        status = "blocked"
+    elif pending_ids:
+        status = "awaiting_approval"
+    else:
+        status = "ready"
+    audit_events = [
+        copy.deepcopy(decision.audit_event) for decision in decisions
+    ]
+    audit_events.append(
+        {
+            "id": "batch:planned",
+            "type": "batch_planned",
+            "actor": "system",
+            "timestamp": current_time,
+            "payload": _redact_for_audit(
+                {
+                    "status": status,
+                    "waves": [list(wave.action_ids) for wave in waves],
+                    "ready_ids": list(ready_ids),
+                    "pending_approval_ids": list(pending_ids),
+                    "blocked_ids": list(blocked_ids),
+                    "cycle_ids": list(cycle_ids),
+                    "unknown_dependencies": [
+                        list(pair) for pair in unknown_dependencies
+                    ],
+                    "critical_path": list(critical_path),
+                    "critical_path_seconds": critical_seconds,
+                    "total_estimated_seconds": sum(
+                        wave.estimated_seconds for wave in waves
+                    ),
+                    "rollback_order": list(rollback_order),
+                    "manual_review_ids": list(manual_review_ids),
+                    "warnings": list(warnings),
+                }
+            ),
+        }
+    )
+    return SupervisedBatchPlan(
+        status=status,
+        decisions=tuple(decisions),
+        waves=tuple(waves),
+        ready_ids=ready_ids,
+        pending_approval_ids=pending_ids,
+        blocked_ids=blocked_ids,
+        cycle_ids=cycle_ids,
+        unknown_dependencies=unknown_dependencies,
+        warnings=tuple(warnings),
+        critical_path=critical_path,
+        critical_path_seconds=critical_seconds,
+        total_estimated_seconds=sum(
+            wave.estimated_seconds for wave in waves
+        ),
+        rollback_order=rollback_order,
+        manual_review_ids=manual_review_ids,
+        audit_chain=build_audit_chain(audit_events),
+    )
+
+_RESERVED_RESOURCE_KEYS = frozenset(
+    {
+        "id",
+        "type",
+        "target",
+        "requested_by",
+        "requester",
+        "actor",
+        "approved_by",
+        "approver",
+        "approver_role",
+        "approved_at",
+        "approval_expires_at",
+        "environment",
+        "env",
+        "risk",
+        "confidence",
+        "source",
+        "sensitive_data",
+        "contains_sensitive_data",
+        "external_target",
+        "external",
+        "reversible",
+        "undo",
+        "undo_type",
+        "version",
+        "etag",
+        "expected_version",
+        "expected_etag",
+        "amount",
+        "blast_radius",
+        "affected_count",
+        "freeze_window",
+        "emergency",
+        "previous_failures",
+    }
+)
+
+def _resource_parts(
+    resource: Any,
+) -> tuple[Any, str, str, dict[str, Any]]:
+    if not isinstance(resource, Mapping):
+        raise TypeError("cada recurso deve ser um Mapping")
+    if "id" not in resource or resource["id"] is None:
+        raise ValueError("recurso sem id")
+    resource_id = resource["id"]
+    if isinstance(resource_id, str) and not resource_id.strip():
+        raise ValueError("recurso sem id")
+    try:
+        hash(resource_id)
+    except TypeError as error:
+        raise ValueError("id do recurso deve ser hashable") from error
+    resource_type = resource.get("type", "resource")
+    if not isinstance(resource_type, str) or not resource_type.strip():
+        raise ValueError("type do recurso deve ser str válida")
+    target = resource.get("target", str(resource_id))
+    if not isinstance(target, str) or not target.strip():
+        raise ValueError("target do recurso deve ser str válida")
+    fields = None
+    for field_name in ("fields", "attributes", "state"):
+        if field_name in resource:
+            fields = resource[field_name]
+            break
+    if fields is None:
+        fields = {
+            key: value
+            for key, value in resource.items()
+            if key not in _RESERVED_RESOURCE_KEYS
+        }
+    if not isinstance(fields, Mapping):
+        raise ValueError("fields do recurso deve ser um Mapping")
+    return (
+        resource_id,
+        resource_type.strip(),
+        target.strip(),
+        copy.deepcopy(dict(fields)),
+    )
+
+def reconcile_supervised_state(
+    desired: Iterable[Mapping[str, Any]],
+    observed: Iterable[Mapping[str, Any]],
+    handlers: Mapping[str, Any] | None = None,
+    undo_handlers: Mapping[str, Any] | None = None,
+    *,
+    approvals: Mapping[Any, Any] | None = None,
+    dry_run: bool = True,
+    prune: bool = False,
+    policy: SupervisionPolicy | None = None,
+    now: Any = None,
+    requested_by: str | None = "system",
+    environment: str | None = "production",
+) -> SupervisedReconciliationResult:
+    """Reconcilia estado desejado e observado com supervisão e desfazer."""
+    if isinstance(desired, (str, bytes, Mapping)) or isinstance(
+        observed, (str, bytes, Mapping)
+    ):
+        raise TypeError("desired e observed devem ser coleções de recursos")
+    if not isinstance(dry_run, bool) or not isinstance(prune, bool):
+        raise TypeError("dry_run e prune devem ser bool")
+    handlers_map = _normalize_handlers(handlers, "handlers")
+    undo_handlers_map = _normalize_handlers(undo_handlers, "undo_handlers")
+    if approvals is None:
+        approvals_map: Mapping[Any, Any] = {}
+    elif isinstance(approvals, Mapping):
+        approvals_map = approvals
+    else:
+        raise TypeError("approvals deve ser um Mapping")
+    current_time = datetime.now(timezone.utc).timestamp() if now is None else _parse_action_timestamp(now)
+    warnings: list[str] = []
+    invalid_entries: list[tuple[Any, Exception, int]] = []
+
+    def parse_resources(
+        resources: Iterable[Mapping[str, Any]], label: str
+    ) -> tuple[dict[Any, dict[str, Any]], list[Any], set[Any]]:
+        parsed: dict[Any, dict[str, Any]] = {}
+        order: list[Any] = []
+        duplicates: set[Any] = set()
+        for index, resource in enumerate(resources):
+            try:
+                resource_id, resource_type, target, fields = _resource_parts(
+                    resource
+                )
+            except Exception as error:
+                invalid_entries.append((resource, error, index))
+                warnings.append(
+                    f"invalid_{label}:{index}:{type(error).__name__}"
+                )
+                continue
+            if resource_id in parsed:
+                duplicates.add(resource_id)
+                warnings.append(f"duplicate_{label}_id:{resource_id}")
+                continue
+            parsed[resource_id] = {
+                "resource": dict(resource),
+                "type": resource_type,
+                "target": target,
+                "fields": fields,
+            }
+            order.append(resource_id)
+        return parsed, order, duplicates
+
+    desired_map, desired_order, duplicate_desired = parse_resources(
+        desired, "desired"
+    )
+    observed_map, observed_order, duplicate_observed = parse_resources(
+        observed, "observed"
+    )
+    duplicate_ids = duplicate_desired | duplicate_observed
+    steps: list[ReconciliationStep] = []
+    decisions: list[ExecutionGateDecision] = []
+    step_actions: list[dict[str, Any]] = []
+    used_approvals: set[Any] = set()
+    known_approval_keys: set[Any] = set()
+
+    def build_step(
+        resource_id: Any,
+        operation: str,
+        desired_entry: dict[str, Any] | None,
+        observed_entry: dict[str, Any] | None,
+    ) -> None:
+        primary = desired_entry or observed_entry or {}
+        resource_type = str(primary.get("type", "resource"))
+        target = str(primary.get("target", resource_id))
+        before = (
+            copy.deepcopy(observed_entry["fields"])
+            if observed_entry is not None
+            else None
+        )
+        if operation == "delete":
+            after = None
+        elif desired_entry is not None:
+            after = copy.deepcopy(desired_entry["fields"])
+        else:
+            after = copy.deepcopy(before) if before is not None else None
+        before_fields = before or {}
+        after_fields = after or {}
+        if operation == "noop":
+            changed_fields: tuple[str, ...] = ()
+        else:
+            changed_fields = tuple(
+                sorted(
+                    str(key)
+                    for key in set(before_fields) | set(after_fields)
+                    if before_fields.get(key) != after_fields.get(key)
+                )
+            )
+        desired_resource = (
+            desired_entry["resource"] if desired_entry is not None else {}
+        )
+        observed_resource = (
+            observed_entry["resource"] if observed_entry is not None else {}
+        )
+        meta = {**observed_resource, **desired_resource}
+        default_risk = {
+            "create": 2,
+            "update": 3,
+            "delete": 4,
+            "noop": 0,
+        }[operation]
+        reversible = meta.get("reversible", True)
+        undo = meta.get("undo")
+        undo_type = None
+        if isinstance(undo, Mapping) and isinstance(undo.get("type"), str):
+            undo_type = undo["type"]
+        elif isinstance(meta.get("undo_type"), str):
+            undo_type = meta["undo_type"]
+        elif operation != "noop" and reversible is not False:
+            undo_type = {
+                "create": f"delete_{resource_type}",
+                "update": f"restore_{resource_type}",
+                "delete": f"recreate_{resource_type}",
+            }[operation]
+        step_id = f"{operation}:{resource_id}"
+        known_approval_keys.update({resource_id, step_id})
+        gate_action: dict[str, Any] = {
+            "id": step_id,
+            "type": f"{operation}_{resource_type}",
+            "target": target,
+            "requested_by": meta.get(
+                "requested_by", meta.get("requester", requested_by)
+            ),
+            "environment": meta.get(
+                "environment", meta.get("env", environment)
+            ),
+            "risk": meta.get("risk", default_risk),
+            "confidence": meta.get("confidence", 0.95),
+            "source": meta.get("source"),
+            "amount": meta.get(
+                "amount",
+                after_fields.get(
+                    "amount", after_fields.get("cost", 0)
+                ),
+            ),
+            "blast_radius": meta.get(
+                "blast_radius", meta.get("affected_count", 1)
+            ),
+            "sensitive_data": (
+                False
+                if operation == "noop"
+                else meta.get(
+                    "sensitive_data",
+                    meta.get("contains_sensitive_data", False),
+                )
+            ),
+            "external_target": (
+                False
+                if operation == "noop"
+                else meta.get(
+                    "external_target", meta.get("external", False)
+                )
+            ),
+            "freeze_window": meta.get("freeze_window", False),
+            "emergency": meta.get("emergency", False),
+            "previous_failures": meta.get("previous_failures", 0),
+            "reversible": reversible,
+            "undo": {"type": undo_type} if undo_type else None,
+            "payload": {
+                "resource_id": resource_id,
+                "operation": operation,
+                "before": before,
+                "after": after,
+                "changed_fields": list(changed_fields),
+            },
+        }
+        for field_name in (
+            "approved_by",
+            "approver",
+            "approver_role",
+            "approved_at",
+            "approval_expires_at",
+        ):
+            if meta.get(field_name) is not None:
+                gate_action[field_name] = meta[field_name]
+        used_key = _apply_approval(
+            gate_action, approvals_map, (resource_id, step_id)
+        )
+        if used_key is not None:
+            used_approvals.add(used_key)
+        try:
+            decision = assess_execution_gate(
+                gate_action, policy=policy, now=current_time
+            )
+        except Exception as error:
+            decision = _blocked_gate_decision(
+                gate_action, len(decisions), error, current_time
+            )
+            warnings.append(
+                f"invalid_resource:{resource_id}:{type(error).__name__}"
+            )
+        if resource_id in duplicate_ids:
+            decision = _force_red_decision(
+                decision, "duplicate_resource_id"
+            )
+        if (
+            desired_entry is not None
+            and observed_entry is not None
+            and desired_entry["type"].casefold()
+            != observed_entry["type"].casefold()
+        ):
+            decision = _force_red_decision(decision, "type_mismatch")
+        expected_version = desired_resource.get(
+            "expected_version", desired_resource.get("expected_etag")
+        )
+        observed_version = observed_resource.get(
+            "version", observed_resource.get("etag")
+        )
+        if (
+            expected_version is not None
+            and observed_version is not None
+            and expected_version != observed_version
+        ):
+            decision = _force_red_decision(decision, "version_conflict")
+        decisions.append(decision)
+        steps.append(
+            ReconciliationStep(
+                resource_id=resource_id,
+                operation=operation,
+                resource_type=resource_type,
+                target=target,
+                level=decision.level,
+                color_pt=decision.color_pt,
+                reasons=decision.reasons,
+                changed_fields=changed_fields,
+                before=_redact_for_audit(before) if before is not None else None,
+                after=_redact_for_audit(after) if after is not None else None,
+                requires_approval=decision.requires_human_approval,
+                allowed_to_execute=decision.allowed_to_execute,
+                undo_type=undo_type,
+            )
+        )
+        step_actions.append(
+            {
+                "id": step_id,
+                "resource_id": resource_id,
+                "operation": operation,
+                "type": f"{operation}_{resource_type}",
+                "resource_type": resource_type,
+                "target": target,
+                "before": copy.deepcopy(before),
+                "after": copy.deepcopy(after),
+                "changed_fields": changed_fields,
+                "payload": {
+                    "before": copy.deepcopy(before),
+                    "after": copy.deepcopy(after),
+                },
+                "requested_by": gate_action.get("requested_by"),
+            }
+        )
+
+    for resource_id in desired_order:
+        desired_entry = desired_map[resource_id]
+        observed_entry = observed_map.get(resource_id)
+        if observed_entry is None:
+            operation = "create"
+        elif desired_entry["fields"] == observed_entry["fields"]:
+            operation = "noop"
+        else:
+            operation = "update"
+        build_step(resource_id, operation, desired_entry, observed_entry)
+    for resource_id in observed_order:
+        if resource_id in desired_map:
+            continue
+        build_step(
+            resource_id,
+            "delete" if prune else "noop",
+            None,
+            observed_map[resource_id],
+        )
+    for resource, error, index in invalid_entries:
+        decision = _blocked_gate_decision(
+            resource, index, error, current_time
+        )
+        resource_id = (
+            resource.get("id", index)
+            if isinstance(resource, Mapping)
+            else index
+        )
+        try:
+            hash(resource_id)
+        except TypeError:
+            resource_id = index
+        decisions.append(decision)
+        steps.append(
+            ReconciliationStep(
+                resource_id=resource_id,
+                operation="invalid",
+                resource_type="resource",
+                target=decision.target,
+                level="red",
+                color_pt="vermelho",
+                reasons=("invalid_resource",),
+                changed_fields=(),
+                before=None,
+                after=None,
+                requires_approval=False,
+                allowed_to_execute=False,
+                undo_type=None,
+            )
+        )
+        step_actions.append(
+            {
+                "id": f"invalid:{resource_id}",
+                "resource_id": resource_id,
+                "operation": "invalid",
+                "type": "invalid_resource",
+                "resource_type": "resource",
+                "target": decision.target,
+                "before": None,
+                "after": None,
+                "changed_fields": (),
+                "payload": {},
+                "requested_by": requested_by,
+            }
+        )
+    for approval_id in approvals_map:
+        if approval_id not in known_approval_keys:
+            warnings.append(f"unknown_approval:{approval_id}")
+
+    final_state_map: dict[Any, dict[str, Any]] = {
+        resource_id: {
+            "id": resource_id,
+            "type": observed_map[resource_id]["type"],
+            "fields": copy.deepcopy(observed_map[resource_id]["fields"]),
+        }
+        for resource_id in observed_order
+    }
+    audit_events = [
+        copy.deepcopy(decision.audit_event) for decision in decisions
+    ]
+    created_ids: list[Any] = []
+    updated_ids: list[Any] = []
+    deleted_ids: list[Any] = []
+    noop_ids = [
+        step.resource_id for step in steps if step.operation == "noop"
+    ]
+    simulated_ids: list[Any] = []
+    rollback_completed_ids: list[Any] = []
+    manual_review_ids: list[Any] = []
+    failed_id: Any = None
+    error_text: str | None = None
+    pending_ids = tuple(
+        step.resource_id
+        for step, decision in zip(steps, decisions)
+        if decision.is_yellow and not decision.allowed_to_execute
+    )
+    blocked_ids = tuple(
+        step.resource_id
+        for step, decision in zip(steps, decisions)
+        if decision.is_red
+    )
+    change_indexes = [
+        index
+        for index, step in enumerate(steps)
+        if step.operation in {"create", "update", "delete"}
+    ]
+
+    def append_audit(
+        event_type: str,
+        resource_id: Any,
+        actor: Any,
+        payload: Mapping[str, Any],
+    ) -> None:
+        audit_events.append(
+            {
+                "id": f"reconcile:{len(audit_events)}:{event_type}:{resource_id}",
+                "type": event_type,
+                "actor": actor if isinstance(actor, str) and actor else "system",
+                "timestamp": current_time,
+                "payload": _redact_for_audit(dict(payload)),
+            }
+        )
+
+    def finish(status: str) -> SupervisedReconciliationResult:
+        append_audit(
+            "reconciliation_finished",
+            "reconciliation",
+            "system",
+            {
+                "status": status,
+                "created_ids": list(created_ids),
+                "updated_ids": list(updated_ids),
+                "deleted_ids": list(deleted_ids),
+                "noop_ids": list(noop_ids),
+                "simulated_ids": list(simulated_ids),
+                "pending_approval_ids": list(pending_ids),
+                "blocked_ids": list(blocked_ids),
+                "failed_id": failed_id,
+                "error": error_text,
+                "rollback_completed_ids": list(rollback_completed_ids),
+                "manual_review_ids": list(manual_review_ids),
+                "warnings": list(warnings),
+                "final_ids": [str(item) for item in final_state_map],
+            },
+        )
+        final_state = tuple(
+            copy.deepcopy(final_state_map[resource_id])
+            for resource_id in sorted(final_state_map, key=str)
+        )
+        return SupervisedReconciliationResult(
+            status=status,
+            steps=tuple(steps),
+            decisions=tuple(decisions),
+            created_ids=tuple(created_ids),
+            updated_ids=tuple(updated_ids),
+            deleted_ids=tuple(deleted_ids),
+            noop_ids=tuple(noop_ids),
+            simulated_ids=tuple(simulated_ids),
+            pending_approval_ids=pending_ids,
+            blocked_ids=blocked_ids,
+            failed_id=failed_id,
+            error=error_text,
+            rollback_completed_ids=tuple(rollback_completed_ids),
+            manual_review_ids=tuple(manual_review_ids),
+            warnings=tuple(warnings),
+            final_state=final_state,
+            audit_chain=build_audit_chain(audit_events),
+        )
+
+    if blocked_ids:
+        return finish("blocked")
+    if pending_ids:
+        return finish("awaiting_approval")
+    if not change_indexes:
+        return finish("noop")
+    if dry_run:
+        simulated_ids.extend(
+            steps[index].resource_id for index in change_indexes
+        )
+        return finish("simulated")
+
+    completed: list[
+        tuple[ReconciliationStep, ExecutionGateDecision, dict[str, Any], Any]
+    ] = []
+    for index in change_indexes:
+        step = steps[index]
+        decision = decisions[index]
+        action = step_actions[index]
+        actor = action.get("requested_by")
+        handler = None
+        for key in (
+            step.operation,
+            f"{step.operation}_{step.resource_type}".casefold(),
+            step.resource_type.casefold(),
+            "default",
+        ):
+            handler = handlers_map.get(key)
+            if handler is not None:
+                break
+        if handler is None or not callable(handler):
+            failed_id = step.resource_id
+            error_text = "missing_handler"
+            append_audit(
+                "step_failed",
+                step.resource_id,
+                actor,
+                {"operation": step.operation, "error": error_text},
+            )
+            break
+        append_audit(
+            "step_started",
+            step.resource_id,
+            actor,
+            {"operation": step.operation, "target": step.target},
+        )
+        try:
+            handler_input = copy.deepcopy(action)
+        except Exception:
+            handler_input = dict(action)
+        try:
+            result = handler(handler_input)
+        except Exception as error:
+            failed_id = step.resource_id
+            error_text = f"{type(error).__name__}: {error}"[:500]
+            append_audit(
+                "step_failed",
+                step.resource_id,
+                actor,
+                {"operation": step.operation, "error": error_text},
+            )
+            break
+        try:
+            result_for_undo = copy.deepcopy(result)
+        except Exception:
+            result_for_undo = result
+        completed.append((step, decision, action, result_for_undo))
+        returned_fields = None
+        verification_ok = True
+        if isinstance(result, Mapping):
+            if result.get("ok") is False:
+                verification_ok = False
+            if step.operation == "delete" and result.get("exists") is True:
+                verification_ok = False
+            for field_name in ("fields", "state", "attributes"):
+                if field_name in result:
+                    if isinstance(result[field_name], Mapping):
+                        returned_fields = copy.deepcopy(
+                            dict(result[field_name])
+                        )
+                    else:
+                        verification_ok = False
+                    break
+            if returned_fields is not None and step.operation in {
+                "create",
+                "update",
+            }:
+                expected_fields = action["after"] or {}
+                if any(
+                    returned_fields.get(key) != value
+                    for key, value in expected_fields.items()
+                ):
+                    verification_ok = False
+        if step.operation == "delete":
+            final_state_map.pop(step.resource_id, None)
+            deleted_ids.append(step.resource_id)
+        else:
+            final_state_map[step.resource_id] = {
+                "id": step.resource_id,
+                "type": step.resource_type,
+                "fields": copy.deepcopy(
+                    returned_fields
+                    if returned_fields is not None
+                    else action["after"] or {}
+                ),
+            }
+            if step.operation == "create":
+                created_ids.append(step.resource_id)
+            else:
+                updated_ids.append(step.resource_id)
+        if not verification_ok:
+            failed_id = step.resource_id
+            error_text = "verification_mismatch"
+            append_audit(
+                "step_failed",
+                step.resource_id,
+                actor,
+                {
+                    "operation": step.operation,
+                    "error": error_text,
+                    "result": _redact_for_audit(result),
+                },
+            )
+            break
+        append_audit(
+            "step_completed",
+            step.resource_id,
+            actor,
+            {
+                "operation": step.operation,
+                "result": _redact_for_audit(result),
+            },
+        )
+    else:
+        return finish("completed")
+
+    for step, decision, action, result_for_undo in reversed(completed):
+        actor = action.get("requested_by")
+        if decision.undo_status == "irreversible":
+            manual_review_ids.append(step.resource_id)
+            append_audit(
+                "manual_review",
+                step.resource_id,
+                actor,
+                {"operation": step.operation, "reason": "irreversible"},
+            )
+            continue
+        undo_handler = None
+        for key in (
+            (step.undo_type or "").casefold(),
+            step.operation,
+            "default",
+        ):
+            if key:
+                undo_handler = undo_handlers_map.get(key)
+            if undo_handler is not None:
+                break
+        if undo_handler is None or not callable(undo_handler):
+            manual_review_ids.append(step.resource_id)
+            append_audit(
+                "manual_review",
+                step.resource_id,
+                actor,
+                {
+                    "operation": step.operation,
+                    "reason": "missing_undo_handler",
+                    "undo_type": step.undo_type,
+                },
+            )
+            continue
+        try:
+            undo_input = copy.deepcopy(action)
+        except Exception:
+            undo_input = dict(action)
+        undo_input["_before"] = copy.deepcopy(action["before"])
+        undo_input["_after"] = copy.deepcopy(action["after"])
+        try:
+            undo_input["_result"] = copy.deepcopy(result_for_undo)
+        except Exception:
+            undo_input["_result"] = result_for_undo
+        try:
+            undo_handler(undo_input)
+        except Exception as error:
+            manual_review_ids.append(step.resource_id)
+            append_audit(
+                "undo_failed",
+                step.resource_id,
+                actor,
+                {
+                    "operation": step.operation,
+                    "error": f"{type(error).__name__}: {error}"[:500],
+                },
+            )
+            continue
+        if action["before"] is None:
+            final_state_map.pop(step.resource_id, None)
+        else:
+            final_state_map[step.resource_id] = {
+                "id": step.resource_id,
+                "type": step.resource_type,
+                "fields": copy.deepcopy(action["before"]),
+            }
+        rollback_completed_ids.append(step.resource_id)
+        append_audit(
+            "undo_completed",
+            step.resource_id,
+            actor,
+            {"operation": step.operation, "undo_type": step.undo_type},
+        )
+    if manual_review_ids:
+        return finish("failed_rollback_incomplete")
+    if completed:
+        return finish("failed_rolled_back")
+
+
+
+# ---------------------------------------------------------------------------
+# Meta AI round 5 (27/12/2026, sent by the owner): supervised access grants
+# and supervised conflict resolution. Adapted to the local project, not a
+# wholesale replacement. Dry-run is the default and nothing runs without
+# caller-supplied handlers; denied scopes and existing deny policies always
+# win, sensitive scopes need MFA and a different human approver, grants
+# expire, protected fields need explicit resolution, failures roll back in
+# reverse order or go to manual review, and every step lands in a
+# verifiable, redacted SHA-256 audit chain.
+# ---------------------------------------------------------------------------
+
+def _deepcopy_value(value: Any) -> Any:
+    try:
+        return copy.deepcopy(value)
+    except Exception:
+        return value
+
+
+def _normalize_approvals(
+    approvals: Mapping[Any, Any] | None,
+) -> Mapping[Any, Any]:
+    if approvals is None:
+        return {}
+    if not isinstance(approvals, Mapping):
+        raise TypeError("approvals deve ser um Mapping")
+    return approvals
+
+
+def _pick_handler(handlers: Mapping[str, Any], keys: Sequence[Any]) -> Any:
+    for key in keys:
+        if key is None:
+            continue
+        handler = handlers.get(str(key).casefold())
+        if handler is not None:
+            return handler
+    return None
+
+
+def _audit_appender(
+    events: list[dict[str, Any]], prefix: str, current: float
+):
+    def append(
+        event_type: str, item_id: Any, actor: Any,
+        payload: Mapping[str, Any],
+    ) -> None:
+        events.append({
+            "id": f"{prefix}:{len(events)}:{event_type}:{item_id}",
+            "type": event_type,
+            "actor": actor if isinstance(actor, str) and actor else "system",
+            "timestamp": current,
+            "payload": _redact_for_audit(dict(payload)),
+        })
+
+    return append
+
+
+from dataclasses import replace as _dc_replace
+
+def _force_yellow(decision:ExecutionGateDecision,reason:str)->ExecutionGateDecision:
+ if decision.is_red:
+  return _force_red_decision(decision,reason) if reason in decision.blockers else _dc_replace(decision,reasons=tuple(dict.fromkeys(decision.reasons+(reason,))),warnings=tuple(dict.fromkeys(decision.warnings+(reason,))))
+ audit=_deepcopy_value(decision.audit_event); reasons=tuple(dict.fromkeys(decision.reasons+(reason,)))
+ audit.setdefault("payload",{}).update({"level":"yellow","color_pt":"amarelo","score":max(decision.score,40),"reasons":list(reasons),"allowed_to_execute":decision.approval_satisfied})
+ return _dc_replace(decision,level="yellow",color_pt="amarelo",score=max(decision.score,40),reasons=reasons,warnings=tuple(dict.fromkeys(decision.warnings+(reason,))),requires_human_approval=True,allowed_to_execute=decision.approval_satisfied,audit_event=audit)
+@dataclass(frozen=True)
+class AccessGrantStep:
+ request_id:Any; subject:str; resource:str; operation:str; scopes:tuple[str,...]; already_granted:tuple[str,...]; expires_at:float | None
+ level:str; color_pt:str; reasons:tuple[str,...]; requires_approval:bool; allowed_to_execute:bool; grant_id:str | None
+@dataclass(frozen=True)
+class SupervisedAccessResult:
+ status:str; steps:tuple[AccessGrantStep,...]; decisions:tuple[ExecutionGateDecision,...]; granted_ids:tuple[Any,...]; noop_ids:tuple[Any,...]; simulated_ids:tuple[Any,...]
+ pending_approval_ids:tuple[Any,...]; blocked_ids:tuple[Any,...]; failed_id:Any; error:str | None; rollback_completed_ids:tuple[Any,...]; manual_review_ids:tuple[Any,...]
+ warnings:tuple[str,...]; final_grants:tuple[dict[str,Any],...]; audit_chain:AuditChain
+ @property
+ def green_count(self)->int: return sum(d.is_green for d in self.decisions)
+ @property
+ def yellow_count(self)->int: return sum(d.is_yellow for d in self.decisions)
+ @property
+ def red_count(self)->int: return sum(d.is_red for d in self.decisions)
+ @property
+ def audit_verified(self)->bool: return self.audit_chain.verify()
+def _scope_set(value:Any)->tuple[str,...]:
+ if isinstance(value,str): raw=re.split(r"[\s,;]+",value.strip())
+ elif isinstance(value,(list,tuple,set,frozenset)): raw=list(value)
+ else: raise ValueError("scopes inválido")
+ out=[]
+ for item in raw:
+  if not isinstance(item,str): raise ValueError("scopes deve conter str")
+  scope=item.strip().casefold()
+  if scope and scope not in out: out.append(scope)
+ return tuple(sorted(out))
+def grant_supervised_access(requests:Iterable[Mapping[str,Any]],existing_grants:Iterable[Mapping[str,Any]]=(),handlers:Mapping[str,Any] | None=None,undo_handlers:Mapping[str,Any] | None=None,*,approvals:Mapping[Any,Any] | None=None,dry_run:bool=True,policy:SupervisionPolicy | None=None,now:Any=None,max_ttl_seconds:float=86400,denied_scopes:Iterable[str]=("*","*:*","all","admin","root","credentials:export","security:disable","owner:transfer"))->SupervisedAccessResult:
+ """Concede acesso mínimo, temporário e revogável, com humano no circuito."""
+ if isinstance(requests,(str,bytes,Mapping)) or isinstance(existing_grants,(str,bytes,Mapping)): raise TypeError("requests/existing_grants devem ser coleções")
+ if not isinstance(dry_run,bool): raise TypeError("dry_run deve ser bool")
+ if isinstance(max_ttl_seconds,bool) or not isinstance(max_ttl_seconds,(int,float)) or not math.isfinite(max_ttl_seconds) or max_ttl_seconds<=0: raise ValueError("max_ttl_seconds inválido")
+ if isinstance(denied_scopes,str): raise ValueError("denied_scopes inválido")
+ denied=frozenset(_scope_set(list(denied_scopes)))
+ handler_map=_normalize_handlers(handlers,"handlers"); undo_map=_normalize_handlers(undo_handlers,"undo_handlers"); approval_map=_normalize_approvals(approvals)
+ current=datetime.now(timezone.utc).timestamp() if now is None else _parse_action_timestamp(now); warnings=[]; final=[]; allow_map={}; deny_map={}; invalid_existing=False
+ for index,grant in enumerate(existing_grants):
+  try:
+   if not isinstance(grant,Mapping): raise TypeError("grant deve ser Mapping")
+   subject=_optional_text(grant,("subject","user","principal"),"subject"); resource=_optional_text(grant,("resource","target"),"resource")
+   scopes=_scope_set(grant.get("scopes",grant.get("scope",grant.get("permissions"))))
+   if not subject or not resource or not scopes: raise ValueError("grant incompleto")
+   effect=str(grant.get("effect","allow")).strip().casefold()
+   if effect not in {"allow","deny"}: raise ValueError("effect inválido")
+   expires=None if grant.get("expires_at") is None else _parse_action_timestamp(grant["expires_at"])
+   status=str(grant.get("status","active")).strip().casefold(); revoked=grant.get("revoked",False)
+   if not isinstance(revoked,bool): raise ValueError("revoked deve ser bool")
+   if revoked or status in {"revoked","disabled","expired"} or (expires is not None and expires<=current): continue
+   gid=grant.get("id",grant.get("grant_id")) or "existing:"+hashlib.sha256(_canonical_value([subject,resource,scopes,expires,effect]).encode()).hexdigest()[:16]
+   normalized={"id":gid,"subject":subject,"resource":resource,"scopes":list(scopes),"effect":effect,"expires_at":expires}
+   final.append(normalized); target_map=allow_map if effect=="allow" else deny_map
+   key=(subject.casefold(),resource.casefold()); target_map[key]=tuple(sorted(set(target_map.get(key,()))|set(scopes)))
+  except Exception as e:
+   invalid_existing=True; warnings.append(f"invalid_existing_grant:{index}:{type(e).__name__}")
+ steps=[]; decisions=[]; actions=[]; known_approvals=set(); seen_ids=set(); seen_signatures=set()
+ sensitive_words=("secret","credential","billing","payroll","export","delete","security","owner","admin","root","private","salary","bank")
+ for index,original in enumerate(requests):
+  if not isinstance(original,Mapping):
+   decision=_blocked_gate_decision(original,index,TypeError("cada pedido deve ser Mapping"),current); decisions.append(decision)
+   steps.append(AccessGrantStep(index,"","","invalid",(),(),None,"red","vermelho",("invalid_request",),False,False,None)); actions.append({}); warnings.append(f"invalid_request:{index}:TypeError"); continue
+  req=_deepcopy_value(dict(original)); rid=_action_id(req,index); subject=_optional_text(req,("subject","user","principal"),"subject") if all(isinstance(req.get(k),(str,type(None))) for k in ("subject","user","principal")) else None
+  resource=_optional_text(req,("resource","target"),"resource") if all(isinstance(req.get(k),(str,type(None))) for k in ("resource","target")) else None
+  blockers=[]; yellows=[]
+  try: requested_scopes=_scope_set(req.get("scopes",req.get("scope",req.get("permissions"))))
+  except Exception: requested_scopes=(); blockers.append("invalid_scopes")
+  if not subject: blockers.append("missing_subject")
+  if not resource: blockers.append("missing_resource")
+  if not requested_scopes and "invalid_scopes" not in blockers: blockers.append("missing_scopes")
+  subject=subject or ""; resource=resource or ""; key=(subject.casefold(),resource.casefold())
+  already=tuple(sorted(set(requested_scopes)&set(allow_map.get(key,())))); to_grant=tuple(sorted(set(requested_scopes)-set(already)))
+  denied_overlap=tuple(sorted(set(requested_scopes)&set(deny_map.get(key,()))))
+  if denied_overlap: blockers.append("denied_by_existing_policy")
+  if set(requested_scopes)&denied: blockers.append("denied_scope")
+  if resource=="*" or resource.endswith(":*"): blockers.append("wildcard_resource")
+  if rid in seen_ids: blockers.append("duplicate_request_id")
+  signature=(subject.casefold(),resource.casefold(),requested_scopes)
+  if signature in seen_signatures: blockers.append("duplicate_request")
+  seen_ids.add(rid); seen_signatures.add(signature)
+  expires=None; ttl=None
+  try:
+   if req.get("expires_at") is not None: expires=_parse_action_timestamp(req["expires_at"])
+   raw_ttl=req.get("ttl_seconds",req.get("duration_seconds"))
+   if raw_ttl is not None:
+    if isinstance(raw_ttl,bool) or not isinstance(raw_ttl,(int,float)) or not math.isfinite(raw_ttl): raise ValueError("ttl inválido")
+    ttl=float(raw_ttl)
+  except Exception: blockers.append("invalid_expiry")
+  if ttl is not None:
+   if ttl<=0: blockers.append("invalid_ttl")
+   elif expires is None: expires=current+ttl
+   elif abs(expires-(current+ttl))>1: yellows.append("expiry_mismatch")
+   if ttl>max_ttl_seconds*30: blockers.append("ttl_above_hard_limit")
+   elif ttl>max_ttl_seconds: yellows.append("ttl_above_policy")
+  if expires is not None and expires<=current: blockers.append("expired_request")
+  if expires is not None and ttl is None and expires-current>max_ttl_seconds*30: blockers.append("ttl_above_hard_limit")
+  elif expires is not None and ttl is None and expires-current>max_ttl_seconds: yellows.append("ttl_above_policy")
+  sensitive=any(any(w in scope for w in sensitive_words) for scope in requested_scopes)
+  write_like=any(any(w in scope for w in ("write","update","create","delete","export","share","admin")) for scope in requested_scopes)
+  env_raw=str(req.get("environment",req.get("env","production"))).strip().casefold(); production=env_raw in {"production","prod","produção","producao"}
+  if expires is None and (sensitive or production and write_like): yellows.append("missing_expiry")
+  justification=req.get("justification",req.get("reason"))
+  if justification is not None and not isinstance(justification,str): blockers.append("invalid_justification")
+  break_glass=req.get("break_glass",False)
+  if not isinstance(break_glass,bool): blockers.append("invalid_break_glass"); break_glass=False
+  if (sensitive or break_glass) and (not isinstance(justification,str) or len(justification.strip())<8):
+   (blockers if break_glass else yellows).append("missing_justification")
+  mfa=req.get("mfa_verified",req.get("mfa"))
+  if mfa is not None and not isinstance(mfa,bool): blockers.append("invalid_mfa")
+  if (sensitive or production and write_like or break_glass) and mfa is not True: blockers.append("mfa_required")
+  requested_by=_optional_text(req,("requested_by","requester"),"requested_by") if all(isinstance(req.get(k),(str,type(None))) for k in ("requested_by","requester")) else None
+  if requested_by and subject and requested_by.casefold()==subject.casefold(): yellows.append("self_request")
+  external=req.get("external",req.get("external_target",False))
+  if not isinstance(external,bool): blockers.append("invalid_external"); external=False
+  org_domain=req.get("organization_domain")
+  if isinstance(org_domain,str) and "@" in subject and subject.rsplit("@",1)[-1].casefold()!=org_domain.strip().casefold(): external=True
+  if invalid_existing: blockers.append("invalid_existing_grant_state")
+  operation="noop" if requested_scopes and not to_grant else "grant"
+  if operation=="noop" and (sensitive or set(requested_scopes)&denied): yellows.append("existing_excessive_privilege")
+  risk=0 if operation=="noop" else 5 if set(requested_scopes)&denied else 4 if sensitive or production and write_like else 3 if write_like or external else 2
+  if isinstance(req.get("risk"),(int,float)) and not isinstance(req.get("risk"),bool): risk=max(risk,_validate_action_risk(req["risk"])) if math.isfinite(req["risk"]) and 0<=req["risk"]<=5 else risk
+  grant_id="grant:"+hashlib.sha256(_canonical_value([subject,resource,to_grant,expires]).encode()).hexdigest()[:24] if operation=="grant" else None
+  gate={"id":rid,"type":"grant_access","target":resource,"requested_by":requested_by,"environment":req.get("environment",req.get("env","production")),"risk":risk,"confidence":req.get("confidence",0.95),"source":req.get("source"),"blast_radius":max(1,len(to_grant)*5 if sensitive else len(to_grant)),"sensitive_data":sensitive,"external_target":external,"reversible":req.get("reversible",True),"undo":{"type":"revoke_access"},"payload":{"subject":subject,"resource":resource,"scopes":list(to_grant),"already_granted":list(already),"expires_at":expires,"justification":justification,"break_glass":break_glass}}
+  for k in ("approved_by","approver","approver_role","approved_at","approval_expires_at"):
+   if req.get(k) is not None: gate[k]=req[k]
+  approval_keys=(rid,f"{subject}:{resource}",grant_id); known_approvals.update(x for x in approval_keys if x is not None); _apply_approval(gate,approval_map,approval_keys)
+  approver=gate.get("approved_by")
+  if isinstance(approver,str) and subject and approver.casefold()==subject.casefold(): blockers.append("approver_is_subject")
+  try: decision=assess_execution_gate(gate,policy=policy,now=current)
+  except Exception as e: decision=_blocked_gate_decision(gate,index,e,current); blockers.append("invalid_request"); warnings.append(f"invalid_request:{rid}:{type(e).__name__}")
+  for reason in yellows: decision=_force_yellow(decision,reason)
+  for reason in blockers: decision=_force_red_decision(decision,reason)
+  decisions.append(decision); steps.append(AccessGrantStep(rid,subject,resource,operation,to_grant,already,expires,decision.level,decision.color_pt,decision.reasons,decision.requires_human_approval,decision.allowed_to_execute,grant_id))
+  actions.append({"id":rid,"request_id":rid,"grant_id":grant_id,"subject":subject,"resource":resource,"scopes":list(to_grant),"already_granted":list(already),"expires_at":expires,"requested_by":requested_by,"approved_by":approver,"justification":justification,"operation":operation})
+ warnings += [f"unknown_approval:{x}" for x in approval_map if x not in known_approvals]
+ events=[_deepcopy_value(d.audit_event) for d in decisions]; append=_audit_appender(events,"access",current)
+ granted=[]; noop=[s.request_id for s in steps if s.operation=="noop"]; simulated=[]; rollback=[]; manual=[]; failed=None; error_text=None
+ pending=tuple(s.request_id for s,d in zip(steps,decisions) if d.is_yellow and not d.allowed_to_execute); blocked=tuple(s.request_id for s,d in zip(steps,decisions) if d.is_red)
+ grant_indexes=[i for i,s in enumerate(steps) if s.operation=="grant"]
+ def finish(status:str)->SupervisedAccessResult:
+  append("access_finished","access","system",{"status":status,"granted_ids":granted,"noop_ids":noop,"simulated_ids":simulated,"pending_approval_ids":list(pending),"blocked_ids":list(blocked),"failed_id":failed,"error":error_text,"rollback_completed_ids":rollback,"manual_review_ids":manual,"warnings":warnings,"final_grant_ids":[str(g.get("id")) for g in final]})
+  return SupervisedAccessResult(status,tuple(steps),tuple(decisions),tuple(granted),tuple(noop),tuple(simulated),pending,blocked,failed,error_text,tuple(rollback),tuple(manual),tuple(warnings),tuple(_deepcopy_value(g) for g in final),build_audit_chain(events))
+ if blocked: return finish("blocked")
+ if pending: return finish("awaiting_approval")
+ if not grant_indexes: return finish("noop" if steps else "empty")
+ if dry_run: simulated.extend(steps[i].request_id for i in grant_indexes); return finish("simulated")
+ done=[]
+ for i in grant_indexes:
+  step=steps[i]; decision=decisions[i]; action=actions[i]; actor=action.get("requested_by")
+  handler=_pick_handler(handler_map,("grant_access","grant",step.resource,"default"))
+  if handler is None or not callable(handler):
+   failed=step.request_id; error_text="missing_handler"; append("access_failed",failed,actor,{"error":error_text,"subject":step.subject,"resource":step.resource}); break
+  append("access_started",step.request_id,actor,{"subject":step.subject,"resource":step.resource,"scopes":list(step.scopes),"expires_at":step.expires_at})
+  try: result=handler(_deepcopy_value(action))
+  except Exception as e:
+   failed=step.request_id; error_text=f"{type(e).__name__}: {e}"[:500]; append("access_failed",failed,actor,{"error":error_text,"subject":step.subject,"resource":step.resource}); break
+  returned_id=step.grant_id; ok=True
+  if isinstance(result,Mapping):
+   if result.get("ok") is False: ok=False
+   if result.get("id") or result.get("grant_id"): returned_id=result.get("id") or result.get("grant_id")
+   if "scopes" in result or "granted_scopes" in result:
+    try: returned_scopes=_scope_set(result.get("granted_scopes",result.get("scopes")))
+    except Exception: returned_scopes=(); ok=False
+    if not set(step.scopes)<=set(returned_scopes): ok=False
+  grant_record={"id":returned_id,"subject":step.subject,"resource":step.resource,"scopes":list(step.scopes),"effect":"allow","expires_at":step.expires_at,"requested_by":action.get("requested_by"),"approved_by":action.get("approved_by")}
+  final.append(grant_record); done.append((step,decision,action,_deepcopy_value(result),grant_record)); granted.append(step.request_id)
+  if not ok:
+   failed=step.request_id; error_text="verification_mismatch"; append("access_failed",failed,actor,{"error":error_text,"result":_redact_for_audit(result)}); break
+  append("access_completed",step.request_id,actor,{"grant_id":returned_id,"subject":step.subject,"resource":step.resource,"scopes":list(step.scopes),"result":_redact_for_audit(result)})
+ else: return finish("completed")
+ for step,decision,action,result,grant_record in reversed(done):
+  actor=action.get("requested_by")
+  if decision.undo_status=="irreversible":
+   manual.append(step.request_id); append("manual_review",step.request_id,actor,{"reason":"irreversible","grant_id":grant_record["id"]}); continue
+  undo_handler=_pick_handler(undo_map,("revoke_access","revoke","grant_access","default"))
+  if undo_handler is None or not callable(undo_handler):
+   manual.append(step.request_id); append("manual_review",step.request_id,actor,{"reason":"missing_undo_handler","grant_id":grant_record["id"]}); continue
+  undo_input=_deepcopy_value(action); undo_input["grant_id"]=grant_record["id"]; undo_input["_grant"]=_deepcopy_value(grant_record); undo_input["_result"]=_deepcopy_value(result)
+  try: undo_handler(undo_input)
+  except Exception as e: manual.append(step.request_id); append("undo_failed",step.request_id,actor,{"error":f"{type(e).__name__}: {e}"[:500],"grant_id":grant_record["id"]}); continue
+  final.remove(grant_record); rollback.append(step.request_id); append("undo_completed",step.request_id,actor,{"grant_id":grant_record["id"],"subject":step.subject,"resource":step.resource})
+ return finish("failed_rollback_incomplete" if manual else "failed_rolled_back" if done else "failed")
+@dataclass(frozen=True)
+class ConflictResolutionStep:
+ record_id:Any; operation:str; resource_type:str; target:str; level:str; color_pt:str; reasons:tuple[str,...]; changed_fields:tuple[str,...]; conflict_fields:tuple[str,...]
+ before:dict[str,Any] | None; after:dict[str,Any] | None; requires_approval:bool; allowed_to_execute:bool; undo_type:str | None
+@dataclass(frozen=True)
+class SupervisedConflictResult:
+ status:str; steps:tuple[ConflictResolutionStep,...]; decisions:tuple[ExecutionGateDecision,...]; applied_ids:tuple[Any,...]; noop_ids:tuple[Any,...]; conflict_ids:tuple[Any,...]
+ simulated_ids:tuple[Any,...]; pending_approval_ids:tuple[Any,...]; blocked_ids:tuple[Any,...]; failed_id:Any; error:str | None; rollback_completed_ids:tuple[Any,...]
+ manual_review_ids:tuple[Any,...]; warnings:tuple[str,...]; final_state:tuple[dict[str,Any],...]; audit_chain:AuditChain
+ @property
+ def green_count(self)->int: return sum(d.is_green for d in self.decisions)
+ @property
+ def yellow_count(self)->int: return sum(d.is_yellow for d in self.decisions)
+ @property
+ def red_count(self)->int: return sum(d.is_red for d in self.decisions)
+ @property
+ def audit_verified(self)->bool: return self.audit_chain.verify()
+_MISSING=object()
+def resolve_supervised_conflicts(base:Iterable[Mapping[str,Any]],local:Iterable[Mapping[str,Any]],remote:Iterable[Mapping[str,Any]],handlers:Mapping[str,Any] | None=None,undo_handlers:Mapping[str,Any] | None=None,*,resolutions:Mapping[Any,Any] | None=None,approvals:Mapping[Any,Any] | None=None,dry_run:bool=True,policy:SupervisionPolicy | None=None,now:Any=None,requested_by:str | None="system",environment:str | None="production",protected_fields:Iterable[str]=("owner","permissions","password","billing_account","status"))->SupervisedConflictResult:
+ """Merge de três vias: automático quando seguro, humano quando conflita."""
+ if any(isinstance(x,(str,bytes,Mapping)) for x in (base,local,remote)): raise TypeError("base/local/remote devem ser coleções")
+ if not isinstance(dry_run,bool): raise TypeError("dry_run deve ser bool")
+ if resolutions is not None and not isinstance(resolutions,Mapping): raise TypeError("resolutions deve ser Mapping")
+ if isinstance(protected_fields,str): raise ValueError("protected_fields inválido")
+ protected_values=list(protected_fields); protected=frozenset(str(x).strip().casefold() for x in protected_values if isinstance(x,str) and x.strip())
+ if len(protected)!=len(protected_values): raise ValueError("protected_fields inválido")
+ handler_map=_normalize_handlers(handlers,"handlers"); undo_map=_normalize_handlers(undo_handlers,"undo_handlers"); approval_map=_normalize_approvals(approvals); resolution_map={} if resolutions is None else resolutions
+ current=datetime.now(timezone.utc).timestamp() if now is None else _parse_action_timestamp(now); warnings=[]; invalid=[]
+ def parse(records:Iterable[Mapping[str,Any]],label:str):
+  parsed={}; order=[]; duplicates=set()
+  for index,record in enumerate(records):
+   try: rid,rtype,target,fields=_resource_parts(record)
+   except Exception as e: invalid.append((record,e,index,label)); warnings.append(f"invalid_{label}:{index}:{type(e).__name__}"); continue
+   if rid in parsed: duplicates.add(rid); warnings.append(f"duplicate_{label}_id:{rid}"); continue
+   parsed[rid]={"resource":dict(record),"type":rtype,"target":target,"fields":fields}; order.append(rid)
+  return parsed,order,duplicates
+ base_map,base_order,dup_base=parse(base,"base"); local_map,local_order,dup_local=parse(local,"local"); remote_map,remote_order,dup_remote=parse(remote,"remote")
+ duplicate_ids=dup_base|dup_local|dup_remote; all_ids=list(dict.fromkeys(local_order+remote_order+base_order))
+ steps=[]; decisions=[]; actions=[]; known_approvals=set(); sensitive_words=("password","token","secret","credential","salary","bank","cpf","ssn")
+ for rid in all_ids:
+  b=base_map.get(rid); l=local_map.get(rid); r=remote_map.get(rid); present=[x for x in (b,l,r) if x]
+  rtype=str((l or r or b)["type"]); target=str((l or r or b)["target"]); meta={**(b["resource"] if b else {}),**(r["resource"] if r else {}),**(l["resource"] if l else {})}
+  bf=b["fields"] if b else None; lf=l["fields"] if l else None; rf=r["fields"] if r else None
+  merged=_MISSING; conflicts=[]; blockers=[]; yellows=[]; auto_merge=False
+  resolution=resolution_map.get(rid)
+  def resolve_value(field:str,bv:Any,lv:Any,rv:Any)->Any:
+   if isinstance(resolution,Mapping) and field in resolution:
+    choice=resolution[field]
+    if isinstance(choice,Mapping):
+     if "value" in choice: return _deepcopy_value(choice["value"])
+     choice=choice.get("choice",choice.get("source"))
+    if choice=="local": return _deepcopy_value(lv)
+    if choice=="remote": return _deepcopy_value(rv)
+    if choice=="base": return _deepcopy_value(bv)
+    if isinstance(choice,str) and choice in {"delete","remove"}: return _MISSING
+    return _deepcopy_value(choice)
+   if resolution=="local": return _deepcopy_value(lv)
+   if resolution=="remote": return _deepcopy_value(rv)
+   if resolution=="base": return _deepcopy_value(bv)
+   return _MISSING
+  if lf is not None and rf is not None and lf==rf: merged=_deepcopy_value(lf)
+  elif lf is None and rf is None: merged=None
+  elif bf is None and lf is not None and rf is None: merged=_deepcopy_value(lf)
+  elif bf is None and lf is None and rf is not None: merged=_deepcopy_value(rf)
+  elif bf is not None and lf is None and rf is not None:
+   if rf==bf: merged=None
+   elif resolution in {"delete","local"}: merged=None; yellows.append("delete_conflict_resolved_by_human")
+   elif resolution in {"keep","remote"}: merged=_deepcopy_value(rf); yellows.append("delete_conflict_resolved_by_human")
+   else: conflicts.append("__deleted__"); blockers.append("delete_vs_modify_conflict"); merged=_deepcopy_value(rf)
+  elif bf is not None and lf is not None and rf is None:
+   if lf==bf: merged=None
+   elif resolution in {"delete","remote"}: merged=None; yellows.append("delete_conflict_resolved_by_human")
+   elif resolution in {"keep","local","recreate"}: merged=_deepcopy_value(lf); yellows.append("delete_conflict_resolved_by_human")
+   else: conflicts.append("__deleted__"); blockers.append("modify_vs_delete_conflict"); merged=_deepcopy_value(lf)
+  else:
+   merged={}; keys=set(bf or {})|set(lf or {})|set(rf or {}); local_changed=False; remote_changed=False
+   for field in sorted(keys,key=str):
+    bv=(bf or {}).get(field,_MISSING); lv=(lf or {}).get(field,_MISSING); rv=(rf or {}).get(field,_MISSING)
+    if bf is not None and lv!=bv: local_changed=True
+    if bf is not None and rv!=bv: remote_changed=True
+    if lv==rv: value=lv
+    elif bf is not None and lv==bv: value=rv
+    elif bf is not None and rv==bv: value=lv
+    elif bf is None and lv is _MISSING: value=rv; auto_merge=True
+    elif bf is None and rv is _MISSING: value=lv; auto_merge=True
+    else:
+     value=resolve_value(str(field),bv,lv,rv)
+     if value is _MISSING and not (isinstance(resolution,Mapping) and str(field) in resolution and resolution[str(field)] in {"delete","remove"}):
+      conflicts.append(str(field)); value=rv
+     else: yellows.append("conflict_resolved_by_human")
+    if value is not _MISSING: merged[field]=_deepcopy_value(value)
+   if local_changed and remote_changed and not conflicts: auto_merge=True
+  if resolution is not None and not isinstance(resolution,(str,Mapping)): blockers.append("invalid_resolution")
+  if isinstance(resolution,str) and resolution not in {"local","remote","base","delete","keep","recreate"}: blockers.append("invalid_resolution")
+  if merged is _MISSING: merged=_deepcopy_value(rf)
+  operation="conflict" if conflicts else "delete" if merged is None and rf is not None else "create" if merged is not None and rf is None else "update" if merged!=rf else "noop"
+  changed=() if operation in {"noop","conflict"} else tuple(sorted(str(k) for k in set(rf or {})|set(merged or {}) if (rf or {}).get(k,_MISSING)!=(merged or {}).get(k,_MISSING)))
+  protected_changed=[f for f in changed if f.casefold() in protected]; protected_conflicts=[f for f in conflicts if f.casefold() in protected]
+  sensitive=any(any(w in f.casefold() for w in sensitive_words) for f in list(changed)+list(conflicts))
+  if auto_merge and operation!="noop": yellows.append("auto_merge")
+  if protected_changed: yellows.append("protected_field_change")
+  if protected_conflicts: blockers.append("protected_field_conflict")
+  if conflicts and not protected_conflicts and "__deleted__" not in conflicts: yellows.append("unresolved_conflict")
+  if len({x["type"].casefold() for x in present})>1: blockers.append("type_mismatch")
+  if rid in duplicate_ids: blockers.append("duplicate_record_id")
+  expected=meta.get("expected_version",meta.get("expected_etag")); seen=r["resource"].get("version",r["resource"].get("etag")) if r else None
+  if expected is not None and seen is not None and expected!=seen: blockers.append("version_conflict")
+  reversible=meta.get("reversible",True); undo=meta.get("undo")
+  undo_type=undo.get("type") if isinstance(undo,Mapping) and isinstance(undo.get("type"),str) else meta.get("undo_type") if isinstance(meta.get("undo_type"),str) else None
+  if undo_type is None and operation!="noop" and reversible is not False: undo_type=f"restore_{rtype}"
+  risk=0 if operation=="noop" else 4 if operation in {"delete","conflict"} or protected_changed or sensitive else 3 if operation=="update" else 2
+  if isinstance(meta.get("risk"),(int,float)) and not isinstance(meta.get("risk"),bool) and math.isfinite(meta["risk"]) and 0<=meta["risk"]<=5: risk=max(risk,_validate_action_risk(meta["risk"]))
+  step_id=f"resolve:{rid}"; known_approvals.update({rid,step_id})
+  gate={"id":step_id,"type":f"{operation}_{rtype}" if operation!="conflict" else "resolve_conflict","target":target,"requested_by":meta.get("requested_by",meta.get("requester",requested_by)),"environment":meta.get("environment",meta.get("env",environment)),"risk":risk,"confidence":meta.get("confidence",0.95),"source":meta.get("source"),"blast_radius":meta.get("blast_radius",meta.get("affected_count",1)),"sensitive_data":sensitive,"external_target":False if operation=="noop" else meta.get("external_target",meta.get("external",False)),"freeze_window":meta.get("freeze_window",False),"emergency":meta.get("emergency",False),"previous_failures":meta.get("previous_failures",0),"reversible":reversible,"undo":{"type":undo_type} if undo_type else None,"payload":{"record_id":rid,"operation":operation,"base":bf,"local":lf,"remote":rf,"merged":merged,"changed_fields":list(changed),"conflict_fields":conflicts}}
+  for k in ("approved_by","approver","approver_role","approved_at","approval_expires_at"):
+   if meta.get(k) is not None: gate[k]=meta[k]
+  _apply_approval(gate,approval_map,(rid,step_id))
+  try: decision=assess_execution_gate(gate,policy=policy,now=current)
+  except Exception as e: decision=_blocked_gate_decision(gate,len(decisions),e,current); blockers.append("invalid_record"); warnings.append(f"invalid_record:{rid}:{type(e).__name__}")
+  for reason in dict.fromkeys(yellows): decision=_force_yellow(decision,reason)
+  for reason in dict.fromkeys(blockers): decision=_force_red_decision(decision,reason)
+  decisions.append(decision); steps.append(ConflictResolutionStep(rid,operation,rtype,target,decision.level,decision.color_pt,decision.reasons,changed,tuple(conflicts),_redact_for_audit(rf) if rf is not None else None,_redact_for_audit(merged) if merged is not None else None,decision.requires_human_approval,decision.allowed_to_execute and operation!="conflict",undo_type))
+  actions.append({"id":step_id,"record_id":rid,"operation":operation,"type":gate["type"],"resource_type":rtype,"target":target,"before":_deepcopy_value(rf),"after":_deepcopy_value(merged),"base":_deepcopy_value(bf),"local":_deepcopy_value(lf),"remote":_deepcopy_value(rf),"changed_fields":changed,"conflict_fields":tuple(conflicts),"payload":{"before":_deepcopy_value(rf),"after":_deepcopy_value(merged)},"requested_by":gate.get("requested_by")})
+ for record,error,index,label in invalid:
+  decision=_blocked_gate_decision(record,index,error,current); rid=record.get("id",index) if isinstance(record,Mapping) else index
+  try: hash(rid)
+  except TypeError: rid=index
+  decisions.append(decision); steps.append(ConflictResolutionStep(rid,"invalid","record",decision.target,"red","vermelho",("invalid_record",),(),(),None,None,False,False,None))
+  actions.append({"id":f"invalid:{rid}","record_id":rid,"operation":"invalid","type":"invalid_record","resource_type":"record","target":decision.target,"before":None,"after":None,"changed_fields":(),"conflict_fields":(),"payload":{},"requested_by":requested_by})
+ warnings += [f"unknown_approval:{x}" for x in approval_map if x not in known_approvals]+[f"unknown_resolution:{x}" for x in resolution_map if x not in set(all_ids)]
+ final={rid:{"id":rid,"type":remote_map[rid]["type"],"fields":_deepcopy_value(remote_map[rid]["fields"])} for rid in remote_order}
+ events=[_deepcopy_value(d.audit_event) for d in decisions]; append=_audit_appender(events,"conflict",current)
+ applied=[]; noop=[s.record_id for s in steps if s.operation=="noop"]; conflict_ids=[s.record_id for s in steps if s.conflict_fields]; simulated=[]; rollback=[]; manual=[]; failed=None; error_text=None
+ pending=tuple(s.record_id for s,d in zip(steps,decisions) if d.is_yellow and not d.allowed_to_execute); blocked=tuple(s.record_id for s,d in zip(steps,decisions) if d.is_red)
+ changes=[i for i,s in enumerate(steps) if s.operation in {"create","update","delete"}]
+ def finish(status:str)->SupervisedConflictResult:
+  append("conflict_resolution_finished","conflict_resolution","system",{"status":status,"applied_ids":applied,"noop_ids":noop,"conflict_ids":conflict_ids,"simulated_ids":simulated,"pending_approval_ids":list(pending),"blocked_ids":list(blocked),"failed_id":failed,"error":error_text,"rollback_completed_ids":rollback,"manual_review_ids":manual,"warnings":warnings,"final_ids":[str(x) for x in final]})
+  return SupervisedConflictResult(status,tuple(steps),tuple(decisions),tuple(applied),tuple(noop),tuple(conflict_ids),tuple(simulated),pending,blocked,failed,error_text,tuple(rollback),tuple(manual),tuple(warnings),tuple(_deepcopy_value(final[x]) for x in sorted(final,key=str)),build_audit_chain(events))
+ if blocked: return finish("blocked")
+ if pending: return finish("awaiting_approval")
+ if not changes: return finish("noop" if steps else "empty")
+ if dry_run: simulated.extend(steps[i].record_id for i in changes); return finish("simulated")
+ done=[]
+ for i in changes:
+  step=steps[i]; decision=decisions[i]; action=actions[i]; actor=action.get("requested_by")
+  handler=_pick_handler(handler_map,(step.operation,f"{step.operation}_{step.resource_type}","resolve_conflict","default"))
+  if handler is None or not callable(handler):
+   failed=step.record_id; error_text="missing_handler"; append("step_failed",failed,actor,{"operation":step.operation,"error":error_text}); break
+  append("step_started",step.record_id,actor,{"operation":step.operation,"target":step.target,"changed_fields":list(step.changed_fields)})
+  try: result=handler(_deepcopy_value(action))
+  except Exception as e:
+   failed=step.record_id; error_text=f"{type(e).__name__}: {e}"[:500]; append("step_failed",failed,actor,{"operation":step.operation,"error":error_text}); break
+  done.append((step,decision,action,_deepcopy_value(result))); returned=None; ok=True
+  if isinstance(result,Mapping):
+   if result.get("ok") is False: ok=False
+   if step.operation=="delete" and result.get("exists") is True: ok=False
+   for k in ("fields","state","attributes"):
+    if k in result:
+     if isinstance(result[k],Mapping): returned=_deepcopy_value(dict(result[k]))
+     else: ok=False
+     break
+   if returned is not None and step.operation in {"create","update"} and any(returned.get(k)!=v for k,v in (action["after"] or {}).items()): ok=False
+  if step.operation=="delete": final.pop(step.record_id,None)
+  else: final[step.record_id]={"id":step.record_id,"type":step.resource_type,"fields":_deepcopy_value(returned if returned is not None else action["after"] or {})}
+  applied.append(step.record_id)
+  if not ok:
+   failed=step.record_id; error_text="verification_mismatch"; append("step_failed",failed,actor,{"operation":step.operation,"error":error_text,"result":_redact_for_audit(result)}); break
+  append("step_completed",step.record_id,actor,{"operation":step.operation,"result":_redact_for_audit(result)})
+ else: return finish("completed")
+ for step,decision,action,result in reversed(done):
+  actor=action.get("requested_by")
+  if decision.undo_status=="irreversible":
+   manual.append(step.record_id); append("manual_review",step.record_id,actor,{"operation":step.operation,"reason":"irreversible"}); continue
+  undo_handler=_pick_handler(undo_map,(step.undo_type,step.operation,"default"))
+  if undo_handler is None or not callable(undo_handler):
+   manual.append(step.record_id); append("manual_review",step.record_id,actor,{"operation":step.operation,"reason":"missing_undo_handler","undo_type":step.undo_type}); continue
+  undo_input=_deepcopy_value(action); undo_input["_before"]=_deepcopy_value(action["before"]); undo_input["_after"]=_deepcopy_value(action["after"]); undo_input["_result"]=_deepcopy_value(result)
+  try: undo_handler(undo_input)
+  except Exception as e: manual.append(step.record_id); append("undo_failed",step.record_id,actor,{"operation":step.operation,"error":f"{type(e).__name__}: {e}"[:500]}); continue
+  if action["before"] is None: final.pop(step.record_id,None)
+  else: final[step.record_id]={"id":step.record_id,"type":step.resource_type,"fields":_deepcopy_value(action["before"])}
+  rollback.append(step.record_id); append("undo_completed",step.record_id,actor,{"operation":step.operation,"undo_type":step.undo_type})
+ return finish("failed_rollback_incomplete" if manual else "failed_rolled_back" if done else "failed")
+
+
+# --- Meta AI round 6 (sent by the owner): supervised notifications + capacity ---
+_is=isinstance;_Map=Mapping;_add=lambda lst,item:lst.append(item);_uniq=lambda values:tuple(dict.fromkeys(values))
+_D=dataclass(frozen=True);_dc=_deepcopy_value;_ts=_parse_action_timestamp;_canonical=_canonical_value;_redact=_redact_for_audit
+from dataclasses import replace as _dc_replace6
+replace=_dc_replace6
+_opt_text=_optional_text;_num=_numeric_field;_vr=_validate_action_risk;_chain=build_audit_chain
+def _blocked_decision(action,index,error,current):
+ if _is(action,_Map):
+  aid=_action_id(action,index);atype=action.get("type")if _is(action.get("type"),str)and action.get("type")else "unknown"
+  target=action.get("target")if _is(action.get("target"),str)else "";actor=action.get("requested_by")if _is(action.get("requested_by"),str)and action.get("requested_by")else "system"
+ else:aid=index;atype="unknown";target="";actor="system"
+ audit={"id":f"gate:{aid}","type":"execution_gate","actor":actor,"timestamp":current,"payload":{"action_id":_redact(aid),"action_type":atype,"target":target,"level":"red","color_pt":"vermelho","score":100,"reasons":["invalid_action"],"error":f"{type(error).__name__}: {error}"[:500]}}
+ return ExecutionGateDecision(aid,atype,target,"red","vermelho",100,("invalid_action",),("invalid_action",),(),False,False,False,True,"unknown","unknown",5,audit)
+def _force_red(decision,reason):
+ audit=_dc(decision.audit_event);reasons=_uniq((reason,)+decision.reasons)
+ audit.setdefault("payload",{}).update({"level":"red","color_pt":"vermelho","score":max(decision.score,80),"reasons":list(reasons),"allowed_to_execute":False})
+ return replace(decision,level="red",color_pt="vermelho",score=max(decision.score,80),reasons=reasons,blockers=_uniq((reason,)+decision.blockers),requires_human_approval=False,allowed_to_execute=False,manual_review_required=True,audit_event=audit)
+def _force_yellow(decision,reason):
+ if decision.is_red:return replace(decision,reasons=_uniq(decision.reasons+(reason,)),warnings=_uniq(decision.warnings+(reason,)))
+ audit=_dc(decision.audit_event);reasons=_uniq(decision.reasons+(reason,))
+ audit.setdefault("payload",{}).update({"level":"yellow","color_pt":"amarelo","score":max(decision.score,40),"reasons":list(reasons),"allowed_to_execute":decision.approval_satisfied})
+ return replace(decision,level="yellow",color_pt="amarelo",score=max(decision.score,40),reasons=reasons,warnings=_uniq(decision.warnings+(reason,)),requires_human_approval=True,allowed_to_execute=decision.approval_satisfied,audit_event=audit)
+_bd=_blocked_decision;_fr=_force_red;_fy=_force_yellow;_gate=assess_execution_gate
+def _handlers(handlers,field):
+ if handlers is None:return{}
+ if not _is(handlers,_Map):raise TypeError(f"{field} deve ser Mapping")
+ out={}
+ for k,v in handlers.items():
+  if not _is(k,str)or not k.strip():raise ValueError(f"{field} deve usar chaves str")
+  out[k.strip().casefold()]=v
+ return out
+def _pick_handler(handlers,keys):
+ for key in keys:
+  if key is None:continue
+  handler=handlers.get(str(key).casefold())
+  if handler is not None:return handler
+ return None
+def _apply_approval(action,approvals,keys):
+ for key in keys:
+  if key not in approvals:continue
+  approval=approvals[key]
+  if _is(approval,str):action["approved_by"]=approval
+  elif _is(approval,_Map):
+   action["approved_by"]=approval.get("approved_by",approval.get("approver"))
+   if approval.get("approved_at")is not None:action["approved_at"]=approval["approved_at"]
+   expires=approval.get("approval_expires_at",approval.get("expires_at"))
+   if expires is not None:action["approval_expires_at"]=expires
+   role=approval.get("approver_role",approval.get("role"))
+   if role is not None:action["approver_role"]=role
+  else:action["approved_by"]=approval
+  return key
+ return None
+def _approvals_map(approvals):
+ if approvals is None:return{}
+ if not _is(approvals,_Map):raise TypeError("approvals deve ser Mapping")
+ return approvals
+def _audit_appender(events,prefix,current):
+ def append(event_type,item_id,actor,payload):
+  _add(events,{"id":f"{prefix}:{len(events)}:{event_type}:{item_id}","type":event_type,"actor":actor if _is(actor,str)and actor else "system","timestamp":current,"payload":_redact(dict(payload))})
+ return append
+@_D
+class _Outcome:
+ status:str;completed:tuple;simulated:tuple;pending:tuple;blocked:tuple;failed:Any;error:Any;rollback:tuple;manual:tuple;results:tuple
+def _execute_items(items,handlers,undo_handlers,*,dry_run,events,prefix,current):
+ append=_audit_appender(events,prefix,current)
+ pending=tuple(x["id"]for x in items if x["decision"].is_yellow and not x["decision"].allowed_to_execute)
+ blocked=tuple(x["id"]for x in items if x["decision"].is_red)
+ executable=[x for x in items if x.get("executable",True)]
+ if blocked:return _Outcome("blocked",(),(),pending,blocked,None,None,(),(),())
+ if pending:return _Outcome("awaiting_approval",(),(),pending,blocked,None,None,(),(),())
+ if not executable:return _Outcome("noop" if items else "empty",(),(),pending,blocked,None,None,(),(),())
+ if dry_run:return _Outcome("simulated",(),tuple(x["id"]for x in executable),pending,blocked,None,None,(),(),())
+ completed=[];results=[];rollback=[];manual=[];done=[];failed=None;error=None
+ for item in executable:
+  actor=item["action"].get("requested_by");handler=_pick_handler(handlers,item.get("handler_keys",("default",)))
+  if handler is None or not callable(handler):
+   failed=item["id"];error="missing_handler";append("step_failed",failed,actor,{"operation":item.get("operation"),"error":error});break
+  append("step_started",item["id"],actor,{"operation":item.get("operation"),"target":item["decision"].target})
+  try:result=handler(_dc(item["action"]))
+  except Exception as e:
+   failed=item["id"];error=f"{type(e).__name__}: {e}"[:500];append("step_failed",failed,actor,{"operation":item.get("operation"),"error":error});break
+  _add(done,(item,_dc(result)));_add(completed,item["id"]);_add(results,{"id":item["id"],"operation":item.get("operation"),"result":_redact(result)})
+  if item.get("apply"):item["apply"](result)
+  ok=True
+  if item.get("verify"):
+   try:ok=bool(item["verify"](result))
+   except Exception:ok=False
+  if not ok:
+   failed=item["id"];error=item.get("verify_error","verification_mismatch");append("step_failed",failed,actor,{"operation":item.get("operation"),"error":error,"result":_redact(result)});break
+  append("step_completed",item["id"],actor,{"operation":item.get("operation"),"result":_redact(result)})
+ else:return _Outcome("completed",tuple(completed),(),pending,blocked,None,None,(),(),tuple(results))
+ for item,result in reversed(done):
+  actor=item["action"].get("requested_by")
+  if item["decision"].undo_status=="irreversible":
+   _add(manual,item["id"]);append("manual_review",item["id"],actor,{"operation":item.get("operation"),"reason":"irreversible"});continue
+  undo_handler=_pick_handler(undo_handlers,item.get("undo_keys",("default",)))
+  if undo_handler is None or not callable(undo_handler):
+   _add(manual,item["id"]);append("manual_review",item["id"],actor,{"operation":item.get("operation"),"reason":"missing_undo_handler","undo_type":item.get("undo_type")});continue
+  undo_input=_dc(item["action"]);undo_input["_result"]=_dc(result)
+  if item.get("undo_input"):undo_input.update(item["undo_input"]())
+  try:undo_handler(undo_input)
+  except Exception as e:_add(manual,item["id"]);append("undo_failed",item["id"],actor,{"operation":item.get("operation"),"error":f"{type(e).__name__}: {e}"[:500]});continue
+  if item.get("unapply"):item["unapply"]()
+  _add(rollback,item["id"]);append("undo_completed",item["id"],actor,{"operation":item.get("operation"),"undo_type":item.get("undo_type")})
+ status="failed_rollback_incomplete" if manual else "failed_rolled_back" if done else "failed"
+ return _Outcome(status,tuple(completed),(),pending,blocked,failed,error,tuple(rollback),tuple(manual),tuple(results))
+def _finish_event(events,prefix,current,event_type,payload):
+ _audit_appender(events,prefix,current)(event_type,prefix,"system",payload)
+class _Counts:
+ @property
+ def green_count(self):return sum(d.is_green for d in self.decisions)
+ @property
+ def yellow_count(self):return sum(d.is_yellow for d in self.decisions)
+ @property
+ def red_count(self):return sum(d.is_red for d in self.decisions)
+ @property
+ def audit_verified(self):return self.audit_chain.verify()
+@_D
+class NotificationStep:
+ message_id:Any;recipient:str;channel:str;operation:str;subject:str;body_hash:str;scheduled_at:Any;expires_at:Any;estimated_cost:float
+ level:str;color_pt:str;reasons:tuple;requires_approval:bool;allowed_to_execute:bool;undo_type:Any
+@_D
+class SupervisedNotificationResult(_Counts):
+ status:str;steps:tuple;decisions:tuple;sent_ids:tuple;scheduled_ids:tuple;suppressed_ids:tuple;simulated_ids:tuple;pending_approval_ids:tuple;blocked_ids:tuple
+ failed_id:Any;error:Any;rollback_completed_ids:tuple;manual_review_ids:tuple;warnings:tuple;final_outbox:tuple;audit_chain:AuditChain
+def dispatch_supervised_notifications(messages,consent_records=(),existing_sent=(),handlers=None,undo_handlers=None,*,approvals=None,dry_run=True,policy=None,now=None,rate_limits=None,quiet_hours=(22,7),channel_costs=None):
+ if any(_is(x,(str,bytes,_Map))for x in(messages,consent_records,existing_sent)):raise TypeError("messages/consent_records/existing_sent devem ser coleções")
+ if not _is(dry_run,bool):raise TypeError("dry_run deve ser bool")
+ if rate_limits is not None and not _is(rate_limits,_Map):raise TypeError("rate_limits deve ser Mapping")
+ if channel_costs is not None and not _is(channel_costs,_Map):raise TypeError("channel_costs deve ser Mapping")
+ if quiet_hours is not None:
+  if not _is(quiet_hours,(list,tuple))or len(quiet_hours)!=2 or any(_is(x,bool)or not _is(x,int)or not 0<=x<=23 for x in quiet_hours):raise ValueError("quiet_hours inválido")
+ hm=_handlers(handlers,"handlers");um=_handlers(undo_handlers,"undo_handlers");am=_approvals_map(approvals)
+ current=time.time()if now is None else _ts(now);warnings=[]
+ channels={"email","sms","push","whatsapp","in_app","webhook","social"}
+ costs={"email":0.01,"sms":0.08,"push":0.001,"whatsapp":0.05,"in_app":0,"webhook":0,"social":0}
+ if channel_costs:
+  for k,v in channel_costs.items():
+   if not _is(k,str)or _is(v,bool)or not _is(v,(int,float))or not math.isfinite(v)or v<0:raise ValueError("channel_costs inválido")
+   costs[k.strip().casefold()]=float(v)
+ limits={"email":20,"sms":5,"push":30,"whatsapp":10,"in_app":100,"webhook":100,"social":10}
+ if rate_limits:
+  for k,v in rate_limits.items():
+   if not _is(k,str)or _is(v,bool)or not _is(v,int)or v<0:raise ValueError("rate_limits inválido")
+   limits[k.strip().casefold()]=v
+ cs={};cc=set();ic=False
+ for index,record in enumerate(consent_records):
+  try:
+   if not _is(record,_Map):raise TypeError("consent deve ser Mapping")
+   recipient=_opt_text(record,("recipient","subject","user","target"),"recipient");channel=(_opt_text(record,("channel",),"channel")or "*").casefold()
+   status=str(record.get("status",record.get("consent",""))).strip().casefold()
+   if not recipient or channel not in channels|{"*"}or status not in{"opted_in","opt_in","consented","opted_out","opt_out","revoked","denied"}:raise ValueError("consent incompleto")
+   updated=_ts(record.get("updated_at",record.get("timestamp",0)))
+   expires=None if record.get("expires_at")is None else _ts(record["expires_at"])
+   granted=status in{"opted_in","opt_in","consented"}and(expires is None or expires>current)
+   key=(recipient.casefold(),channel);previous=cs.get(key)
+   if previous and previous[0]==updated and previous[1]!=granted:cc.add(key)
+   if previous is None or updated>=previous[0]:cs[key]=(updated,granted)
+  except Exception as e:ic=True;_add(warnings,f"invalid_consent:{index}:{type(e).__name__}")
+ sc={};isx=False;final_outbox=[]
+ for index,sent in enumerate(existing_sent):
+  try:
+   if not _is(sent,_Map):raise TypeError("sent deve ser Mapping")
+   recipient=_opt_text(sent,("recipient","target"),"recipient");channel=(_opt_text(sent,("channel",),"channel")or "").casefold()
+   if not recipient or channel not in channels:raise ValueError("sent incompleto")
+   ts=_ts(sent.get("sent_at",sent.get("timestamp",current)))
+   if current-86400<=ts<=current+300:sc[(recipient.casefold(),channel)]=sc.get((recipient.casefold(),channel),0)+1
+   _add(final_outbox,_dc(dict(sent)))
+  except Exception as e:isx=True;_add(warnings,f"invalid_existing_sent:{index}:{type(e).__name__}")
+ stp=[];ds=[];items=[];ka=set();si=set();ss=set();pc={};sent_ids=[];scheduled_ids=[];suppressed=[]
+ secret_pattern=re.compile(r"(?i)(password|passwd|token|secret|api[_-]?key|private[_-]?key)\s*[:=]\s*\S+")
+ for index,original in enumerate(messages):
+  if not _is(original,_Map):
+   d=_bd(original,index,TypeError("cada mensagem deve ser Mapping"),current);_add(ds,d)
+   _add(stp,NotificationStep(index,"","","invalid","","",None,None,0,"red","vermelho",("invalid_message",),False,False,None))
+   _add(items,{"id":index,"decision":d,"action":{},"operation":"invalid","executable":False});_add(warnings,f"invalid_message:{index}:TypeError");continue
+  msg=_dc(dict(original));mid=_action_id(msg,index);bl=[];yl=[];suppress_reason=None
+  recipient=_opt_text(msg,("recipient","target","to"),"recipient")if all(_is(msg.get(k),(str,type(None)))for k in("recipient","target","to"))else None
+  channel=(_opt_text(msg,("channel",),"channel")or "").casefold()if _is(msg.get("channel"),(str,type(None)))else ""
+  subject=msg.get("subject","");body=msg.get("body",msg.get("text",msg.get("message","")));template=msg.get("template")
+  if not recipient:_add(bl,"missing_recipient")
+  if channel not in channels:_add(bl,"invalid_channel")
+  if subject is not None and not _is(subject,str):_add(bl,"invalid_subject");subject=""
+  if not _is(body,str):_add(bl,"invalid_body");body=""
+  if template is not None and not _is(template,str):_add(bl,"invalid_template");template=None
+  variables=msg.get("variables",msg.get("template_variables",{}))
+  if not _is(variables,_Map):_add(bl,"invalid_variables");variables={}
+  rd=body
+  ph=set(re.findall(r"\{([A-Za-z_][A-Za-z0-9_]*)\}",body))
+  mv=sorted(ph-set(variables))
+  if mv:_add(bl,"missing_template_variables")
+  else:
+   for name in ph:rd=rd.replace("{"+name+"}",str(variables[name]))
+  if not rd.strip()and not template:_add(bl,"missing_body")
+  if secret_pattern.search(rd)or secret_pattern.search(subject or ""):_add(bl,"secret_in_message")
+  if len(rd)>10000:_add(bl,"message_too_long")
+  elif len(rd)>2000:_add(yl,"long_message")
+  at=msg.get("attachments",[])
+  if not _is(at,(list,tuple)):_add(bl,"invalid_attachments");at=[]
+  if any(_is(a,_Map)and a.get("sensitive")is True for a in at):_add(yl,"sensitive_attachment")
+  if len(at)>5:_add(yl,"many_attachments")
+  requested_by=_opt_text(msg,("requested_by","requester","actor"),"requested_by")if all(_is(msg.get(k),(str,type(None)))for k in("requested_by","requester","actor"))else None
+  mk=msg.get("marketing",False);tr=msg.get("transactional",False);urgent=msg.get("urgent",False)
+  for field,value in(("marketing",mk),("transactional",tr),("urgent",urgent)):
+   if not _is(value,bool):_add(bl,f"invalid_{field}")
+  mk=mk is True;tr=tr is True;urgent=urgent is True
+  if mk and tr:_add(bl,"contradictory_message_kind")
+  scheduled_at=None;expires_at=None
+  try:
+   if msg.get("scheduled_at")is not None:scheduled_at=_ts(msg["scheduled_at"])
+   if msg.get("expires_at")is not None:expires_at=_ts(msg["expires_at"])
+   ttl=msg.get("ttl_seconds")
+   if ttl is not None:
+    if _is(ttl,bool)or not _is(ttl,(int,float))or not math.isfinite(ttl)or ttl<=0:raise ValueError("ttl inválido")
+    expires_at=current+float(ttl)if expires_at is None else expires_at
+  except Exception:_add(bl,"invalid_schedule")
+  if scheduled_at is not None and expires_at is not None and scheduled_at>=expires_at:_add(bl,"scheduled_after_expiry")
+  if expires_at is not None and expires_at<=current:suppress_reason="expired_message"
+  recipient=recipient or "";key=(recipient.casefold(),channel);wildcard_key=(recipient.casefold(),"*")
+  if key in cc or wildcard_key in cc:_add(bl,"consent_conflict")
+  consent_value=cs.get(key,cs.get(wildcard_key))
+  ex=channel in{"email","sms","whatsapp","webhook","social"}
+  if consent_value is not None and not consent_value[1]and not tr:suppress_reason=suppress_reason or "opted_out"
+  if consent_value is None and(mk or ex and not tr):suppress_reason=suppress_reason or "missing_consent"
+  if ic and(mk or ex):_add(bl,"invalid_consent_state")
+  if isx:_add(bl,"invalid_rate_limit_state")
+  if mid in si:_add(bl,"duplicate_message_id")
+  body_hash=hashlib.sha256(rd.encode()).hexdigest()
+  sg=(recipient.casefold(),channel,template or "",body_hash)
+  if sg in ss:_add(bl,"duplicate_message")
+  si.add(mid);ss.add(sg)
+  count=sc.get(key,0)+pc.get(key,0);limit=limits.get(channel,0)
+  rate_exceeded=count>=limit
+  if rate_exceeded and not suppress_reason:_add(yl,"rate_limit_exceeded")
+  offset=msg.get("timezone_offset_hours",0)
+  if _is(offset,bool)or not _is(offset,(int,float))or not math.isfinite(offset)or not-12<=offset<=14:_add(bl,"invalid_timezone_offset");offset=0
+  local_hour=int(((current+float(offset)*3600)//3600)%24)
+  if quiet_hours and not urgent and not suppress_reason:
+   start,end=quiet_hours;inside=start<=local_hour or local_hour<end if start>end else start<=local_hour<end
+   if inside:_add(yl,"quiet_hours")
+  se=msg.get("sensitive_data",msg.get("sensitive",False))
+  if not _is(se,bool):_add(bl,"invalid_sensitive_data");se=False
+  if any(warnings in rd.casefold()for warnings in("saldo","extrato","diagnóstico","diagnostico","medical","bank statement")):se=True
+  cost=costs.get(channel,0)
+  if _is(msg.get("estimated_cost"),(int,float))and not _is(msg.get("estimated_cost"),bool)and math.isfinite(msg["estimated_cost"])and msg["estimated_cost"]>=0:cost=float(msg["estimated_cost"])
+  mc=msg.get("max_cost")
+  if mc is not None:
+   if _is(mc,bool)or not _is(mc,(int,float))or not math.isfinite(mc)or mc<0:_add(bl,"invalid_max_cost")
+   elif cost>mc:_add(bl,"cost_above_budget")
+  operation="suppress" if suppress_reason else "schedule" if scheduled_at is not None and scheduled_at>current+1 else "send"
+  if operation in{"send","schedule"}:pc[key]=pc.get(key,0)+1
+  risk=0 if operation=="suppress" else 4 if se else 3 if channel in{"sms","whatsapp","social"}or mk else 2 if channel in{"email","push","webhook"}else 1
+  if _is(msg.get("risk"),(int,float))and not _is(msg.get("risk"),bool)and math.isfinite(msg["risk"])and 0<=msg["risk"]<=5:risk=max(risk,_vr(msg["risk"]))
+  utp="cancel_notification" if operation!="suppress" else None
+  gate={"id":mid,"type":"dispatch_notification","target":recipient,"requested_by":requested_by,"environment":msg.get("environment",msg.get("env","production")),"risk":risk,"confidence":msg.get("confidence",0.95),"source":msg.get("source"),"amount":cost,"blast_radius":1,"sensitive_data":se,"external_target":ex and operation!="suppress","freeze_window":msg.get("freeze_window",False),"emergency":urgent,"previous_failures":msg.get("previous_failures",0),"reversible":msg.get("reversible",True),"undo":{"type":utp}if utp else None,"payload":{"recipient":recipient,"channel":channel,"operation":operation,"subject":subject,"body_hash":body_hash,"body_preview":rd[:120],"template":template,"scheduled_at":scheduled_at,"expires_at":expires_at,"estimated_cost":cost,"marketing":mk,"transactional":tr,"attachments":len(at)}}
+  for k in("approved_by","approver","approver_role","approved_at","approval_expires_at"):
+   if msg.get(k)is not None:gate[k]=msg[k]
+  ak=(mid,f"{recipient}:{channel}");ka.update(ak);_apply_approval(gate,am,ak)
+  approver=gate.get("approved_by")
+  if _is(approver,str)and recipient and approver.casefold()==recipient.casefold():_add(bl,"approver_is_recipient")
+  try:d=_gate(gate,policy=policy,now=current)
+  except Exception as e:d=_bd(gate,index,e,current);_add(bl,"invalid_message");_add(warnings,f"invalid_message:{mid}:{type(e).__name__}")
+  if suppress_reason and not bl:
+   d=replace(d,level="green",color_pt="verde",reasons=_uniq(d.reasons+(suppress_reason,)),warnings=_uniq(d.warnings+(suppress_reason,)),requires_human_approval=False,allowed_to_execute=True,manual_review_required=False)
+  for reason in dict.fromkeys(yl):
+   if operation!="suppress":d=_fy(d,reason)
+  for reason in dict.fromkeys(bl):d=_fr(d,reason)
+  _add(ds,d);_add(stp,NotificationStep(mid,recipient,channel,operation,subject or "",body_hash,scheduled_at,expires_at,cost,d.level,d.color_pt,d.reasons,d.requires_human_approval,d.allowed_to_execute and operation!="suppress",utp))
+  if operation=="suppress":_add(suppressed,mid)
+  action={"id":mid,"message_id":mid,"recipient":recipient,"channel":channel,"operation":operation,"subject":subject,"body":rd,"template":template,"variables":_dc(dict(variables)),"scheduled_at":scheduled_at,"expires_at":expires_at,"estimated_cost":cost,"requested_by":requested_by,"approved_by":approver,"marketing":mk,"transactional":tr,"urgent":urgent,"attachments":_dc(list(at))}
+  holder={}
+  def apply(result,mid=mid,recipient=recipient,channel=channel,operation=operation,body_hash=body_hash,scheduled_at=scheduled_at,holder=holder):
+   returned_id=None
+   if _is(result,_Map):returned_id=result.get("message_id",result.get("id"))
+   record={"id":returned_id or mid,"message_id":mid,"recipient":recipient,"channel":channel,"operation":operation,"body_hash":body_hash,"scheduled_at":scheduled_at,"status":"scheduled" if operation=="schedule" else "sent"}
+   holder["record"]=record;_add(final_outbox,record);(scheduled_ids if operation=="schedule" else sent_ids).append(mid)
+  def unapply(mid=mid,operation=operation,holder=holder):
+   if holder.get("record")in final_outbox:final_outbox.remove(holder["record"])
+   lst=scheduled_ids if operation=="schedule" else sent_ids
+   if mid in lst:lst.remove(mid)
+  def verify(result,recipient=recipient,channel=channel):
+   if _is(result,_Map):
+    if result.get("ok")is False:return False
+    if str(result.get("status","")).casefold()in{"failed","rejected","bounced"}:return False
+    if result.get("recipient")is not None and str(result["recipient"]).casefold()!=recipient.casefold():return False
+    if result.get("channel")is not None and str(result["channel"]).casefold()!=channel:return False
+   return True
+  _add(items,{"id":mid,"decision":d,"action":action,"operation":operation,"executable":operation in{"send","schedule"},"handler_keys":(operation,channel,"dispatch_notification","send_notification","send","default")if operation=="send" else(operation,channel,"schedule_notification","dispatch_notification","default"),"undo_keys":("cancel_notification","retract_notification","cancel","default"),"undo_type":utp,"apply":apply,"unapply":unapply,"verify":verify,"undo_input":lambda holder=holder:{"_outbox_record":_dc(holder.get("record"))}})
+ warnings+=[f"unknown_approval:{x}" for x in am if x not in ka]
+ events=[_dc(d.audit_event)for d in ds]
+ oc=_execute_items(items,hm,um,dry_run=dry_run,events=events,prefix="notify",current=current)
+ status=oc.status
+ if status=="noop" and suppressed:status="suppressed"
+ _finish_event(events,"notify",current,"notification_dispatch_finished",{"status":status,"sent_ids":sent_ids,"scheduled_ids":scheduled_ids,"suppressed_ids":suppressed,"simulated_ids":list(oc.simulated),"pending_approval_ids":list(oc.pending),"blocked_ids":list(oc.blocked),"failed_id":oc.failed,"error":oc.error,"rollback_completed_ids":list(oc.rollback),"manual_review_ids":list(oc.manual),"warnings":warnings})
+ return SupervisedNotificationResult(status,tuple(stp),tuple(ds),tuple(sent_ids),tuple(scheduled_ids),tuple(suppressed),oc.simulated,oc.pending,oc.blocked,oc.failed,oc.error,oc.rollback,oc.manual,tuple(warnings),tuple(_dc(x)for x in final_outbox),_chain(events))
+@_D
+class CapacityReservationStep:
+ request_id:Any;pool_id:Any;operation:str;quantity:float;starts_at:float;ends_at:float;estimated_cost:float;utilization_after:float
+ level:str;color_pt:str;reasons:tuple;requires_approval:bool;allowed_to_execute:bool;reservation_id:Any
+@_D
+class SupervisedCapacityResult(_Counts):
+ status:str;steps:tuple;decisions:tuple;reserved_ids:tuple;noop_ids:tuple;simulated_ids:tuple;pending_approval_ids:tuple;blocked_ids:tuple
+ failed_id:Any;error:Any;rollback_completed_ids:tuple;manual_review_ids:tuple;warnings:tuple;final_reservations:tuple;audit_chain:AuditChain
+def reserve_supervised_capacity(requests,pools,existing_reservations=(),handlers=None,undo_handlers=None,*,approvals=None,dry_run=True,policy=None,now=None,max_ttl_seconds=604800):
+ if any(_is(x,(str,bytes,_Map))for x in(requests,pools,existing_reservations)):raise TypeError("requests/pools/existing_reservations devem ser coleções")
+ if not _is(dry_run,bool):raise TypeError("dry_run deve ser bool")
+ if _is(max_ttl_seconds,bool)or not _is(max_ttl_seconds,(int,float))or not math.isfinite(max_ttl_seconds)or max_ttl_seconds<=0:raise ValueError("max_ttl_seconds inválido")
+ hm=_handlers(handlers,"handlers");um=_handlers(undo_handlers,"undo_handlers");am=_approvals_map(approvals)
+ current=time.time()if now is None else _ts(now);warnings=[]
+ pm={};ip=False
+ for index,pool in enumerate(pools):
+  try:
+   if not _is(pool,_Map):raise TypeError("pool deve ser Mapping")
+   pid=pool.get("id",pool.get("pool_id",pool.get("resource")))
+   if pid is None or(_is(pid,str)and not pid.strip()):raise ValueError("pool sem id")
+   hash(pid)
+   cap=_num(pool,("capacity","total","limit"),"capacity",0)
+   if cap<=0:raise ValueError("capacity deve ser positiva")
+   cost_per_unit=_num(pool,("cost_per_unit","unit_cost","price_per_unit"),"cost_per_unit",0)
+   if cost_per_unit<0:raise ValueError("cost_per_unit negativo")
+   overcommit=_num(pool,("max_overcommit_ratio","overcommit_ratio"),"max_overcommit_ratio",0)
+   if not 0<=overcommit<=2:raise ValueError("overcommit inválido")
+   if pid in pm:raise ValueError("pool duplicado")
+   protected=pool.get("protected",pool.get("sensitive",False))
+   if not _is(protected,bool):raise ValueError("protected deve ser bool")
+   pm[pid]={"id":pid,"capacity":cap,"unit":str(pool.get("unit","unit")),"cost_per_unit":cost_per_unit,"currency":str(pool.get("currency","BRL")),"overcommit":overcommit,"protected":protected,"environment":pool.get("environment",pool.get("env","production")),"resource":str(pool.get("resource",pid))}
+  except Exception as e:ip=True;_add(warnings,f"invalid_pool:{index}:{type(e).__name__}")
+ fin=[];exi=[];ie=False;idempotency={}
+ for index,reservation in enumerate(existing_reservations):
+  try:
+   if not _is(reservation,_Map):raise TypeError("reserva deve ser Mapping")
+   pid=reservation.get("pool_id",reservation.get("pool",reservation.get("resource")))
+   if pid not in pm:raise ValueError("pool desconhecido")
+   quantity=_num(reservation,("quantity","amount","units"),"quantity",0)
+   if quantity<=0:raise ValueError("quantity inválida")
+   stt=_ts(reservation.get("starts_at",reservation.get("start_at",current)))
+   en=_ts(reservation.get("ends_at",reservation.get("end_at",reservation.get("expires_at"))))
+   if en<=stt:raise ValueError("janela inválida")
+   status=str(reservation.get("status","active")).strip().casefold()
+   if status in{"cancelled","canceled","released","expired"}or en<=current:continue
+   rid=reservation.get("id",reservation.get("reservation_id"))or "existing:"+hashlib.sha256(_canonical([pid,quantity,stt,en,reservation.get("requested_by")]).encode()).hexdigest()[:16]
+   exclusive=reservation.get("exclusive",False)
+   if not _is(exclusive,bool):raise ValueError("exclusive deve ser bool")
+   record={"id":rid,"pool_id":pid,"quantity":quantity,"starts_at":stt,"ends_at":en,"requested_by":reservation.get("requested_by"),"exclusive":exclusive,"status":"active","idempotency_key":reservation.get("idempotency_key")}
+   _add(fin,record);_add(exi,record)
+   if record["idempotency_key"]is not None:idempotency[record["idempotency_key"]]=(pid,quantity,stt,en,rid)
+  except Exception as e:ie=True;_add(warnings,f"invalid_existing_reservation:{index}:{type(e).__name__}")
+ stp=[];ds=[];items=[];ka=set();si=set();pln=[];reserved=[];noop=[]
+ for index,original in enumerate(requests):
+  if not _is(original,_Map):
+   d=_bd(original,index,TypeError("cada pedido deve ser Mapping"),current);_add(ds,d)
+   _add(stp,CapacityReservationStep(index,None,"invalid",0,current,current,0,0,"red","vermelho",("invalid_request",),False,False,None))
+   _add(items,{"id":index,"decision":d,"action":{},"operation":"invalid","executable":False});_add(warnings,f"invalid_request:{index}:TypeError");continue
+  req=_dc(dict(original));rid=_action_id(req,index);bl=[];yl=[]
+  pid=req.get("pool_id",req.get("pool",req.get("resource")))
+  try:hash(pid)
+  except Exception:pid=None
+  pool=pm.get(pid)
+  if pool is None:_add(bl,"unknown_pool")
+  if ip:_add(bl,"invalid_pool_state")
+  if ie:_add(bl,"invalid_existing_reservation_state")
+  quantity=0
+  try:
+   quantity=_num(req,("quantity","amount","units"),"quantity",0)
+   if quantity<=0:_add(bl,"invalid_quantity")
+  except Exception:_add(bl,"invalid_quantity")
+  stt=current;en=current+3600
+  try:
+   if req.get("starts_at",req.get("start_at"))is not None:stt=_ts(req.get("starts_at",req.get("start_at")))
+   raw_end=req.get("ends_at",req.get("end_at",req.get("expires_at")))
+   ttl=req.get("ttl_seconds",req.get("duration_seconds"))
+   if raw_end is not None:en=_ts(raw_end)
+   elif ttl is not None:
+    if _is(ttl,bool)or not _is(ttl,(int,float))or not math.isfinite(ttl):raise ValueError("ttl inválido")
+    en=stt+float(ttl)
+   if ttl is not None and raw_end is not None and abs(en-(stt+float(ttl)))>1:_add(yl,"expiry_mismatch")
+  except Exception:_add(bl,"invalid_window")
+  if en<=stt:_add(bl,"invalid_window")
+  if en<=current:_add(bl,"expired_request")
+  if en-stt>max_ttl_seconds*30:_add(bl,"ttl_above_hard_limit")
+  elif en-stt>max_ttl_seconds:_add(yl,"ttl_above_policy")
+  if stt<current-300:_add(yl,"starts_in_past")
+  requested_by=_opt_text(req,("requested_by","requester","actor"),"requested_by")if all(_is(req.get(k),(str,type(None)))for k in("requested_by","requester","actor"))else None
+  purpose=req.get("purpose",req.get("justification",req.get("reason")))
+  if purpose is not None and not _is(purpose,str):_add(bl,"invalid_purpose")
+  exclusive=req.get("exclusive",False)
+  if not _is(exclusive,bool):_add(bl,"invalid_exclusive");exclusive=False
+  if rid in si:_add(bl,"duplicate_request_id")
+  si.add(rid)
+  ik=req.get("idempotency_key")
+  operation="reserve";eid=None
+  if ik is not None:
+   try:hash(ik)
+   except Exception:_add(bl,"invalid_idempotency_key");ik=None
+  if ik is not None and ik in idempotency:
+   old_pid,old_qty,old_starts,old_ends,eid=idempotency[ik]
+   if(old_pid,old_qty,old_starts,old_ends)==(pid,quantity,stt,en):operation="noop"
+   else:_add(bl,"contradictory_idempotency_key")
+  ov=[r for r in exi+pln if r["pool_id"]==pid and r["starts_at"]<en and stt<r["ends_at"]]
+  used=sum(r["quantity"]for r in ov);cap=pool["capacity"]if pool else 0
+  ut=(used+quantity)/cap if cap else 0
+  if pool and operation=="reserve":
+   if used+quantity>cap*(1+pool["overcommit"]):_add(bl,"capacity_exceeded")
+   elif used+quantity>cap:_add(yl,"overcommit_requires_approval")
+   elif ut>=0.9:_add(yl,"pool_near_capacity")
+   if exclusive and ov:_add(bl,"exclusive_conflict")
+   if any(r.get("exclusive")for r in ov):_add(bl,"existing_exclusive_reservation")
+   requester_used=sum(r["quantity"]for r in ov if requested_by and str(r.get("requested_by","")).casefold()==requested_by.casefold())
+   if requested_by and(requester_used+quantity)/cap>0.5:_add(yl,"fairness_review")
+   if pool["protected"]:
+    _add(yl,"protected_pool")
+    if not _is(purpose,str)or len(purpose.strip())<8:_add(bl,"missing_purpose")
+  dh=max(0,(en-stt)/3600);cost=quantity*dh*(pool["cost_per_unit"]if pool else 0)
+  if _is(req.get("estimated_cost"),(int,float))and not _is(req.get("estimated_cost"),bool)and math.isfinite(req["estimated_cost"])and req["estimated_cost"]>=0:cost=max(cost,float(req["estimated_cost"]))
+  mc=req.get("max_cost",req.get("budget"))
+  if mc is not None:
+   if _is(mc,bool)or not _is(mc,(int,float))or not math.isfinite(mc)or mc<0:_add(bl,"invalid_budget")
+   elif cost>mc:_add(bl,"budget_exceeded")
+  priority=req.get("priority",3)
+  if _is(priority,bool)or not _is(priority,(int,float))or not 0<=priority<=5:_add(bl,"invalid_priority");priority=3
+  if priority<=1 and ut>=0.8:_add(yl,"low_priority_under_scarcity")
+  reservation_id=eid if operation=="noop" else "reservation:"+hashlib.sha256(_canonical([pid,quantity,stt,en,requested_by,ik]).encode()).hexdigest()[:24]
+  risk=0 if operation=="noop" else 4 if pool and pool["protected"]or exclusive else 3 if cost>1000 or ut>=0.9 else 2
+  if _is(req.get("risk"),(int,float))and not _is(req.get("risk"),bool)and math.isfinite(req["risk"])and 0<=req["risk"]<=5:risk=max(risk,_vr(req["risk"]))
+  gate={"id":rid,"type":"reserve_capacity","target":str(pool["resource"]if pool else pid or ""),"requested_by":requested_by,"environment":req.get("environment",req.get("env",pool["environment"]if pool else "production")),"risk":risk,"confidence":req.get("confidence",0.95),"source":req.get("source"),"amount":cost,"blast_radius":10 if ut>1 else 5 if ut>=0.9 else 1,"sensitive_data":bool(pool and pool["protected"]),"external_target":False,"freeze_window":req.get("freeze_window",False),"emergency":req.get("emergency",False),"previous_failures":req.get("previous_failures",0),"reversible":req.get("reversible",True),"undo":{"type":"release_capacity"},"payload":{"pool_id":pid,"quantity":quantity,"starts_at":stt,"ends_at":en,"estimated_cost":cost,"utilization_after":round(ut,6),"exclusive":exclusive,"purpose":purpose,"idempotency_key":ik}}
+  for k in("approved_by","approver","approver_role","approved_at","approval_expires_at"):
+   if req.get(k)is not None:gate[k]=req[k]
+  ak=(rid,reservation_id,f"{pid}:{requested_by}");ka.update(x for x in ak if x is not None);_apply_approval(gate,am,ak)
+  try:d=_gate(gate,policy=policy,now=current)
+  except Exception as e:d=_bd(gate,index,e,current);_add(bl,"invalid_request");_add(warnings,f"invalid_request:{rid}:{type(e).__name__}")
+  for reason in dict.fromkeys(yl):d=_fy(d,reason)
+  for reason in dict.fromkeys(bl):d=_fr(d,reason)
+  _add(ds,d);_add(stp,CapacityReservationStep(rid,pid,operation,quantity,stt,en,round(cost,6),round(ut,6),d.level,d.color_pt,d.reasons,d.requires_human_approval,d.allowed_to_execute and operation=="reserve",reservation_id))
+  if operation=="noop":_add(noop,rid)
+  elif not d.is_red:
+   _add(pln,{"id":reservation_id,"pool_id":pid,"quantity":quantity,"starts_at":stt,"ends_at":en,"requested_by":requested_by,"exclusive":exclusive,"status":"planned","idempotency_key":ik})
+   if ik is not None:idempotency[ik]=(pid,quantity,stt,en,reservation_id)
+  action={"id":rid,"request_id":rid,"reservation_id":reservation_id,"pool_id":pid,"quantity":quantity,"starts_at":stt,"ends_at":en,"estimated_cost":cost,"requested_by":requested_by,"approved_by":gate.get("approved_by"),"purpose":purpose,"exclusive":exclusive,"idempotency_key":ik,"operation":operation}
+  holder={}
+  def apply(result,rid=rid,pid=pid,quantity=quantity,starts=stt,ends=en,requested_by=requested_by,exclusive=exclusive,idem_key=ik,reservation_id=reservation_id,holder=holder):
+   returned_id=reservation_id
+   if _is(result,_Map)and(result.get("reservation_id")or result.get("id")):returned_id=result.get("reservation_id")or result.get("id")
+   record={"id":returned_id,"pool_id":pid,"quantity":quantity,"starts_at":stt,"ends_at":en,"requested_by":requested_by,"exclusive":exclusive,"status":"active","idempotency_key":ik}
+   holder["record"]=record;_add(fin,record);_add(reserved,rid)
+  def unapply(rid=rid,holder=holder):
+   if holder.get("record")in fin:fin.remove(holder["record"])
+   if rid in reserved:reserved.remove(rid)
+  def verify(result,pid=pid,quantity=quantity):
+   if _is(result,_Map):
+    if result.get("ok")is False:return False
+    if result.get("pool_id")is not None and result["pool_id"]!=pid:return False
+    if result.get("quantity")is not None and result["quantity"]!=quantity:return False
+    if str(result.get("status","")).casefold()in{"failed","rejected","cancelled","canceled"}:return False
+   return True
+  _add(items,{"id":rid,"decision":d,"action":action,"operation":operation,"executable":operation=="reserve","handler_keys":("reserve_capacity","reserve",str(pid),"default"),"undo_keys":("release_capacity","release","reserve_capacity","default"),"undo_type":"release_capacity","apply":apply,"unapply":unapply,"verify":verify,"undo_input":lambda holder=holder,reservation_id=reservation_id:{"reservation_id":holder.get("record",{}).get("id",reservation_id),"_reservation":_dc(holder.get("record"))}})
+ warnings+=[f"unknown_approval:{x}" for x in am if x not in ka]
+ events=[_dc(d.audit_event)for d in ds]
+ oc=_execute_items(items,hm,um,dry_run=dry_run,events=events,prefix="capacity",current=current)
+ _finish_event(events,"capacity",current,"capacity_reservation_finished",{"status":oc.status,"reserved_ids":reserved,"noop_ids":noop,"simulated_ids":list(oc.simulated),"pending_approval_ids":list(oc.pending),"blocked_ids":list(oc.blocked),"failed_id":oc.failed,"error":oc.error,"rollback_completed_ids":list(oc.rollback),"manual_review_ids":list(oc.manual),"warnings":warnings,"final_reservation_ids":[str(r.get("id"))for r in fin]})
+ return SupervisedCapacityResult(oc.status,tuple(stp),tuple(ds),tuple(reserved),tuple(noop),oc.simulated,oc.pending,oc.blocked,oc.failed,oc.error,oc.rollback,oc.manual,tuple(warnings),tuple(_dc(r)for r in fin),_chain(events))
+
+
+
+
+# --- Meta AI round 7 (finalization request, adapted to the local project) ---
+_int=_integer_field
+SUPERVISED_SECTORS=tuple("healthcare education agriculture energy water transport logistics retail manufacturing construction real_estate legal government environment tourism hospitality media sports nonprofit human_resources customer_support cybersecurity data_science iot robotics space ocean food_service fashion beauty pets accessibility finance insurance procurement maintenance research childcare elder_care disaster_relief aviation rail postal waste_management recycling forestry fisheries wildlife pharmaceuticals biotechnology veterinary telecommunications software electronics textiles chemicals mining weather climate libraries museums accounting marketing public_safety".split())
+@_D
+class SupervisedStep:
+ step_id:Any;operation:str;target:str;level:str;color_pt:str;reasons:Any;before:Any;after:Any;details:Any
+@_D
+class SupervisedWorkflowResult(_Counts):
+ status:str;steps:Any;decisions:Any;warnings:Any;final_state:Any;audit_chain:Any
+ completed_ids:Any=();simulated_ids:Any=();awaiting_approval_ids:Any=();blocked_ids:Any=();noop_ids:Any=();suppressed_ids:Any=()
+ failed_id:Any=None;error:Any=None;rollback_completed_ids:Any=();rollback_failed_ids:Any=();manual_rollback_ids:Any=()
+ @property
+ def audit_head_hash(self):return self.audit_chain.head_hash
+def _make_result(outcome,steps,decisions,warnings,final_state,events,prefix,current,event_type,*,noop=(),suppressed=(),status=None):
+ status=status or outcome.status
+ _finish_event(events,prefix,current,event_type,{"status":status,"completed":list(outcome.completed),"simulated":list(outcome.simulated),"awaiting":list(outcome.pending),"blocked":list(outcome.blocked),"noop":list(noop),"suppressed":list(suppressed),"failed_id":_redact(outcome.failed),"error":outcome.error,"rollback_completed":list(outcome.rollback),"manual_rollback":list(outcome.manual)})
+ return SupervisedWorkflowResult(status,tuple(steps),tuple(decisions),tuple(warnings),tuple(final_state),_chain(events),outcome.completed,outcome.simulated,outcome.pending,outcome.blocked,tuple(noop),tuple(suppressed),outcome.failed,outcome.error,outcome.rollback,(),outcome.manual)
+def authorize_supervised_payments(payments,accounts=(),handlers=None,undo_handlers=None,*,approvals=None,dry_run=True,policy=None,now=None):
+ if _is(payments,(str,bytes,_Map)) or _is(accounts,(str,bytes,_Map)):raise TypeError("payments/accounts devem ser coleções")
+ if not _is(dry_run,bool):raise TypeError("dry_run deve ser bool")
+ hm=_handlers(handlers,"handlers");um=_handlers(undo_handlers,"undo_handlers");am=_approvals_map(approvals)
+ current=time.time() if now is None else _ts(now);warnings=[];balances={};currencies={};limits={};invalid_accounts=False;fin=[]
+ for index,account in enumerate(accounts):
+  try:
+   if not _is(account,_Map):raise TypeError("account deve ser Mapping")
+   aid=account.get("id",account.get("account_id"));balance=_num(account,("balance","available"),"balance",0);currency=str(account.get("currency","BRL")).upper()
+   if aid is None or balance<0:raise ValueError("account inválida")
+   hash(aid);balances[aid]=balance;currencies[aid]=currency;limits[aid]=_num(account,("daily_limit","limit"),"daily_limit",float("inf")) if account.get("daily_limit",account.get("limit")) is not None else float("inf")
+   _add(fin,{"id":aid,"balance":balance,"currency":currency})
+  except Exception as e:invalid_accounts=True;_add(warnings,f"invalid_account:{index}:{type(e).__name__}")
+ steps=[];decisions=[];items=[];noop=[];seen=set();idempotency={};spent={}
+ for index,original in enumerate(payments):
+  if not _is(original,_Map):
+   d=_bd(original,index,TypeError("cada pagamento deve ser Mapping"),current);_add(decisions,d)
+   _add(steps,SupervisedStep(index,"invalid","","red","vermelho",("invalid_payment",),None,None,{}))
+   _add(items,{"id":index,"decision":d,"action":{},"operation":"invalid","executable":False});continue
+  pay=_dc(dict(original));pid=_action_id(pay,index);bl=[];yl=[]
+  payer=pay.get("payer",pay.get("from_account",pay.get("account_id")));payee=pay.get("payee",pay.get("to_account",pay.get("beneficiary")))
+  amount=0
+  try:
+   amount=_num(pay,("amount","value"),"amount",0)
+   if amount<=0:_add(bl,"invalid_amount")
+  except Exception:_add(bl,"invalid_amount")
+  currency=str(pay.get("currency","BRL")).upper() if _is(pay.get("currency","BRL"),str) else ""
+  if not re.fullmatch(r"[A-Z]{3}",currency):_add(bl,"invalid_currency")
+  if payer is None or payee is None:_add(bl,"missing_party")
+  if payer is not None and payee is not None and str(payer).casefold()==str(payee).casefold():_add(bl,"self_payment")
+  if invalid_accounts:_add(bl,"invalid_account_state")
+  if balances and payer not in balances:_add(bl,"unknown_payer_account")
+  if payer in currencies and currencies[payer]!=currency:_add(bl,"currency_mismatch")
+  if payer in balances and amount>balances[payer]-spent.get(payer,0):_add(bl,"insufficient_balance")
+  if payer in limits and spent.get(payer,0)+amount>limits[payer]:_add(yl,"daily_limit_exceeded")
+  method=str(pay.get("method","transfer")).casefold();instant=method in {"pix","instant","crypto","wire_instant"}
+  if instant:_add(yl,"instant_payment")
+  fraud=pay.get("fraud_score",0)
+  if _is(fraud,bool) or not _is(fraud,(int,float)) or not 0<=fraud<=1:_add(bl,"invalid_fraud_score");fraud=0
+  elif fraud>=0.9:_add(bl,"fraud_score_too_high")
+  elif fraud>=0.6:_add(yl,"fraud_review")
+  if pay.get("sanctioned") is True or pay.get("blocked_beneficiary") is True:_add(bl,"blocked_beneficiary")
+  expires=None
+  try:
+   if pay.get("expires_at") is not None:expires=_ts(pay["expires_at"])
+  except Exception:_add(bl,"invalid_expiry")
+  if expires is not None and expires<=current:_add(bl,"expired_payment")
+  if pid in seen:_add(bl,"duplicate_payment_id")
+  seen.add(pid);idem=pay.get("idempotency_key");operation="pay"
+  if idem is not None:
+   try:hash(idem)
+   except Exception:_add(bl,"invalid_idempotency_key");idem=None
+  if idem is not None and idem in idempotency:
+   if idempotency[idem]==(payer,payee,amount,currency):operation="noop"
+   else:_add(bl,"contradictory_idempotency_key")
+  if operation=="pay" and not bl:
+   spent[payer]=spent.get(payer,0)+amount
+   if idem is not None:idempotency[idem]=(payer,payee,amount,currency)
+  requested_by=_opt_text(pay,("requested_by","requester","actor"),"requested_by") if all(_is(pay.get(k),(str,type(None))) for k in ("requested_by","requester","actor")) else None
+  risk=0 if operation=="noop" else 4 if amount>1000 else 3
+  gate={"id":pid,"type":"pay","target":str(payee or ""),"requested_by":requested_by,"environment":pay.get("environment",pay.get("env","production")),"risk":risk,"confidence":pay.get("confidence",0.95),"source":pay.get("source"),"amount":amount,"blast_radius":1,"sensitive_data":True,"external_target":True,"freeze_window":pay.get("freeze_window",False),"emergency":pay.get("emergency",False),"previous_failures":pay.get("previous_failures",0),"reversible":not instant,"undo":{"type":"refund_payment"} if not instant else None,"payload":{"payer":payer,"payee":payee,"amount":amount,"currency":currency,"method":method,"fraud_score":fraud,"expires_at":expires,"idempotency_key":idem}}
+  for k in ("approved_by","approver","approver_role","approved_at","approval_expires_at"):
+   if pay.get(k) is not None:gate[k]=pay[k]
+  _apply_approval(gate,am,(pid,f"{payer}:{payee}"))
+  if _is(gate.get("approved_by"),str) and requested_by and gate["approved_by"].casefold()==requested_by.casefold():_add(bl,"self_approval_invalid")
+  try:d=_gate(gate,policy=policy,now=current)
+  except Exception as e:d=_bd(gate,index,e,current);_add(bl,"invalid_payment")
+  for reason in _uniq(yl):d=_fy(d,reason)
+  for reason in _uniq(bl):d=_fr(d,reason)
+  _add(decisions,d);_add(steps,SupervisedStep(pid,operation,str(payee or ""),d.level,d.color_pt,d.reasons,{"balance":balances.get(payer)},{"amount":amount,"currency":currency},{"payer":payer,"method":method,"fraud_score":fraud}))
+  if operation=="noop":_add(noop,pid)
+  action={"id":pid,"payment_id":pid,"payer":payer,"payee":payee,"amount":amount,"currency":currency,"method":method,"requested_by":requested_by,"approved_by":gate.get("approved_by"),"idempotency_key":idem,"operation":operation}
+  holder={}
+  def apply(result,payer=payer,payee=payee,amount=amount,currency=currency,holder=holder):
+   record={"payer":payer,"payee":payee,"amount":amount,"currency":currency,"status":"paid","transaction_id":result.get("transaction_id") if _is(result,_Map) else None}
+   holder["record"]=record;_add(fin,record)
+   for account in fin:
+    if account.get("id")==payer:account["balance"]-=amount
+  def unapply(payer=payer,amount=amount,holder=holder):
+   if holder.get("record") in fin:fin.remove(holder["record"])
+   for account in fin:
+    if account.get("id")==payer:account["balance"]+=amount
+  def verify(result,amount=amount,currency=currency):
+   if _is(result,_Map):
+    if result.get("ok") is False:return False
+    if result.get("amount") is not None and result["amount"]!=amount:return False
+    if result.get("currency") is not None and str(result["currency"]).upper()!=currency:return False
+    if str(result.get("status","")).casefold() in {"failed","rejected","cancelled","canceled"}:return False
+   return True
+  _add(items,{"id":pid,"decision":d,"action":action,"operation":operation,"executable":operation=="pay","handler_keys":("pay","payment",method,"default"),"undo_keys":("refund_payment","refund","default"),"undo_type":"refund_payment","apply":apply,"unapply":unapply,"verify":verify})
+ events=[_dc(d.audit_event) for d in decisions]
+ outcome=_execute_items(items,hm,um,dry_run=dry_run,events=events,prefix="payment",current=current) if items else _Outcome("empty",(),(),(),(),None,None,(),(),())
+ return _make_result(outcome,steps,decisions,warnings,fin,events,"payment",current,"payment_authorization_finished",noop=noop)
+def transfer_supervised_data(transfers,handlers=None,undo_handlers=None,*,approvals=None,dry_run=True,policy=None,now=None,max_records=100000):
+ if _is(transfers,(str,bytes,_Map)):raise TypeError("transfers deve ser coleção")
+ if not _is(dry_run,bool):raise TypeError("dry_run deve ser bool")
+ if _is(max_records,bool) or not _is(max_records,int) or max_records<=0:raise ValueError("max_records inválido")
+ hm=_handlers(handlers,"handlers");um=_handlers(undo_handlers,"undo_handlers");am=_approvals_map(approvals)
+ current=time.time() if now is None else _ts(now);warnings=[];steps=[];decisions=[];items=[];seen=set();signatures=set()
+ for index,original in enumerate(transfers):
+  if not _is(original,_Map):
+   d=_bd(original,index,TypeError("cada transferência deve ser Mapping"),current);_add(decisions,d)
+   _add(steps,SupervisedStep(index,"invalid","","red","vermelho",("invalid_transfer",),None,None,{}))
+   _add(items,{"id":index,"decision":d,"action":{},"operation":"invalid","executable":False});continue
+  tr=_dc(dict(original));tid=_action_id(tr,index);bl=[];yl=[]
+  source=_opt_text(tr,("source","from"),"source") if all(_is(tr.get(k),(str,type(None))) for k in ("source","from")) else None
+  destination=_opt_text(tr,("destination","to","target"),"destination") if all(_is(tr.get(k),(str,type(None))) for k in ("destination","to","target")) else None
+  if not source:_add(bl,"missing_source")
+  if not destination:_add(bl,"missing_destination")
+  if source and destination and source.casefold()==destination.casefold():_add(bl,"same_source_destination")
+  records=0
+  try:
+   records=_int(tr,("record_count","records","rows"),"record_count",0)
+   if records<0:_add(bl,"invalid_record_count")
+  except Exception:_add(bl,"invalid_record_count")
+  if records>max_records:_add(bl,"record_limit_exceeded")
+  elif records>max_records*0.8:_add(yl,"large_transfer")
+  fields=tr.get("fields",tr.get("columns",[]))
+  if _is(fields,str):fields=[fields]
+  if not _is(fields,(list,tuple,set)):_add(bl,"invalid_fields");fields=[]
+  fields=tuple(str(f).casefold() for f in fields)
+  sensitive_fields=[f for f in fields if any(w in f for w in ("password","token","secret","cpf","ssn","medical","salary","bank","private"))]
+  sensitive=bool(sensitive_fields or tr.get("sensitive_data") is True)
+  consent=tr.get("consent",tr.get("consent_verified",False));encrypted=tr.get("encrypted",False);external=tr.get("external_target",tr.get("external",False));delete_source=tr.get("delete_source",False)
+  for name,value in (("consent",consent),("encrypted",encrypted),("external",external),("delete_source",delete_source)):
+   if not _is(value,bool):_add(bl,f"invalid_{name}")
+  consent=consent is True;encrypted=encrypted is True;external=external is True;delete_source=delete_source is True
+  if sensitive and not consent:_add(bl,"missing_consent")
+  if sensitive and not encrypted:_add(bl,"unencrypted_sensitive_data")
+  if external:_add(yl,"external_transfer")
+  if delete_source:_add(yl,"delete_source_after_transfer")
+  checksum=tr.get("checksum");expected=tr.get("expected_checksum")
+  if checksum is not None and expected is not None and str(checksum)!=str(expected):_add(bl,"checksum_mismatch")
+  if sensitive and not checksum:_add(yl,"missing_checksum")
+  expires=None
+  try:
+   if tr.get("expires_at") is not None:expires=_ts(tr["expires_at"])
+  except Exception:_add(bl,"invalid_expiry")
+  if expires is not None and expires<=current:_add(bl,"expired_transfer")
+  if tid in seen:_add(bl,"duplicate_transfer_id")
+  seen.add(tid);signature=hashlib.sha256(_canonical([source,destination,fields,records,checksum]).encode()).hexdigest()
+  if signature in signatures:_add(bl,"duplicate_transfer")
+  signatures.add(signature)
+  requested_by=_opt_text(tr,("requested_by","requester","actor"),"requested_by") if all(_is(tr.get(k),(str,type(None))) for k in ("requested_by","requester","actor")) else None
+  risk=4 if sensitive else 3 if external or delete_source or records>10000 else 2
+  gate={"id":tid,"type":"export_data" if external else "move_data","target":destination or "","requested_by":requested_by,"environment":tr.get("environment",tr.get("env","production")),"risk":risk,"confidence":tr.get("confidence",0.95),"source":tr.get("source_system"),"blast_radius":min(100,max(1,records//1000)),"sensitive_data":sensitive,"external_target":external,"freeze_window":tr.get("freeze_window",False),"emergency":tr.get("emergency",False),"previous_failures":tr.get("previous_failures",0),"reversible":not delete_source,"undo":{"type":"delete_transferred_data"} if not delete_source else None,"payload":{"source":source,"destination":destination,"record_count":records,"fields":list(fields),"sensitive_fields":sensitive_fields,"consent":consent,"encrypted":encrypted,"checksum":checksum,"delete_source":delete_source,"expires_at":expires}}
+  for k in ("approved_by","approver","approver_role","approved_at","approval_expires_at"):
+   if tr.get(k) is not None:gate[k]=tr[k]
+  _apply_approval(gate,am,(tid,f"{source}:{destination}"))
+  try:d=_gate(gate,policy=policy,now=current)
+  except Exception as e:d=_bd(gate,index,e,current);_add(bl,"invalid_transfer")
+  for reason in _uniq(yl):d=_fy(d,reason)
+  for reason in _uniq(bl):d=_fr(d,reason)
+  _add(decisions,d);_add(steps,SupervisedStep(tid,"transfer",destination or "",d.level,d.color_pt,d.reasons,{"source":source},{"destination":destination,"record_count":records},{"fields":fields,"sensitive_fields":tuple(sensitive_fields)}))
+  action={"id":tid,"transfer_id":tid,"source":source,"destination":destination,"record_count":records,"fields":list(fields),"consent":consent,"encrypted":encrypted,"checksum":checksum,"delete_source":delete_source,"requested_by":requested_by,"approved_by":gate.get("approved_by"),"operation":"transfer"}
+  def verify(result,records=records,checksum=checksum):
+   if _is(result,_Map):
+    if result.get("ok") is False:return False
+    if result.get("record_count") is not None and result["record_count"]!=records:return False
+    if checksum is not None and result.get("checksum") is not None and str(result["checksum"])!=str(checksum):return False
+   return True
+  _add(items,{"id":tid,"decision":d,"action":action,"operation":"transfer","executable":True,"handler_keys":("transfer_data","export_data","transfer","default"),"undo_keys":("delete_transferred_data","delete_transfer","default"),"undo_type":"delete_transferred_data","verify":verify})
+ events=[_dc(d.audit_event) for d in decisions]
+ outcome=_execute_items(items,hm,um,dry_run=dry_run,events=events,prefix="data",current=current) if items else _Outcome("empty",(),(),(),(),None,None,(),(),())
+ return _make_result(outcome,steps,decisions,warnings,(),events,"data",current,"data_transfer_finished")
+_PROFILE_ROWS="""
+healthcare|patient_id,care_plan|diagnosis,medical,prescription|5000|cancel_care_plan
+education|student_id,course_id|grade,minor,discipline|2000|cancel_enrollment
+agriculture|farm_id,plot_id|pesticide,location|3000|cancel_field_operation
+energy|asset_id,service_order|outage,grid,voltage|5000|restore_energy_state
+water|asset_id,service_order|contamination,quality|5000|restore_water_state
+transport|vehicle_id,route_id|location,driver|3000|cancel_trip
+logistics|shipment_id,warehouse_id|address,cargo|5000|cancel_shipment
+retail|order_id,customer_id|payment,address|3000|cancel_order
+manufacturing|line_id,work_order|formula,quality|5000|stop_production_order
+construction|project_id,permit_id|safety,worker|5000|suspend_work_order
+real_estate|property_id,contract_id|income,document|10000|cancel_contract_step
+legal|case_id,client_id|privileged,evidence|5000|withdraw_filing
+government|citizen_id,service_id|document,benefit|5000|reverse_service_step
+environment|site_id,permit_id|pollution,species|3000|restore_environment_state
+tourism|booking_id,traveler_id|passport,itinerary|3000|cancel_booking
+hospitality|reservation_id,guest_id|payment,preference|3000|cancel_reservation
+media|content_id,channel_id|copyright,minor|2000|unpublish_content
+sports|athlete_id,event_id|medical,contract|3000|cancel_event_step
+nonprofit|donor_id,program_id|donation,beneficiary|3000|reverse_donation_step
+human_resources|employee_id,process_id|salary,medical,discipline|5000|reverse_hr_step
+customer_support|ticket_id,customer_id|complaint,address|1000|reopen_ticket
+cybersecurity|asset_id,incident_id|credential,vulnerability|5000|restore_security_state
+data_science|dataset_id,model_id|private,bias|3000|rollback_model
+iot|device_id,site_id|location,telemetry|3000|restore_device_state
+robotics|robot_id,task_id|safety,location|5000|stop_robot_task
+space|mission_id,payload_id|telemetry,orbit|10000|cancel_mission_step
+ocean|vessel_id,zone_id|location,species|5000|cancel_voyage_step
+food_service|restaurant_id,order_id|allergy,payment|2000|cancel_food_order
+fashion|product_id,order_id|payment,preference|3000|cancel_fashion_order
+beauty|client_id,appointment_id|allergy,medical|2000|cancel_appointment
+pets|pet_id,owner_id|medical,address|2000|cancel_pet_service
+accessibility|user_id,service_id|disability,medical|3000|reverse_accessibility_step
+finance|account_id,transaction_id|fraud,balance|10000|reverse_transaction_step
+insurance|policy_id,claim_id|medical,fraud|10000|reverse_claim_step
+procurement|supplier_id,purchase_order_id|price,contract|10000|cancel_purchase_order
+maintenance|asset_id,work_order_id|safety,location|5000|cancel_maintenance
+research|study_id,participant_id|consent,private|5000|withdraw_research_step
+childcare|child_id,guardian_id|minor,medical|3000|cancel_childcare_step
+elder_care|resident_id,care_plan_id|medical,medication|5000|cancel_care_step
+disaster_relief|incident_id,household_id|location,medical|10000|reverse_relief_step
+aviation|flight_id,aircraft_id|safety,passenger|10000|cancel_flight_step
+rail|train_id,route_id|safety,passenger|10000|cancel_train_step
+postal|parcel_id,route_id|address,contents|3000|cancel_delivery_step
+waste_management|site_id,route_id|hazard,location|5000|cancel_collection
+recycling|facility_id,batch_id|contamination,location|3000|reverse_recycling_step
+forestry|forest_id,permit_id|species,location|5000|suspend_forestry_step
+fisheries|vessel_id,quota_id|location,species|5000|cancel_fishing_step
+wildlife|habitat_id,species_id|location,endangered|5000|reverse_wildlife_step
+pharmaceuticals|batch_id,product_id|formula,quality|10000|quarantine_batch
+biotechnology|lab_id,protocol_id|biosafety,private|10000|stop_protocol
+veterinary|animal_id,clinic_id|medical,owner|3000|cancel_vet_step
+telecommunications|network_id,subscriber_id|location,traffic|5000|restore_network_state
+software|service_id,release_id|credential,vulnerability|5000|rollback_release
+electronics|device_id,batch_id|defect,quality|5000|quarantine_devices
+textiles|factory_id,batch_id|chemical,worker|3000|stop_textile_batch
+chemicals|plant_id,batch_id|hazard,formula|10000|stop_chemical_batch
+mining|mine_id,permit_id|safety,location|10000|suspend_mining_step
+weather|station_id,forecast_id|alert,location|3000|withdraw_forecast
+climate|region_id,model_id|private,location|5000|rollback_climate_model
+libraries|book_id,member_id|borrowing,private|1000|reverse_library_step
+museums|artifact_id,exhibition_id|provenance,value|5000|reverse_exhibition_step
+accounting|ledger_id,entry_id|salary,tax|10000|reverse_entry
+marketing|campaign_id,audience_id|consent,private|5000|pause_campaign
+public_safety|incident_id,unit_id|location,victim|10000|reverse_response_step
+"""
+def _parse_profiles():
+ profiles={}
+ for line in _PROFILE_ROWS.strip().splitlines():
+  sector,required,sensitive,max_amount,undo=line.split("|")
+  profiles[sector]={"required":tuple(required.split(",")),"sensitive":tuple(sensitive.split(",")),"max_amount":float(max_amount),"undo":undo}
+ return profiles
+SECTOR_PROFILES=_parse_profiles()
+def run_sector_workflow(sector,requests,handlers=None,undo_handlers=None,*,approvals=None,dry_run=True,policy=None,now=None):
+ if sector not in SECTOR_PROFILES:raise ValueError(f"setor desconhecido: {sector!r}")
+ if _is(requests,(str,bytes,_Map)):raise TypeError("requests deve ser coleção")
+ if not _is(dry_run,bool):raise TypeError("dry_run deve ser bool")
+ hm=_handlers(handlers,"handlers");um=_handlers(undo_handlers,"undo_handlers");am=_approvals_map(approvals)
+ current=time.time() if now is None else _ts(now);profile=SECTOR_PROFILES[sector]
+ steps=[];decisions=[];items=[];warnings=[];seen=set();fin=[]
+ allowed_operations={"create","update","send","publish","pay","delete","schedule","notify","export","share","approve","cancel","review","assign","track"}
+ for index,original in enumerate(requests):
+  if not _is(original,_Map):
+   d=_bd(original,index,TypeError("cada pedido deve ser Mapping"),current);_add(decisions,d)
+   _add(steps,SupervisedStep(index,"invalid","","red","vermelho",("invalid_request",),None,None,{"sector":sector}))
+   _add(items,{"id":index,"decision":d,"action":{},"operation":"invalid","executable":False});_add(warnings,f"invalid_request:{index}:TypeError");continue
+  req=_dc(dict(original));rid=_action_id(req,index);bl=[];yl=[]
+  operation=str(req.get("operation",req.get("type","update"))).strip().casefold() or "update"
+  if operation not in allowed_operations:_add(bl,"unknown_operation")
+  if any(w in operation for w in ("weapon","attack","warfare","bomb","missile")):_add(bl,"excluded_domain")
+  payload=req.get("payload",{})
+  if not _is(payload,_Map):_add(bl,"invalid_payload");payload={}
+  payload=_dc(dict(payload))
+  missing=[f for f in profile["required"] if payload.get(f) is None or (_is(payload.get(f),str) and not payload[f].strip())]
+  if missing:_add(bl,"missing_required_fields")
+  target=_opt_text(req,("target","resource"),"target") if all(_is(req.get(k),(str,type(None))) for k in ("target","resource")) else None
+  if not target and profile["required"] and payload.get(profile["required"][0]) is not None:target=str(payload[profile["required"][0]])
+  requested_by=_opt_text(req,("requested_by","requester","actor"),"requested_by") if all(_is(req.get(k),(str,type(None))) for k in ("requested_by","requester","actor")) else None
+  if not requested_by:_add(bl,"missing_requested_by")
+  amount=0
+  try:
+   amount=_num(req,("amount","cost","value"),"amount",0)
+   if amount<0:_add(bl,"invalid_amount")
+  except Exception:_add(bl,"invalid_amount")
+  if amount>profile["max_amount"]:_add(bl,"sector_amount_above_limit")
+  elif amount>profile["max_amount"]*0.8:_add(yl,"sector_amount_near_limit")
+  sensitive_hits=[]
+  for key,value in payload.items():
+   text=f"{key} {value}".casefold()
+   for term in profile["sensitive"]:
+    if term.casefold() in text:_add(sensitive_hits,term)
+  sensitive=bool(sensitive_hits or req.get("sensitive_data") is True)
+  if sensitive:_add(yl,"sector_sensitive_data")
+  external=req.get("external_target",req.get("external",False))
+  if not _is(external,bool):_add(bl,"invalid_external_target");external=False
+  if sensitive and external and not req.get("approved_by"):_add(bl,"sector_sensitive_external_without_approval")
+  expires=None
+  try:
+   if req.get("expires_at") is not None:expires=_ts(req["expires_at"])
+  except Exception:_add(bl,"invalid_expiry")
+  if expires is not None and expires<=current:_add(bl,"expired_request")
+  if rid in seen:_add(bl,"duplicate_request_id")
+  seen.add(rid)
+  risk=req.get("risk",3 if operation in {"send","publish","pay","delete","export","share","approve","cancel"} else 2 if sensitive else 1)
+  gate={"id":rid,"type":operation,"target":target or "","requested_by":requested_by,"environment":req.get("environment",req.get("env","staging")),"risk":risk,"confidence":req.get("confidence",0.95),"source":req.get("source"),"amount":amount,"blast_radius":req.get("blast_radius",req.get("affected_count",1)),"sensitive_data":sensitive,"external_target":external,"freeze_window":req.get("freeze_window",False),"emergency":req.get("emergency",False),"previous_failures":req.get("previous_failures",0),"reversible":req.get("reversible",True),"undo":{"type":profile["undo"]},"payload":{"sector":sector,"operation":operation,"data":payload,"missing_fields":missing,"sensitive_hits":sorted(set(sensitive_hits)),"expires_at":expires}}
+  for k in ("approved_by","approver","approver_role","approved_at","approval_expires_at"):
+   if req.get(k) is not None:gate[k]=req[k]
+  _apply_approval(gate,am,(rid,f"{sector}:{rid}"))
+  try:d=_gate(gate,policy=policy,now=current)
+  except Exception as e:d=_bd(gate,index,e,current);_add(bl,"invalid_request");_add(warnings,f"invalid_request:{rid}:{type(e).__name__}")
+  for reason in _uniq(yl):d=_fy(d,reason)
+  for reason in _uniq(bl):d=_fr(d,reason)
+  _add(decisions,d);_add(steps,SupervisedStep(rid,operation,target or "",d.level,d.color_pt,d.reasons,None,_redact(payload),{"sector":sector,"missing_fields":tuple(missing),"sensitive_hits":tuple(sorted(set(sensitive_hits))),"undo_type":profile["undo"]}))
+  action={"id":rid,"request_id":rid,"sector":sector,"operation":operation,"target":target,"payload":payload,"amount":amount,"requested_by":requested_by,"approved_by":gate.get("approved_by"),"expires_at":expires}
+  holder={}
+  def apply(result,rid=rid,sector=sector,operation=operation,target=target,payload=payload,holder=holder):
+   record={"id":rid,"sector":sector,"operation":operation,"target":target,"payload":_dc(payload),"status":"completed","result":_redact(result)}
+   holder["record"]=record;_add(fin,record)
+  def unapply(holder=holder):
+   if holder.get("record") in fin:fin.remove(holder["record"])
+  def verify(result):
+   return not (_is(result,_Map) and result.get("ok") is False)
+  _add(items,{"id":rid,"decision":d,"action":action,"operation":operation,"executable":True,"handler_keys":(operation,sector,f"{sector}_{operation}","default"),"undo_keys":(profile["undo"],operation,"default"),"undo_type":profile["undo"],"apply":apply,"unapply":unapply,"verify":verify})
+ events=[_dc(d.audit_event) for d in decisions]
+ outcome=_execute_items(items,hm,um,dry_run=dry_run,events=events,prefix=f"sector:{sector}",current=current) if items else _Outcome("empty",(),(),(),(),None,None,(),(),())
+ return _make_result(outcome,steps,decisions,warnings,fin,events,f"sector:{sector}",current,"sector_workflow_finished")
+def _sector_wrapper(sector):
+ def wrapper(requests,handlers=None,undo_handlers=None,**kwargs):
+  return run_sector_workflow(sector,requests,handlers,undo_handlers,**kwargs)
+ wrapper.__name__=f"supervise_{sector}";return wrapper
+for _sector in SUPERVISED_SECTORS:
+ globals()[f"supervise_{_sector}"]=_sector_wrapper(_sector)
+
+# --- Meta AI round 8 (sent by the owner, adapted): 12 supervised workflows ---
+_WORKFLOW_ROWS="""
+schedule_supervised_jobs|schedule|job_id,schedule|credential|1000|cancel_job
+rotate_supervised_secrets|rotate_secret|secret_id,service|secret,credential|1000|restore_secret_version
+deploy_supervised_releases|deploy|service,version|credential,vulnerability|5000|rollback_release
+restore_supervised_backups|restore|backup_id,target_system|private,credential|5000|restore_previous_snapshot
+moderate_supervised_content|publish|content_id,reason|minor,private|1000|restore_content
+approve_supervised_documents|approve|document_id,document_type|salary,private|5000|withdraw_approval
+manage_supervised_inventory|update|sku,warehouse_id|price,supplier|5000|restore_inventory
+plan_supervised_routes|schedule|route_id,origin|location,driver|3000|cancel_route
+monitor_supervised_sensors|update|sensor_id,site_id|location,telemetry|3000|restore_sensor_config
+run_supervised_experiments|schedule|experiment_id,population|private,consent|3000|stop_experiment
+manage_supervised_subscriptions|cancel_subscription|subscription_id,customer_id|payment,private|3000|restore_subscription
+coordinate_supervised_incidents|assign|incident_id,severity|victim,location|5000|reverse_incident_step
+"""
+def _parse_workflows():
+ specs={}
+ for line in _WORKFLOW_ROWS.strip().splitlines():
+  name,operation,required,sensitive,max_amount,undo=line.split("|")
+  specs[name]={"operation":operation,"required":tuple(required.split(",")),"sensitive":tuple(sensitive.split(",")),"max_amount":float(max_amount),"undo":undo}
+ return specs
+WORKFLOW_SPECS=_parse_workflows()
+SUPERVISED_WORKFLOWS=tuple(WORKFLOW_SPECS)
+def _run_supervised_workflow(name,requests,handlers=None,undo_handlers=None,*,approvals=None,dry_run=True,policy=None,now=None):
+ spec=WORKFLOW_SPECS[name]
+ if _is(requests,(str,bytes,_Map)):raise TypeError("requests deve ser coleção")
+ if not _is(dry_run,bool):raise TypeError("dry_run deve ser bool")
+ hm=_handlers(handlers,"handlers");um=_handlers(undo_handlers,"undo_handlers");am=_approvals_map(approvals)
+ current=time.time() if now is None else _ts(now)
+ steps=[];decisions=[];items=[];warnings=[];seen=set();fin=[]
+ allowed={"create","update","send","publish","pay","delete","schedule","notify","export","share","approve","cancel","review","assign","track","deploy","restore","rotate_secret","cancel_subscription"}
+ for index,original in enumerate(requests):
+  if not _is(original,_Map):
+   d=_bd(original,index,TypeError("cada pedido deve ser Mapping"),current);_add(decisions,d)
+   _add(steps,SupervisedStep(index,"invalid","","red","vermelho",("invalid_request",),None,None,{"workflow":name}))
+   _add(items,{"id":index,"decision":d,"action":{},"operation":"invalid","executable":False});_add(warnings,f"invalid_request:{index}:TypeError");continue
+  req=_dc(dict(original));rid=_action_id(req,index);bl=[];yl=[]
+  operation=str(req.get("operation",req.get("type",spec["operation"]))).strip().casefold() or spec["operation"]
+  if operation not in allowed:_add(bl,"unknown_operation")
+  if any(w in operation for w in ("weapon","attack","warfare","bomb","missile")):_add(bl,"excluded_domain")
+  payload=req.get("payload",{})
+  if not _is(payload,_Map):_add(bl,"invalid_payload");payload={}
+  payload=_dc(dict(payload))
+  missing=[f for f in spec["required"] if payload.get(f) is None or (_is(payload.get(f),str) and not payload[f].strip())]
+  if missing:_add(bl,"missing_required_fields")
+  target=_opt_text(req,("target","resource"),"target") if all(_is(req.get(k),(str,type(None))) for k in ("target","resource")) else None
+  if not target and payload.get(spec["required"][0]) is not None:target=str(payload[spec["required"][0]])
+  requested_by=_opt_text(req,("requested_by","requester","actor"),"requested_by") if all(_is(req.get(k),(str,type(None))) for k in ("requested_by","requester","actor")) else None
+  if not requested_by:_add(bl,"missing_requested_by")
+  amount=0
+  try:
+   amount=_num(req,("amount","cost","value"),"amount",0)
+   if amount<0:_add(bl,"invalid_amount")
+  except Exception:_add(bl,"invalid_amount")
+  if amount>spec["max_amount"]:_add(bl,"profile_amount_above_limit")
+  elif amount>spec["max_amount"]*0.8:_add(yl,"profile_amount_near_limit")
+  sensitive_hits=[]
+  for key,value in payload.items():
+   text=f"{key} {value}".casefold()
+   for term in spec["sensitive"]:
+    if term.casefold() in text:_add(sensitive_hits,term)
+  sensitive=bool(sensitive_hits or req.get("sensitive_data") is True)
+  if sensitive:_add(yl,"profile_sensitive_data")
+  external=req.get("external_target",req.get("external",False))
+  if not _is(external,bool):_add(bl,"invalid_external_target");external=False
+  if sensitive and external and not req.get("approved_by"):_add(bl,"profile_sensitive_external_without_approval")
+  expires=None
+  try:
+   if req.get("expires_at") is not None:expires=_ts(req["expires_at"])
+  except Exception:_add(bl,"invalid_expiry")
+  if expires is not None and expires<=current:_add(bl,"expired_request")
+  if rid in seen:_add(bl,"duplicate_request_id")
+  seen.add(rid)
+  risk=req.get("risk",3 if operation in {"send","publish","pay","delete","export","share","approve","cancel","deploy","restore","rotate_secret","cancel_subscription"} else 2 if sensitive else 1)
+  gate={"id":rid,"type":operation,"target":target or "","requested_by":requested_by,"environment":req.get("environment",req.get("env","staging")),"risk":risk,"confidence":req.get("confidence",0.95),"source":req.get("source"),"amount":amount,"blast_radius":req.get("blast_radius",req.get("affected_count",1)),"sensitive_data":sensitive,"external_target":external,"freeze_window":req.get("freeze_window",False),"emergency":req.get("emergency",False),"previous_failures":req.get("previous_failures",0),"reversible":req.get("reversible",True),"undo":{"type":spec["undo"]},"payload":{"workflow":name,"operation":operation,"data":payload,"missing_fields":missing,"sensitive_hits":sorted(set(sensitive_hits)),"expires_at":expires}}
+  for k in ("approved_by","approver","approver_role","approved_at","approval_expires_at"):
+   if req.get(k) is not None:gate[k]=req[k]
+  _apply_approval(gate,am,(rid,f"{name}:{rid}"))
+  try:d=_gate(gate,policy=policy,now=current)
+  except Exception as e:d=_bd(gate,index,e,current);_add(bl,"invalid_request");_add(warnings,f"invalid_request:{rid}:{type(e).__name__}")
+  for reason in _uniq(yl):d=_fy(d,reason)
+  for reason in _uniq(bl):d=_fr(d,reason)
+  _add(decisions,d);_add(steps,SupervisedStep(rid,operation,target or "",d.level,d.color_pt,d.reasons,None,_redact(payload),{"workflow":name,"missing_fields":tuple(missing),"sensitive_hits":tuple(sorted(set(sensitive_hits))),"undo_type":spec["undo"]}))
+  action={"id":rid,"request_id":rid,"workflow":name,"operation":operation,"target":target,"payload":payload,"amount":amount,"requested_by":requested_by,"approved_by":gate.get("approved_by"),"expires_at":expires}
+  holder={}
+  def apply(result,rid=rid,name=name,operation=operation,target=target,payload=payload,holder=holder):
+   record={"id":rid,"workflow":name,"operation":operation,"target":target,"payload":_dc(payload),"status":"completed","result":_redact(result)}
+   holder["record"]=record;_add(fin,record)
+  def unapply(holder=holder):
+   if holder.get("record") in fin:fin.remove(holder["record"])
+  def verify(result):
+   return not (_is(result,_Map) and result.get("ok") is False)
+  _add(items,{"id":rid,"decision":d,"action":action,"operation":operation,"executable":True,"handler_keys":(operation,name,f"{name}_{operation}","default"),"undo_keys":(spec["undo"],operation,"default"),"undo_type":spec["undo"],"apply":apply,"unapply":unapply,"verify":verify})
+ events=[_dc(d.audit_event) for d in decisions]
+ outcome=_execute_items(items,hm,um,dry_run=dry_run,events=events,prefix=f"workflow:{name}",current=current) if items else _Outcome("empty",(),(),(),(),None,None,(),(),())
+ return _make_result(outcome,steps,decisions,warnings,fin,events,f"workflow:{name}",current,"workflow_finished")
+def _workflow_wrapper(name):
+ def wrapper(requests,handlers=None,undo_handlers=None,**kwargs):
+  return _run_supervised_workflow(name,requests,handlers,undo_handlers,**kwargs)
+ wrapper.__name__=name
+ wrapper.__doc__=f"Supervised {name.replace('_',' ')} under the gate: dry-run by default, human approval, audit chain and safe undo. Planning/supervision only."
+ return wrapper
+for _wf in SUPERVISED_WORKFLOWS:
+ globals()[_wf]=_workflow_wrapper(_wf)
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -50193,6 +54433,97 @@ for _name, _fn, _cat, _desc in [
     ("perplexity_multi_ai_v371_plan", perplexity_multi_ai_v371_plan, "real-life", "Perplexity_Multi_AI_V371"),
     ("pi_deepening_v280_plan", pi_deepening_v280_plan, "real-life", "Pi_Deepening_V280"),
     ("pi_multi_ai_v280_plan", pi_multi_ai_v280_plan, "real-life", "Pi_Multi_AI_V280"),
+    ("deduplicate_actions", deduplicate_actions, "both", "Drop repeated actions inside a time window, plan only"),
+    ("rollback_plan", rollback_plan, "both", "Plan reverse-order undo steps with manual review, plan only"),
+    ("build_audit_chain", build_audit_chain, "both", "Build a SHA-256 hash-chained audit trail, verify only"),
+    ("prioritize_actions", prioritize_actions, "both", "Rank actions by impact, urgency, effort, risk and deadline, plan only"),
+    ("assess_execution_gate", assess_execution_gate, "both", "Green/yellow/red execution gate with human approval and redacted audit, check only"),
+    ("run_supervised_transaction", run_supervised_transaction, "both", "Supervised transaction: dry-run by default, gate, audit chain and safe undo"),
+    ("plan_supervised_batch", plan_supervised_batch, "both", "Plan supervised execution waves with dependencies, resources, critical path and rollback order, plan only"),
+    ("reconcile_supervised_state", reconcile_supervised_state, "both", "Reconcile desired vs observed state under the gate: dry-run by default, approval, audit chain and safe undo"),
+    ("grant_supervised_access", grant_supervised_access, "both", "Grant least-privilege access under the gate: denied scopes win, MFA and approval for sensitive scopes, expiry, audit chain and safe revoke"),
+    ("resolve_supervised_conflicts", resolve_supervised_conflicts, "both", "Resolve base/local/remote conflicts under the gate: dry-run by default, protected fields need explicit resolution, audit chain and safe undo"),
+    ("dispatch_supervised_notifications", dispatch_supervised_notifications, "both", "Dispatch notifications under the gate: consent/opt-out, quiet hours, rate limits, cost caps, dry-run by default, audit chain and safe undo"),
+    ("reserve_supervised_capacity", reserve_supervised_capacity, "both", "Reserve capacity under the gate: pool limits, overcommit approval, expiry, dry-run by default, audit chain and safe release"),
+    ("authorize_supervised_payments", authorize_supervised_payments, "both", "Authorize payments under the gate: balance/limit/fraud/sanctions checks, instant payments need approval, dry-run by default, audit chain and safe refund undo"),
+    ("transfer_supervised_data", transfer_supervised_data, "both", "Transfer data under the gate: consent and encryption for sensitive fields, checksum, record limits, dry-run by default, audit chain and safe undo"),
+    ("run_sector_workflow", run_sector_workflow, "both", "Run a supervised workflow for one of 64 civil sectors: required fields, sensitive data, amount limits, dry-run by default, audit chain and safe undo"),
+    ("supervise_healthcare", supervise_healthcare, "both", "Supervised healthcare workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_education", supervise_education, "both", "Supervised education workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_agriculture", supervise_agriculture, "both", "Supervised agriculture workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_energy", supervise_energy, "both", "Supervised energy workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_water", supervise_water, "both", "Supervised water workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_transport", supervise_transport, "both", "Supervised transport workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_logistics", supervise_logistics, "both", "Supervised logistics workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_retail", supervise_retail, "both", "Supervised retail workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_manufacturing", supervise_manufacturing, "both", "Supervised manufacturing workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_construction", supervise_construction, "both", "Supervised construction workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_real_estate", supervise_real_estate, "both", "Supervised real estate workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_legal", supervise_legal, "both", "Supervised legal workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_government", supervise_government, "both", "Supervised government workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_environment", supervise_environment, "both", "Supervised environment workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_tourism", supervise_tourism, "both", "Supervised tourism workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_hospitality", supervise_hospitality, "both", "Supervised hospitality workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_media", supervise_media, "both", "Supervised media workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_sports", supervise_sports, "both", "Supervised sports workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_nonprofit", supervise_nonprofit, "both", "Supervised nonprofit workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_human_resources", supervise_human_resources, "both", "Supervised human resources workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_customer_support", supervise_customer_support, "both", "Supervised customer support workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_cybersecurity", supervise_cybersecurity, "both", "Supervised cybersecurity workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_data_science", supervise_data_science, "both", "Supervised data science workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_iot", supervise_iot, "both", "Supervised iot workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_robotics", supervise_robotics, "both", "Supervised robotics workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_space", supervise_space, "both", "Supervised space workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_ocean", supervise_ocean, "both", "Supervised ocean workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_food_service", supervise_food_service, "both", "Supervised food service workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_fashion", supervise_fashion, "both", "Supervised fashion workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_beauty", supervise_beauty, "both", "Supervised beauty workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_pets", supervise_pets, "both", "Supervised pets workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_accessibility", supervise_accessibility, "both", "Supervised accessibility workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_finance", supervise_finance, "both", "Supervised finance workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_insurance", supervise_insurance, "both", "Supervised insurance workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_procurement", supervise_procurement, "both", "Supervised procurement workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_maintenance", supervise_maintenance, "both", "Supervised maintenance workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_research", supervise_research, "both", "Supervised research workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_childcare", supervise_childcare, "both", "Supervised childcare workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_elder_care", supervise_elder_care, "both", "Supervised elder care workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_disaster_relief", supervise_disaster_relief, "both", "Supervised disaster relief workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_aviation", supervise_aviation, "both", "Supervised aviation workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_rail", supervise_rail, "both", "Supervised rail workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_postal", supervise_postal, "both", "Supervised postal workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_waste_management", supervise_waste_management, "both", "Supervised waste management workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_recycling", supervise_recycling, "both", "Supervised recycling workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_forestry", supervise_forestry, "both", "Supervised forestry workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_fisheries", supervise_fisheries, "both", "Supervised fisheries workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_wildlife", supervise_wildlife, "both", "Supervised wildlife workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_pharmaceuticals", supervise_pharmaceuticals, "both", "Supervised pharmaceuticals workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_biotechnology", supervise_biotechnology, "both", "Supervised biotechnology workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_veterinary", supervise_veterinary, "both", "Supervised veterinary workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_telecommunications", supervise_telecommunications, "both", "Supervised telecommunications workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_software", supervise_software, "both", "Supervised software workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_electronics", supervise_electronics, "both", "Supervised electronics workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_textiles", supervise_textiles, "both", "Supervised textiles workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_chemicals", supervise_chemicals, "both", "Supervised chemicals workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_mining", supervise_mining, "both", "Supervised mining workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_weather", supervise_weather, "both", "Supervised weather workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_climate", supervise_climate, "both", "Supervised climate workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_libraries", supervise_libraries, "both", "Supervised libraries workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_museums", supervise_museums, "both", "Supervised museums workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_accounting", supervise_accounting, "both", "Supervised accounting workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_marketing", supervise_marketing, "both", "Supervised marketing workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("supervise_public_safety", supervise_public_safety, "both", "Supervised public safety workflow under the gate: dry-run by default, human approval, audit chain and safe undo"),
+    ("schedule_supervised_jobs", schedule_supervised_jobs, "both", "Schedule jobs under the gate: required fields, sensitive-data flags, amount limits, dry-run by default, audit chain and safe cancel undo"),
+    ("rotate_supervised_secrets", rotate_supervised_secrets, "both", "Rotate secrets under the gate: dry-run by default, human approval, redacted audit chain and safe restore-version undo; never exposes secret values"),
+    ("deploy_supervised_releases", deploy_supervised_releases, "both", "Deploy releases under the gate: dry-run by default, human approval, audit chain and safe rollback undo"),
+    ("restore_supervised_backups", restore_supervised_backups, "both", "Restore backups under the gate: dry-run by default, human approval, audit chain and safe previous-snapshot undo"),
+    ("moderate_supervised_content", moderate_supervised_content, "both", "Moderate content under the gate: dry-run by default, human approval, audit chain and safe restore undo"),
+    ("approve_supervised_documents", approve_supervised_documents, "both", "Approve documents under the gate: dry-run by default, different human approver, audit chain and safe withdraw undo"),
+    ("manage_supervised_inventory", manage_supervised_inventory, "both", "Manage inventory under the gate: dry-run by default, human approval, audit chain and safe restore undo"),
+    ("plan_supervised_routes", plan_supervised_routes, "both", "Plan routes under the gate: dry-run by default, human approval, audit chain and safe cancel undo; never drives a vehicle"),
+    ("monitor_supervised_sensors", monitor_supervised_sensors, "both", "Monitor sensors under the gate: dry-run by default, human approval, audit chain and safe config-restore undo"),
+    ("run_supervised_experiments", run_supervised_experiments, "both", "Run experiments under the gate: consent and sensitive-data flags, dry-run by default, human approval, audit chain and safe stop undo"),
+    ("manage_supervised_subscriptions", manage_supervised_subscriptions, "both", "Manage subscriptions under the gate: dry-run by default, human approval, audit chain and safe restore undo; never charges by itself"),
+    ("coordinate_supervised_incidents", coordinate_supervised_incidents, "both", "Coordinate incidents under the gate: dry-run by default, human approval, audit chain and safe reverse undo"),
     ("grok_deepening_v10_plan", grok_deepening_v10_plan, "real-life", "Grok Deepening V10"),
     ("grok_pilot_max_v10_plan", grok_pilot_max_v10_plan, "real-life", "Grok Pilot Max V10"),
     ("grok_deepening_v8_plan", grok_deepening_v8_plan, "real-life", "Grok Deepening V8"),
@@ -50896,6 +55227,37 @@ for _name, _fn, _cat, _desc in [
     ("warehouse_inventory_safety_guard", warehouse_inventory_safety_guard, "real-life", "Warehouse safety first"),
     ("hotel_concierge_robot_plan", hotel_concierge_robot_plan, "real-life", "Hotel concierge robot"),
     ("hotel_concierge_privacy_guard", hotel_concierge_privacy_guard, "real-life", "Guest privacy first"),
+    ("complete_redact", complete_redact, "both", "Completeness round: redact (plan/check/simulate only, human in control)"),
+    ("complete_audit_event", complete_audit_event, "both", "Completeness round: audit event (plan/check/simulate only, human in control)"),
+    ("complete_verify_audit", complete_verify_audit, "both", "Completeness round: verify audit (plan/check/simulate only, human in control)"),
+    ("complete_classify_action", complete_classify_action, "both", "Completeness round: classify action (plan/check/simulate only, human in control)"),
+    ("complete_onboarding_plan", complete_onboarding_plan, "both", "Completeness round: onboarding plan (plan/check/simulate only, human in control)"),
+    ("complete_accessibility_check", complete_accessibility_check, "both", "Completeness round: accessibility check (plan/check/simulate only, human in control)"),
+    ("complete_offline_queue_plan", complete_offline_queue_plan, "both", "Completeness round: offline queue plan (plan/check/simulate only, human in control)"),
+    ("complete_backup_plan", complete_backup_plan, "both", "Completeness round: backup plan (plan/check/simulate only, human in control)"),
+    ("complete_restore_plan", complete_restore_plan, "both", "Completeness round: restore plan (plan/check/simulate only, human in control)"),
+    ("complete_update_plan", complete_update_plan, "both", "Completeness round: update plan (plan/check/simulate only, human in control)"),
+    ("complete_plugin_manifest_check", complete_plugin_manifest_check, "both", "Completeness round: plugin manifest check (plan/check/simulate only, human in control)"),
+    ("complete_connector_catalog", complete_connector_catalog, "both", "Completeness round: connector catalog (plan/check/simulate only, human in control)"),
+    ("complete_workflow_export", complete_workflow_export, "both", "Completeness round: workflow export (plan/check/simulate only, human in control)"),
+    ("complete_workflow_import_check", complete_workflow_import_check, "both", "Completeness round: workflow import check (plan/check/simulate only, human in control)"),
+    ("complete_schedule_plan", complete_schedule_plan, "both", "Completeness round: schedule plan (plan/check/simulate only, human in control)"),
+    ("complete_multi_agent_plan", complete_multi_agent_plan, "both", "Completeness round: multi agent plan (plan/check/simulate only, human in control)"),
+    ("complete_memory_privacy_plan", complete_memory_privacy_plan, "both", "Completeness round: memory privacy plan (plan/check/simulate only, human in control)"),
+    ("complete_file_search_plan", complete_file_search_plan, "both", "Completeness round: file search plan (plan/check/simulate only, human in control)"),
+    ("complete_research_plan", complete_research_plan, "both", "Completeness round: research plan (plan/check/simulate only, human in control)"),
+    ("complete_voice_vision_adapter_plan", complete_voice_vision_adapter_plan, "both", "Completeness round: voice vision adapter plan (plan/check/simulate only, human in control)"),
+    ("complete_language_gap_plan", complete_language_gap_plan, "both", "Completeness round: language gap plan (plan/check/simulate only, human in control)"),
+    ("complete_demo_data", complete_demo_data, "both", "Completeness round: demo data (plan/check/simulate only, human in control)"),
+    ("complete_self_test_plan", complete_self_test_plan, "both", "Completeness round: self test plan (plan/check/simulate only, human in control)"),
+    ("complete_diagnostics_bundle", complete_diagnostics_bundle, "both", "Completeness round: diagnostics bundle (plan/check/simulate only, human in control)"),
+    ("complete_release_checklist", complete_release_checklist, "both", "Completeness round: release checklist (plan/check/simulate only, human in control)"),
+    ("complete_pilot_readiness", complete_pilot_readiness, "both", "Completeness round: pilot readiness (plan/check/simulate only, human in control)"),
+    ("complete_feedback_triage", complete_feedback_triage, "both", "Completeness round: feedback triage (plan/check/simulate only, human in control)"),
+    ("complete_donation_transparency", complete_donation_transparency, "both", "Completeness round: donation transparency (plan/check/simulate only, human in control)"),
+    ("complete_promotion_kit", complete_promotion_kit, "both", "Completeness round: promotion kit (plan/check/simulate only, human in control)"),
+    ("complete_docs_completeness", complete_docs_completeness, "both", "Completeness round: docs completeness (plan/check/simulate only, human in control)"),
+    ("complete_completeness_report", complete_completeness_report, "both", "Completeness round: completeness report (plan/check/simulate only, human in control)"),
     ("recipe_search", recipe_search, "both", "Find recipes without running them"),
 ]:
     register_recipe(_name, _fn, category=_cat, description=_desc)

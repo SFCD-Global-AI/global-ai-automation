@@ -28,7 +28,8 @@ Whether you can donate or not, you are welcome to try the project, report what w
 - Liberapay (active): https://liberapay.com/GlobalAIAutomation
 - Patreon (published): https://www.patreon.com/c/GlobalAIAutomation
 - Open Collective (awaiting approval): https://opencollective.com/global-ai-automation
-- Buy Me a Coffee (page public, payout setup pending): https://buymeacoffee.com/globalaiautomation
+- Buy Me a Coffee (active): https://buymeacoffee.com/globalaiautomation
+- GitHub Sponsors (submitted, awaiting GitHub review): https://github.com/sponsors/global-ai-automation-admin
 - Project: https://github.com/SFCD-Global-AI/global-ai-automation-project
 - Demo: https://sfcd-global-ai.github.io/global-ai-automation-project/
 

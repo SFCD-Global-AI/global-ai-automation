@@ -8,7 +8,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1645.0; 3822 recipes, 1800 tests, 53 languages), built in the open. Anyone can add a
+**Status:** early (3.1660.0; 3944 recipes, 2336 tests, 275 languages), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
@@ -32,14 +32,22 @@ human being always stays in command.
 
 ```bash
 pip install ai-automation-toolkit
-automation-toolkit start --owner "Your Name" --purpose home --language Portuguese --country Brazil
+automation-toolkit app        # one-button local app: http://127.0.0.1:8765/
+automation-toolkit doctor     # version, recipes, sectors
+automation-toolkit safety-lab # dedupe, rollback, audit, priority
 ```
+
+Completeness round (plan/check/simulate only): see [COMPLETE.md](COMPLETE.md) —
+onboarding, accessibility, offline queue, backup/restore, updates with rollback,
+plugin/connector/workflow checks, scheduling, multi-agent, privacy, research,
+language gap toward 7,170, pilot readiness, feedback and donation transparency,
+all exported as `complete_*` recipes.
 
 New here? Start with [TRY_IT.md](TRY_IT.md): installation, the five
 questions, green/yellow/red autonomy, honest maturity and the feedback
 that helps most.
 
-Translations: [Português](README.pt-BR.md) · [Español](README.es.md). Essential phrases cover 53 languages; coverage is reported honestly and native review remains required.
+Translations: [Português](README.pt-BR.md) · [Español](README.es.md). Essential phrases cover 275 languages; 7,095 languages are registered toward the 7,170 living languages of Ethnologue 2026, with the rest honestly pending native translation (sign languages: qualified interpreters, never invented). Coverage is reported honestly and native review remains required.
 
 ## Vision
 

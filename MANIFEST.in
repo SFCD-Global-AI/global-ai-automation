@@ -1,0 +1,8 @@
+include README.md README.pt-BR.md README.es.md CHANGELOG.md LICENSE
+include INSTALL.md TRY_IT.md SUPPORT.md SECURITY.md TRANSLATIONS.md
+include PROMOTION.md PRESS_KIT.md SOCIAL_KIT.md VIDEO_SCRIPTS.md SAFETY_LAB.md COMPLETE.md install.sh install.ps1
+recursive-include docs *.html
+recursive-include examples *.py
+recursive-include tests *.py
+global-exclude *.pyc
+prune build

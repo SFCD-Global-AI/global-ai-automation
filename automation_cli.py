@@ -78,6 +78,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("text")
     p.add_argument("--sentences", type=int, default=3)
 
+    p = sub.add_parser("app", help="open the one-button local app (localhost)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
+
+    sub.add_parser("doctor", help="check version, recipes and safety lab")
+    sub.add_parser("safety-lab", help="dedupe, rollback, audit, priority demo")
+    p = sub.add_parser("sector", help="show one sector example")
+    p.add_argument("name", nargs="?", default="home")
+
     return parser
 
 
@@ -112,6 +121,16 @@ def main(argv: list[str] | None = None) -> int:
             _print_json(extract_action_items("\n".join(args.lines)))
         elif args.command == "summarize":
             print(summarize_text(args.text, max_sentences=args.sentences))
+        elif args.command in ("app", "doctor", "safety-lab", "sector"):
+            import automation_app
+            if args.command == "app":
+                automation_app.serve(args.host, args.port)
+            elif args.command == "doctor":
+                _print_json(automation_app.status())
+            elif args.command == "safety-lab":
+                _print_json(automation_app.safety_lab())
+            else:
+                _print_json(automation_app.handle("sector", {"sector": args.name}))
     except ValueError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

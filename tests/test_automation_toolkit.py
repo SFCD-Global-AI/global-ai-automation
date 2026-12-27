@@ -1,5 +1,8 @@
+import copy
 import unittest
+from dataclasses import replace
 from datetime import datetime
+from typing import Any
 
 from automation_toolkit import (
     warehouse_inventory_robot_plan, warehouse_inventory_safety_guard,
@@ -2814,6 +2817,16 @@ from automation_toolkit import (
     perplexity_multi_ai_v371_plan,
     pi_deepening_v280_plan,
     pi_multi_ai_v280_plan,
+    deduplicate_actions,
+    rollback_plan,
+    AuditChain, build_audit_chain, prioritize_actions,
+    SupervisionPolicy, assess_execution_gate,
+    run_supervised_transaction,
+    plan_supervised_batch, reconcile_supervised_state,
+    grant_supervised_access, resolve_supervised_conflicts,
+    dispatch_supervised_notifications, reserve_supervised_capacity,
+    authorize_supervised_payments, transfer_supervised_data,
+    run_sector_workflow, SUPERVISED_SECTORS, SECTOR_PROFILES,
     grok_deepening_v10_plan,
     grok_pilot_max_v10_plan,
     grok_deepening_v8_plan,
@@ -7657,8 +7670,9 @@ class TestHeroRecipeRefinement(unittest.TestCase):
         fallback = translate_ui_string("start", "xx")
         self.assertFalse(fallback["translated"])
         report = translation_coverage_report()
-        self.assertEqual(report["language_count"], 53)
-        self.assertEqual(report["full_core_catalogs"], ["am", "ar", "bg", "bn", "ca", "cs", "cy", "da", "de", "el", "en", "es", "et", "eu", "fa", "fi", "fr", "ga", "gl", "ha", "he", "hi", "hr", "hu", "id", "ig", "is", "it", "ja", "ko", "lt", "lv", "mk", "mt", "nl", "no", "pl", "pt", "ro", "ru", "sk", "sl", "sq", "sr", "sv", "sw", "th", "tr", "uk", "ur", "vi", "yo", "zh"])
+        self.assertEqual(report["language_count"], 275)
+        self.assertEqual(len(report["full_core_catalogs"]), 275)
+        self.assertIn("gn", report["full_core_catalogs"])
         self.assertTrue(translation_quality_check("pt")["complete_core_catalog"])
     def test_runtime_pieces(self):
         panel = ControlPanelState("GLOBAL")
@@ -16536,3 +16550,1663 @@ class TestPiDeepeningV280(unittest.TestCase):
     def test_pi_deepening_v280_plan(self):
         self.assertTrue(pi_deepening_v280_plan("GLOBAL")["ok"])
         self.assertTrue(pi_multi_ai_v280_plan("GLOBAL")["ok"])
+
+
+class TestDeduplicateActions(unittest.TestCase):
+    def test_keeps_unique_actions(self):
+        result = deduplicate_actions([
+            {"id": "a", "type": "email", "target": "ana@example.com",
+             "payload": {"subject": "oi"}, "timestamp": 0},
+            {"id": "b", "type": "email", "target": "bob@example.com",
+             "payload": {"subject": "oi"}, "timestamp": 10},
+        ])
+        self.assertEqual([a["id"] for a in result.kept], ["a", "b"])
+        self.assertEqual(result.duplicates, ())
+
+    def test_removes_duplicate_within_window(self):
+        result = deduplicate_actions([
+            {"id": "a", "type": "email", "target": "ana", "timestamp": 0},
+            {"id": "b", "type": "email", "target": "ana", "timestamp": 60},
+        ], window_seconds=300)
+        self.assertEqual([a["id"] for a in result.kept], ["a"])
+        self.assertEqual([a["id"] for a in result.duplicates], ["b"])
+        self.assertEqual(result.duplicate_of, {"b": "a"})
+
+    def test_keeps_duplicate_after_window(self):
+        result = deduplicate_actions([
+            {"id": "a", "type": "email", "target": "ana", "timestamp": 0},
+            {"id": "b", "type": "email", "target": "ana", "timestamp": 301},
+        ], window_seconds=300)
+        self.assertEqual(result.kept_count, 2)
+        self.assertEqual(result.duplicate_count, 0)
+
+    def test_different_payload_is_not_duplicate(self):
+        result = deduplicate_actions([
+            {"id": "a", "type": "email", "target": "ana",
+             "payload": {"subject": "um"}, "timestamp": 0},
+            {"id": "b", "type": "email", "target": "ana",
+             "payload": {"subject": "dois"}, "timestamp": 10},
+        ])
+        self.assertEqual(result.kept_count, 2)
+
+    def test_normalizes_case_and_whitespace(self):
+        result = deduplicate_actions([
+            {"id": "a", "type": " Email ", "target": " ANA@EXAMPLE.COM ",
+             "timestamp": 0},
+            {"id": "b", "type": "email", "target": "ana@example.com",
+             "timestamp": 10},
+        ])
+        self.assertEqual(result.duplicate_of, {"b": "a"})
+
+    def test_custom_key_fields(self):
+        result = deduplicate_actions([
+            {"id": "a", "type": "email", "target": "ana", "timestamp": 0},
+            {"id": "b", "type": "message", "target": "ana", "timestamp": 10},
+        ], key_fields=("target",))
+        self.assertEqual(result.duplicate_of, {"b": "a"})
+
+    def test_duplicate_points_to_latest_kept(self):
+        result = deduplicate_actions([
+            {"id": "a", "type": "email", "target": "ana", "timestamp": 0},
+            {"id": "b", "type": "email", "target": "ana", "timestamp": 400},
+            {"id": "c", "type": "email", "target": "ana", "timestamp": 450},
+        ], window_seconds=300)
+        self.assertEqual([a["id"] for a in result.kept], ["a", "b"])
+        self.assertEqual(result.duplicate_of, {"c": "b"})
+
+    def test_does_not_mutate_input(self):
+        actions = [{"id": "a", "type": "email", "target": "ana",
+                    "payload": {"items": [1]}, "timestamp": 0}]
+        original = copy.deepcopy(actions)
+        result = deduplicate_actions(actions)
+        result.kept[0]["payload"]["items"].append(2)
+        self.assertEqual(actions, original)
+
+    def test_invalid_window_raises(self):
+        with self.assertRaises(ValueError):
+            deduplicate_actions([], window_seconds=-1)
+
+    def test_invalid_timestamp_raises(self):
+        with self.assertRaises(ValueError):
+            deduplicate_actions(
+                [{"type": "email", "target": "ana", "timestamp": "ontem"}])
+
+    def test_empty_input(self):
+        result = deduplicate_actions([])
+        self.assertEqual(result.total, 0)
+        self.assertEqual(result.kept, ())
+        self.assertEqual(result.duplicates, ())
+        self.assertEqual(result.duplicate_of, {})
+
+    def test_missing_id_uses_index_and_preserves_order(self):
+        result = deduplicate_actions([
+            {"type": "email", "target": "ana", "timestamp": 0},
+            {"type": "email", "target": "ana", "timestamp": 10},
+            {"type": "email", "target": "bob", "timestamp": 20},
+        ])
+        self.assertEqual([a["target"] for a in result.kept], ["ana", "bob"])
+        self.assertEqual(result.duplicate_of, {1: 0})
+
+
+class TestRollbackPlan(unittest.TestCase):
+    def test_steps_are_in_reverse_order(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "create_file", "target": "a.txt",
+             "status": "completed", "undo": {"type": "delete_file"}},
+            {"id": "b", "type": "create_folder", "target": "docs",
+             "status": "completed", "undo": {"type": "delete_folder"}},
+        ])
+        self.assertEqual([s.type for s in plan.steps],
+                         ["delete_folder", "delete_file"])
+        self.assertEqual([s.source_id for s in plan.steps], ["b", "a"])
+
+    def test_skips_non_completed_actions(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "create", "target": "a",
+             "status": "completed", "undo": {"type": "delete"}},
+            {"id": "b", "type": "create", "target": "b", "status": "failed"},
+            {"id": "c", "type": "create", "target": "c", "status": "pending"},
+        ])
+        self.assertEqual([s.source_id for s in plan.steps], ["a"])
+        self.assertEqual([a["id"] for a in plan.skipped], ["c", "b"])
+
+    def test_irreversible_goes_to_manual_review(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "send", "target": "ana",
+             "status": "completed", "reversible": False,
+             "undo": {"type": "unsend"}},
+        ])
+        self.assertEqual(plan.steps, ())
+        self.assertEqual([a["id"] for a in plan.manual_review], ["a"])
+        self.assertFalse(plan.can_rollback_fully)
+
+    def test_missing_undo_goes_to_manual_review(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "create", "target": "a",
+             "status": "completed", "reversible": True},
+        ])
+        self.assertEqual(plan.steps, ())
+        self.assertEqual(len(plan.manual_review), 1)
+
+    def test_can_rollback_fully(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "create", "target": "a",
+             "status": "completed", "undo": {"type": "delete"}},
+            {"id": "b", "type": "create", "target": "b",
+             "status": "completed", "undo": {"type": "delete"}},
+        ])
+        self.assertTrue(plan.can_rollback_fully)
+        self.assertEqual(plan.manual_review, ())
+        self.assertEqual(plan.step_count, 2)
+
+    def test_high_risk_requires_approval(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "share", "target": "doc",
+             "status": "completed", "risk": 3,
+             "undo": {"type": "revoke"}},
+        ])
+        self.assertTrue(plan.steps[0].requires_approval)
+
+    def test_payload_is_deep_copied(self):
+        action = {"id": "a", "type": "create", "target": "a",
+                  "status": "completed",
+                  "undo": {"type": "delete", "payload": {"ids": [1]}}}
+        plan = rollback_plan([action])
+        action["undo"]["payload"]["ids"].append(2)
+        self.assertEqual(plan.steps[0].payload, {"ids": [1]})
+
+    def test_include_irreversible_adds_manual_step(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "send", "target": "ana",
+             "status": "completed", "reversible": False},
+        ], include_irreversible=True)
+        self.assertEqual(plan.steps[0].type, "manual_review")
+        self.assertTrue(plan.steps[0].manual)
+        self.assertTrue(plan.steps[0].requires_approval)
+        self.assertEqual(len(plan.manual_review), 1)
+        self.assertFalse(plan.can_rollback_fully)
+
+    def test_empty_input(self):
+        plan = rollback_plan([])
+        self.assertEqual(plan.steps, ())
+        self.assertEqual(plan.manual_review, ())
+        self.assertEqual(plan.skipped, ())
+        self.assertTrue(plan.can_rollback_fully)
+
+    def test_invalid_risk_raises(self):
+        with self.assertRaises(ValueError):
+            rollback_plan([
+                {"id": "a", "type": "create", "target": "a",
+                 "status": "completed", "risk": 6,
+                 "undo": {"type": "delete"}},
+            ])
+
+    def test_default_status_is_completed(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "create", "target": "a",
+             "undo": {"type": "delete"}},
+        ])
+        self.assertEqual(plan.step_count, 1)
+
+    def test_step_numbering_and_defaults(self):
+        plan = rollback_plan([
+            {"id": "a", "type": "create_file", "target": "a.txt",
+             "status": "completed", "undo": {"type": "delete_file"}},
+        ])
+        self.assertEqual(plan.steps[0].order, 1)
+        self.assertEqual(plan.steps[0].target, "a.txt")
+        self.assertEqual(plan.steps[0].payload, {})
+
+
+class TestBuildAuditChain(unittest.TestCase):
+    def test_empty_chain(self):
+        chain = build_audit_chain([])
+        self.assertEqual(len(chain), 0)
+        self.assertEqual(chain.records, ())
+        self.assertEqual(chain.head_hash, "0" * 64)
+        self.assertTrue(chain.verify())
+
+    def test_first_record_links_to_genesis(self):
+        chain = build_audit_chain(
+            [{"id": "a", "type": "created", "actor": "ana", "timestamp": 10}])
+        self.assertEqual(chain.records[0].previous_hash, "0" * 64)
+        self.assertEqual(chain.head_hash, chain.records[0].record_hash)
+        self.assertTrue(chain.verify())
+
+    def test_records_are_linked_in_sequence(self):
+        chain = build_audit_chain([
+            {"id": "a", "type": "created", "timestamp": 1},
+            {"id": "b", "type": "updated", "timestamp": 2},
+            {"id": "c", "type": "approved", "timestamp": 3},
+        ])
+        self.assertEqual([r.index for r in chain.records], [0, 1, 2])
+        self.assertEqual(chain.records[1].previous_hash,
+                         chain.records[0].record_hash)
+        self.assertEqual(chain.records[2].previous_hash,
+                         chain.records[1].record_hash)
+        self.assertTrue(chain.verify())
+
+    def test_hash_is_deterministic(self):
+        events = [{"id": "a", "type": "created", "payload": {"x": 1}}]
+        self.assertEqual(build_audit_chain(events).head_hash,
+                         build_audit_chain(events).head_hash)
+
+    def test_payload_key_order_does_not_change_hash(self):
+        first = build_audit_chain([{"id": "a", "payload": {"a": 1, "b": 2}}])
+        second = build_audit_chain([{"id": "a", "payload": {"b": 2, "a": 1}}])
+        self.assertEqual(first.head_hash, second.head_hash)
+
+    def test_different_payload_changes_hash(self):
+        first = build_audit_chain([{"id": "a", "payload": {"x": 1}}])
+        second = build_audit_chain([{"id": "a", "payload": {"x": 2}}])
+        self.assertNotEqual(first.head_hash, second.head_hash)
+
+    def test_event_order_changes_head_hash(self):
+        first = build_audit_chain(
+            [{"id": "a", "type": "created"}, {"id": "b", "type": "updated"}])
+        second = build_audit_chain(
+            [{"id": "b", "type": "updated"}, {"id": "a", "type": "created"}])
+        self.assertNotEqual(first.head_hash, second.head_hash)
+
+    def test_tampering_is_detected(self):
+        chain = build_audit_chain(
+            [{"id": "a", "payload": {"x": 1}}, {"id": "b", "payload": {"x": 2}}])
+        tampered = replace(chain.records[0], payload={"x": 99})
+        forged = AuditChain(records=(tampered,) + chain.records[1:],
+                            genesis_hash=chain.genesis_hash)
+        self.assertFalse(forged.verify())
+
+    def test_does_not_mutate_input(self):
+        event = {"id": "a", "payload": {"items": [1]}}
+        chain = build_audit_chain([event])
+        event["payload"]["items"].append(2)
+        self.assertEqual(chain.records[0].payload, {"items": [1]})
+        self.assertTrue(chain.verify())
+
+    def test_defaults_for_missing_fields(self):
+        record = build_audit_chain([{}]).records[0]
+        self.assertEqual(record.event_id, 0)
+        self.assertEqual(record.event_type, "event")
+        self.assertEqual(record.actor, "system")
+        self.assertEqual(record.timestamp, 0)
+        self.assertEqual(record.payload, {})
+
+    def test_invalid_genesis_hash_raises(self):
+        with self.assertRaises(ValueError):
+            build_audit_chain([], genesis_hash="abc")
+        with self.assertRaises(ValueError):
+            build_audit_chain([], genesis_hash="z" * 64)
+
+    def test_invalid_payload_and_timestamp_raise(self):
+        with self.assertRaises(ValueError):
+            build_audit_chain([{"id": "a", "payload": []}])
+        with self.assertRaises(ValueError):
+            build_audit_chain([{"id": "a", "timestamp": "ontem"}])
+
+
+class TestPrioritizeActions(unittest.TestCase):
+    def test_orders_by_impact_and_urgency(self):
+        result = prioritize_actions([
+            {"id": "low", "impact": 1, "urgency": 1, "effort": 3},
+            {"id": "high", "impact": 5, "urgency": 5, "effort": 3},
+        ], now=0)
+        self.assertEqual([i.action["id"] for i in result], ["high", "low"])
+        self.assertEqual([i.rank for i in result], [1, 2])
+
+    def test_exact_score_formula(self):
+        result = prioritize_actions([
+            {"id": "a", "impact": 4, "urgency": 3, "effort": 2,
+             "risk": 1, "deadline": 7200},
+        ], now=0)
+        self.assertEqual(result[0].score, 75)
+        self.assertIn("due_within_24h", result[0].reasons)
+        self.assertIn("high_impact", result[0].reasons)
+
+    def test_overdue_action_comes_first_and_is_flagged(self):
+        result = prioritize_actions([
+            {"id": "normal", "impact": 3, "urgency": 3, "effort": 3},
+            {"id": "late", "impact": 3, "urgency": 3, "effort": 3,
+             "deadline": -10},
+        ], now=0)
+        self.assertEqual(result[0].action["id"], "late")
+        self.assertTrue(result[0].overdue)
+        self.assertIn("overdue", result[0].reasons)
+
+    def test_due_within_one_hour(self):
+        result = prioritize_actions([{"id": "a", "deadline": 1800}], now=0)
+        self.assertFalse(result[0].overdue)
+        self.assertIn("due_within_1h", result[0].reasons)
+
+    def test_high_risk_is_penalized_and_requires_approval(self):
+        result = prioritize_actions([
+            {"id": "risky", "impact": 3, "urgency": 3, "effort": 3, "risk": 5},
+            {"id": "safe", "impact": 3, "urgency": 3, "effort": 3, "risk": 0},
+        ], now=0)
+        self.assertEqual([i.action["id"] for i in result], ["safe", "risky"])
+        self.assertTrue(result[1].requires_approval)
+        self.assertIn("high_risk", result[1].reasons)
+        self.assertEqual(result[0].score - result[1].score, 15)
+
+    def test_low_effort_wins(self):
+        result = prioritize_actions([
+            {"id": "hard", "impact": 3, "urgency": 3, "effort": 5},
+            {"id": "easy", "impact": 3, "urgency": 3, "effort": 1},
+        ], now=0)
+        self.assertEqual(result[0].action["id"], "easy")
+        self.assertIn("low_effort", result[0].reasons)
+
+    def test_tie_uses_earliest_deadline(self):
+        result = prioritize_actions([
+            {"id": "later", "deadline": 864000},
+            {"id": "earlier", "deadline": 691200},
+        ], now=0)
+        self.assertEqual([i.action["id"] for i in result],
+                         ["earlier", "later"])
+
+    def test_tie_without_deadline_preserves_order(self):
+        result = prioritize_actions([{"id": "a"}, {"id": "b"}], now=0)
+        self.assertEqual([i.action["id"] for i in result], ["a", "b"])
+        self.assertEqual([i.rank for i in result], [1, 2])
+
+    def test_does_not_mutate_input(self):
+        actions = [{"id": "a", "payload": {"items": [1]}}]
+        original = copy.deepcopy(actions)
+        result = prioritize_actions(actions, now=0)
+        result[0].action["payload"]["items"].append(2)
+        self.assertEqual(actions, original)
+
+    def test_empty_input(self):
+        self.assertEqual(prioritize_actions([], now=0), ())
+
+    def test_invalid_fields_raise(self):
+        for action in ({"impact": 6}, {"urgency": -1},
+                       {"effort": "alto"}, {"risk": 6}):
+            with self.assertRaises(ValueError):
+                prioritize_actions([action], now=0)
+
+    def test_iso_dates_and_defaults(self):
+        result = prioritize_actions(
+            [{"id": "a", "deadline": "2026-01-01T01:00:00Z"}],
+            now="2026-01-01T00:00:00Z")
+        self.assertEqual(result[0].score, 73)
+        self.assertIn("due_within_1h", result[0].reasons)
+        self.assertIsNotNone(result[0].deadline)
+
+
+class TestHundredLanguages(unittest.TestCase):
+    NEW_CODES = ("af", "az", "be", "bs", "eo", "fil", "gd", "gu", "haw",
+                 "hmn", "ht", "hy", "jw", "ka", "kk", "km", "kn", "ku",
+                 "ky", "lb", "lo", "mg", "mi", "ml", "mn", "mr", "ms",
+                 "my", "ne", "pa", "ps", "rw", "sd", "si", "sm", "sn",
+                 "so", "st", "su", "ta", "te", "tg", "ug", "uz", "xh",
+                 "yi", "zu")
+
+    def test_new_language_phrase_packs_complete(self):
+        self.assertEqual(len(self.NEW_CODES), 47)
+        for code in self.NEW_CODES:
+            pack = essential_phrase_pack(code)
+            self.assertTrue(pack["ok"], code)
+            self.assertEqual(len(pack["phrases"]), 10, code)
+            self.assertTrue(all(pack["phrases"].values()), code)
+            self.assertIn("native_speaker_review", pack["review_status"])
+
+    def test_new_language_core_catalogs_complete(self):
+        for code in self.NEW_CODES:
+            check = translation_quality_check(code)
+            self.assertTrue(check["complete_core_catalog"], code)
+            self.assertEqual(check["missing_keys"], [], code)
+            self.assertTrue(translate_ui_string("start", code)["translated"], code)
+
+    def test_new_language_names_and_rtl(self):
+        self.assertEqual(essential_phrase_pack("Tamil")["code"], "ta")
+        self.assertEqual(essential_phrase_pack("Filipino")["code"], "fil")
+        self.assertEqual(essential_phrase_pack("Scottish Gaelic")["code"], "gd")
+        for code in ("ps", "sd", "ug", "yi"):
+            self.assertEqual(essential_phrase_pack(code)["direction"], "rtl", code)
+
+    def test_language_coverage_report_185(self):
+        report = translation_coverage_report()
+        self.assertEqual(report["language_count"], 275)
+        self.assertEqual(len(report["full_core_catalogs"]), 275)
+        self.assertTrue(all(
+            data["core_percent"] == 100.0
+            for data in report["languages"].values()))
+
+
+class TestAssessExecutionGate(unittest.TestCase):
+    @staticmethod
+    def _action(**overrides: Any) -> dict[str, Any]:
+        action: dict[str, Any] = {
+            "id": "a",
+            "type": "create_file",
+            "target": "a.txt",
+            "requested_by": "ana",
+            "environment": "development",
+            "risk": 1,
+            "confidence": 0.95,
+            "amount": 10,
+            "blast_radius": 1,
+            "reversible": True,
+            "undo": {"type": "delete_file"},
+            "payload": {},
+        }
+        action.update(overrides)
+        return action
+
+    def test_green_low_risk_with_safe_undo(self) -> None:
+        decision = assess_execution_gate(self._action(), now=1000)
+        self.assertEqual(decision.level, "green")
+        self.assertEqual(decision.color_pt, "verde")
+        self.assertTrue(decision.is_green)
+        self.assertTrue(decision.allowed_to_execute)
+        self.assertFalse(decision.requires_human_approval)
+        self.assertEqual(decision.undo_status, "available")
+        self.assertEqual(decision.audit_event["payload"]["level"], "green")
+
+    def test_yellow_high_risk_without_approval(self) -> None:
+        decision = assess_execution_gate(self._action(risk=3), now=1000)
+        self.assertEqual(decision.level, "yellow")
+        self.assertEqual(decision.color_pt, "amarelo")
+        self.assertTrue(decision.requires_human_approval)
+        self.assertFalse(decision.allowed_to_execute)
+        self.assertIn("human_approval_required", decision.reasons)
+
+    def test_yellow_with_valid_distinct_approval(self) -> None:
+        decision = assess_execution_gate(
+            self._action(risk=3, approved_by="bob", approved_at=990),
+            now=1000,
+        )
+        self.assertEqual(decision.level, "yellow")
+        self.assertTrue(decision.approval_satisfied)
+        self.assertTrue(decision.allowed_to_execute)
+
+    def test_self_approval_is_invalid(self) -> None:
+        decision = assess_execution_gate(
+            self._action(risk=3, approved_by=" ANA ", approved_at=990),
+            now=1000,
+        )
+        self.assertFalse(decision.approval_satisfied)
+        self.assertFalse(decision.allowed_to_execute)
+        self.assertIn("self_approval_invalid", decision.reasons)
+
+    def test_expired_approval_and_explicit_expiry(self) -> None:
+        expired = assess_execution_gate(
+            self._action(risk=3, approved_by="bob", approved_at=1000 - 7200),
+            now=1000,
+        )
+        renewed = assess_execution_gate(
+            self._action(
+                risk=3,
+                approved_by="bob",
+                approved_at=1000 - 7200,
+                approval_expires_at=2000,
+            ),
+            now=1000,
+        )
+        self.assertIn("approval_expired", expired.reasons)
+        self.assertFalse(expired.allowed_to_execute)
+        self.assertTrue(renewed.approval_satisfied)
+        self.assertTrue(renewed.allowed_to_execute)
+
+    def test_future_approval_is_invalid(self) -> None:
+        decision = assess_execution_gate(
+            self._action(risk=3, approved_by="bob", approved_at=11000),
+            now=1000,
+        )
+        self.assertIn("approval_in_future", decision.reasons)
+        self.assertFalse(decision.allowed_to_execute)
+
+    def test_red_blocked_type_even_with_admin_approval(self) -> None:
+        decision = assess_execution_gate(
+            self._action(
+                type="delete_account",
+                risk=5,
+                approved_by="bob",
+                approver_role="admin",
+                approved_at=990,
+            ),
+            now=1000,
+        )
+        self.assertEqual(decision.level, "red")
+        self.assertEqual(decision.color_pt, "vermelho")
+        self.assertIn("blocked_type", decision.blockers)
+        self.assertFalse(decision.allowed_to_execute)
+        self.assertTrue(decision.manual_review_required)
+
+    def test_amount_tiers(self) -> None:
+        yellow = assess_execution_gate(self._action(amount=2000), now=1000)
+        red = assess_execution_gate(
+            self._action(amount=20000, approved_by="bob", approved_at=990),
+            now=1000,
+        )
+        self.assertEqual(yellow.level, "yellow")
+        self.assertIn("amount_requires_approval", yellow.reasons)
+        self.assertEqual(red.level, "red")
+        self.assertIn("amount_above_limit", red.blockers)
+
+    def test_blast_radius_tiers(self) -> None:
+        yellow = assess_execution_gate(
+            self._action(blast_radius=20), now=1000
+        )
+        red = assess_execution_gate(
+            self._action(
+                blast_radius=200, approved_by="bob", approved_at=990
+            ),
+            now=1000,
+        )
+        self.assertEqual(yellow.level, "yellow")
+        self.assertEqual(red.level, "red")
+        self.assertIn("blast_radius_above_limit", red.blockers)
+
+    def test_confidence_tiers_and_boundary(self) -> None:
+        red = assess_execution_gate(
+            self._action(confidence=0.4), now=1000
+        )
+        yellow = assess_execution_gate(
+            self._action(confidence=0.6), now=1000
+        )
+        green = assess_execution_gate(
+            self._action(confidence=0.8), now=1000
+        )
+        self.assertEqual(red.level, "red")
+        self.assertEqual(yellow.level, "yellow")
+        self.assertEqual(green.level, "green")
+
+    def test_irreversible_low_and_high_risk(self) -> None:
+        yellow = assess_execution_gate(
+            self._action(reversible=False, undo=None, risk=1),
+            now=1000,
+        )
+        red = assess_execution_gate(
+            self._action(
+                reversible=False,
+                undo=None,
+                risk=4,
+                environment="production",
+                approved_by="bob",
+                approved_at=990,
+            ),
+            now=1000,
+        )
+        self.assertEqual(yellow.level, "yellow")
+        self.assertEqual(yellow.undo_status, "irreversible")
+        self.assertEqual(red.level, "red")
+        self.assertIn(
+            "irreversible_high_risk_in_production", red.blockers
+        )
+
+    def test_missing_safe_undo_tiers(self) -> None:
+        red = assess_execution_gate(
+            self._action(undo=None, risk=4, approved_by="bob", approved_at=990),
+            now=1000,
+        )
+        yellow = assess_execution_gate(
+            self._action(undo=None, risk=3), now=1000
+        )
+        green = assess_execution_gate(
+            self._action(undo=None, risk=1), now=1000
+        )
+        self.assertEqual(red.level, "red")
+        self.assertIn("missing_safe_undo", red.blockers)
+        self.assertEqual(yellow.level, "yellow")
+        self.assertEqual(green.level, "green")
+        self.assertIn("missing_safe_undo", green.warnings)
+
+    def test_sensitive_external_requires_distinct_approval(self) -> None:
+        red = assess_execution_gate(
+            self._action(
+                risk=2, sensitive_data=True, external_target=True
+            ),
+            now=1000,
+        )
+        yellow = assess_execution_gate(
+            self._action(
+                risk=2,
+                sensitive_data=True,
+                external_target=True,
+                approved_by="bob",
+                approved_at=990,
+            ),
+            now=1000,
+        )
+        self.assertEqual(red.level, "red")
+        self.assertIn(
+            "sensitive_external_without_approval", red.blockers
+        )
+        self.assertEqual(yellow.level, "yellow")
+        self.assertTrue(yellow.allowed_to_execute)
+
+    def test_environment_aliases_unknown_and_missing(self) -> None:
+        prod = assess_execution_gate(
+            self._action(environment="prod"), now=1000
+        )
+        producao = assess_execution_gate(
+            self._action(environment="produção"), now=1000
+        )
+        unknown = assess_execution_gate(
+            self._action(environment="moon"), now=1000
+        )
+        missing_action = self._action()
+        del missing_action["environment"]
+        missing = assess_execution_gate(missing_action, now=1000)
+        self.assertEqual(prod.environment, "production")
+        self.assertEqual(producao.environment, "production")
+        self.assertEqual(unknown.level, "red")
+        self.assertEqual(missing.level, "yellow")
+        self.assertIn(
+            "missing_environment_assumed_production", missing.reasons
+        )
+
+    def test_missing_type_target_and_requester(self) -> None:
+        missing_target = assess_execution_gate(
+            self._action(target="  "), now=1000
+        )
+        missing_type = assess_execution_gate(
+            self._action(type=""), now=1000
+        )
+        missing_requester_low = assess_execution_gate(
+            self._action(requested_by=None, risk=1), now=1000
+        )
+        missing_requester_high = assess_execution_gate(
+            self._action(requested_by=None, risk=4), now=1000
+        )
+        self.assertIn("missing_target", missing_target.blockers)
+        self.assertIn("missing_type", missing_type.blockers)
+        self.assertEqual(missing_requester_low.level, "yellow")
+        self.assertEqual(missing_requester_high.level, "red")
+        self.assertIn("missing_requester", missing_requester_high.blockers)
+
+    def test_ugly_invalid_values_raise(self) -> None:
+        for overrides in (
+            {"risk": float("nan")},
+            {"amount": float("inf")},
+            {"amount": "100"},
+            {"confidence": 1.5},
+            {"blast_radius": -1},
+            {"previous_failures": True},
+            {"sensitive_data": "yes"},
+            {"type": 123},
+            {"undo": "delete_file"},
+        ):
+            with self.assertRaises((TypeError, ValueError)):
+                assess_execution_gate(self._action(**overrides), now=1000)
+
+    def test_audit_redacts_sensitive_circular_and_long_payload(self) -> None:
+        payload: dict[str, Any] = {
+            "password": "segredo123",
+            "nested": {"api_token": "abc-token"},
+            "email": "ana@example.com",
+            "long": "x" * 300,
+        }
+        payload["self"] = payload
+        decision = assess_execution_gate(
+            self._action(payload=payload), now=1000
+        )
+        audited = decision.audit_event["payload"]["action_payload"]
+        self.assertEqual(audited["password"], "***")
+        self.assertEqual(audited["nested"]["api_token"], "***")
+        self.assertEqual(audited["email"], "***@***")
+        self.assertEqual(audited["self"], "<circular>")
+        self.assertIn("<truncated>", audited["long"])
+        self.assertNotIn("segredo123", repr(decision.audit_event))
+        self.assertNotIn("abc-token", repr(decision.audit_event))
+        self.assertEqual(payload["password"], "segredo123")
+
+    def test_custom_and_invalid_policy(self) -> None:
+        decision = assess_execution_gate(
+            self._action(risk=2),
+            policy=SupervisionPolicy(green_max_risk=1),
+            now=1000,
+        )
+        self.assertEqual(decision.level, "yellow")
+        with self.assertRaises(ValueError):
+            assess_execution_gate(
+                self._action(),
+                policy=SupervisionPolicy(
+                    green_max_risk=3, yellow_max_risk=2
+                ),
+                now=1000,
+            )
+        with self.assertRaises(TypeError):
+            assess_execution_gate(
+                self._action(), policy={"green_max_risk": 1}, now=1000
+            )
+
+    def test_freeze_window_and_previous_failures(self) -> None:
+        frozen = assess_execution_gate(
+            self._action(
+                freeze_window=True, approved_by="bob", approved_at=990
+            ),
+            now=1000,
+        )
+        emergency = assess_execution_gate(
+            self._action(
+                freeze_window=True,
+                emergency=True,
+                approved_by="bob",
+                approver_role="admin",
+                approved_at=990,
+            ),
+            now=1000,
+        )
+        repeated = assess_execution_gate(
+            self._action(previous_failures=5), now=1000
+        )
+        previous = assess_execution_gate(
+            self._action(previous_failures=2), now=1000
+        )
+        self.assertEqual(frozen.level, "red")
+        self.assertEqual(emergency.level, "yellow")
+        self.assertTrue(emergency.allowed_to_execute)
+        self.assertEqual(repeated.level, "red")
+        self.assertEqual(previous.level, "yellow")
+
+    def test_score_reasons_and_audit_are_deterministic(self) -> None:
+        green = assess_execution_gate(self._action(), now=1000)
+        risky_action = self._action(
+            risk=4,
+            amount=9000,
+            blast_radius=90,
+            confidence=0.55,
+            sensitive_data=True,
+            external_target=True,
+            approved_by="bob",
+            approved_at=990,
+        )
+        risky = assess_execution_gate(risky_action, now=1000)
+        risky_again = assess_execution_gate(risky_action, now=1000)
+        self.assertGreater(risky.score, green.score)
+        self.assertEqual(risky.score, risky_again.score)
+        self.assertEqual(risky.reasons, risky_again.reasons)
+        self.assertEqual(risky.audit_event, risky_again.audit_event)
+        self.assertEqual(risky.audit_event["type"], "execution_gate")
+        self.assertEqual(
+            risky.audit_event["payload"]["color_pt"], "amarelo"
+        )
+
+class TestRunSupervisedTransaction(unittest.TestCase):
+    @staticmethod
+    def _action(action_id: str = "a", **overrides: Any) -> dict[str, Any]:
+        action: dict[str, Any] = {
+            "id": action_id,
+            "type": "create",
+            "target": f"{action_id}.txt",
+            "requested_by": "ana",
+            "environment": "development",
+            "risk": 1,
+            "confidence": 0.95,
+            "amount": 10,
+            "blast_radius": 1,
+            "reversible": True,
+            "undo": {"type": "delete"},
+            "payload": {"items": [1]},
+        }
+        action.update(overrides)
+        return action
+
+    def test_dry_run_simulates_without_calling_handler(self) -> None:
+        calls: list[str] = []
+        result = run_supervised_transaction(
+            [self._action()],
+            {"create": lambda action: calls.append(action["id"])},
+            dry_run=True,
+            now=1000,
+        )
+        self.assertEqual(result.status, "simulated")
+        self.assertEqual(result.simulated_ids, ("a",))
+        self.assertEqual(calls, [])
+        self.assertEqual(result.green_count, 1)
+        self.assertTrue(result.audit_verified)
+
+    def test_executes_green_and_audits_result(self) -> None:
+        result = run_supervised_transaction(
+            [self._action()],
+            {"create": lambda action: {"file": action["target"]}},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "completed")
+        self.assertEqual(result.completed_ids, ("a",))
+        self.assertEqual(result.results[0]["result"], {"file": "a.txt"})
+        self.assertTrue(result.audit_verified)
+
+    def test_yellow_unapproved_preflight_executes_nothing(self) -> None:
+        calls: list[str] = []
+        result = run_supervised_transaction(
+            [self._action("a"), self._action("b", risk=3)],
+            {"create": lambda action: calls.append(action["id"])},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "awaiting_approval")
+        self.assertEqual(result.pending_approval_ids, ("b",))
+        self.assertEqual(calls, [])
+        self.assertEqual(result.yellow_count, 1)
+
+    def test_yellow_approved_via_approvals_mapping(self) -> None:
+        calls: list[str] = []
+        result = run_supervised_transaction(
+            [self._action("a"), self._action("b", risk=3)],
+            {"create": lambda action: calls.append(action["id"])},
+            approvals={"b": "bob"},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "completed")
+        self.assertEqual(calls, ["a", "b"])
+
+    def test_red_preflight_blocks_everything(self) -> None:
+        calls: list[str] = []
+        result = run_supervised_transaction(
+            [
+                self._action("a"),
+                self._action("b", type="delete_account", risk=5),
+            ],
+            {"create": lambda action: calls.append(action["id"])},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "blocked")
+        self.assertEqual(result.blocked_ids, ("b",))
+        self.assertEqual(result.red_count, 1)
+        self.assertEqual(calls, [])
+
+    def test_duplicate_ids_block_transaction(self) -> None:
+        calls: list[str] = []
+        result = run_supervised_transaction(
+            [self._action("a"), self._action("a")],
+            {"create": lambda action: calls.append(action["id"])},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "blocked")
+        self.assertEqual(result.blocked_ids, ("a",))
+        self.assertIn("duplicate_action_id:a", result.warnings)
+        self.assertEqual(calls, [])
+
+    def test_empty_transaction(self) -> None:
+        result = run_supervised_transaction([], dry_run=False, now=1000)
+        self.assertEqual(result.status, "empty")
+        self.assertEqual(result.decisions, ())
+        self.assertEqual(len(result.audit_chain), 1)
+        self.assertTrue(result.audit_verified)
+
+    def test_handler_failure_rolls_back_in_reverse_order(self) -> None:
+        undo_calls: list[str] = []
+
+        def handler(action: dict[str, Any]) -> dict[str, Any]:
+            if action["id"] == "c":
+                raise RuntimeError("boom")
+            return {"id": action["id"]}
+
+        result = run_supervised_transaction(
+            [self._action("a"), self._action("b"), self._action("c")],
+            {"create": handler},
+            {"delete": lambda action: undo_calls.append(action["id"])},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "failed_rolled_back")
+        self.assertEqual(result.failed_id, "c")
+        self.assertEqual(undo_calls, ["b", "a"])
+        self.assertEqual(result.rollback_completed_ids, ("b", "a"))
+        self.assertTrue(result.audit_verified)
+
+    def test_missing_handler_rolls_back_previous(self) -> None:
+        undo_calls: list[str] = []
+        result = run_supervised_transaction(
+            [
+                self._action("a"),
+                self._action("b", type="unknown_type", risk=1),
+            ],
+            {"create": lambda action: {"ok": True}},
+            {"delete": lambda action: undo_calls.append(action["id"])},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "failed_rolled_back")
+        self.assertEqual(result.failed_id, "b")
+        self.assertEqual(result.error, "missing_handler")
+        self.assertEqual(undo_calls, ["a"])
+
+    def test_expected_result_mismatch_undoes_current_and_previous(self) -> None:
+        undo_calls: list[str] = []
+        result = run_supervised_transaction(
+            [
+                self._action("a"),
+                self._action("b", expected_result={"ok": True}),
+            ],
+            {
+                "create": lambda action: (
+                    {"ok": True} if action["id"] == "a" else {"ok": False}
+                )
+            },
+            {"delete": lambda action: undo_calls.append(action["id"])},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "failed_rolled_back")
+        self.assertEqual(result.error, "expected_result_mismatch")
+        self.assertEqual(result.completed_ids, ("a", "b"))
+        self.assertEqual(undo_calls, ["b", "a"])
+
+    def test_undo_failure_continues_with_other_undos(self) -> None:
+        undo_calls: list[str] = []
+
+        def handler(action: dict[str, Any]) -> dict[str, Any]:
+            if action["id"] == "c":
+                raise RuntimeError("boom")
+            return {"ok": True}
+
+        def undo(action: dict[str, Any]) -> None:
+            undo_calls.append(action["id"])
+            if action["id"] == "b":
+                raise RuntimeError("undo boom")
+
+        result = run_supervised_transaction(
+            [self._action("a"), self._action("b"), self._action("c")],
+            {"create": handler},
+            {"delete": undo},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "failed_rollback_incomplete")
+        self.assertEqual(undo_calls, ["b", "a"])
+        self.assertEqual(result.manual_review_ids, ("b",))
+        self.assertEqual(result.rollback_completed_ids, ("a",))
+
+    def test_irreversible_completed_step_needs_manual_review(self) -> None:
+        undo_calls: list[str] = []
+
+        def handler(action: dict[str, Any]) -> dict[str, Any]:
+            if action["id"] == "c":
+                raise RuntimeError("boom")
+            return {"ok": True}
+
+        result = run_supervised_transaction(
+            [
+                self._action(
+                    "a", reversible=False, undo=None, risk=1
+                ),
+                self._action("b"),
+                self._action("c"),
+            ],
+            {"create": handler},
+            {"delete": lambda action: undo_calls.append(action["id"])},
+            approvals={"a": "bob"},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "failed_rollback_incomplete")
+        self.assertEqual(undo_calls, ["b"])
+        self.assertEqual(result.manual_review_ids, ("a",))
+
+    def test_missing_undo_handler_needs_manual_review(self) -> None:
+        def handler(action: dict[str, Any]) -> dict[str, Any]:
+            if action["id"] == "b":
+                raise RuntimeError("boom")
+            return {"ok": True}
+
+        result = run_supervised_transaction(
+            [self._action("a"), self._action("b")],
+            {"create": handler},
+            {},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "failed_rollback_incomplete")
+        self.assertEqual(result.manual_review_ids, ("a",))
+        self.assertEqual(result.rollback_completed_ids, ())
+
+    def test_sensitive_and_unserializable_result_is_redacted_in_audit(self) -> None:
+        result = run_supervised_transaction(
+            [self._action()],
+            {
+                "create": lambda action: {
+                    "token": "segredo-token",
+                    "value": object(),
+                }
+            },
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "completed")
+        self.assertEqual(result.results[0]["result"]["token"], "***")
+        self.assertNotIn(
+            "segredo-token", repr(result.audit_chain.records)
+        )
+        self.assertTrue(result.audit_verified)
+
+    def test_unknown_approval_and_self_approval(self) -> None:
+        calls: list[str] = []
+        result = run_supervised_transaction(
+            [self._action("a", risk=3)],
+            {"create": lambda action: calls.append(action["id"])},
+            approvals={"a": "ana", "ghost": "bob"},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "awaiting_approval")
+        self.assertEqual(result.pending_approval_ids, ("a",))
+        self.assertIn("unknown_approval:ghost", result.warnings)
+        self.assertEqual(calls, [])
+
+    def test_dry_run_red_takes_precedence_over_yellow(self) -> None:
+        result = run_supervised_transaction(
+            [
+                self._action("a", risk=3),
+                self._action("b", type="delete_account", risk=5),
+            ],
+            {"create": lambda action: {"ok": True}},
+            dry_run=True,
+            now=1000,
+        )
+        self.assertEqual(result.status, "blocked")
+        self.assertEqual(result.pending_approval_ids, ("a",))
+        self.assertEqual(result.blocked_ids, ("b",))
+        self.assertEqual(result.simulated_ids, ())
+
+    def test_handler_receives_copy_and_cannot_mutate_original(self) -> None:
+        action = self._action()
+
+        def handler(received: dict[str, Any]) -> dict[str, Any]:
+            received["payload"]["items"].append(2)
+            received["target"] = "changed.txt"
+            return {"ok": True}
+
+        result = run_supervised_transaction(
+            [action], {"create": handler}, dry_run=False, now=1000
+        )
+        self.assertEqual(result.status, "completed")
+        self.assertEqual(action["payload"]["items"], [1])
+        self.assertEqual(action["target"], "a.txt")
+
+    def test_undo_handler_receives_original_result(self) -> None:
+        captured: list[dict[str, Any]] = []
+
+        def handler(action: dict[str, Any]) -> dict[str, Any]:
+            if action["id"] == "b":
+                raise RuntimeError("boom")
+            return {"file_id": 42}
+
+        result = run_supervised_transaction(
+            [self._action("a"), self._action("b")],
+            {"create": handler},
+            {"delete": lambda action: captured.append(action)},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "failed_rolled_back")
+        self.assertEqual(captured[0]["id"], "a")
+        self.assertEqual(captured[0]["_result"], {"file_id": 42})
+
+    def test_audit_event_sequence(self) -> None:
+        result = run_supervised_transaction(
+            [self._action()],
+            {"create": lambda action: {"ok": True}},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(
+            [record.event_type for record in result.audit_chain.records],
+            [
+                "execution_gate",
+                "execution_started",
+                "execution_completed",
+                "transaction_finished",
+            ],
+        )
+        self.assertNotEqual(result.audit_chain.head_hash, "0" * 64)
+        self.assertTrue(result.audit_verified)
+
+    def test_malformed_action_fails_closed_without_execution(self) -> None:
+        calls: list[str] = []
+        result = run_supervised_transaction(
+            [self._action("a", risk="alto"), self._action("b")],
+            {"create": lambda action: calls.append(action["id"])},
+            dry_run=False,
+            now=1000,
+        )
+        self.assertEqual(result.status, "blocked")
+        self.assertEqual(result.blocked_ids, ("a",))
+        self.assertIn("invalid_action", result.decisions[0].blockers)
+        self.assertEqual(calls, [])
+        self.assertTrue(result.audit_verified)
+        with self.assertRaises(TypeError):
+            run_supervised_transaction(
+                [self._action()], handlers=[], dry_run=False, now=1000
+            )
+
+
+class TestPlanSupervisedBatch(unittest.TestCase):
+    @staticmethod
+    def _action(action_id: str = "a", **overrides: Any) -> dict[str, Any]:
+        action: dict[str, Any] = {"id": action_id, "type": "create", "target": f"{action_id}.txt", "requested_by": "ana", "environment": "development", "risk": 1, "confidence": 0.95, "amount": 10, "blast_radius": 1, "reversible": True, "undo": {"type": "delete"}, "payload": {}, "duration_seconds": 1}
+        action.update(overrides); return action
+
+    def test_linear_chain_waves_critical_path_and_rollback(self) -> None:
+        plan = plan_supervised_batch([self._action("a", duration_seconds=2), self._action("b", depends_on=["a"], duration_seconds=3), self._action("c", depends_on="b", duration_seconds=4)], now=1000)
+        self.assertEqual(plan.status, "ready"); self.assertTrue(plan.is_executable)
+        self.assertEqual([w.action_ids for w in plan.waves], [("a",), ("b",), ("c",)])
+        self.assertEqual(plan.ready_ids, ("a",)); self.assertEqual(plan.critical_path, ("a", "b", "c"))
+        self.assertEqual(plan.critical_path_seconds, 9); self.assertEqual(plan.total_estimated_seconds, 9)
+        self.assertEqual(plan.rollback_order, ("c", "b", "a")); self.assertTrue(plan.audit_verified)
+
+    def test_parallel_waves_respect_max_parallel(self) -> None:
+        plan = plan_supervised_batch([self._action("a", duration_seconds=5), self._action("b"), self._action("c")], now=1000, max_parallel=2)
+        self.assertEqual([w.action_ids for w in plan.waves], [("a", "b"), ("c",)])
+        self.assertEqual(plan.ready_ids, ("a", "b")); self.assertEqual(plan.total_estimated_seconds, 6)
+
+    def test_diamond_dependency_and_longest_critical_path(self) -> None:
+        plan = plan_supervised_batch([self._action("a", duration_seconds=2), self._action("b", depends_on=["a"], duration_seconds=5), self._action("c", depends_on=["a"]), self._action("d", depends_on=["b", "c"], duration_seconds=3)], now=1000)
+        self.assertEqual([w.action_ids for w in plan.waves], [("a",), ("b", "c"), ("d",)])
+        self.assertEqual(plan.critical_path, ("a", "b", "d")); self.assertEqual(plan.critical_path_seconds, 10)
+
+    def test_resource_conflict_splits_wave(self) -> None:
+        plan = plan_supervised_batch([self._action("a", resource="db"), self._action("b", resources=["DB"]), self._action("c", resource="api")], now=1000, max_parallel=3)
+        self.assertEqual([w.action_ids for w in plan.waves], [("a", "c"), ("b",)])
+        self.assertEqual(plan.waves[0].resources, ("api", "db"))
+
+    def test_priority_orders_available_actions(self) -> None:
+        plan = plan_supervised_batch([self._action("low", impact=1, urgency=1, effort=5), self._action("high", impact=5, urgency=5, effort=1)], now=1000, max_parallel=1)
+        self.assertEqual([w.action_ids for w in plan.waves], [("high",), ("low",)]); self.assertEqual(plan.ready_ids, ("high",))
+
+    def test_yellow_pending_propagates_to_dependent(self) -> None:
+        plan = plan_supervised_batch([self._action("a", risk=3), self._action("b", depends_on=["a"]), self._action("c")], now=1000)
+        self.assertEqual(plan.status, "awaiting_approval"); self.assertEqual(plan.pending_approval_ids, ("a", "b"))
+        self.assertEqual(plan.ready_ids, ("c",)); self.assertIn("dependency_pending:b", plan.warnings)
+
+    def test_yellow_approved_via_approvals_is_ready(self) -> None:
+        plan = plan_supervised_batch([self._action("a", risk=3), self._action("b", depends_on=["a"])], approvals={"a": "bob"}, now=1000)
+        self.assertEqual(plan.status, "ready"); self.assertEqual(plan.pending_approval_ids, ()); self.assertEqual(plan.ready_ids, ("a",))
+
+    def test_red_blocks_dependents_but_not_independent(self) -> None:
+        plan = plan_supervised_batch([self._action("a", type="delete_account", risk=5), self._action("b", depends_on=["a"]), self._action("c")], now=1000)
+        self.assertEqual(plan.status, "blocked"); self.assertEqual(plan.blocked_ids, ("a", "b"))
+        self.assertEqual([w.action_ids for w in plan.waves], [("c",)]); self.assertEqual(plan.red_count, 1)
+
+    def test_cycle_blocks_cycle_and_dependent(self) -> None:
+        plan = plan_supervised_batch([self._action("a", depends_on=["b"]), self._action("b", depends_on=["a"]), self._action("c", depends_on=["a"]), self._action("d")], now=1000)
+        self.assertEqual(plan.cycle_ids, ("a", "b")); self.assertEqual(plan.blocked_ids, ("a", "b", "c"))
+        self.assertEqual([w.action_ids for w in plan.waves], [("d",)])
+
+    def test_self_dependency_is_cycle(self) -> None:
+        plan = plan_supervised_batch([self._action("a", depends_on=["a"]), self._action("b")], now=1000)
+        self.assertEqual(plan.cycle_ids, ("a",)); self.assertEqual(plan.blocked_ids, ("a",)); self.assertEqual(plan.ready_ids, ("b",))
+
+    def test_unknown_dependency_blocks_dependent(self) -> None:
+        plan = plan_supervised_batch([self._action("a", depends_on=["ghost"]), self._action("b", depends_on=["a"]), self._action("c")], now=1000)
+        self.assertEqual(plan.unknown_dependencies, (("a", "ghost"),)); self.assertEqual(plan.blocked_ids, ("a", "b"))
+        self.assertIn("unknown_dependency:a->ghost", plan.warnings); self.assertEqual(plan.ready_ids, ("c",))
+
+    def test_duplicate_ids_block_only_duplicated_action(self) -> None:
+        plan = plan_supervised_batch([self._action("a"), self._action("a"), self._action("b")], now=1000)
+        self.assertEqual(plan.status, "blocked"); self.assertEqual(plan.blocked_ids, ("a",))
+        self.assertIn("duplicate_action_id:a", plan.warnings); self.assertEqual([w.action_ids for w in plan.waves], [("b",)])
+
+    def test_malformed_action_fails_closed(self) -> None:
+        plan = plan_supervised_batch([self._action("a", risk="alto"), self._action("b", depends_on=["a"]), self._action("c")], now=1000)
+        self.assertEqual(plan.blocked_ids, ("a", "b")); self.assertIn("invalid_action", plan.decisions[0].blockers); self.assertTrue(plan.audit_verified)
+
+    def test_invalid_planning_fields_fail_closed(self) -> None:
+        for overrides in ({"duration_seconds": -1}, {"impact": "alto"}, {"depends_on": {"x": 1}}, {"resources": [123]}, {"deadline": "ontem"}):
+            plan = plan_supervised_batch([self._action("a", **overrides)], now=1000)
+            self.assertEqual(plan.status, "blocked"); self.assertEqual(plan.blocked_ids, ("a",))
+
+    def test_empty_and_invalid_arguments(self) -> None:
+        plan = plan_supervised_batch([], now=1000)
+        self.assertEqual(plan.status, "empty"); self.assertEqual(plan.waves, ()); self.assertTrue(plan.audit_verified)
+        with self.assertRaises(ValueError): plan_supervised_batch([], max_parallel=0)
+        with self.assertRaises(TypeError): plan_supervised_batch("abc")
+        with self.assertRaises(TypeError): plan_supervised_batch([], approvals=[])
+
+    def test_audit_redacts_sensitive_payload(self) -> None:
+        plan = plan_supervised_batch([self._action(payload={"password": "segredo123", "email": "ana@example.com"})], now=1000)
+        self.assertNotIn("segredo123", repr(plan.audit_chain.records)); self.assertNotIn("ana@example.com", repr(plan.audit_chain.records))
+        self.assertEqual(plan.audit_chain.records[-1].event_type, "batch_planned")
+
+    def test_deadline_breaks_priority_tie(self) -> None:
+        plan = plan_supervised_batch([self._action("later", deadline=1000000), self._action("earlier", deadline=900000)], now=1000, max_parallel=1)
+        self.assertEqual([w.action_ids for w in plan.waves], [("earlier",), ("later",)])
+
+    def test_irreversible_goes_to_manual_review_not_rollback(self) -> None:
+        plan = plan_supervised_batch([self._action("a", reversible=False, undo=None), self._action("b")], approvals={"a": "bob"}, now=1000)
+        self.assertEqual(plan.status, "ready"); self.assertEqual(plan.rollback_order, ("b",)); self.assertEqual(plan.manual_review_ids, ("a",))
+
+    def test_deterministic_and_does_not_mutate_input(self) -> None:
+        actions = [self._action("a", payload={"items": [1]}), self._action("b", depends_on=["a"])]; original = copy.deepcopy(actions)
+        first = plan_supervised_batch(actions, now=1000); second = plan_supervised_batch(actions, now=1000)
+        self.assertEqual(actions, original); self.assertEqual(first.waves, second.waves)
+        self.assertEqual(first.audit_chain.head_hash, second.audit_chain.head_hash)
+
+    def test_unknown_approval_and_counts(self) -> None:
+        plan = plan_supervised_batch([self._action("a"), self._action("b", risk=3)], approvals={"ghost": "bob"}, now=1000)
+        self.assertIn("unknown_approval:ghost", plan.warnings)
+        self.assertEqual((plan.green_count, plan.yellow_count, plan.red_count), (1, 1, 0))
+
+class TestReconcileSupervisedState(unittest.TestCase):
+    @staticmethod
+    def _resource(resource_id: str = "a", fields: dict[str, Any] | None = None, **meta: Any) -> dict[str, Any]:
+        resource: dict[str, Any] = {"id": resource_id, "type": "file", "target": f"{resource_id}.txt", "fields": {"content": "oi"} if fields is None else fields}
+        resource.update(meta); return resource
+
+    def test_dry_run_create_simulates_without_handler(self) -> None:
+        calls: list[str] = []
+        result = reconcile_supervised_state([self._resource()], [], {"create": lambda a: calls.append(a["resource_id"])}, dry_run=True, now=1000)
+        self.assertEqual(result.status, "simulated"); self.assertEqual(result.simulated_ids, ("a",))
+        self.assertEqual(result.steps[0].level, "green"); self.assertEqual(calls, []); self.assertTrue(result.audit_verified)
+
+    def test_execute_create_updates_final_state(self) -> None:
+        result = reconcile_supervised_state([self._resource()], [], {"create": lambda a: {"fields": a["after"]}}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "completed"); self.assertEqual(result.created_ids, ("a",))
+        self.assertEqual(result.final_state[0]["fields"], {"content": "oi"})
+
+    def test_noop_when_state_matches(self) -> None:
+        calls: list[str] = []
+        result = reconcile_supervised_state([self._resource()], [self._resource()], {"default": lambda a: calls.append(a["resource_id"])}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "noop"); self.assertEqual(result.noop_ids, ("a",)); self.assertEqual(calls, [])
+
+    def test_update_yellow_without_approval_waits(self) -> None:
+        calls: list[str] = []
+        result = reconcile_supervised_state([self._resource(fields={"content": "novo"})], [self._resource(fields={"content": "velho"})], {"update": lambda a: calls.append(a["resource_id"])}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "awaiting_approval"); self.assertEqual(result.pending_approval_ids, ("a",))
+        self.assertEqual(result.steps[0].color_pt, "amarelo"); self.assertEqual(calls, [])
+
+    def test_update_approved_executes_and_reports_changed_fields(self) -> None:
+        result = reconcile_supervised_state([self._resource(fields={"content": "novo", "owner": "ana"})], [self._resource(fields={"content": "velho"})], {"update": lambda a: {"ok": True}}, approvals={"a": "bob"}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "completed"); self.assertEqual(result.updated_ids, ("a",))
+        self.assertEqual(result.steps[0].changed_fields, ("content", "owner"))
+
+    def test_extra_observed_is_retained_without_prune(self) -> None:
+        result = reconcile_supervised_state([], [self._resource()], dry_run=False, prune=False, now=1000)
+        self.assertEqual(result.status, "noop"); self.assertEqual([x["id"] for x in result.final_state], ["a"])
+
+    def test_prune_delete_needs_approval_then_executes(self) -> None:
+        waiting = reconcile_supervised_state([], [self._resource()], {"delete": lambda a: {"exists": False}}, dry_run=False, prune=True, now=1000)
+        done = reconcile_supervised_state([], [self._resource()], {"delete": lambda a: {"exists": False}}, approvals={"delete:a": "bob"}, dry_run=False, prune=True, now=1000)
+        self.assertEqual(waiting.status, "awaiting_approval"); self.assertEqual(done.status, "completed")
+        self.assertEqual(done.deleted_ids, ("a",)); self.assertEqual(done.final_state, ())
+
+    def test_delete_account_is_red_even_when_approved(self) -> None:
+        result = reconcile_supervised_state([], [self._resource(type="account")], {"delete": lambda a: {"exists": False}}, approvals={"a": "bob"}, dry_run=False, prune=True, now=1000)
+        self.assertEqual(result.status, "blocked"); self.assertIn("blocked_type", result.decisions[0].blockers)
+
+    def test_version_conflict_is_red(self) -> None:
+        result = reconcile_supervised_state([self._resource(fields={"content": "novo"}, expected_version=2)], [self._resource(fields={"content": "velho"}, version=3)], approvals={"a": "bob"}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "blocked"); self.assertIn("version_conflict", result.decisions[0].blockers)
+
+    def test_type_mismatch_is_red(self) -> None:
+        result = reconcile_supervised_state([self._resource(type="folder")], [self._resource(type="file")], approvals={"a": "bob"}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "blocked"); self.assertIn("type_mismatch", result.decisions[0].blockers)
+
+    def test_duplicate_ids_block_reconciliation(self) -> None:
+        desired = reconcile_supervised_state([self._resource(), self._resource()], [], dry_run=False, now=1000)
+        observed = reconcile_supervised_state([self._resource()], [self._resource(), self._resource()], dry_run=False, now=1000)
+        self.assertEqual(desired.status, "blocked"); self.assertIn("duplicate_desired_id:a", desired.warnings)
+        self.assertEqual(observed.status, "blocked"); self.assertIn("duplicate_resource_id", observed.decisions[0].blockers)
+
+    def test_malformed_resources_fail_closed(self) -> None:
+        result = reconcile_supervised_state([{"type": "file", "fields": {}}, self._resource("b", fields=[])], [], dry_run=False, now=1000)
+        self.assertEqual(result.status, "blocked"); self.assertEqual(result.red_count, 2)
+        self.assertTrue(all(s.operation == "invalid" for s in result.steps))
+
+    def test_handler_failure_rolls_back_in_reverse_order(self) -> None:
+        undo_calls: list[str] = []
+        def handler(a: dict[str, Any]) -> dict[str, Any]:
+            if a["resource_id"] == "c": raise RuntimeError("boom")
+            return {"ok": True}
+        result = reconcile_supervised_state([self._resource("a"), self._resource("b"), self._resource("c")], [], {"create": handler}, {"delete_file": lambda a: undo_calls.append(a["resource_id"])}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "failed_rolled_back"); self.assertEqual(undo_calls, ["b", "a"]); self.assertEqual(result.final_state, ())
+
+    def test_verification_mismatch_undoes_current_and_previous(self) -> None:
+        undo_calls: list[str] = []
+        def handler(a: dict[str, Any]) -> dict[str, Any]:
+            return {"fields": a["after"]} if a["resource_id"] == "a" else {"fields": {"content": "errado"}}
+        result = reconcile_supervised_state([self._resource("a"), self._resource("b")], [], {"create": handler}, {"delete_file": lambda a: undo_calls.append(a["resource_id"])}, dry_run=False, now=1000)
+        self.assertEqual(result.error, "verification_mismatch"); self.assertEqual(undo_calls, ["b", "a"]); self.assertEqual(result.final_state, ())
+
+    def test_undo_failure_continues_with_other_undos(self) -> None:
+        undo_calls: list[str] = []
+        def handler(a: dict[str, Any]) -> dict[str, Any]:
+            if a["resource_id"] == "c": raise RuntimeError("boom")
+            return {"ok": True}
+        def undo(a: dict[str, Any]) -> None:
+            undo_calls.append(a["resource_id"])
+            if a["resource_id"] == "b": raise RuntimeError("undo boom")
+        result = reconcile_supervised_state([self._resource("a"), self._resource("b"), self._resource("c")], [], {"create": handler}, {"delete_file": undo}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "failed_rollback_incomplete"); self.assertEqual(undo_calls, ["b", "a"])
+        self.assertEqual([x["id"] for x in result.final_state], ["b"])
+
+    def test_irreversible_step_needs_manual_review_on_rollback(self) -> None:
+        undo_calls: list[str] = []
+        def handler(a: dict[str, Any]) -> dict[str, Any]:
+            if a["resource_id"] == "c": raise RuntimeError("boom")
+            return {"ok": True}
+        result = reconcile_supervised_state([self._resource("a", reversible=False, risk=1), self._resource("b"), self._resource("c")], [], {"create": handler}, {"delete_file": lambda a: undo_calls.append(a["resource_id"])}, approvals={"a": "bob"}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "failed_rollback_incomplete"); self.assertEqual(undo_calls, ["b"]); self.assertEqual(result.manual_review_ids, ("a",))
+
+    def test_sensitive_fields_are_redacted_in_step_and_audit(self) -> None:
+        result = reconcile_supervised_state([self._resource(fields={"password": "segredo123", "email": "ana@example.com"})], [], dry_run=True, now=1000)
+        self.assertEqual(result.steps[0].after["password"], "***"); self.assertEqual(result.steps[0].after["email"], "***@***")
+        self.assertNotIn("segredo123", repr(result.audit_chain.records))
+
+    def test_missing_handler_rolls_back_previous_create(self) -> None:
+        undo_calls: list[str] = []
+        result = reconcile_supervised_state([self._resource("a"), self._resource("b", fields={"content": "novo"})], [self._resource("b", fields={"content": "velho"})], {"create": lambda a: {"ok": True}}, {"delete_file": lambda a: undo_calls.append(a["resource_id"])}, approvals={"b": "bob"}, dry_run=False, now=1000)
+        self.assertEqual(result.status, "failed_rolled_back"); self.assertEqual(result.error, "missing_handler")
+        self.assertEqual(undo_calls, ["a"]); self.assertEqual(result.final_state[0]["fields"], {"content": "velho"})
+
+    def test_empty_states_and_prune_empty_desired(self) -> None:
+        empty = reconcile_supervised_state([], [], dry_run=False, now=1000)
+        prune = reconcile_supervised_state([], [self._resource()], dry_run=False, prune=True, now=1000)
+        self.assertEqual(empty.status, "noop"); self.assertEqual(len(empty.audit_chain), 1)
+        self.assertEqual(prune.status, "awaiting_approval")
+
+    def test_deterministic_no_mutation_and_bad_approvals(self) -> None:
+        desired = [self._resource(fields={"items": [1]})]; original = copy.deepcopy(desired)
+        def handler(a: dict[str, Any]) -> dict[str, Any]:
+            a["after"]["items"].append(2); return {"ok": True}
+        first = reconcile_supervised_state(desired, [], {"create": handler}, dry_run=False, now=1000)
+        second = reconcile_supervised_state(desired, [], {"create": lambda a: {"ok": True}}, dry_run=False, now=1000)
+        waiting = reconcile_supervised_state([self._resource(fields={"content": "novo"}, requested_by="ana")], [self._resource(fields={"content": "velho"})], approvals={"a": "ana", "ghost": "bob"}, dry_run=False, now=1000)
+        self.assertEqual(desired, original); self.assertEqual(first.audit_chain.head_hash, second.audit_chain.head_hash)
+        self.assertEqual(waiting.status, "awaiting_approval"); self.assertIn("unknown_approval:ghost", waiting.warnings)
+        self.assertIn("self_approval_invalid", waiting.decisions[0].reasons)
+
+
+class TestGrantSupervisedAccess(unittest.TestCase):
+ def _q(self,rid="q1",**kw):
+  q={"id":rid,"subject":"bia","resource":"reports","scopes":["read"],"requested_by":"ana","confidence":0.95,"ttl_seconds":3600,"justification":"auditoria mensal aprovada"}; q.update(kw); return q
+ def test_01_green_read_dry_run(self):
+  calls=[]; r=grant_supervised_access([self._q()],handlers={"grant":lambda a:calls.append(a)},now=1000); self.assertEqual(r.status,"simulated"); self.assertEqual(r.simulated_ids,("q1",)); self.assertEqual(calls,[]); self.assertTrue(r.steps[0].level=="green")
+ def test_02_execute_and_final_grant(self):
+  calls=[]; r=grant_supervised_access([self._q()],handlers={"grant_access":lambda a:calls.append(a) or {"ok":True,"scopes":a["scopes"]}},dry_run=False,now=1000); self.assertEqual(r.status,"completed"); self.assertEqual(r.granted_ids,("q1",)); self.assertEqual(r.final_grants[-1]["subject"],"bia"); self.assertEqual(calls[0]["expires_at"],4600)
+ def test_03_already_granted_noop(self):
+  existing=[{"id":"g0","subject":"bia","resource":"reports","scopes":["read","export"],"expires_at":9999}]; r=grant_supervised_access([self._q()],existing,now=1000); self.assertEqual(r.status,"noop"); self.assertEqual(r.noop_ids,("q1",)); self.assertEqual(r.steps[0].already_granted,("read",))
+ def test_04_partial_grant_only_missing_scope(self):
+  existing=[{"subject":"bia","resource":"reports","scopes":["read"]}]; r=grant_supervised_access([self._q(scopes=["read","comment"])],existing,now=1000); self.assertEqual(r.steps[0].scopes,("comment",)); self.assertEqual(r.steps[0].already_granted,("read",))
+ def test_05_denied_scope_red(self):
+  r=grant_supervised_access([self._q(scopes=["admin"],mfa_verified=True)],now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("denied_scope",r.decisions[0].blockers)
+ def test_06_existing_deny_wins(self):
+  existing=[{"subject":"bia","resource":"reports","scopes":["read"],"effect":"deny"}]; r=grant_supervised_access([self._q()],existing,now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("denied_by_existing_policy",r.decisions[0].blockers)
+ def test_07_sensitive_write_yellow_with_mfa(self):
+  r=grant_supervised_access([self._q(scopes=["billing:write"],mfa_verified=True)],now=1000); self.assertEqual(r.status,"awaiting_approval"); self.assertTrue(r.decisions[0].is_yellow)
+ def test_08_sensitive_without_mfa_red(self):
+  r=grant_supervised_access([self._q(scopes=["secrets:read"])],approvals={"q1":"carla"},now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("mfa_required",r.decisions[0].blockers)
+ def test_09_approval_by_subject_red(self):
+  r=grant_supervised_access([self._q(scopes=["write"],mfa_verified=True)],approvals={"q1":"bia"},now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("approver_is_subject",r.decisions[0].blockers)
+ def test_10_self_request_needs_other_approver(self):
+  r=grant_supervised_access([self._q(requested_by="bia")],now=1000); self.assertEqual(r.status,"awaiting_approval"); self.assertIn("self_request",r.decisions[0].reasons)
+  r2=grant_supervised_access([self._q(requested_by="bia")],approvals={"bia:reports":"carla"},dry_run=False,handlers={"grant":lambda a:{"ok":True}},now=1000); self.assertEqual(r2.status,"completed")
+ def test_11_expired_and_huge_ttl_red(self):
+  r=grant_supervised_access([self._q(expires_at=999,ttl_seconds=None)],now=1000); self.assertIn("expired_request",r.decisions[0].blockers)
+  r2=grant_supervised_access([self._q(ttl_seconds=86400*31)],now=1000); self.assertIn("ttl_above_hard_limit",r2.decisions[0].blockers)
+ def test_12_long_ttl_and_missing_expiry_yellow(self):
+  r=grant_supervised_access([self._q(ttl_seconds=90000)],now=1000); self.assertEqual(r.status,"awaiting_approval"); self.assertIn("ttl_above_policy",r.decisions[0].reasons)
+  r2=grant_supervised_access([self._q(scopes=["write"],mfa_verified=True,ttl_seconds=None)],now=1000); self.assertIn("missing_expiry",r2.decisions[0].reasons)
+ def test_13_duplicate_id_and_signature_block(self):
+  r=grant_supervised_access([self._q("q1"),self._q("q1")],now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("duplicate_request_id",r.decisions[1].blockers)
+  r2=grant_supervised_access([self._q("q1"),self._q("q2")],now=1000); self.assertIn("duplicate_request",r2.decisions[1].blockers)
+ def test_14_malformed_ugly_request_fails_closed(self):
+  calls=[]; r=grant_supervised_access([self._q("ok"),{"id":"bad","subject":123,"resource":None,"scopes":[123],"requested_by":"ana"}],handlers={"grant":lambda a:calls.append(a)},dry_run=False,now=1000); self.assertEqual(r.status,"blocked"); self.assertEqual(calls,[]); self.assertIn("invalid_scopes",r.decisions[1].blockers)
+ def test_15_invalid_existing_grant_state_blocks(self):
+  r=grant_supervised_access([self._q()],[{"subject":"bia"}],now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("invalid_existing_grant_state",r.decisions[0].blockers)
+ def test_16_failure_revokes_previous_grants_reverse(self):
+  revoked=[]
+  def handler(a):
+   if a["request_id"]=="q2": raise RuntimeError("iam fora do ar")
+   return {"ok":True,"scopes":a["scopes"]}
+  r=grant_supervised_access([self._q("q1"),self._q("q2",subject="carla")],handlers={"grant":handler},undo_handlers={"revoke":lambda a:revoked.append(a["request_id"])},dry_run=False,now=1000); self.assertEqual(r.status,"failed_rolled_back"); self.assertEqual(revoked,["q1"]); self.assertEqual(r.final_grants,())
+ def test_17_verification_mismatch_revokes(self):
+  revoked=[]; r=grant_supervised_access([self._q()],handlers={"grant":lambda a:{"ok":True,"scopes":[]}},undo_handlers={"revoke_access":lambda a:revoked.append(a["grant_id"])},dry_run=False,now=1000); self.assertEqual(r.error,"verification_mismatch"); self.assertEqual(len(revoked),1); self.assertEqual(r.final_grants,())
+ def test_18_missing_or_failing_undo_manual(self):
+  def handler(a):
+   if a["request_id"]=="q2": raise RuntimeError("boom")
+   return {"ok":True}
+  r=grant_supervised_access([self._q("q1"),self._q("q2",subject="carla")],handlers={"grant":handler},undo_handlers={},dry_run=False,now=1000); self.assertEqual(r.status,"failed_rollback_incomplete"); self.assertEqual(r.manual_review_ids,("q1",)); self.assertEqual(len(r.final_grants),1)
+ def test_19_external_sensitive_and_break_glass(self):
+  r=grant_supervised_access([self._q(subject="bia@outside.example",organization_domain="example.com",scopes=["data:export"],mfa_verified=True)],now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("sensitive_external_without_approval",r.decisions[0].blockers)
+  r2=grant_supervised_access([self._q(break_glass=True,justification="",mfa_verified=True)],now=1000); self.assertIn("missing_justification",r2.decisions[0].blockers)
+ def test_20_audit_redaction_determinism_and_invalid_args(self):
+  q=self._q(subject="bia@example.com",justification="token=segredo para auditoria"); a=grant_supervised_access([q],now=1000); b=grant_supervised_access([q],now=1000); self.assertEqual(a.steps[0].grant_id,b.steps[0].grant_id); self.assertTrue(a.audit_verified); self.assertNotIn("bia@example.com",str(a.audit_chain.records[0].payload))
+  with self.assertRaises(ValueError): grant_supervised_access([],max_ttl_seconds=0)
+  with self.assertRaises(TypeError): grant_supervised_access([],handlers=[])
+class TestResolveSupervisedConflicts(unittest.TestCase):
+ def _r(self,rid,fields,**kw):
+  r={"id":rid,"type":"document","target":rid,"fields":fields,"requested_by":"ana","confidence":0.95}; r.update(kw); return r
+ def test_01_local_only_update_dry(self):
+  r=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":2})],[self._r("a",{"v":1})],now=1000); self.assertEqual(r.status,"awaiting_approval"); self.assertEqual(r.steps[0].operation,"update"); self.assertEqual(r.steps[0].changed_fields,("v",))
+ def test_02_remote_only_noop(self):
+  r=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":1})],[self._r("a",{"v":2})],now=1000); self.assertEqual(r.status,"noop"); self.assertEqual(r.final_state[0]["fields"],{"v":2})
+ def test_03_both_same_change_noop(self):
+  r=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":2})],[self._r("a",{"v":2})],now=1000); self.assertEqual(r.status,"noop"); self.assertEqual(r.conflict_ids,())
+ def test_04_disjoint_fields_auto_merge(self):
+  r=resolve_supervised_conflicts([self._r("a",{"x":1,"y":1})],[self._r("a",{"x":2,"y":1})],[self._r("a",{"x":1,"y":3})],approvals={"a":"bia"},dry_run=False,handlers={"update":lambda a:{"fields":a["after"]}},now=1000); self.assertEqual(r.status,"completed"); self.assertEqual(r.final_state[0]["fields"],{"x":2,"y":3}); self.assertIn("auto_merge",r.decisions[0].reasons)
+ def test_05_same_field_conflict_waits_human(self):
+  calls=[]; r=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":2})],[self._r("a",{"v":3})],handlers={"default":lambda a:calls.append(a)},dry_run=False,now=1000); self.assertEqual(r.status,"awaiting_approval"); self.assertEqual(r.conflict_ids,("a",)); self.assertEqual(calls,[])
+ def test_06_resolution_local_with_approval_executes(self):
+  r=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":2})],[self._r("a",{"v":3})],resolutions={"a":{"v":"local"}},approvals={"a":"bia"},handlers={"update":lambda a:{"fields":a["after"]}},dry_run=False,now=1000); self.assertEqual(r.status,"completed"); self.assertEqual(r.final_state[0]["fields"],{"v":2})
+ def test_07_resolution_explicit_value_and_delete_field(self):
+  r=resolve_supervised_conflicts([self._r("a",{"v":1,"old":1})],[self._r("a",{"v":2})],[self._r("a",{"v":3,"old":2})],resolutions={"a":{"v":{"value":9},"old":"delete"}},approvals={"a":"bia"},now=1000); self.assertEqual(r.status,"simulated"); self.assertEqual(r.steps[0].after,{"v":9})
+ def test_08_create_local_and_accept_remote_create(self):
+  r=resolve_supervised_conflicts([],[self._r("a",{"v":1})],[self._r("b",{"v":2})],now=1000); self.assertEqual(r.status,"simulated"); self.assertEqual(r.simulated_ids,("a",)); self.assertEqual(r.noop_ids,("b",))
+ def test_09_create_create_disjoint_merges(self):
+  r=resolve_supervised_conflicts([],[self._r("a",{"x":1})],[self._r("a",{"y":2})],approvals={"a":"bia"},now=1000); self.assertEqual(r.steps[0].after,{"x":1,"y":2}); self.assertEqual(r.status,"simulated")
+ def test_10_create_create_same_field_conflicts(self):
+  r=resolve_supervised_conflicts([],[self._r("a",{"v":1})],[self._r("a",{"v":2})],now=1000); self.assertEqual(r.status,"awaiting_approval"); self.assertEqual(r.steps[0].conflict_fields,("v",))
+ def test_11_delete_vs_modify_red_until_resolved(self):
+  r=resolve_supervised_conflicts([self._r("a",{"v":1})],[],[self._r("a",{"v":2})],now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("delete_vs_modify_conflict",r.decisions[0].blockers)
+  r2=resolve_supervised_conflicts([self._r("a",{"v":1})],[],[self._r("a",{"v":2})],resolutions={"a":"keep"},approvals={"a":"bia"},now=1000); self.assertEqual(r2.status,"noop")
+ def test_12_modify_vs_delete_resolution_recreates(self):
+  r=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":2})],[],resolutions={"a":"recreate"},approvals={"a":"bia"},handlers={"create":lambda a:{"fields":a["after"]}},dry_run=False,now=1000); self.assertEqual(r.status,"completed"); self.assertEqual(r.final_state[0]["fields"],{"v":2})
+ def test_13_clean_delete_needs_approval(self):
+  r=resolve_supervised_conflicts([self._r("a",{"v":1})],[],[self._r("a",{"v":1})],now=1000); self.assertEqual(r.status,"awaiting_approval"); self.assertEqual(r.steps[0].operation,"delete")
+ def test_14_protected_conflict_red(self):
+  r=resolve_supervised_conflicts([self._r("a",{"owner":"ana"})],[self._r("a",{"owner":"bia"})],[self._r("a",{"owner":"carla"})],now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("protected_field_conflict",r.decisions[0].blockers)
+ def test_15_protected_change_yellow(self):
+  r=resolve_supervised_conflicts([self._r("a",{"owner":"ana"})],[self._r("a",{"owner":"bia"})],[self._r("a",{"owner":"ana"})],now=1000); self.assertEqual(r.status,"awaiting_approval"); self.assertIn("protected_field_change",r.decisions[0].reasons)
+ def test_16_duplicate_type_and_version_block(self):
+  r=resolve_supervised_conflicts([],[self._r("a",{"v":1}),self._r("a",{"v":1})],[],now=1000); self.assertEqual(r.status,"blocked"); self.assertIn("duplicate_record_id",r.decisions[0].blockers)
+  r2=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":2},type="file")],[self._r("a",{"v":1})],now=1000); self.assertIn("type_mismatch",r2.decisions[0].blockers)
+  r3=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":2},expected_version=1)],[self._r("a",{"v":1},version=2)],now=1000); self.assertIn("version_conflict",r3.decisions[0].blockers)
+ def test_17_failure_restores_remote_snapshot(self):
+  undone=[]
+  def handler(a):
+   if a["record_id"]=="b": raise RuntimeError("boom")
+   return {"fields":a["after"]}
+  base=[self._r("a",{"v":1}),self._r("b",{"v":1})]; local=[self._r("a",{"v":2}),self._r("b",{"v":2})]; remote=[self._r("a",{"v":1}),self._r("b",{"v":1})]
+  r=resolve_supervised_conflicts(base,local,remote,handlers={"update":handler},undo_handlers={"default":lambda a:undone.append(a["record_id"])},approvals={"a":"bia","b":"bia"},dry_run=False,now=1000); self.assertEqual(r.status,"failed_rolled_back"); self.assertEqual(undone,["a"]); self.assertEqual(r.final_state[0]["fields"],{"v":1})
+ def test_18_verification_mismatch_and_missing_undo(self):
+  r=resolve_supervised_conflicts([],[self._r("a",{"v":1})],[],handlers={"create":lambda a:{"fields":{"v":9}}},undo_handlers={"default":lambda a:None},dry_run=False,now=1000); self.assertEqual(r.error,"verification_mismatch"); self.assertEqual(r.final_state,())
+  def handler(a):
+   if a["record_id"]=="b": raise RuntimeError("boom")
+   return {"fields":a["after"]}
+  r2=resolve_supervised_conflicts([],[self._r("a",{"v":1}),self._r("b",{"v":1})],[],handlers={"create":handler},undo_handlers={},dry_run=False,now=1000); self.assertEqual(r2.status,"failed_rollback_incomplete"); self.assertEqual(r2.manual_review_ids,("a",))
+ def test_19_malformed_and_invalid_resolution_fail_closed(self):
+  calls=[]; r=resolve_supervised_conflicts([],[self._r("a",{"v":1}),{"type":"document"}],[],handlers={"default":lambda a:calls.append(a)},dry_run=False,now=1000); self.assertEqual(r.status,"blocked"); self.assertEqual(calls,[])
+  r2=resolve_supervised_conflicts([self._r("a",{"v":1})],[self._r("a",{"v":2})],[self._r("a",{"v":3})],resolutions={"a":"talvez"},now=1000); self.assertIn("invalid_resolution",r2.decisions[0].blockers)
+ def test_20_sensitive_redaction_audit_and_invalid_args(self):
+  r=resolve_supervised_conflicts([self._r("a",{"token":"base"})],[self._r("a",{"token":"valor-local-secreto"})],[self._r("a",{"token":"base"})],now=1000); self.assertEqual(r.steps[0].after["token"],"***"); self.assertNotIn("valor-local-secreto",str(r.audit_chain.records[0].payload)); self.assertTrue(r.audit_verified)
+  with self.assertRaises(TypeError): resolve_supervised_conflicts([],[],[],resolutions=[])
+
+# --- Meta AI round 6 tests (adapted) ---
+def _ok6(action): return {"ok": True, "id": action.get("id")}
+_ok=_ok6
+def _check(result, expected):
+    for key, value in expected.items():
+        actual = getattr(result, key)
+        if isinstance(value, tuple) and key.endswith("_ids"):
+            actual = tuple(actual)
+        assert actual == value, f"{key}: {actual!r} != {value!r}"
+    assert result.audit_chain.verify()
+def _nm(**kw):
+ ms={"id":"m1","recipient":"ana@example.com","channel":"email","subject":"Oi","body":"Olá {name}","variables":{"name":"Ana"},"requested_by":"bob","transactional":True};ms.update(kw);return ms
+def _consent(status="opted_in",recipient="ana@example.com",channel="email"):
+ return{"recipient":recipient,"channel":channel,"status":status,"updated_at":900}
+def _run_notify(case):
+ messages,cs,sent,kwargs,expected=case
+ result=dispatch_supervised_notifications(messages,cs,sent,{"default":lambda a:{"ok":True,"recipient":a["recipient"],"channel":a["channel"]}},{"default":_ok},now=1000,**{"quiet_hours":None,**kwargs});_check(result,expected)
+_NOTIFY_CASES=[
+([_nm()],[_consent()],[],{"approvals":{"m1":"carol"}},{"status":"simulated","simulated_ids":("m1",)}),
+([_nm()],[_consent()],[],{"approvals":{"m1":"carol"},"dry_run":False},{"status":"completed","sent_ids":("m1",)}),
+([_nm(marketing=True,transactional=False)],[_consent()],[],{},{"status":"awaiting_approval"}),
+([_nm(marketing=True,transactional=False)],[],[],{},{"status":"suppressed","suppressed_ids":("m1",)}),
+([_nm(transactional=False)],[_consent("opted_out")],[],{},{"status":"suppressed"}),
+([_nm(body="Olá {name} {code}")],[_consent()],[],{},{"status":"blocked"}),
+([_nm(body="token=abc123")],[_consent()],[],{},{"status":"blocked"}),
+([_nm(),_nm(id="m2")],[_consent()],[],{},{"status":"blocked"}),
+([_nm(scheduled_at=2000)],[_consent()],[],{"approvals":{"m1":"carol"},"dry_run":False},{"status":"completed","scheduled_ids":("m1",)}),
+([_nm(expires_at=900)],[_consent()],[],{},{"status":"suppressed"}),
+([_nm()],[_consent()],[{"recipient":"ana@example.com","channel":"email","sent_at":900}],{"rate_limits":{"email":1}},{"status":"awaiting_approval"}),
+([_nm()],[_consent()],[],{"quiet_hours":(0,23)},{"status":"awaiting_approval"}),
+([_nm(channel="sms",recipient="+5500000000000")],[_consent(channel="sms",recipient="+5500000000000")],[],{},{"status":"awaiting_approval"}),
+([_nm(channel="pigeon")],[],[],{},{"status":"blocked"}),
+([_nm(marketing=True)],[_consent()],[],{},{"status":"blocked"}),
+([_nm()],[_consent(),_consent("opted_out")],[],{},{"status":"blocked"}),
+([_nm(estimated_cost=2000)],[_consent()],[],{},{"status":"awaiting_approval"}),
+([_nm(estimated_cost=20,max_cost=10)],[_consent()],[],{},{"status":"blocked"}),
+([_nm(sensitive_data=True)],[_consent()],[],{},{"status":"blocked"}),
+([],[],[],{},{"status":"empty"})]
+def _pool(**kw):
+ pool={"id":"cpu","resource":"cpu","capacity":100,"unit":"vcpu","cost_per_unit":1,"environment":"staging"};pool.update(kw);return pool
+def _cr(**kw):
+ rq={"id":"c1","pool_id":"cpu","quantity":10,"starts_at":1000,"ends_at":4600,"requested_by":"ana","purpose":"carga planejada"};rq.update(kw);return rq
+def _run_capacity(case):
+ requests,pools,exi,kwargs,expected=case
+ result=reserve_supervised_capacity(requests,pools,exi,{"default":lambda a:{"ok":True,"pool_id":a["pool_id"],"quantity":a["quantity"]}},{"default":_ok},now=1000,**kwargs);_check(result,expected)
+_CAPACITY_CASES=[
+([_cr()],[_pool()],[],{},{"status":"simulated","simulated_ids":("c1",)}),
+([_cr()],[_pool()],[],{"dry_run":False},{"status":"completed","reserved_ids":("c1",)}),
+([_cr(quantity=101)],[_pool()],[],{},{"status":"blocked"}),
+([_cr(quantity=105)],[_pool(max_overcommit_ratio=0.1)],[],{},{"status":"awaiting_approval"}),
+([_cr(quantity=60)],[_pool()],[],{},{"status":"awaiting_approval"}),
+([_cr(quantity=95)],[_pool()],[],{},{"status":"awaiting_approval"}),
+([_cr(pool_id="gpu")],[_pool()],[],{},{"status":"blocked"}),
+([_cr(quantity=0)],[_pool()],[],{},{"status":"blocked"}),
+([_cr(ends_at=900)],[_pool()],[],{},{"status":"blocked"}),
+([_cr(ends_at=1000+700000)],[_pool()],[],{},{"status":"awaiting_approval"}),
+([_cr(exclusive=True)],[_pool()],[{"pool_id":"cpu","quantity":1,"starts_at":1000,"ends_at":2000}],{},{"status":"blocked"}),
+([_cr()],[_pool()],[{"pool_id":"cpu","quantity":1,"starts_at":1000,"ends_at":2000,"exclusive":True}],{},{"status":"blocked"}),
+([_cr(quantity=50,estimated_cost=2000)],[_pool()],[],{},{"status":"awaiting_approval"}),
+([_cr(estimated_cost=20,max_cost=10)],[_pool()],[],{},{"status":"blocked"}),
+([_cr()],[_pool(protected=True)],[],{},{"status":"awaiting_approval"}),
+([_cr(purpose="")],[_pool(protected=True)],[],{},{"status":"blocked"}),
+([_cr(idempotency_key="k")],[_pool()],[{"pool_id":"cpu","quantity":10,"starts_at":1000,"ends_at":4600,"idempotency_key":"k"}],{},{"status":"noop","noop_ids":("c1",)}),
+([_cr(idempotency_key="k",quantity=11)],[_pool()],[{"pool_id":"cpu","quantity":10,"starts_at":1000,"ends_at":4600,"idempotency_key":"k"}],{},{"status":"blocked"}),
+([_cr(),_cr()],[_pool()],[],{},{"status":"blocked"}),
+([],[_pool()],[],{},{"status":"empty"})]
+class TestDispatchSupervisedNotifications(unittest.TestCase):
+    pass
+class TestReserveSupervisedCapacity(unittest.TestCase):
+    pass
+for _i, _case in enumerate(_NOTIFY_CASES, 1):
+    setattr(TestDispatchSupervisedNotifications, f"test_notify_{_i:02d}",
+            (lambda case: lambda self: _run_notify(case))(_case))
+for _i, _case in enumerate(_CAPACITY_CASES, 1):
+    setattr(TestReserveSupervisedCapacity, f"test_capacity_{_i:02d}",
+            (lambda case: lambda self: _run_capacity(case))(_case))
+
+# --- Meta AI round 7 tests (adapted) ---
+import automation_toolkit as _tk7
+def _pay(**kw):
+ pay={"id":"p1","payer":"acc1","payee":"loja","amount":100,"currency":"BRL","method":"transfer","requested_by":"ana"};pay.update(kw);return pay
+def _run_payment(case):
+ payments,accounts,kwargs,expected=case
+ result=authorize_supervised_payments(payments,accounts,{"default":lambda a:{"ok":True,"amount":a["amount"],"currency":a["currency"]}},{"default":_ok},now=1000,**kwargs);_check(result,expected);assert result.audit_verified
+_acc=[{"id":"acc1","balance":1000,"currency":"BRL","daily_limit":500}]
+_PAYMENT_CASES=[
+ ([_pay()],_acc,{"approvals":{"p1":"bob"}},{"status":"simulated","simulated_ids":("p1",)}),
+ ([_pay()],_acc,{"approvals":{"p1":"bob"},"dry_run":False},{"status":"completed","completed_ids":("p1",)}),
+ ([_pay()],_acc,{},{"status":"blocked"}),
+ ([_pay(payee="acc1")],_acc,{},{"status":"blocked"}),
+ ([_pay(amount=2000)],_acc,{},{"status":"blocked"}),
+ ([_pay(currency="USD")],_acc,{},{"status":"blocked"}),
+ ([_pay(fraud_score=0.95)],_acc,{},{"status":"blocked"}),
+ ([_pay(fraud_score=0.7)],_acc,{"approvals":{"p1":"bob"}},{"status":"simulated"}),
+ ([_pay(expires_at=900)],_acc,{},{"status":"blocked"}),
+ ([_pay(),_pay()],_acc,{},{"status":"blocked"}),
+ ([_pay(id="p1",idempotency_key="k"),_pay(id="p2",idempotency_key="k")],_acc,{"approvals":{"p1":"bob","p2":"bob"}},{"status":"simulated","noop_ids":("p2",)}),
+ ([_pay(id="p1",idempotency_key="k"),_pay(id="p2",idempotency_key="k",amount=101)],_acc,{},{"status":"blocked"}),
+ ([_pay(method="pix")],_acc,{},{"status":"blocked"}),
+ ([_pay(method="pix")],_acc,{"approvals":{"p1":"bob"}},{"status":"simulated"}),
+ ([_pay(amount=600)],_acc,{"approvals":{"p1":"bob"}},{"status":"simulated"}),
+ ([_pay(payer="x")],_acc,{},{"status":"blocked"}),
+ ([_pay(amount=0)],_acc,{},{"status":"blocked"}),
+ ([_pay(currency="real")],_acc,{},{"status":"blocked"}),
+ ([_pay(blocked_beneficiary=True)],_acc,{},{"status":"blocked"}),
+ ([],_acc,{},{"status":"empty"})]
+def _transfer(**kw):
+ tr={"id":"t1","source":"crm","destination":"warehouse","record_count":100,"fields":["name","city"],"requested_by":"ana","encrypted":True,"checksum":"abc"};tr.update(kw);return tr
+def _run_data(case):
+ transfers,kwargs,expected=case
+ result=transfer_supervised_data(transfers,{"default":lambda a:{"ok":True,"record_count":a["record_count"],"checksum":a["checksum"]}},{"default":_ok},now=1000,**kwargs);_check(result,expected);assert result.audit_verified
+_DATA_CASES=[
+ ([_transfer()],{},{"status":"simulated","simulated_ids":("t1",)}),
+ ([_transfer()],{"dry_run":False},{"status":"completed","completed_ids":("t1",)}),
+ ([_transfer(fields=["cpf"])],{},{"status":"blocked"}),
+ ([_transfer(fields=["cpf"],consent=True)],{"approvals":{"t1":"bob"}},{"status":"simulated"}),
+ ([_transfer(fields=["cpf"],consent=True,encrypted=False)],{},{"status":"blocked"}),
+ ([_transfer(external=True)],{},{"status":"awaiting_approval"}),
+ ([_transfer(external=True)],{"approvals":{"t1":"bob"}},{"status":"simulated"}),
+ ([_transfer(delete_source=True)],{},{"status":"awaiting_approval"}),
+ ([_transfer(delete_source=True)],{"approvals":{"t1":"bob"}},{"status":"simulated"}),
+ ([_transfer(checksum="abc",expected_checksum="xyz")],{},{"status":"blocked"}),
+ ([_transfer(record_count=200000)],{},{"status":"blocked"}),
+ ([_transfer(record_count=90000)],{},{"status":"awaiting_approval"}),
+ ([_transfer(source="warehouse")],{},{"status":"blocked"}),
+ ([_transfer(destination="")],{},{"status":"blocked"}),
+ ([_transfer(expires_at=900)],{},{"status":"blocked"}),
+ ([_transfer(),_transfer()],{},{"status":"blocked"}),
+ ([_transfer(),_transfer(id="t2")],{},{"status":"blocked"}),
+ ([_transfer(fields="name")],{},{"status":"simulated"}),
+ (["x"],{},{"status":"blocked"}),
+ ([],{},{"status":"empty"})]
+class TestAuthorizeSupervisedPayments(unittest.TestCase):
+    pass
+class TestTransferSupervisedData(unittest.TestCase):
+    pass
+class TestSectorWorkflows(unittest.TestCase):
+    pass
+for _i, _case in enumerate(_PAYMENT_CASES, 1):
+    setattr(TestAuthorizeSupervisedPayments, f"test_payment_{_i:02d}",
+            (lambda case: lambda self: _run_payment(case))(_case))
+for _i, _case in enumerate(_DATA_CASES, 1):
+    setattr(TestTransferSupervisedData, f"test_data_{_i:02d}",
+            (lambda case: lambda self: _run_data(case))(_case))
+def _sector_request(sector,kind):
+ profile=SECTOR_PROFILES[sector];payload={field:f"{field}-1" for field in profile["required"]}
+ req={"id":"s1","operation":"update","target":payload[profile["required"][0]],"requested_by":"ana","environment":"staging","risk":1,"payload":payload}
+ if kind=="missing":payload.pop(profile["required"][0])
+ if kind=="sensitive":req.update({"operation":"send","external_target":True});payload["note"]=profile["sensitive"][0]
+ return req
+def _make_sector_test(sector,kind):
+ def test(self):
+  result=getattr(_tk7,f"supervise_{sector}")([_sector_request(sector,kind)],{"default":_ok},{"default":_ok},now=1000)
+  assert result.status == ({"valid":"simulated","missing":"blocked","sensitive":"blocked"}[kind]); assert result.audit_verified
+ return test
+for _sector in SUPERVISED_SECTORS:
+ for _kind in ("valid","missing","sensitive"):
+  setattr(TestSectorWorkflows,f"test_{_sector}_{_kind}",_make_sector_test(_sector,_kind))
+
+# --- Meta AI round 8 tests (adapted): 12 supervised workflows ---
+# (the 24 new sectors are covered automatically by TestSectorWorkflows above,
+# which iterates SUPERVISED_SECTORS: valid/missing/sensitive per sector)
+class TestSupervisedWorkflows(unittest.TestCase):
+    pass
+def _workflow_request(name,kind):
+ spec=_tk7.WORKFLOW_SPECS[name];payload={field:"x1" for field in spec["required"]}
+ req={"id":"w1","requested_by":"ana","environment":"staging","risk":1,"payload":payload}
+ if kind=="missing":payload.pop(spec["required"][0])
+ if kind=="sensitive":req.update({"operation":"send","external_target":True});payload["note"]=spec["sensitive"][0]
+ return req
+def _make_workflow_test(name,kind):
+ def test(self):
+  req=_workflow_request(name,kind)
+  requests=[req,dict(req)] if kind=="duplicate" else [req]
+  result=getattr(_tk7,name)(requests,{"default":_ok},{"default":_ok},approvals={"w1":"bob"},now=1000)
+  assert result.status == ({"valid":"simulated","missing":"blocked","sensitive":"blocked","duplicate":"blocked"}[kind]), (name,kind,result.status)
+  assert result.audit_verified
+ return test
+for _wf in _tk7.WORKFLOW_SPECS:
+ for _kind in ("valid","missing","sensitive","duplicate"):
+  setattr(TestSupervisedWorkflows,f"test_{_wf}_{_kind}",_make_workflow_test(_wf,_kind))

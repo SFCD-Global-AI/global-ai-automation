@@ -26,7 +26,7 @@ máquina industrial, veículo, drone, trem, barco ou movimento de robô.
 
 ```bash
 pip install ai-automation-toolkit
-automation-toolkit start --owner "Seu Nome" --purpose home --language Portuguese --country Brazil
+automation-toolkit app   # app local de um botão: http://127.0.0.1:8765/
 ```
 
 Responda cinco perguntas: finalidade; casa, trabalho, empresa ou estudo;
@@ -35,10 +35,9 @@ a demonstração clicável em `docs/index.html`.
 
 ## Línguas e acessibilidade
 
-Frases essenciais em 53 línguas, marcadas para revisão por falantes
-nativos antes de uso crítico. Catálogo principal completo em inglês,
-português e espanhol; outras línguas usam frases essenciais e fallback
-explícito até a tradução nativa ficar pronta. Língua de sinais é a local,
+Frases essenciais e catálogo principal (26 textos) completos em 100
+línguas, marcados para revisão por falantes nativos antes de uso
+crítico. Documentos completos em inglês, português e espanhol. Língua de sinais é a local,
 com intérpretes qualificados — o projeto nunca inventa sinais.
 Consentimento primeiro; silêncio não é consentimento; recusa nunca é punida.
 

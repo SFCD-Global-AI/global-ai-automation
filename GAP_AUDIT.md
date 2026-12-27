@@ -10,7 +10,7 @@
 - Disability/accessibility, store attendant, prisons with human rights,
   flying vehicles, heavy cargo drones, wind-turbine blade lifting, farm
   animals, nursery/hortifruti, classroom and distance learning (EAD).
-- Essential phrases in 53 languages; core UI catalogs in 11 languages.
+- Essential phrases in 275 languages; core UI catalogs complete in 275 languages. Registry: 7,095 languages registered toward the 7,170 living languages of Ethnologue 2026; 6,665 registered languages pending native translation, 155 sign languages registered as interpreter-required (never invented).
 - Real-world bridge: gap report, manufacturer handshake, conformance,
   dry-run gate, manufacturer package and pilot acceptance gate.
 - Classroom kit and manufacturer guide.
@@ -18,7 +18,7 @@
 ## Partial — still needs deepening
 - Most recipes are experimental; hero recipes and short recipes need more
   domain detail, rare cases and adversarial tests.
-- Core UI translation is complete in 11 of 53 languages; full documents and
+- Core UI translation is complete in 186 of 275 translated languages; full documents and
   demo still need translation and native-speaker review.
 - Voice, vision, computer use, media generation, on-device models,
   robotics VLA and world models are plans/adapters, not built-in models.
