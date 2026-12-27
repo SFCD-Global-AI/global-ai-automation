@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.1645.0] - 2026-12-27
+- 3,822 recipes, 1,800 tests, 53 languages. Deep rounds continued after the 00:00 publication: additional verified code rounds from multiple free AIs (Duck.ai, Pi and Perplexity, among others) plus local deepening, each checked for duplicates and covered by tests before applying. Donation/support pages added (SUPPORT.md): Ko-fi and Liberapay active, Patreon published, Open Collective awaiting approval; project open for everyone to help build. Recipes only plan/draft/check/alert; spending, sending, deleting and movement require human approval. Critical sectors stay plans/checklists/alerts with a qualified professional responsible. Experimental: not yet tested in the real world by third parties.
+
 ## [3.552.0] - 2026-12-27
 - 1,636 recipes, 786 tests, 53 languages. 24-hour deep-round cycle published at 00:00 America/Sao_Paulo: additional verified code rounds from multiple free AIs (DeepSeek, Gemini, Grok, Qwen, Duck.ai, Perplexity and Poe) plus local deepening, each checked for duplicates and covered by tests before applying. Recipes only plan/draft/check/alert; spending, sending, deleting and movement require human approval. Critical sectors stay plans/checklists/alerts with a qualified professional responsible. Kimi excluded by owner order; You.com excluded by owner order.
 

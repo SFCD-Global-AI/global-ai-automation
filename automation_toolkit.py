@@ -55,7 +55,7 @@ from automation_quality import (
     release_readiness_report,
 )
 
-__version__ = "3.552.0"
+__version__ = "3.1645.0"
 
 __all__ = [
     "Task",
@@ -24121,6 +24121,22959 @@ def mistral_multi_ai_v1_plan(owner: str) -> dict:
         "Dignity and safety first.")
 
 
+# Perplexity rodada profunda v4 gratuita
+
+def perplexity_deepening_v4_plan(owner: str) -> dict:
+    """Perplexity Deepening V4 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v4_plan(owner: str) -> dict:
+    """Perplexity Multi AI V4 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Poe rodada profunda v3 gratuita pontos
+
+def poe_deepening_v3_plan(owner: str) -> dict:
+    """Poe Deepening V3 assistant."""
+    return _simple_plan(
+        "poe_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def poe_multi_ai_v3_plan(owner: str) -> dict:
+    """Poe Multi AI V3 assistant."""
+    return _simple_plan(
+        "poe_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v2 gratuita
+
+def mistral_deepening_v2_plan(owner: str) -> dict:
+    """Mistral Deepening V2 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v2_plan(owner: str) -> dict:
+    """Mistral Multi AI V2 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v5 gratuita
+
+def perplexity_deepening_v5_plan(owner: str) -> dict:
+    """Perplexity Deepening V5 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v5_plan(owner: str) -> dict:
+    """Perplexity Multi AI V5 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio nova IA gratuita rodada v1
+
+def aistudio_deepening_v1_plan(owner: str) -> dict:
+    """AI Studio Deepening V1 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v1_plan(owner: str) -> dict:
+    """AI Studio Multi AI V1 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v39 rodada 24h
+
+def qwen_deepening_max_v39_plan(owner: str) -> dict:
+    """Qwen Deepening Max V39 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v39_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V39 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Poe rodada profunda v4 gratuita pontos
+
+def poe_deepening_v4_plan(owner: str) -> dict:
+    """Poe Deepening V4 assistant."""
+    return _simple_plan(
+        "poe_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def poe_multi_ai_v4_plan(owner: str) -> dict:
+    """Poe Multi AI V4 assistant."""
+    return _simple_plan(
+        "poe_multi_ai_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Poe rodada profunda v5 gratuita pontos
+
+def poe_deepening_v5_plan(owner: str) -> dict:
+    """Poe Deepening V5 assistant."""
+    return _simple_plan(
+        "poe_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def poe_multi_ai_v5_plan(owner: str) -> dict:
+    """Poe Multi AI V5 assistant."""
+    return _simple_plan(
+        "poe_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v2 gratuita
+
+def aistudio_deepening_v2_plan(owner: str) -> dict:
+    """AI Studio Deepening V2 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v2_plan(owner: str) -> dict:
+    """AI Studio Multi AI V2 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v3 gratuita
+
+def mistral_deepening_v3_plan(owner: str) -> dict:
+    """Mistral Deepening V3 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v3_plan(owner: str) -> dict:
+    """Mistral Multi AI V3 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v6 gratuita
+
+def perplexity_deepening_v6_plan(owner: str) -> dict:
+    """Perplexity Deepening V6 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v6_plan(owner: str) -> dict:
+    """Perplexity Multi AI V6 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v7 gratuita
+
+def perplexity_deepening_v7_plan(owner: str) -> dict:
+    """Perplexity Deepening V7 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v7_plan(owner: str) -> dict:
+    """Perplexity Multi AI V7 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot nova IA gratuita rodada v1 sem captcha no Chrome
+
+def copilot_deepening_v1_plan(owner: str) -> dict:
+    """Copilot Deepening V1 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v1_plan(owner: str) -> dict:
+    """Copilot Multi AI V1 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v3 gratuita
+
+def aistudio_deepening_v3_plan(owner: str) -> dict:
+    """AI Studio Deepening V3 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v3_plan(owner: str) -> dict:
+    """AI Studio Multi AI V3 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v4 gratuita
+
+def mistral_deepening_v4_plan(owner: str) -> dict:
+    """Mistral Deepening V4 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v4_plan(owner: str) -> dict:
+    """Mistral Multi AI V4 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v8 gratuita
+
+def perplexity_deepening_v8_plan(owner: str) -> dict:
+    """Perplexity Deepening V8 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v8_plan(owner: str) -> dict:
+    """Perplexity Multi AI V8 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena nova IA gratuita rodada v1
+
+def arena_deepening_v1_plan(owner: str) -> dict:
+    """Arena Deepening V1 assistant."""
+    return _simple_plan(
+        "arena_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v1_plan(owner: str) -> dict:
+    """Arena Multi AI V1 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v2 gratuita
+
+def copilot_deepening_v2_plan(owner: str) -> dict:
+    """Copilot Deepening V2 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v2_plan(owner: str) -> dict:
+    """Copilot Multi AI V2 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v9 gratuita
+
+def perplexity_deepening_v9_plan(owner: str) -> dict:
+    """Perplexity Deepening V9 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v9_plan(owner: str) -> dict:
+    """Perplexity Multi AI V9 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v4 gratuita
+
+def aistudio_deepening_v4_plan(owner: str) -> dict:
+    """AI Studio Deepening V4 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v4_plan(owner: str) -> dict:
+    """AI Studio Multi AI V4 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v10 gratuita
+
+def perplexity_deepening_v10_plan(owner: str) -> dict:
+    """Perplexity Deepening V10 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v10_plan(owner: str) -> dict:
+    """Perplexity Multi AI V10 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v2 gratuita
+
+def arena_deepening_v2_plan(owner: str) -> dict:
+    """Arena Deepening V2 assistant."""
+    return _simple_plan(
+        "arena_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v2_plan(owner: str) -> dict:
+    """Arena Multi AI V2 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v5 gratuita
+
+def mistral_deepening_v5_plan(owner: str) -> dict:
+    """Mistral Deepening V5 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v5_plan(owner: str) -> dict:
+    """Mistral Multi AI V5 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v3 gratuita
+
+def copilot_deepening_v3_plan(owner: str) -> dict:
+    """Copilot Deepening V3 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v3_plan(owner: str) -> dict:
+    """Copilot Multi AI V3 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v40 rodada 24h
+
+def qwen_deepening_max_v40_plan(owner: str) -> dict:
+    """Qwen Deepening Max V40 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v40_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V40 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v11 gratuita
+
+def perplexity_deepening_v11_plan(owner: str) -> dict:
+    """Perplexity Deepening V11 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v11_plan(owner: str) -> dict:
+    """Perplexity Multi AI V11 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v5 gratuita
+
+def aistudio_deepening_v5_plan(owner: str) -> dict:
+    """AI Studio Deepening V5 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v5_plan(owner: str) -> dict:
+    """AI Studio Multi AI V5 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v12 gratuita
+
+def perplexity_deepening_v12_plan(owner: str) -> dict:
+    """Perplexity Deepening V12 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v12_plan(owner: str) -> dict:
+    """Perplexity Multi AI V12 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v6 gratuita
+
+def mistral_deepening_v6_plan(owner: str) -> dict:
+    """Mistral Deepening V6 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v6_plan(owner: str) -> dict:
+    """Mistral Multi AI V6 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v4 gratuita
+
+def copilot_deepening_v4_plan(owner: str) -> dict:
+    """Copilot Deepening V4 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v4_plan(owner: str) -> dict:
+    """Copilot Multi AI V4 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v13 gratuita
+
+def perplexity_deepening_v13_plan(owner: str) -> dict:
+    """Perplexity Deepening V13 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v13_plan(owner: str) -> dict:
+    """Perplexity Multi AI V13 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v3 gratuita
+
+def arena_deepening_v3_plan(owner: str) -> dict:
+    """Arena Deepening V3 assistant."""
+    return _simple_plan(
+        "arena_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v3_plan(owner: str) -> dict:
+    """Arena Multi AI V3 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v6 gratuita
+
+def aistudio_deepening_v6_plan(owner: str) -> dict:
+    """AI Studio Deepening V6 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v6_plan(owner: str) -> dict:
+    """AI Studio Multi AI V6 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v5 gratuita
+
+def copilot_deepening_v5_plan(owner: str) -> dict:
+    """Copilot Deepening V5 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v5_plan(owner: str) -> dict:
+    """Copilot Multi AI V5 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v6 gratuita
+
+def copilot_deepening_v6_plan(owner: str) -> dict:
+    """Copilot Deepening V6 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v6_plan(owner: str) -> dict:
+    """Copilot Multi AI V6 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v7 gratuita
+
+def aistudio_deepening_v7_plan(owner: str) -> dict:
+    """AI Studio Deepening V7 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v7_plan(owner: str) -> dict:
+    """AI Studio Multi AI V7 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v7 gratuita
+
+def copilot_deepening_v7_plan(owner: str) -> dict:
+    """Copilot Deepening V7 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v7_plan(owner: str) -> dict:
+    """Copilot Multi AI V7 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v41 gratuita
+
+def qwen_deepening_max_v41_plan(owner: str) -> dict:
+    """Qwen Deepening Max V41 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v41_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V41 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v4 gratuita
+
+def arena_deepening_v4_plan(owner: str) -> dict:
+    """Arena Deepening V4 assistant."""
+    return _simple_plan(
+        "arena_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v4_plan(owner: str) -> dict:
+    """Arena Multi AI V4 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v8 gratuita
+
+def aistudio_deepening_v8_plan(owner: str) -> dict:
+    """AI Studio Deepening V8 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v8_plan(owner: str) -> dict:
+    """AI Studio Multi AI V8 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v8 gratuita
+
+def copilot_deepening_v8_plan(owner: str) -> dict:
+    """Copilot Deepening V8 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v8_plan(owner: str) -> dict:
+    """Copilot Multi AI V8 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v9 gratuita
+
+def copilot_deepening_v9_plan(owner: str) -> dict:
+    """Copilot Deepening V9 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v9_plan(owner: str) -> dict:
+    """Copilot Multi AI V9 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v5 gratuita
+
+def arena_deepening_v5_plan(owner: str) -> dict:
+    """Arena Deepening V5 assistant."""
+    return _simple_plan(
+        "arena_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v5_plan(owner: str) -> dict:
+    """Arena Multi AI V5 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v9 gratuita
+
+def aistudio_deepening_v9_plan(owner: str) -> dict:
+    """AI Studio Deepening V9 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v9_plan(owner: str) -> dict:
+    """AI Studio Multi AI V9 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v10 gratuita
+
+def copilot_deepening_v10_plan(owner: str) -> dict:
+    """Copilot Deepening V10 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v10_plan(owner: str) -> dict:
+    """Copilot Multi AI V10 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v11 gratuita
+
+def copilot_deepening_v11_plan(owner: str) -> dict:
+    """Copilot Deepening V11 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v11_plan(owner: str) -> dict:
+    """Copilot Multi AI V11 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v10 gratuita
+
+def aistudio_deepening_v10_plan(owner: str) -> dict:
+    """AI Studio Deepening V10 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v10_plan(owner: str) -> dict:
+    """AI Studio Multi AI V10 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v6 gratuita
+
+def arena_deepening_v6_plan(owner: str) -> dict:
+    """Arena Deepening V6 assistant."""
+    return _simple_plan(
+        "arena_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v6_plan(owner: str) -> dict:
+    """Arena Multi AI V6 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Microsoft Copilot rodada profunda v12 gratuita
+
+def copilot_deepening_v12_plan(owner: str) -> dict:
+    """Copilot Deepening V12 assistant."""
+    return _simple_plan(
+        "copilot_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def copilot_multi_ai_v12_plan(owner: str) -> dict:
+    """Copilot Multi AI V12 assistant."""
+    return _simple_plan(
+        "copilot_multi_ai_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v42 gratuita
+
+def qwen_deepening_max_v42_plan(owner: str) -> dict:
+    """Qwen Deepening Max V42 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v42_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V42 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v11 gratuita
+
+def aistudio_deepening_v11_plan(owner: str) -> dict:
+    """AI Studio Deepening V11 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v11_plan(owner: str) -> dict:
+    """AI Studio Multi AI V11 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v7 gratuita
+
+def arena_deepening_v7_plan(owner: str) -> dict:
+    """Arena Deepening V7 assistant."""
+    return _simple_plan(
+        "arena_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v7_plan(owner: str) -> dict:
+    """Arena Multi AI V7 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v12 gratuita
+
+def aistudio_deepening_v12_plan(owner: str) -> dict:
+    """AI Studio Deepening V12 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v12_plan(owner: str) -> dict:
+    """AI Studio Multi AI V12 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v13 gratuita
+
+def aistudio_deepening_v13_plan(owner: str) -> dict:
+    """AI Studio Deepening V13 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v13_plan(owner: str) -> dict:
+    """AI Studio Multi AI V13 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v8 gratuita
+
+def arena_deepening_v8_plan(owner: str) -> dict:
+    """Arena Deepening V8 assistant."""
+    return _simple_plan(
+        "arena_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v8_plan(owner: str) -> dict:
+    """Arena Multi AI V8 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v14 gratuita
+
+def perplexity_deepening_v14_plan(owner: str) -> dict:
+    """Perplexity Deepening V14 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v14_plan(owner: str) -> dict:
+    """Perplexity Multi AI V14 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v15 gratuita
+
+def perplexity_deepening_v15_plan(owner: str) -> dict:
+    """Perplexity Deepening V15 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v15_plan(owner: str) -> dict:
+    """Perplexity Multi AI V15 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v14 gratuita
+
+def aistudio_deepening_v14_plan(owner: str) -> dict:
+    """AI Studio Deepening V14 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v14_plan(owner: str) -> dict:
+    """AI Studio Multi AI V14 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v16 gratuita
+
+def perplexity_deepening_v16_plan(owner: str) -> dict:
+    """Perplexity Deepening V16 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v16_plan(owner: str) -> dict:
+    """Perplexity Multi AI V16 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v9 gratuita
+
+def arena_deepening_v9_plan(owner: str) -> dict:
+    """Arena Deepening V9 assistant."""
+    return _simple_plan(
+        "arena_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v9_plan(owner: str) -> dict:
+    """Arena Multi AI V9 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v17 gratuita
+
+def perplexity_deepening_v17_plan(owner: str) -> dict:
+    """Perplexity Deepening V17 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v17_plan(owner: str) -> dict:
+    """Perplexity Multi AI V17 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v18 gratuita
+
+def perplexity_deepening_v18_plan(owner: str) -> dict:
+    """Perplexity Deepening V18 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v18_plan(owner: str) -> dict:
+    """Perplexity Multi AI V18 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v19 gratuita
+
+def perplexity_deepening_v19_plan(owner: str) -> dict:
+    """Perplexity Deepening V19 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v19_plan(owner: str) -> dict:
+    """Perplexity Multi AI V19 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v15 gratuita
+
+def aistudio_deepening_v15_plan(owner: str) -> dict:
+    """AI Studio Deepening V15 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v15_plan(owner: str) -> dict:
+    """AI Studio Multi AI V15 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v20 gratuita
+
+def perplexity_deepening_v20_plan(owner: str) -> dict:
+    """Perplexity Deepening V20 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v20_plan(owner: str) -> dict:
+    """Perplexity Multi AI V20 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v21 gratuita
+
+def perplexity_deepening_v21_plan(owner: str) -> dict:
+    """Perplexity Deepening V21 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v21_plan(owner: str) -> dict:
+    """Perplexity Multi AI V21 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v43 gratuita
+
+def qwen_deepening_max_v43_plan(owner: str) -> dict:
+    """Qwen Deepening Max V43 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v43_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V43 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v22 gratuita
+
+def perplexity_deepening_v22_plan(owner: str) -> dict:
+    """Perplexity Deepening V22 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v22_plan(owner: str) -> dict:
+    """Perplexity Multi AI V22 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v10 gratuita
+
+def arena_deepening_v10_plan(owner: str) -> dict:
+    """Arena Deepening V10 assistant."""
+    return _simple_plan(
+        "arena_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v10_plan(owner: str) -> dict:
+    """Arena Multi AI V10 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v16 gratuita
+
+def aistudio_deepening_v16_plan(owner: str) -> dict:
+    """AI Studio Deepening V16 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v16_plan(owner: str) -> dict:
+    """AI Studio Multi AI V16 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v23 gratuita
+
+def perplexity_deepening_v23_plan(owner: str) -> dict:
+    """Perplexity Deepening V23 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v23_plan(owner: str) -> dict:
+    """Perplexity Multi AI V23 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v24 gratuita
+
+def perplexity_deepening_v24_plan(owner: str) -> dict:
+    """Perplexity Deepening V24 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v24_plan(owner: str) -> dict:
+    """Perplexity Multi AI V24 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Arena rodada profunda v11 gratuita
+
+def arena_deepening_v11_plan(owner: str) -> dict:
+    """Arena Deepening V11 assistant."""
+    return _simple_plan(
+        "arena_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def arena_multi_ai_v11_plan(owner: str) -> dict:
+    """Arena Multi AI V11 assistant."""
+    return _simple_plan(
+        "arena_multi_ai_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v25 gratuita
+
+def perplexity_deepening_v25_plan(owner: str) -> dict:
+    """Perplexity Deepening V25 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v25_plan(owner: str) -> dict:
+    """Perplexity Multi AI V25 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v26 gratuita
+
+def perplexity_deepening_v26_plan(owner: str) -> dict:
+    """Perplexity Deepening V26 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v26_plan(owner: str) -> dict:
+    """Perplexity Multi AI V26 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v17 gratuita
+
+def aistudio_deepening_v17_plan(owner: str) -> dict:
+    """AI Studio Deepening V17 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v17_plan(owner: str) -> dict:
+    """AI Studio Multi AI V17 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v27 gratuita
+
+def perplexity_deepening_v27_plan(owner: str) -> dict:
+    """Perplexity Deepening V27 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v27_plan(owner: str) -> dict:
+    """Perplexity Multi AI V27 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v5 gratuita
+
+def duck_deepening_v5_plan(owner: str) -> dict:
+    """Duck Deepening V5 assistant."""
+    return _simple_plan(
+        "duck_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v5_plan(owner: str) -> dict:
+    """Duck Multi AI V5 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v6 gratuita
+
+def duck_deepening_v6_plan(owner: str) -> dict:
+    """Duck Deepening V6 assistant."""
+    return _simple_plan(
+        "duck_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v6_plan(owner: str) -> dict:
+    """Duck Multi AI V6 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v28 gratuita
+
+def perplexity_deepening_v28_plan(owner: str) -> dict:
+    """Perplexity Deepening V28 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v28_plan(owner: str) -> dict:
+    """Perplexity Multi AI V28 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Poe rodada profunda v6 gratuita
+
+def poe_deepening_v6_plan(owner: str) -> dict:
+    """Poe Deepening V6 assistant."""
+    return _simple_plan(
+        "poe_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def poe_multi_ai_v6_plan(owner: str) -> dict:
+    """Poe Multi AI V6 assistant."""
+    return _simple_plan(
+        "poe_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v7 gratuita
+
+def duck_deepening_v7_plan(owner: str) -> dict:
+    """Duck Deepening V7 assistant."""
+    return _simple_plan(
+        "duck_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v7_plan(owner: str) -> dict:
+    """Duck Multi AI V7 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v18 gratuita
+
+def aistudio_deepening_v18_plan(owner: str) -> dict:
+    """AI Studio Deepening V18 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v18_plan(owner: str) -> dict:
+    """AI Studio Multi AI V18 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v29 gratuita
+
+def perplexity_deepening_v29_plan(owner: str) -> dict:
+    """Perplexity Deepening V29 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v29_plan(owner: str) -> dict:
+    """Perplexity Multi AI V29 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v44 gratuita
+
+def qwen_deepening_max_v44_plan(owner: str) -> dict:
+    """Qwen Deepening Max V44 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v44_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V44 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v35 gratuita
+
+def deepseek_deepening_v35_plan(owner: str) -> dict:
+    """DeepSeek Deepening V35 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_multi_ai_v35_plan(owner: str) -> dict:
+    """DeepSeek Multi AI V35 assistant."""
+    return _simple_plan(
+        "deepseek_multi_ai_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v8 gratuita
+
+def duck_deepening_v8_plan(owner: str) -> dict:
+    """Duck Deepening V8 assistant."""
+    return _simple_plan(
+        "duck_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v8_plan(owner: str) -> dict:
+    """Duck Multi AI V8 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v30 gratuita
+
+def perplexity_deepening_v30_plan(owner: str) -> dict:
+    """Perplexity Deepening V30 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v30_plan(owner: str) -> dict:
+    """Perplexity Multi AI V30 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v1 gratuita
+
+def pi_deepening_v1_plan(owner: str) -> dict:
+    """Pi Deepening V1 assistant."""
+    return _simple_plan(
+        "pi_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v1_plan(owner: str) -> dict:
+    """Pi Multi AI V1 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v9 gratuita
+
+def duck_deepening_v9_plan(owner: str) -> dict:
+    """Duck Deepening V9 assistant."""
+    return _simple_plan(
+        "duck_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v9_plan(owner: str) -> dict:
+    """Duck Multi AI V9 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v31 gratuita
+
+def perplexity_deepening_v31_plan(owner: str) -> dict:
+    """Perplexity Deepening V31 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v31_plan(owner: str) -> dict:
+    """Perplexity Multi AI V31 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v10 gratuita
+
+def duck_deepening_v10_plan(owner: str) -> dict:
+    """Duck Deepening V10 assistant."""
+    return _simple_plan(
+        "duck_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v10_plan(owner: str) -> dict:
+    """Duck Multi AI V10 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v2 gratuita
+
+def pi_deepening_v2_plan(owner: str) -> dict:
+    """Pi Deepening V2 assistant."""
+    return _simple_plan(
+        "pi_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v2_plan(owner: str) -> dict:
+    """Pi Multi AI V2 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v32 gratuita
+
+def perplexity_deepening_v32_plan(owner: str) -> dict:
+    """Perplexity Deepening V32 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v32_plan(owner: str) -> dict:
+    """Perplexity Multi AI V32 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v11 gratuita
+
+def duck_deepening_v11_plan(owner: str) -> dict:
+    """Duck Deepening V11 assistant."""
+    return _simple_plan(
+        "duck_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v11_plan(owner: str) -> dict:
+    """Duck Multi AI V11 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v36 gratuita
+
+def deepseek_deepening_v36_plan(owner: str) -> dict:
+    """DeepSeek Deepening V36 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_multi_ai_v36_plan(owner: str) -> dict:
+    """DeepSeek Multi AI V36 assistant."""
+    return _simple_plan(
+        "deepseek_multi_ai_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v12 gratuita
+
+def duck_deepening_v12_plan(owner: str) -> dict:
+    """Duck Deepening V12 assistant."""
+    return _simple_plan(
+        "duck_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v12_plan(owner: str) -> dict:
+    """Duck Multi AI V12 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v33 gratuita
+
+def perplexity_deepening_v33_plan(owner: str) -> dict:
+    """Perplexity Deepening V33 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v33_plan(owner: str) -> dict:
+    """Perplexity Multi AI V33 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v19 gratuita
+
+def aistudio_deepening_v19_plan(owner: str) -> dict:
+    """AI Studio Deepening V19 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v19_plan(owner: str) -> dict:
+    """AI Studio Multi AI V19 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v13 gratuita
+
+def duck_deepening_v13_plan(owner: str) -> dict:
+    """Duck Deepening V13 assistant."""
+    return _simple_plan(
+        "duck_deepening_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v13_plan(owner: str) -> dict:
+    """Duck Multi AI V13 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v34 gratuita
+
+def perplexity_deepening_v34_plan(owner: str) -> dict:
+    """Perplexity Deepening V34 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v34_plan(owner: str) -> dict:
+    """Perplexity Multi AI V34 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v14 gratuita
+
+def duck_deepening_v14_plan(owner: str) -> dict:
+    """Duck Deepening V14 assistant."""
+    return _simple_plan(
+        "duck_deepening_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v14_plan(owner: str) -> dict:
+    """Duck Multi AI V14 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v15 gratuita
+
+def duck_deepening_v15_plan(owner: str) -> dict:
+    """Duck Deepening V15 assistant."""
+    return _simple_plan(
+        "duck_deepening_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v15_plan(owner: str) -> dict:
+    """Duck Multi AI V15 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v35 gratuita
+
+def perplexity_deepening_v35_plan(owner: str) -> dict:
+    """Perplexity Deepening V35 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v35_plan(owner: str) -> dict:
+    """Perplexity Multi AI V35 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v37 gratuita
+
+def deepseek_deepening_v37_plan(owner: str) -> dict:
+    """DeepSeek Deepening V37 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_multi_ai_v37_plan(owner: str) -> dict:
+    """DeepSeek Multi AI V37 assistant."""
+    return _simple_plan(
+        "deepseek_multi_ai_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v16 gratuita
+
+def duck_deepening_v16_plan(owner: str) -> dict:
+    """Duck Deepening V16 assistant."""
+    return _simple_plan(
+        "duck_deepening_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v16_plan(owner: str) -> dict:
+    """Duck Multi AI V16 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v3 gratuita
+
+def pi_deepening_v3_plan(owner: str) -> dict:
+    """Pi Deepening V3 assistant."""
+    return _simple_plan(
+        "pi_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v3_plan(owner: str) -> dict:
+    """Pi Multi AI V3 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v36 gratuita
+
+def perplexity_deepening_v36_plan(owner: str) -> dict:
+    """Perplexity Deepening V36 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v36_plan(owner: str) -> dict:
+    """Perplexity Multi AI V36 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v17 gratuita
+
+def duck_deepening_v17_plan(owner: str) -> dict:
+    """Duck Deepening V17 assistant."""
+    return _simple_plan(
+        "duck_deepening_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v17_plan(owner: str) -> dict:
+    """Duck Multi AI V17 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v20 gratuita
+
+def aistudio_deepening_v20_plan(owner: str) -> dict:
+    """AI Studio Deepening V20 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v20_plan(owner: str) -> dict:
+    """AI Studio Multi AI V20 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v18 gratuita
+
+def duck_deepening_v18_plan(owner: str) -> dict:
+    """Duck Deepening V18 assistant."""
+    return _simple_plan(
+        "duck_deepening_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v18_plan(owner: str) -> dict:
+    """Duck Multi AI V18 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v37 gratuita
+
+def perplexity_deepening_v37_plan(owner: str) -> dict:
+    """Perplexity Deepening V37 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v37_plan(owner: str) -> dict:
+    """Perplexity Multi AI V37 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v19 gratuita
+
+def duck_deepening_v19_plan(owner: str) -> dict:
+    """Duck Deepening V19 assistant."""
+    return _simple_plan(
+        "duck_deepening_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v19_plan(owner: str) -> dict:
+    """Duck Multi AI V19 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v20 gratuita
+
+def duck_deepening_v20_plan(owner: str) -> dict:
+    """Duck Deepening V20 assistant."""
+    return _simple_plan(
+        "duck_deepening_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v20_plan(owner: str) -> dict:
+    """Duck Multi AI V20 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v38 gratuita
+
+def perplexity_deepening_v38_plan(owner: str) -> dict:
+    """Perplexity Deepening V38 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v38_plan(owner: str) -> dict:
+    """Perplexity Multi AI V38 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v4 gratuita
+
+def pi_deepening_v4_plan(owner: str) -> dict:
+    """Pi Deepening V4 assistant."""
+    return _simple_plan(
+        "pi_deepening_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v4_plan(owner: str) -> dict:
+    """Pi Multi AI V4 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v4", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# DeepSeek rodada profunda v38 gratuita
+
+def deepseek_deepening_v38_plan(owner: str) -> dict:
+    """DeepSeek Deepening V38 assistant."""
+    return _simple_plan(
+        "deepseek_deepening_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def deepseek_multi_ai_v38_plan(owner: str) -> dict:
+    """DeepSeek Multi AI V38 assistant."""
+    return _simple_plan(
+        "deepseek_multi_ai_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v21 gratuita
+
+def duck_deepening_v21_plan(owner: str) -> dict:
+    """Duck Deepening V21 assistant."""
+    return _simple_plan(
+        "duck_deepening_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v21_plan(owner: str) -> dict:
+    """Duck Multi AI V21 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v39 gratuita
+
+def perplexity_deepening_v39_plan(owner: str) -> dict:
+    """Perplexity Deepening V39 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v39_plan(owner: str) -> dict:
+    """Perplexity Multi AI V39 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v22 gratuita
+
+def duck_deepening_v22_plan(owner: str) -> dict:
+    """Duck Deepening V22 assistant."""
+    return _simple_plan(
+        "duck_deepening_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v22_plan(owner: str) -> dict:
+    """Duck Multi AI V22 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v45 gratuita
+
+def qwen_deepening_max_v45_plan(owner: str) -> dict:
+    """Qwen Deepening Max V45 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v45_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V45 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v23 gratuita
+
+def duck_deepening_v23_plan(owner: str) -> dict:
+    """Duck Deepening V23 assistant."""
+    return _simple_plan(
+        "duck_deepening_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v23_plan(owner: str) -> dict:
+    """Duck Multi AI V23 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v21 gratuita
+
+def aistudio_deepening_v21_plan(owner: str) -> dict:
+    """AI Studio Deepening V21 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v21_plan(owner: str) -> dict:
+    """AI Studio Multi AI V21 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v40 gratuita
+
+def perplexity_deepening_v40_plan(owner: str) -> dict:
+    """Perplexity Deepening V40 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v40_plan(owner: str) -> dict:
+    """Perplexity Multi AI V40 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v5 gratuita
+
+def pi_deepening_v5_plan(owner: str) -> dict:
+    """Pi Deepening V5 assistant."""
+    return _simple_plan(
+        "pi_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v5_plan(owner: str) -> dict:
+    """Pi Multi AI V5 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v24 gratuita
+
+def duck_deepening_v24_plan(owner: str) -> dict:
+    """Duck Deepening V24 assistant."""
+    return _simple_plan(
+        "duck_deepening_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v24_plan(owner: str) -> dict:
+    """Duck Multi AI V24 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v41 gratuita
+
+def perplexity_deepening_v41_plan(owner: str) -> dict:
+    """Perplexity Deepening V41 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v41_plan(owner: str) -> dict:
+    """Perplexity Multi AI V41 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v25 gratuita
+
+def duck_deepening_v25_plan(owner: str) -> dict:
+    """Duck Deepening V25 assistant."""
+    return _simple_plan(
+        "duck_deepening_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v25_plan(owner: str) -> dict:
+    """Duck Multi AI V25 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v26 gratuita
+
+def duck_deepening_v26_plan(owner: str) -> dict:
+    """Duck Deepening V26 assistant."""
+    return _simple_plan(
+        "duck_deepening_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v26_plan(owner: str) -> dict:
+    """Duck Multi AI V26 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v42 gratuita
+
+def perplexity_deepening_v42_plan(owner: str) -> dict:
+    """Perplexity Deepening V42 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v42_plan(owner: str) -> dict:
+    """Perplexity Multi AI V42 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v6 gratuita
+
+def pi_deepening_v6_plan(owner: str) -> dict:
+    """Pi Deepening V6 assistant."""
+    return _simple_plan(
+        "pi_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v6_plan(owner: str) -> dict:
+    """Pi Multi AI V6 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v27 gratuita
+
+def duck_deepening_v27_plan(owner: str) -> dict:
+    """Duck Deepening V27 assistant."""
+    return _simple_plan(
+        "duck_deepening_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v27_plan(owner: str) -> dict:
+    """Duck Multi AI V27 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v28 gratuita
+
+def duck_deepening_v28_plan(owner: str) -> dict:
+    """Duck Deepening V28 assistant."""
+    return _simple_plan(
+        "duck_deepening_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v28_plan(owner: str) -> dict:
+    """Duck Multi AI V28 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v43 gratuita
+
+def perplexity_deepening_v43_plan(owner: str) -> dict:
+    """Perplexity Deepening V43 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v43_plan(owner: str) -> dict:
+    """Perplexity Multi AI V43 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v22 gratuita
+
+def aistudio_deepening_v22_plan(owner: str) -> dict:
+    """AI Studio Deepening V22 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v22_plan(owner: str) -> dict:
+    """AI Studio Multi AI V22 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v29 gratuita
+
+def duck_deepening_v29_plan(owner: str) -> dict:
+    """Duck Deepening V29 assistant."""
+    return _simple_plan(
+        "duck_deepening_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v29_plan(owner: str) -> dict:
+    """Duck Multi AI V29 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v44 gratuita
+
+def perplexity_deepening_v44_plan(owner: str) -> dict:
+    """Perplexity Deepening V44 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v44_plan(owner: str) -> dict:
+    """Perplexity Multi AI V44 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v30 gratuita
+
+def duck_deepening_v30_plan(owner: str) -> dict:
+    """Duck Deepening V30 assistant."""
+    return _simple_plan(
+        "duck_deepening_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v30_plan(owner: str) -> dict:
+    """Duck Multi AI V30 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v7 gratuita
+
+def pi_deepening_v7_plan(owner: str) -> dict:
+    """Pi Deepening V7 assistant."""
+    return _simple_plan(
+        "pi_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v7_plan(owner: str) -> dict:
+    """Pi Multi AI V7 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v45 gratuita
+
+def perplexity_deepening_v45_plan(owner: str) -> dict:
+    """Perplexity Deepening V45 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v45_plan(owner: str) -> dict:
+    """Perplexity Multi AI V45 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v31 gratuita
+
+def duck_deepening_v31_plan(owner: str) -> dict:
+    """Duck Deepening V31 assistant."""
+    return _simple_plan(
+        "duck_deepening_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v31_plan(owner: str) -> dict:
+    """Duck Multi AI V31 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v32 gratuita
+
+def duck_deepening_v32_plan(owner: str) -> dict:
+    """Duck Deepening V32 assistant."""
+    return _simple_plan(
+        "duck_deepening_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v32_plan(owner: str) -> dict:
+    """Duck Multi AI V32 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v46 gratuita
+
+def perplexity_deepening_v46_plan(owner: str) -> dict:
+    """Perplexity Deepening V46 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v46_plan(owner: str) -> dict:
+    """Perplexity Multi AI V46 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v23 gratuita
+
+def aistudio_deepening_v23_plan(owner: str) -> dict:
+    """AI Studio Deepening V23 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v23_plan(owner: str) -> dict:
+    """AI Studio Multi AI V23 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v33 gratuita
+
+def duck_deepening_v33_plan(owner: str) -> dict:
+    """Duck Deepening V33 assistant."""
+    return _simple_plan(
+        "duck_deepening_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v33_plan(owner: str) -> dict:
+    """Duck Multi AI V33 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v8 gratuita
+
+def pi_deepening_v8_plan(owner: str) -> dict:
+    """Pi Deepening V8 assistant."""
+    return _simple_plan(
+        "pi_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v8_plan(owner: str) -> dict:
+    """Pi Multi AI V8 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v47 gratuita
+
+def perplexity_deepening_v47_plan(owner: str) -> dict:
+    """Perplexity Deepening V47 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v47_plan(owner: str) -> dict:
+    """Perplexity Multi AI V47 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v34 gratuita
+
+def duck_deepening_v34_plan(owner: str) -> dict:
+    """Duck Deepening V34 assistant."""
+    return _simple_plan(
+        "duck_deepening_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v34_plan(owner: str) -> dict:
+    """Duck Multi AI V34 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v48 gratuita
+
+def perplexity_deepening_v48_plan(owner: str) -> dict:
+    """Perplexity Deepening V48 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v48_plan(owner: str) -> dict:
+    """Perplexity Multi AI V48 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v35 gratuita
+
+def duck_deepening_v35_plan(owner: str) -> dict:
+    """Duck Deepening V35 assistant."""
+    return _simple_plan(
+        "duck_deepening_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v35_plan(owner: str) -> dict:
+    """Duck Multi AI V35 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v36 gratuita
+
+def duck_deepening_v36_plan(owner: str) -> dict:
+    """Duck Deepening V36 assistant."""
+    return _simple_plan(
+        "duck_deepening_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v36_plan(owner: str) -> dict:
+    """Duck Multi AI V36 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v9 gratuita
+
+def pi_deepening_v9_plan(owner: str) -> dict:
+    """Pi Deepening V9 assistant."""
+    return _simple_plan(
+        "pi_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v9_plan(owner: str) -> dict:
+    """Pi Multi AI V9 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v49 gratuita
+
+def perplexity_deepening_v49_plan(owner: str) -> dict:
+    """Perplexity Deepening V49 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v49_plan(owner: str) -> dict:
+    """Perplexity Multi AI V49 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v37 gratuita
+
+def duck_deepening_v37_plan(owner: str) -> dict:
+    """Duck Deepening V37 assistant."""
+    return _simple_plan(
+        "duck_deepening_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v37_plan(owner: str) -> dict:
+    """Duck Multi AI V37 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v50 gratuita
+
+def perplexity_deepening_v50_plan(owner: str) -> dict:
+    """Perplexity Deepening V50 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v50_plan(owner: str) -> dict:
+    """Perplexity Multi AI V50 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v38 gratuita
+
+def duck_deepening_v38_plan(owner: str) -> dict:
+    """Duck Deepening V38 assistant."""
+    return _simple_plan(
+        "duck_deepening_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v38_plan(owner: str) -> dict:
+    """Duck Multi AI V38 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v24 gratuita
+
+def aistudio_deepening_v24_plan(owner: str) -> dict:
+    """AI Studio Deepening V24 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v24_plan(owner: str) -> dict:
+    """AI Studio Multi AI V24 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v10 gratuita
+
+def pi_deepening_v10_plan(owner: str) -> dict:
+    """Pi Deepening V10 assistant."""
+    return _simple_plan(
+        "pi_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v10_plan(owner: str) -> dict:
+    """Pi Multi AI V10 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v39 gratuita
+
+def duck_deepening_v39_plan(owner: str) -> dict:
+    """Duck Deepening V39 assistant."""
+    return _simple_plan(
+        "duck_deepening_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v39_plan(owner: str) -> dict:
+    """Duck Multi AI V39 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v51 gratuita
+
+def perplexity_deepening_v51_plan(owner: str) -> dict:
+    """Perplexity Deepening V51 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v51_plan(owner: str) -> dict:
+    """Perplexity Multi AI V51 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v40 gratuita
+
+def duck_deepening_v40_plan(owner: str) -> dict:
+    """Duck Deepening V40 assistant."""
+    return _simple_plan(
+        "duck_deepening_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v40_plan(owner: str) -> dict:
+    """Duck Multi AI V40 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v52 gratuita
+
+def perplexity_deepening_v52_plan(owner: str) -> dict:
+    """Perplexity Deepening V52 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v52_plan(owner: str) -> dict:
+    """Perplexity Multi AI V52 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v41 gratuita
+
+def duck_deepening_v41_plan(owner: str) -> dict:
+    """Duck Deepening V41 assistant."""
+    return _simple_plan(
+        "duck_deepening_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v41_plan(owner: str) -> dict:
+    """Duck Multi AI V41 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v53 gratuita
+
+def perplexity_deepening_v53_plan(owner: str) -> dict:
+    """Perplexity Deepening V53 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v53_plan(owner: str) -> dict:
+    """Perplexity Multi AI V53 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v11 gratuita
+
+def pi_deepening_v11_plan(owner: str) -> dict:
+    """Pi Deepening V11 assistant."""
+    return _simple_plan(
+        "pi_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v11_plan(owner: str) -> dict:
+    """Pi Multi AI V11 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v42 gratuita
+
+def duck_deepening_v42_plan(owner: str) -> dict:
+    """Duck Deepening V42 assistant."""
+    return _simple_plan(
+        "duck_deepening_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v42_plan(owner: str) -> dict:
+    """Duck Multi AI V42 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v25 gratuita
+
+def aistudio_deepening_v25_plan(owner: str) -> dict:
+    """AI Studio Deepening V25 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v25_plan(owner: str) -> dict:
+    """AI Studio Multi AI V25 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v54 gratuita
+
+def perplexity_deepening_v54_plan(owner: str) -> dict:
+    """Perplexity Deepening V54 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v54_plan(owner: str) -> dict:
+    """Perplexity Multi AI V54 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v43 gratuita
+
+def duck_deepening_v43_plan(owner: str) -> dict:
+    """Duck Deepening V43 assistant."""
+    return _simple_plan(
+        "duck_deepening_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v43_plan(owner: str) -> dict:
+    """Duck Multi AI V43 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v44 gratuita
+
+def duck_deepening_v44_plan(owner: str) -> dict:
+    """Duck Deepening V44 assistant."""
+    return _simple_plan(
+        "duck_deepening_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v44_plan(owner: str) -> dict:
+    """Duck Multi AI V44 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v55 gratuita
+
+def perplexity_deepening_v55_plan(owner: str) -> dict:
+    """Perplexity Deepening V55 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v55_plan(owner: str) -> dict:
+    """Perplexity Multi AI V55 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v12 gratuita
+
+def pi_deepening_v12_plan(owner: str) -> dict:
+    """Pi Deepening V12 assistant."""
+    return _simple_plan(
+        "pi_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v12_plan(owner: str) -> dict:
+    """Pi Multi AI V12 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v45 gratuita
+
+def duck_deepening_v45_plan(owner: str) -> dict:
+    """Duck Deepening V45 assistant."""
+    return _simple_plan(
+        "duck_deepening_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v45_plan(owner: str) -> dict:
+    """Duck Multi AI V45 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v56 gratuita
+
+def perplexity_deepening_v56_plan(owner: str) -> dict:
+    """Perplexity Deepening V56 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v56", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v56_plan(owner: str) -> dict:
+    """Perplexity Multi AI V56 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v56", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v46 gratuita
+
+def duck_deepening_v46_plan(owner: str) -> dict:
+    """Duck Deepening V46 assistant."""
+    return _simple_plan(
+        "duck_deepening_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v46_plan(owner: str) -> dict:
+    """Duck Multi AI V46 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v47 gratuita
+
+def duck_deepening_v47_plan(owner: str) -> dict:
+    """Duck Deepening V47 assistant."""
+    return _simple_plan(
+        "duck_deepening_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v47_plan(owner: str) -> dict:
+    """Duck Multi AI V47 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v57 gratuita
+
+def perplexity_deepening_v57_plan(owner: str) -> dict:
+    """Perplexity Deepening V57 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v57", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v57_plan(owner: str) -> dict:
+    """Perplexity Multi AI V57 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v57", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v26 gratuita
+
+def aistudio_deepening_v26_plan(owner: str) -> dict:
+    """AI Studio Deepening V26 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v26_plan(owner: str) -> dict:
+    """AI Studio Multi AI V26 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v48 gratuita
+
+def duck_deepening_v48_plan(owner: str) -> dict:
+    """Duck Deepening V48 assistant."""
+    return _simple_plan(
+        "duck_deepening_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v48_plan(owner: str) -> dict:
+    """Duck Multi AI V48 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v13 gratuita
+
+def pi_deepening_v13_plan(owner: str) -> dict:
+    """Pi Deepening V13 assistant."""
+    return _simple_plan(
+        "pi_deepening_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v13_plan(owner: str) -> dict:
+    """Pi Multi AI V13 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v58 gratuita
+
+def perplexity_deepening_v58_plan(owner: str) -> dict:
+    """Perplexity Deepening V58 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v58", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v58_plan(owner: str) -> dict:
+    """Perplexity Multi AI V58 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v58", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v49 gratuita
+
+def duck_deepening_v49_plan(owner: str) -> dict:
+    """Duck Deepening V49 assistant."""
+    return _simple_plan(
+        "duck_deepening_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v49_plan(owner: str) -> dict:
+    """Duck Multi AI V49 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v46 gratuita
+
+def qwen_deepening_max_v46_plan(owner: str) -> dict:
+    """Qwen Deepening Max V46 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v46_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V46 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v50 gratuita
+
+def duck_deepening_v50_plan(owner: str) -> dict:
+    """Duck Deepening V50 assistant."""
+    return _simple_plan(
+        "duck_deepening_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v50_plan(owner: str) -> dict:
+    """Duck Multi AI V50 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v59 gratuita
+
+def perplexity_deepening_v59_plan(owner: str) -> dict:
+    """Perplexity Deepening V59 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v59", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v59_plan(owner: str) -> dict:
+    """Perplexity Multi AI V59 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v59", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v51 gratuita
+
+def duck_deepening_v51_plan(owner: str) -> dict:
+    """Duck Deepening V51 assistant."""
+    return _simple_plan(
+        "duck_deepening_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v51_plan(owner: str) -> dict:
+    """Duck Multi AI V51 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v60 gratuita
+
+def perplexity_deepening_v60_plan(owner: str) -> dict:
+    """Perplexity Deepening V60 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v60", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v60_plan(owner: str) -> dict:
+    """Perplexity Multi AI V60 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v60", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v14 gratuita
+
+def pi_deepening_v14_plan(owner: str) -> dict:
+    """Pi Deepening V14 assistant."""
+    return _simple_plan(
+        "pi_deepening_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v14_plan(owner: str) -> dict:
+    """Pi Multi AI V14 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v27 gratuita
+
+def aistudio_deepening_v27_plan(owner: str) -> dict:
+    """AI Studio Deepening V27 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v27_plan(owner: str) -> dict:
+    """AI Studio Multi AI V27 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v52 gratuita
+
+def duck_deepening_v52_plan(owner: str) -> dict:
+    """Duck Deepening V52 assistant."""
+    return _simple_plan(
+        "duck_deepening_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v52_plan(owner: str) -> dict:
+    """Duck Multi AI V52 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v61 gratuita
+
+def perplexity_deepening_v61_plan(owner: str) -> dict:
+    """Perplexity Deepening V61 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v61", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v61_plan(owner: str) -> dict:
+    """Perplexity Multi AI V61 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v61", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v53 gratuita
+
+def duck_deepening_v53_plan(owner: str) -> dict:
+    """Duck Deepening V53 assistant."""
+    return _simple_plan(
+        "duck_deepening_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v53_plan(owner: str) -> dict:
+    """Duck Multi AI V53 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v62 gratuita
+
+def perplexity_deepening_v62_plan(owner: str) -> dict:
+    """Perplexity Deepening V62 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v62", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v62_plan(owner: str) -> dict:
+    """Perplexity Multi AI V62 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v62", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v54 gratuita
+
+def duck_deepening_v54_plan(owner: str) -> dict:
+    """Duck Deepening V54 assistant."""
+    return _simple_plan(
+        "duck_deepening_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v54_plan(owner: str) -> dict:
+    """Duck Multi AI V54 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v15 gratuita
+
+def pi_deepening_v15_plan(owner: str) -> dict:
+    """Pi Deepening V15 assistant."""
+    return _simple_plan(
+        "pi_deepening_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v15_plan(owner: str) -> dict:
+    """Pi Multi AI V15 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v63 gratuita
+
+def perplexity_deepening_v63_plan(owner: str) -> dict:
+    """Perplexity Deepening V63 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v63", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v63_plan(owner: str) -> dict:
+    """Perplexity Multi AI V63 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v63", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v55 gratuita
+
+def duck_deepening_v55_plan(owner: str) -> dict:
+    """Duck Deepening V55 assistant."""
+    return _simple_plan(
+        "duck_deepening_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v55_plan(owner: str) -> dict:
+    """Duck Multi AI V55 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v64 gratuita
+
+def perplexity_deepening_v64_plan(owner: str) -> dict:
+    """Perplexity Deepening V64 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v64", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v64_plan(owner: str) -> dict:
+    """Perplexity Multi AI V64 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v64", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v56 gratuita
+
+def duck_deepening_v56_plan(owner: str) -> dict:
+    """Duck Deepening V56 assistant."""
+    return _simple_plan(
+        "duck_deepening_v56", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v56_plan(owner: str) -> dict:
+    """Duck Multi AI V56 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v56", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v28 gratuita
+
+def aistudio_deepening_v28_plan(owner: str) -> dict:
+    """AI Studio Deepening V28 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v28_plan(owner: str) -> dict:
+    """AI Studio Multi AI V28 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v16 gratuita
+
+def pi_deepening_v16_plan(owner: str) -> dict:
+    """Pi Deepening V16 assistant."""
+    return _simple_plan(
+        "pi_deepening_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v16_plan(owner: str) -> dict:
+    """Pi Multi AI V16 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v65 gratuita
+
+def perplexity_deepening_v65_plan(owner: str) -> dict:
+    """Perplexity Deepening V65 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v65", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v65_plan(owner: str) -> dict:
+    """Perplexity Multi AI V65 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v65", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v57 gratuita
+
+def duck_deepening_v57_plan(owner: str) -> dict:
+    """Duck Deepening V57 assistant."""
+    return _simple_plan(
+        "duck_deepening_v57", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v57_plan(owner: str) -> dict:
+    """Duck Multi AI V57 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v57", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v58 gratuita
+
+def duck_deepening_v58_plan(owner: str) -> dict:
+    """Duck Deepening V58 assistant."""
+    return _simple_plan(
+        "duck_deepening_v58", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v58_plan(owner: str) -> dict:
+    """Duck Multi AI V58 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v58", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v66 gratuita
+
+def perplexity_deepening_v66_plan(owner: str) -> dict:
+    """Perplexity Deepening V66 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v66", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v66_plan(owner: str) -> dict:
+    """Perplexity Multi AI V66 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v66", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v59 gratuita
+
+def duck_deepening_v59_plan(owner: str) -> dict:
+    """Duck Deepening V59 assistant."""
+    return _simple_plan(
+        "duck_deepening_v59", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v59_plan(owner: str) -> dict:
+    """Duck Multi AI V59 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v59", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v67 gratuita
+
+def perplexity_deepening_v67_plan(owner: str) -> dict:
+    """Perplexity Deepening V67 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v67", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v67_plan(owner: str) -> dict:
+    """Perplexity Multi AI V67 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v67", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v17 gratuita
+
+def pi_deepening_v17_plan(owner: str) -> dict:
+    """Pi Deepening V17 assistant."""
+    return _simple_plan(
+        "pi_deepening_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v17_plan(owner: str) -> dict:
+    """Pi Multi AI V17 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v17", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v60 gratuita
+
+def duck_deepening_v60_plan(owner: str) -> dict:
+    """Duck Deepening V60 assistant."""
+    return _simple_plan(
+        "duck_deepening_v60", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v60_plan(owner: str) -> dict:
+    """Duck Multi AI V60 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v60", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v68 gratuita
+
+def perplexity_deepening_v68_plan(owner: str) -> dict:
+    """Perplexity Deepening V68 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v68", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v68_plan(owner: str) -> dict:
+    """Perplexity Multi AI V68 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v68", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v29 gratuita
+
+def aistudio_deepening_v29_plan(owner: str) -> dict:
+    """AI Studio Deepening V29 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v29_plan(owner: str) -> dict:
+    """AI Studio Multi AI V29 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v61 gratuita
+
+def duck_deepening_v61_plan(owner: str) -> dict:
+    """Duck Deepening V61 assistant."""
+    return _simple_plan(
+        "duck_deepening_v61", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v61_plan(owner: str) -> dict:
+    """Duck Multi AI V61 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v61", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v69 gratuita
+
+def perplexity_deepening_v69_plan(owner: str) -> dict:
+    """Perplexity Deepening V69 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v69", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v69_plan(owner: str) -> dict:
+    """Perplexity Multi AI V69 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v69", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v62 gratuita
+
+def duck_deepening_v62_plan(owner: str) -> dict:
+    """Duck Deepening V62 assistant."""
+    return _simple_plan(
+        "duck_deepening_v62", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v62_plan(owner: str) -> dict:
+    """Duck Multi AI V62 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v62", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v18 gratuita
+
+def pi_deepening_v18_plan(owner: str) -> dict:
+    """Pi Deepening V18 assistant."""
+    return _simple_plan(
+        "pi_deepening_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v18_plan(owner: str) -> dict:
+    """Pi Multi AI V18 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v18", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v47 gratuita
+
+def qwen_deepening_max_v47_plan(owner: str) -> dict:
+    """Qwen Deepening Max V47 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v47_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V47 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v70 gratuita
+
+def perplexity_deepening_v70_plan(owner: str) -> dict:
+    """Perplexity Deepening V70 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v70", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v70_plan(owner: str) -> dict:
+    """Perplexity Multi AI V70 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v70", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v63 gratuita
+
+def duck_deepening_v63_plan(owner: str) -> dict:
+    """Duck Deepening V63 assistant."""
+    return _simple_plan(
+        "duck_deepening_v63", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v63_plan(owner: str) -> dict:
+    """Duck Multi AI V63 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v63", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v71 gratuita
+
+def perplexity_deepening_v71_plan(owner: str) -> dict:
+    """Perplexity Deepening V71 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v71", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v71_plan(owner: str) -> dict:
+    """Perplexity Multi AI V71 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v71", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v64 gratuita
+
+def duck_deepening_v64_plan(owner: str) -> dict:
+    """Duck Deepening V64 assistant."""
+    return _simple_plan(
+        "duck_deepening_v64", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v64_plan(owner: str) -> dict:
+    """Duck Multi AI V64 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v64", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v30 gratuita
+
+def aistudio_deepening_v30_plan(owner: str) -> dict:
+    """AI Studio Deepening V30 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v30_plan(owner: str) -> dict:
+    """AI Studio Multi AI V30 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v72 gratuita
+
+def perplexity_deepening_v72_plan(owner: str) -> dict:
+    """Perplexity Deepening V72 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v72", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v72_plan(owner: str) -> dict:
+    """Perplexity Multi AI V72 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v72", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v19 gratuita
+
+def pi_deepening_v19_plan(owner: str) -> dict:
+    """Pi Deepening V19 assistant."""
+    return _simple_plan(
+        "pi_deepening_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v19_plan(owner: str) -> dict:
+    """Pi Multi AI V19 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v19", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v65 gratuita
+
+def duck_deepening_v65_plan(owner: str) -> dict:
+    """Duck Deepening V65 assistant."""
+    return _simple_plan(
+        "duck_deepening_v65", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v65_plan(owner: str) -> dict:
+    """Duck Multi AI V65 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v65", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v73 gratuita
+
+def perplexity_deepening_v73_plan(owner: str) -> dict:
+    """Perplexity Deepening V73 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v73", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v73_plan(owner: str) -> dict:
+    """Perplexity Multi AI V73 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v73", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v66 gratuita
+
+def duck_deepening_v66_plan(owner: str) -> dict:
+    """Duck Deepening V66 assistant."""
+    return _simple_plan(
+        "duck_deepening_v66", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v66_plan(owner: str) -> dict:
+    """Duck Multi AI V66 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v66", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v67 gratuita
+
+def duck_deepening_v67_plan(owner: str) -> dict:
+    """Duck Deepening V67 assistant."""
+    return _simple_plan(
+        "duck_deepening_v67", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v67_plan(owner: str) -> dict:
+    """Duck Multi AI V67 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v67", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v74 gratuita
+
+def perplexity_deepening_v74_plan(owner: str) -> dict:
+    """Perplexity Deepening V74 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v74", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v74_plan(owner: str) -> dict:
+    """Perplexity Multi AI V74 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v74", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v68 gratuita
+
+def duck_deepening_v68_plan(owner: str) -> dict:
+    """Duck Deepening V68 assistant."""
+    return _simple_plan(
+        "duck_deepening_v68", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v68_plan(owner: str) -> dict:
+    """Duck Multi AI V68 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v68", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v75 gratuita
+
+def perplexity_deepening_v75_plan(owner: str) -> dict:
+    """Perplexity Deepening V75 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v75", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v75_plan(owner: str) -> dict:
+    """Perplexity Multi AI V75 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v75", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v20 gratuita
+
+def pi_deepening_v20_plan(owner: str) -> dict:
+    """Pi Deepening V20 assistant."""
+    return _simple_plan(
+        "pi_deepening_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v20_plan(owner: str) -> dict:
+    """Pi Multi AI V20 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v20", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v69 gratuita
+
+def duck_deepening_v69_plan(owner: str) -> dict:
+    """Duck Deepening V69 assistant."""
+    return _simple_plan(
+        "duck_deepening_v69", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v69_plan(owner: str) -> dict:
+    """Duck Multi AI V69 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v69", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v70 gratuita
+
+def duck_deepening_v70_plan(owner: str) -> dict:
+    """Duck Deepening V70 assistant."""
+    return _simple_plan(
+        "duck_deepening_v70", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v70_plan(owner: str) -> dict:
+    """Duck Multi AI V70 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v70", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v31 gratuita
+
+def aistudio_deepening_v31_plan(owner: str) -> dict:
+    """AI Studio Deepening V31 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v31_plan(owner: str) -> dict:
+    """AI Studio Multi AI V31 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v76 gratuita
+
+def perplexity_deepening_v76_plan(owner: str) -> dict:
+    """Perplexity Deepening V76 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v76", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v76_plan(owner: str) -> dict:
+    """Perplexity Multi AI V76 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v76", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v71 gratuita
+
+def duck_deepening_v71_plan(owner: str) -> dict:
+    """Duck Deepening V71 assistant."""
+    return _simple_plan(
+        "duck_deepening_v71", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v71_plan(owner: str) -> dict:
+    """Duck Multi AI V71 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v71", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v77 gratuita
+
+def perplexity_deepening_v77_plan(owner: str) -> dict:
+    """Perplexity Deepening V77 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v77", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v77_plan(owner: str) -> dict:
+    """Perplexity Multi AI V77 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v77", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v72 gratuita
+
+def duck_deepening_v72_plan(owner: str) -> dict:
+    """Duck Deepening V72 assistant."""
+    return _simple_plan(
+        "duck_deepening_v72", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v72_plan(owner: str) -> dict:
+    """Duck Multi AI V72 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v72", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v21 gratuita
+
+def pi_deepening_v21_plan(owner: str) -> dict:
+    """Pi Deepening V21 assistant."""
+    return _simple_plan(
+        "pi_deepening_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v21_plan(owner: str) -> dict:
+    """Pi Multi AI V21 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v21", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v73 gratuita
+
+def duck_deepening_v73_plan(owner: str) -> dict:
+    """Duck Deepening V73 assistant."""
+    return _simple_plan(
+        "duck_deepening_v73", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v73_plan(owner: str) -> dict:
+    """Duck Multi AI V73 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v73", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v78 gratuita
+
+def perplexity_deepening_v78_plan(owner: str) -> dict:
+    """Perplexity Deepening V78 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v78", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v78_plan(owner: str) -> dict:
+    """Perplexity Multi AI V78 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v78", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v74 gratuita
+
+def duck_deepening_v74_plan(owner: str) -> dict:
+    """Duck Deepening V74 assistant."""
+    return _simple_plan(
+        "duck_deepening_v74", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v74_plan(owner: str) -> dict:
+    """Duck Multi AI V74 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v74", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v79 gratuita
+
+def perplexity_deepening_v79_plan(owner: str) -> dict:
+    """Perplexity Deepening V79 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v79", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v79_plan(owner: str) -> dict:
+    """Perplexity Multi AI V79 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v79", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v75 gratuita
+
+def duck_deepening_v75_plan(owner: str) -> dict:
+    """Duck Deepening V75 assistant."""
+    return _simple_plan(
+        "duck_deepening_v75", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v75_plan(owner: str) -> dict:
+    """Duck Multi AI V75 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v75", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Google AI Studio rodada profunda v32 gratuita
+
+def aistudio_deepening_v32_plan(owner: str) -> dict:
+    """AI Studio Deepening V32 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v32_plan(owner: str) -> dict:
+    """AI Studio Multi AI V32 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v80 gratuita
+
+def perplexity_deepening_v80_plan(owner: str) -> dict:
+    """Perplexity Deepening V80 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v80", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v80_plan(owner: str) -> dict:
+    """Perplexity Multi AI V80 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v80", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v22 gratuita
+
+def pi_deepening_v22_plan(owner: str) -> dict:
+    """Pi Deepening V22 assistant."""
+    return _simple_plan(
+        "pi_deepening_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v22_plan(owner: str) -> dict:
+    """Pi Multi AI V22 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v22", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v76 gratuita
+
+def duck_deepening_v76_plan(owner: str) -> dict:
+    """Duck Deepening V76 assistant."""
+    return _simple_plan(
+        "duck_deepening_v76", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v76_plan(owner: str) -> dict:
+    """Duck Multi AI V76 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v76", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v48 gratuita
+
+def qwen_deepening_max_v48_plan(owner: str) -> dict:
+    """Qwen Deepening Max V48 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v48_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V48 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v77 gratuita
+
+def duck_deepening_v77_plan(owner: str) -> dict:
+    """Duck Deepening V77 assistant."""
+    return _simple_plan(
+        "duck_deepening_v77", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v77_plan(owner: str) -> dict:
+    """Duck Multi AI V77 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v77", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v81 gratuita
+
+def perplexity_deepening_v81_plan(owner: str) -> dict:
+    """Perplexity Deepening V81 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v81", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v81_plan(owner: str) -> dict:
+    """Perplexity Multi AI V81 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v81", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v78 gratuita
+
+def duck_deepening_v78_plan(owner: str) -> dict:
+    """Duck Deepening V78 assistant."""
+    return _simple_plan(
+        "duck_deepening_v78", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v78_plan(owner: str) -> dict:
+    """Duck Multi AI V78 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v78", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v82 gratuita
+
+def perplexity_deepening_v82_plan(owner: str) -> dict:
+    """Perplexity Deepening V82 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v82", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v82_plan(owner: str) -> dict:
+    """Perplexity Multi AI V82 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v82", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v23 gratuita
+
+def pi_deepening_v23_plan(owner: str) -> dict:
+    """Pi Deepening V23 assistant."""
+    return _simple_plan(
+        "pi_deepening_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v23_plan(owner: str) -> dict:
+    """Pi Multi AI V23 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v23", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck.ai rodada profunda v79 gratuita
+
+def duck_deepening_v79_plan(owner: str) -> dict:
+    """Duck Deepening V79 assistant."""
+    return _simple_plan(
+        "duck_deepening_v79", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v79_plan(owner: str) -> dict:
+    """Duck Multi AI V79 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v79", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v83 gratuita
+
+def perplexity_deepening_v83_plan(owner: str) -> dict:
+    """Perplexity Deepening V83 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v83", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v83_plan(owner: str) -> dict:
+    """Perplexity Multi AI V83 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v83", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v84 gratuita
+
+def perplexity_deepening_v84_plan(owner: str) -> dict:
+    """Perplexity Deepening V84 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v84", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v84_plan(owner: str) -> dict:
+    """Perplexity Multi AI V84 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v84", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v85 gratuita
+
+def perplexity_deepening_v85_plan(owner: str) -> dict:
+    """Perplexity Deepening V85 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v85", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v85_plan(owner: str) -> dict:
+    """Perplexity Multi AI V85 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v85", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v86 gratuita
+
+def perplexity_deepening_v86_plan(owner: str) -> dict:
+    """Perplexity Deepening V86 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v86", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v86_plan(owner: str) -> dict:
+    """Perplexity Multi AI V86 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v86", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v87 gratuita
+
+def perplexity_deepening_v87_plan(owner: str) -> dict:
+    """Perplexity Deepening V87 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v87", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v87_plan(owner: str) -> dict:
+    """Perplexity Multi AI V87 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v87", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v88 gratuita
+
+def perplexity_deepening_v88_plan(owner: str) -> dict:
+    """Perplexity Deepening V88 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v88", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v88_plan(owner: str) -> dict:
+    """Perplexity Multi AI V88 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v88", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v89 gratuita
+
+def perplexity_deepening_v89_plan(owner: str) -> dict:
+    """Perplexity Deepening V89 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v89", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v89_plan(owner: str) -> dict:
+    """Perplexity Multi AI V89 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v89", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v90 gratuita
+
+def perplexity_deepening_v90_plan(owner: str) -> dict:
+    """Perplexity Deepening V90 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v90", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v90_plan(owner: str) -> dict:
+    """Perplexity Multi AI V90 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v90", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v91 gratuita
+
+def perplexity_deepening_v91_plan(owner: str) -> dict:
+    """Perplexity Deepening V91 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v91", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v91_plan(owner: str) -> dict:
+    """Perplexity Multi AI V91 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v91", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v92 gratuita
+
+def perplexity_deepening_v92_plan(owner: str) -> dict:
+    """Perplexity Deepening V92 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v92", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v92_plan(owner: str) -> dict:
+    """Perplexity Multi AI V92 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v92", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v93 gratuita
+
+def perplexity_deepening_v93_plan(owner: str) -> dict:
+    """Perplexity Deepening V93 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v93", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v93_plan(owner: str) -> dict:
+    """Perplexity Multi AI V93 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v93", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v94 gratuita
+
+def perplexity_deepening_v94_plan(owner: str) -> dict:
+    """Perplexity Deepening V94 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v94", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v94_plan(owner: str) -> dict:
+    """Perplexity Multi AI V94 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v94", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v95 gratuita
+
+def perplexity_deepening_v95_plan(owner: str) -> dict:
+    """Perplexity Deepening V95 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v95", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v95_plan(owner: str) -> dict:
+    """Perplexity Multi AI V95 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v95", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v96 gratuita
+
+def perplexity_deepening_v96_plan(owner: str) -> dict:
+    """Perplexity Deepening V96 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v96", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v96_plan(owner: str) -> dict:
+    """Perplexity Multi AI V96 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v96", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v97 gratuita
+
+def perplexity_deepening_v97_plan(owner: str) -> dict:
+    """Perplexity Deepening V97 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v97", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v97_plan(owner: str) -> dict:
+    """Perplexity Multi AI V97 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v97", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v98 gratuita
+
+def perplexity_deepening_v98_plan(owner: str) -> dict:
+    """Perplexity Deepening V98 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v98", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v98_plan(owner: str) -> dict:
+    """Perplexity Multi AI V98 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v98", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Claude rodada profunda v1 gratuita
+
+def claude_deepening_v1_plan(owner: str) -> dict:
+    """Claude Deepening V1 assistant."""
+    return _simple_plan(
+        "claude_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def claude_multi_ai_v1_plan(owner: str) -> dict:
+    """Claude Multi AI V1 assistant."""
+    return _simple_plan(
+        "claude_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v99 gratuita
+
+def perplexity_deepening_v99_plan(owner: str) -> dict:
+    """Perplexity Deepening V99 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v99", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v99_plan(owner: str) -> dict:
+    """Perplexity Multi AI V99 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v99", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v100 gratuita
+
+def perplexity_deepening_v100_plan(owner: str) -> dict:
+    """Perplexity Deepening V100 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v100", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v100_plan(owner: str) -> dict:
+    """Perplexity Multi AI V100 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v100", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Claude rodada profunda v2 gratuita
+
+def claude_deepening_v2_plan(owner: str) -> dict:
+    """Claude Deepening V2 assistant."""
+    return _simple_plan(
+        "claude_deepening_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def claude_multi_ai_v2_plan(owner: str) -> dict:
+    """Claude Multi AI V2 assistant."""
+    return _simple_plan(
+        "claude_multi_ai_v2", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v49 gratuita
+
+def qwen_deepening_max_v49_plan(owner: str) -> dict:
+    """Qwen Deepening Max V49 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v49_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V49 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v24 gratuita
+
+def pi_deepening_v24_plan(owner: str) -> dict:
+    """Pi Deepening V24 assistant."""
+    return _simple_plan(
+        "pi_deepening_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v24_plan(owner: str) -> dict:
+    """Pi Multi AI V24 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v24", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v25 gratuita
+
+def pi_deepening_v25_plan(owner: str) -> dict:
+    """Pi Deepening V25 assistant."""
+    return _simple_plan(
+        "pi_deepening_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v25_plan(owner: str) -> dict:
+    """Pi Multi AI V25 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v25", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v50 gratuita
+
+def qwen_deepening_max_v50_plan(owner: str) -> dict:
+    """Qwen Deepening Max V50 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v50_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V50 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v26 gratuita
+
+def pi_deepening_v26_plan(owner: str) -> dict:
+    """Pi Deepening V26 assistant."""
+    return _simple_plan(
+        "pi_deepening_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v26_plan(owner: str) -> dict:
+    """Pi Multi AI V26 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v26", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v27 gratuita
+
+def pi_deepening_v27_plan(owner: str) -> dict:
+    """Pi Deepening V27 assistant."""
+    return _simple_plan(
+        "pi_deepening_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v27_plan(owner: str) -> dict:
+    """Pi Multi AI V27 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v27", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v51 gratuita
+
+def qwen_deepening_max_v51_plan(owner: str) -> dict:
+    """Qwen Deepening Max V51 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v51_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V51 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v28 gratuita
+
+def pi_deepening_v28_plan(owner: str) -> dict:
+    """Pi Deepening V28 assistant."""
+    return _simple_plan(
+        "pi_deepening_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v28_plan(owner: str) -> dict:
+    """Pi Multi AI V28 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v28", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v29 gratuita
+
+def pi_deepening_v29_plan(owner: str) -> dict:
+    """Pi Deepening V29 assistant."""
+    return _simple_plan(
+        "pi_deepening_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v29_plan(owner: str) -> dict:
+    """Pi Multi AI V29 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v29", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v52 gratuita
+
+def qwen_deepening_max_v52_plan(owner: str) -> dict:
+    """Qwen Deepening Max V52 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v52_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V52 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v30 gratuita
+
+def pi_deepening_v30_plan(owner: str) -> dict:
+    """Pi Deepening V30 assistant."""
+    return _simple_plan(
+        "pi_deepening_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v30_plan(owner: str) -> dict:
+    """Pi Multi AI V30 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v30", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v31 gratuita
+
+def pi_deepening_v31_plan(owner: str) -> dict:
+    """Pi Deepening V31 assistant."""
+    return _simple_plan(
+        "pi_deepening_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v31_plan(owner: str) -> dict:
+    """Pi Multi AI V31 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v31", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v32 gratuita
+
+def pi_deepening_v32_plan(owner: str) -> dict:
+    """Pi Deepening V32 assistant."""
+    return _simple_plan(
+        "pi_deepening_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v32_plan(owner: str) -> dict:
+    """Pi Multi AI V32 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v32", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v53 gratuita
+
+def qwen_deepening_max_v53_plan(owner: str) -> dict:
+    """Qwen Deepening Max V53 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v53_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V53 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v33 gratuita
+
+def pi_deepening_v33_plan(owner: str) -> dict:
+    """Pi Deepening V33 assistant."""
+    return _simple_plan(
+        "pi_deepening_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v33_plan(owner: str) -> dict:
+    """Pi Multi AI V33 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v34 gratuita
+
+def pi_deepening_v34_plan(owner: str) -> dict:
+    """Pi Deepening V34 assistant."""
+    return _simple_plan(
+        "pi_deepening_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v34_plan(owner: str) -> dict:
+    """Pi Multi AI V34 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v35 gratuita
+
+def pi_deepening_v35_plan(owner: str) -> dict:
+    """Pi Deepening V35 assistant."""
+    return _simple_plan(
+        "pi_deepening_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v35_plan(owner: str) -> dict:
+    """Pi Multi AI V35 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v36 gratuita
+
+def pi_deepening_v36_plan(owner: str) -> dict:
+    """Pi Deepening V36 assistant."""
+    return _simple_plan(
+        "pi_deepening_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v36_plan(owner: str) -> dict:
+    """Pi Multi AI V36 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v54 gratuita
+
+def qwen_deepening_max_v54_plan(owner: str) -> dict:
+    """Qwen Deepening Max V54 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v54_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V54 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v37 gratuita
+
+def pi_deepening_v37_plan(owner: str) -> dict:
+    """Pi Deepening V37 assistant."""
+    return _simple_plan(
+        "pi_deepening_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v37_plan(owner: str) -> dict:
+    """Pi Multi AI V37 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v38 gratuita
+
+def pi_deepening_v38_plan(owner: str) -> dict:
+    """Pi Deepening V38 assistant."""
+    return _simple_plan(
+        "pi_deepening_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v38_plan(owner: str) -> dict:
+    """Pi Multi AI V38 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v39 gratuita
+
+def pi_deepening_v39_plan(owner: str) -> dict:
+    """Pi Deepening V39 assistant."""
+    return _simple_plan(
+        "pi_deepening_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v39_plan(owner: str) -> dict:
+    """Pi Multi AI V39 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v40 gratuita
+
+def pi_deepening_v40_plan(owner: str) -> dict:
+    """Pi Deepening V40 assistant."""
+    return _simple_plan(
+        "pi_deepening_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v40_plan(owner: str) -> dict:
+    """Pi Multi AI V40 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# ChatGPT Plus rodada profunda v1
+
+def chatgpt_deepening_v1_plan(owner: str) -> dict:
+    """ChatGPT Deepening V1 assistant."""
+    return _simple_plan(
+        "chatgpt_deepening_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def chatgpt_multi_ai_v1_plan(owner: str) -> dict:
+    """ChatGPT Multi AI V1 assistant."""
+    return _simple_plan(
+        "chatgpt_multi_ai_v1", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v41 gratuita
+
+def pi_deepening_v41_plan(owner: str) -> dict:
+    """Pi Deepening V41 assistant."""
+    return _simple_plan(
+        "pi_deepening_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v41_plan(owner: str) -> dict:
+    """Pi Multi AI V41 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v55 gratuita
+
+def qwen_deepening_max_v55_plan(owner: str) -> dict:
+    """Qwen Deepening Max V55 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v55_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V55 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v42 gratuita
+
+def pi_deepening_v42_plan(owner: str) -> dict:
+    """Pi Deepening V42 assistant."""
+    return _simple_plan(
+        "pi_deepening_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v42_plan(owner: str) -> dict:
+    """Pi Multi AI V42 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v43 gratuita
+
+def pi_deepening_v43_plan(owner: str) -> dict:
+    """Pi Deepening V43 assistant."""
+    return _simple_plan(
+        "pi_deepening_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v43_plan(owner: str) -> dict:
+    """Pi Multi AI V43 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v44 gratuita
+
+def pi_deepening_v44_plan(owner: str) -> dict:
+    """Pi Deepening V44 assistant."""
+    return _simple_plan(
+        "pi_deepening_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v44_plan(owner: str) -> dict:
+    """Pi Multi AI V44 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v56 gratuita
+
+def qwen_deepening_max_v56_plan(owner: str) -> dict:
+    """Qwen Deepening Max V56 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v56", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v56_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V56 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v56", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v45 gratuita
+
+def pi_deepening_v45_plan(owner: str) -> dict:
+    """Pi Deepening V45 assistant."""
+    return _simple_plan(
+        "pi_deepening_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v45_plan(owner: str) -> dict:
+    """Pi Multi AI V45 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v46 gratuita
+
+def pi_deepening_v46_plan(owner: str) -> dict:
+    """Pi Deepening V46 assistant."""
+    return _simple_plan(
+        "pi_deepening_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v46_plan(owner: str) -> dict:
+    """Pi Multi AI V46 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v47 gratuita
+
+def pi_deepening_v47_plan(owner: str) -> dict:
+    """Pi Deepening V47 assistant."""
+    return _simple_plan(
+        "pi_deepening_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v47_plan(owner: str) -> dict:
+    """Pi Multi AI V47 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v57 gratuita
+
+def qwen_deepening_max_v57_plan(owner: str) -> dict:
+    """Qwen Deepening Max V57 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v57", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v57_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V57 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v57", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v48 gratuita
+
+def pi_deepening_v48_plan(owner: str) -> dict:
+    """Pi Deepening V48 assistant."""
+    return _simple_plan(
+        "pi_deepening_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v48_plan(owner: str) -> dict:
+    """Pi Multi AI V48 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v49 gratuita
+
+def pi_deepening_v49_plan(owner: str) -> dict:
+    """Pi Deepening V49 assistant."""
+    return _simple_plan(
+        "pi_deepening_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v49_plan(owner: str) -> dict:
+    """Pi Multi AI V49 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v50 gratuita
+
+def pi_deepening_v50_plan(owner: str) -> dict:
+    """Pi Deepening V50 assistant."""
+    return _simple_plan(
+        "pi_deepening_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v50_plan(owner: str) -> dict:
+    """Pi Multi AI V50 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v58 gratuita
+
+def qwen_deepening_max_v58_plan(owner: str) -> dict:
+    """Qwen Deepening Max V58 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v58", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v58_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V58 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v58", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v51 gratuita
+
+def pi_deepening_v51_plan(owner: str) -> dict:
+    """Pi Deepening V51 assistant."""
+    return _simple_plan(
+        "pi_deepening_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v51_plan(owner: str) -> dict:
+    """Pi Multi AI V51 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v52 gratuita
+
+def pi_deepening_v52_plan(owner: str) -> dict:
+    """Pi Deepening V52 assistant."""
+    return _simple_plan(
+        "pi_deepening_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v52_plan(owner: str) -> dict:
+    """Pi Multi AI V52 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v53 gratuita
+
+def pi_deepening_v53_plan(owner: str) -> dict:
+    """Pi Deepening V53 assistant."""
+    return _simple_plan(
+        "pi_deepening_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v53_plan(owner: str) -> dict:
+    """Pi Multi AI V53 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v59 gratuita
+
+def qwen_deepening_max_v59_plan(owner: str) -> dict:
+    """Qwen Deepening Max V59 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v59", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v59_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V59 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v59", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v54 gratuita
+
+def pi_deepening_v54_plan(owner: str) -> dict:
+    """Pi Deepening V54 assistant."""
+    return _simple_plan(
+        "pi_deepening_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v54_plan(owner: str) -> dict:
+    """Pi Multi AI V54 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v55 gratuita
+
+def pi_deepening_v55_plan(owner: str) -> dict:
+    """Pi Deepening V55 assistant."""
+    return _simple_plan(
+        "pi_deepening_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v55_plan(owner: str) -> dict:
+    """Pi Multi AI V55 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v56 gratuita
+
+def pi_deepening_v56_plan(owner: str) -> dict:
+    """Pi Deepening V56 assistant."""
+    return _simple_plan(
+        "pi_deepening_v56", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v56_plan(owner: str) -> dict:
+    """Pi Multi AI V56 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v56", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v57 gratuita
+
+def pi_deepening_v57_plan(owner: str) -> dict:
+    """Pi Deepening V57 assistant."""
+    return _simple_plan(
+        "pi_deepening_v57", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v57_plan(owner: str) -> dict:
+    """Pi Multi AI V57 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v57", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v60 gratuita
+
+def qwen_deepening_max_v60_plan(owner: str) -> dict:
+    """Qwen Deepening Max V60 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v60", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v60_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V60 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v60", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v58 gratuita
+
+def pi_deepening_v58_plan(owner: str) -> dict:
+    """Pi Deepening V58 assistant."""
+    return _simple_plan(
+        "pi_deepening_v58", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v58_plan(owner: str) -> dict:
+    """Pi Multi AI V58 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v58", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v59 gratuita
+
+def pi_deepening_v59_plan(owner: str) -> dict:
+    """Pi Deepening V59 assistant."""
+    return _simple_plan(
+        "pi_deepening_v59", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v59_plan(owner: str) -> dict:
+    """Pi Multi AI V59 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v59", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v60 gratuita
+
+def pi_deepening_v60_plan(owner: str) -> dict:
+    """Pi Deepening V60 assistant."""
+    return _simple_plan(
+        "pi_deepening_v60", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v60_plan(owner: str) -> dict:
+    """Pi Multi AI V60 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v60", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v61 gratuita
+
+def qwen_deepening_max_v61_plan(owner: str) -> dict:
+    """Qwen Deepening Max V61 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v61", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v61_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V61 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v61", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v61 gratuita
+
+def pi_deepening_v61_plan(owner: str) -> dict:
+    """Pi Deepening V61 assistant."""
+    return _simple_plan(
+        "pi_deepening_v61", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v61_plan(owner: str) -> dict:
+    """Pi Multi AI V61 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v61", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v62 gratuita
+
+def pi_deepening_v62_plan(owner: str) -> dict:
+    """Pi Deepening V62 assistant."""
+    return _simple_plan(
+        "pi_deepening_v62", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v62_plan(owner: str) -> dict:
+    """Pi Multi AI V62 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v62", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v63 gratuita
+
+def pi_deepening_v63_plan(owner: str) -> dict:
+    """Pi Deepening V63 assistant."""
+    return _simple_plan(
+        "pi_deepening_v63", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v63_plan(owner: str) -> dict:
+    """Pi Multi AI V63 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v63", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v62 gratuita
+
+def qwen_deepening_max_v62_plan(owner: str) -> dict:
+    """Qwen Deepening Max V62 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v62", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v62_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V62 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v62", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v64 gratuita
+
+def pi_deepening_v64_plan(owner: str) -> dict:
+    """Pi Deepening V64 assistant."""
+    return _simple_plan(
+        "pi_deepening_v64", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v64_plan(owner: str) -> dict:
+    """Pi Multi AI V64 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v64", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v65 gratuita
+
+def pi_deepening_v65_plan(owner: str) -> dict:
+    """Pi Deepening V65 assistant."""
+    return _simple_plan(
+        "pi_deepening_v65", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v65_plan(owner: str) -> dict:
+    """Pi Multi AI V65 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v65", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v66 gratuita
+
+def pi_deepening_v66_plan(owner: str) -> dict:
+    """Pi Deepening V66 assistant."""
+    return _simple_plan(
+        "pi_deepening_v66", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v66_plan(owner: str) -> dict:
+    """Pi Multi AI V66 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v66", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v63 gratuita
+
+def qwen_deepening_max_v63_plan(owner: str) -> dict:
+    """Qwen Deepening Max V63 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v63", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v63_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V63 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v63", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v67 gratuita
+
+def pi_deepening_v67_plan(owner: str) -> dict:
+    """Pi Deepening V67 assistant."""
+    return _simple_plan(
+        "pi_deepening_v67", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v67_plan(owner: str) -> dict:
+    """Pi Multi AI V67 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v67", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v68 gratuita
+
+def pi_deepening_v68_plan(owner: str) -> dict:
+    """Pi Deepening V68 assistant."""
+    return _simple_plan(
+        "pi_deepening_v68", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v68_plan(owner: str) -> dict:
+    """Pi Multi AI V68 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v68", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v69 gratuita
+
+def pi_deepening_v69_plan(owner: str) -> dict:
+    """Pi Deepening V69 assistant."""
+    return _simple_plan(
+        "pi_deepening_v69", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v69_plan(owner: str) -> dict:
+    """Pi Multi AI V69 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v69", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v70 gratuita
+
+def pi_deepening_v70_plan(owner: str) -> dict:
+    """Pi Deepening V70 assistant."""
+    return _simple_plan(
+        "pi_deepening_v70", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v70_plan(owner: str) -> dict:
+    """Pi Multi AI V70 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v70", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v64 gratuita
+
+def qwen_deepening_max_v64_plan(owner: str) -> dict:
+    """Qwen Deepening Max V64 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v64", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v64_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V64 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v64", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v71 gratuita
+
+def pi_deepening_v71_plan(owner: str) -> dict:
+    """Pi Deepening V71 assistant."""
+    return _simple_plan(
+        "pi_deepening_v71", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v71_plan(owner: str) -> dict:
+    """Pi Multi AI V71 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v71", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v72 gratuita
+
+def pi_deepening_v72_plan(owner: str) -> dict:
+    """Pi Deepening V72 assistant."""
+    return _simple_plan(
+        "pi_deepening_v72", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v72_plan(owner: str) -> dict:
+    """Pi Multi AI V72 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v72", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v73 gratuita
+
+def pi_deepening_v73_plan(owner: str) -> dict:
+    """Pi Deepening V73 assistant."""
+    return _simple_plan(
+        "pi_deepening_v73", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v73_plan(owner: str) -> dict:
+    """Pi Multi AI V73 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v73", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v65 gratuita
+
+def qwen_deepening_max_v65_plan(owner: str) -> dict:
+    """Qwen Deepening Max V65 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v65", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v65_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V65 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v65", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v74 gratuita
+
+def pi_deepening_v74_plan(owner: str) -> dict:
+    """Pi Deepening V74 assistant."""
+    return _simple_plan(
+        "pi_deepening_v74", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v74_plan(owner: str) -> dict:
+    """Pi Multi AI V74 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v74", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v75 gratuita
+
+def pi_deepening_v75_plan(owner: str) -> dict:
+    """Pi Deepening V75 assistant."""
+    return _simple_plan(
+        "pi_deepening_v75", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v75_plan(owner: str) -> dict:
+    """Pi Multi AI V75 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v75", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v76 gratuita
+
+def pi_deepening_v76_plan(owner: str) -> dict:
+    """Pi Deepening V76 assistant."""
+    return _simple_plan(
+        "pi_deepening_v76", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v76_plan(owner: str) -> dict:
+    """Pi Multi AI V76 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v76", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v66 gratuita
+
+def qwen_deepening_max_v66_plan(owner: str) -> dict:
+    """Qwen Deepening Max V66 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v66", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v66_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V66 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v66", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v77 gratuita
+
+def pi_deepening_v77_plan(owner: str) -> dict:
+    """Pi Deepening V77 assistant."""
+    return _simple_plan(
+        "pi_deepening_v77", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v77_plan(owner: str) -> dict:
+    """Pi Multi AI V77 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v77", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v78 gratuita
+
+def pi_deepening_v78_plan(owner: str) -> dict:
+    """Pi Deepening V78 assistant."""
+    return _simple_plan(
+        "pi_deepening_v78", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v78_plan(owner: str) -> dict:
+    """Pi Multi AI V78 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v78", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v79 gratuita
+
+def pi_deepening_v79_plan(owner: str) -> dict:
+    """Pi Deepening V79 assistant."""
+    return _simple_plan(
+        "pi_deepening_v79", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v79_plan(owner: str) -> dict:
+    """Pi Multi AI V79 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v79", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v80 gratuita
+
+def pi_deepening_v80_plan(owner: str) -> dict:
+    """Pi Deepening V80 assistant."""
+    return _simple_plan(
+        "pi_deepening_v80", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v80_plan(owner: str) -> dict:
+    """Pi Multi AI V80 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v80", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v67 gratuita
+
+def qwen_deepening_max_v67_plan(owner: str) -> dict:
+    """Qwen Deepening Max V67 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v67", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v67_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V67 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v67", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v81 gratuita
+
+def pi_deepening_v81_plan(owner: str) -> dict:
+    """Pi Deepening V81 assistant."""
+    return _simple_plan(
+        "pi_deepening_v81", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v81_plan(owner: str) -> dict:
+    """Pi Multi AI V81 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v81", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v82 gratuita
+
+def pi_deepening_v82_plan(owner: str) -> dict:
+    """Pi Deepening V82 assistant."""
+    return _simple_plan(
+        "pi_deepening_v82", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v82_plan(owner: str) -> dict:
+    """Pi Multi AI V82 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v82", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v83 gratuita
+
+def pi_deepening_v83_plan(owner: str) -> dict:
+    """Pi Deepening V83 assistant."""
+    return _simple_plan(
+        "pi_deepening_v83", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v83_plan(owner: str) -> dict:
+    """Pi Multi AI V83 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v83", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v68 gratuita
+
+def qwen_deepening_max_v68_plan(owner: str) -> dict:
+    """Qwen Deepening Max V68 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v68", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v68_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V68 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v68", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v84 gratuita
+
+def pi_deepening_v84_plan(owner: str) -> dict:
+    """Pi Deepening V84 assistant."""
+    return _simple_plan(
+        "pi_deepening_v84", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v84_plan(owner: str) -> dict:
+    """Pi Multi AI V84 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v84", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v85 gratuita
+
+def pi_deepening_v85_plan(owner: str) -> dict:
+    """Pi Deepening V85 assistant."""
+    return _simple_plan(
+        "pi_deepening_v85", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v85_plan(owner: str) -> dict:
+    """Pi Multi AI V85 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v85", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v86 gratuita
+
+def pi_deepening_v86_plan(owner: str) -> dict:
+    """Pi Deepening V86 assistant."""
+    return _simple_plan(
+        "pi_deepening_v86", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v86_plan(owner: str) -> dict:
+    """Pi Multi AI V86 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v86", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v69 gratuita
+
+def qwen_deepening_max_v69_plan(owner: str) -> dict:
+    """Qwen Deepening Max V69 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v69", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v69_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V69 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v69", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v87 gratuita
+
+def pi_deepening_v87_plan(owner: str) -> dict:
+    """Pi Deepening V87 assistant."""
+    return _simple_plan(
+        "pi_deepening_v87", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v87_plan(owner: str) -> dict:
+    """Pi Multi AI V87 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v87", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v88 gratuita
+
+def pi_deepening_v88_plan(owner: str) -> dict:
+    """Pi Deepening V88 assistant."""
+    return _simple_plan(
+        "pi_deepening_v88", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v88_plan(owner: str) -> dict:
+    """Pi Multi AI V88 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v88", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v89 gratuita
+
+def pi_deepening_v89_plan(owner: str) -> dict:
+    """Pi Deepening V89 assistant."""
+    return _simple_plan(
+        "pi_deepening_v89", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v89_plan(owner: str) -> dict:
+    """Pi Multi AI V89 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v89", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v70 gratuita
+
+def qwen_deepening_max_v70_plan(owner: str) -> dict:
+    """Qwen Deepening Max V70 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v70", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v70_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V70 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v70", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v90 gratuita
+
+def pi_deepening_v90_plan(owner: str) -> dict:
+    """Pi Deepening V90 assistant."""
+    return _simple_plan(
+        "pi_deepening_v90", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v90_plan(owner: str) -> dict:
+    """Pi Multi AI V90 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v90", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v91 gratuita
+
+def pi_deepening_v91_plan(owner: str) -> dict:
+    """Pi Deepening V91 assistant."""
+    return _simple_plan(
+        "pi_deepening_v91", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v91_plan(owner: str) -> dict:
+    """Pi Multi AI V91 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v91", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v92 gratuita
+
+def pi_deepening_v92_plan(owner: str) -> dict:
+    """Pi Deepening V92 assistant."""
+    return _simple_plan(
+        "pi_deepening_v92", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v92_plan(owner: str) -> dict:
+    """Pi Multi AI V92 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v92", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v93 gratuita
+
+def pi_deepening_v93_plan(owner: str) -> dict:
+    """Pi Deepening V93 assistant."""
+    return _simple_plan(
+        "pi_deepening_v93", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v93_plan(owner: str) -> dict:
+    """Pi Multi AI V93 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v93", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v71 gratuita
+
+def qwen_deepening_max_v71_plan(owner: str) -> dict:
+    """Qwen Deepening Max V71 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v71", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v71_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V71 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v71", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v94 gratuita
+
+def pi_deepening_v94_plan(owner: str) -> dict:
+    """Pi Deepening V94 assistant."""
+    return _simple_plan(
+        "pi_deepening_v94", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v94_plan(owner: str) -> dict:
+    """Pi Multi AI V94 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v94", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v95 gratuita
+
+def pi_deepening_v95_plan(owner: str) -> dict:
+    """Pi Deepening V95 assistant."""
+    return _simple_plan(
+        "pi_deepening_v95", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v95_plan(owner: str) -> dict:
+    """Pi Multi AI V95 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v95", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v96 gratuita
+
+def pi_deepening_v96_plan(owner: str) -> dict:
+    """Pi Deepening V96 assistant."""
+    return _simple_plan(
+        "pi_deepening_v96", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v96_plan(owner: str) -> dict:
+    """Pi Multi AI V96 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v96", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# ChatGPT rodada profunda v5 Plus
+
+def chatgpt_deepening_v5_plan(owner: str) -> dict:
+    """ChatGPT Deepening V5 assistant."""
+    return _simple_plan(
+        "chatgpt_deepening_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def chatgpt_multi_ai_v5_plan(owner: str) -> dict:
+    """ChatGPT Multi AI V5 assistant."""
+    return _simple_plan(
+        "chatgpt_multi_ai_v5", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v72 gratuita
+
+def qwen_deepening_max_v72_plan(owner: str) -> dict:
+    """Qwen Deepening Max V72 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v72", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v72_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V72 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v72", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v97 gratuita
+
+def pi_deepening_v97_plan(owner: str) -> dict:
+    """Pi Deepening V97 assistant."""
+    return _simple_plan(
+        "pi_deepening_v97", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v97_plan(owner: str) -> dict:
+    """Pi Multi AI V97 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v97", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v98 gratuita
+
+def pi_deepening_v98_plan(owner: str) -> dict:
+    """Pi Deepening V98 assistant."""
+    return _simple_plan(
+        "pi_deepening_v98", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v98_plan(owner: str) -> dict:
+    """Pi Multi AI V98 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v98", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v99 gratuita
+
+def pi_deepening_v99_plan(owner: str) -> dict:
+    """Pi Deepening V99 assistant."""
+    return _simple_plan(
+        "pi_deepening_v99", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v99_plan(owner: str) -> dict:
+    """Pi Multi AI V99 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v99", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v73 gratuita
+
+def qwen_deepening_max_v73_plan(owner: str) -> dict:
+    """Qwen Deepening Max V73 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v73", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v73_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V73 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v73", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v100 gratuita
+
+def pi_deepening_v100_plan(owner: str) -> dict:
+    """Pi Deepening V100 assistant."""
+    return _simple_plan(
+        "pi_deepening_v100", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v100_plan(owner: str) -> dict:
+    """Pi Multi AI V100 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v100", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v101 gratuita
+
+def pi_deepening_v101_plan(owner: str) -> dict:
+    """Pi Deepening V101 assistant."""
+    return _simple_plan(
+        "pi_deepening_v101", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v101_plan(owner: str) -> dict:
+    """Pi Multi AI V101 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v101", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v102 gratuita
+
+def pi_deepening_v102_plan(owner: str) -> dict:
+    """Pi Deepening V102 assistant."""
+    return _simple_plan(
+        "pi_deepening_v102", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v102_plan(owner: str) -> dict:
+    """Pi Multi AI V102 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v102", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v103 gratuita
+
+def pi_deepening_v103_plan(owner: str) -> dict:
+    """Pi Deepening V103 assistant."""
+    return _simple_plan(
+        "pi_deepening_v103", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v103_plan(owner: str) -> dict:
+    """Pi Multi AI V103 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v103", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v74 gratuita
+
+def qwen_deepening_max_v74_plan(owner: str) -> dict:
+    """Qwen Deepening Max V74 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v74", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v74_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V74 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v74", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v104 gratuita
+
+def pi_deepening_v104_plan(owner: str) -> dict:
+    """Pi Deepening V104 assistant."""
+    return _simple_plan(
+        "pi_deepening_v104", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v104_plan(owner: str) -> dict:
+    """Pi Multi AI V104 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v104", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v105 gratuita
+
+def pi_deepening_v105_plan(owner: str) -> dict:
+    """Pi Deepening V105 assistant."""
+    return _simple_plan(
+        "pi_deepening_v105", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v105_plan(owner: str) -> dict:
+    """Pi Multi AI V105 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v105", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v106 gratuita
+
+def pi_deepening_v106_plan(owner: str) -> dict:
+    """Pi Deepening V106 assistant."""
+    return _simple_plan(
+        "pi_deepening_v106", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v106_plan(owner: str) -> dict:
+    """Pi Multi AI V106 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v106", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v75 gratuita
+
+def qwen_deepening_max_v75_plan(owner: str) -> dict:
+    """Qwen Deepening Max V75 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v75", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v75_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V75 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v75", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v107 gratuita
+
+def pi_deepening_v107_plan(owner: str) -> dict:
+    """Pi Deepening V107 assistant."""
+    return _simple_plan(
+        "pi_deepening_v107", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v107_plan(owner: str) -> dict:
+    """Pi Multi AI V107 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v107", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v108 gratuita
+
+def pi_deepening_v108_plan(owner: str) -> dict:
+    """Pi Deepening V108 assistant."""
+    return _simple_plan(
+        "pi_deepening_v108", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v108_plan(owner: str) -> dict:
+    """Pi Multi AI V108 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v108", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v109 gratuita
+
+def pi_deepening_v109_plan(owner: str) -> dict:
+    """Pi Deepening V109 assistant."""
+    return _simple_plan(
+        "pi_deepening_v109", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v109_plan(owner: str) -> dict:
+    """Pi Multi AI V109 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v109", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v76 gratuita
+
+def qwen_deepening_max_v76_plan(owner: str) -> dict:
+    """Qwen Deepening Max V76 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v76", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v76_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V76 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v76", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v110 gratuita
+
+def pi_deepening_v110_plan(owner: str) -> dict:
+    """Pi Deepening V110 assistant."""
+    return _simple_plan(
+        "pi_deepening_v110", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v110_plan(owner: str) -> dict:
+    """Pi Multi AI V110 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v110", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v111 gratuita
+
+def pi_deepening_v111_plan(owner: str) -> dict:
+    """Pi Deepening V111 assistant."""
+    return _simple_plan(
+        "pi_deepening_v111", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v111_plan(owner: str) -> dict:
+    """Pi Multi AI V111 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v111", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v112 gratuita
+
+def pi_deepening_v112_plan(owner: str) -> dict:
+    """Pi Deepening V112 assistant."""
+    return _simple_plan(
+        "pi_deepening_v112", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v112_plan(owner: str) -> dict:
+    """Pi Multi AI V112 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v112", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v113 gratuita
+
+def pi_deepening_v113_plan(owner: str) -> dict:
+    """Pi Deepening V113 assistant."""
+    return _simple_plan(
+        "pi_deepening_v113", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v113_plan(owner: str) -> dict:
+    """Pi Multi AI V113 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v113", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v77 gratuita
+
+def qwen_deepening_max_v77_plan(owner: str) -> dict:
+    """Qwen Deepening Max V77 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v77", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v77_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V77 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v77", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v114 gratuita
+
+def pi_deepening_v114_plan(owner: str) -> dict:
+    """Pi Deepening V114 assistant."""
+    return _simple_plan(
+        "pi_deepening_v114", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v114_plan(owner: str) -> dict:
+    """Pi Multi AI V114 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v114", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v115 gratuita
+
+def pi_deepening_v115_plan(owner: str) -> dict:
+    """Pi Deepening V115 assistant."""
+    return _simple_plan(
+        "pi_deepening_v115", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v115_plan(owner: str) -> dict:
+    """Pi Multi AI V115 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v115", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v116 gratuita
+
+def pi_deepening_v116_plan(owner: str) -> dict:
+    """Pi Deepening V116 assistant."""
+    return _simple_plan(
+        "pi_deepening_v116", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v116_plan(owner: str) -> dict:
+    """Pi Multi AI V116 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v116", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v78 gratuita
+
+def qwen_deepening_max_v78_plan(owner: str) -> dict:
+    """Qwen Deepening Max V78 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v78", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v78_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V78 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v78", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v117 gratuita
+
+def pi_deepening_v117_plan(owner: str) -> dict:
+    """Pi Deepening V117 assistant."""
+    return _simple_plan(
+        "pi_deepening_v117", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v117_plan(owner: str) -> dict:
+    """Pi Multi AI V117 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v117", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v118 gratuita
+
+def pi_deepening_v118_plan(owner: str) -> dict:
+    """Pi Deepening V118 assistant."""
+    return _simple_plan(
+        "pi_deepening_v118", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v118_plan(owner: str) -> dict:
+    """Pi Multi AI V118 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v118", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v7 gratuita
+
+def mistral_deepening_v7_plan(owner: str) -> dict:
+    """Mistral Deepening V7 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v7_plan(owner: str) -> dict:
+    """Mistral Multi AI V7 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v7", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v119 gratuita
+
+def pi_deepening_v119_plan(owner: str) -> dict:
+    """Pi Deepening V119 assistant."""
+    return _simple_plan(
+        "pi_deepening_v119", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v119_plan(owner: str) -> dict:
+    """Pi Multi AI V119 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v119", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v8 gratuita
+
+def mistral_deepening_v8_plan(owner: str) -> dict:
+    """Mistral Deepening V8 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v8_plan(owner: str) -> dict:
+    """Mistral Multi AI V8 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v8", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v33 gratuita
+
+def aistudio_deepening_v33_plan(owner: str) -> dict:
+    """AI Studio Deepening V33 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v33_plan(owner: str) -> dict:
+    """AI Studio Multi AI V33 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v33", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v120 gratuita
+
+def pi_deepening_v120_plan(owner: str) -> dict:
+    """Pi Deepening V120 assistant."""
+    return _simple_plan(
+        "pi_deepening_v120", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v120_plan(owner: str) -> dict:
+    """Pi Multi AI V120 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v120", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v9 gratuita
+
+def mistral_deepening_v9_plan(owner: str) -> dict:
+    """Mistral Deepening V9 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v9_plan(owner: str) -> dict:
+    """Mistral Multi AI V9 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v9", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v79 gratuita
+
+def qwen_deepening_max_v79_plan(owner: str) -> dict:
+    """Qwen Deepening Max V79 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v79", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v79_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V79 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v79", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v10 gratuita
+
+def mistral_deepening_v10_plan(owner: str) -> dict:
+    """Mistral Deepening V10 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v10_plan(owner: str) -> dict:
+    """Mistral Multi AI V10 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v10", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v121 gratuita
+
+def pi_deepening_v121_plan(owner: str) -> dict:
+    """Pi Deepening V121 assistant."""
+    return _simple_plan(
+        "pi_deepening_v121", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v121_plan(owner: str) -> dict:
+    """Pi Multi AI V121 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v121", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v34 gratuita
+
+def aistudio_deepening_v34_plan(owner: str) -> dict:
+    """AI Studio Deepening V34 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v34_plan(owner: str) -> dict:
+    """AI Studio Multi AI V34 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v34", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v11 gratuita
+
+def mistral_deepening_v11_plan(owner: str) -> dict:
+    """Mistral Deepening V11 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v11_plan(owner: str) -> dict:
+    """Mistral Multi AI V11 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v11", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v122 gratuita
+
+def pi_deepening_v122_plan(owner: str) -> dict:
+    """Pi Deepening V122 assistant."""
+    return _simple_plan(
+        "pi_deepening_v122", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v122_plan(owner: str) -> dict:
+    """Pi Multi AI V122 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v122", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v35 gratuita
+
+def aistudio_deepening_v35_plan(owner: str) -> dict:
+    """AI Studio Deepening V35 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v35_plan(owner: str) -> dict:
+    """AI Studio Multi AI V35 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v35", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v12 gratuita
+
+def mistral_deepening_v12_plan(owner: str) -> dict:
+    """Mistral Deepening V12 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v12_plan(owner: str) -> dict:
+    """Mistral Multi AI V12 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v12", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v123 gratuita
+
+def pi_deepening_v123_plan(owner: str) -> dict:
+    """Pi Deepening V123 assistant."""
+    return _simple_plan(
+        "pi_deepening_v123", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v123_plan(owner: str) -> dict:
+    """Pi Multi AI V123 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v123", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v36 gratuita
+
+def aistudio_deepening_v36_plan(owner: str) -> dict:
+    """AI Studio Deepening V36 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v36_plan(owner: str) -> dict:
+    """AI Studio Multi AI V36 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v36", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v124 gratuita
+
+def pi_deepening_v124_plan(owner: str) -> dict:
+    """Pi Deepening V124 assistant."""
+    return _simple_plan(
+        "pi_deepening_v124", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v124_plan(owner: str) -> dict:
+    """Pi Multi AI V124 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v124", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v101 gratuita
+
+def perplexity_deepening_v101_plan(owner: str) -> dict:
+    """Perplexity Deepening V101 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v101", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v101_plan(owner: str) -> dict:
+    """Perplexity Multi AI V101 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v101", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v80 gratuita
+
+def duck_deepening_v80_plan(owner: str) -> dict:
+    """Duck Deepening V80 assistant."""
+    return _simple_plan(
+        "duck_deepening_v80", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v80_plan(owner: str) -> dict:
+    """Duck Multi AI V80 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v80", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v125 gratuita
+
+def pi_deepening_v125_plan(owner: str) -> dict:
+    """Pi Deepening V125 assistant."""
+    return _simple_plan(
+        "pi_deepening_v125", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v125_plan(owner: str) -> dict:
+    """Pi Multi AI V125 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v125", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v80 gratuita
+
+def qwen_deepening_max_v80_plan(owner: str) -> dict:
+    """Qwen Deepening Max V80 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v80", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v80_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V80 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v80", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v102 gratuita
+
+def perplexity_deepening_v102_plan(owner: str) -> dict:
+    """Perplexity Deepening V102 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v102", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v102_plan(owner: str) -> dict:
+    """Perplexity Multi AI V102 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v102", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v81 gratuita
+
+def duck_deepening_v81_plan(owner: str) -> dict:
+    """Duck Deepening V81 assistant."""
+    return _simple_plan(
+        "duck_deepening_v81", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v81_plan(owner: str) -> dict:
+    """Duck Multi AI V81 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v81", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v37 gratuita
+
+def aistudio_deepening_v37_plan(owner: str) -> dict:
+    """AI Studio Deepening V37 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v37_plan(owner: str) -> dict:
+    """AI Studio Multi AI V37 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v37", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v103 gratuita
+
+def perplexity_deepening_v103_plan(owner: str) -> dict:
+    """Perplexity Deepening V103 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v103", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v103_plan(owner: str) -> dict:
+    """Perplexity Multi AI V103 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v103", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v82 gratuita
+
+def duck_deepening_v82_plan(owner: str) -> dict:
+    """Duck Deepening V82 assistant."""
+    return _simple_plan(
+        "duck_deepening_v82", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v82_plan(owner: str) -> dict:
+    """Duck Multi AI V82 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v82", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v126 gratuita
+
+def pi_deepening_v126_plan(owner: str) -> dict:
+    """Pi Deepening V126 assistant."""
+    return _simple_plan(
+        "pi_deepening_v126", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v126_plan(owner: str) -> dict:
+    """Pi Multi AI V126 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v126", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v104 gratuita
+
+def perplexity_deepening_v104_plan(owner: str) -> dict:
+    """Perplexity Deepening V104 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v104", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v104_plan(owner: str) -> dict:
+    """Perplexity Multi AI V104 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v104", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v83 gratuita
+
+def duck_deepening_v83_plan(owner: str) -> dict:
+    """Duck Deepening V83 assistant."""
+    return _simple_plan(
+        "duck_deepening_v83", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v83_plan(owner: str) -> dict:
+    """Duck Multi AI V83 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v83", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v38 gratuita
+
+def aistudio_deepening_v38_plan(owner: str) -> dict:
+    """AI Studio Deepening V38 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v38_plan(owner: str) -> dict:
+    """AI Studio Multi AI V38 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v38", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v84 gratuita
+
+def duck_deepening_v84_plan(owner: str) -> dict:
+    """Duck Deepening V84 assistant."""
+    return _simple_plan(
+        "duck_deepening_v84", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v84_plan(owner: str) -> dict:
+    """Duck Multi AI V84 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v84", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v105 gratuita
+
+def perplexity_deepening_v105_plan(owner: str) -> dict:
+    """Perplexity Deepening V105 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v105", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v105_plan(owner: str) -> dict:
+    """Perplexity Multi AI V105 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v105", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v127 gratuita
+
+def pi_deepening_v127_plan(owner: str) -> dict:
+    """Pi Deepening V127 assistant."""
+    return _simple_plan(
+        "pi_deepening_v127", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v127_plan(owner: str) -> dict:
+    """Pi Multi AI V127 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v127", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v85 gratuita
+
+def duck_deepening_v85_plan(owner: str) -> dict:
+    """Duck Deepening V85 assistant."""
+    return _simple_plan(
+        "duck_deepening_v85", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v85_plan(owner: str) -> dict:
+    """Duck Multi AI V85 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v85", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v106 gratuita
+
+def perplexity_deepening_v106_plan(owner: str) -> dict:
+    """Perplexity Deepening V106 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v106", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v106_plan(owner: str) -> dict:
+    """Perplexity Multi AI V106 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v106", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v39 gratuita
+
+def aistudio_deepening_v39_plan(owner: str) -> dict:
+    """AI Studio Deepening V39 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v39_plan(owner: str) -> dict:
+    """AI Studio Multi AI V39 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v39", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v86 gratuita
+
+def duck_deepening_v86_plan(owner: str) -> dict:
+    """Duck Deepening V86 assistant."""
+    return _simple_plan(
+        "duck_deepening_v86", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v86_plan(owner: str) -> dict:
+    """Duck Multi AI V86 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v86", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v81 gratuita
+
+def qwen_deepening_max_v81_plan(owner: str) -> dict:
+    """Qwen Deepening Max V81 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v81", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v81_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V81 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v81", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v107 gratuita
+
+def perplexity_deepening_v107_plan(owner: str) -> dict:
+    """Perplexity Deepening V107 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v107", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v107_plan(owner: str) -> dict:
+    """Perplexity Multi AI V107 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v107", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v87 gratuita
+
+def duck_deepening_v87_plan(owner: str) -> dict:
+    """Duck Deepening V87 assistant."""
+    return _simple_plan(
+        "duck_deepening_v87", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v87_plan(owner: str) -> dict:
+    """Duck Multi AI V87 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v87", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v108 gratuita
+
+def perplexity_deepening_v108_plan(owner: str) -> dict:
+    """Perplexity Deepening V108 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v108", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v108_plan(owner: str) -> dict:
+    """Perplexity Multi AI V108 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v108", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v128 gratuita
+
+def pi_deepening_v128_plan(owner: str) -> dict:
+    """Pi Deepening V128 assistant."""
+    return _simple_plan(
+        "pi_deepening_v128", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v128_plan(owner: str) -> dict:
+    """Pi Multi AI V128 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v128", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v88 gratuita
+
+def duck_deepening_v88_plan(owner: str) -> dict:
+    """Duck Deepening V88 assistant."""
+    return _simple_plan(
+        "duck_deepening_v88", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v88_plan(owner: str) -> dict:
+    """Duck Multi AI V88 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v88", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v109 gratuita
+
+def perplexity_deepening_v109_plan(owner: str) -> dict:
+    """Perplexity Deepening V109 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v109", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v109_plan(owner: str) -> dict:
+    """Perplexity Multi AI V109 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v109", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v40 gratuita
+
+def aistudio_deepening_v40_plan(owner: str) -> dict:
+    """AI Studio Deepening V40 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v40_plan(owner: str) -> dict:
+    """AI Studio Multi AI V40 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v40", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v89 gratuita
+
+def duck_deepening_v89_plan(owner: str) -> dict:
+    """Duck Deepening V89 assistant."""
+    return _simple_plan(
+        "duck_deepening_v89", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v89_plan(owner: str) -> dict:
+    """Duck Multi AI V89 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v89", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v129 gratuita
+
+def pi_deepening_v129_plan(owner: str) -> dict:
+    """Pi Deepening V129 assistant."""
+    return _simple_plan(
+        "pi_deepening_v129", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v129_plan(owner: str) -> dict:
+    """Pi Multi AI V129 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v129", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v110 gratuita
+
+def perplexity_deepening_v110_plan(owner: str) -> dict:
+    """Perplexity Deepening V110 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v110", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v110_plan(owner: str) -> dict:
+    """Perplexity Multi AI V110 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v110", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v90 gratuita
+
+def duck_deepening_v90_plan(owner: str) -> dict:
+    """Duck Deepening V90 assistant."""
+    return _simple_plan(
+        "duck_deepening_v90", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v90_plan(owner: str) -> dict:
+    """Duck Multi AI V90 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v90", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v130 gratuita
+
+def pi_deepening_v130_plan(owner: str) -> dict:
+    """Pi Deepening V130 assistant."""
+    return _simple_plan(
+        "pi_deepening_v130", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v130_plan(owner: str) -> dict:
+    """Pi Multi AI V130 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v130", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v111 gratuita
+
+def perplexity_deepening_v111_plan(owner: str) -> dict:
+    """Perplexity Deepening V111 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v111", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v111_plan(owner: str) -> dict:
+    """Perplexity Multi AI V111 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v111", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v41 gratuita
+
+def aistudio_deepening_v41_plan(owner: str) -> dict:
+    """AI Studio Deepening V41 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v41_plan(owner: str) -> dict:
+    """AI Studio Multi AI V41 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v41", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v91 gratuita
+
+def duck_deepening_v91_plan(owner: str) -> dict:
+    """Duck Deepening V91 assistant."""
+    return _simple_plan(
+        "duck_deepening_v91", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v91_plan(owner: str) -> dict:
+    """Duck Multi AI V91 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v91", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v82 gratuita
+
+def qwen_deepening_max_v82_plan(owner: str) -> dict:
+    """Qwen Deepening Max V82 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v82", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v82_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V82 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v82", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v92 gratuita
+
+def duck_deepening_v92_plan(owner: str) -> dict:
+    """Duck Deepening V92 assistant."""
+    return _simple_plan(
+        "duck_deepening_v92", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v92_plan(owner: str) -> dict:
+    """Duck Multi AI V92 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v92", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v112 gratuita
+
+def perplexity_deepening_v112_plan(owner: str) -> dict:
+    """Perplexity Deepening V112 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v112", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v112_plan(owner: str) -> dict:
+    """Perplexity Multi AI V112 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v112", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v131 gratuita
+
+def pi_deepening_v131_plan(owner: str) -> dict:
+    """Pi Deepening V131 assistant."""
+    return _simple_plan(
+        "pi_deepening_v131", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v131_plan(owner: str) -> dict:
+    """Pi Multi AI V131 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v131", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v93 gratuita
+
+def duck_deepening_v93_plan(owner: str) -> dict:
+    """Duck Deepening V93 assistant."""
+    return _simple_plan(
+        "duck_deepening_v93", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v93_plan(owner: str) -> dict:
+    """Duck Multi AI V93 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v93", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v113 gratuita
+
+def perplexity_deepening_v113_plan(owner: str) -> dict:
+    """Perplexity Deepening V113 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v113", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v113_plan(owner: str) -> dict:
+    """Perplexity Multi AI V113 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v113", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v42 gratuita
+
+def aistudio_deepening_v42_plan(owner: str) -> dict:
+    """AI Studio Deepening V42 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v42_plan(owner: str) -> dict:
+    """AI Studio Multi AI V42 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v42", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v132 gratuita
+
+def pi_deepening_v132_plan(owner: str) -> dict:
+    """Pi Deepening V132 assistant."""
+    return _simple_plan(
+        "pi_deepening_v132", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v132_plan(owner: str) -> dict:
+    """Pi Multi AI V132 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v132", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v94 gratuita
+
+def duck_deepening_v94_plan(owner: str) -> dict:
+    """Duck Deepening V94 assistant."""
+    return _simple_plan(
+        "duck_deepening_v94", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v94_plan(owner: str) -> dict:
+    """Duck Multi AI V94 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v94", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v114 gratuita
+
+def perplexity_deepening_v114_plan(owner: str) -> dict:
+    """Perplexity Deepening V114 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v114", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v114_plan(owner: str) -> dict:
+    """Perplexity Multi AI V114 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v114", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v133 gratuita
+
+def pi_deepening_v133_plan(owner: str) -> dict:
+    """Pi Deepening V133 assistant."""
+    return _simple_plan(
+        "pi_deepening_v133", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v133_plan(owner: str) -> dict:
+    """Pi Multi AI V133 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v133", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v95 gratuita
+
+def duck_deepening_v95_plan(owner: str) -> dict:
+    """Duck Deepening V95 assistant."""
+    return _simple_plan(
+        "duck_deepening_v95", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v95_plan(owner: str) -> dict:
+    """Duck Multi AI V95 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v95", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v115 gratuita
+
+def perplexity_deepening_v115_plan(owner: str) -> dict:
+    """Perplexity Deepening V115 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v115", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v115_plan(owner: str) -> dict:
+    """Perplexity Multi AI V115 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v115", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v43 gratuita
+
+def aistudio_deepening_v43_plan(owner: str) -> dict:
+    """AI Studio Deepening V43 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v43_plan(owner: str) -> dict:
+    """AI Studio Multi AI V43 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v43", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v134 gratuita
+
+def pi_deepening_v134_plan(owner: str) -> dict:
+    """Pi Deepening V134 assistant."""
+    return _simple_plan(
+        "pi_deepening_v134", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v134_plan(owner: str) -> dict:
+    """Pi Multi AI V134 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v134", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v96 gratuita
+
+def duck_deepening_v96_plan(owner: str) -> dict:
+    """Duck Deepening V96 assistant."""
+    return _simple_plan(
+        "duck_deepening_v96", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v96_plan(owner: str) -> dict:
+    """Duck Multi AI V96 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v96", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v116 gratuita
+
+def perplexity_deepening_v116_plan(owner: str) -> dict:
+    """Perplexity Deepening V116 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v116", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v116_plan(owner: str) -> dict:
+    """Perplexity Multi AI V116 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v116", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v135 gratuita
+
+def pi_deepening_v135_plan(owner: str) -> dict:
+    """Pi Deepening V135 assistant."""
+    return _simple_plan(
+        "pi_deepening_v135", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v135_plan(owner: str) -> dict:
+    """Pi Multi AI V135 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v135", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v97 gratuita
+
+def duck_deepening_v97_plan(owner: str) -> dict:
+    """Duck Deepening V97 assistant."""
+    return _simple_plan(
+        "duck_deepening_v97", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v97_plan(owner: str) -> dict:
+    """Duck Multi AI V97 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v97", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v83 gratuita
+
+def qwen_deepening_max_v83_plan(owner: str) -> dict:
+    """Qwen Deepening Max V83 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v83", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v83_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V83 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v83", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v117 gratuita
+
+def perplexity_deepening_v117_plan(owner: str) -> dict:
+    """Perplexity Deepening V117 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v117", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v117_plan(owner: str) -> dict:
+    """Perplexity Multi AI V117 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v117", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v98 gratuita
+
+def duck_deepening_v98_plan(owner: str) -> dict:
+    """Duck Deepening V98 assistant."""
+    return _simple_plan(
+        "duck_deepening_v98", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v98_plan(owner: str) -> dict:
+    """Duck Multi AI V98 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v98", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v44 gratuita
+
+def aistudio_deepening_v44_plan(owner: str) -> dict:
+    """AI Studio Deepening V44 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v44_plan(owner: str) -> dict:
+    """AI Studio Multi AI V44 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v44", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v136 gratuita
+
+def pi_deepening_v136_plan(owner: str) -> dict:
+    """Pi Deepening V136 assistant."""
+    return _simple_plan(
+        "pi_deepening_v136", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v136_plan(owner: str) -> dict:
+    """Pi Multi AI V136 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v136", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v99 gratuita
+
+def duck_deepening_v99_plan(owner: str) -> dict:
+    """Duck Deepening V99 assistant."""
+    return _simple_plan(
+        "duck_deepening_v99", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v99_plan(owner: str) -> dict:
+    """Duck Multi AI V99 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v99", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v118 gratuita
+
+def perplexity_deepening_v118_plan(owner: str) -> dict:
+    """Perplexity Deepening V118 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v118", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v118_plan(owner: str) -> dict:
+    """Perplexity Multi AI V118 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v118", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v137 gratuita
+
+def pi_deepening_v137_plan(owner: str) -> dict:
+    """Pi Deepening V137 assistant."""
+    return _simple_plan(
+        "pi_deepening_v137", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v137_plan(owner: str) -> dict:
+    """Pi Multi AI V137 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v137", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v100 gratuita
+
+def duck_deepening_v100_plan(owner: str) -> dict:
+    """Duck Deepening V100 assistant."""
+    return _simple_plan(
+        "duck_deepening_v100", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v100_plan(owner: str) -> dict:
+    """Duck Multi AI V100 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v100", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v119 gratuita
+
+def perplexity_deepening_v119_plan(owner: str) -> dict:
+    """Perplexity Deepening V119 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v119", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v119_plan(owner: str) -> dict:
+    """Perplexity Multi AI V119 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v119", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v45 gratuita
+
+def aistudio_deepening_v45_plan(owner: str) -> dict:
+    """AI Studio Deepening V45 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v45_plan(owner: str) -> dict:
+    """AI Studio Multi AI V45 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v45", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v138 gratuita
+
+def pi_deepening_v138_plan(owner: str) -> dict:
+    """Pi Deepening V138 assistant."""
+    return _simple_plan(
+        "pi_deepening_v138", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v138_plan(owner: str) -> dict:
+    """Pi Multi AI V138 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v138", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v101 gratuita
+
+def duck_deepening_v101_plan(owner: str) -> dict:
+    """Duck Deepening V101 assistant."""
+    return _simple_plan(
+        "duck_deepening_v101", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v101_plan(owner: str) -> dict:
+    """Duck Multi AI V101 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v101", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v120 gratuita
+
+def perplexity_deepening_v120_plan(owner: str) -> dict:
+    """Perplexity Deepening V120 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v120", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v120_plan(owner: str) -> dict:
+    """Perplexity Multi AI V120 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v120", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v139 gratuita
+
+def pi_deepening_v139_plan(owner: str) -> dict:
+    """Pi Deepening V139 assistant."""
+    return _simple_plan(
+        "pi_deepening_v139", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v139_plan(owner: str) -> dict:
+    """Pi Multi AI V139 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v139", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v102 gratuita
+
+def duck_deepening_v102_plan(owner: str) -> dict:
+    """Duck Deepening V102 assistant."""
+    return _simple_plan(
+        "duck_deepening_v102", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v102_plan(owner: str) -> dict:
+    """Duck Multi AI V102 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v102", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v84 gratuita
+
+def qwen_deepening_max_v84_plan(owner: str) -> dict:
+    """Qwen Deepening Max V84 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v84", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v84_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V84 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v84", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v121 gratuita
+
+def perplexity_deepening_v121_plan(owner: str) -> dict:
+    """Perplexity Deepening V121 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v121", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v121_plan(owner: str) -> dict:
+    """Perplexity Multi AI V121 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v121", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v46 gratuita
+
+def aistudio_deepening_v46_plan(owner: str) -> dict:
+    """AI Studio Deepening V46 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v46_plan(owner: str) -> dict:
+    """AI Studio Multi AI V46 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v46", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v103 gratuita
+
+def duck_deepening_v103_plan(owner: str) -> dict:
+    """Duck Deepening V103 assistant."""
+    return _simple_plan(
+        "duck_deepening_v103", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v103_plan(owner: str) -> dict:
+    """Duck Multi AI V103 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v103", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v122 gratuita
+
+def perplexity_deepening_v122_plan(owner: str) -> dict:
+    """Perplexity Deepening V122 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v122", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v122_plan(owner: str) -> dict:
+    """Perplexity Multi AI V122 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v122", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v140 gratuita
+
+def pi_deepening_v140_plan(owner: str) -> dict:
+    """Pi Deepening V140 assistant."""
+    return _simple_plan(
+        "pi_deepening_v140", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v140_plan(owner: str) -> dict:
+    """Pi Multi AI V140 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v140", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v104 gratuita
+
+def duck_deepening_v104_plan(owner: str) -> dict:
+    """Duck Deepening V104 assistant."""
+    return _simple_plan(
+        "duck_deepening_v104", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v104_plan(owner: str) -> dict:
+    """Duck Multi AI V104 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v104", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v123 gratuita
+
+def perplexity_deepening_v123_plan(owner: str) -> dict:
+    """Perplexity Deepening V123 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v123", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v123_plan(owner: str) -> dict:
+    """Perplexity Multi AI V123 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v123", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v47 gratuita
+
+def aistudio_deepening_v47_plan(owner: str) -> dict:
+    """AI Studio Deepening V47 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v47_plan(owner: str) -> dict:
+    """AI Studio Multi AI V47 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v47", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v141 gratuita
+
+def pi_deepening_v141_plan(owner: str) -> dict:
+    """Pi Deepening V141 assistant."""
+    return _simple_plan(
+        "pi_deepening_v141", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v141_plan(owner: str) -> dict:
+    """Pi Multi AI V141 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v141", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v105 gratuita
+
+def duck_deepening_v105_plan(owner: str) -> dict:
+    """Duck Deepening V105 assistant."""
+    return _simple_plan(
+        "duck_deepening_v105", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v105_plan(owner: str) -> dict:
+    """Duck Multi AI V105 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v105", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v124 gratuita
+
+def perplexity_deepening_v124_plan(owner: str) -> dict:
+    """Perplexity Deepening V124 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v124", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v124_plan(owner: str) -> dict:
+    """Perplexity Multi AI V124 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v124", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v142 gratuita
+
+def pi_deepening_v142_plan(owner: str) -> dict:
+    """Pi Deepening V142 assistant."""
+    return _simple_plan(
+        "pi_deepening_v142", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v142_plan(owner: str) -> dict:
+    """Pi Multi AI V142 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v142", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v106 gratuita
+
+def duck_deepening_v106_plan(owner: str) -> dict:
+    """Duck Deepening V106 assistant."""
+    return _simple_plan(
+        "duck_deepening_v106", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v106_plan(owner: str) -> dict:
+    """Duck Multi AI V106 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v106", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v125 gratuita
+
+def perplexity_deepening_v125_plan(owner: str) -> dict:
+    """Perplexity Deepening V125 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v125", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v125_plan(owner: str) -> dict:
+    """Perplexity Multi AI V125 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v125", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v48 gratuita
+
+def aistudio_deepening_v48_plan(owner: str) -> dict:
+    """AI Studio Deepening V48 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v48_plan(owner: str) -> dict:
+    """AI Studio Multi AI V48 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v48", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v107 gratuita
+
+def duck_deepening_v107_plan(owner: str) -> dict:
+    """Duck Deepening V107 assistant."""
+    return _simple_plan(
+        "duck_deepening_v107", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v107_plan(owner: str) -> dict:
+    """Duck Multi AI V107 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v107", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v126 gratuita
+
+def perplexity_deepening_v126_plan(owner: str) -> dict:
+    """Perplexity Deepening V126 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v126", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v126_plan(owner: str) -> dict:
+    """Perplexity Multi AI V126 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v126", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v143 gratuita
+
+def pi_deepening_v143_plan(owner: str) -> dict:
+    """Pi Deepening V143 assistant."""
+    return _simple_plan(
+        "pi_deepening_v143", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v143_plan(owner: str) -> dict:
+    """Pi Multi AI V143 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v143", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v108 gratuita
+
+def duck_deepening_v108_plan(owner: str) -> dict:
+    """Duck Deepening V108 assistant."""
+    return _simple_plan(
+        "duck_deepening_v108", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v108_plan(owner: str) -> dict:
+    """Duck Multi AI V108 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v108", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v85 gratuita
+
+def qwen_deepening_max_v85_plan(owner: str) -> dict:
+    """Qwen Deepening Max V85 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v85", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v85_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V85 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v85", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v127 gratuita
+
+def perplexity_deepening_v127_plan(owner: str) -> dict:
+    """Perplexity Deepening V127 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v127", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v127_plan(owner: str) -> dict:
+    """Perplexity Multi AI V127 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v127", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v109 gratuita
+
+def duck_deepening_v109_plan(owner: str) -> dict:
+    """Duck Deepening V109 assistant."""
+    return _simple_plan(
+        "duck_deepening_v109", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v109_plan(owner: str) -> dict:
+    """Duck Multi AI V109 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v109", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v49 gratuita
+
+def aistudio_deepening_v49_plan(owner: str) -> dict:
+    """AI Studio Deepening V49 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v49_plan(owner: str) -> dict:
+    """AI Studio Multi AI V49 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v49", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v110 gratuita
+
+def duck_deepening_v110_plan(owner: str) -> dict:
+    """Duck Deepening V110 assistant."""
+    return _simple_plan(
+        "duck_deepening_v110", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v110_plan(owner: str) -> dict:
+    """Duck Multi AI V110 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v110", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v128 gratuita
+
+def perplexity_deepening_v128_plan(owner: str) -> dict:
+    """Perplexity Deepening V128 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v128", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v128_plan(owner: str) -> dict:
+    """Perplexity Multi AI V128 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v128", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v111 gratuita
+
+def duck_deepening_v111_plan(owner: str) -> dict:
+    """Duck Deepening V111 assistant."""
+    return _simple_plan(
+        "duck_deepening_v111", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v111_plan(owner: str) -> dict:
+    """Duck Multi AI V111 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v111", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v144 gratuita
+
+def pi_deepening_v144_plan(owner: str) -> dict:
+    """Pi Deepening V144 assistant."""
+    return _simple_plan(
+        "pi_deepening_v144", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v144_plan(owner: str) -> dict:
+    """Pi Multi AI V144 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v144", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v129 gratuita
+
+def perplexity_deepening_v129_plan(owner: str) -> dict:
+    """Perplexity Deepening V129 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v129", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v129_plan(owner: str) -> dict:
+    """Perplexity Multi AI V129 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v129", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v112 gratuita
+
+def duck_deepening_v112_plan(owner: str) -> dict:
+    """Duck Deepening V112 assistant."""
+    return _simple_plan(
+        "duck_deepening_v112", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v112_plan(owner: str) -> dict:
+    """Duck Multi AI V112 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v112", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v50 gratuita
+
+def aistudio_deepening_v50_plan(owner: str) -> dict:
+    """AI Studio Deepening V50 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v50_plan(owner: str) -> dict:
+    """AI Studio Multi AI V50 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v50", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v145 gratuita
+
+def pi_deepening_v145_plan(owner: str) -> dict:
+    """Pi Deepening V145 assistant."""
+    return _simple_plan(
+        "pi_deepening_v145", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v145_plan(owner: str) -> dict:
+    """Pi Multi AI V145 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v145", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v130 gratuita
+
+def perplexity_deepening_v130_plan(owner: str) -> dict:
+    """Perplexity Deepening V130 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v130", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v130_plan(owner: str) -> dict:
+    """Perplexity Multi AI V130 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v130", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v113 gratuita
+
+def duck_deepening_v113_plan(owner: str) -> dict:
+    """Duck Deepening V113 assistant."""
+    return _simple_plan(
+        "duck_deepening_v113", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v113_plan(owner: str) -> dict:
+    """Duck Multi AI V113 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v113", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v131 gratuita
+
+def perplexity_deepening_v131_plan(owner: str) -> dict:
+    """Perplexity Deepening V131 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v131", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v131_plan(owner: str) -> dict:
+    """Perplexity Multi AI V131 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v131", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v114 gratuita
+
+def duck_deepening_v114_plan(owner: str) -> dict:
+    """Duck Deepening V114 assistant."""
+    return _simple_plan(
+        "duck_deepening_v114", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v114_plan(owner: str) -> dict:
+    """Duck Multi AI V114 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v114", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v146 gratuita
+
+def pi_deepening_v146_plan(owner: str) -> dict:
+    """Pi Deepening V146 assistant."""
+    return _simple_plan(
+        "pi_deepening_v146", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v146_plan(owner: str) -> dict:
+    """Pi Multi AI V146 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v146", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v51 gratuita
+
+def aistudio_deepening_v51_plan(owner: str) -> dict:
+    """AI Studio Deepening V51 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v51_plan(owner: str) -> dict:
+    """AI Studio Multi AI V51 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v51", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v115 gratuita
+
+def duck_deepening_v115_plan(owner: str) -> dict:
+    """Duck Deepening V115 assistant."""
+    return _simple_plan(
+        "duck_deepening_v115", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v115_plan(owner: str) -> dict:
+    """Duck Multi AI V115 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v115", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v132 gratuita
+
+def perplexity_deepening_v132_plan(owner: str) -> dict:
+    """Perplexity Deepening V132 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v132", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v132_plan(owner: str) -> dict:
+    """Perplexity Multi AI V132 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v132", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v86 gratuita
+
+def qwen_deepening_max_v86_plan(owner: str) -> dict:
+    """Qwen Deepening Max V86 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v86", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v86_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V86 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v86", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v116 gratuita
+
+def duck_deepening_v116_plan(owner: str) -> dict:
+    """Duck Deepening V116 assistant."""
+    return _simple_plan(
+        "duck_deepening_v116", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v116_plan(owner: str) -> dict:
+    """Duck Multi AI V116 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v116", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v133 gratuita
+
+def perplexity_deepening_v133_plan(owner: str) -> dict:
+    """Perplexity Deepening V133 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v133", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v133_plan(owner: str) -> dict:
+    """Perplexity Multi AI V133 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v133", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v147 gratuita
+
+def pi_deepening_v147_plan(owner: str) -> dict:
+    """Pi Deepening V147 assistant."""
+    return _simple_plan(
+        "pi_deepening_v147", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v147_plan(owner: str) -> dict:
+    """Pi Multi AI V147 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v147", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v117 gratuita
+
+def duck_deepening_v117_plan(owner: str) -> dict:
+    """Duck Deepening V117 assistant."""
+    return _simple_plan(
+        "duck_deepening_v117", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v117_plan(owner: str) -> dict:
+    """Duck Multi AI V117 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v117", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v52 gratuita
+
+def aistudio_deepening_v52_plan(owner: str) -> dict:
+    """AI Studio Deepening V52 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v52_plan(owner: str) -> dict:
+    """AI Studio Multi AI V52 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v52", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v134 gratuita
+
+def perplexity_deepening_v134_plan(owner: str) -> dict:
+    """Perplexity Deepening V134 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v134", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v134_plan(owner: str) -> dict:
+    """Perplexity Multi AI V134 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v134", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v118 gratuita
+
+def duck_deepening_v118_plan(owner: str) -> dict:
+    """Duck Deepening V118 assistant."""
+    return _simple_plan(
+        "duck_deepening_v118", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v118_plan(owner: str) -> dict:
+    """Duck Multi AI V118 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v118", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v148 gratuita
+
+def pi_deepening_v148_plan(owner: str) -> dict:
+    """Pi Deepening V148 assistant."""
+    return _simple_plan(
+        "pi_deepening_v148", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v148_plan(owner: str) -> dict:
+    """Pi Multi AI V148 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v148", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v119 gratuita
+
+def duck_deepening_v119_plan(owner: str) -> dict:
+    """Duck Deepening V119 assistant."""
+    return _simple_plan(
+        "duck_deepening_v119", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v119_plan(owner: str) -> dict:
+    """Duck Multi AI V119 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v119", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v135 gratuita
+
+def perplexity_deepening_v135_plan(owner: str) -> dict:
+    """Perplexity Deepening V135 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v135", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v135_plan(owner: str) -> dict:
+    """Perplexity Multi AI V135 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v135", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v149 gratuita
+
+def pi_deepening_v149_plan(owner: str) -> dict:
+    """Pi Deepening V149 assistant."""
+    return _simple_plan(
+        "pi_deepening_v149", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v149_plan(owner: str) -> dict:
+    """Pi Multi AI V149 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v149", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v87 gratuita
+
+def qwen_deepening_max_v87_plan(owner: str) -> dict:
+    """Qwen Deepening Max V87 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v87", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v87_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V87 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v87", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v120 gratuita
+
+def duck_deepening_v120_plan(owner: str) -> dict:
+    """Duck Deepening V120 assistant."""
+    return _simple_plan(
+        "duck_deepening_v120", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v120_plan(owner: str) -> dict:
+    """Duck Multi AI V120 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v120", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v121 gratuita
+
+def duck_deepening_v121_plan(owner: str) -> dict:
+    """Duck Deepening V121 assistant."""
+    return _simple_plan(
+        "duck_deepening_v121", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v121_plan(owner: str) -> dict:
+    """Duck Multi AI V121 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v121", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v53 gratuita
+
+def aistudio_deepening_v53_plan(owner: str) -> dict:
+    """AI Studio Deepening V53 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v53_plan(owner: str) -> dict:
+    """AI Studio Multi AI V53 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v53", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v136 gratuita
+
+def perplexity_deepening_v136_plan(owner: str) -> dict:
+    """Perplexity Deepening V136 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v136", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v136_plan(owner: str) -> dict:
+    """Perplexity Multi AI V136 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v136", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v122 gratuita
+
+def duck_deepening_v122_plan(owner: str) -> dict:
+    """Duck Deepening V122 assistant."""
+    return _simple_plan(
+        "duck_deepening_v122", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v122_plan(owner: str) -> dict:
+    """Duck Multi AI V122 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v122", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v137 gratuita
+
+def perplexity_deepening_v137_plan(owner: str) -> dict:
+    """Perplexity Deepening V137 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v137", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v137_plan(owner: str) -> dict:
+    """Perplexity Multi AI V137 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v137", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v150 gratuita
+
+def pi_deepening_v150_plan(owner: str) -> dict:
+    """Pi Deepening V150 assistant."""
+    return _simple_plan(
+        "pi_deepening_v150", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v150_plan(owner: str) -> dict:
+    """Pi Multi AI V150 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v150", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v123 gratuita
+
+def duck_deepening_v123_plan(owner: str) -> dict:
+    """Duck Deepening V123 assistant."""
+    return _simple_plan(
+        "duck_deepening_v123", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v123_plan(owner: str) -> dict:
+    """Duck Multi AI V123 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v123", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v138 gratuita
+
+def perplexity_deepening_v138_plan(owner: str) -> dict:
+    """Perplexity Deepening V138 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v138", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v138_plan(owner: str) -> dict:
+    """Perplexity Multi AI V138 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v138", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v54 gratuita
+
+def aistudio_deepening_v54_plan(owner: str) -> dict:
+    """AI Studio Deepening V54 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v54_plan(owner: str) -> dict:
+    """AI Studio Multi AI V54 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v54", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v151 gratuita
+
+def pi_deepening_v151_plan(owner: str) -> dict:
+    """Pi Deepening V151 assistant."""
+    return _simple_plan(
+        "pi_deepening_v151", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v151_plan(owner: str) -> dict:
+    """Pi Multi AI V151 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v151", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v124 gratuita
+
+def duck_deepening_v124_plan(owner: str) -> dict:
+    """Duck Deepening V124 assistant."""
+    return _simple_plan(
+        "duck_deepening_v124", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v124_plan(owner: str) -> dict:
+    """Duck Multi AI V124 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v124", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v139 gratuita
+
+def perplexity_deepening_v139_plan(owner: str) -> dict:
+    """Perplexity Deepening V139 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v139", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v139_plan(owner: str) -> dict:
+    """Perplexity Multi AI V139 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v139", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v152 gratuita
+
+def pi_deepening_v152_plan(owner: str) -> dict:
+    """Pi Deepening V152 assistant."""
+    return _simple_plan(
+        "pi_deepening_v152", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v152_plan(owner: str) -> dict:
+    """Pi Multi AI V152 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v152", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v88 gratuita
+
+def qwen_deepening_max_v88_plan(owner: str) -> dict:
+    """Qwen Deepening Max V88 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v88", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v88_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V88 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v88", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v125 gratuita
+
+def duck_deepening_v125_plan(owner: str) -> dict:
+    """Duck Deepening V125 assistant."""
+    return _simple_plan(
+        "duck_deepening_v125", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v125_plan(owner: str) -> dict:
+    """Duck Multi AI V125 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v125", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# AI Studio rodada profunda v55 gratuita
+
+def aistudio_deepening_v55_plan(owner: str) -> dict:
+    """AI Studio Deepening V55 assistant."""
+    return _simple_plan(
+        "aistudio_deepening_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def aistudio_multi_ai_v55_plan(owner: str) -> dict:
+    """AI Studio Multi AI V55 assistant."""
+    return _simple_plan(
+        "aistudio_multi_ai_v55", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v140 gratuita
+
+def perplexity_deepening_v140_plan(owner: str) -> dict:
+    """Perplexity Deepening V140 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v140", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v140_plan(owner: str) -> dict:
+    """Perplexity Multi AI V140 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v140", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v153 gratuita
+
+def pi_deepening_v153_plan(owner: str) -> dict:
+    """Pi Deepening V153 assistant."""
+    return _simple_plan(
+        "pi_deepening_v153", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v153_plan(owner: str) -> dict:
+    """Pi Multi AI V153 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v153", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v126 gratuita
+
+def duck_deepening_v126_plan(owner: str) -> dict:
+    """Duck Deepening V126 assistant."""
+    return _simple_plan(
+        "duck_deepening_v126", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v126_plan(owner: str) -> dict:
+    """Duck Multi AI V126 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v126", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v141 gratuita
+
+def perplexity_deepening_v141_plan(owner: str) -> dict:
+    """Perplexity Deepening V141 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v141", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v141_plan(owner: str) -> dict:
+    """Perplexity Multi AI V141 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v141", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v154 gratuita
+
+def pi_deepening_v154_plan(owner: str) -> dict:
+    """Pi Deepening V154 assistant."""
+    return _simple_plan(
+        "pi_deepening_v154", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v154_plan(owner: str) -> dict:
+    """Pi Multi AI V154 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v154", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v127 gratuita
+
+def duck_deepening_v127_plan(owner: str) -> dict:
+    """Duck Deepening V127 assistant."""
+    return _simple_plan(
+        "duck_deepening_v127", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v127_plan(owner: str) -> dict:
+    """Duck Multi AI V127 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v127", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v142 gratuita
+
+def perplexity_deepening_v142_plan(owner: str) -> dict:
+    """Perplexity Deepening V142 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v142", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v142_plan(owner: str) -> dict:
+    """Perplexity Multi AI V142 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v142", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Claude rodada profunda v3 gratuita
+
+def claude_deepening_v3_plan(owner: str) -> dict:
+    """Claude Deepening V3 assistant."""
+    return _simple_plan(
+        "claude_deepening_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def claude_multi_ai_v3_plan(owner: str) -> dict:
+    """Claude Multi AI V3 assistant."""
+    return _simple_plan(
+        "claude_multi_ai_v3", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v128 gratuita
+
+def duck_deepening_v128_plan(owner: str) -> dict:
+    """Duck Deepening V128 assistant."""
+    return _simple_plan(
+        "duck_deepening_v128", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v128_plan(owner: str) -> dict:
+    """Duck Multi AI V128 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v128", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v143 gratuita
+
+def perplexity_deepening_v143_plan(owner: str) -> dict:
+    """Perplexity Deepening V143 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v143", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v143_plan(owner: str) -> dict:
+    """Perplexity Multi AI V143 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v143", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v129 gratuita
+
+def duck_deepening_v129_plan(owner: str) -> dict:
+    """Duck Deepening V129 assistant."""
+    return _simple_plan(
+        "duck_deepening_v129", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v129_plan(owner: str) -> dict:
+    """Duck Multi AI V129 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v129", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v155 gratuita
+
+def pi_deepening_v155_plan(owner: str) -> dict:
+    """Pi Deepening V155 assistant."""
+    return _simple_plan(
+        "pi_deepening_v155", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v155_plan(owner: str) -> dict:
+    """Pi Multi AI V155 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v155", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v89 gratuita
+
+def qwen_deepening_max_v89_plan(owner: str) -> dict:
+    """Qwen Deepening Max V89 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v89", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v89_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V89 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v89", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v130 gratuita
+
+def duck_deepening_v130_plan(owner: str) -> dict:
+    """Duck Deepening V130 assistant."""
+    return _simple_plan(
+        "duck_deepening_v130", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v130_plan(owner: str) -> dict:
+    """Duck Multi AI V130 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v130", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v144 gratuita
+
+def perplexity_deepening_v144_plan(owner: str) -> dict:
+    """Perplexity Deepening V144 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v144", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v144_plan(owner: str) -> dict:
+    """Perplexity Multi AI V144 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v144", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v131 gratuita
+
+def duck_deepening_v131_plan(owner: str) -> dict:
+    """Duck Deepening V131 assistant."""
+    return _simple_plan(
+        "duck_deepening_v131", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v131_plan(owner: str) -> dict:
+    """Duck Multi AI V131 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v131", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v145 gratuita
+
+def perplexity_deepening_v145_plan(owner: str) -> dict:
+    """Perplexity Deepening V145 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v145", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v145_plan(owner: str) -> dict:
+    """Perplexity Multi AI V145 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v145", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v132 gratuita
+
+def duck_deepening_v132_plan(owner: str) -> dict:
+    """Duck Deepening V132 assistant."""
+    return _simple_plan(
+        "duck_deepening_v132", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v132_plan(owner: str) -> dict:
+    """Duck Multi AI V132 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v132", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v133 gratuita
+
+def duck_deepening_v133_plan(owner: str) -> dict:
+    """Duck Deepening V133 assistant."""
+    return _simple_plan(
+        "duck_deepening_v133", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v133_plan(owner: str) -> dict:
+    """Duck Multi AI V133 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v133", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v146 gratuita
+
+def perplexity_deepening_v146_plan(owner: str) -> dict:
+    """Perplexity Deepening V146 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v146", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v146_plan(owner: str) -> dict:
+    """Perplexity Multi AI V146 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v146", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v156 gratuita
+
+def pi_deepening_v156_plan(owner: str) -> dict:
+    """Pi Deepening V156 assistant."""
+    return _simple_plan(
+        "pi_deepening_v156", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v156_plan(owner: str) -> dict:
+    """Pi Multi AI V156 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v156", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v134 gratuita
+
+def duck_deepening_v134_plan(owner: str) -> dict:
+    """Duck Deepening V134 assistant."""
+    return _simple_plan(
+        "duck_deepening_v134", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v134_plan(owner: str) -> dict:
+    """Duck Multi AI V134 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v134", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v147 gratuita
+
+def perplexity_deepening_v147_plan(owner: str) -> dict:
+    """Perplexity Deepening V147 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v147", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v147_plan(owner: str) -> dict:
+    """Perplexity Multi AI V147 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v147", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v157 gratuita
+
+def pi_deepening_v157_plan(owner: str) -> dict:
+    """Pi Deepening V157 assistant."""
+    return _simple_plan(
+        "pi_deepening_v157", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v157_plan(owner: str) -> dict:
+    """Pi Multi AI V157 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v157", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v135 gratuita
+
+def duck_deepening_v135_plan(owner: str) -> dict:
+    """Duck Deepening V135 assistant."""
+    return _simple_plan(
+        "duck_deepening_v135", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v135_plan(owner: str) -> dict:
+    """Duck Multi AI V135 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v135", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v148 gratuita
+
+def perplexity_deepening_v148_plan(owner: str) -> dict:
+    """Perplexity Deepening V148 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v148", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v148_plan(owner: str) -> dict:
+    """Perplexity Multi AI V148 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v148", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v136 gratuita
+
+def duck_deepening_v136_plan(owner: str) -> dict:
+    """Duck Deepening V136 assistant."""
+    return _simple_plan(
+        "duck_deepening_v136", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v136_plan(owner: str) -> dict:
+    """Duck Multi AI V136 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v136", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v149 gratuita
+
+def perplexity_deepening_v149_plan(owner: str) -> dict:
+    """Perplexity Deepening V149 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v149", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v149_plan(owner: str) -> dict:
+    """Perplexity Multi AI V149 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v149", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v158 gratuita
+
+def pi_deepening_v158_plan(owner: str) -> dict:
+    """Pi Deepening V158 assistant."""
+    return _simple_plan(
+        "pi_deepening_v158", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v158_plan(owner: str) -> dict:
+    """Pi Multi AI V158 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v158", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v137 gratuita
+
+def duck_deepening_v137_plan(owner: str) -> dict:
+    """Duck Deepening V137 assistant."""
+    return _simple_plan(
+        "duck_deepening_v137", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v137_plan(owner: str) -> dict:
+    """Duck Multi AI V137 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v137", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v150 gratuita
+
+def perplexity_deepening_v150_plan(owner: str) -> dict:
+    """Perplexity Deepening V150 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v150", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v150_plan(owner: str) -> dict:
+    """Perplexity Multi AI V150 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v150", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v159 gratuita
+
+def pi_deepening_v159_plan(owner: str) -> dict:
+    """Pi Deepening V159 assistant."""
+    return _simple_plan(
+        "pi_deepening_v159", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v159_plan(owner: str) -> dict:
+    """Pi Multi AI V159 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v159", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v138 gratuita
+
+def duck_deepening_v138_plan(owner: str) -> dict:
+    """Duck Deepening V138 assistant."""
+    return _simple_plan(
+        "duck_deepening_v138", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v138_plan(owner: str) -> dict:
+    """Duck Multi AI V138 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v138", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v90 gratuita
+
+def qwen_deepening_max_v90_plan(owner: str) -> dict:
+    """Qwen Deepening Max V90 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v90", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v90_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V90 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v90", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v151 gratuita
+
+def perplexity_deepening_v151_plan(owner: str) -> dict:
+    """Perplexity Deepening V151 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v151", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v151_plan(owner: str) -> dict:
+    """Perplexity Multi AI V151 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v151", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v139 gratuita
+
+def duck_deepening_v139_plan(owner: str) -> dict:
+    """Duck Deepening V139 assistant."""
+    return _simple_plan(
+        "duck_deepening_v139", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v139_plan(owner: str) -> dict:
+    """Duck Multi AI V139 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v139", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v152 gratuita
+
+def perplexity_deepening_v152_plan(owner: str) -> dict:
+    """Perplexity Deepening V152 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v152", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v152_plan(owner: str) -> dict:
+    """Perplexity Multi AI V152 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v152", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v140 gratuita
+
+def duck_deepening_v140_plan(owner: str) -> dict:
+    """Duck Deepening V140 assistant."""
+    return _simple_plan(
+        "duck_deepening_v140", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v140_plan(owner: str) -> dict:
+    """Duck Multi AI V140 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v140", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v160 gratuita
+
+def pi_deepening_v160_plan(owner: str) -> dict:
+    """Pi Deepening V160 assistant."""
+    return _simple_plan(
+        "pi_deepening_v160", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v160_plan(owner: str) -> dict:
+    """Pi Multi AI V160 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v160", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v153 gratuita
+
+def perplexity_deepening_v153_plan(owner: str) -> dict:
+    """Perplexity Deepening V153 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v153", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v153_plan(owner: str) -> dict:
+    """Perplexity Multi AI V153 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v153", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v141 gratuita
+
+def duck_deepening_v141_plan(owner: str) -> dict:
+    """Duck Deepening V141 assistant."""
+    return _simple_plan(
+        "duck_deepening_v141", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v141_plan(owner: str) -> dict:
+    """Duck Multi AI V141 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v141", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v154 gratuita
+
+def perplexity_deepening_v154_plan(owner: str) -> dict:
+    """Perplexity Deepening V154 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v154", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v154_plan(owner: str) -> dict:
+    """Perplexity Multi AI V154 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v154", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v161 gratuita
+
+def pi_deepening_v161_plan(owner: str) -> dict:
+    """Pi Deepening V161 assistant."""
+    return _simple_plan(
+        "pi_deepening_v161", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v161_plan(owner: str) -> dict:
+    """Pi Multi AI V161 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v161", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v142 gratuita
+
+def duck_deepening_v142_plan(owner: str) -> dict:
+    """Duck Deepening V142 assistant."""
+    return _simple_plan(
+        "duck_deepening_v142", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v142_plan(owner: str) -> dict:
+    """Duck Multi AI V142 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v142", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v155 gratuita
+
+def perplexity_deepening_v155_plan(owner: str) -> dict:
+    """Perplexity Deepening V155 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v155", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v155_plan(owner: str) -> dict:
+    """Perplexity Multi AI V155 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v155", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v143 gratuita
+
+def duck_deepening_v143_plan(owner: str) -> dict:
+    """Duck Deepening V143 assistant."""
+    return _simple_plan(
+        "duck_deepening_v143", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v143_plan(owner: str) -> dict:
+    """Duck Multi AI V143 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v143", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v156 gratuita
+
+def perplexity_deepening_v156_plan(owner: str) -> dict:
+    """Perplexity Deepening V156 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v156", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v156_plan(owner: str) -> dict:
+    """Perplexity Multi AI V156 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v156", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v162 gratuita
+
+def pi_deepening_v162_plan(owner: str) -> dict:
+    """Pi Deepening V162 assistant."""
+    return _simple_plan(
+        "pi_deepening_v162", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v162_plan(owner: str) -> dict:
+    """Pi Multi AI V162 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v162", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v144 gratuita
+
+def duck_deepening_v144_plan(owner: str) -> dict:
+    """Duck Deepening V144 assistant."""
+    return _simple_plan(
+        "duck_deepening_v144", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v144_plan(owner: str) -> dict:
+    """Duck Multi AI V144 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v144", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v157 gratuita
+
+def perplexity_deepening_v157_plan(owner: str) -> dict:
+    """Perplexity Deepening V157 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v157", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v157_plan(owner: str) -> dict:
+    """Perplexity Multi AI V157 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v157", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v145 gratuita
+
+def duck_deepening_v145_plan(owner: str) -> dict:
+    """Duck Deepening V145 assistant."""
+    return _simple_plan(
+        "duck_deepening_v145", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v145_plan(owner: str) -> dict:
+    """Duck Multi AI V145 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v145", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v163 gratuita
+
+def pi_deepening_v163_plan(owner: str) -> dict:
+    """Pi Deepening V163 assistant."""
+    return _simple_plan(
+        "pi_deepening_v163", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v163_plan(owner: str) -> dict:
+    """Pi Multi AI V163 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v163", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v91 gratuita
+
+def qwen_deepening_max_v91_plan(owner: str) -> dict:
+    """Qwen Deepening Max V91 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v91", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v91_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V91 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v91", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v146 gratuita
+
+def duck_deepening_v146_plan(owner: str) -> dict:
+    """Duck Deepening V146 assistant."""
+    return _simple_plan(
+        "duck_deepening_v146", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v146_plan(owner: str) -> dict:
+    """Duck Multi AI V146 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v146", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v158 gratuita
+
+def perplexity_deepening_v158_plan(owner: str) -> dict:
+    """Perplexity Deepening V158 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v158", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v158_plan(owner: str) -> dict:
+    """Perplexity Multi AI V158 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v158", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v147 gratuita
+
+def duck_deepening_v147_plan(owner: str) -> dict:
+    """Duck Deepening V147 assistant."""
+    return _simple_plan(
+        "duck_deepening_v147", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v147_plan(owner: str) -> dict:
+    """Duck Multi AI V147 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v147", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v159 gratuita
+
+def perplexity_deepening_v159_plan(owner: str) -> dict:
+    """Perplexity Deepening V159 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v159", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v159_plan(owner: str) -> dict:
+    """Perplexity Multi AI V159 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v159", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v164 gratuita
+
+def pi_deepening_v164_plan(owner: str) -> dict:
+    """Pi Deepening V164 assistant."""
+    return _simple_plan(
+        "pi_deepening_v164", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v164_plan(owner: str) -> dict:
+    """Pi Multi AI V164 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v164", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v148 gratuita
+
+def duck_deepening_v148_plan(owner: str) -> dict:
+    """Duck Deepening V148 assistant."""
+    return _simple_plan(
+        "duck_deepening_v148", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v148_plan(owner: str) -> dict:
+    """Duck Multi AI V148 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v148", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v160 gratuita
+
+def perplexity_deepening_v160_plan(owner: str) -> dict:
+    """Perplexity Deepening V160 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v160", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v160_plan(owner: str) -> dict:
+    """Perplexity Multi AI V160 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v160", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v149 gratuita
+
+def duck_deepening_v149_plan(owner: str) -> dict:
+    """Duck Deepening V149 assistant."""
+    return _simple_plan(
+        "duck_deepening_v149", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v149_plan(owner: str) -> dict:
+    """Duck Multi AI V149 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v149", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v165 gratuita
+
+def pi_deepening_v165_plan(owner: str) -> dict:
+    """Pi Deepening V165 assistant."""
+    return _simple_plan(
+        "pi_deepening_v165", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v165_plan(owner: str) -> dict:
+    """Pi Multi AI V165 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v165", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v161 gratuita
+
+def perplexity_deepening_v161_plan(owner: str) -> dict:
+    """Perplexity Deepening V161 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v161", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v161_plan(owner: str) -> dict:
+    """Perplexity Multi AI V161 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v161", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v150 gratuita
+
+def duck_deepening_v150_plan(owner: str) -> dict:
+    """Duck Deepening V150 assistant."""
+    return _simple_plan(
+        "duck_deepening_v150", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v150_plan(owner: str) -> dict:
+    """Duck Multi AI V150 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v150", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v162 gratuita
+
+def perplexity_deepening_v162_plan(owner: str) -> dict:
+    """Perplexity Deepening V162 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v162", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v162_plan(owner: str) -> dict:
+    """Perplexity Multi AI V162 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v162", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v151 gratuita
+
+def duck_deepening_v151_plan(owner: str) -> dict:
+    """Duck Deepening V151 assistant."""
+    return _simple_plan(
+        "duck_deepening_v151", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v151_plan(owner: str) -> dict:
+    """Duck Multi AI V151 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v151", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v166 gratuita
+
+def pi_deepening_v166_plan(owner: str) -> dict:
+    """Pi Deepening V166 assistant."""
+    return _simple_plan(
+        "pi_deepening_v166", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v166_plan(owner: str) -> dict:
+    """Pi Multi AI V166 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v166", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v163 gratuita
+
+def perplexity_deepening_v163_plan(owner: str) -> dict:
+    """Perplexity Deepening V163 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v163", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v163_plan(owner: str) -> dict:
+    """Perplexity Multi AI V163 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v163", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v152 gratuita
+
+def duck_deepening_v152_plan(owner: str) -> dict:
+    """Duck Deepening V152 assistant."""
+    return _simple_plan(
+        "duck_deepening_v152", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v152_plan(owner: str) -> dict:
+    """Duck Multi AI V152 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v152", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v164 gratuita
+
+def perplexity_deepening_v164_plan(owner: str) -> dict:
+    """Perplexity Deepening V164 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v164", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v164_plan(owner: str) -> dict:
+    """Perplexity Multi AI V164 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v164", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v153 gratuita
+
+def duck_deepening_v153_plan(owner: str) -> dict:
+    """Duck Deepening V153 assistant."""
+    return _simple_plan(
+        "duck_deepening_v153", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v153_plan(owner: str) -> dict:
+    """Duck Multi AI V153 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v153", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v165 gratuita
+
+def perplexity_deepening_v165_plan(owner: str) -> dict:
+    """Perplexity Deepening V165 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v165", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v165_plan(owner: str) -> dict:
+    """Perplexity Multi AI V165 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v165", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v167 gratuita
+
+def pi_deepening_v167_plan(owner: str) -> dict:
+    """Pi Deepening V167 assistant."""
+    return _simple_plan(
+        "pi_deepening_v167", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v167_plan(owner: str) -> dict:
+    """Pi Multi AI V167 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v167", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v154 gratuita
+
+def duck_deepening_v154_plan(owner: str) -> dict:
+    """Duck Deepening V154 assistant."""
+    return _simple_plan(
+        "duck_deepening_v154", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v154_plan(owner: str) -> dict:
+    """Duck Multi AI V154 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v154", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v166 gratuita
+
+def perplexity_deepening_v166_plan(owner: str) -> dict:
+    """Perplexity Deepening V166 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v166", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v166_plan(owner: str) -> dict:
+    """Perplexity Multi AI V166 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v166", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v155 gratuita
+
+def duck_deepening_v155_plan(owner: str) -> dict:
+    """Duck Deepening V155 assistant."""
+    return _simple_plan(
+        "duck_deepening_v155", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v155_plan(owner: str) -> dict:
+    """Duck Multi AI V155 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v155", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v92 gratuita
+
+def qwen_deepening_max_v92_plan(owner: str) -> dict:
+    """Qwen Deepening Max V92 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v92", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v92_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V92 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v92", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v156 gratuita
+
+def duck_deepening_v156_plan(owner: str) -> dict:
+    """Duck Deepening V156 assistant."""
+    return _simple_plan(
+        "duck_deepening_v156", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v156_plan(owner: str) -> dict:
+    """Duck Multi AI V156 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v156", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v167 gratuita
+
+def perplexity_deepening_v167_plan(owner: str) -> dict:
+    """Perplexity Deepening V167 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v167", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v167_plan(owner: str) -> dict:
+    """Perplexity Multi AI V167 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v167", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v168 gratuita
+
+def pi_deepening_v168_plan(owner: str) -> dict:
+    """Pi Deepening V168 assistant."""
+    return _simple_plan(
+        "pi_deepening_v168", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v168_plan(owner: str) -> dict:
+    """Pi Multi AI V168 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v168", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v157 gratuita
+
+def duck_deepening_v157_plan(owner: str) -> dict:
+    """Duck Deepening V157 assistant."""
+    return _simple_plan(
+        "duck_deepening_v157", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v157_plan(owner: str) -> dict:
+    """Duck Multi AI V157 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v157", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v168 gratuita
+
+def perplexity_deepening_v168_plan(owner: str) -> dict:
+    """Perplexity Deepening V168 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v168", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v168_plan(owner: str) -> dict:
+    """Perplexity Multi AI V168 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v168", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v158 gratuita
+
+def duck_deepening_v158_plan(owner: str) -> dict:
+    """Duck Deepening V158 assistant."""
+    return _simple_plan(
+        "duck_deepening_v158", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v158_plan(owner: str) -> dict:
+    """Duck Multi AI V158 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v158", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v169 gratuita
+
+def perplexity_deepening_v169_plan(owner: str) -> dict:
+    """Perplexity Deepening V169 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v169", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v169_plan(owner: str) -> dict:
+    """Perplexity Multi AI V169 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v169", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v159 gratuita
+
+def duck_deepening_v159_plan(owner: str) -> dict:
+    """Duck Deepening V159 assistant."""
+    return _simple_plan(
+        "duck_deepening_v159", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v159_plan(owner: str) -> dict:
+    """Duck Multi AI V159 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v159", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v169 gratuita
+
+def pi_deepening_v169_plan(owner: str) -> dict:
+    """Pi Deepening V169 assistant."""
+    return _simple_plan(
+        "pi_deepening_v169", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v169_plan(owner: str) -> dict:
+    """Pi Multi AI V169 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v169", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v170 gratuita
+
+def perplexity_deepening_v170_plan(owner: str) -> dict:
+    """Perplexity Deepening V170 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v170", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v170_plan(owner: str) -> dict:
+    """Perplexity Multi AI V170 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v170", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v160 gratuita
+
+def duck_deepening_v160_plan(owner: str) -> dict:
+    """Duck Deepening V160 assistant."""
+    return _simple_plan(
+        "duck_deepening_v160", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v160_plan(owner: str) -> dict:
+    """Duck Multi AI V160 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v160", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v171 gratuita
+
+def perplexity_deepening_v171_plan(owner: str) -> dict:
+    """Perplexity Deepening V171 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v171", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v171_plan(owner: str) -> dict:
+    """Perplexity Multi AI V171 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v171", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v170 gratuita
+
+def pi_deepening_v170_plan(owner: str) -> dict:
+    """Pi Deepening V170 assistant."""
+    return _simple_plan(
+        "pi_deepening_v170", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v170_plan(owner: str) -> dict:
+    """Pi Multi AI V170 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v170", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v161 gratuita
+
+def duck_deepening_v161_plan(owner: str) -> dict:
+    """Duck Deepening V161 assistant."""
+    return _simple_plan(
+        "duck_deepening_v161", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v161_plan(owner: str) -> dict:
+    """Duck Multi AI V161 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v161", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v172 gratuita
+
+def perplexity_deepening_v172_plan(owner: str) -> dict:
+    """Perplexity Deepening V172 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v172", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v172_plan(owner: str) -> dict:
+    """Perplexity Multi AI V172 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v172", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v162 gratuita
+
+def duck_deepening_v162_plan(owner: str) -> dict:
+    """Duck Deepening V162 assistant."""
+    return _simple_plan(
+        "duck_deepening_v162", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v162_plan(owner: str) -> dict:
+    """Duck Multi AI V162 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v162", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v173 gratuita
+
+def perplexity_deepening_v173_plan(owner: str) -> dict:
+    """Perplexity Deepening V173 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v173", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v173_plan(owner: str) -> dict:
+    """Perplexity Multi AI V173 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v173", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v163 gratuita
+
+def duck_deepening_v163_plan(owner: str) -> dict:
+    """Duck Deepening V163 assistant."""
+    return _simple_plan(
+        "duck_deepening_v163", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v163_plan(owner: str) -> dict:
+    """Duck Multi AI V163 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v163", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v171 gratuita
+
+def pi_deepening_v171_plan(owner: str) -> dict:
+    """Pi Deepening V171 assistant."""
+    return _simple_plan(
+        "pi_deepening_v171", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v171_plan(owner: str) -> dict:
+    """Pi Multi AI V171 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v171", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v174 gratuita
+
+def perplexity_deepening_v174_plan(owner: str) -> dict:
+    """Perplexity Deepening V174 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v174", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v174_plan(owner: str) -> dict:
+    """Perplexity Multi AI V174 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v174", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v164 gratuita
+
+def duck_deepening_v164_plan(owner: str) -> dict:
+    """Duck Deepening V164 assistant."""
+    return _simple_plan(
+        "duck_deepening_v164", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v164_plan(owner: str) -> dict:
+    """Duck Multi AI V164 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v164", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v165 gratuita
+
+def duck_deepening_v165_plan(owner: str) -> dict:
+    """Duck Deepening V165 assistant."""
+    return _simple_plan(
+        "duck_deepening_v165", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v165_plan(owner: str) -> dict:
+    """Duck Multi AI V165 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v165", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v175 gratuita
+
+def perplexity_deepening_v175_plan(owner: str) -> dict:
+    """Perplexity Deepening V175 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v175", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v175_plan(owner: str) -> dict:
+    """Perplexity Multi AI V175 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v175", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v166 gratuita
+
+def duck_deepening_v166_plan(owner: str) -> dict:
+    """Duck Deepening V166 assistant."""
+    return _simple_plan(
+        "duck_deepening_v166", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v166_plan(owner: str) -> dict:
+    """Duck Multi AI V166 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v166", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v176 gratuita
+
+def perplexity_deepening_v176_plan(owner: str) -> dict:
+    """Perplexity Deepening V176 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v176", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v176_plan(owner: str) -> dict:
+    """Perplexity Multi AI V176 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v176", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v172 gratuita
+
+def pi_deepening_v172_plan(owner: str) -> dict:
+    """Pi Deepening V172 assistant."""
+    return _simple_plan(
+        "pi_deepening_v172", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v172_plan(owner: str) -> dict:
+    """Pi Multi AI V172 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v172", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v93 gratuita
+
+def qwen_deepening_max_v93_plan(owner: str) -> dict:
+    """Qwen Deepening Max V93 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v93", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v93_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V93 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v93", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v167 gratuita
+
+def duck_deepening_v167_plan(owner: str) -> dict:
+    """Duck Deepening V167 assistant."""
+    return _simple_plan(
+        "duck_deepening_v167", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v167_plan(owner: str) -> dict:
+    """Duck Multi AI V167 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v167", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v177 gratuita
+
+def perplexity_deepening_v177_plan(owner: str) -> dict:
+    """Perplexity Deepening V177 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v177", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v177_plan(owner: str) -> dict:
+    """Perplexity Multi AI V177 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v177", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v168 gratuita
+
+def duck_deepening_v168_plan(owner: str) -> dict:
+    """Duck Deepening V168 assistant."""
+    return _simple_plan(
+        "duck_deepening_v168", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v168_plan(owner: str) -> dict:
+    """Duck Multi AI V168 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v168", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v173 gratuita
+
+def pi_deepening_v173_plan(owner: str) -> dict:
+    """Pi Deepening V173 assistant."""
+    return _simple_plan(
+        "pi_deepening_v173", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v173_plan(owner: str) -> dict:
+    """Pi Multi AI V173 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v173", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v178 gratuita
+
+def perplexity_deepening_v178_plan(owner: str) -> dict:
+    """Perplexity Deepening V178 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v178", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v178_plan(owner: str) -> dict:
+    """Perplexity Multi AI V178 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v178", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v169 gratuita
+
+def duck_deepening_v169_plan(owner: str) -> dict:
+    """Duck Deepening V169 assistant."""
+    return _simple_plan(
+        "duck_deepening_v169", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v169_plan(owner: str) -> dict:
+    """Duck Multi AI V169 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v169", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v179 gratuita
+
+def perplexity_deepening_v179_plan(owner: str) -> dict:
+    """Perplexity Deepening V179 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v179", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v179_plan(owner: str) -> dict:
+    """Perplexity Multi AI V179 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v179", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v170 gratuita
+
+def duck_deepening_v170_plan(owner: str) -> dict:
+    """Duck Deepening V170 assistant."""
+    return _simple_plan(
+        "duck_deepening_v170", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v170_plan(owner: str) -> dict:
+    """Duck Multi AI V170 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v170", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v174 gratuita
+
+def pi_deepening_v174_plan(owner: str) -> dict:
+    """Pi Deepening V174 assistant."""
+    return _simple_plan(
+        "pi_deepening_v174", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v174_plan(owner: str) -> dict:
+    """Pi Multi AI V174 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v174", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v180 gratuita
+
+def perplexity_deepening_v180_plan(owner: str) -> dict:
+    """Perplexity Deepening V180 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v180", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v180_plan(owner: str) -> dict:
+    """Perplexity Multi AI V180 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v180", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v171 gratuita
+
+def duck_deepening_v171_plan(owner: str) -> dict:
+    """Duck Deepening V171 assistant."""
+    return _simple_plan(
+        "duck_deepening_v171", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v171_plan(owner: str) -> dict:
+    """Duck Multi AI V171 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v171", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v181 gratuita
+
+def perplexity_deepening_v181_plan(owner: str) -> dict:
+    """Perplexity Deepening V181 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v181", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v181_plan(owner: str) -> dict:
+    """Perplexity Multi AI V181 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v181", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v172 gratuita
+
+def duck_deepening_v172_plan(owner: str) -> dict:
+    """Duck Deepening V172 assistant."""
+    return _simple_plan(
+        "duck_deepening_v172", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v172_plan(owner: str) -> dict:
+    """Duck Multi AI V172 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v172", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v175 gratuita
+
+def pi_deepening_v175_plan(owner: str) -> dict:
+    """Pi Deepening V175 assistant."""
+    return _simple_plan(
+        "pi_deepening_v175", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v175_plan(owner: str) -> dict:
+    """Pi Multi AI V175 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v175", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v182 gratuita
+
+def perplexity_deepening_v182_plan(owner: str) -> dict:
+    """Perplexity Deepening V182 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v182", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v182_plan(owner: str) -> dict:
+    """Perplexity Multi AI V182 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v182", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v173 gratuita
+
+def duck_deepening_v173_plan(owner: str) -> dict:
+    """Duck Deepening V173 assistant."""
+    return _simple_plan(
+        "duck_deepening_v173", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v173_plan(owner: str) -> dict:
+    """Duck Multi AI V173 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v173", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v94 gratuita
+
+def qwen_deepening_max_v94_plan(owner: str) -> dict:
+    """Qwen Deepening Max V94 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v94", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v94_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V94 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v94", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v174 gratuita
+
+def duck_deepening_v174_plan(owner: str) -> dict:
+    """Duck Deepening V174 assistant."""
+    return _simple_plan(
+        "duck_deepening_v174", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v174_plan(owner: str) -> dict:
+    """Duck Multi AI V174 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v174", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v183 gratuita
+
+def perplexity_deepening_v183_plan(owner: str) -> dict:
+    """Perplexity Deepening V183 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v183", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v183_plan(owner: str) -> dict:
+    """Perplexity Multi AI V183 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v183", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v175 gratuita
+
+def duck_deepening_v175_plan(owner: str) -> dict:
+    """Duck Deepening V175 assistant."""
+    return _simple_plan(
+        "duck_deepening_v175", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v175_plan(owner: str) -> dict:
+    """Duck Multi AI V175 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v175", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v184 gratuita
+
+def perplexity_deepening_v184_plan(owner: str) -> dict:
+    """Perplexity Deepening V184 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v184", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v184_plan(owner: str) -> dict:
+    """Perplexity Multi AI V184 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v184", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v176 gratuita
+
+def pi_deepening_v176_plan(owner: str) -> dict:
+    """Pi Deepening V176 assistant."""
+    return _simple_plan(
+        "pi_deepening_v176", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v176_plan(owner: str) -> dict:
+    """Pi Multi AI V176 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v176", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v176 gratuita
+
+def duck_deepening_v176_plan(owner: str) -> dict:
+    """Duck Deepening V176 assistant."""
+    return _simple_plan(
+        "duck_deepening_v176", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v176_plan(owner: str) -> dict:
+    """Duck Multi AI V176 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v176", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v185 gratuita
+
+def perplexity_deepening_v185_plan(owner: str) -> dict:
+    """Perplexity Deepening V185 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v185", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v185_plan(owner: str) -> dict:
+    """Perplexity Multi AI V185 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v185", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v177 gratuita
+
+def duck_deepening_v177_plan(owner: str) -> dict:
+    """Duck Deepening V177 assistant."""
+    return _simple_plan(
+        "duck_deepening_v177", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v177_plan(owner: str) -> dict:
+    """Duck Multi AI V177 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v177", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v177 gratuita
+
+def pi_deepening_v177_plan(owner: str) -> dict:
+    """Pi Deepening V177 assistant."""
+    return _simple_plan(
+        "pi_deepening_v177", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v177_plan(owner: str) -> dict:
+    """Pi Multi AI V177 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v177", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v186 gratuita
+
+def perplexity_deepening_v186_plan(owner: str) -> dict:
+    """Perplexity Deepening V186 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v186", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v186_plan(owner: str) -> dict:
+    """Perplexity Multi AI V186 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v186", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v178 gratuita
+
+def duck_deepening_v178_plan(owner: str) -> dict:
+    """Duck Deepening V178 assistant."""
+    return _simple_plan(
+        "duck_deepening_v178", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v178_plan(owner: str) -> dict:
+    """Duck Multi AI V178 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v178", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v187 gratuita
+
+def perplexity_deepening_v187_plan(owner: str) -> dict:
+    """Perplexity Deepening V187 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v187", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v187_plan(owner: str) -> dict:
+    """Perplexity Multi AI V187 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v187", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v179 gratuita
+
+def duck_deepening_v179_plan(owner: str) -> dict:
+    """Duck Deepening V179 assistant."""
+    return _simple_plan(
+        "duck_deepening_v179", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v179_plan(owner: str) -> dict:
+    """Duck Multi AI V179 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v179", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v178 gratuita
+
+def pi_deepening_v178_plan(owner: str) -> dict:
+    """Pi Deepening V178 assistant."""
+    return _simple_plan(
+        "pi_deepening_v178", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v178_plan(owner: str) -> dict:
+    """Pi Multi AI V178 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v178", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v188 gratuita
+
+def perplexity_deepening_v188_plan(owner: str) -> dict:
+    """Perplexity Deepening V188 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v188", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v188_plan(owner: str) -> dict:
+    """Perplexity Multi AI V188 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v188", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v180 gratuita
+
+def duck_deepening_v180_plan(owner: str) -> dict:
+    """Duck Deepening V180 assistant."""
+    return _simple_plan(
+        "duck_deepening_v180", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v180_plan(owner: str) -> dict:
+    """Duck Multi AI V180 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v180", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v181 gratuita
+
+def duck_deepening_v181_plan(owner: str) -> dict:
+    """Duck Deepening V181 assistant."""
+    return _simple_plan(
+        "duck_deepening_v181", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v181_plan(owner: str) -> dict:
+    """Duck Multi AI V181 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v181", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v189 gratuita
+
+def perplexity_deepening_v189_plan(owner: str) -> dict:
+    """Perplexity Deepening V189 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v189", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v189_plan(owner: str) -> dict:
+    """Perplexity Multi AI V189 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v189", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v95 gratuita
+
+def qwen_deepening_max_v95_plan(owner: str) -> dict:
+    """Qwen Deepening Max V95 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v95", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v95_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V95 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v95", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v182 gratuita
+
+def duck_deepening_v182_plan(owner: str) -> dict:
+    """Duck Deepening V182 assistant."""
+    return _simple_plan(
+        "duck_deepening_v182", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v182_plan(owner: str) -> dict:
+    """Duck Multi AI V182 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v182", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v183 gratuita
+
+def duck_deepening_v183_plan(owner: str) -> dict:
+    """Duck Deepening V183 assistant."""
+    return _simple_plan(
+        "duck_deepening_v183", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v183_plan(owner: str) -> dict:
+    """Duck Multi AI V183 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v183", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v190 gratuita
+
+def perplexity_deepening_v190_plan(owner: str) -> dict:
+    """Perplexity Deepening V190 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v190", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v190_plan(owner: str) -> dict:
+    """Perplexity Multi AI V190 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v190", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v184 gratuita
+
+def duck_deepening_v184_plan(owner: str) -> dict:
+    """Duck Deepening V184 assistant."""
+    return _simple_plan(
+        "duck_deepening_v184", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v184_plan(owner: str) -> dict:
+    """Duck Multi AI V184 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v184", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v179 gratuita
+
+def pi_deepening_v179_plan(owner: str) -> dict:
+    """Pi Deepening V179 assistant."""
+    return _simple_plan(
+        "pi_deepening_v179", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v179_plan(owner: str) -> dict:
+    """Pi Multi AI V179 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v179", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v185 gratuita
+
+def duck_deepening_v185_plan(owner: str) -> dict:
+    """Duck Deepening V185 assistant."""
+    return _simple_plan(
+        "duck_deepening_v185", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v185_plan(owner: str) -> dict:
+    """Duck Multi AI V185 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v185", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v191 gratuita
+
+def perplexity_deepening_v191_plan(owner: str) -> dict:
+    """Perplexity Deepening V191 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v191", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v191_plan(owner: str) -> dict:
+    """Perplexity Multi AI V191 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v191", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v186 gratuita
+
+def duck_deepening_v186_plan(owner: str) -> dict:
+    """Duck Deepening V186 assistant."""
+    return _simple_plan(
+        "duck_deepening_v186", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v186_plan(owner: str) -> dict:
+    """Duck Multi AI V186 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v186", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v192 gratuita
+
+def perplexity_deepening_v192_plan(owner: str) -> dict:
+    """Perplexity Deepening V192 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v192", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v192_plan(owner: str) -> dict:
+    """Perplexity Multi AI V192 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v192", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v180 gratuita
+
+def pi_deepening_v180_plan(owner: str) -> dict:
+    """Pi Deepening V180 assistant."""
+    return _simple_plan(
+        "pi_deepening_v180", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v180_plan(owner: str) -> dict:
+    """Pi Multi AI V180 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v180", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v187 gratuita
+
+def duck_deepening_v187_plan(owner: str) -> dict:
+    """Duck Deepening V187 assistant."""
+    return _simple_plan(
+        "duck_deepening_v187", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v187_plan(owner: str) -> dict:
+    """Duck Multi AI V187 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v187", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v193 gratuita
+
+def perplexity_deepening_v193_plan(owner: str) -> dict:
+    """Perplexity Deepening V193 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v193", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v193_plan(owner: str) -> dict:
+    """Perplexity Multi AI V193 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v193", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v194 gratuita
+
+def perplexity_deepening_v194_plan(owner: str) -> dict:
+    """Perplexity Deepening V194 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v194", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v194_plan(owner: str) -> dict:
+    """Perplexity Multi AI V194 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v194", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v181 gratuita
+
+def pi_deepening_v181_plan(owner: str) -> dict:
+    """Pi Deepening V181 assistant."""
+    return _simple_plan(
+        "pi_deepening_v181", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v181_plan(owner: str) -> dict:
+    """Pi Multi AI V181 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v181", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v195 gratuita
+
+def perplexity_deepening_v195_plan(owner: str) -> dict:
+    """Perplexity Deepening V195 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v195", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v195_plan(owner: str) -> dict:
+    """Perplexity Multi AI V195 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v195", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v96 gratuita
+
+def qwen_deepening_max_v96_plan(owner: str) -> dict:
+    """Qwen Deepening Max V96 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v96", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v96_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V96 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v96", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v196 gratuita
+
+def perplexity_deepening_v196_plan(owner: str) -> dict:
+    """Perplexity Deepening V196 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v196", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v196_plan(owner: str) -> dict:
+    """Perplexity Multi AI V196 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v196", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v197 gratuita
+
+def perplexity_deepening_v197_plan(owner: str) -> dict:
+    """Perplexity Deepening V197 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v197", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v197_plan(owner: str) -> dict:
+    """Perplexity Multi AI V197 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v197", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v182 gratuita
+
+def pi_deepening_v182_plan(owner: str) -> dict:
+    """Pi Deepening V182 assistant."""
+    return _simple_plan(
+        "pi_deepening_v182", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v182_plan(owner: str) -> dict:
+    """Pi Multi AI V182 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v182", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v198 gratuita
+
+def perplexity_deepening_v198_plan(owner: str) -> dict:
+    """Perplexity Deepening V198 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v198", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v198_plan(owner: str) -> dict:
+    """Perplexity Multi AI V198 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v198", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v183 gratuita
+
+def pi_deepening_v183_plan(owner: str) -> dict:
+    """Pi Deepening V183 assistant."""
+    return _simple_plan(
+        "pi_deepening_v183", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v183_plan(owner: str) -> dict:
+    """Pi Multi AI V183 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v183", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v199 gratuita
+
+def perplexity_deepening_v199_plan(owner: str) -> dict:
+    """Perplexity Deepening V199 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v199", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v199_plan(owner: str) -> dict:
+    """Perplexity Multi AI V199 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v199", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v200 gratuita
+
+def perplexity_deepening_v200_plan(owner: str) -> dict:
+    """Perplexity Deepening V200 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v200", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v200_plan(owner: str) -> dict:
+    """Perplexity Multi AI V200 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v200", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v184 gratuita
+
+def pi_deepening_v184_plan(owner: str) -> dict:
+    """Pi Deepening V184 assistant."""
+    return _simple_plan(
+        "pi_deepening_v184", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v184_plan(owner: str) -> dict:
+    """Pi Multi AI V184 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v184", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v201 gratuita
+
+def perplexity_deepening_v201_plan(owner: str) -> dict:
+    """Perplexity Deepening V201 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v201", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v201_plan(owner: str) -> dict:
+    """Perplexity Multi AI V201 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v201", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v202 gratuita
+
+def perplexity_deepening_v202_plan(owner: str) -> dict:
+    """Perplexity Deepening V202 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v202", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v202_plan(owner: str) -> dict:
+    """Perplexity Multi AI V202 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v202", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v185 gratuita
+
+def pi_deepening_v185_plan(owner: str) -> dict:
+    """Pi Deepening V185 assistant."""
+    return _simple_plan(
+        "pi_deepening_v185", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v185_plan(owner: str) -> dict:
+    """Pi Multi AI V185 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v185", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v203 gratuita
+
+def perplexity_deepening_v203_plan(owner: str) -> dict:
+    """Perplexity Deepening V203 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v203", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v203_plan(owner: str) -> dict:
+    """Perplexity Multi AI V203 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v203", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v97 gratuita
+
+def qwen_deepening_max_v97_plan(owner: str) -> dict:
+    """Qwen Deepening Max V97 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v97", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v97_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V97 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v97", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v204 gratuita
+
+def perplexity_deepening_v204_plan(owner: str) -> dict:
+    """Perplexity Deepening V204 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v204", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v204_plan(owner: str) -> dict:
+    """Perplexity Multi AI V204 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v204", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v205 gratuita
+
+def perplexity_deepening_v205_plan(owner: str) -> dict:
+    """Perplexity Deepening V205 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v205", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v205_plan(owner: str) -> dict:
+    """Perplexity Multi AI V205 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v205", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v186 gratuita
+
+def pi_deepening_v186_plan(owner: str) -> dict:
+    """Pi Deepening V186 assistant."""
+    return _simple_plan(
+        "pi_deepening_v186", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v186_plan(owner: str) -> dict:
+    """Pi Multi AI V186 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v186", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v206 gratuita
+
+def perplexity_deepening_v206_plan(owner: str) -> dict:
+    """Perplexity Deepening V206 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v206", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v206_plan(owner: str) -> dict:
+    """Perplexity Multi AI V206 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v206", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v207 gratuita
+
+def perplexity_deepening_v207_plan(owner: str) -> dict:
+    """Perplexity Deepening V207 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v207", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v207_plan(owner: str) -> dict:
+    """Perplexity Multi AI V207 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v207", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v187 gratuita
+
+def pi_deepening_v187_plan(owner: str) -> dict:
+    """Pi Deepening V187 assistant."""
+    return _simple_plan(
+        "pi_deepening_v187", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v187_plan(owner: str) -> dict:
+    """Pi Multi AI V187 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v187", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v208 gratuita
+
+def perplexity_deepening_v208_plan(owner: str) -> dict:
+    """Perplexity Deepening V208 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v208", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v208_plan(owner: str) -> dict:
+    """Perplexity Multi AI V208 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v208", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v209 gratuita
+
+def perplexity_deepening_v209_plan(owner: str) -> dict:
+    """Perplexity Deepening V209 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v209", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v209_plan(owner: str) -> dict:
+    """Perplexity Multi AI V209 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v209", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v210 gratuita
+
+def perplexity_deepening_v210_plan(owner: str) -> dict:
+    """Perplexity Deepening V210 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v210", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v210_plan(owner: str) -> dict:
+    """Perplexity Multi AI V210 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v210", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v188 gratuita
+
+def pi_deepening_v188_plan(owner: str) -> dict:
+    """Pi Deepening V188 assistant."""
+    return _simple_plan(
+        "pi_deepening_v188", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v188_plan(owner: str) -> dict:
+    """Pi Multi AI V188 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v188", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v211 gratuita
+
+def perplexity_deepening_v211_plan(owner: str) -> dict:
+    """Perplexity Deepening V211 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v211", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v211_plan(owner: str) -> dict:
+    """Perplexity Multi AI V211 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v211", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v212 gratuita
+
+def perplexity_deepening_v212_plan(owner: str) -> dict:
+    """Perplexity Deepening V212 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v212", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v212_plan(owner: str) -> dict:
+    """Perplexity Multi AI V212 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v212", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v98 gratuita
+
+def qwen_deepening_max_v98_plan(owner: str) -> dict:
+    """Qwen Deepening Max V98 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v98", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v98_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V98 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v98", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v213 gratuita
+
+def perplexity_deepening_v213_plan(owner: str) -> dict:
+    """Perplexity Deepening V213 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v213", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v213_plan(owner: str) -> dict:
+    """Perplexity Multi AI V213 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v213", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v214 gratuita
+
+def perplexity_deepening_v214_plan(owner: str) -> dict:
+    """Perplexity Deepening V214 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v214", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v214_plan(owner: str) -> dict:
+    """Perplexity Multi AI V214 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v214", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v189 gratuita
+
+def pi_deepening_v189_plan(owner: str) -> dict:
+    """Pi Deepening V189 assistant."""
+    return _simple_plan(
+        "pi_deepening_v189", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v189_plan(owner: str) -> dict:
+    """Pi Multi AI V189 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v189", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v215 gratuita
+
+def perplexity_deepening_v215_plan(owner: str) -> dict:
+    """Perplexity Deepening V215 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v215", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v215_plan(owner: str) -> dict:
+    """Perplexity Multi AI V215 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v215", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v216 gratuita
+
+def perplexity_deepening_v216_plan(owner: str) -> dict:
+    """Perplexity Deepening V216 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v216", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v216_plan(owner: str) -> dict:
+    """Perplexity Multi AI V216 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v216", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v190 gratuita
+
+def pi_deepening_v190_plan(owner: str) -> dict:
+    """Pi Deepening V190 assistant."""
+    return _simple_plan(
+        "pi_deepening_v190", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v190_plan(owner: str) -> dict:
+    """Pi Multi AI V190 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v190", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v217 gratuita
+
+def perplexity_deepening_v217_plan(owner: str) -> dict:
+    """Perplexity Deepening V217 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v217", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v217_plan(owner: str) -> dict:
+    """Perplexity Multi AI V217 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v217", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v218 gratuita
+
+def perplexity_deepening_v218_plan(owner: str) -> dict:
+    """Perplexity Deepening V218 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v218", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v218_plan(owner: str) -> dict:
+    """Perplexity Multi AI V218 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v218", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v191 gratuita
+
+def pi_deepening_v191_plan(owner: str) -> dict:
+    """Pi Deepening V191 assistant."""
+    return _simple_plan(
+        "pi_deepening_v191", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v191_plan(owner: str) -> dict:
+    """Pi Multi AI V191 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v191", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v219 gratuita
+
+def perplexity_deepening_v219_plan(owner: str) -> dict:
+    """Perplexity Deepening V219 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v219", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v219_plan(owner: str) -> dict:
+    """Perplexity Multi AI V219 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v219", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v220 gratuita
+
+def perplexity_deepening_v220_plan(owner: str) -> dict:
+    """Perplexity Deepening V220 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v220", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v220_plan(owner: str) -> dict:
+    """Perplexity Multi AI V220 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v220", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v192 gratuita
+
+def pi_deepening_v192_plan(owner: str) -> dict:
+    """Pi Deepening V192 assistant."""
+    return _simple_plan(
+        "pi_deepening_v192", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v192_plan(owner: str) -> dict:
+    """Pi Multi AI V192 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v192", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v221 gratuita
+
+def perplexity_deepening_v221_plan(owner: str) -> dict:
+    """Perplexity Deepening V221 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v221", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v221_plan(owner: str) -> dict:
+    """Perplexity Multi AI V221 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v221", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v222 gratuita
+
+def perplexity_deepening_v222_plan(owner: str) -> dict:
+    """Perplexity Deepening V222 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v222", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v222_plan(owner: str) -> dict:
+    """Perplexity Multi AI V222 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v222", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v99 gratuita
+
+def qwen_deepening_max_v99_plan(owner: str) -> dict:
+    """Qwen Deepening Max V99 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v99", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v99_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V99 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v99", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v223 gratuita
+
+def perplexity_deepening_v223_plan(owner: str) -> dict:
+    """Perplexity Deepening V223 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v223", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v223_plan(owner: str) -> dict:
+    """Perplexity Multi AI V223 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v223", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v193 gratuita
+
+def pi_deepening_v193_plan(owner: str) -> dict:
+    """Pi Deepening V193 assistant."""
+    return _simple_plan(
+        "pi_deepening_v193", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v193_plan(owner: str) -> dict:
+    """Pi Multi AI V193 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v193", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v224 gratuita
+
+def perplexity_deepening_v224_plan(owner: str) -> dict:
+    """Perplexity Deepening V224 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v224", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v224_plan(owner: str) -> dict:
+    """Perplexity Multi AI V224 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v224", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v225 gratuita
+
+def perplexity_deepening_v225_plan(owner: str) -> dict:
+    """Perplexity Deepening V225 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v225", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v225_plan(owner: str) -> dict:
+    """Perplexity Multi AI V225 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v225", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v226 gratuita
+
+def perplexity_deepening_v226_plan(owner: str) -> dict:
+    """Perplexity Deepening V226 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v226", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v226_plan(owner: str) -> dict:
+    """Perplexity Multi AI V226 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v226", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v194 gratuita
+
+def pi_deepening_v194_plan(owner: str) -> dict:
+    """Pi Deepening V194 assistant."""
+    return _simple_plan(
+        "pi_deepening_v194", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v194_plan(owner: str) -> dict:
+    """Pi Multi AI V194 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v194", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v227 gratuita
+
+def perplexity_deepening_v227_plan(owner: str) -> dict:
+    """Perplexity Deepening V227 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v227", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v227_plan(owner: str) -> dict:
+    """Perplexity Multi AI V227 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v227", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v228 gratuita
+
+def perplexity_deepening_v228_plan(owner: str) -> dict:
+    """Perplexity Deepening V228 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v228", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v228_plan(owner: str) -> dict:
+    """Perplexity Multi AI V228 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v228", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v195 gratuita
+
+def pi_deepening_v195_plan(owner: str) -> dict:
+    """Pi Deepening V195 assistant."""
+    return _simple_plan(
+        "pi_deepening_v195", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v195_plan(owner: str) -> dict:
+    """Pi Multi AI V195 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v195", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v229 gratuita
+
+def perplexity_deepening_v229_plan(owner: str) -> dict:
+    """Perplexity Deepening V229 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v229", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v229_plan(owner: str) -> dict:
+    """Perplexity Multi AI V229 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v229", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v196 gratuita
+
+def pi_deepening_v196_plan(owner: str) -> dict:
+    """Pi Deepening V196 assistant."""
+    return _simple_plan(
+        "pi_deepening_v196", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v196_plan(owner: str) -> dict:
+    """Pi Multi AI V196 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v196", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v230 gratuita
+
+def perplexity_deepening_v230_plan(owner: str) -> dict:
+    """Perplexity Deepening V230 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v230", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v230_plan(owner: str) -> dict:
+    """Perplexity Multi AI V230 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v230", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v100 gratuita
+
+def qwen_deepening_max_v100_plan(owner: str) -> dict:
+    """Qwen Deepening Max V100 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v100", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v100_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V100 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v100", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v231 gratuita
+
+def perplexity_deepening_v231_plan(owner: str) -> dict:
+    """Perplexity Deepening V231 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v231", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v231_plan(owner: str) -> dict:
+    """Perplexity Multi AI V231 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v231", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v232 gratuita
+
+def perplexity_deepening_v232_plan(owner: str) -> dict:
+    """Perplexity Deepening V232 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v232", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v232_plan(owner: str) -> dict:
+    """Perplexity Multi AI V232 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v232", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v197 gratuita
+
+def pi_deepening_v197_plan(owner: str) -> dict:
+    """Pi Deepening V197 assistant."""
+    return _simple_plan(
+        "pi_deepening_v197", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v197_plan(owner: str) -> dict:
+    """Pi Multi AI V197 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v197", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v233 gratuita
+
+def perplexity_deepening_v233_plan(owner: str) -> dict:
+    """Perplexity Deepening V233 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v233", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v233_plan(owner: str) -> dict:
+    """Perplexity Multi AI V233 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v233", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v234 gratuita
+
+def perplexity_deepening_v234_plan(owner: str) -> dict:
+    """Perplexity Deepening V234 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v234", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v234_plan(owner: str) -> dict:
+    """Perplexity Multi AI V234 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v234", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v198 gratuita
+
+def pi_deepening_v198_plan(owner: str) -> dict:
+    """Pi Deepening V198 assistant."""
+    return _simple_plan(
+        "pi_deepening_v198", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v198_plan(owner: str) -> dict:
+    """Pi Multi AI V198 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v198", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v235 gratuita
+
+def perplexity_deepening_v235_plan(owner: str) -> dict:
+    """Perplexity Deepening V235 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v235", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v235_plan(owner: str) -> dict:
+    """Perplexity Multi AI V235 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v235", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v236 gratuita
+
+def perplexity_deepening_v236_plan(owner: str) -> dict:
+    """Perplexity Deepening V236 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v236", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v236_plan(owner: str) -> dict:
+    """Perplexity Multi AI V236 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v236", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v199 gratuita
+
+def pi_deepening_v199_plan(owner: str) -> dict:
+    """Pi Deepening V199 assistant."""
+    return _simple_plan(
+        "pi_deepening_v199", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v199_plan(owner: str) -> dict:
+    """Pi Multi AI V199 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v199", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v237 gratuita
+
+def perplexity_deepening_v237_plan(owner: str) -> dict:
+    """Perplexity Deepening V237 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v237", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v237_plan(owner: str) -> dict:
+    """Perplexity Multi AI V237 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v237", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v238 gratuita
+
+def perplexity_deepening_v238_plan(owner: str) -> dict:
+    """Perplexity Deepening V238 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v238", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v238_plan(owner: str) -> dict:
+    """Perplexity Multi AI V238 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v238", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v200 gratuita
+
+def pi_deepening_v200_plan(owner: str) -> dict:
+    """Pi Deepening V200 assistant."""
+    return _simple_plan(
+        "pi_deepening_v200", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v200_plan(owner: str) -> dict:
+    """Pi Multi AI V200 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v200", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v239 gratuita
+
+def perplexity_deepening_v239_plan(owner: str) -> dict:
+    """Perplexity Deepening V239 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v239", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v239_plan(owner: str) -> dict:
+    """Perplexity Multi AI V239 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v239", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v240 gratuita
+
+def perplexity_deepening_v240_plan(owner: str) -> dict:
+    """Perplexity Deepening V240 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v240", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v240_plan(owner: str) -> dict:
+    """Perplexity Multi AI V240 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v240", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v101 gratuita
+
+def qwen_deepening_max_v101_plan(owner: str) -> dict:
+    """Qwen Deepening Max V101 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v101", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v101_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V101 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v101", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v241 gratuita
+
+def perplexity_deepening_v241_plan(owner: str) -> dict:
+    """Perplexity Deepening V241 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v241", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v241_plan(owner: str) -> dict:
+    """Perplexity Multi AI V241 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v241", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v201 gratuita
+
+def pi_deepening_v201_plan(owner: str) -> dict:
+    """Pi Deepening V201 assistant."""
+    return _simple_plan(
+        "pi_deepening_v201", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v201_plan(owner: str) -> dict:
+    """Pi Multi AI V201 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v201", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v242 gratuita
+
+def perplexity_deepening_v242_plan(owner: str) -> dict:
+    """Perplexity Deepening V242 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v242", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v242_plan(owner: str) -> dict:
+    """Perplexity Multi AI V242 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v242", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v243 gratuita
+
+def perplexity_deepening_v243_plan(owner: str) -> dict:
+    """Perplexity Deepening V243 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v243", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v243_plan(owner: str) -> dict:
+    """Perplexity Multi AI V243 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v243", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v202 gratuita
+
+def pi_deepening_v202_plan(owner: str) -> dict:
+    """Pi Deepening V202 assistant."""
+    return _simple_plan(
+        "pi_deepening_v202", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v202_plan(owner: str) -> dict:
+    """Pi Multi AI V202 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v202", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v244 gratuita
+
+def perplexity_deepening_v244_plan(owner: str) -> dict:
+    """Perplexity Deepening V244 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v244", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v244_plan(owner: str) -> dict:
+    """Perplexity Multi AI V244 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v244", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v245 gratuita
+
+def perplexity_deepening_v245_plan(owner: str) -> dict:
+    """Perplexity Deepening V245 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v245", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v245_plan(owner: str) -> dict:
+    """Perplexity Multi AI V245 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v245", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v203 gratuita
+
+def pi_deepening_v203_plan(owner: str) -> dict:
+    """Pi Deepening V203 assistant."""
+    return _simple_plan(
+        "pi_deepening_v203", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v203_plan(owner: str) -> dict:
+    """Pi Multi AI V203 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v203", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v246 gratuita
+
+def perplexity_deepening_v246_plan(owner: str) -> dict:
+    """Perplexity Deepening V246 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v246", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v246_plan(owner: str) -> dict:
+    """Perplexity Multi AI V246 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v246", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v247 gratuita
+
+def perplexity_deepening_v247_plan(owner: str) -> dict:
+    """Perplexity Deepening V247 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v247", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v247_plan(owner: str) -> dict:
+    """Perplexity Multi AI V247 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v247", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v204 gratuita
+
+def pi_deepening_v204_plan(owner: str) -> dict:
+    """Pi Deepening V204 assistant."""
+    return _simple_plan(
+        "pi_deepening_v204", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v204_plan(owner: str) -> dict:
+    """Pi Multi AI V204 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v204", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v248 gratuita
+
+def perplexity_deepening_v248_plan(owner: str) -> dict:
+    """Perplexity Deepening V248 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v248", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v248_plan(owner: str) -> dict:
+    """Perplexity Multi AI V248 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v248", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v249 gratuita
+
+def perplexity_deepening_v249_plan(owner: str) -> dict:
+    """Perplexity Deepening V249 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v249", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v249_plan(owner: str) -> dict:
+    """Perplexity Multi AI V249 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v249", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v102 gratuita
+
+def qwen_deepening_max_v102_plan(owner: str) -> dict:
+    """Qwen Deepening Max V102 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v102", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v102_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V102 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v102", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v205 gratuita
+
+def pi_deepening_v205_plan(owner: str) -> dict:
+    """Pi Deepening V205 assistant."""
+    return _simple_plan(
+        "pi_deepening_v205", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v205_plan(owner: str) -> dict:
+    """Pi Multi AI V205 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v205", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v250 gratuita
+
+def perplexity_deepening_v250_plan(owner: str) -> dict:
+    """Perplexity Deepening V250 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v250", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v250_plan(owner: str) -> dict:
+    """Perplexity Multi AI V250 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v250", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v251 gratuita
+
+def perplexity_deepening_v251_plan(owner: str) -> dict:
+    """Perplexity Deepening V251 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v251", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v251_plan(owner: str) -> dict:
+    """Perplexity Multi AI V251 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v251", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v206 gratuita
+
+def pi_deepening_v206_plan(owner: str) -> dict:
+    """Pi Deepening V206 assistant."""
+    return _simple_plan(
+        "pi_deepening_v206", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v206_plan(owner: str) -> dict:
+    """Pi Multi AI V206 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v206", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v252 gratuita
+
+def perplexity_deepening_v252_plan(owner: str) -> dict:
+    """Perplexity Deepening V252 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v252", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v252_plan(owner: str) -> dict:
+    """Perplexity Multi AI V252 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v252", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v253 gratuita
+
+def perplexity_deepening_v253_plan(owner: str) -> dict:
+    """Perplexity Deepening V253 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v253", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v253_plan(owner: str) -> dict:
+    """Perplexity Multi AI V253 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v253", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v254 gratuita
+
+def perplexity_deepening_v254_plan(owner: str) -> dict:
+    """Perplexity Deepening V254 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v254", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v254_plan(owner: str) -> dict:
+    """Perplexity Multi AI V254 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v254", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v207 gratuita
+
+def pi_deepening_v207_plan(owner: str) -> dict:
+    """Pi Deepening V207 assistant."""
+    return _simple_plan(
+        "pi_deepening_v207", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v207_plan(owner: str) -> dict:
+    """Pi Multi AI V207 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v207", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v255 gratuita
+
+def perplexity_deepening_v255_plan(owner: str) -> dict:
+    """Perplexity Deepening V255 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v255", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v255_plan(owner: str) -> dict:
+    """Perplexity Multi AI V255 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v255", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v256 gratuita
+
+def perplexity_deepening_v256_plan(owner: str) -> dict:
+    """Perplexity Deepening V256 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v256", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v256_plan(owner: str) -> dict:
+    """Perplexity Multi AI V256 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v256", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v208 gratuita
+
+def pi_deepening_v208_plan(owner: str) -> dict:
+    """Pi Deepening V208 assistant."""
+    return _simple_plan(
+        "pi_deepening_v208", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v208_plan(owner: str) -> dict:
+    """Pi Multi AI V208 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v208", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v257 gratuita
+
+def perplexity_deepening_v257_plan(owner: str) -> dict:
+    """Perplexity Deepening V257 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v257", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v257_plan(owner: str) -> dict:
+    """Perplexity Multi AI V257 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v257", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v209 gratuita
+
+def pi_deepening_v209_plan(owner: str) -> dict:
+    """Pi Deepening V209 assistant."""
+    return _simple_plan(
+        "pi_deepening_v209", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v209_plan(owner: str) -> dict:
+    """Pi Multi AI V209 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v209", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v258 gratuita
+
+def perplexity_deepening_v258_plan(owner: str) -> dict:
+    """Perplexity Deepening V258 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v258", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v258_plan(owner: str) -> dict:
+    """Perplexity Multi AI V258 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v258", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v103 gratuita
+
+def qwen_deepening_max_v103_plan(owner: str) -> dict:
+    """Qwen Deepening Max V103 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v103", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v103_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V103 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v103", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v259 gratuita
+
+def perplexity_deepening_v259_plan(owner: str) -> dict:
+    """Perplexity Deepening V259 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v259", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v259_plan(owner: str) -> dict:
+    """Perplexity Multi AI V259 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v259", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v260 gratuita
+
+def perplexity_deepening_v260_plan(owner: str) -> dict:
+    """Perplexity Deepening V260 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v260", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v260_plan(owner: str) -> dict:
+    """Perplexity Multi AI V260 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v260", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v261 gratuita
+
+def perplexity_deepening_v261_plan(owner: str) -> dict:
+    """Perplexity Deepening V261 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v261", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v261_plan(owner: str) -> dict:
+    """Perplexity Multi AI V261 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v261", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v210 gratuita
+
+def pi_deepening_v210_plan(owner: str) -> dict:
+    """Pi Deepening V210 assistant."""
+    return _simple_plan(
+        "pi_deepening_v210", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v210_plan(owner: str) -> dict:
+    """Pi Multi AI V210 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v210", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v262 gratuita
+
+def perplexity_deepening_v262_plan(owner: str) -> dict:
+    """Perplexity Deepening V262 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v262", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v262_plan(owner: str) -> dict:
+    """Perplexity Multi AI V262 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v262", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v211 gratuita
+
+def pi_deepening_v211_plan(owner: str) -> dict:
+    """Pi Deepening V211 assistant."""
+    return _simple_plan(
+        "pi_deepening_v211", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v211_plan(owner: str) -> dict:
+    """Pi Multi AI V211 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v211", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v263 gratuita
+
+def perplexity_deepening_v263_plan(owner: str) -> dict:
+    """Perplexity Deepening V263 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v263", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v263_plan(owner: str) -> dict:
+    """Perplexity Multi AI V263 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v263", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v264 gratuita
+
+def perplexity_deepening_v264_plan(owner: str) -> dict:
+    """Perplexity Deepening V264 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v264", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v264_plan(owner: str) -> dict:
+    """Perplexity Multi AI V264 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v264", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v212 gratuita
+
+def pi_deepening_v212_plan(owner: str) -> dict:
+    """Pi Deepening V212 assistant."""
+    return _simple_plan(
+        "pi_deepening_v212", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v212_plan(owner: str) -> dict:
+    """Pi Multi AI V212 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v212", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v265 gratuita
+
+def perplexity_deepening_v265_plan(owner: str) -> dict:
+    """Perplexity Deepening V265 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v265", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v265_plan(owner: str) -> dict:
+    """Perplexity Multi AI V265 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v265", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v266 gratuita
+
+def perplexity_deepening_v266_plan(owner: str) -> dict:
+    """Perplexity Deepening V266 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v266", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v266_plan(owner: str) -> dict:
+    """Perplexity Multi AI V266 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v266", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v213 gratuita
+
+def pi_deepening_v213_plan(owner: str) -> dict:
+    """Pi Deepening V213 assistant."""
+    return _simple_plan(
+        "pi_deepening_v213", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v213_plan(owner: str) -> dict:
+    """Pi Multi AI V213 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v213", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v267 gratuita
+
+def perplexity_deepening_v267_plan(owner: str) -> dict:
+    """Perplexity Deepening V267 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v267", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v267_plan(owner: str) -> dict:
+    """Perplexity Multi AI V267 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v267", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v104 gratuita
+
+def qwen_deepening_max_v104_plan(owner: str) -> dict:
+    """Qwen Deepening Max V104 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v104", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v104_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V104 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v104", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v268 gratuita
+
+def perplexity_deepening_v268_plan(owner: str) -> dict:
+    """Perplexity Deepening V268 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v268", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v268_plan(owner: str) -> dict:
+    """Perplexity Multi AI V268 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v268", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v269 gratuita
+
+def perplexity_deepening_v269_plan(owner: str) -> dict:
+    """Perplexity Deepening V269 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v269", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v269_plan(owner: str) -> dict:
+    """Perplexity Multi AI V269 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v269", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v270 gratuita
+
+def perplexity_deepening_v270_plan(owner: str) -> dict:
+    """Perplexity Deepening V270 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v270", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v270_plan(owner: str) -> dict:
+    """Perplexity Multi AI V270 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v270", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v214 gratuita
+
+def pi_deepening_v214_plan(owner: str) -> dict:
+    """Pi Deepening V214 assistant."""
+    return _simple_plan(
+        "pi_deepening_v214", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v214_plan(owner: str) -> dict:
+    """Pi Multi AI V214 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v214", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v271 gratuita
+
+def perplexity_deepening_v271_plan(owner: str) -> dict:
+    """Perplexity Deepening V271 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v271", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v271_plan(owner: str) -> dict:
+    """Perplexity Multi AI V271 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v271", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v215 gratuita
+
+def pi_deepening_v215_plan(owner: str) -> dict:
+    """Pi Deepening V215 assistant."""
+    return _simple_plan(
+        "pi_deepening_v215", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v215_plan(owner: str) -> dict:
+    """Pi Multi AI V215 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v215", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v272 gratuita
+
+def perplexity_deepening_v272_plan(owner: str) -> dict:
+    """Perplexity Deepening V272 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v272", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v272_plan(owner: str) -> dict:
+    """Perplexity Multi AI V272 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v272", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v273 gratuita
+
+def perplexity_deepening_v273_plan(owner: str) -> dict:
+    """Perplexity Deepening V273 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v273", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v273_plan(owner: str) -> dict:
+    """Perplexity Multi AI V273 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v273", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v216 gratuita
+
+def pi_deepening_v216_plan(owner: str) -> dict:
+    """Pi Deepening V216 assistant."""
+    return _simple_plan(
+        "pi_deepening_v216", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v216_plan(owner: str) -> dict:
+    """Pi Multi AI V216 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v216", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v274 gratuita
+
+def perplexity_deepening_v274_plan(owner: str) -> dict:
+    """Perplexity Deepening V274 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v274", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v274_plan(owner: str) -> dict:
+    """Perplexity Multi AI V274 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v274", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v275 gratuita
+
+def perplexity_deepening_v275_plan(owner: str) -> dict:
+    """Perplexity Deepening V275 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v275", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v275_plan(owner: str) -> dict:
+    """Perplexity Multi AI V275 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v275", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v217 gratuita
+
+def pi_deepening_v217_plan(owner: str) -> dict:
+    """Pi Deepening V217 assistant."""
+    return _simple_plan(
+        "pi_deepening_v217", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v217_plan(owner: str) -> dict:
+    """Pi Multi AI V217 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v217", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v276 gratuita
+
+def perplexity_deepening_v276_plan(owner: str) -> dict:
+    """Perplexity Deepening V276 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v276", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v276_plan(owner: str) -> dict:
+    """Perplexity Multi AI V276 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v276", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v277 gratuita
+
+def perplexity_deepening_v277_plan(owner: str) -> dict:
+    """Perplexity Deepening V277 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v277", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v277_plan(owner: str) -> dict:
+    """Perplexity Multi AI V277 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v277", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v278 gratuita
+
+def perplexity_deepening_v278_plan(owner: str) -> dict:
+    """Perplexity Deepening V278 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v278", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v278_plan(owner: str) -> dict:
+    """Perplexity Multi AI V278 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v278", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v105 gratuita
+
+def qwen_deepening_max_v105_plan(owner: str) -> dict:
+    """Qwen Deepening Max V105 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v105", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v105_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V105 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v105", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v218 gratuita
+
+def pi_deepening_v218_plan(owner: str) -> dict:
+    """Pi Deepening V218 assistant."""
+    return _simple_plan(
+        "pi_deepening_v218", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v218_plan(owner: str) -> dict:
+    """Pi Multi AI V218 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v218", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v279 gratuita
+
+def perplexity_deepening_v279_plan(owner: str) -> dict:
+    """Perplexity Deepening V279 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v279", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v279_plan(owner: str) -> dict:
+    """Perplexity Multi AI V279 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v279", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v219 gratuita
+
+def pi_deepening_v219_plan(owner: str) -> dict:
+    """Pi Deepening V219 assistant."""
+    return _simple_plan(
+        "pi_deepening_v219", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v219_plan(owner: str) -> dict:
+    """Pi Multi AI V219 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v219", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v280 gratuita
+
+def perplexity_deepening_v280_plan(owner: str) -> dict:
+    """Perplexity Deepening V280 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v280", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v280_plan(owner: str) -> dict:
+    """Perplexity Multi AI V280 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v280", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v281 gratuita
+
+def perplexity_deepening_v281_plan(owner: str) -> dict:
+    """Perplexity Deepening V281 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v281", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v281_plan(owner: str) -> dict:
+    """Perplexity Multi AI V281 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v281", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v220 gratuita
+
+def pi_deepening_v220_plan(owner: str) -> dict:
+    """Pi Deepening V220 assistant."""
+    return _simple_plan(
+        "pi_deepening_v220", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v220_plan(owner: str) -> dict:
+    """Pi Multi AI V220 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v220", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v282 gratuita
+
+def perplexity_deepening_v282_plan(owner: str) -> dict:
+    """Perplexity Deepening V282 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v282", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v282_plan(owner: str) -> dict:
+    """Perplexity Multi AI V282 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v282", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v283 gratuita
+
+def perplexity_deepening_v283_plan(owner: str) -> dict:
+    """Perplexity Deepening V283 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v283", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v283_plan(owner: str) -> dict:
+    """Perplexity Multi AI V283 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v283", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v221 gratuita
+
+def pi_deepening_v221_plan(owner: str) -> dict:
+    """Pi Deepening V221 assistant."""
+    return _simple_plan(
+        "pi_deepening_v221", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v221_plan(owner: str) -> dict:
+    """Pi Multi AI V221 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v221", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v284 gratuita
+
+def perplexity_deepening_v284_plan(owner: str) -> dict:
+    """Perplexity Deepening V284 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v284", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v284_plan(owner: str) -> dict:
+    """Perplexity Multi AI V284 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v284", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v285 gratuita
+
+def perplexity_deepening_v285_plan(owner: str) -> dict:
+    """Perplexity Deepening V285 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v285", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v285_plan(owner: str) -> dict:
+    """Perplexity Multi AI V285 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v285", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v222 gratuita
+
+def pi_deepening_v222_plan(owner: str) -> dict:
+    """Pi Deepening V222 assistant."""
+    return _simple_plan(
+        "pi_deepening_v222", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v222_plan(owner: str) -> dict:
+    """Pi Multi AI V222 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v222", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v286 gratuita
+
+def perplexity_deepening_v286_plan(owner: str) -> dict:
+    """Perplexity Deepening V286 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v286", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v286_plan(owner: str) -> dict:
+    """Perplexity Multi AI V286 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v286", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v106 gratuita
+
+def qwen_deepening_max_v106_plan(owner: str) -> dict:
+    """Qwen Deepening Max V106 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v106", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v106_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V106 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v106", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v287 gratuita
+
+def perplexity_deepening_v287_plan(owner: str) -> dict:
+    """Perplexity Deepening V287 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v287", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v287_plan(owner: str) -> dict:
+    """Perplexity Multi AI V287 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v287", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v288 gratuita
+
+def perplexity_deepening_v288_plan(owner: str) -> dict:
+    """Perplexity Deepening V288 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v288", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v288_plan(owner: str) -> dict:
+    """Perplexity Multi AI V288 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v288", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v223 gratuita
+
+def pi_deepening_v223_plan(owner: str) -> dict:
+    """Pi Deepening V223 assistant."""
+    return _simple_plan(
+        "pi_deepening_v223", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v223_plan(owner: str) -> dict:
+    """Pi Multi AI V223 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v223", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v289 gratuita
+
+def perplexity_deepening_v289_plan(owner: str) -> dict:
+    """Perplexity Deepening V289 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v289", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v289_plan(owner: str) -> dict:
+    """Perplexity Multi AI V289 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v289", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v224 gratuita
+
+def pi_deepening_v224_plan(owner: str) -> dict:
+    """Pi Deepening V224 assistant."""
+    return _simple_plan(
+        "pi_deepening_v224", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v224_plan(owner: str) -> dict:
+    """Pi Multi AI V224 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v224", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v290 gratuita
+
+def perplexity_deepening_v290_plan(owner: str) -> dict:
+    """Perplexity Deepening V290 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v290", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v290_plan(owner: str) -> dict:
+    """Perplexity Multi AI V290 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v290", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v291 gratuita
+
+def perplexity_deepening_v291_plan(owner: str) -> dict:
+    """Perplexity Deepening V291 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v291", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v291_plan(owner: str) -> dict:
+    """Perplexity Multi AI V291 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v291", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v225 gratuita
+
+def pi_deepening_v225_plan(owner: str) -> dict:
+    """Pi Deepening V225 assistant."""
+    return _simple_plan(
+        "pi_deepening_v225", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v225_plan(owner: str) -> dict:
+    """Pi Multi AI V225 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v225", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v292 gratuita
+
+def perplexity_deepening_v292_plan(owner: str) -> dict:
+    """Perplexity Deepening V292 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v292", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v292_plan(owner: str) -> dict:
+    """Perplexity Multi AI V292 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v292", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v293 gratuita
+
+def perplexity_deepening_v293_plan(owner: str) -> dict:
+    """Perplexity Deepening V293 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v293", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v293_plan(owner: str) -> dict:
+    """Perplexity Multi AI V293 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v293", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v226 gratuita
+
+def pi_deepening_v226_plan(owner: str) -> dict:
+    """Pi Deepening V226 assistant."""
+    return _simple_plan(
+        "pi_deepening_v226", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v226_plan(owner: str) -> dict:
+    """Pi Multi AI V226 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v226", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v294 gratuita
+
+def perplexity_deepening_v294_plan(owner: str) -> dict:
+    """Perplexity Deepening V294 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v294", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v294_plan(owner: str) -> dict:
+    """Perplexity Multi AI V294 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v294", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v295 gratuita
+
+def perplexity_deepening_v295_plan(owner: str) -> dict:
+    """Perplexity Deepening V295 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v295", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v295_plan(owner: str) -> dict:
+    """Perplexity Multi AI V295 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v295", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v227 gratuita
+
+def pi_deepening_v227_plan(owner: str) -> dict:
+    """Pi Deepening V227 assistant."""
+    return _simple_plan(
+        "pi_deepening_v227", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v227_plan(owner: str) -> dict:
+    """Pi Multi AI V227 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v227", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v296 gratuita
+
+def perplexity_deepening_v296_plan(owner: str) -> dict:
+    """Perplexity Deepening V296 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v296", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v296_plan(owner: str) -> dict:
+    """Perplexity Multi AI V296 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v296", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v107 gratuita
+
+def qwen_deepening_max_v107_plan(owner: str) -> dict:
+    """Qwen Deepening Max V107 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v107", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v107_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V107 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v107", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v297 gratuita
+
+def perplexity_deepening_v297_plan(owner: str) -> dict:
+    """Perplexity Deepening V297 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v297", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v297_plan(owner: str) -> dict:
+    """Perplexity Multi AI V297 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v297", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v298 gratuita
+
+def perplexity_deepening_v298_plan(owner: str) -> dict:
+    """Perplexity Deepening V298 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v298", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v298_plan(owner: str) -> dict:
+    """Perplexity Multi AI V298 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v298", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v228 gratuita
+
+def pi_deepening_v228_plan(owner: str) -> dict:
+    """Pi Deepening V228 assistant."""
+    return _simple_plan(
+        "pi_deepening_v228", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v228_plan(owner: str) -> dict:
+    """Pi Multi AI V228 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v228", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v299 gratuita
+
+def perplexity_deepening_v299_plan(owner: str) -> dict:
+    """Perplexity Deepening V299 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v299", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v299_plan(owner: str) -> dict:
+    """Perplexity Multi AI V299 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v299", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v229 gratuita
+
+def pi_deepening_v229_plan(owner: str) -> dict:
+    """Pi Deepening V229 assistant."""
+    return _simple_plan(
+        "pi_deepening_v229", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v229_plan(owner: str) -> dict:
+    """Pi Multi AI V229 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v229", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v300 gratuita
+
+def perplexity_deepening_v300_plan(owner: str) -> dict:
+    """Perplexity Deepening V300 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v300", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v300_plan(owner: str) -> dict:
+    """Perplexity Multi AI V300 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v300", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v230 gratuita
+
+def pi_deepening_v230_plan(owner: str) -> dict:
+    """Pi Deepening V230 assistant."""
+    return _simple_plan(
+        "pi_deepening_v230", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v230_plan(owner: str) -> dict:
+    """Pi Multi AI V230 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v230", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v301 gratuita
+
+def perplexity_deepening_v301_plan(owner: str) -> dict:
+    """Perplexity Deepening V301 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v301", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v301_plan(owner: str) -> dict:
+    """Perplexity Multi AI V301 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v301", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v231 gratuita
+
+def pi_deepening_v231_plan(owner: str) -> dict:
+    """Pi Deepening V231 assistant."""
+    return _simple_plan(
+        "pi_deepening_v231", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v231_plan(owner: str) -> dict:
+    """Pi Multi AI V231 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v231", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v302 gratuita
+
+def perplexity_deepening_v302_plan(owner: str) -> dict:
+    """Perplexity Deepening V302 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v302", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v302_plan(owner: str) -> dict:
+    """Perplexity Multi AI V302 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v302", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v303 gratuita
+
+def perplexity_deepening_v303_plan(owner: str) -> dict:
+    """Perplexity Deepening V303 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v303", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v303_plan(owner: str) -> dict:
+    """Perplexity Multi AI V303 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v303", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v108 gratuita
+
+def qwen_deepening_max_v108_plan(owner: str) -> dict:
+    """Qwen Deepening Max V108 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v108", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v108_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V108 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v108", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v304 gratuita
+
+def perplexity_deepening_v304_plan(owner: str) -> dict:
+    """Perplexity Deepening V304 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v304", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v304_plan(owner: str) -> dict:
+    """Perplexity Multi AI V304 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v304", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v232 gratuita
+
+def pi_deepening_v232_plan(owner: str) -> dict:
+    """Pi Deepening V232 assistant."""
+    return _simple_plan(
+        "pi_deepening_v232", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v232_plan(owner: str) -> dict:
+    """Pi Multi AI V232 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v232", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v305 gratuita
+
+def perplexity_deepening_v305_plan(owner: str) -> dict:
+    """Perplexity Deepening V305 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v305", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v305_plan(owner: str) -> dict:
+    """Perplexity Multi AI V305 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v305", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v306 gratuita
+
+def perplexity_deepening_v306_plan(owner: str) -> dict:
+    """Perplexity Deepening V306 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v306", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v306_plan(owner: str) -> dict:
+    """Perplexity Multi AI V306 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v306", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v233 gratuita
+
+def pi_deepening_v233_plan(owner: str) -> dict:
+    """Pi Deepening V233 assistant."""
+    return _simple_plan(
+        "pi_deepening_v233", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v233_plan(owner: str) -> dict:
+    """Pi Multi AI V233 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v233", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v307 gratuita
+
+def perplexity_deepening_v307_plan(owner: str) -> dict:
+    """Perplexity Deepening V307 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v307", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v307_plan(owner: str) -> dict:
+    """Perplexity Multi AI V307 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v307", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v308 gratuita
+
+def perplexity_deepening_v308_plan(owner: str) -> dict:
+    """Perplexity Deepening V308 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v308", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v308_plan(owner: str) -> dict:
+    """Perplexity Multi AI V308 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v308", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v234 gratuita
+
+def pi_deepening_v234_plan(owner: str) -> dict:
+    """Pi Deepening V234 assistant."""
+    return _simple_plan(
+        "pi_deepening_v234", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v234_plan(owner: str) -> dict:
+    """Pi Multi AI V234 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v234", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v309 gratuita
+
+def perplexity_deepening_v309_plan(owner: str) -> dict:
+    """Perplexity Deepening V309 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v309", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v309_plan(owner: str) -> dict:
+    """Perplexity Multi AI V309 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v309", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v310 gratuita
+
+def perplexity_deepening_v310_plan(owner: str) -> dict:
+    """Perplexity Deepening V310 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v310", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v310_plan(owner: str) -> dict:
+    """Perplexity Multi AI V310 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v310", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v235 gratuita
+
+def pi_deepening_v235_plan(owner: str) -> dict:
+    """Pi Deepening V235 assistant."""
+    return _simple_plan(
+        "pi_deepening_v235", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v235_plan(owner: str) -> dict:
+    """Pi Multi AI V235 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v235", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v311 gratuita
+
+def perplexity_deepening_v311_plan(owner: str) -> dict:
+    """Perplexity Deepening V311 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v311", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v311_plan(owner: str) -> dict:
+    """Perplexity Multi AI V311 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v311", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v312 gratuita
+
+def perplexity_deepening_v312_plan(owner: str) -> dict:
+    """Perplexity Deepening V312 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v312", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v312_plan(owner: str) -> dict:
+    """Perplexity Multi AI V312 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v312", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v109 gratuita
+
+def qwen_deepening_max_v109_plan(owner: str) -> dict:
+    """Qwen Deepening Max V109 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v109", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v109_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V109 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v109", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v313 gratuita
+
+def perplexity_deepening_v313_plan(owner: str) -> dict:
+    """Perplexity Deepening V313 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v313", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v313_plan(owner: str) -> dict:
+    """Perplexity Multi AI V313 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v313", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v236 gratuita
+
+def pi_deepening_v236_plan(owner: str) -> dict:
+    """Pi Deepening V236 assistant."""
+    return _simple_plan(
+        "pi_deepening_v236", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v236_plan(owner: str) -> dict:
+    """Pi Multi AI V236 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v236", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v314 gratuita
+
+def perplexity_deepening_v314_plan(owner: str) -> dict:
+    """Perplexity Deepening V314 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v314", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v314_plan(owner: str) -> dict:
+    """Perplexity Multi AI V314 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v314", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v237 gratuita
+
+def pi_deepening_v237_plan(owner: str) -> dict:
+    """Pi Deepening V237 assistant."""
+    return _simple_plan(
+        "pi_deepening_v237", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v237_plan(owner: str) -> dict:
+    """Pi Multi AI V237 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v237", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v315 gratuita
+
+def perplexity_deepening_v315_plan(owner: str) -> dict:
+    """Perplexity Deepening V315 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v315", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v315_plan(owner: str) -> dict:
+    """Perplexity Multi AI V315 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v315", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v238 gratuita
+
+def pi_deepening_v238_plan(owner: str) -> dict:
+    """Pi Deepening V238 assistant."""
+    return _simple_plan(
+        "pi_deepening_v238", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v238_plan(owner: str) -> dict:
+    """Pi Multi AI V238 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v238", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v316 gratuita
+
+def perplexity_deepening_v316_plan(owner: str) -> dict:
+    """Perplexity Deepening V316 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v316", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v316_plan(owner: str) -> dict:
+    """Perplexity Multi AI V316 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v316", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v239 gratuita
+
+def pi_deepening_v239_plan(owner: str) -> dict:
+    """Pi Deepening V239 assistant."""
+    return _simple_plan(
+        "pi_deepening_v239", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v239_plan(owner: str) -> dict:
+    """Pi Multi AI V239 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v239", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v317 gratuita
+
+def perplexity_deepening_v317_plan(owner: str) -> dict:
+    """Perplexity Deepening V317 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v317", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v317_plan(owner: str) -> dict:
+    """Perplexity Multi AI V317 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v317", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v110 gratuita
+
+def qwen_deepening_max_v110_plan(owner: str) -> dict:
+    """Qwen Deepening Max V110 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v110", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v110_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V110 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v110", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v318 gratuita
+
+def perplexity_deepening_v318_plan(owner: str) -> dict:
+    """Perplexity Deepening V318 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v318", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v318_plan(owner: str) -> dict:
+    """Perplexity Multi AI V318 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v318", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v240 gratuita
+
+def pi_deepening_v240_plan(owner: str) -> dict:
+    """Pi Deepening V240 assistant."""
+    return _simple_plan(
+        "pi_deepening_v240", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v240_plan(owner: str) -> dict:
+    """Pi Multi AI V240 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v240", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v319 gratuita
+
+def perplexity_deepening_v319_plan(owner: str) -> dict:
+    """Perplexity Deepening V319 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v319", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v319_plan(owner: str) -> dict:
+    """Perplexity Multi AI V319 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v319", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v320 gratuita
+
+def perplexity_deepening_v320_plan(owner: str) -> dict:
+    """Perplexity Deepening V320 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v320", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v320_plan(owner: str) -> dict:
+    """Perplexity Multi AI V320 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v320", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v241 gratuita
+
+def pi_deepening_v241_plan(owner: str) -> dict:
+    """Pi Deepening V241 assistant."""
+    return _simple_plan(
+        "pi_deepening_v241", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v241_plan(owner: str) -> dict:
+    """Pi Multi AI V241 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v241", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v321 gratuita
+
+def perplexity_deepening_v321_plan(owner: str) -> dict:
+    """Perplexity Deepening V321 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v321", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v321_plan(owner: str) -> dict:
+    """Perplexity Multi AI V321 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v321", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v322 gratuita
+
+def perplexity_deepening_v322_plan(owner: str) -> dict:
+    """Perplexity Deepening V322 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v322", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v322_plan(owner: str) -> dict:
+    """Perplexity Multi AI V322 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v322", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v242 gratuita
+
+def pi_deepening_v242_plan(owner: str) -> dict:
+    """Pi Deepening V242 assistant."""
+    return _simple_plan(
+        "pi_deepening_v242", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v242_plan(owner: str) -> dict:
+    """Pi Multi AI V242 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v242", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v323 gratuita
+
+def perplexity_deepening_v323_plan(owner: str) -> dict:
+    """Perplexity Deepening V323 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v323", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v323_plan(owner: str) -> dict:
+    """Perplexity Multi AI V323 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v323", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v243 gratuita
+
+def pi_deepening_v243_plan(owner: str) -> dict:
+    """Pi Deepening V243 assistant."""
+    return _simple_plan(
+        "pi_deepening_v243", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v243_plan(owner: str) -> dict:
+    """Pi Multi AI V243 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v243", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v324 gratuita
+
+def perplexity_deepening_v324_plan(owner: str) -> dict:
+    """Perplexity Deepening V324 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v324", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v324_plan(owner: str) -> dict:
+    """Perplexity Multi AI V324 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v324", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v325 gratuita
+
+def perplexity_deepening_v325_plan(owner: str) -> dict:
+    """Perplexity Deepening V325 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v325", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v325_plan(owner: str) -> dict:
+    """Perplexity Multi AI V325 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v325", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v188 gratuita
+
+def duck_deepening_v188_plan(owner: str) -> dict:
+    """Duck Deepening V188 assistant."""
+    return _simple_plan(
+        "duck_deepening_v188", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v188_plan(owner: str) -> dict:
+    """Duck Multi AI V188 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v188", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v111 gratuita
+
+def qwen_deepening_max_v111_plan(owner: str) -> dict:
+    """Qwen Deepening Max V111 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v111", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v111_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V111 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v111", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v189 gratuita
+
+def duck_deepening_v189_plan(owner: str) -> dict:
+    """Duck Deepening V189 assistant."""
+    return _simple_plan(
+        "duck_deepening_v189", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v189_plan(owner: str) -> dict:
+    """Duck Multi AI V189 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v189", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v326 gratuita
+
+def perplexity_deepening_v326_plan(owner: str) -> dict:
+    """Perplexity Deepening V326 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v326", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v326_plan(owner: str) -> dict:
+    """Perplexity Multi AI V326 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v326", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v190 gratuita
+
+def duck_deepening_v190_plan(owner: str) -> dict:
+    """Duck Deepening V190 assistant."""
+    return _simple_plan(
+        "duck_deepening_v190", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v190_plan(owner: str) -> dict:
+    """Duck Multi AI V190 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v190", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v244 gratuita
+
+def pi_deepening_v244_plan(owner: str) -> dict:
+    """Pi Deepening V244 assistant."""
+    return _simple_plan(
+        "pi_deepening_v244", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v244_plan(owner: str) -> dict:
+    """Pi Multi AI V244 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v244", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v327 gratuita
+
+def perplexity_deepening_v327_plan(owner: str) -> dict:
+    """Perplexity Deepening V327 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v327", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v327_plan(owner: str) -> dict:
+    """Perplexity Multi AI V327 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v327", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v191 gratuita
+
+def duck_deepening_v191_plan(owner: str) -> dict:
+    """Duck Deepening V191 assistant."""
+    return _simple_plan(
+        "duck_deepening_v191", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v191_plan(owner: str) -> dict:
+    """Duck Multi AI V191 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v191", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v245 gratuita
+
+def pi_deepening_v245_plan(owner: str) -> dict:
+    """Pi Deepening V245 assistant."""
+    return _simple_plan(
+        "pi_deepening_v245", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v245_plan(owner: str) -> dict:
+    """Pi Multi AI V245 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v245", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v192 gratuita
+
+def duck_deepening_v192_plan(owner: str) -> dict:
+    """Duck Deepening V192 assistant."""
+    return _simple_plan(
+        "duck_deepening_v192", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v192_plan(owner: str) -> dict:
+    """Duck Multi AI V192 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v192", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v328 gratuita
+
+def perplexity_deepening_v328_plan(owner: str) -> dict:
+    """Perplexity Deepening V328 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v328", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v328_plan(owner: str) -> dict:
+    """Perplexity Multi AI V328 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v328", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v246 gratuita
+
+def pi_deepening_v246_plan(owner: str) -> dict:
+    """Pi Deepening V246 assistant."""
+    return _simple_plan(
+        "pi_deepening_v246", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v246_plan(owner: str) -> dict:
+    """Pi Multi AI V246 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v246", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v13 gratuita
+
+def mistral_deepening_v13_plan(owner: str) -> dict:
+    """Mistral Deepening V13 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v13_plan(owner: str) -> dict:
+    """Mistral Multi AI V13 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v13", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v112 gratuita
+
+def qwen_deepening_max_v112_plan(owner: str) -> dict:
+    """Qwen Deepening Max V112 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v112", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v112_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V112 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v112", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v14 gratuita
+
+def mistral_deepening_v14_plan(owner: str) -> dict:
+    """Mistral Deepening V14 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v14_plan(owner: str) -> dict:
+    """Mistral Multi AI V14 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v14", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v247 gratuita
+
+def pi_deepening_v247_plan(owner: str) -> dict:
+    """Pi Deepening V247 assistant."""
+    return _simple_plan(
+        "pi_deepening_v247", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v247_plan(owner: str) -> dict:
+    """Pi Multi AI V247 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v247", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v15 gratuita
+
+def mistral_deepening_v15_plan(owner: str) -> dict:
+    """Mistral Deepening V15 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v15_plan(owner: str) -> dict:
+    """Mistral Multi AI V15 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v15", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Mistral rodada profunda v16 gratuita
+
+def mistral_deepening_v16_plan(owner: str) -> dict:
+    """Mistral Deepening V16 assistant."""
+    return _simple_plan(
+        "mistral_deepening_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def mistral_multi_ai_v16_plan(owner: str) -> dict:
+    """Mistral Multi AI V16 assistant."""
+    return _simple_plan(
+        "mistral_multi_ai_v16", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v248 gratuita
+
+def pi_deepening_v248_plan(owner: str) -> dict:
+    """Pi Deepening V248 assistant."""
+    return _simple_plan(
+        "pi_deepening_v248", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v248_plan(owner: str) -> dict:
+    """Pi Multi AI V248 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v248", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v249 gratuita
+
+def pi_deepening_v249_plan(owner: str) -> dict:
+    """Pi Deepening V249 assistant."""
+    return _simple_plan(
+        "pi_deepening_v249", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v249_plan(owner: str) -> dict:
+    """Pi Multi AI V249 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v249", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v193 gratuita
+
+def duck_deepening_v193_plan(owner: str) -> dict:
+    """Duck Deepening V193 assistant."""
+    return _simple_plan(
+        "duck_deepening_v193", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v193_plan(owner: str) -> dict:
+    """Duck Multi AI V193 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v193", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v329 gratuita
+
+def perplexity_deepening_v329_plan(owner: str) -> dict:
+    """Perplexity Deepening V329 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v329", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v329_plan(owner: str) -> dict:
+    """Perplexity Multi AI V329 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v329", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v250 gratuita
+
+def pi_deepening_v250_plan(owner: str) -> dict:
+    """Pi Deepening V250 assistant."""
+    return _simple_plan(
+        "pi_deepening_v250", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v250_plan(owner: str) -> dict:
+    """Pi Multi AI V250 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v250", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v194 gratuita
+
+def duck_deepening_v194_plan(owner: str) -> dict:
+    """Duck Deepening V194 assistant."""
+    return _simple_plan(
+        "duck_deepening_v194", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v194_plan(owner: str) -> dict:
+    """Duck Multi AI V194 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v194", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v330 gratuita
+
+def perplexity_deepening_v330_plan(owner: str) -> dict:
+    """Perplexity Deepening V330 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v330", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v330_plan(owner: str) -> dict:
+    """Perplexity Multi AI V330 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v330", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v195 gratuita
+
+def duck_deepening_v195_plan(owner: str) -> dict:
+    """Duck Deepening V195 assistant."""
+    return _simple_plan(
+        "duck_deepening_v195", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v195_plan(owner: str) -> dict:
+    """Duck Multi AI V195 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v195", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v331 gratuita
+
+def perplexity_deepening_v331_plan(owner: str) -> dict:
+    """Perplexity Deepening V331 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v331", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v331_plan(owner: str) -> dict:
+    """Perplexity Multi AI V331 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v331", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v196 gratuita
+
+def duck_deepening_v196_plan(owner: str) -> dict:
+    """Duck Deepening V196 assistant."""
+    return _simple_plan(
+        "duck_deepening_v196", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v196_plan(owner: str) -> dict:
+    """Duck Multi AI V196 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v196", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v332 gratuita
+
+def perplexity_deepening_v332_plan(owner: str) -> dict:
+    """Perplexity Deepening V332 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v332", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v332_plan(owner: str) -> dict:
+    """Perplexity Multi AI V332 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v332", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v113 gratuita
+
+def qwen_deepening_max_v113_plan(owner: str) -> dict:
+    """Qwen Deepening Max V113 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v113", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v113_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V113 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v113", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v197 gratuita
+
+def duck_deepening_v197_plan(owner: str) -> dict:
+    """Duck Deepening V197 assistant."""
+    return _simple_plan(
+        "duck_deepening_v197", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v197_plan(owner: str) -> dict:
+    """Duck Multi AI V197 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v197", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v251 gratuita
+
+def pi_deepening_v251_plan(owner: str) -> dict:
+    """Pi Deepening V251 assistant."""
+    return _simple_plan(
+        "pi_deepening_v251", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v251_plan(owner: str) -> dict:
+    """Pi Multi AI V251 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v251", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v198 gratuita
+
+def duck_deepening_v198_plan(owner: str) -> dict:
+    """Duck Deepening V198 assistant."""
+    return _simple_plan(
+        "duck_deepening_v198", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v198_plan(owner: str) -> dict:
+    """Duck Multi AI V198 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v198", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v333 gratuita
+
+def perplexity_deepening_v333_plan(owner: str) -> dict:
+    """Perplexity Deepening V333 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v333", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v333_plan(owner: str) -> dict:
+    """Perplexity Multi AI V333 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v333", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v199 gratuita
+
+def duck_deepening_v199_plan(owner: str) -> dict:
+    """Duck Deepening V199 assistant."""
+    return _simple_plan(
+        "duck_deepening_v199", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v199_plan(owner: str) -> dict:
+    """Duck Multi AI V199 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v199", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v252 gratuita
+
+def pi_deepening_v252_plan(owner: str) -> dict:
+    """Pi Deepening V252 assistant."""
+    return _simple_plan(
+        "pi_deepening_v252", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v252_plan(owner: str) -> dict:
+    """Pi Multi AI V252 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v252", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v334_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V334 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v334", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v334_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V334 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v334", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v200_plan(owner: str) -> dict:
+    """Duck_Deepening_V200 assistant."""
+    return _simple_plan(
+        "duck_deepening_v200", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v200_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V200 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v200", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v201 gratuita
+
+def duck_deepening_v201_plan(owner: str) -> dict:
+    """Duck Deepening V201 assistant."""
+    return _simple_plan(
+        "duck_deepening_v201", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v201_plan(owner: str) -> dict:
+    """Duck Multi AI V201 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v201", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v335 gratuita
+
+def perplexity_deepening_v335_plan(owner: str) -> dict:
+    """Perplexity Deepening V335 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v335", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v335_plan(owner: str) -> dict:
+    """Perplexity Multi AI V335 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v335", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v253 gratuita
+
+def pi_deepening_v253_plan(owner: str) -> dict:
+    """Pi Deepening V253 assistant."""
+    return _simple_plan(
+        "pi_deepening_v253", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v253_plan(owner: str) -> dict:
+    """Pi Multi AI V253 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v253", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v202 gratuita
+
+def duck_deepening_v202_plan(owner: str) -> dict:
+    """Duck Deepening V202 assistant."""
+    return _simple_plan(
+        "duck_deepening_v202", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v202_plan(owner: str) -> dict:
+    """Duck Multi AI V202 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v202", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v336 gratuita
+
+def perplexity_deepening_v336_plan(owner: str) -> dict:
+    """Perplexity Deepening V336 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v336", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v336_plan(owner: str) -> dict:
+    """Perplexity Multi AI V336 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v336", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v254 gratuita
+
+def pi_deepening_v254_plan(owner: str) -> dict:
+    """Pi Deepening V254 assistant."""
+    return _simple_plan(
+        "pi_deepening_v254", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v254_plan(owner: str) -> dict:
+    """Pi Multi AI V254 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v254", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v203 gratuita
+
+def duck_deepening_v203_plan(owner: str) -> dict:
+    """Duck Deepening V203 assistant."""
+    return _simple_plan(
+        "duck_deepening_v203", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v203_plan(owner: str) -> dict:
+    """Duck Multi AI V203 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v203", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v337 gratuita
+
+def perplexity_deepening_v337_plan(owner: str) -> dict:
+    """Perplexity Deepening V337 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v337", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v337_plan(owner: str) -> dict:
+    """Perplexity Multi AI V337 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v337", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v204 gratuita
+
+def duck_deepening_v204_plan(owner: str) -> dict:
+    """Duck Deepening V204 assistant."""
+    return _simple_plan(
+        "duck_deepening_v204", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v204_plan(owner: str) -> dict:
+    """Duck Multi AI V204 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v204", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v338 gratuita
+
+def perplexity_deepening_v338_plan(owner: str) -> dict:
+    """Perplexity Deepening V338 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v338", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v338_plan(owner: str) -> dict:
+    """Perplexity Multi AI V338 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v338", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v255 gratuita
+
+def pi_deepening_v255_plan(owner: str) -> dict:
+    """Pi Deepening V255 assistant."""
+    return _simple_plan(
+        "pi_deepening_v255", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v255_plan(owner: str) -> dict:
+    """Pi Multi AI V255 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v255", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v205 gratuita
+
+def duck_deepening_v205_plan(owner: str) -> dict:
+    """Duck Deepening V205 assistant."""
+    return _simple_plan(
+        "duck_deepening_v205", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v205_plan(owner: str) -> dict:
+    """Duck Multi AI V205 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v205", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v339 gratuita
+
+def perplexity_deepening_v339_plan(owner: str) -> dict:
+    """Perplexity Deepening V339 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v339", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v339_plan(owner: str) -> dict:
+    """Perplexity Multi AI V339 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v339", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v114 gratuita
+
+def qwen_deepening_max_v114_plan(owner: str) -> dict:
+    """Qwen Deepening Max V114 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v114", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v114_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V114 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v114", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v206_plan(owner: str) -> dict:
+    """Duck_Deepening_V206 assistant."""
+    return _simple_plan(
+        "duck_deepening_v206", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v206_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V206 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v206", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v340_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V340 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v340", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v340_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V340 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v340", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v207 gratuita
+
+def duck_deepening_v207_plan(owner: str) -> dict:
+    """Duck Deepening V207 assistant."""
+    return _simple_plan(
+        "duck_deepening_v207", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v207_plan(owner: str) -> dict:
+    """Duck Multi AI V207 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v207", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v256_plan(owner: str) -> dict:
+    """Pi_Deepening_V256 assistant."""
+    return _simple_plan(
+        "pi_deepening_v256", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v256_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V256 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v256", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v341_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V341 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v341", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v341_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V341 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v341", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v208 gratuita
+
+def duck_deepening_v208_plan(owner: str) -> dict:
+    """Duck Deepening V208 assistant."""
+    return _simple_plan(
+        "duck_deepening_v208", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v208_plan(owner: str) -> dict:
+    """Duck Multi AI V208 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v208", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v209 gratuita
+
+def duck_deepening_v209_plan(owner: str) -> dict:
+    """Duck Deepening V209 assistant."""
+    return _simple_plan(
+        "duck_deepening_v209", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v209_plan(owner: str) -> dict:
+    """Duck Multi AI V209 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v209", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v342 gratuita
+
+def perplexity_deepening_v342_plan(owner: str) -> dict:
+    """Perplexity Deepening V342 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v342", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v342_plan(owner: str) -> dict:
+    """Perplexity Multi AI V342 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v342", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v210 gratuita
+
+def duck_deepening_v210_plan(owner: str) -> dict:
+    """Duck Deepening V210 assistant."""
+    return _simple_plan(
+        "duck_deepening_v210", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v210_plan(owner: str) -> dict:
+    """Duck Multi AI V210 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v210", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v257 gratuita
+
+def pi_deepening_v257_plan(owner: str) -> dict:
+    """Pi Deepening V257 assistant."""
+    return _simple_plan(
+        "pi_deepening_v257", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v257_plan(owner: str) -> dict:
+    """Pi Multi AI V257 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v257", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v343 gratuita
+
+def perplexity_deepening_v343_plan(owner: str) -> dict:
+    """Perplexity Deepening V343 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v343", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v343_plan(owner: str) -> dict:
+    """Perplexity Multi AI V343 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v343", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v211 gratuita
+
+def duck_deepening_v211_plan(owner: str) -> dict:
+    """Duck Deepening V211 assistant."""
+    return _simple_plan(
+        "duck_deepening_v211", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v211_plan(owner: str) -> dict:
+    """Duck Multi AI V211 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v211", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v212 gratuita
+
+def duck_deepening_v212_plan(owner: str) -> dict:
+    """Duck Deepening V212 assistant."""
+    return _simple_plan(
+        "duck_deepening_v212", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v212_plan(owner: str) -> dict:
+    """Duck Multi AI V212 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v212", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v344 gratuita
+
+def perplexity_deepening_v344_plan(owner: str) -> dict:
+    """Perplexity Deepening V344 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v344", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v344_plan(owner: str) -> dict:
+    """Perplexity Multi AI V344 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v344", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v213 gratuita
+
+def duck_deepening_v213_plan(owner: str) -> dict:
+    """Duck Deepening V213 assistant."""
+    return _simple_plan(
+        "duck_deepening_v213", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v213_plan(owner: str) -> dict:
+    """Duck Multi AI V213 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v213", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v258 gratuita
+
+def pi_deepening_v258_plan(owner: str) -> dict:
+    """Pi Deepening V258 assistant."""
+    return _simple_plan(
+        "pi_deepening_v258", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v258_plan(owner: str) -> dict:
+    """Pi Multi AI V258 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v258", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v345 gratuita
+
+def perplexity_deepening_v345_plan(owner: str) -> dict:
+    """Perplexity Deepening V345 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v345", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v345_plan(owner: str) -> dict:
+    """Perplexity Multi AI V345 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v345", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v214 gratuita
+
+def duck_deepening_v214_plan(owner: str) -> dict:
+    """Duck Deepening V214 assistant."""
+    return _simple_plan(
+        "duck_deepening_v214", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v214_plan(owner: str) -> dict:
+    """Duck Multi AI V214 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v214", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v115 gratuita
+
+def qwen_deepening_max_v115_plan(owner: str) -> dict:
+    """Qwen Deepening Max V115 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v115", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v115_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V115 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v115", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v346 gratuita
+
+def perplexity_deepening_v346_plan(owner: str) -> dict:
+    """Perplexity Deepening V346 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v346", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v346_plan(owner: str) -> dict:
+    """Perplexity Multi AI V346 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v346", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v215 gratuita
+
+def duck_deepening_v215_plan(owner: str) -> dict:
+    """Duck Deepening V215 assistant."""
+    return _simple_plan(
+        "duck_deepening_v215", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v215_plan(owner: str) -> dict:
+    """Duck Multi AI V215 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v215", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v216 gratuita
+
+def duck_deepening_v216_plan(owner: str) -> dict:
+    """Duck Deepening V216 assistant."""
+    return _simple_plan(
+        "duck_deepening_v216", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v216_plan(owner: str) -> dict:
+    """Duck Multi AI V216 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v216", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v347_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V347 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v347", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v347_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V347 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v347", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v259_plan(owner: str) -> dict:
+    """Pi_Deepening_V259 assistant."""
+    return _simple_plan(
+        "pi_deepening_v259", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v259_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V259 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v259", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v217 gratuita
+
+def duck_deepening_v217_plan(owner: str) -> dict:
+    """Duck Deepening V217 assistant."""
+    return _simple_plan(
+        "duck_deepening_v217", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v217_plan(owner: str) -> dict:
+    """Duck Multi AI V217 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v217", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v348 gratuita
+
+def perplexity_deepening_v348_plan(owner: str) -> dict:
+    """Perplexity Deepening V348 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v348", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v348_plan(owner: str) -> dict:
+    """Perplexity Multi AI V348 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v348", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v218 gratuita
+
+def duck_deepening_v218_plan(owner: str) -> dict:
+    """Duck Deepening V218 assistant."""
+    return _simple_plan(
+        "duck_deepening_v218", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v218_plan(owner: str) -> dict:
+    """Duck Multi AI V218 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v218", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v260 gratuita
+
+def pi_deepening_v260_plan(owner: str) -> dict:
+    """Pi Deepening V260 assistant."""
+    return _simple_plan(
+        "pi_deepening_v260", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v260_plan(owner: str) -> dict:
+    """Pi Multi AI V260 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v260", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v349_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V349 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v349", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v349_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V349 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v349", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v219_plan(owner: str) -> dict:
+    """Duck_Deepening_V219 assistant."""
+    return _simple_plan(
+        "duck_deepening_v219", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v219_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V219 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v219", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v220_plan(owner: str) -> dict:
+    """Duck_Deepening_V220 assistant."""
+    return _simple_plan(
+        "duck_deepening_v220", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v220_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V220 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v220", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v350_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V350 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v350", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v350_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V350 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v350", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v261_plan(owner: str) -> dict:
+    """Pi_Deepening_V261 assistant."""
+    return _simple_plan(
+        "pi_deepening_v261", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v261_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V261 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v261", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v221_plan(owner: str) -> dict:
+    """Duck_Deepening_V221 assistant."""
+    return _simple_plan(
+        "duck_deepening_v221", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v221_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V221 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v221", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v351 gratuita
+
+def perplexity_deepening_v351_plan(owner: str) -> dict:
+    """Perplexity Deepening V351 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v351", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v351_plan(owner: str) -> dict:
+    """Perplexity Multi AI V351 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v351", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v222_plan(owner: str) -> dict:
+    """Duck_Deepening_V222 assistant."""
+    return _simple_plan(
+        "duck_deepening_v222", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v222_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V222 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v222", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v262_plan(owner: str) -> dict:
+    """Pi_Deepening_V262 assistant."""
+    return _simple_plan(
+        "pi_deepening_v262", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v262_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V262 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v262", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v352 gratuita
+
+def perplexity_deepening_v352_plan(owner: str) -> dict:
+    """Perplexity Deepening V352 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v352", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v352_plan(owner: str) -> dict:
+    """Perplexity Multi AI V352 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v352", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v223 gratuita
+
+def duck_deepening_v223_plan(owner: str) -> dict:
+    """Duck Deepening V223 assistant."""
+    return _simple_plan(
+        "duck_deepening_v223", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v223_plan(owner: str) -> dict:
+    """Duck Multi AI V223 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v223", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Qwen rodada profunda v116 gratuita
+
+def qwen_deepening_max_v116_plan(owner: str) -> dict:
+    """Qwen Deepening Max V116 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v116", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v116_plan(owner: str) -> dict:
+    """Qwen Multi AI Max V116 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v116", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v353 gratuita
+
+def perplexity_deepening_v353_plan(owner: str) -> dict:
+    """Perplexity Deepening V353 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v353", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v353_plan(owner: str) -> dict:
+    """Perplexity Multi AI V353 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v353", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v224 gratuita
+
+def duck_deepening_v224_plan(owner: str) -> dict:
+    """Duck Deepening V224 assistant."""
+    return _simple_plan(
+        "duck_deepening_v224", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v224_plan(owner: str) -> dict:
+    """Duck Multi AI V224 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v224", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v354_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V354 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v354", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v354_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V354 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v354", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v263_plan(owner: str) -> dict:
+    """Pi_Deepening_V263 assistant."""
+    return _simple_plan(
+        "pi_deepening_v263", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v263_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V263 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v263", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v225 gratuita
+
+def duck_deepening_v225_plan(owner: str) -> dict:
+    """Duck Deepening V225 assistant."""
+    return _simple_plan(
+        "duck_deepening_v225", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v225_plan(owner: str) -> dict:
+    """Duck Multi AI V225 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v225", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v355 gratuita
+
+def perplexity_deepening_v355_plan(owner: str) -> dict:
+    """Perplexity Deepening V355 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v355", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v355_plan(owner: str) -> dict:
+    """Perplexity Multi AI V355 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v355", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v226 gratuita
+
+def duck_deepening_v226_plan(owner: str) -> dict:
+    """Duck Deepening V226 assistant."""
+    return _simple_plan(
+        "duck_deepening_v226", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v226_plan(owner: str) -> dict:
+    """Duck Multi AI V226 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v226", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v264 gratuita
+
+def pi_deepening_v264_plan(owner: str) -> dict:
+    """Pi Deepening V264 assistant."""
+    return _simple_plan(
+        "pi_deepening_v264", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v264_plan(owner: str) -> dict:
+    """Pi Multi AI V264 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v264", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v356 gratuita
+
+def perplexity_deepening_v356_plan(owner: str) -> dict:
+    """Perplexity Deepening V356 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v356", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v356_plan(owner: str) -> dict:
+    """Perplexity Multi AI V356 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v356", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v227 gratuita
+
+def duck_deepening_v227_plan(owner: str) -> dict:
+    """Duck Deepening V227 assistant."""
+    return _simple_plan(
+        "duck_deepening_v227", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v227_plan(owner: str) -> dict:
+    """Duck Multi AI V227 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v227", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v228_plan(owner: str) -> dict:
+    """Duck_Deepening_V228 assistant."""
+    return _simple_plan(
+        "duck_deepening_v228", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v228_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V228 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v228", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v357_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V357 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v357", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v357_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V357 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v357", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# ChatGPT rodada profunda v6 plano ja assinado
+
+def chatgpt_deepening_v6_plan(owner: str) -> dict:
+    """ChatGPT Deepening V6 assistant."""
+    return _simple_plan(
+        "chatgpt_deepening_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def chatgpt_multi_ai_v6_plan(owner: str) -> dict:
+    """ChatGPT Multi AI V6 assistant."""
+    return _simple_plan(
+        "chatgpt_multi_ai_v6", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v229 gratuita
+
+def duck_deepening_v229_plan(owner: str) -> dict:
+    """Duck Deepening V229 assistant."""
+    return _simple_plan(
+        "duck_deepening_v229", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v229_plan(owner: str) -> dict:
+    """Duck Multi AI V229 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v229", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v265 gratuita
+
+def pi_deepening_v265_plan(owner: str) -> dict:
+    """Pi Deepening V265 assistant."""
+    return _simple_plan(
+        "pi_deepening_v265", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v265_plan(owner: str) -> dict:
+    """Pi Multi AI V265 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v265", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v358 gratuita
+
+def perplexity_deepening_v358_plan(owner: str) -> dict:
+    """Perplexity Deepening V358 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v358", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v358_plan(owner: str) -> dict:
+    """Perplexity Multi AI V358 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v358", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v230 gratuita
+
+def duck_deepening_v230_plan(owner: str) -> dict:
+    """Duck Deepening V230 assistant."""
+    return _simple_plan(
+        "duck_deepening_v230", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v230_plan(owner: str) -> dict:
+    """Duck Multi AI V230 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v230", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v359 gratuita
+
+def perplexity_deepening_v359_plan(owner: str) -> dict:
+    """Perplexity Deepening V359 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v359", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v359_plan(owner: str) -> dict:
+    """Perplexity Multi AI V359 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v359", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v231 gratuita
+
+def duck_deepening_v231_plan(owner: str) -> dict:
+    """Duck Deepening V231 assistant."""
+    return _simple_plan(
+        "duck_deepening_v231", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v231_plan(owner: str) -> dict:
+    """Duck Multi AI V231 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v231", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v266_plan(owner: str) -> dict:
+    """Pi_Deepening_V266 assistant."""
+    return _simple_plan(
+        "pi_deepening_v266", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v266_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V266 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v266", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v360_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V360 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v360", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v360_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V360 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v360", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v232 gratuita
+
+def duck_deepening_v232_plan(owner: str) -> dict:
+    """Duck Deepening V232 assistant."""
+    return _simple_plan(
+        "duck_deepening_v232", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v232_plan(owner: str) -> dict:
+    """Duck Multi AI V232 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v232", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v233 gratuita
+
+def duck_deepening_v233_plan(owner: str) -> dict:
+    """Duck Deepening V233 assistant."""
+    return _simple_plan(
+        "duck_deepening_v233", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v233_plan(owner: str) -> dict:
+    """Duck Multi AI V233 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v233", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v361 gratuita
+
+def perplexity_deepening_v361_plan(owner: str) -> dict:
+    """Perplexity Deepening V361 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v361", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v361_plan(owner: str) -> dict:
+    """Perplexity Multi AI V361 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v361", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v234 gratuita
+
+def duck_deepening_v234_plan(owner: str) -> dict:
+    """Duck Deepening V234 assistant."""
+    return _simple_plan(
+        "duck_deepening_v234", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v234_plan(owner: str) -> dict:
+    """Duck Multi AI V234 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v234", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v362_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V362 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v362", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v362_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V362 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v362", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def qwen_deepening_max_v117_plan(owner: str) -> dict:
+    """Qwen_Deepening_Max_V117 assistant."""
+    return _simple_plan(
+        "qwen_deepening_max_v117", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def qwen_multi_ai_max_v117_plan(owner: str) -> dict:
+    """Qwen_Multi_AI_Max_V117 assistant."""
+    return _simple_plan(
+        "qwen_multi_ai_max_v117", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v235 gratuita
+
+def duck_deepening_v235_plan(owner: str) -> dict:
+    """Duck Deepening V235 assistant."""
+    return _simple_plan(
+        "duck_deepening_v235", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v235_plan(owner: str) -> dict:
+    """Duck Multi AI V235 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v235", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v363_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V363 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v363", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v363_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V363 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v363", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v267_plan(owner: str) -> dict:
+    """Pi_Deepening_V267 assistant."""
+    return _simple_plan(
+        "pi_deepening_v267", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v267_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V267 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v267", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v236 gratuita
+
+def duck_deepening_v236_plan(owner: str) -> dict:
+    """Duck Deepening V236 assistant."""
+    return _simple_plan(
+        "duck_deepening_v236", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v236_plan(owner: str) -> dict:
+    """Duck Multi AI V236 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v236", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v237 gratuita
+
+def duck_deepening_v237_plan(owner: str) -> dict:
+    """Duck Deepening V237 assistant."""
+    return _simple_plan(
+        "duck_deepening_v237", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v237_plan(owner: str) -> dict:
+    """Duck Multi AI V237 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v237", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v364 gratuita
+
+def perplexity_deepening_v364_plan(owner: str) -> dict:
+    """Perplexity Deepening V364 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v364", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v364_plan(owner: str) -> dict:
+    """Perplexity Multi AI V364 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v364", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v238 gratuita
+
+def duck_deepening_v238_plan(owner: str) -> dict:
+    """Duck Deepening V238 assistant."""
+    return _simple_plan(
+        "duck_deepening_v238", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v238_plan(owner: str) -> dict:
+    """Duck Multi AI V238 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v238", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v239_plan(owner: str) -> dict:
+    """Duck_Deepening_V239 assistant."""
+    return _simple_plan(
+        "duck_deepening_v239", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v239_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V239 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v239", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v365_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V365 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v365", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v365_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V365 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v365", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v240 gratuita
+
+def duck_deepening_v240_plan(owner: str) -> dict:
+    """Duck Deepening V240 assistant."""
+    return _simple_plan(
+        "duck_deepening_v240", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v240_plan(owner: str) -> dict:
+    """Duck Multi AI V240 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v240", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v366 gratuita
+
+def perplexity_deepening_v366_plan(owner: str) -> dict:
+    """Perplexity Deepening V366 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v366", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v366_plan(owner: str) -> dict:
+    """Perplexity Multi AI V366 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v366", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v241 gratuita
+
+def duck_deepening_v241_plan(owner: str) -> dict:
+    """Duck Deepening V241 assistant."""
+    return _simple_plan(
+        "duck_deepening_v241", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v241_plan(owner: str) -> dict:
+    """Duck Multi AI V241 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v241", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v268 gratuita
+
+def pi_deepening_v268_plan(owner: str) -> dict:
+    """Pi Deepening V268 assistant."""
+    return _simple_plan(
+        "pi_deepening_v268", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v268_plan(owner: str) -> dict:
+    """Pi Multi AI V268 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v268", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v242 gratuita
+
+def duck_deepening_v242_plan(owner: str) -> dict:
+    """Duck Deepening V242 assistant."""
+    return _simple_plan(
+        "duck_deepening_v242", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v242_plan(owner: str) -> dict:
+    """Duck Multi AI V242 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v242", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v367 gratuita
+
+def perplexity_deepening_v367_plan(owner: str) -> dict:
+    """Perplexity Deepening V367 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v367", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v367_plan(owner: str) -> dict:
+    """Perplexity Multi AI V367 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v367", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v243 gratuita
+
+def duck_deepening_v243_plan(owner: str) -> dict:
+    """Duck Deepening V243 assistant."""
+    return _simple_plan(
+        "duck_deepening_v243", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v243_plan(owner: str) -> dict:
+    """Duck Multi AI V243 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v243", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v244 gratuita
+
+def duck_deepening_v244_plan(owner: str) -> dict:
+    """Duck Deepening V244 assistant."""
+    return _simple_plan(
+        "duck_deepening_v244", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v244_plan(owner: str) -> dict:
+    """Duck Multi AI V244 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v244", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v368 gratuita
+
+def perplexity_deepening_v368_plan(owner: str) -> dict:
+    """Perplexity Deepening V368 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v368", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v368_plan(owner: str) -> dict:
+    """Perplexity Multi AI V368 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v368", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v245 gratuita
+
+def duck_deepening_v245_plan(owner: str) -> dict:
+    """Duck Deepening V245 assistant."""
+    return _simple_plan(
+        "duck_deepening_v245", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v245_plan(owner: str) -> dict:
+    """Duck Multi AI V245 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v245", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v246 gratuita
+
+def duck_deepening_v246_plan(owner: str) -> dict:
+    """Duck Deepening V246 assistant."""
+    return _simple_plan(
+        "duck_deepening_v246", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v246_plan(owner: str) -> dict:
+    """Duck Multi AI V246 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v246", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Perplexity rodada profunda v369 gratuita
+
+def perplexity_deepening_v369_plan(owner: str) -> dict:
+    """Perplexity Deepening V369 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v369", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v369_plan(owner: str) -> dict:
+    """Perplexity Multi AI V369 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v369", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v269 gratuita
+
+def pi_deepening_v269_plan(owner: str) -> dict:
+    """Pi Deepening V269 assistant."""
+    return _simple_plan(
+        "pi_deepening_v269", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v269_plan(owner: str) -> dict:
+    """Pi Multi AI V269 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v269", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v247 gratuita
+
+def duck_deepening_v247_plan(owner: str) -> dict:
+    """Duck Deepening V247 assistant."""
+    return _simple_plan(
+        "duck_deepening_v247", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v247_plan(owner: str) -> dict:
+    """Duck Multi AI V247 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v247", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v270_plan(owner: str) -> dict:
+    """Pi_Deepening_V270 assistant."""
+    return _simple_plan(
+        "pi_deepening_v270", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v270_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V270 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v270", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v248_plan(owner: str) -> dict:
+    """Duck_Deepening_V248 assistant."""
+    return _simple_plan(
+        "duck_deepening_v248", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v248_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V248 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v248", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v271 gratuita
+
+def pi_deepening_v271_plan(owner: str) -> dict:
+    """Pi Deepening V271 assistant."""
+    return _simple_plan(
+        "pi_deepening_v271", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v271_plan(owner: str) -> dict:
+    """Pi Multi AI V271 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v271", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v249 gratuita
+
+def duck_deepening_v249_plan(owner: str) -> dict:
+    """Duck Deepening V249 assistant."""
+    return _simple_plan(
+        "duck_deepening_v249", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v249_plan(owner: str) -> dict:
+    """Duck Multi AI V249 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v249", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v250 gratuita
+
+def duck_deepening_v250_plan(owner: str) -> dict:
+    """Duck Deepening V250 assistant."""
+    return _simple_plan(
+        "duck_deepening_v250", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v250_plan(owner: str) -> dict:
+    """Duck Multi AI V250 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v250", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v272 gratuita
+
+def pi_deepening_v272_plan(owner: str) -> dict:
+    """Pi Deepening V272 assistant."""
+    return _simple_plan(
+        "pi_deepening_v272", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v272_plan(owner: str) -> dict:
+    """Pi Multi AI V272 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v272", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v251 gratuita
+
+def duck_deepening_v251_plan(owner: str) -> dict:
+    """Duck Deepening V251 assistant."""
+    return _simple_plan(
+        "duck_deepening_v251", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v251_plan(owner: str) -> dict:
+    """Duck Multi AI V251 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v251", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v252 gratuita
+
+def duck_deepening_v252_plan(owner: str) -> dict:
+    """Duck Deepening V252 assistant."""
+    return _simple_plan(
+        "duck_deepening_v252", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v252_plan(owner: str) -> dict:
+    """Duck Multi AI V252 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v252", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v273 gratuita
+
+def pi_deepening_v273_plan(owner: str) -> dict:
+    """Pi Deepening V273 assistant."""
+    return _simple_plan(
+        "pi_deepening_v273", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v273_plan(owner: str) -> dict:
+    """Pi Multi AI V273 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v273", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v253 gratuita
+
+def duck_deepening_v253_plan(owner: str) -> dict:
+    """Duck Deepening V253 assistant."""
+    return _simple_plan(
+        "duck_deepening_v253", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v253_plan(owner: str) -> dict:
+    """Duck Multi AI V253 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v253", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v254 gratuita
+
+def duck_deepening_v254_plan(owner: str) -> dict:
+    """Duck Deepening V254 assistant."""
+    return _simple_plan(
+        "duck_deepening_v254", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v254_plan(owner: str) -> dict:
+    """Duck Multi AI V254 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v254", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v274 gratuita
+
+def pi_deepening_v274_plan(owner: str) -> dict:
+    """Pi Deepening V274 assistant."""
+    return _simple_plan(
+        "pi_deepening_v274", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v274_plan(owner: str) -> dict:
+    """Pi Multi AI V274 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v274", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v255 gratuita
+
+def duck_deepening_v255_plan(owner: str) -> dict:
+    """Duck Deepening V255 assistant."""
+    return _simple_plan(
+        "duck_deepening_v255", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v255_plan(owner: str) -> dict:
+    """Duck Multi AI V255 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v255", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Duck rodada profunda v256 gratuita
+
+def duck_deepening_v256_plan(owner: str) -> dict:
+    """Duck Deepening V256 assistant."""
+    return _simple_plan(
+        "duck_deepening_v256", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v256_plan(owner: str) -> dict:
+    """Duck Multi AI V256 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v256", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# Pi rodada profunda v275 gratuita
+
+def pi_deepening_v275_plan(owner: str) -> dict:
+    """Pi Deepening V275 assistant."""
+    return _simple_plan(
+        "pi_deepening_v275", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v275_plan(owner: str) -> dict:
+    """Pi Multi AI V275 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v275", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v257_plan(owner: str) -> dict:
+    """Duck_Deepening_V257 assistant."""
+    return _simple_plan(
+        "duck_deepening_v257", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v257_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V257 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v257", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v276_plan(owner: str) -> dict:
+    """Pi_Deepening_V276 assistant."""
+    return _simple_plan(
+        "pi_deepening_v276", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v276_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V276 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v276", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v258_plan(owner: str) -> dict:
+    """Duck_Deepening_V258 assistant."""
+    return _simple_plan(
+        "duck_deepening_v258", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v258_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V258 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v258", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v259_plan(owner: str) -> dict:
+    """Duck_Deepening_V259 assistant."""
+    return _simple_plan(
+        "duck_deepening_v259", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v259_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V259 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v259", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v277_plan(owner: str) -> dict:
+    """Pi_Deepening_V277 assistant."""
+    return _simple_plan(
+        "pi_deepening_v277", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v277_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V277 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v277", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v260_plan(owner: str) -> dict:
+    """Duck_Deepening_V260 assistant."""
+    return _simple_plan(
+        "duck_deepening_v260", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v260_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V260 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v260", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v278_plan(owner: str) -> dict:
+    """Pi_Deepening_V278 assistant."""
+    return _simple_plan(
+        "pi_deepening_v278", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v278_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V278 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v278", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v261_plan(owner: str) -> dict:
+    """Duck_Deepening_V261 assistant."""
+    return _simple_plan(
+        "duck_deepening_v261", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v261_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V261 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v261", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v370_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V370 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v370", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v370_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V370 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v370", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v262_plan(owner: str) -> dict:
+    """Duck_Deepening_V262 assistant."""
+    return _simple_plan(
+        "duck_deepening_v262", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v262_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V262 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v262", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v279_plan(owner: str) -> dict:
+    """Pi_Deepening_V279 assistant."""
+    return _simple_plan(
+        "pi_deepening_v279", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v279_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V279 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v279", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def duck_deepening_v263_plan(owner: str) -> dict:
+    """Duck_Deepening_V263 assistant."""
+    return _simple_plan(
+        "duck_deepening_v263", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def duck_multi_ai_v263_plan(owner: str) -> dict:
+    """Duck_Multi_AI_V263 assistant."""
+    return _simple_plan(
+        "duck_multi_ai_v263", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def perplexity_deepening_v371_plan(owner: str) -> dict:
+    """Perplexity_Deepening_V371 assistant."""
+    return _simple_plan(
+        "perplexity_deepening_v371", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def perplexity_multi_ai_v371_plan(owner: str) -> dict:
+    """Perplexity_Multi_AI_V371 assistant."""
+    return _simple_plan(
+        "perplexity_multi_ai_v371", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
+# rodada profunda gratuita
+
+def pi_deepening_v280_plan(owner: str) -> dict:
+    """Pi_Deepening_V280 assistant."""
+    return _simple_plan(
+        "pi_deepening_v280", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+def pi_multi_ai_v280_plan(owner: str) -> dict:
+    """Pi_Multi_AI_V280 assistant."""
+    return _simple_plan(
+        "pi_multi_ai_v280", owner,
+        ["help, dignity, accessibility",
+         "person decides, privacy first",
+         "call responsible and safe stop"],
+        "Dignity and safety first.")
+
+
 for _name, _fn, _cat, _desc in [
     ("plan_tasks", plan_tasks, "both", "Fit tasks into the time you have"),
     ("parse_reminder", parse_reminder, "both", "Turn a phrase into a reminder time"),
@@ -25054,6 +48007,2192 @@ for _name, _fn, _cat, _desc in [
     ("perplexity_multi_ai_v3_plan", perplexity_multi_ai_v3_plan, "real-life", "Perplexity Multi AI V3"),
     ("mistral_deepening_v1_plan", mistral_deepening_v1_plan, "real-life", "Mistral Deepening V1"),
     ("mistral_multi_ai_v1_plan", mistral_multi_ai_v1_plan, "real-life", "Mistral Multi AI V1"),
+    ("perplexity_deepening_v4_plan", perplexity_deepening_v4_plan, "real-life", "Perplexity Deepening V4"),
+    ("perplexity_multi_ai_v4_plan", perplexity_multi_ai_v4_plan, "real-life", "Perplexity Multi AI V4"),
+    ("poe_deepening_v3_plan", poe_deepening_v3_plan, "real-life", "Poe Deepening V3"),
+    ("poe_multi_ai_v3_plan", poe_multi_ai_v3_plan, "real-life", "Poe Multi AI V3"),
+    ("mistral_deepening_v2_plan", mistral_deepening_v2_plan, "real-life", "Mistral Deepening V2"),
+    ("mistral_multi_ai_v2_plan", mistral_multi_ai_v2_plan, "real-life", "Mistral Multi AI V2"),
+    ("perplexity_deepening_v5_plan", perplexity_deepening_v5_plan, "real-life", "Perplexity Deepening V5"),
+    ("perplexity_multi_ai_v5_plan", perplexity_multi_ai_v5_plan, "real-life", "Perplexity Multi AI V5"),
+    ("aistudio_deepening_v1_plan", aistudio_deepening_v1_plan, "real-life", "AI Studio Deepening V1"),
+    ("aistudio_multi_ai_v1_plan", aistudio_multi_ai_v1_plan, "real-life", "AI Studio Multi AI V1"),
+    ("qwen_deepening_max_v39_plan", qwen_deepening_max_v39_plan, "real-life", "Qwen Deepening Max V39"),
+    ("qwen_multi_ai_max_v39_plan", qwen_multi_ai_max_v39_plan, "real-life", "Qwen Multi AI Max V39"),
+    ("poe_deepening_v4_plan", poe_deepening_v4_plan, "real-life", "Poe Deepening V4"),
+    ("poe_multi_ai_v4_plan", poe_multi_ai_v4_plan, "real-life", "Poe Multi AI V4"),
+    ("poe_deepening_v5_plan", poe_deepening_v5_plan, "real-life", "Poe Deepening V5"),
+    ("poe_multi_ai_v5_plan", poe_multi_ai_v5_plan, "real-life", "Poe Multi AI V5"),
+    ("aistudio_deepening_v2_plan", aistudio_deepening_v2_plan, "real-life", "AI Studio Deepening V2"),
+    ("aistudio_multi_ai_v2_plan", aistudio_multi_ai_v2_plan, "real-life", "AI Studio Multi AI V2"),
+    ("mistral_deepening_v3_plan", mistral_deepening_v3_plan, "real-life", "Mistral Deepening V3"),
+    ("mistral_multi_ai_v3_plan", mistral_multi_ai_v3_plan, "real-life", "Mistral Multi AI V3"),
+    ("perplexity_deepening_v6_plan", perplexity_deepening_v6_plan, "real-life", "Perplexity Deepening V6"),
+    ("perplexity_multi_ai_v6_plan", perplexity_multi_ai_v6_plan, "real-life", "Perplexity Multi AI V6"),
+    ("perplexity_deepening_v7_plan", perplexity_deepening_v7_plan, "real-life", "Perplexity Deepening V7"),
+    ("perplexity_multi_ai_v7_plan", perplexity_multi_ai_v7_plan, "real-life", "Perplexity Multi AI V7"),
+    ("copilot_deepening_v1_plan", copilot_deepening_v1_plan, "real-life", "Copilot Deepening V1"),
+    ("copilot_multi_ai_v1_plan", copilot_multi_ai_v1_plan, "real-life", "Copilot Multi AI V1"),
+    ("aistudio_deepening_v3_plan", aistudio_deepening_v3_plan, "real-life", "AI Studio Deepening V3"),
+    ("aistudio_multi_ai_v3_plan", aistudio_multi_ai_v3_plan, "real-life", "AI Studio Multi AI V3"),
+    ("mistral_deepening_v4_plan", mistral_deepening_v4_plan, "real-life", "Mistral Deepening V4"),
+    ("mistral_multi_ai_v4_plan", mistral_multi_ai_v4_plan, "real-life", "Mistral Multi AI V4"),
+    ("perplexity_deepening_v8_plan", perplexity_deepening_v8_plan, "real-life", "Perplexity Deepening V8"),
+    ("perplexity_multi_ai_v8_plan", perplexity_multi_ai_v8_plan, "real-life", "Perplexity Multi AI V8"),
+    ("arena_deepening_v1_plan", arena_deepening_v1_plan, "real-life", "Arena Deepening V1"),
+    ("arena_multi_ai_v1_plan", arena_multi_ai_v1_plan, "real-life", "Arena Multi AI V1"),
+    ("copilot_deepening_v2_plan", copilot_deepening_v2_plan, "real-life", "Copilot Deepening V2"),
+    ("copilot_multi_ai_v2_plan", copilot_multi_ai_v2_plan, "real-life", "Copilot Multi AI V2"),
+    ("perplexity_deepening_v9_plan", perplexity_deepening_v9_plan, "real-life", "Perplexity Deepening V9"),
+    ("perplexity_multi_ai_v9_plan", perplexity_multi_ai_v9_plan, "real-life", "Perplexity Multi AI V9"),
+    ("aistudio_deepening_v4_plan", aistudio_deepening_v4_plan, "real-life", "AI Studio Deepening V4"),
+    ("aistudio_multi_ai_v4_plan", aistudio_multi_ai_v4_plan, "real-life", "AI Studio Multi AI V4"),
+    ("perplexity_deepening_v10_plan", perplexity_deepening_v10_plan, "real-life", "Perplexity Deepening V10"),
+    ("perplexity_multi_ai_v10_plan", perplexity_multi_ai_v10_plan, "real-life", "Perplexity Multi AI V10"),
+    ("arena_deepening_v2_plan", arena_deepening_v2_plan, "real-life", "Arena Deepening V2"),
+    ("arena_multi_ai_v2_plan", arena_multi_ai_v2_plan, "real-life", "Arena Multi AI V2"),
+    ("mistral_deepening_v5_plan", mistral_deepening_v5_plan, "real-life", "Mistral Deepening V5"),
+    ("mistral_multi_ai_v5_plan", mistral_multi_ai_v5_plan, "real-life", "Mistral Multi AI V5"),
+    ("copilot_deepening_v3_plan", copilot_deepening_v3_plan, "real-life", "Copilot Deepening V3"),
+    ("copilot_multi_ai_v3_plan", copilot_multi_ai_v3_plan, "real-life", "Copilot Multi AI V3"),
+    ("qwen_deepening_max_v40_plan", qwen_deepening_max_v40_plan, "real-life", "Qwen Deepening Max V40"),
+    ("qwen_multi_ai_max_v40_plan", qwen_multi_ai_max_v40_plan, "real-life", "Qwen Multi AI Max V40"),
+    ("perplexity_deepening_v11_plan", perplexity_deepening_v11_plan, "real-life", "Perplexity Deepening V11"),
+    ("perplexity_multi_ai_v11_plan", perplexity_multi_ai_v11_plan, "real-life", "Perplexity Multi AI V11"),
+    ("aistudio_deepening_v5_plan", aistudio_deepening_v5_plan, "real-life", "AI Studio Deepening V5"),
+    ("aistudio_multi_ai_v5_plan", aistudio_multi_ai_v5_plan, "real-life", "AI Studio Multi AI V5"),
+    ("perplexity_deepening_v12_plan", perplexity_deepening_v12_plan, "real-life", "Perplexity Deepening V12"),
+    ("perplexity_multi_ai_v12_plan", perplexity_multi_ai_v12_plan, "real-life", "Perplexity Multi AI V12"),
+    ("mistral_deepening_v6_plan", mistral_deepening_v6_plan, "real-life", "Mistral Deepening V6"),
+    ("mistral_multi_ai_v6_plan", mistral_multi_ai_v6_plan, "real-life", "Mistral Multi AI V6"),
+    ("copilot_deepening_v4_plan", copilot_deepening_v4_plan, "real-life", "Copilot Deepening V4"),
+    ("copilot_multi_ai_v4_plan", copilot_multi_ai_v4_plan, "real-life", "Copilot Multi AI V4"),
+    ("perplexity_deepening_v13_plan", perplexity_deepening_v13_plan, "real-life", "Perplexity Deepening V13"),
+    ("perplexity_multi_ai_v13_plan", perplexity_multi_ai_v13_plan, "real-life", "Perplexity Multi AI V13"),
+    ("arena_deepening_v3_plan", arena_deepening_v3_plan, "real-life", "Arena Deepening V3"),
+    ("arena_multi_ai_v3_plan", arena_multi_ai_v3_plan, "real-life", "Arena Multi AI V3"),
+    ("aistudio_deepening_v6_plan", aistudio_deepening_v6_plan, "real-life", "AI Studio Deepening V6"),
+    ("aistudio_multi_ai_v6_plan", aistudio_multi_ai_v6_plan, "real-life", "AI Studio Multi AI V6"),
+    ("copilot_deepening_v5_plan", copilot_deepening_v5_plan, "real-life", "Copilot Deepening V5"),
+    ("copilot_multi_ai_v5_plan", copilot_multi_ai_v5_plan, "real-life", "Copilot Multi AI V5"),
+    ("copilot_deepening_v6_plan", copilot_deepening_v6_plan, "real-life", "Copilot Deepening V6"),
+    ("copilot_multi_ai_v6_plan", copilot_multi_ai_v6_plan, "real-life", "Copilot Multi AI V6"),
+    ("aistudio_deepening_v7_plan", aistudio_deepening_v7_plan, "real-life", "AI Studio Deepening V7"),
+    ("aistudio_multi_ai_v7_plan", aistudio_multi_ai_v7_plan, "real-life", "AI Studio Multi AI V7"),
+    ("copilot_deepening_v7_plan", copilot_deepening_v7_plan, "real-life", "Copilot Deepening V7"),
+    ("copilot_multi_ai_v7_plan", copilot_multi_ai_v7_plan, "real-life", "Copilot Multi AI V7"),
+    ("qwen_deepening_max_v41_plan", qwen_deepening_max_v41_plan, "real-life", "Qwen Deepening Max V41"),
+    ("qwen_multi_ai_max_v41_plan", qwen_multi_ai_max_v41_plan, "real-life", "Qwen Multi AI Max V41"),
+    ("arena_deepening_v4_plan", arena_deepening_v4_plan, "real-life", "Arena Deepening V4"),
+    ("arena_multi_ai_v4_plan", arena_multi_ai_v4_plan, "real-life", "Arena Multi AI V4"),
+    ("aistudio_deepening_v8_plan", aistudio_deepening_v8_plan, "real-life", "AI Studio Deepening V8"),
+    ("aistudio_multi_ai_v8_plan", aistudio_multi_ai_v8_plan, "real-life", "AI Studio Multi AI V8"),
+    ("copilot_deepening_v8_plan", copilot_deepening_v8_plan, "real-life", "Copilot Deepening V8"),
+    ("copilot_multi_ai_v8_plan", copilot_multi_ai_v8_plan, "real-life", "Copilot Multi AI V8"),
+    ("copilot_deepening_v9_plan", copilot_deepening_v9_plan, "real-life", "Copilot Deepening V9"),
+    ("copilot_multi_ai_v9_plan", copilot_multi_ai_v9_plan, "real-life", "Copilot Multi AI V9"),
+    ("arena_deepening_v5_plan", arena_deepening_v5_plan, "real-life", "Arena Deepening V5"),
+    ("arena_multi_ai_v5_plan", arena_multi_ai_v5_plan, "real-life", "Arena Multi AI V5"),
+    ("aistudio_deepening_v9_plan", aistudio_deepening_v9_plan, "real-life", "AI Studio Deepening V9"),
+    ("aistudio_multi_ai_v9_plan", aistudio_multi_ai_v9_plan, "real-life", "AI Studio Multi AI V9"),
+    ("copilot_deepening_v10_plan", copilot_deepening_v10_plan, "real-life", "Copilot Deepening V10"),
+    ("copilot_multi_ai_v10_plan", copilot_multi_ai_v10_plan, "real-life", "Copilot Multi AI V10"),
+    ("copilot_deepening_v11_plan", copilot_deepening_v11_plan, "real-life", "Copilot Deepening V11"),
+    ("copilot_multi_ai_v11_plan", copilot_multi_ai_v11_plan, "real-life", "Copilot Multi AI V11"),
+    ("aistudio_deepening_v10_plan", aistudio_deepening_v10_plan, "real-life", "AI Studio Deepening V10"),
+    ("aistudio_multi_ai_v10_plan", aistudio_multi_ai_v10_plan, "real-life", "AI Studio Multi AI V10"),
+    ("arena_deepening_v6_plan", arena_deepening_v6_plan, "real-life", "Arena Deepening V6"),
+    ("arena_multi_ai_v6_plan", arena_multi_ai_v6_plan, "real-life", "Arena Multi AI V6"),
+    ("copilot_deepening_v12_plan", copilot_deepening_v12_plan, "real-life", "Copilot Deepening V12"),
+    ("copilot_multi_ai_v12_plan", copilot_multi_ai_v12_plan, "real-life", "Copilot Multi AI V12"),
+    ("qwen_deepening_max_v42_plan", qwen_deepening_max_v42_plan, "real-life", "Qwen Deepening Max V42"),
+    ("qwen_multi_ai_max_v42_plan", qwen_multi_ai_max_v42_plan, "real-life", "Qwen Multi AI Max V42"),
+    ("aistudio_deepening_v11_plan", aistudio_deepening_v11_plan, "real-life", "AI Studio Deepening V11"),
+    ("aistudio_multi_ai_v11_plan", aistudio_multi_ai_v11_plan, "real-life", "AI Studio Multi AI V11"),
+    ("arena_deepening_v7_plan", arena_deepening_v7_plan, "real-life", "Arena Deepening V7"),
+    ("arena_multi_ai_v7_plan", arena_multi_ai_v7_plan, "real-life", "Arena Multi AI V7"),
+    ("aistudio_deepening_v12_plan", aistudio_deepening_v12_plan, "real-life", "AI Studio Deepening V12"),
+    ("aistudio_multi_ai_v12_plan", aistudio_multi_ai_v12_plan, "real-life", "AI Studio Multi AI V12"),
+    ("aistudio_deepening_v13_plan", aistudio_deepening_v13_plan, "real-life", "AI Studio Deepening V13"),
+    ("aistudio_multi_ai_v13_plan", aistudio_multi_ai_v13_plan, "real-life", "AI Studio Multi AI V13"),
+    ("arena_deepening_v8_plan", arena_deepening_v8_plan, "real-life", "Arena Deepening V8"),
+    ("arena_multi_ai_v8_plan", arena_multi_ai_v8_plan, "real-life", "Arena Multi AI V8"),
+    ("perplexity_deepening_v14_plan", perplexity_deepening_v14_plan, "real-life", "Perplexity Deepening V14"),
+    ("perplexity_multi_ai_v14_plan", perplexity_multi_ai_v14_plan, "real-life", "Perplexity Multi AI V14"),
+    ("perplexity_deepening_v15_plan", perplexity_deepening_v15_plan, "real-life", "Perplexity Deepening V15"),
+    ("perplexity_multi_ai_v15_plan", perplexity_multi_ai_v15_plan, "real-life", "Perplexity Multi AI V15"),
+    ("aistudio_deepening_v14_plan", aistudio_deepening_v14_plan, "real-life", "AI Studio Deepening V14"),
+    ("aistudio_multi_ai_v14_plan", aistudio_multi_ai_v14_plan, "real-life", "AI Studio Multi AI V14"),
+    ("perplexity_deepening_v16_plan", perplexity_deepening_v16_plan, "real-life", "Perplexity Deepening V16"),
+    ("perplexity_multi_ai_v16_plan", perplexity_multi_ai_v16_plan, "real-life", "Perplexity Multi AI V16"),
+    ("arena_deepening_v9_plan", arena_deepening_v9_plan, "real-life", "Arena Deepening V9"),
+    ("arena_multi_ai_v9_plan", arena_multi_ai_v9_plan, "real-life", "Arena Multi AI V9"),
+    ("perplexity_deepening_v17_plan", perplexity_deepening_v17_plan, "real-life", "Perplexity Deepening V17"),
+    ("perplexity_multi_ai_v17_plan", perplexity_multi_ai_v17_plan, "real-life", "Perplexity Multi AI V17"),
+    ("perplexity_deepening_v18_plan", perplexity_deepening_v18_plan, "real-life", "Perplexity Deepening V18"),
+    ("perplexity_multi_ai_v18_plan", perplexity_multi_ai_v18_plan, "real-life", "Perplexity Multi AI V18"),
+    ("perplexity_deepening_v19_plan", perplexity_deepening_v19_plan, "real-life", "Perplexity Deepening V19"),
+    ("perplexity_multi_ai_v19_plan", perplexity_multi_ai_v19_plan, "real-life", "Perplexity Multi AI V19"),
+    ("aistudio_deepening_v15_plan", aistudio_deepening_v15_plan, "real-life", "AI Studio Deepening V15"),
+    ("aistudio_multi_ai_v15_plan", aistudio_multi_ai_v15_plan, "real-life", "AI Studio Multi AI V15"),
+    ("perplexity_deepening_v20_plan", perplexity_deepening_v20_plan, "real-life", "Perplexity Deepening V20"),
+    ("perplexity_multi_ai_v20_plan", perplexity_multi_ai_v20_plan, "real-life", "Perplexity Multi AI V20"),
+    ("perplexity_deepening_v21_plan", perplexity_deepening_v21_plan, "real-life", "Perplexity Deepening V21"),
+    ("perplexity_multi_ai_v21_plan", perplexity_multi_ai_v21_plan, "real-life", "Perplexity Multi AI V21"),
+    ("qwen_deepening_max_v43_plan", qwen_deepening_max_v43_plan, "real-life", "Qwen Deepening Max V43"),
+    ("qwen_multi_ai_max_v43_plan", qwen_multi_ai_max_v43_plan, "real-life", "Qwen Multi AI Max V43"),
+    ("perplexity_deepening_v22_plan", perplexity_deepening_v22_plan, "real-life", "Perplexity Deepening V22"),
+    ("perplexity_multi_ai_v22_plan", perplexity_multi_ai_v22_plan, "real-life", "Perplexity Multi AI V22"),
+    ("arena_deepening_v10_plan", arena_deepening_v10_plan, "real-life", "Arena Deepening V10"),
+    ("arena_multi_ai_v10_plan", arena_multi_ai_v10_plan, "real-life", "Arena Multi AI V10"),
+    ("aistudio_deepening_v16_plan", aistudio_deepening_v16_plan, "real-life", "AI Studio Deepening V16"),
+    ("aistudio_multi_ai_v16_plan", aistudio_multi_ai_v16_plan, "real-life", "AI Studio Multi AI V16"),
+    ("perplexity_deepening_v23_plan", perplexity_deepening_v23_plan, "real-life", "Perplexity Deepening V23"),
+    ("perplexity_multi_ai_v23_plan", perplexity_multi_ai_v23_plan, "real-life", "Perplexity Multi AI V23"),
+    ("perplexity_deepening_v24_plan", perplexity_deepening_v24_plan, "real-life", "Perplexity Deepening V24"),
+    ("perplexity_multi_ai_v24_plan", perplexity_multi_ai_v24_plan, "real-life", "Perplexity Multi AI V24"),
+    ("arena_deepening_v11_plan", arena_deepening_v11_plan, "real-life", "Arena Deepening V11"),
+    ("arena_multi_ai_v11_plan", arena_multi_ai_v11_plan, "real-life", "Arena Multi AI V11"),
+    ("perplexity_deepening_v25_plan", perplexity_deepening_v25_plan, "real-life", "Perplexity Deepening V25"),
+    ("perplexity_multi_ai_v25_plan", perplexity_multi_ai_v25_plan, "real-life", "Perplexity Multi AI V25"),
+    ("perplexity_deepening_v26_plan", perplexity_deepening_v26_plan, "real-life", "Perplexity Deepening V26"),
+    ("perplexity_multi_ai_v26_plan", perplexity_multi_ai_v26_plan, "real-life", "Perplexity Multi AI V26"),
+    ("aistudio_deepening_v17_plan", aistudio_deepening_v17_plan, "real-life", "AI Studio Deepening V17"),
+    ("aistudio_multi_ai_v17_plan", aistudio_multi_ai_v17_plan, "real-life", "AI Studio Multi AI V17"),
+    ("perplexity_deepening_v27_plan", perplexity_deepening_v27_plan, "real-life", "Perplexity Deepening V27"),
+    ("perplexity_multi_ai_v27_plan", perplexity_multi_ai_v27_plan, "real-life", "Perplexity Multi AI V27"),
+    ("duck_deepening_v5_plan", duck_deepening_v5_plan, "real-life", "Duck Deepening V5"),
+    ("duck_multi_ai_v5_plan", duck_multi_ai_v5_plan, "real-life", "Duck Multi AI V5"),
+    ("duck_deepening_v6_plan", duck_deepening_v6_plan, "real-life", "Duck Deepening V6"),
+    ("duck_multi_ai_v6_plan", duck_multi_ai_v6_plan, "real-life", "Duck Multi AI V6"),
+    ("perplexity_deepening_v28_plan", perplexity_deepening_v28_plan, "real-life", "Perplexity Deepening V28"),
+    ("perplexity_multi_ai_v28_plan", perplexity_multi_ai_v28_plan, "real-life", "Perplexity Multi AI V28"),
+    ("poe_deepening_v6_plan", poe_deepening_v6_plan, "real-life", "Poe Deepening V6"),
+    ("poe_multi_ai_v6_plan", poe_multi_ai_v6_plan, "real-life", "Poe Multi AI V6"),
+    ("duck_deepening_v7_plan", duck_deepening_v7_plan, "real-life", "Duck Deepening V7"),
+    ("duck_multi_ai_v7_plan", duck_multi_ai_v7_plan, "real-life", "Duck Multi AI V7"),
+    ("aistudio_deepening_v18_plan", aistudio_deepening_v18_plan, "real-life", "AI Studio Deepening V18"),
+    ("aistudio_multi_ai_v18_plan", aistudio_multi_ai_v18_plan, "real-life", "AI Studio Multi AI V18"),
+    ("perplexity_deepening_v29_plan", perplexity_deepening_v29_plan, "real-life", "Perplexity Deepening V29"),
+    ("perplexity_multi_ai_v29_plan", perplexity_multi_ai_v29_plan, "real-life", "Perplexity Multi AI V29"),
+    ("qwen_deepening_max_v44_plan", qwen_deepening_max_v44_plan, "real-life", "Qwen Deepening Max V44"),
+    ("qwen_multi_ai_max_v44_plan", qwen_multi_ai_max_v44_plan, "real-life", "Qwen Multi AI Max V44"),
+    ("deepseek_deepening_v35_plan", deepseek_deepening_v35_plan, "real-life", "DeepSeek Deepening V35"),
+    ("deepseek_multi_ai_v35_plan", deepseek_multi_ai_v35_plan, "real-life", "DeepSeek Multi AI V35"),
+    ("duck_deepening_v8_plan", duck_deepening_v8_plan, "real-life", "Duck Deepening V8"),
+    ("duck_multi_ai_v8_plan", duck_multi_ai_v8_plan, "real-life", "Duck Multi AI V8"),
+    ("perplexity_deepening_v30_plan", perplexity_deepening_v30_plan, "real-life", "Perplexity Deepening V30"),
+    ("perplexity_multi_ai_v30_plan", perplexity_multi_ai_v30_plan, "real-life", "Perplexity Multi AI V30"),
+    ("pi_deepening_v1_plan", pi_deepening_v1_plan, "real-life", "Pi Deepening V1"),
+    ("pi_multi_ai_v1_plan", pi_multi_ai_v1_plan, "real-life", "Pi Multi AI V1"),
+    ("duck_deepening_v9_plan", duck_deepening_v9_plan, "real-life", "Duck Deepening V9"),
+    ("duck_multi_ai_v9_plan", duck_multi_ai_v9_plan, "real-life", "Duck Multi AI V9"),
+    ("perplexity_deepening_v31_plan", perplexity_deepening_v31_plan, "real-life", "Perplexity Deepening V31"),
+    ("perplexity_multi_ai_v31_plan", perplexity_multi_ai_v31_plan, "real-life", "Perplexity Multi AI V31"),
+    ("duck_deepening_v10_plan", duck_deepening_v10_plan, "real-life", "Duck Deepening V10"),
+    ("duck_multi_ai_v10_plan", duck_multi_ai_v10_plan, "real-life", "Duck Multi AI V10"),
+    ("pi_deepening_v2_plan", pi_deepening_v2_plan, "real-life", "Pi Deepening V2"),
+    ("pi_multi_ai_v2_plan", pi_multi_ai_v2_plan, "real-life", "Pi Multi AI V2"),
+    ("perplexity_deepening_v32_plan", perplexity_deepening_v32_plan, "real-life", "Perplexity Deepening V32"),
+    ("perplexity_multi_ai_v32_plan", perplexity_multi_ai_v32_plan, "real-life", "Perplexity Multi AI V32"),
+    ("duck_deepening_v11_plan", duck_deepening_v11_plan, "real-life", "Duck Deepening V11"),
+    ("duck_multi_ai_v11_plan", duck_multi_ai_v11_plan, "real-life", "Duck Multi AI V11"),
+    ("deepseek_deepening_v36_plan", deepseek_deepening_v36_plan, "real-life", "DeepSeek Deepening V36"),
+    ("deepseek_multi_ai_v36_plan", deepseek_multi_ai_v36_plan, "real-life", "DeepSeek Multi AI V36"),
+    ("duck_deepening_v12_plan", duck_deepening_v12_plan, "real-life", "Duck Deepening V12"),
+    ("duck_multi_ai_v12_plan", duck_multi_ai_v12_plan, "real-life", "Duck Multi AI V12"),
+    ("perplexity_deepening_v33_plan", perplexity_deepening_v33_plan, "real-life", "Perplexity Deepening V33"),
+    ("perplexity_multi_ai_v33_plan", perplexity_multi_ai_v33_plan, "real-life", "Perplexity Multi AI V33"),
+    ("aistudio_deepening_v19_plan", aistudio_deepening_v19_plan, "real-life", "AI Studio Deepening V19"),
+    ("aistudio_multi_ai_v19_plan", aistudio_multi_ai_v19_plan, "real-life", "AI Studio Multi AI V19"),
+    ("duck_deepening_v13_plan", duck_deepening_v13_plan, "real-life", "Duck Deepening V13"),
+    ("duck_multi_ai_v13_plan", duck_multi_ai_v13_plan, "real-life", "Duck Multi AI V13"),
+    ("perplexity_deepening_v34_plan", perplexity_deepening_v34_plan, "real-life", "Perplexity Deepening V34"),
+    ("perplexity_multi_ai_v34_plan", perplexity_multi_ai_v34_plan, "real-life", "Perplexity Multi AI V34"),
+    ("duck_deepening_v14_plan", duck_deepening_v14_plan, "real-life", "Duck Deepening V14"),
+    ("duck_multi_ai_v14_plan", duck_multi_ai_v14_plan, "real-life", "Duck Multi AI V14"),
+    ("duck_deepening_v15_plan", duck_deepening_v15_plan, "real-life", "Duck Deepening V15"),
+    ("duck_multi_ai_v15_plan", duck_multi_ai_v15_plan, "real-life", "Duck Multi AI V15"),
+    ("perplexity_deepening_v35_plan", perplexity_deepening_v35_plan, "real-life", "Perplexity Deepening V35"),
+    ("perplexity_multi_ai_v35_plan", perplexity_multi_ai_v35_plan, "real-life", "Perplexity Multi AI V35"),
+    ("deepseek_deepening_v37_plan", deepseek_deepening_v37_plan, "real-life", "DeepSeek Deepening V37"),
+    ("deepseek_multi_ai_v37_plan", deepseek_multi_ai_v37_plan, "real-life", "DeepSeek Multi AI V37"),
+    ("duck_deepening_v16_plan", duck_deepening_v16_plan, "real-life", "Duck Deepening V16"),
+    ("duck_multi_ai_v16_plan", duck_multi_ai_v16_plan, "real-life", "Duck Multi AI V16"),
+    ("pi_deepening_v3_plan", pi_deepening_v3_plan, "real-life", "Pi Deepening V3"),
+    ("pi_multi_ai_v3_plan", pi_multi_ai_v3_plan, "real-life", "Pi Multi AI V3"),
+    ("perplexity_deepening_v36_plan", perplexity_deepening_v36_plan, "real-life", "Perplexity Deepening V36"),
+    ("perplexity_multi_ai_v36_plan", perplexity_multi_ai_v36_plan, "real-life", "Perplexity Multi AI V36"),
+    ("duck_deepening_v17_plan", duck_deepening_v17_plan, "real-life", "Duck Deepening V17"),
+    ("duck_multi_ai_v17_plan", duck_multi_ai_v17_plan, "real-life", "Duck Multi AI V17"),
+    ("aistudio_deepening_v20_plan", aistudio_deepening_v20_plan, "real-life", "AI Studio Deepening V20"),
+    ("aistudio_multi_ai_v20_plan", aistudio_multi_ai_v20_plan, "real-life", "AI Studio Multi AI V20"),
+    ("duck_deepening_v18_plan", duck_deepening_v18_plan, "real-life", "Duck Deepening V18"),
+    ("duck_multi_ai_v18_plan", duck_multi_ai_v18_plan, "real-life", "Duck Multi AI V18"),
+    ("perplexity_deepening_v37_plan", perplexity_deepening_v37_plan, "real-life", "Perplexity Deepening V37"),
+    ("perplexity_multi_ai_v37_plan", perplexity_multi_ai_v37_plan, "real-life", "Perplexity Multi AI V37"),
+    ("duck_deepening_v19_plan", duck_deepening_v19_plan, "real-life", "Duck Deepening V19"),
+    ("duck_multi_ai_v19_plan", duck_multi_ai_v19_plan, "real-life", "Duck Multi AI V19"),
+    ("duck_deepening_v20_plan", duck_deepening_v20_plan, "real-life", "Duck Deepening V20"),
+    ("duck_multi_ai_v20_plan", duck_multi_ai_v20_plan, "real-life", "Duck Multi AI V20"),
+    ("perplexity_deepening_v38_plan", perplexity_deepening_v38_plan, "real-life", "Perplexity Deepening V38"),
+    ("perplexity_multi_ai_v38_plan", perplexity_multi_ai_v38_plan, "real-life", "Perplexity Multi AI V38"),
+    ("pi_deepening_v4_plan", pi_deepening_v4_plan, "real-life", "Pi Deepening V4"),
+    ("pi_multi_ai_v4_plan", pi_multi_ai_v4_plan, "real-life", "Pi Multi AI V4"),
+    ("deepseek_deepening_v38_plan", deepseek_deepening_v38_plan, "real-life", "DeepSeek Deepening V38"),
+    ("deepseek_multi_ai_v38_plan", deepseek_multi_ai_v38_plan, "real-life", "DeepSeek Multi AI V38"),
+    ("duck_deepening_v21_plan", duck_deepening_v21_plan, "real-life", "Duck Deepening V21"),
+    ("duck_multi_ai_v21_plan", duck_multi_ai_v21_plan, "real-life", "Duck Multi AI V21"),
+    ("perplexity_deepening_v39_plan", perplexity_deepening_v39_plan, "real-life", "Perplexity Deepening V39"),
+    ("perplexity_multi_ai_v39_plan", perplexity_multi_ai_v39_plan, "real-life", "Perplexity Multi AI V39"),
+    ("duck_deepening_v22_plan", duck_deepening_v22_plan, "real-life", "Duck Deepening V22"),
+    ("duck_multi_ai_v22_plan", duck_multi_ai_v22_plan, "real-life", "Duck Multi AI V22"),
+    ("qwen_deepening_max_v45_plan", qwen_deepening_max_v45_plan, "real-life", "Qwen Deepening Max V45"),
+    ("qwen_multi_ai_max_v45_plan", qwen_multi_ai_max_v45_plan, "real-life", "Qwen Multi AI Max V45"),
+    ("duck_deepening_v23_plan", duck_deepening_v23_plan, "real-life", "Duck Deepening V23"),
+    ("duck_multi_ai_v23_plan", duck_multi_ai_v23_plan, "real-life", "Duck Multi AI V23"),
+    ("aistudio_deepening_v21_plan", aistudio_deepening_v21_plan, "real-life", "AI Studio Deepening V21"),
+    ("aistudio_multi_ai_v21_plan", aistudio_multi_ai_v21_plan, "real-life", "AI Studio Multi AI V21"),
+    ("perplexity_deepening_v40_plan", perplexity_deepening_v40_plan, "real-life", "Perplexity Deepening V40"),
+    ("perplexity_multi_ai_v40_plan", perplexity_multi_ai_v40_plan, "real-life", "Perplexity Multi AI V40"),
+    ("pi_deepening_v5_plan", pi_deepening_v5_plan, "real-life", "Pi Deepening V5"),
+    ("pi_multi_ai_v5_plan", pi_multi_ai_v5_plan, "real-life", "Pi Multi AI V5"),
+    ("duck_deepening_v24_plan", duck_deepening_v24_plan, "real-life", "Duck Deepening V24"),
+    ("duck_multi_ai_v24_plan", duck_multi_ai_v24_plan, "real-life", "Duck Multi AI V24"),
+    ("perplexity_deepening_v41_plan", perplexity_deepening_v41_plan, "real-life", "Perplexity Deepening V41"),
+    ("perplexity_multi_ai_v41_plan", perplexity_multi_ai_v41_plan, "real-life", "Perplexity Multi AI V41"),
+    ("duck_deepening_v25_plan", duck_deepening_v25_plan, "real-life", "Duck Deepening V25"),
+    ("duck_multi_ai_v25_plan", duck_multi_ai_v25_plan, "real-life", "Duck Multi AI V25"),
+    ("duck_deepening_v26_plan", duck_deepening_v26_plan, "real-life", "Duck Deepening V26"),
+    ("duck_multi_ai_v26_plan", duck_multi_ai_v26_plan, "real-life", "Duck Multi AI V26"),
+    ("perplexity_deepening_v42_plan", perplexity_deepening_v42_plan, "real-life", "Perplexity Deepening V42"),
+    ("perplexity_multi_ai_v42_plan", perplexity_multi_ai_v42_plan, "real-life", "Perplexity Multi AI V42"),
+    ("pi_deepening_v6_plan", pi_deepening_v6_plan, "real-life", "Pi Deepening V6"),
+    ("pi_multi_ai_v6_plan", pi_multi_ai_v6_plan, "real-life", "Pi Multi AI V6"),
+    ("duck_deepening_v27_plan", duck_deepening_v27_plan, "real-life", "Duck Deepening V27"),
+    ("duck_multi_ai_v27_plan", duck_multi_ai_v27_plan, "real-life", "Duck Multi AI V27"),
+    ("duck_deepening_v28_plan", duck_deepening_v28_plan, "real-life", "Duck Deepening V28"),
+    ("duck_multi_ai_v28_plan", duck_multi_ai_v28_plan, "real-life", "Duck Multi AI V28"),
+    ("perplexity_deepening_v43_plan", perplexity_deepening_v43_plan, "real-life", "Perplexity Deepening V43"),
+    ("perplexity_multi_ai_v43_plan", perplexity_multi_ai_v43_plan, "real-life", "Perplexity Multi AI V43"),
+    ("aistudio_deepening_v22_plan", aistudio_deepening_v22_plan, "real-life", "AI Studio Deepening V22"),
+    ("aistudio_multi_ai_v22_plan", aistudio_multi_ai_v22_plan, "real-life", "AI Studio Multi AI V22"),
+    ("duck_deepening_v29_plan", duck_deepening_v29_plan, "real-life", "Duck Deepening V29"),
+    ("duck_multi_ai_v29_plan", duck_multi_ai_v29_plan, "real-life", "Duck Multi AI V29"),
+    ("perplexity_deepening_v44_plan", perplexity_deepening_v44_plan, "real-life", "Perplexity Deepening V44"),
+    ("perplexity_multi_ai_v44_plan", perplexity_multi_ai_v44_plan, "real-life", "Perplexity Multi AI V44"),
+    ("duck_deepening_v30_plan", duck_deepening_v30_plan, "real-life", "Duck Deepening V30"),
+    ("duck_multi_ai_v30_plan", duck_multi_ai_v30_plan, "real-life", "Duck Multi AI V30"),
+    ("pi_deepening_v7_plan", pi_deepening_v7_plan, "real-life", "Pi Deepening V7"),
+    ("pi_multi_ai_v7_plan", pi_multi_ai_v7_plan, "real-life", "Pi Multi AI V7"),
+    ("perplexity_deepening_v45_plan", perplexity_deepening_v45_plan, "real-life", "Perplexity Deepening V45"),
+    ("perplexity_multi_ai_v45_plan", perplexity_multi_ai_v45_plan, "real-life", "Perplexity Multi AI V45"),
+    ("duck_deepening_v31_plan", duck_deepening_v31_plan, "real-life", "Duck Deepening V31"),
+    ("duck_multi_ai_v31_plan", duck_multi_ai_v31_plan, "real-life", "Duck Multi AI V31"),
+    ("duck_deepening_v32_plan", duck_deepening_v32_plan, "real-life", "Duck Deepening V32"),
+    ("duck_multi_ai_v32_plan", duck_multi_ai_v32_plan, "real-life", "Duck Multi AI V32"),
+    ("perplexity_deepening_v46_plan", perplexity_deepening_v46_plan, "real-life", "Perplexity Deepening V46"),
+    ("perplexity_multi_ai_v46_plan", perplexity_multi_ai_v46_plan, "real-life", "Perplexity Multi AI V46"),
+    ("aistudio_deepening_v23_plan", aistudio_deepening_v23_plan, "real-life", "AI Studio Deepening V23"),
+    ("aistudio_multi_ai_v23_plan", aistudio_multi_ai_v23_plan, "real-life", "AI Studio Multi AI V23"),
+    ("duck_deepening_v33_plan", duck_deepening_v33_plan, "real-life", "Duck Deepening V33"),
+    ("duck_multi_ai_v33_plan", duck_multi_ai_v33_plan, "real-life", "Duck Multi AI V33"),
+    ("pi_deepening_v8_plan", pi_deepening_v8_plan, "real-life", "Pi Deepening V8"),
+    ("pi_multi_ai_v8_plan", pi_multi_ai_v8_plan, "real-life", "Pi Multi AI V8"),
+    ("perplexity_deepening_v47_plan", perplexity_deepening_v47_plan, "real-life", "Perplexity Deepening V47"),
+    ("perplexity_multi_ai_v47_plan", perplexity_multi_ai_v47_plan, "real-life", "Perplexity Multi AI V47"),
+    ("duck_deepening_v34_plan", duck_deepening_v34_plan, "real-life", "Duck Deepening V34"),
+    ("duck_multi_ai_v34_plan", duck_multi_ai_v34_plan, "real-life", "Duck Multi AI V34"),
+    ("perplexity_deepening_v48_plan", perplexity_deepening_v48_plan, "real-life", "Perplexity Deepening V48"),
+    ("perplexity_multi_ai_v48_plan", perplexity_multi_ai_v48_plan, "real-life", "Perplexity Multi AI V48"),
+    ("duck_deepening_v35_plan", duck_deepening_v35_plan, "real-life", "Duck Deepening V35"),
+    ("duck_multi_ai_v35_plan", duck_multi_ai_v35_plan, "real-life", "Duck Multi AI V35"),
+    ("duck_deepening_v36_plan", duck_deepening_v36_plan, "real-life", "Duck Deepening V36"),
+    ("duck_multi_ai_v36_plan", duck_multi_ai_v36_plan, "real-life", "Duck Multi AI V36"),
+    ("pi_deepening_v9_plan", pi_deepening_v9_plan, "real-life", "Pi Deepening V9"),
+    ("pi_multi_ai_v9_plan", pi_multi_ai_v9_plan, "real-life", "Pi Multi AI V9"),
+    ("perplexity_deepening_v49_plan", perplexity_deepening_v49_plan, "real-life", "Perplexity Deepening V49"),
+    ("perplexity_multi_ai_v49_plan", perplexity_multi_ai_v49_plan, "real-life", "Perplexity Multi AI V49"),
+    ("duck_deepening_v37_plan", duck_deepening_v37_plan, "real-life", "Duck Deepening V37"),
+    ("duck_multi_ai_v37_plan", duck_multi_ai_v37_plan, "real-life", "Duck Multi AI V37"),
+    ("perplexity_deepening_v50_plan", perplexity_deepening_v50_plan, "real-life", "Perplexity Deepening V50"),
+    ("perplexity_multi_ai_v50_plan", perplexity_multi_ai_v50_plan, "real-life", "Perplexity Multi AI V50"),
+    ("duck_deepening_v38_plan", duck_deepening_v38_plan, "real-life", "Duck Deepening V38"),
+    ("duck_multi_ai_v38_plan", duck_multi_ai_v38_plan, "real-life", "Duck Multi AI V38"),
+    ("aistudio_deepening_v24_plan", aistudio_deepening_v24_plan, "real-life", "AI Studio Deepening V24"),
+    ("aistudio_multi_ai_v24_plan", aistudio_multi_ai_v24_plan, "real-life", "AI Studio Multi AI V24"),
+    ("pi_deepening_v10_plan", pi_deepening_v10_plan, "real-life", "Pi Deepening V10"),
+    ("pi_multi_ai_v10_plan", pi_multi_ai_v10_plan, "real-life", "Pi Multi AI V10"),
+    ("duck_deepening_v39_plan", duck_deepening_v39_plan, "real-life", "Duck Deepening V39"),
+    ("duck_multi_ai_v39_plan", duck_multi_ai_v39_plan, "real-life", "Duck Multi AI V39"),
+    ("perplexity_deepening_v51_plan", perplexity_deepening_v51_plan, "real-life", "Perplexity Deepening V51"),
+    ("perplexity_multi_ai_v51_plan", perplexity_multi_ai_v51_plan, "real-life", "Perplexity Multi AI V51"),
+    ("duck_deepening_v40_plan", duck_deepening_v40_plan, "real-life", "Duck Deepening V40"),
+    ("duck_multi_ai_v40_plan", duck_multi_ai_v40_plan, "real-life", "Duck Multi AI V40"),
+    ("perplexity_deepening_v52_plan", perplexity_deepening_v52_plan, "real-life", "Perplexity Deepening V52"),
+    ("perplexity_multi_ai_v52_plan", perplexity_multi_ai_v52_plan, "real-life", "Perplexity Multi AI V52"),
+    ("duck_deepening_v41_plan", duck_deepening_v41_plan, "real-life", "Duck Deepening V41"),
+    ("duck_multi_ai_v41_plan", duck_multi_ai_v41_plan, "real-life", "Duck Multi AI V41"),
+    ("perplexity_deepening_v53_plan", perplexity_deepening_v53_plan, "real-life", "Perplexity Deepening V53"),
+    ("perplexity_multi_ai_v53_plan", perplexity_multi_ai_v53_plan, "real-life", "Perplexity Multi AI V53"),
+    ("pi_deepening_v11_plan", pi_deepening_v11_plan, "real-life", "Pi Deepening V11"),
+    ("pi_multi_ai_v11_plan", pi_multi_ai_v11_plan, "real-life", "Pi Multi AI V11"),
+    ("duck_deepening_v42_plan", duck_deepening_v42_plan, "real-life", "Duck Deepening V42"),
+    ("duck_multi_ai_v42_plan", duck_multi_ai_v42_plan, "real-life", "Duck Multi AI V42"),
+    ("aistudio_deepening_v25_plan", aistudio_deepening_v25_plan, "real-life", "AI Studio Deepening V25"),
+    ("aistudio_multi_ai_v25_plan", aistudio_multi_ai_v25_plan, "real-life", "AI Studio Multi AI V25"),
+    ("perplexity_deepening_v54_plan", perplexity_deepening_v54_plan, "real-life", "Perplexity Deepening V54"),
+    ("perplexity_multi_ai_v54_plan", perplexity_multi_ai_v54_plan, "real-life", "Perplexity Multi AI V54"),
+    ("duck_deepening_v43_plan", duck_deepening_v43_plan, "real-life", "Duck Deepening V43"),
+    ("duck_multi_ai_v43_plan", duck_multi_ai_v43_plan, "real-life", "Duck Multi AI V43"),
+    ("duck_deepening_v44_plan", duck_deepening_v44_plan, "real-life", "Duck Deepening V44"),
+    ("duck_multi_ai_v44_plan", duck_multi_ai_v44_plan, "real-life", "Duck Multi AI V44"),
+    ("perplexity_deepening_v55_plan", perplexity_deepening_v55_plan, "real-life", "Perplexity Deepening V55"),
+    ("perplexity_multi_ai_v55_plan", perplexity_multi_ai_v55_plan, "real-life", "Perplexity Multi AI V55"),
+    ("pi_deepening_v12_plan", pi_deepening_v12_plan, "real-life", "Pi Deepening V12"),
+    ("pi_multi_ai_v12_plan", pi_multi_ai_v12_plan, "real-life", "Pi Multi AI V12"),
+    ("duck_deepening_v45_plan", duck_deepening_v45_plan, "real-life", "Duck Deepening V45"),
+    ("duck_multi_ai_v45_plan", duck_multi_ai_v45_plan, "real-life", "Duck Multi AI V45"),
+    ("perplexity_deepening_v56_plan", perplexity_deepening_v56_plan, "real-life", "Perplexity Deepening V56"),
+    ("perplexity_multi_ai_v56_plan", perplexity_multi_ai_v56_plan, "real-life", "Perplexity Multi AI V56"),
+    ("duck_deepening_v46_plan", duck_deepening_v46_plan, "real-life", "Duck Deepening V46"),
+    ("duck_multi_ai_v46_plan", duck_multi_ai_v46_plan, "real-life", "Duck Multi AI V46"),
+    ("duck_deepening_v47_plan", duck_deepening_v47_plan, "real-life", "Duck Deepening V47"),
+    ("duck_multi_ai_v47_plan", duck_multi_ai_v47_plan, "real-life", "Duck Multi AI V47"),
+    ("perplexity_deepening_v57_plan", perplexity_deepening_v57_plan, "real-life", "Perplexity Deepening V57"),
+    ("perplexity_multi_ai_v57_plan", perplexity_multi_ai_v57_plan, "real-life", "Perplexity Multi AI V57"),
+    ("aistudio_deepening_v26_plan", aistudio_deepening_v26_plan, "real-life", "AI Studio Deepening V26"),
+    ("aistudio_multi_ai_v26_plan", aistudio_multi_ai_v26_plan, "real-life", "AI Studio Multi AI V26"),
+    ("duck_deepening_v48_plan", duck_deepening_v48_plan, "real-life", "Duck Deepening V48"),
+    ("duck_multi_ai_v48_plan", duck_multi_ai_v48_plan, "real-life", "Duck Multi AI V48"),
+    ("pi_deepening_v13_plan", pi_deepening_v13_plan, "real-life", "Pi Deepening V13"),
+    ("pi_multi_ai_v13_plan", pi_multi_ai_v13_plan, "real-life", "Pi Multi AI V13"),
+    ("perplexity_deepening_v58_plan", perplexity_deepening_v58_plan, "real-life", "Perplexity Deepening V58"),
+    ("perplexity_multi_ai_v58_plan", perplexity_multi_ai_v58_plan, "real-life", "Perplexity Multi AI V58"),
+    ("duck_deepening_v49_plan", duck_deepening_v49_plan, "real-life", "Duck Deepening V49"),
+    ("duck_multi_ai_v49_plan", duck_multi_ai_v49_plan, "real-life", "Duck Multi AI V49"),
+    ("qwen_deepening_max_v46_plan", qwen_deepening_max_v46_plan, "real-life", "Qwen Deepening Max V46"),
+    ("qwen_multi_ai_max_v46_plan", qwen_multi_ai_max_v46_plan, "real-life", "Qwen Multi AI Max V46"),
+    ("duck_deepening_v50_plan", duck_deepening_v50_plan, "real-life", "Duck Deepening V50"),
+    ("duck_multi_ai_v50_plan", duck_multi_ai_v50_plan, "real-life", "Duck Multi AI V50"),
+    ("perplexity_deepening_v59_plan", perplexity_deepening_v59_plan, "real-life", "Perplexity Deepening V59"),
+    ("perplexity_multi_ai_v59_plan", perplexity_multi_ai_v59_plan, "real-life", "Perplexity Multi AI V59"),
+    ("duck_deepening_v51_plan", duck_deepening_v51_plan, "real-life", "Duck Deepening V51"),
+    ("duck_multi_ai_v51_plan", duck_multi_ai_v51_plan, "real-life", "Duck Multi AI V51"),
+    ("perplexity_deepening_v60_plan", perplexity_deepening_v60_plan, "real-life", "Perplexity Deepening V60"),
+    ("perplexity_multi_ai_v60_plan", perplexity_multi_ai_v60_plan, "real-life", "Perplexity Multi AI V60"),
+    ("pi_deepening_v14_plan", pi_deepening_v14_plan, "real-life", "Pi Deepening V14"),
+    ("pi_multi_ai_v14_plan", pi_multi_ai_v14_plan, "real-life", "Pi Multi AI V14"),
+    ("aistudio_deepening_v27_plan", aistudio_deepening_v27_plan, "real-life", "AI Studio Deepening V27"),
+    ("aistudio_multi_ai_v27_plan", aistudio_multi_ai_v27_plan, "real-life", "AI Studio Multi AI V27"),
+    ("duck_deepening_v52_plan", duck_deepening_v52_plan, "real-life", "Duck Deepening V52"),
+    ("duck_multi_ai_v52_plan", duck_multi_ai_v52_plan, "real-life", "Duck Multi AI V52"),
+    ("perplexity_deepening_v61_plan", perplexity_deepening_v61_plan, "real-life", "Perplexity Deepening V61"),
+    ("perplexity_multi_ai_v61_plan", perplexity_multi_ai_v61_plan, "real-life", "Perplexity Multi AI V61"),
+    ("duck_deepening_v53_plan", duck_deepening_v53_plan, "real-life", "Duck Deepening V53"),
+    ("duck_multi_ai_v53_plan", duck_multi_ai_v53_plan, "real-life", "Duck Multi AI V53"),
+    ("perplexity_deepening_v62_plan", perplexity_deepening_v62_plan, "real-life", "Perplexity Deepening V62"),
+    ("perplexity_multi_ai_v62_plan", perplexity_multi_ai_v62_plan, "real-life", "Perplexity Multi AI V62"),
+    ("duck_deepening_v54_plan", duck_deepening_v54_plan, "real-life", "Duck Deepening V54"),
+    ("duck_multi_ai_v54_plan", duck_multi_ai_v54_plan, "real-life", "Duck Multi AI V54"),
+    ("pi_deepening_v15_plan", pi_deepening_v15_plan, "real-life", "Pi Deepening V15"),
+    ("pi_multi_ai_v15_plan", pi_multi_ai_v15_plan, "real-life", "Pi Multi AI V15"),
+    ("perplexity_deepening_v63_plan", perplexity_deepening_v63_plan, "real-life", "Perplexity Deepening V63"),
+    ("perplexity_multi_ai_v63_plan", perplexity_multi_ai_v63_plan, "real-life", "Perplexity Multi AI V63"),
+    ("duck_deepening_v55_plan", duck_deepening_v55_plan, "real-life", "Duck Deepening V55"),
+    ("duck_multi_ai_v55_plan", duck_multi_ai_v55_plan, "real-life", "Duck Multi AI V55"),
+    ("perplexity_deepening_v64_plan", perplexity_deepening_v64_plan, "real-life", "Perplexity Deepening V64"),
+    ("perplexity_multi_ai_v64_plan", perplexity_multi_ai_v64_plan, "real-life", "Perplexity Multi AI V64"),
+    ("duck_deepening_v56_plan", duck_deepening_v56_plan, "real-life", "Duck Deepening V56"),
+    ("duck_multi_ai_v56_plan", duck_multi_ai_v56_plan, "real-life", "Duck Multi AI V56"),
+    ("aistudio_deepening_v28_plan", aistudio_deepening_v28_plan, "real-life", "AI Studio Deepening V28"),
+    ("aistudio_multi_ai_v28_plan", aistudio_multi_ai_v28_plan, "real-life", "AI Studio Multi AI V28"),
+    ("pi_deepening_v16_plan", pi_deepening_v16_plan, "real-life", "Pi Deepening V16"),
+    ("pi_multi_ai_v16_plan", pi_multi_ai_v16_plan, "real-life", "Pi Multi AI V16"),
+    ("perplexity_deepening_v65_plan", perplexity_deepening_v65_plan, "real-life", "Perplexity Deepening V65"),
+    ("perplexity_multi_ai_v65_plan", perplexity_multi_ai_v65_plan, "real-life", "Perplexity Multi AI V65"),
+    ("duck_deepening_v57_plan", duck_deepening_v57_plan, "real-life", "Duck Deepening V57"),
+    ("duck_multi_ai_v57_plan", duck_multi_ai_v57_plan, "real-life", "Duck Multi AI V57"),
+    ("duck_deepening_v58_plan", duck_deepening_v58_plan, "real-life", "Duck Deepening V58"),
+    ("duck_multi_ai_v58_plan", duck_multi_ai_v58_plan, "real-life", "Duck Multi AI V58"),
+    ("perplexity_deepening_v66_plan", perplexity_deepening_v66_plan, "real-life", "Perplexity Deepening V66"),
+    ("perplexity_multi_ai_v66_plan", perplexity_multi_ai_v66_plan, "real-life", "Perplexity Multi AI V66"),
+    ("duck_deepening_v59_plan", duck_deepening_v59_plan, "real-life", "Duck Deepening V59"),
+    ("duck_multi_ai_v59_plan", duck_multi_ai_v59_plan, "real-life", "Duck Multi AI V59"),
+    ("perplexity_deepening_v67_plan", perplexity_deepening_v67_plan, "real-life", "Perplexity Deepening V67"),
+    ("perplexity_multi_ai_v67_plan", perplexity_multi_ai_v67_plan, "real-life", "Perplexity Multi AI V67"),
+    ("pi_deepening_v17_plan", pi_deepening_v17_plan, "real-life", "Pi Deepening V17"),
+    ("pi_multi_ai_v17_plan", pi_multi_ai_v17_plan, "real-life", "Pi Multi AI V17"),
+    ("duck_deepening_v60_plan", duck_deepening_v60_plan, "real-life", "Duck Deepening V60"),
+    ("duck_multi_ai_v60_plan", duck_multi_ai_v60_plan, "real-life", "Duck Multi AI V60"),
+    ("perplexity_deepening_v68_plan", perplexity_deepening_v68_plan, "real-life", "Perplexity Deepening V68"),
+    ("perplexity_multi_ai_v68_plan", perplexity_multi_ai_v68_plan, "real-life", "Perplexity Multi AI V68"),
+    ("aistudio_deepening_v29_plan", aistudio_deepening_v29_plan, "real-life", "AI Studio Deepening V29"),
+    ("aistudio_multi_ai_v29_plan", aistudio_multi_ai_v29_plan, "real-life", "AI Studio Multi AI V29"),
+    ("duck_deepening_v61_plan", duck_deepening_v61_plan, "real-life", "Duck Deepening V61"),
+    ("duck_multi_ai_v61_plan", duck_multi_ai_v61_plan, "real-life", "Duck Multi AI V61"),
+    ("perplexity_deepening_v69_plan", perplexity_deepening_v69_plan, "real-life", "Perplexity Deepening V69"),
+    ("perplexity_multi_ai_v69_plan", perplexity_multi_ai_v69_plan, "real-life", "Perplexity Multi AI V69"),
+    ("duck_deepening_v62_plan", duck_deepening_v62_plan, "real-life", "Duck Deepening V62"),
+    ("duck_multi_ai_v62_plan", duck_multi_ai_v62_plan, "real-life", "Duck Multi AI V62"),
+    ("pi_deepening_v18_plan", pi_deepening_v18_plan, "real-life", "Pi Deepening V18"),
+    ("pi_multi_ai_v18_plan", pi_multi_ai_v18_plan, "real-life", "Pi Multi AI V18"),
+    ("qwen_deepening_max_v47_plan", qwen_deepening_max_v47_plan, "real-life", "Qwen Deepening Max V47"),
+    ("qwen_multi_ai_max_v47_plan", qwen_multi_ai_max_v47_plan, "real-life", "Qwen Multi AI Max V47"),
+    ("perplexity_deepening_v70_plan", perplexity_deepening_v70_plan, "real-life", "Perplexity Deepening V70"),
+    ("perplexity_multi_ai_v70_plan", perplexity_multi_ai_v70_plan, "real-life", "Perplexity Multi AI V70"),
+    ("duck_deepening_v63_plan", duck_deepening_v63_plan, "real-life", "Duck Deepening V63"),
+    ("duck_multi_ai_v63_plan", duck_multi_ai_v63_plan, "real-life", "Duck Multi AI V63"),
+    ("perplexity_deepening_v71_plan", perplexity_deepening_v71_plan, "real-life", "Perplexity Deepening V71"),
+    ("perplexity_multi_ai_v71_plan", perplexity_multi_ai_v71_plan, "real-life", "Perplexity Multi AI V71"),
+    ("duck_deepening_v64_plan", duck_deepening_v64_plan, "real-life", "Duck Deepening V64"),
+    ("duck_multi_ai_v64_plan", duck_multi_ai_v64_plan, "real-life", "Duck Multi AI V64"),
+    ("aistudio_deepening_v30_plan", aistudio_deepening_v30_plan, "real-life", "AI Studio Deepening V30"),
+    ("aistudio_multi_ai_v30_plan", aistudio_multi_ai_v30_plan, "real-life", "AI Studio Multi AI V30"),
+    ("perplexity_deepening_v72_plan", perplexity_deepening_v72_plan, "real-life", "Perplexity Deepening V72"),
+    ("perplexity_multi_ai_v72_plan", perplexity_multi_ai_v72_plan, "real-life", "Perplexity Multi AI V72"),
+    ("pi_deepening_v19_plan", pi_deepening_v19_plan, "real-life", "Pi Deepening V19"),
+    ("pi_multi_ai_v19_plan", pi_multi_ai_v19_plan, "real-life", "Pi Multi AI V19"),
+    ("duck_deepening_v65_plan", duck_deepening_v65_plan, "real-life", "Duck Deepening V65"),
+    ("duck_multi_ai_v65_plan", duck_multi_ai_v65_plan, "real-life", "Duck Multi AI V65"),
+    ("perplexity_deepening_v73_plan", perplexity_deepening_v73_plan, "real-life", "Perplexity Deepening V73"),
+    ("perplexity_multi_ai_v73_plan", perplexity_multi_ai_v73_plan, "real-life", "Perplexity Multi AI V73"),
+    ("duck_deepening_v66_plan", duck_deepening_v66_plan, "real-life", "Duck Deepening V66"),
+    ("duck_multi_ai_v66_plan", duck_multi_ai_v66_plan, "real-life", "Duck Multi AI V66"),
+    ("duck_deepening_v67_plan", duck_deepening_v67_plan, "real-life", "Duck Deepening V67"),
+    ("duck_multi_ai_v67_plan", duck_multi_ai_v67_plan, "real-life", "Duck Multi AI V67"),
+    ("perplexity_deepening_v74_plan", perplexity_deepening_v74_plan, "real-life", "Perplexity Deepening V74"),
+    ("perplexity_multi_ai_v74_plan", perplexity_multi_ai_v74_plan, "real-life", "Perplexity Multi AI V74"),
+    ("duck_deepening_v68_plan", duck_deepening_v68_plan, "real-life", "Duck Deepening V68"),
+    ("duck_multi_ai_v68_plan", duck_multi_ai_v68_plan, "real-life", "Duck Multi AI V68"),
+    ("perplexity_deepening_v75_plan", perplexity_deepening_v75_plan, "real-life", "Perplexity Deepening V75"),
+    ("perplexity_multi_ai_v75_plan", perplexity_multi_ai_v75_plan, "real-life", "Perplexity Multi AI V75"),
+    ("pi_deepening_v20_plan", pi_deepening_v20_plan, "real-life", "Pi Deepening V20"),
+    ("pi_multi_ai_v20_plan", pi_multi_ai_v20_plan, "real-life", "Pi Multi AI V20"),
+    ("duck_deepening_v69_plan", duck_deepening_v69_plan, "real-life", "Duck Deepening V69"),
+    ("duck_multi_ai_v69_plan", duck_multi_ai_v69_plan, "real-life", "Duck Multi AI V69"),
+    ("duck_deepening_v70_plan", duck_deepening_v70_plan, "real-life", "Duck Deepening V70"),
+    ("duck_multi_ai_v70_plan", duck_multi_ai_v70_plan, "real-life", "Duck Multi AI V70"),
+    ("aistudio_deepening_v31_plan", aistudio_deepening_v31_plan, "real-life", "AI Studio Deepening V31"),
+    ("aistudio_multi_ai_v31_plan", aistudio_multi_ai_v31_plan, "real-life", "AI Studio Multi AI V31"),
+    ("perplexity_deepening_v76_plan", perplexity_deepening_v76_plan, "real-life", "Perplexity Deepening V76"),
+    ("perplexity_multi_ai_v76_plan", perplexity_multi_ai_v76_plan, "real-life", "Perplexity Multi AI V76"),
+    ("duck_deepening_v71_plan", duck_deepening_v71_plan, "real-life", "Duck Deepening V71"),
+    ("duck_multi_ai_v71_plan", duck_multi_ai_v71_plan, "real-life", "Duck Multi AI V71"),
+    ("perplexity_deepening_v77_plan", perplexity_deepening_v77_plan, "real-life", "Perplexity Deepening V77"),
+    ("perplexity_multi_ai_v77_plan", perplexity_multi_ai_v77_plan, "real-life", "Perplexity Multi AI V77"),
+    ("duck_deepening_v72_plan", duck_deepening_v72_plan, "real-life", "Duck Deepening V72"),
+    ("duck_multi_ai_v72_plan", duck_multi_ai_v72_plan, "real-life", "Duck Multi AI V72"),
+    ("pi_deepening_v21_plan", pi_deepening_v21_plan, "real-life", "Pi Deepening V21"),
+    ("pi_multi_ai_v21_plan", pi_multi_ai_v21_plan, "real-life", "Pi Multi AI V21"),
+    ("duck_deepening_v73_plan", duck_deepening_v73_plan, "real-life", "Duck Deepening V73"),
+    ("duck_multi_ai_v73_plan", duck_multi_ai_v73_plan, "real-life", "Duck Multi AI V73"),
+    ("perplexity_deepening_v78_plan", perplexity_deepening_v78_plan, "real-life", "Perplexity Deepening V78"),
+    ("perplexity_multi_ai_v78_plan", perplexity_multi_ai_v78_plan, "real-life", "Perplexity Multi AI V78"),
+    ("duck_deepening_v74_plan", duck_deepening_v74_plan, "real-life", "Duck Deepening V74"),
+    ("duck_multi_ai_v74_plan", duck_multi_ai_v74_plan, "real-life", "Duck Multi AI V74"),
+    ("perplexity_deepening_v79_plan", perplexity_deepening_v79_plan, "real-life", "Perplexity Deepening V79"),
+    ("perplexity_multi_ai_v79_plan", perplexity_multi_ai_v79_plan, "real-life", "Perplexity Multi AI V79"),
+    ("duck_deepening_v75_plan", duck_deepening_v75_plan, "real-life", "Duck Deepening V75"),
+    ("duck_multi_ai_v75_plan", duck_multi_ai_v75_plan, "real-life", "Duck Multi AI V75"),
+    ("aistudio_deepening_v32_plan", aistudio_deepening_v32_plan, "real-life", "AI Studio Deepening V32"),
+    ("aistudio_multi_ai_v32_plan", aistudio_multi_ai_v32_plan, "real-life", "AI Studio Multi AI V32"),
+    ("perplexity_deepening_v80_plan", perplexity_deepening_v80_plan, "real-life", "Perplexity Deepening V80"),
+    ("perplexity_multi_ai_v80_plan", perplexity_multi_ai_v80_plan, "real-life", "Perplexity Multi AI V80"),
+    ("pi_deepening_v22_plan", pi_deepening_v22_plan, "real-life", "Pi Deepening V22"),
+    ("pi_multi_ai_v22_plan", pi_multi_ai_v22_plan, "real-life", "Pi Multi AI V22"),
+    ("duck_deepening_v76_plan", duck_deepening_v76_plan, "real-life", "Duck Deepening V76"),
+    ("duck_multi_ai_v76_plan", duck_multi_ai_v76_plan, "real-life", "Duck Multi AI V76"),
+    ("qwen_deepening_max_v48_plan", qwen_deepening_max_v48_plan, "real-life", "Qwen Deepening Max V48"),
+    ("qwen_multi_ai_max_v48_plan", qwen_multi_ai_max_v48_plan, "real-life", "Qwen Multi AI Max V48"),
+    ("duck_deepening_v77_plan", duck_deepening_v77_plan, "real-life", "Duck Deepening V77"),
+    ("duck_multi_ai_v77_plan", duck_multi_ai_v77_plan, "real-life", "Duck Multi AI V77"),
+    ("perplexity_deepening_v81_plan", perplexity_deepening_v81_plan, "real-life", "Perplexity Deepening V81"),
+    ("perplexity_multi_ai_v81_plan", perplexity_multi_ai_v81_plan, "real-life", "Perplexity Multi AI V81"),
+    ("duck_deepening_v78_plan", duck_deepening_v78_plan, "real-life", "Duck Deepening V78"),
+    ("duck_multi_ai_v78_plan", duck_multi_ai_v78_plan, "real-life", "Duck Multi AI V78"),
+    ("perplexity_deepening_v82_plan", perplexity_deepening_v82_plan, "real-life", "Perplexity Deepening V82"),
+    ("perplexity_multi_ai_v82_plan", perplexity_multi_ai_v82_plan, "real-life", "Perplexity Multi AI V82"),
+    ("pi_deepening_v23_plan", pi_deepening_v23_plan, "real-life", "Pi Deepening V23"),
+    ("pi_multi_ai_v23_plan", pi_multi_ai_v23_plan, "real-life", "Pi Multi AI V23"),
+    ("duck_deepening_v79_plan", duck_deepening_v79_plan, "real-life", "Duck Deepening V79"),
+    ("duck_multi_ai_v79_plan", duck_multi_ai_v79_plan, "real-life", "Duck Multi AI V79"),
+    ("perplexity_deepening_v83_plan", perplexity_deepening_v83_plan, "real-life", "Perplexity Deepening V83"),
+    ("perplexity_multi_ai_v83_plan", perplexity_multi_ai_v83_plan, "real-life", "Perplexity Multi AI V83"),
+    ("perplexity_deepening_v84_plan", perplexity_deepening_v84_plan, "real-life", "Perplexity Deepening V84"),
+    ("perplexity_multi_ai_v84_plan", perplexity_multi_ai_v84_plan, "real-life", "Perplexity Multi AI V84"),
+    ("perplexity_deepening_v85_plan", perplexity_deepening_v85_plan, "real-life", "Perplexity Deepening V85"),
+    ("perplexity_multi_ai_v85_plan", perplexity_multi_ai_v85_plan, "real-life", "Perplexity Multi AI V85"),
+    ("perplexity_deepening_v86_plan", perplexity_deepening_v86_plan, "real-life", "Perplexity Deepening V86"),
+    ("perplexity_multi_ai_v86_plan", perplexity_multi_ai_v86_plan, "real-life", "Perplexity Multi AI V86"),
+    ("perplexity_deepening_v87_plan", perplexity_deepening_v87_plan, "real-life", "Perplexity Deepening V87"),
+    ("perplexity_multi_ai_v87_plan", perplexity_multi_ai_v87_plan, "real-life", "Perplexity Multi AI V87"),
+    ("perplexity_deepening_v88_plan", perplexity_deepening_v88_plan, "real-life", "Perplexity Deepening V88"),
+    ("perplexity_multi_ai_v88_plan", perplexity_multi_ai_v88_plan, "real-life", "Perplexity Multi AI V88"),
+    ("perplexity_deepening_v89_plan", perplexity_deepening_v89_plan, "real-life", "Perplexity Deepening V89"),
+    ("perplexity_multi_ai_v89_plan", perplexity_multi_ai_v89_plan, "real-life", "Perplexity Multi AI V89"),
+    ("perplexity_deepening_v90_plan", perplexity_deepening_v90_plan, "real-life", "Perplexity Deepening V90"),
+    ("perplexity_multi_ai_v90_plan", perplexity_multi_ai_v90_plan, "real-life", "Perplexity Multi AI V90"),
+    ("perplexity_deepening_v91_plan", perplexity_deepening_v91_plan, "real-life", "Perplexity Deepening V91"),
+    ("perplexity_multi_ai_v91_plan", perplexity_multi_ai_v91_plan, "real-life", "Perplexity Multi AI V91"),
+    ("perplexity_deepening_v92_plan", perplexity_deepening_v92_plan, "real-life", "Perplexity Deepening V92"),
+    ("perplexity_multi_ai_v92_plan", perplexity_multi_ai_v92_plan, "real-life", "Perplexity Multi AI V92"),
+    ("perplexity_deepening_v93_plan", perplexity_deepening_v93_plan, "real-life", "Perplexity Deepening V93"),
+    ("perplexity_multi_ai_v93_plan", perplexity_multi_ai_v93_plan, "real-life", "Perplexity Multi AI V93"),
+    ("perplexity_deepening_v94_plan", perplexity_deepening_v94_plan, "real-life", "Perplexity Deepening V94"),
+    ("perplexity_multi_ai_v94_plan", perplexity_multi_ai_v94_plan, "real-life", "Perplexity Multi AI V94"),
+    ("perplexity_deepening_v95_plan", perplexity_deepening_v95_plan, "real-life", "Perplexity Deepening V95"),
+    ("perplexity_multi_ai_v95_plan", perplexity_multi_ai_v95_plan, "real-life", "Perplexity Multi AI V95"),
+    ("perplexity_deepening_v96_plan", perplexity_deepening_v96_plan, "real-life", "Perplexity Deepening V96"),
+    ("perplexity_multi_ai_v96_plan", perplexity_multi_ai_v96_plan, "real-life", "Perplexity Multi AI V96"),
+    ("perplexity_deepening_v97_plan", perplexity_deepening_v97_plan, "real-life", "Perplexity Deepening V97"),
+    ("perplexity_multi_ai_v97_plan", perplexity_multi_ai_v97_plan, "real-life", "Perplexity Multi AI V97"),
+    ("perplexity_deepening_v98_plan", perplexity_deepening_v98_plan, "real-life", "Perplexity Deepening V98"),
+    ("perplexity_multi_ai_v98_plan", perplexity_multi_ai_v98_plan, "real-life", "Perplexity Multi AI V98"),
+    ("claude_deepening_v1_plan", claude_deepening_v1_plan, "real-life", "Claude Deepening V1"),
+    ("claude_multi_ai_v1_plan", claude_multi_ai_v1_plan, "real-life", "Claude Multi AI V1"),
+    ("perplexity_deepening_v99_plan", perplexity_deepening_v99_plan, "real-life", "Perplexity Deepening V99"),
+    ("perplexity_multi_ai_v99_plan", perplexity_multi_ai_v99_plan, "real-life", "Perplexity Multi AI V99"),
+    ("perplexity_deepening_v100_plan", perplexity_deepening_v100_plan, "real-life", "Perplexity Deepening V100"),
+    ("perplexity_multi_ai_v100_plan", perplexity_multi_ai_v100_plan, "real-life", "Perplexity Multi AI V100"),
+    ("claude_deepening_v2_plan", claude_deepening_v2_plan, "real-life", "Claude Deepening V2"),
+    ("claude_multi_ai_v2_plan", claude_multi_ai_v2_plan, "real-life", "Claude Multi AI V2"),
+    ("qwen_deepening_max_v49_plan", qwen_deepening_max_v49_plan, "real-life", "Qwen Deepening Max V49"),
+    ("qwen_multi_ai_max_v49_plan", qwen_multi_ai_max_v49_plan, "real-life", "Qwen Multi AI Max V49"),
+    ("pi_deepening_v24_plan", pi_deepening_v24_plan, "real-life", "Pi Deepening V24"),
+    ("pi_multi_ai_v24_plan", pi_multi_ai_v24_plan, "real-life", "Pi Multi AI V24"),
+    ("pi_deepening_v25_plan", pi_deepening_v25_plan, "real-life", "Pi Deepening V25"),
+    ("pi_multi_ai_v25_plan", pi_multi_ai_v25_plan, "real-life", "Pi Multi AI V25"),
+    ("qwen_deepening_max_v50_plan", qwen_deepening_max_v50_plan, "real-life", "Qwen Deepening Max V50"),
+    ("qwen_multi_ai_max_v50_plan", qwen_multi_ai_max_v50_plan, "real-life", "Qwen Multi AI Max V50"),
+    ("pi_deepening_v26_plan", pi_deepening_v26_plan, "real-life", "Pi Deepening V26"),
+    ("pi_multi_ai_v26_plan", pi_multi_ai_v26_plan, "real-life", "Pi Multi AI V26"),
+    ("pi_deepening_v27_plan", pi_deepening_v27_plan, "real-life", "Pi Deepening V27"),
+    ("pi_multi_ai_v27_plan", pi_multi_ai_v27_plan, "real-life", "Pi Multi AI V27"),
+    ("qwen_deepening_max_v51_plan", qwen_deepening_max_v51_plan, "real-life", "Qwen Deepening Max V51"),
+    ("qwen_multi_ai_max_v51_plan", qwen_multi_ai_max_v51_plan, "real-life", "Qwen Multi AI Max V51"),
+    ("pi_deepening_v28_plan", pi_deepening_v28_plan, "real-life", "Pi Deepening V28"),
+    ("pi_multi_ai_v28_plan", pi_multi_ai_v28_plan, "real-life", "Pi Multi AI V28"),
+    ("pi_deepening_v29_plan", pi_deepening_v29_plan, "real-life", "Pi Deepening V29"),
+    ("pi_multi_ai_v29_plan", pi_multi_ai_v29_plan, "real-life", "Pi Multi AI V29"),
+    ("qwen_deepening_max_v52_plan", qwen_deepening_max_v52_plan, "real-life", "Qwen Deepening Max V52"),
+    ("qwen_multi_ai_max_v52_plan", qwen_multi_ai_max_v52_plan, "real-life", "Qwen Multi AI Max V52"),
+    ("pi_deepening_v30_plan", pi_deepening_v30_plan, "real-life", "Pi Deepening V30"),
+    ("pi_multi_ai_v30_plan", pi_multi_ai_v30_plan, "real-life", "Pi Multi AI V30"),
+    ("pi_deepening_v31_plan", pi_deepening_v31_plan, "real-life", "Pi Deepening V31"),
+    ("pi_multi_ai_v31_plan", pi_multi_ai_v31_plan, "real-life", "Pi Multi AI V31"),
+    ("pi_deepening_v32_plan", pi_deepening_v32_plan, "real-life", "Pi Deepening V32"),
+    ("pi_multi_ai_v32_plan", pi_multi_ai_v32_plan, "real-life", "Pi Multi AI V32"),
+    ("qwen_deepening_max_v53_plan", qwen_deepening_max_v53_plan, "real-life", "Qwen Deepening Max V53"),
+    ("qwen_multi_ai_max_v53_plan", qwen_multi_ai_max_v53_plan, "real-life", "Qwen Multi AI Max V53"),
+    ("pi_deepening_v33_plan", pi_deepening_v33_plan, "real-life", "Pi Deepening V33"),
+    ("pi_multi_ai_v33_plan", pi_multi_ai_v33_plan, "real-life", "Pi Multi AI V33"),
+    ("pi_deepening_v34_plan", pi_deepening_v34_plan, "real-life", "Pi Deepening V34"),
+    ("pi_multi_ai_v34_plan", pi_multi_ai_v34_plan, "real-life", "Pi Multi AI V34"),
+    ("pi_deepening_v35_plan", pi_deepening_v35_plan, "real-life", "Pi Deepening V35"),
+    ("pi_multi_ai_v35_plan", pi_multi_ai_v35_plan, "real-life", "Pi Multi AI V35"),
+    ("pi_deepening_v36_plan", pi_deepening_v36_plan, "real-life", "Pi Deepening V36"),
+    ("pi_multi_ai_v36_plan", pi_multi_ai_v36_plan, "real-life", "Pi Multi AI V36"),
+    ("qwen_deepening_max_v54_plan", qwen_deepening_max_v54_plan, "real-life", "Qwen Deepening Max V54"),
+    ("qwen_multi_ai_max_v54_plan", qwen_multi_ai_max_v54_plan, "real-life", "Qwen Multi AI Max V54"),
+    ("pi_deepening_v37_plan", pi_deepening_v37_plan, "real-life", "Pi Deepening V37"),
+    ("pi_multi_ai_v37_plan", pi_multi_ai_v37_plan, "real-life", "Pi Multi AI V37"),
+    ("pi_deepening_v38_plan", pi_deepening_v38_plan, "real-life", "Pi Deepening V38"),
+    ("pi_multi_ai_v38_plan", pi_multi_ai_v38_plan, "real-life", "Pi Multi AI V38"),
+    ("pi_deepening_v39_plan", pi_deepening_v39_plan, "real-life", "Pi Deepening V39"),
+    ("pi_multi_ai_v39_plan", pi_multi_ai_v39_plan, "real-life", "Pi Multi AI V39"),
+    ("pi_deepening_v40_plan", pi_deepening_v40_plan, "real-life", "Pi Deepening V40"),
+    ("pi_multi_ai_v40_plan", pi_multi_ai_v40_plan, "real-life", "Pi Multi AI V40"),
+    ("chatgpt_deepening_v1_plan", chatgpt_deepening_v1_plan, "real-life", "ChatGPT Deepening V1"),
+    ("chatgpt_multi_ai_v1_plan", chatgpt_multi_ai_v1_plan, "real-life", "ChatGPT Multi AI V1"),
+    ("pi_deepening_v41_plan", pi_deepening_v41_plan, "real-life", "Pi Deepening V41"),
+    ("pi_multi_ai_v41_plan", pi_multi_ai_v41_plan, "real-life", "Pi Multi AI V41"),
+    ("qwen_deepening_max_v55_plan", qwen_deepening_max_v55_plan, "real-life", "Qwen Deepening Max V55"),
+    ("qwen_multi_ai_max_v55_plan", qwen_multi_ai_max_v55_plan, "real-life", "Qwen Multi AI Max V55"),
+    ("pi_deepening_v42_plan", pi_deepening_v42_plan, "real-life", "Pi Deepening V42"),
+    ("pi_multi_ai_v42_plan", pi_multi_ai_v42_plan, "real-life", "Pi Multi AI V42"),
+    ("pi_deepening_v43_plan", pi_deepening_v43_plan, "real-life", "Pi Deepening V43"),
+    ("pi_multi_ai_v43_plan", pi_multi_ai_v43_plan, "real-life", "Pi Multi AI V43"),
+    ("pi_deepening_v44_plan", pi_deepening_v44_plan, "real-life", "Pi Deepening V44"),
+    ("pi_multi_ai_v44_plan", pi_multi_ai_v44_plan, "real-life", "Pi Multi AI V44"),
+    ("qwen_deepening_max_v56_plan", qwen_deepening_max_v56_plan, "real-life", "Qwen Deepening Max V56"),
+    ("qwen_multi_ai_max_v56_plan", qwen_multi_ai_max_v56_plan, "real-life", "Qwen Multi AI Max V56"),
+    ("pi_deepening_v45_plan", pi_deepening_v45_plan, "real-life", "Pi Deepening V45"),
+    ("pi_multi_ai_v45_plan", pi_multi_ai_v45_plan, "real-life", "Pi Multi AI V45"),
+    ("pi_deepening_v46_plan", pi_deepening_v46_plan, "real-life", "Pi Deepening V46"),
+    ("pi_multi_ai_v46_plan", pi_multi_ai_v46_plan, "real-life", "Pi Multi AI V46"),
+    ("pi_deepening_v47_plan", pi_deepening_v47_plan, "real-life", "Pi Deepening V47"),
+    ("pi_multi_ai_v47_plan", pi_multi_ai_v47_plan, "real-life", "Pi Multi AI V47"),
+    ("qwen_deepening_max_v57_plan", qwen_deepening_max_v57_plan, "real-life", "Qwen Deepening Max V57"),
+    ("qwen_multi_ai_max_v57_plan", qwen_multi_ai_max_v57_plan, "real-life", "Qwen Multi AI Max V57"),
+    ("pi_deepening_v48_plan", pi_deepening_v48_plan, "real-life", "Pi Deepening V48"),
+    ("pi_multi_ai_v48_plan", pi_multi_ai_v48_plan, "real-life", "Pi Multi AI V48"),
+    ("pi_deepening_v49_plan", pi_deepening_v49_plan, "real-life", "Pi Deepening V49"),
+    ("pi_multi_ai_v49_plan", pi_multi_ai_v49_plan, "real-life", "Pi Multi AI V49"),
+    ("pi_deepening_v50_plan", pi_deepening_v50_plan, "real-life", "Pi Deepening V50"),
+    ("pi_multi_ai_v50_plan", pi_multi_ai_v50_plan, "real-life", "Pi Multi AI V50"),
+    ("qwen_deepening_max_v58_plan", qwen_deepening_max_v58_plan, "real-life", "Qwen Deepening Max V58"),
+    ("qwen_multi_ai_max_v58_plan", qwen_multi_ai_max_v58_plan, "real-life", "Qwen Multi AI Max V58"),
+    ("pi_deepening_v51_plan", pi_deepening_v51_plan, "real-life", "Pi Deepening V51"),
+    ("pi_multi_ai_v51_plan", pi_multi_ai_v51_plan, "real-life", "Pi Multi AI V51"),
+    ("pi_deepening_v52_plan", pi_deepening_v52_plan, "real-life", "Pi Deepening V52"),
+    ("pi_multi_ai_v52_plan", pi_multi_ai_v52_plan, "real-life", "Pi Multi AI V52"),
+    ("pi_deepening_v53_plan", pi_deepening_v53_plan, "real-life", "Pi Deepening V53"),
+    ("pi_multi_ai_v53_plan", pi_multi_ai_v53_plan, "real-life", "Pi Multi AI V53"),
+    ("qwen_deepening_max_v59_plan", qwen_deepening_max_v59_plan, "real-life", "Qwen Deepening Max V59"),
+    ("qwen_multi_ai_max_v59_plan", qwen_multi_ai_max_v59_plan, "real-life", "Qwen Multi AI Max V59"),
+    ("pi_deepening_v54_plan", pi_deepening_v54_plan, "real-life", "Pi Deepening V54"),
+    ("pi_multi_ai_v54_plan", pi_multi_ai_v54_plan, "real-life", "Pi Multi AI V54"),
+    ("pi_deepening_v55_plan", pi_deepening_v55_plan, "real-life", "Pi Deepening V55"),
+    ("pi_multi_ai_v55_plan", pi_multi_ai_v55_plan, "real-life", "Pi Multi AI V55"),
+    ("pi_deepening_v56_plan", pi_deepening_v56_plan, "real-life", "Pi Deepening V56"),
+    ("pi_multi_ai_v56_plan", pi_multi_ai_v56_plan, "real-life", "Pi Multi AI V56"),
+    ("pi_deepening_v57_plan", pi_deepening_v57_plan, "real-life", "Pi Deepening V57"),
+    ("pi_multi_ai_v57_plan", pi_multi_ai_v57_plan, "real-life", "Pi Multi AI V57"),
+    ("qwen_deepening_max_v60_plan", qwen_deepening_max_v60_plan, "real-life", "Qwen Deepening Max V60"),
+    ("qwen_multi_ai_max_v60_plan", qwen_multi_ai_max_v60_plan, "real-life", "Qwen Multi AI Max V60"),
+    ("pi_deepening_v58_plan", pi_deepening_v58_plan, "real-life", "Pi Deepening V58"),
+    ("pi_multi_ai_v58_plan", pi_multi_ai_v58_plan, "real-life", "Pi Multi AI V58"),
+    ("pi_deepening_v59_plan", pi_deepening_v59_plan, "real-life", "Pi Deepening V59"),
+    ("pi_multi_ai_v59_plan", pi_multi_ai_v59_plan, "real-life", "Pi Multi AI V59"),
+    ("pi_deepening_v60_plan", pi_deepening_v60_plan, "real-life", "Pi Deepening V60"),
+    ("pi_multi_ai_v60_plan", pi_multi_ai_v60_plan, "real-life", "Pi Multi AI V60"),
+    ("qwen_deepening_max_v61_plan", qwen_deepening_max_v61_plan, "real-life", "Qwen Deepening Max V61"),
+    ("qwen_multi_ai_max_v61_plan", qwen_multi_ai_max_v61_plan, "real-life", "Qwen Multi AI Max V61"),
+    ("pi_deepening_v61_plan", pi_deepening_v61_plan, "real-life", "Pi Deepening V61"),
+    ("pi_multi_ai_v61_plan", pi_multi_ai_v61_plan, "real-life", "Pi Multi AI V61"),
+    ("pi_deepening_v62_plan", pi_deepening_v62_plan, "real-life", "Pi Deepening V62"),
+    ("pi_multi_ai_v62_plan", pi_multi_ai_v62_plan, "real-life", "Pi Multi AI V62"),
+    ("pi_deepening_v63_plan", pi_deepening_v63_plan, "real-life", "Pi Deepening V63"),
+    ("pi_multi_ai_v63_plan", pi_multi_ai_v63_plan, "real-life", "Pi Multi AI V63"),
+    ("qwen_deepening_max_v62_plan", qwen_deepening_max_v62_plan, "real-life", "Qwen Deepening Max V62"),
+    ("qwen_multi_ai_max_v62_plan", qwen_multi_ai_max_v62_plan, "real-life", "Qwen Multi AI Max V62"),
+    ("pi_deepening_v64_plan", pi_deepening_v64_plan, "real-life", "Pi Deepening V64"),
+    ("pi_multi_ai_v64_plan", pi_multi_ai_v64_plan, "real-life", "Pi Multi AI V64"),
+    ("pi_deepening_v65_plan", pi_deepening_v65_plan, "real-life", "Pi Deepening V65"),
+    ("pi_multi_ai_v65_plan", pi_multi_ai_v65_plan, "real-life", "Pi Multi AI V65"),
+    ("pi_deepening_v66_plan", pi_deepening_v66_plan, "real-life", "Pi Deepening V66"),
+    ("pi_multi_ai_v66_plan", pi_multi_ai_v66_plan, "real-life", "Pi Multi AI V66"),
+    ("qwen_deepening_max_v63_plan", qwen_deepening_max_v63_plan, "real-life", "Qwen Deepening Max V63"),
+    ("qwen_multi_ai_max_v63_plan", qwen_multi_ai_max_v63_plan, "real-life", "Qwen Multi AI Max V63"),
+    ("pi_deepening_v67_plan", pi_deepening_v67_plan, "real-life", "Pi Deepening V67"),
+    ("pi_multi_ai_v67_plan", pi_multi_ai_v67_plan, "real-life", "Pi Multi AI V67"),
+    ("pi_deepening_v68_plan", pi_deepening_v68_plan, "real-life", "Pi Deepening V68"),
+    ("pi_multi_ai_v68_plan", pi_multi_ai_v68_plan, "real-life", "Pi Multi AI V68"),
+    ("pi_deepening_v69_plan", pi_deepening_v69_plan, "real-life", "Pi Deepening V69"),
+    ("pi_multi_ai_v69_plan", pi_multi_ai_v69_plan, "real-life", "Pi Multi AI V69"),
+    ("pi_deepening_v70_plan", pi_deepening_v70_plan, "real-life", "Pi Deepening V70"),
+    ("pi_multi_ai_v70_plan", pi_multi_ai_v70_plan, "real-life", "Pi Multi AI V70"),
+    ("qwen_deepening_max_v64_plan", qwen_deepening_max_v64_plan, "real-life", "Qwen Deepening Max V64"),
+    ("qwen_multi_ai_max_v64_plan", qwen_multi_ai_max_v64_plan, "real-life", "Qwen Multi AI Max V64"),
+    ("pi_deepening_v71_plan", pi_deepening_v71_plan, "real-life", "Pi Deepening V71"),
+    ("pi_multi_ai_v71_plan", pi_multi_ai_v71_plan, "real-life", "Pi Multi AI V71"),
+    ("pi_deepening_v72_plan", pi_deepening_v72_plan, "real-life", "Pi Deepening V72"),
+    ("pi_multi_ai_v72_plan", pi_multi_ai_v72_plan, "real-life", "Pi Multi AI V72"),
+    ("pi_deepening_v73_plan", pi_deepening_v73_plan, "real-life", "Pi Deepening V73"),
+    ("pi_multi_ai_v73_plan", pi_multi_ai_v73_plan, "real-life", "Pi Multi AI V73"),
+    ("qwen_deepening_max_v65_plan", qwen_deepening_max_v65_plan, "real-life", "Qwen Deepening Max V65"),
+    ("qwen_multi_ai_max_v65_plan", qwen_multi_ai_max_v65_plan, "real-life", "Qwen Multi AI Max V65"),
+    ("pi_deepening_v74_plan", pi_deepening_v74_plan, "real-life", "Pi Deepening V74"),
+    ("pi_multi_ai_v74_plan", pi_multi_ai_v74_plan, "real-life", "Pi Multi AI V74"),
+    ("pi_deepening_v75_plan", pi_deepening_v75_plan, "real-life", "Pi Deepening V75"),
+    ("pi_multi_ai_v75_plan", pi_multi_ai_v75_plan, "real-life", "Pi Multi AI V75"),
+    ("pi_deepening_v76_plan", pi_deepening_v76_plan, "real-life", "Pi Deepening V76"),
+    ("pi_multi_ai_v76_plan", pi_multi_ai_v76_plan, "real-life", "Pi Multi AI V76"),
+    ("qwen_deepening_max_v66_plan", qwen_deepening_max_v66_plan, "real-life", "Qwen Deepening Max V66"),
+    ("qwen_multi_ai_max_v66_plan", qwen_multi_ai_max_v66_plan, "real-life", "Qwen Multi AI Max V66"),
+    ("pi_deepening_v77_plan", pi_deepening_v77_plan, "real-life", "Pi Deepening V77"),
+    ("pi_multi_ai_v77_plan", pi_multi_ai_v77_plan, "real-life", "Pi Multi AI V77"),
+    ("pi_deepening_v78_plan", pi_deepening_v78_plan, "real-life", "Pi Deepening V78"),
+    ("pi_multi_ai_v78_plan", pi_multi_ai_v78_plan, "real-life", "Pi Multi AI V78"),
+    ("pi_deepening_v79_plan", pi_deepening_v79_plan, "real-life", "Pi Deepening V79"),
+    ("pi_multi_ai_v79_plan", pi_multi_ai_v79_plan, "real-life", "Pi Multi AI V79"),
+    ("pi_deepening_v80_plan", pi_deepening_v80_plan, "real-life", "Pi Deepening V80"),
+    ("pi_multi_ai_v80_plan", pi_multi_ai_v80_plan, "real-life", "Pi Multi AI V80"),
+    ("qwen_deepening_max_v67_plan", qwen_deepening_max_v67_plan, "real-life", "Qwen Deepening Max V67"),
+    ("qwen_multi_ai_max_v67_plan", qwen_multi_ai_max_v67_plan, "real-life", "Qwen Multi AI Max V67"),
+    ("pi_deepening_v81_plan", pi_deepening_v81_plan, "real-life", "Pi Deepening V81"),
+    ("pi_multi_ai_v81_plan", pi_multi_ai_v81_plan, "real-life", "Pi Multi AI V81"),
+    ("pi_deepening_v82_plan", pi_deepening_v82_plan, "real-life", "Pi Deepening V82"),
+    ("pi_multi_ai_v82_plan", pi_multi_ai_v82_plan, "real-life", "Pi Multi AI V82"),
+    ("pi_deepening_v83_plan", pi_deepening_v83_plan, "real-life", "Pi Deepening V83"),
+    ("pi_multi_ai_v83_plan", pi_multi_ai_v83_plan, "real-life", "Pi Multi AI V83"),
+    ("qwen_deepening_max_v68_plan", qwen_deepening_max_v68_plan, "real-life", "Qwen Deepening Max V68"),
+    ("qwen_multi_ai_max_v68_plan", qwen_multi_ai_max_v68_plan, "real-life", "Qwen Multi AI Max V68"),
+    ("pi_deepening_v84_plan", pi_deepening_v84_plan, "real-life", "Pi Deepening V84"),
+    ("pi_multi_ai_v84_plan", pi_multi_ai_v84_plan, "real-life", "Pi Multi AI V84"),
+    ("pi_deepening_v85_plan", pi_deepening_v85_plan, "real-life", "Pi Deepening V85"),
+    ("pi_multi_ai_v85_plan", pi_multi_ai_v85_plan, "real-life", "Pi Multi AI V85"),
+    ("pi_deepening_v86_plan", pi_deepening_v86_plan, "real-life", "Pi Deepening V86"),
+    ("pi_multi_ai_v86_plan", pi_multi_ai_v86_plan, "real-life", "Pi Multi AI V86"),
+    ("qwen_deepening_max_v69_plan", qwen_deepening_max_v69_plan, "real-life", "Qwen Deepening Max V69"),
+    ("qwen_multi_ai_max_v69_plan", qwen_multi_ai_max_v69_plan, "real-life", "Qwen Multi AI Max V69"),
+    ("pi_deepening_v87_plan", pi_deepening_v87_plan, "real-life", "Pi Deepening V87"),
+    ("pi_multi_ai_v87_plan", pi_multi_ai_v87_plan, "real-life", "Pi Multi AI V87"),
+    ("pi_deepening_v88_plan", pi_deepening_v88_plan, "real-life", "Pi Deepening V88"),
+    ("pi_multi_ai_v88_plan", pi_multi_ai_v88_plan, "real-life", "Pi Multi AI V88"),
+    ("pi_deepening_v89_plan", pi_deepening_v89_plan, "real-life", "Pi Deepening V89"),
+    ("pi_multi_ai_v89_plan", pi_multi_ai_v89_plan, "real-life", "Pi Multi AI V89"),
+    ("qwen_deepening_max_v70_plan", qwen_deepening_max_v70_plan, "real-life", "Qwen Deepening Max V70"),
+    ("qwen_multi_ai_max_v70_plan", qwen_multi_ai_max_v70_plan, "real-life", "Qwen Multi AI Max V70"),
+    ("pi_deepening_v90_plan", pi_deepening_v90_plan, "real-life", "Pi Deepening V90"),
+    ("pi_multi_ai_v90_plan", pi_multi_ai_v90_plan, "real-life", "Pi Multi AI V90"),
+    ("pi_deepening_v91_plan", pi_deepening_v91_plan, "real-life", "Pi Deepening V91"),
+    ("pi_multi_ai_v91_plan", pi_multi_ai_v91_plan, "real-life", "Pi Multi AI V91"),
+    ("pi_deepening_v92_plan", pi_deepening_v92_plan, "real-life", "Pi Deepening V92"),
+    ("pi_multi_ai_v92_plan", pi_multi_ai_v92_plan, "real-life", "Pi Multi AI V92"),
+    ("pi_deepening_v93_plan", pi_deepening_v93_plan, "real-life", "Pi Deepening V93"),
+    ("pi_multi_ai_v93_plan", pi_multi_ai_v93_plan, "real-life", "Pi Multi AI V93"),
+    ("qwen_deepening_max_v71_plan", qwen_deepening_max_v71_plan, "real-life", "Qwen Deepening Max V71"),
+    ("qwen_multi_ai_max_v71_plan", qwen_multi_ai_max_v71_plan, "real-life", "Qwen Multi AI Max V71"),
+    ("pi_deepening_v94_plan", pi_deepening_v94_plan, "real-life", "Pi Deepening V94"),
+    ("pi_multi_ai_v94_plan", pi_multi_ai_v94_plan, "real-life", "Pi Multi AI V94"),
+    ("pi_deepening_v95_plan", pi_deepening_v95_plan, "real-life", "Pi Deepening V95"),
+    ("pi_multi_ai_v95_plan", pi_multi_ai_v95_plan, "real-life", "Pi Multi AI V95"),
+    ("pi_deepening_v96_plan", pi_deepening_v96_plan, "real-life", "Pi Deepening V96"),
+    ("pi_multi_ai_v96_plan", pi_multi_ai_v96_plan, "real-life", "Pi Multi AI V96"),
+    ("chatgpt_deepening_v5_plan", chatgpt_deepening_v5_plan, "real-life", "ChatGPT Deepening V5"),
+    ("chatgpt_multi_ai_v5_plan", chatgpt_multi_ai_v5_plan, "real-life", "ChatGPT Multi AI V5"),
+    ("qwen_deepening_max_v72_plan", qwen_deepening_max_v72_plan, "real-life", "Qwen Deepening Max V72"),
+    ("qwen_multi_ai_max_v72_plan", qwen_multi_ai_max_v72_plan, "real-life", "Qwen Multi AI Max V72"),
+    ("pi_deepening_v97_plan", pi_deepening_v97_plan, "real-life", "Pi Deepening V97"),
+    ("pi_multi_ai_v97_plan", pi_multi_ai_v97_plan, "real-life", "Pi Multi AI V97"),
+    ("pi_deepening_v98_plan", pi_deepening_v98_plan, "real-life", "Pi Deepening V98"),
+    ("pi_multi_ai_v98_plan", pi_multi_ai_v98_plan, "real-life", "Pi Multi AI V98"),
+    ("pi_deepening_v99_plan", pi_deepening_v99_plan, "real-life", "Pi Deepening V99"),
+    ("pi_multi_ai_v99_plan", pi_multi_ai_v99_plan, "real-life", "Pi Multi AI V99"),
+    ("qwen_deepening_max_v73_plan", qwen_deepening_max_v73_plan, "real-life", "Qwen Deepening Max V73"),
+    ("qwen_multi_ai_max_v73_plan", qwen_multi_ai_max_v73_plan, "real-life", "Qwen Multi AI Max V73"),
+    ("pi_deepening_v100_plan", pi_deepening_v100_plan, "real-life", "Pi Deepening V100"),
+    ("pi_multi_ai_v100_plan", pi_multi_ai_v100_plan, "real-life", "Pi Multi AI V100"),
+    ("pi_deepening_v101_plan", pi_deepening_v101_plan, "real-life", "Pi Deepening V101"),
+    ("pi_multi_ai_v101_plan", pi_multi_ai_v101_plan, "real-life", "Pi Multi AI V101"),
+    ("pi_deepening_v102_plan", pi_deepening_v102_plan, "real-life", "Pi Deepening V102"),
+    ("pi_multi_ai_v102_plan", pi_multi_ai_v102_plan, "real-life", "Pi Multi AI V102"),
+    ("pi_deepening_v103_plan", pi_deepening_v103_plan, "real-life", "Pi Deepening V103"),
+    ("pi_multi_ai_v103_plan", pi_multi_ai_v103_plan, "real-life", "Pi Multi AI V103"),
+    ("qwen_deepening_max_v74_plan", qwen_deepening_max_v74_plan, "real-life", "Qwen Deepening Max V74"),
+    ("qwen_multi_ai_max_v74_plan", qwen_multi_ai_max_v74_plan, "real-life", "Qwen Multi AI Max V74"),
+    ("pi_deepening_v104_plan", pi_deepening_v104_plan, "real-life", "Pi Deepening V104"),
+    ("pi_multi_ai_v104_plan", pi_multi_ai_v104_plan, "real-life", "Pi Multi AI V104"),
+    ("pi_deepening_v105_plan", pi_deepening_v105_plan, "real-life", "Pi Deepening V105"),
+    ("pi_multi_ai_v105_plan", pi_multi_ai_v105_plan, "real-life", "Pi Multi AI V105"),
+    ("pi_deepening_v106_plan", pi_deepening_v106_plan, "real-life", "Pi Deepening V106"),
+    ("pi_multi_ai_v106_plan", pi_multi_ai_v106_plan, "real-life", "Pi Multi AI V106"),
+    ("qwen_deepening_max_v75_plan", qwen_deepening_max_v75_plan, "real-life", "Qwen Deepening Max V75"),
+    ("qwen_multi_ai_max_v75_plan", qwen_multi_ai_max_v75_plan, "real-life", "Qwen Multi AI Max V75"),
+    ("pi_deepening_v107_plan", pi_deepening_v107_plan, "real-life", "Pi Deepening V107"),
+    ("pi_multi_ai_v107_plan", pi_multi_ai_v107_plan, "real-life", "Pi Multi AI V107"),
+    ("pi_deepening_v108_plan", pi_deepening_v108_plan, "real-life", "Pi Deepening V108"),
+    ("pi_multi_ai_v108_plan", pi_multi_ai_v108_plan, "real-life", "Pi Multi AI V108"),
+    ("pi_deepening_v109_plan", pi_deepening_v109_plan, "real-life", "Pi Deepening V109"),
+    ("pi_multi_ai_v109_plan", pi_multi_ai_v109_plan, "real-life", "Pi Multi AI V109"),
+    ("qwen_deepening_max_v76_plan", qwen_deepening_max_v76_plan, "real-life", "Qwen Deepening Max V76"),
+    ("qwen_multi_ai_max_v76_plan", qwen_multi_ai_max_v76_plan, "real-life", "Qwen Multi AI Max V76"),
+    ("pi_deepening_v110_plan", pi_deepening_v110_plan, "real-life", "Pi Deepening V110"),
+    ("pi_multi_ai_v110_plan", pi_multi_ai_v110_plan, "real-life", "Pi Multi AI V110"),
+    ("pi_deepening_v111_plan", pi_deepening_v111_plan, "real-life", "Pi Deepening V111"),
+    ("pi_multi_ai_v111_plan", pi_multi_ai_v111_plan, "real-life", "Pi Multi AI V111"),
+    ("pi_deepening_v112_plan", pi_deepening_v112_plan, "real-life", "Pi Deepening V112"),
+    ("pi_multi_ai_v112_plan", pi_multi_ai_v112_plan, "real-life", "Pi Multi AI V112"),
+    ("pi_deepening_v113_plan", pi_deepening_v113_plan, "real-life", "Pi Deepening V113"),
+    ("pi_multi_ai_v113_plan", pi_multi_ai_v113_plan, "real-life", "Pi Multi AI V113"),
+    ("qwen_deepening_max_v77_plan", qwen_deepening_max_v77_plan, "real-life", "Qwen Deepening Max V77"),
+    ("qwen_multi_ai_max_v77_plan", qwen_multi_ai_max_v77_plan, "real-life", "Qwen Multi AI Max V77"),
+    ("pi_deepening_v114_plan", pi_deepening_v114_plan, "real-life", "Pi Deepening V114"),
+    ("pi_multi_ai_v114_plan", pi_multi_ai_v114_plan, "real-life", "Pi Multi AI V114"),
+    ("pi_deepening_v115_plan", pi_deepening_v115_plan, "real-life", "Pi Deepening V115"),
+    ("pi_multi_ai_v115_plan", pi_multi_ai_v115_plan, "real-life", "Pi Multi AI V115"),
+    ("pi_deepening_v116_plan", pi_deepening_v116_plan, "real-life", "Pi Deepening V116"),
+    ("pi_multi_ai_v116_plan", pi_multi_ai_v116_plan, "real-life", "Pi Multi AI V116"),
+    ("qwen_deepening_max_v78_plan", qwen_deepening_max_v78_plan, "real-life", "Qwen Deepening Max V78"),
+    ("qwen_multi_ai_max_v78_plan", qwen_multi_ai_max_v78_plan, "real-life", "Qwen Multi AI Max V78"),
+    ("pi_deepening_v117_plan", pi_deepening_v117_plan, "real-life", "Pi Deepening V117"),
+    ("pi_multi_ai_v117_plan", pi_multi_ai_v117_plan, "real-life", "Pi Multi AI V117"),
+    ("pi_deepening_v118_plan", pi_deepening_v118_plan, "real-life", "Pi Deepening V118"),
+    ("pi_multi_ai_v118_plan", pi_multi_ai_v118_plan, "real-life", "Pi Multi AI V118"),
+    ("mistral_deepening_v7_plan", mistral_deepening_v7_plan, "real-life", "Mistral Deepening V7"),
+    ("mistral_multi_ai_v7_plan", mistral_multi_ai_v7_plan, "real-life", "Mistral Multi AI V7"),
+    ("pi_deepening_v119_plan", pi_deepening_v119_plan, "real-life", "Pi Deepening V119"),
+    ("pi_multi_ai_v119_plan", pi_multi_ai_v119_plan, "real-life", "Pi Multi AI V119"),
+    ("mistral_deepening_v8_plan", mistral_deepening_v8_plan, "real-life", "Mistral Deepening V8"),
+    ("mistral_multi_ai_v8_plan", mistral_multi_ai_v8_plan, "real-life", "Mistral Multi AI V8"),
+    ("aistudio_deepening_v33_plan", aistudio_deepening_v33_plan, "real-life", "AI Studio Deepening V33"),
+    ("aistudio_multi_ai_v33_plan", aistudio_multi_ai_v33_plan, "real-life", "AI Studio Multi AI V33"),
+    ("pi_deepening_v120_plan", pi_deepening_v120_plan, "real-life", "Pi Deepening V120"),
+    ("pi_multi_ai_v120_plan", pi_multi_ai_v120_plan, "real-life", "Pi Multi AI V120"),
+    ("mistral_deepening_v9_plan", mistral_deepening_v9_plan, "real-life", "Mistral Deepening V9"),
+    ("mistral_multi_ai_v9_plan", mistral_multi_ai_v9_plan, "real-life", "Mistral Multi AI V9"),
+    ("qwen_deepening_max_v79_plan", qwen_deepening_max_v79_plan, "real-life", "Qwen Deepening Max V79"),
+    ("qwen_multi_ai_max_v79_plan", qwen_multi_ai_max_v79_plan, "real-life", "Qwen Multi AI Max V79"),
+    ("mistral_deepening_v10_plan", mistral_deepening_v10_plan, "real-life", "Mistral Deepening V10"),
+    ("mistral_multi_ai_v10_plan", mistral_multi_ai_v10_plan, "real-life", "Mistral Multi AI V10"),
+    ("pi_deepening_v121_plan", pi_deepening_v121_plan, "real-life", "Pi Deepening V121"),
+    ("pi_multi_ai_v121_plan", pi_multi_ai_v121_plan, "real-life", "Pi Multi AI V121"),
+    ("aistudio_deepening_v34_plan", aistudio_deepening_v34_plan, "real-life", "AI Studio Deepening V34"),
+    ("aistudio_multi_ai_v34_plan", aistudio_multi_ai_v34_plan, "real-life", "AI Studio Multi AI V34"),
+    ("mistral_deepening_v11_plan", mistral_deepening_v11_plan, "real-life", "Mistral Deepening V11"),
+    ("mistral_multi_ai_v11_plan", mistral_multi_ai_v11_plan, "real-life", "Mistral Multi AI V11"),
+    ("pi_deepening_v122_plan", pi_deepening_v122_plan, "real-life", "Pi Deepening V122"),
+    ("pi_multi_ai_v122_plan", pi_multi_ai_v122_plan, "real-life", "Pi Multi AI V122"),
+    ("aistudio_deepening_v35_plan", aistudio_deepening_v35_plan, "real-life", "AI Studio Deepening V35"),
+    ("aistudio_multi_ai_v35_plan", aistudio_multi_ai_v35_plan, "real-life", "AI Studio Multi AI V35"),
+    ("mistral_deepening_v12_plan", mistral_deepening_v12_plan, "real-life", "Mistral Deepening V12"),
+    ("mistral_multi_ai_v12_plan", mistral_multi_ai_v12_plan, "real-life", "Mistral Multi AI V12"),
+    ("pi_deepening_v123_plan", pi_deepening_v123_plan, "real-life", "Pi Deepening V123"),
+    ("pi_multi_ai_v123_plan", pi_multi_ai_v123_plan, "real-life", "Pi Multi AI V123"),
+    ("aistudio_deepening_v36_plan", aistudio_deepening_v36_plan, "real-life", "AI Studio Deepening V36"),
+    ("aistudio_multi_ai_v36_plan", aistudio_multi_ai_v36_plan, "real-life", "AI Studio Multi AI V36"),
+    ("pi_deepening_v124_plan", pi_deepening_v124_plan, "real-life", "Pi Deepening V124"),
+    ("pi_multi_ai_v124_plan", pi_multi_ai_v124_plan, "real-life", "Pi Multi AI V124"),
+    ("perplexity_deepening_v101_plan", perplexity_deepening_v101_plan, "real-life", "Perplexity Deepening V101"),
+    ("perplexity_multi_ai_v101_plan", perplexity_multi_ai_v101_plan, "real-life", "Perplexity Multi AI V101"),
+    ("duck_deepening_v80_plan", duck_deepening_v80_plan, "real-life", "Duck Deepening V80"),
+    ("duck_multi_ai_v80_plan", duck_multi_ai_v80_plan, "real-life", "Duck Multi AI V80"),
+    ("pi_deepening_v125_plan", pi_deepening_v125_plan, "real-life", "Pi Deepening V125"),
+    ("pi_multi_ai_v125_plan", pi_multi_ai_v125_plan, "real-life", "Pi Multi AI V125"),
+    ("qwen_deepening_max_v80_plan", qwen_deepening_max_v80_plan, "real-life", "Qwen Deepening Max V80"),
+    ("qwen_multi_ai_max_v80_plan", qwen_multi_ai_max_v80_plan, "real-life", "Qwen Multi AI Max V80"),
+    ("perplexity_deepening_v102_plan", perplexity_deepening_v102_plan, "real-life", "Perplexity Deepening V102"),
+    ("perplexity_multi_ai_v102_plan", perplexity_multi_ai_v102_plan, "real-life", "Perplexity Multi AI V102"),
+    ("duck_deepening_v81_plan", duck_deepening_v81_plan, "real-life", "Duck Deepening V81"),
+    ("duck_multi_ai_v81_plan", duck_multi_ai_v81_plan, "real-life", "Duck Multi AI V81"),
+    ("aistudio_deepening_v37_plan", aistudio_deepening_v37_plan, "real-life", "AI Studio Deepening V37"),
+    ("aistudio_multi_ai_v37_plan", aistudio_multi_ai_v37_plan, "real-life", "AI Studio Multi AI V37"),
+    ("perplexity_deepening_v103_plan", perplexity_deepening_v103_plan, "real-life", "Perplexity Deepening V103"),
+    ("perplexity_multi_ai_v103_plan", perplexity_multi_ai_v103_plan, "real-life", "Perplexity Multi AI V103"),
+    ("duck_deepening_v82_plan", duck_deepening_v82_plan, "real-life", "Duck Deepening V82"),
+    ("duck_multi_ai_v82_plan", duck_multi_ai_v82_plan, "real-life", "Duck Multi AI V82"),
+    ("pi_deepening_v126_plan", pi_deepening_v126_plan, "real-life", "Pi Deepening V126"),
+    ("pi_multi_ai_v126_plan", pi_multi_ai_v126_plan, "real-life", "Pi Multi AI V126"),
+    ("perplexity_deepening_v104_plan", perplexity_deepening_v104_plan, "real-life", "Perplexity Deepening V104"),
+    ("perplexity_multi_ai_v104_plan", perplexity_multi_ai_v104_plan, "real-life", "Perplexity Multi AI V104"),
+    ("duck_deepening_v83_plan", duck_deepening_v83_plan, "real-life", "Duck Deepening V83"),
+    ("duck_multi_ai_v83_plan", duck_multi_ai_v83_plan, "real-life", "Duck Multi AI V83"),
+    ("aistudio_deepening_v38_plan", aistudio_deepening_v38_plan, "real-life", "AI Studio Deepening V38"),
+    ("aistudio_multi_ai_v38_plan", aistudio_multi_ai_v38_plan, "real-life", "AI Studio Multi AI V38"),
+    ("duck_deepening_v84_plan", duck_deepening_v84_plan, "real-life", "Duck Deepening V84"),
+    ("duck_multi_ai_v84_plan", duck_multi_ai_v84_plan, "real-life", "Duck Multi AI V84"),
+    ("perplexity_deepening_v105_plan", perplexity_deepening_v105_plan, "real-life", "Perplexity Deepening V105"),
+    ("perplexity_multi_ai_v105_plan", perplexity_multi_ai_v105_plan, "real-life", "Perplexity Multi AI V105"),
+    ("pi_deepening_v127_plan", pi_deepening_v127_plan, "real-life", "Pi Deepening V127"),
+    ("pi_multi_ai_v127_plan", pi_multi_ai_v127_plan, "real-life", "Pi Multi AI V127"),
+    ("duck_deepening_v85_plan", duck_deepening_v85_plan, "real-life", "Duck Deepening V85"),
+    ("duck_multi_ai_v85_plan", duck_multi_ai_v85_plan, "real-life", "Duck Multi AI V85"),
+    ("perplexity_deepening_v106_plan", perplexity_deepening_v106_plan, "real-life", "Perplexity Deepening V106"),
+    ("perplexity_multi_ai_v106_plan", perplexity_multi_ai_v106_plan, "real-life", "Perplexity Multi AI V106"),
+    ("aistudio_deepening_v39_plan", aistudio_deepening_v39_plan, "real-life", "AI Studio Deepening V39"),
+    ("aistudio_multi_ai_v39_plan", aistudio_multi_ai_v39_plan, "real-life", "AI Studio Multi AI V39"),
+    ("duck_deepening_v86_plan", duck_deepening_v86_plan, "real-life", "Duck Deepening V86"),
+    ("duck_multi_ai_v86_plan", duck_multi_ai_v86_plan, "real-life", "Duck Multi AI V86"),
+    ("qwen_deepening_max_v81_plan", qwen_deepening_max_v81_plan, "real-life", "Qwen Deepening Max V81"),
+    ("qwen_multi_ai_max_v81_plan", qwen_multi_ai_max_v81_plan, "real-life", "Qwen Multi AI Max V81"),
+    ("perplexity_deepening_v107_plan", perplexity_deepening_v107_plan, "real-life", "Perplexity Deepening V107"),
+    ("perplexity_multi_ai_v107_plan", perplexity_multi_ai_v107_plan, "real-life", "Perplexity Multi AI V107"),
+    ("duck_deepening_v87_plan", duck_deepening_v87_plan, "real-life", "Duck Deepening V87"),
+    ("duck_multi_ai_v87_plan", duck_multi_ai_v87_plan, "real-life", "Duck Multi AI V87"),
+    ("perplexity_deepening_v108_plan", perplexity_deepening_v108_plan, "real-life", "Perplexity Deepening V108"),
+    ("perplexity_multi_ai_v108_plan", perplexity_multi_ai_v108_plan, "real-life", "Perplexity Multi AI V108"),
+    ("pi_deepening_v128_plan", pi_deepening_v128_plan, "real-life", "Pi Deepening V128"),
+    ("pi_multi_ai_v128_plan", pi_multi_ai_v128_plan, "real-life", "Pi Multi AI V128"),
+    ("duck_deepening_v88_plan", duck_deepening_v88_plan, "real-life", "Duck Deepening V88"),
+    ("duck_multi_ai_v88_plan", duck_multi_ai_v88_plan, "real-life", "Duck Multi AI V88"),
+    ("perplexity_deepening_v109_plan", perplexity_deepening_v109_plan, "real-life", "Perplexity Deepening V109"),
+    ("perplexity_multi_ai_v109_plan", perplexity_multi_ai_v109_plan, "real-life", "Perplexity Multi AI V109"),
+    ("aistudio_deepening_v40_plan", aistudio_deepening_v40_plan, "real-life", "AI Studio Deepening V40"),
+    ("aistudio_multi_ai_v40_plan", aistudio_multi_ai_v40_plan, "real-life", "AI Studio Multi AI V40"),
+    ("duck_deepening_v89_plan", duck_deepening_v89_plan, "real-life", "Duck Deepening V89"),
+    ("duck_multi_ai_v89_plan", duck_multi_ai_v89_plan, "real-life", "Duck Multi AI V89"),
+    ("pi_deepening_v129_plan", pi_deepening_v129_plan, "real-life", "Pi Deepening V129"),
+    ("pi_multi_ai_v129_plan", pi_multi_ai_v129_plan, "real-life", "Pi Multi AI V129"),
+    ("perplexity_deepening_v110_plan", perplexity_deepening_v110_plan, "real-life", "Perplexity Deepening V110"),
+    ("perplexity_multi_ai_v110_plan", perplexity_multi_ai_v110_plan, "real-life", "Perplexity Multi AI V110"),
+    ("duck_deepening_v90_plan", duck_deepening_v90_plan, "real-life", "Duck Deepening V90"),
+    ("duck_multi_ai_v90_plan", duck_multi_ai_v90_plan, "real-life", "Duck Multi AI V90"),
+    ("pi_deepening_v130_plan", pi_deepening_v130_plan, "real-life", "Pi Deepening V130"),
+    ("pi_multi_ai_v130_plan", pi_multi_ai_v130_plan, "real-life", "Pi Multi AI V130"),
+    ("perplexity_deepening_v111_plan", perplexity_deepening_v111_plan, "real-life", "Perplexity Deepening V111"),
+    ("perplexity_multi_ai_v111_plan", perplexity_multi_ai_v111_plan, "real-life", "Perplexity Multi AI V111"),
+    ("aistudio_deepening_v41_plan", aistudio_deepening_v41_plan, "real-life", "AI Studio Deepening V41"),
+    ("aistudio_multi_ai_v41_plan", aistudio_multi_ai_v41_plan, "real-life", "AI Studio Multi AI V41"),
+    ("duck_deepening_v91_plan", duck_deepening_v91_plan, "real-life", "Duck Deepening V91"),
+    ("duck_multi_ai_v91_plan", duck_multi_ai_v91_plan, "real-life", "Duck Multi AI V91"),
+    ("qwen_deepening_max_v82_plan", qwen_deepening_max_v82_plan, "real-life", "Qwen Deepening Max V82"),
+    ("qwen_multi_ai_max_v82_plan", qwen_multi_ai_max_v82_plan, "real-life", "Qwen Multi AI Max V82"),
+    ("duck_deepening_v92_plan", duck_deepening_v92_plan, "real-life", "Duck Deepening V92"),
+    ("duck_multi_ai_v92_plan", duck_multi_ai_v92_plan, "real-life", "Duck Multi AI V92"),
+    ("perplexity_deepening_v112_plan", perplexity_deepening_v112_plan, "real-life", "Perplexity Deepening V112"),
+    ("perplexity_multi_ai_v112_plan", perplexity_multi_ai_v112_plan, "real-life", "Perplexity Multi AI V112"),
+    ("pi_deepening_v131_plan", pi_deepening_v131_plan, "real-life", "Pi Deepening V131"),
+    ("pi_multi_ai_v131_plan", pi_multi_ai_v131_plan, "real-life", "Pi Multi AI V131"),
+    ("duck_deepening_v93_plan", duck_deepening_v93_plan, "real-life", "Duck Deepening V93"),
+    ("duck_multi_ai_v93_plan", duck_multi_ai_v93_plan, "real-life", "Duck Multi AI V93"),
+    ("perplexity_deepening_v113_plan", perplexity_deepening_v113_plan, "real-life", "Perplexity Deepening V113"),
+    ("perplexity_multi_ai_v113_plan", perplexity_multi_ai_v113_plan, "real-life", "Perplexity Multi AI V113"),
+    ("aistudio_deepening_v42_plan", aistudio_deepening_v42_plan, "real-life", "AI Studio Deepening V42"),
+    ("aistudio_multi_ai_v42_plan", aistudio_multi_ai_v42_plan, "real-life", "AI Studio Multi AI V42"),
+    ("pi_deepening_v132_plan", pi_deepening_v132_plan, "real-life", "Pi Deepening V132"),
+    ("pi_multi_ai_v132_plan", pi_multi_ai_v132_plan, "real-life", "Pi Multi AI V132"),
+    ("duck_deepening_v94_plan", duck_deepening_v94_plan, "real-life", "Duck Deepening V94"),
+    ("duck_multi_ai_v94_plan", duck_multi_ai_v94_plan, "real-life", "Duck Multi AI V94"),
+    ("perplexity_deepening_v114_plan", perplexity_deepening_v114_plan, "real-life", "Perplexity Deepening V114"),
+    ("perplexity_multi_ai_v114_plan", perplexity_multi_ai_v114_plan, "real-life", "Perplexity Multi AI V114"),
+    ("pi_deepening_v133_plan", pi_deepening_v133_plan, "real-life", "Pi Deepening V133"),
+    ("pi_multi_ai_v133_plan", pi_multi_ai_v133_plan, "real-life", "Pi Multi AI V133"),
+    ("duck_deepening_v95_plan", duck_deepening_v95_plan, "real-life", "Duck Deepening V95"),
+    ("duck_multi_ai_v95_plan", duck_multi_ai_v95_plan, "real-life", "Duck Multi AI V95"),
+    ("perplexity_deepening_v115_plan", perplexity_deepening_v115_plan, "real-life", "Perplexity Deepening V115"),
+    ("perplexity_multi_ai_v115_plan", perplexity_multi_ai_v115_plan, "real-life", "Perplexity Multi AI V115"),
+    ("aistudio_deepening_v43_plan", aistudio_deepening_v43_plan, "real-life", "AI Studio Deepening V43"),
+    ("aistudio_multi_ai_v43_plan", aistudio_multi_ai_v43_plan, "real-life", "AI Studio Multi AI V43"),
+    ("pi_deepening_v134_plan", pi_deepening_v134_plan, "real-life", "Pi Deepening V134"),
+    ("pi_multi_ai_v134_plan", pi_multi_ai_v134_plan, "real-life", "Pi Multi AI V134"),
+    ("duck_deepening_v96_plan", duck_deepening_v96_plan, "real-life", "Duck Deepening V96"),
+    ("duck_multi_ai_v96_plan", duck_multi_ai_v96_plan, "real-life", "Duck Multi AI V96"),
+    ("perplexity_deepening_v116_plan", perplexity_deepening_v116_plan, "real-life", "Perplexity Deepening V116"),
+    ("perplexity_multi_ai_v116_plan", perplexity_multi_ai_v116_plan, "real-life", "Perplexity Multi AI V116"),
+    ("pi_deepening_v135_plan", pi_deepening_v135_plan, "real-life", "Pi Deepening V135"),
+    ("pi_multi_ai_v135_plan", pi_multi_ai_v135_plan, "real-life", "Pi Multi AI V135"),
+    ("duck_deepening_v97_plan", duck_deepening_v97_plan, "real-life", "Duck Deepening V97"),
+    ("duck_multi_ai_v97_plan", duck_multi_ai_v97_plan, "real-life", "Duck Multi AI V97"),
+    ("qwen_deepening_max_v83_plan", qwen_deepening_max_v83_plan, "real-life", "Qwen Deepening Max V83"),
+    ("qwen_multi_ai_max_v83_plan", qwen_multi_ai_max_v83_plan, "real-life", "Qwen Multi AI Max V83"),
+    ("perplexity_deepening_v117_plan", perplexity_deepening_v117_plan, "real-life", "Perplexity Deepening V117"),
+    ("perplexity_multi_ai_v117_plan", perplexity_multi_ai_v117_plan, "real-life", "Perplexity Multi AI V117"),
+    ("duck_deepening_v98_plan", duck_deepening_v98_plan, "real-life", "Duck Deepening V98"),
+    ("duck_multi_ai_v98_plan", duck_multi_ai_v98_plan, "real-life", "Duck Multi AI V98"),
+    ("aistudio_deepening_v44_plan", aistudio_deepening_v44_plan, "real-life", "AI Studio Deepening V44"),
+    ("aistudio_multi_ai_v44_plan", aistudio_multi_ai_v44_plan, "real-life", "AI Studio Multi AI V44"),
+    ("pi_deepening_v136_plan", pi_deepening_v136_plan, "real-life", "Pi Deepening V136"),
+    ("pi_multi_ai_v136_plan", pi_multi_ai_v136_plan, "real-life", "Pi Multi AI V136"),
+    ("duck_deepening_v99_plan", duck_deepening_v99_plan, "real-life", "Duck Deepening V99"),
+    ("duck_multi_ai_v99_plan", duck_multi_ai_v99_plan, "real-life", "Duck Multi AI V99"),
+    ("perplexity_deepening_v118_plan", perplexity_deepening_v118_plan, "real-life", "Perplexity Deepening V118"),
+    ("perplexity_multi_ai_v118_plan", perplexity_multi_ai_v118_plan, "real-life", "Perplexity Multi AI V118"),
+    ("pi_deepening_v137_plan", pi_deepening_v137_plan, "real-life", "Pi Deepening V137"),
+    ("pi_multi_ai_v137_plan", pi_multi_ai_v137_plan, "real-life", "Pi Multi AI V137"),
+    ("duck_deepening_v100_plan", duck_deepening_v100_plan, "real-life", "Duck Deepening V100"),
+    ("duck_multi_ai_v100_plan", duck_multi_ai_v100_plan, "real-life", "Duck Multi AI V100"),
+    ("perplexity_deepening_v119_plan", perplexity_deepening_v119_plan, "real-life", "Perplexity Deepening V119"),
+    ("perplexity_multi_ai_v119_plan", perplexity_multi_ai_v119_plan, "real-life", "Perplexity Multi AI V119"),
+    ("aistudio_deepening_v45_plan", aistudio_deepening_v45_plan, "real-life", "AI Studio Deepening V45"),
+    ("aistudio_multi_ai_v45_plan", aistudio_multi_ai_v45_plan, "real-life", "AI Studio Multi AI V45"),
+    ("pi_deepening_v138_plan", pi_deepening_v138_plan, "real-life", "Pi Deepening V138"),
+    ("pi_multi_ai_v138_plan", pi_multi_ai_v138_plan, "real-life", "Pi Multi AI V138"),
+    ("duck_deepening_v101_plan", duck_deepening_v101_plan, "real-life", "Duck Deepening V101"),
+    ("duck_multi_ai_v101_plan", duck_multi_ai_v101_plan, "real-life", "Duck Multi AI V101"),
+    ("perplexity_deepening_v120_plan", perplexity_deepening_v120_plan, "real-life", "Perplexity Deepening V120"),
+    ("perplexity_multi_ai_v120_plan", perplexity_multi_ai_v120_plan, "real-life", "Perplexity Multi AI V120"),
+    ("pi_deepening_v139_plan", pi_deepening_v139_plan, "real-life", "Pi Deepening V139"),
+    ("pi_multi_ai_v139_plan", pi_multi_ai_v139_plan, "real-life", "Pi Multi AI V139"),
+    ("duck_deepening_v102_plan", duck_deepening_v102_plan, "real-life", "Duck Deepening V102"),
+    ("duck_multi_ai_v102_plan", duck_multi_ai_v102_plan, "real-life", "Duck Multi AI V102"),
+    ("qwen_deepening_max_v84_plan", qwen_deepening_max_v84_plan, "real-life", "Qwen Deepening Max V84"),
+    ("qwen_multi_ai_max_v84_plan", qwen_multi_ai_max_v84_plan, "real-life", "Qwen Multi AI Max V84"),
+    ("perplexity_deepening_v121_plan", perplexity_deepening_v121_plan, "real-life", "Perplexity Deepening V121"),
+    ("perplexity_multi_ai_v121_plan", perplexity_multi_ai_v121_plan, "real-life", "Perplexity Multi AI V121"),
+    ("aistudio_deepening_v46_plan", aistudio_deepening_v46_plan, "real-life", "AI Studio Deepening V46"),
+    ("aistudio_multi_ai_v46_plan", aistudio_multi_ai_v46_plan, "real-life", "AI Studio Multi AI V46"),
+    ("duck_deepening_v103_plan", duck_deepening_v103_plan, "real-life", "Duck Deepening V103"),
+    ("duck_multi_ai_v103_plan", duck_multi_ai_v103_plan, "real-life", "Duck Multi AI V103"),
+    ("perplexity_deepening_v122_plan", perplexity_deepening_v122_plan, "real-life", "Perplexity Deepening V122"),
+    ("perplexity_multi_ai_v122_plan", perplexity_multi_ai_v122_plan, "real-life", "Perplexity Multi AI V122"),
+    ("pi_deepening_v140_plan", pi_deepening_v140_plan, "real-life", "Pi Deepening V140"),
+    ("pi_multi_ai_v140_plan", pi_multi_ai_v140_plan, "real-life", "Pi Multi AI V140"),
+    ("duck_deepening_v104_plan", duck_deepening_v104_plan, "real-life", "Duck Deepening V104"),
+    ("duck_multi_ai_v104_plan", duck_multi_ai_v104_plan, "real-life", "Duck Multi AI V104"),
+    ("perplexity_deepening_v123_plan", perplexity_deepening_v123_plan, "real-life", "Perplexity Deepening V123"),
+    ("perplexity_multi_ai_v123_plan", perplexity_multi_ai_v123_plan, "real-life", "Perplexity Multi AI V123"),
+    ("aistudio_deepening_v47_plan", aistudio_deepening_v47_plan, "real-life", "AI Studio Deepening V47"),
+    ("aistudio_multi_ai_v47_plan", aistudio_multi_ai_v47_plan, "real-life", "AI Studio Multi AI V47"),
+    ("pi_deepening_v141_plan", pi_deepening_v141_plan, "real-life", "Pi Deepening V141"),
+    ("pi_multi_ai_v141_plan", pi_multi_ai_v141_plan, "real-life", "Pi Multi AI V141"),
+    ("duck_deepening_v105_plan", duck_deepening_v105_plan, "real-life", "Duck Deepening V105"),
+    ("duck_multi_ai_v105_plan", duck_multi_ai_v105_plan, "real-life", "Duck Multi AI V105"),
+    ("perplexity_deepening_v124_plan", perplexity_deepening_v124_plan, "real-life", "Perplexity Deepening V124"),
+    ("perplexity_multi_ai_v124_plan", perplexity_multi_ai_v124_plan, "real-life", "Perplexity Multi AI V124"),
+    ("pi_deepening_v142_plan", pi_deepening_v142_plan, "real-life", "Pi Deepening V142"),
+    ("pi_multi_ai_v142_plan", pi_multi_ai_v142_plan, "real-life", "Pi Multi AI V142"),
+    ("duck_deepening_v106_plan", duck_deepening_v106_plan, "real-life", "Duck Deepening V106"),
+    ("duck_multi_ai_v106_plan", duck_multi_ai_v106_plan, "real-life", "Duck Multi AI V106"),
+    ("perplexity_deepening_v125_plan", perplexity_deepening_v125_plan, "real-life", "Perplexity Deepening V125"),
+    ("perplexity_multi_ai_v125_plan", perplexity_multi_ai_v125_plan, "real-life", "Perplexity Multi AI V125"),
+    ("aistudio_deepening_v48_plan", aistudio_deepening_v48_plan, "real-life", "AI Studio Deepening V48"),
+    ("aistudio_multi_ai_v48_plan", aistudio_multi_ai_v48_plan, "real-life", "AI Studio Multi AI V48"),
+    ("duck_deepening_v107_plan", duck_deepening_v107_plan, "real-life", "Duck Deepening V107"),
+    ("duck_multi_ai_v107_plan", duck_multi_ai_v107_plan, "real-life", "Duck Multi AI V107"),
+    ("perplexity_deepening_v126_plan", perplexity_deepening_v126_plan, "real-life", "Perplexity Deepening V126"),
+    ("perplexity_multi_ai_v126_plan", perplexity_multi_ai_v126_plan, "real-life", "Perplexity Multi AI V126"),
+    ("pi_deepening_v143_plan", pi_deepening_v143_plan, "real-life", "Pi Deepening V143"),
+    ("pi_multi_ai_v143_plan", pi_multi_ai_v143_plan, "real-life", "Pi Multi AI V143"),
+    ("duck_deepening_v108_plan", duck_deepening_v108_plan, "real-life", "Duck Deepening V108"),
+    ("duck_multi_ai_v108_plan", duck_multi_ai_v108_plan, "real-life", "Duck Multi AI V108"),
+    ("qwen_deepening_max_v85_plan", qwen_deepening_max_v85_plan, "real-life", "Qwen Deepening Max V85"),
+    ("qwen_multi_ai_max_v85_plan", qwen_multi_ai_max_v85_plan, "real-life", "Qwen Multi AI Max V85"),
+    ("perplexity_deepening_v127_plan", perplexity_deepening_v127_plan, "real-life", "Perplexity Deepening V127"),
+    ("perplexity_multi_ai_v127_plan", perplexity_multi_ai_v127_plan, "real-life", "Perplexity Multi AI V127"),
+    ("duck_deepening_v109_plan", duck_deepening_v109_plan, "real-life", "Duck Deepening V109"),
+    ("duck_multi_ai_v109_plan", duck_multi_ai_v109_plan, "real-life", "Duck Multi AI V109"),
+    ("aistudio_deepening_v49_plan", aistudio_deepening_v49_plan, "real-life", "AI Studio Deepening V49"),
+    ("aistudio_multi_ai_v49_plan", aistudio_multi_ai_v49_plan, "real-life", "AI Studio Multi AI V49"),
+    ("duck_deepening_v110_plan", duck_deepening_v110_plan, "real-life", "Duck Deepening V110"),
+    ("duck_multi_ai_v110_plan", duck_multi_ai_v110_plan, "real-life", "Duck Multi AI V110"),
+    ("perplexity_deepening_v128_plan", perplexity_deepening_v128_plan, "real-life", "Perplexity Deepening V128"),
+    ("perplexity_multi_ai_v128_plan", perplexity_multi_ai_v128_plan, "real-life", "Perplexity Multi AI V128"),
+    ("duck_deepening_v111_plan", duck_deepening_v111_plan, "real-life", "Duck Deepening V111"),
+    ("duck_multi_ai_v111_plan", duck_multi_ai_v111_plan, "real-life", "Duck Multi AI V111"),
+    ("pi_deepening_v144_plan", pi_deepening_v144_plan, "real-life", "Pi Deepening V144"),
+    ("pi_multi_ai_v144_plan", pi_multi_ai_v144_plan, "real-life", "Pi Multi AI V144"),
+    ("perplexity_deepening_v129_plan", perplexity_deepening_v129_plan, "real-life", "Perplexity Deepening V129"),
+    ("perplexity_multi_ai_v129_plan", perplexity_multi_ai_v129_plan, "real-life", "Perplexity Multi AI V129"),
+    ("duck_deepening_v112_plan", duck_deepening_v112_plan, "real-life", "Duck Deepening V112"),
+    ("duck_multi_ai_v112_plan", duck_multi_ai_v112_plan, "real-life", "Duck Multi AI V112"),
+    ("aistudio_deepening_v50_plan", aistudio_deepening_v50_plan, "real-life", "AI Studio Deepening V50"),
+    ("aistudio_multi_ai_v50_plan", aistudio_multi_ai_v50_plan, "real-life", "AI Studio Multi AI V50"),
+    ("pi_deepening_v145_plan", pi_deepening_v145_plan, "real-life", "Pi Deepening V145"),
+    ("pi_multi_ai_v145_plan", pi_multi_ai_v145_plan, "real-life", "Pi Multi AI V145"),
+    ("perplexity_deepening_v130_plan", perplexity_deepening_v130_plan, "real-life", "Perplexity Deepening V130"),
+    ("perplexity_multi_ai_v130_plan", perplexity_multi_ai_v130_plan, "real-life", "Perplexity Multi AI V130"),
+    ("duck_deepening_v113_plan", duck_deepening_v113_plan, "real-life", "Duck Deepening V113"),
+    ("duck_multi_ai_v113_plan", duck_multi_ai_v113_plan, "real-life", "Duck Multi AI V113"),
+    ("perplexity_deepening_v131_plan", perplexity_deepening_v131_plan, "real-life", "Perplexity Deepening V131"),
+    ("perplexity_multi_ai_v131_plan", perplexity_multi_ai_v131_plan, "real-life", "Perplexity Multi AI V131"),
+    ("duck_deepening_v114_plan", duck_deepening_v114_plan, "real-life", "Duck Deepening V114"),
+    ("duck_multi_ai_v114_plan", duck_multi_ai_v114_plan, "real-life", "Duck Multi AI V114"),
+    ("pi_deepening_v146_plan", pi_deepening_v146_plan, "real-life", "Pi Deepening V146"),
+    ("pi_multi_ai_v146_plan", pi_multi_ai_v146_plan, "real-life", "Pi Multi AI V146"),
+    ("aistudio_deepening_v51_plan", aistudio_deepening_v51_plan, "real-life", "AI Studio Deepening V51"),
+    ("aistudio_multi_ai_v51_plan", aistudio_multi_ai_v51_plan, "real-life", "AI Studio Multi AI V51"),
+    ("duck_deepening_v115_plan", duck_deepening_v115_plan, "real-life", "Duck Deepening V115"),
+    ("duck_multi_ai_v115_plan", duck_multi_ai_v115_plan, "real-life", "Duck Multi AI V115"),
+    ("perplexity_deepening_v132_plan", perplexity_deepening_v132_plan, "real-life", "Perplexity Deepening V132"),
+    ("perplexity_multi_ai_v132_plan", perplexity_multi_ai_v132_plan, "real-life", "Perplexity Multi AI V132"),
+    ("qwen_deepening_max_v86_plan", qwen_deepening_max_v86_plan, "real-life", "Qwen Deepening Max V86"),
+    ("qwen_multi_ai_max_v86_plan", qwen_multi_ai_max_v86_plan, "real-life", "Qwen Multi AI Max V86"),
+    ("duck_deepening_v116_plan", duck_deepening_v116_plan, "real-life", "Duck Deepening V116"),
+    ("duck_multi_ai_v116_plan", duck_multi_ai_v116_plan, "real-life", "Duck Multi AI V116"),
+    ("perplexity_deepening_v133_plan", perplexity_deepening_v133_plan, "real-life", "Perplexity Deepening V133"),
+    ("perplexity_multi_ai_v133_plan", perplexity_multi_ai_v133_plan, "real-life", "Perplexity Multi AI V133"),
+    ("pi_deepening_v147_plan", pi_deepening_v147_plan, "real-life", "Pi Deepening V147"),
+    ("pi_multi_ai_v147_plan", pi_multi_ai_v147_plan, "real-life", "Pi Multi AI V147"),
+    ("duck_deepening_v117_plan", duck_deepening_v117_plan, "real-life", "Duck Deepening V117"),
+    ("duck_multi_ai_v117_plan", duck_multi_ai_v117_plan, "real-life", "Duck Multi AI V117"),
+    ("aistudio_deepening_v52_plan", aistudio_deepening_v52_plan, "real-life", "AI Studio Deepening V52"),
+    ("aistudio_multi_ai_v52_plan", aistudio_multi_ai_v52_plan, "real-life", "AI Studio Multi AI V52"),
+    ("perplexity_deepening_v134_plan", perplexity_deepening_v134_plan, "real-life", "Perplexity Deepening V134"),
+    ("perplexity_multi_ai_v134_plan", perplexity_multi_ai_v134_plan, "real-life", "Perplexity Multi AI V134"),
+    ("duck_deepening_v118_plan", duck_deepening_v118_plan, "real-life", "Duck Deepening V118"),
+    ("duck_multi_ai_v118_plan", duck_multi_ai_v118_plan, "real-life", "Duck Multi AI V118"),
+    ("pi_deepening_v148_plan", pi_deepening_v148_plan, "real-life", "Pi Deepening V148"),
+    ("pi_multi_ai_v148_plan", pi_multi_ai_v148_plan, "real-life", "Pi Multi AI V148"),
+    ("duck_deepening_v119_plan", duck_deepening_v119_plan, "real-life", "Duck Deepening V119"),
+    ("duck_multi_ai_v119_plan", duck_multi_ai_v119_plan, "real-life", "Duck Multi AI V119"),
+    ("perplexity_deepening_v135_plan", perplexity_deepening_v135_plan, "real-life", "Perplexity Deepening V135"),
+    ("perplexity_multi_ai_v135_plan", perplexity_multi_ai_v135_plan, "real-life", "Perplexity Multi AI V135"),
+    ("pi_deepening_v149_plan", pi_deepening_v149_plan, "real-life", "Pi Deepening V149"),
+    ("pi_multi_ai_v149_plan", pi_multi_ai_v149_plan, "real-life", "Pi Multi AI V149"),
+    ("qwen_deepening_max_v87_plan", qwen_deepening_max_v87_plan, "real-life", "Qwen Deepening Max V87"),
+    ("qwen_multi_ai_max_v87_plan", qwen_multi_ai_max_v87_plan, "real-life", "Qwen Multi AI Max V87"),
+    ("duck_deepening_v120_plan", duck_deepening_v120_plan, "real-life", "Duck Deepening V120"),
+    ("duck_multi_ai_v120_plan", duck_multi_ai_v120_plan, "real-life", "Duck Multi AI V120"),
+    ("duck_deepening_v121_plan", duck_deepening_v121_plan, "real-life", "Duck Deepening V121"),
+    ("duck_multi_ai_v121_plan", duck_multi_ai_v121_plan, "real-life", "Duck Multi AI V121"),
+    ("aistudio_deepening_v53_plan", aistudio_deepening_v53_plan, "real-life", "AI Studio Deepening V53"),
+    ("aistudio_multi_ai_v53_plan", aistudio_multi_ai_v53_plan, "real-life", "AI Studio Multi AI V53"),
+    ("perplexity_deepening_v136_plan", perplexity_deepening_v136_plan, "real-life", "Perplexity Deepening V136"),
+    ("perplexity_multi_ai_v136_plan", perplexity_multi_ai_v136_plan, "real-life", "Perplexity Multi AI V136"),
+    ("duck_deepening_v122_plan", duck_deepening_v122_plan, "real-life", "Duck Deepening V122"),
+    ("duck_multi_ai_v122_plan", duck_multi_ai_v122_plan, "real-life", "Duck Multi AI V122"),
+    ("perplexity_deepening_v137_plan", perplexity_deepening_v137_plan, "real-life", "Perplexity Deepening V137"),
+    ("perplexity_multi_ai_v137_plan", perplexity_multi_ai_v137_plan, "real-life", "Perplexity Multi AI V137"),
+    ("pi_deepening_v150_plan", pi_deepening_v150_plan, "real-life", "Pi Deepening V150"),
+    ("pi_multi_ai_v150_plan", pi_multi_ai_v150_plan, "real-life", "Pi Multi AI V150"),
+    ("duck_deepening_v123_plan", duck_deepening_v123_plan, "real-life", "Duck Deepening V123"),
+    ("duck_multi_ai_v123_plan", duck_multi_ai_v123_plan, "real-life", "Duck Multi AI V123"),
+    ("perplexity_deepening_v138_plan", perplexity_deepening_v138_plan, "real-life", "Perplexity Deepening V138"),
+    ("perplexity_multi_ai_v138_plan", perplexity_multi_ai_v138_plan, "real-life", "Perplexity Multi AI V138"),
+    ("aistudio_deepening_v54_plan", aistudio_deepening_v54_plan, "real-life", "AI Studio Deepening V54"),
+    ("aistudio_multi_ai_v54_plan", aistudio_multi_ai_v54_plan, "real-life", "AI Studio Multi AI V54"),
+    ("pi_deepening_v151_plan", pi_deepening_v151_plan, "real-life", "Pi Deepening V151"),
+    ("pi_multi_ai_v151_plan", pi_multi_ai_v151_plan, "real-life", "Pi Multi AI V151"),
+    ("duck_deepening_v124_plan", duck_deepening_v124_plan, "real-life", "Duck Deepening V124"),
+    ("duck_multi_ai_v124_plan", duck_multi_ai_v124_plan, "real-life", "Duck Multi AI V124"),
+    ("perplexity_deepening_v139_plan", perplexity_deepening_v139_plan, "real-life", "Perplexity Deepening V139"),
+    ("perplexity_multi_ai_v139_plan", perplexity_multi_ai_v139_plan, "real-life", "Perplexity Multi AI V139"),
+    ("pi_deepening_v152_plan", pi_deepening_v152_plan, "real-life", "Pi Deepening V152"),
+    ("pi_multi_ai_v152_plan", pi_multi_ai_v152_plan, "real-life", "Pi Multi AI V152"),
+    ("qwen_deepening_max_v88_plan", qwen_deepening_max_v88_plan, "real-life", "Qwen Deepening Max V88"),
+    ("qwen_multi_ai_max_v88_plan", qwen_multi_ai_max_v88_plan, "real-life", "Qwen Multi AI Max V88"),
+    ("duck_deepening_v125_plan", duck_deepening_v125_plan, "real-life", "Duck Deepening V125"),
+    ("duck_multi_ai_v125_plan", duck_multi_ai_v125_plan, "real-life", "Duck Multi AI V125"),
+    ("aistudio_deepening_v55_plan", aistudio_deepening_v55_plan, "real-life", "AI Studio Deepening V55"),
+    ("aistudio_multi_ai_v55_plan", aistudio_multi_ai_v55_plan, "real-life", "AI Studio Multi AI V55"),
+    ("perplexity_deepening_v140_plan", perplexity_deepening_v140_plan, "real-life", "Perplexity Deepening V140"),
+    ("perplexity_multi_ai_v140_plan", perplexity_multi_ai_v140_plan, "real-life", "Perplexity Multi AI V140"),
+    ("pi_deepening_v153_plan", pi_deepening_v153_plan, "real-life", "Pi Deepening V153"),
+    ("pi_multi_ai_v153_plan", pi_multi_ai_v153_plan, "real-life", "Pi Multi AI V153"),
+    ("duck_deepening_v126_plan", duck_deepening_v126_plan, "real-life", "Duck Deepening V126"),
+    ("duck_multi_ai_v126_plan", duck_multi_ai_v126_plan, "real-life", "Duck Multi AI V126"),
+    ("perplexity_deepening_v141_plan", perplexity_deepening_v141_plan, "real-life", "Perplexity Deepening V141"),
+    ("perplexity_multi_ai_v141_plan", perplexity_multi_ai_v141_plan, "real-life", "Perplexity Multi AI V141"),
+    ("pi_deepening_v154_plan", pi_deepening_v154_plan, "real-life", "Pi Deepening V154"),
+    ("pi_multi_ai_v154_plan", pi_multi_ai_v154_plan, "real-life", "Pi Multi AI V154"),
+    ("duck_deepening_v127_plan", duck_deepening_v127_plan, "real-life", "Duck Deepening V127"),
+    ("duck_multi_ai_v127_plan", duck_multi_ai_v127_plan, "real-life", "Duck Multi AI V127"),
+    ("perplexity_deepening_v142_plan", perplexity_deepening_v142_plan, "real-life", "Perplexity Deepening V142"),
+    ("perplexity_multi_ai_v142_plan", perplexity_multi_ai_v142_plan, "real-life", "Perplexity Multi AI V142"),
+    ("claude_deepening_v3_plan", claude_deepening_v3_plan, "real-life", "Claude Deepening V3"),
+    ("claude_multi_ai_v3_plan", claude_multi_ai_v3_plan, "real-life", "Claude Multi AI V3"),
+    ("duck_deepening_v128_plan", duck_deepening_v128_plan, "real-life", "Duck Deepening V128"),
+    ("duck_multi_ai_v128_plan", duck_multi_ai_v128_plan, "real-life", "Duck Multi AI V128"),
+    ("perplexity_deepening_v143_plan", perplexity_deepening_v143_plan, "real-life", "Perplexity Deepening V143"),
+    ("perplexity_multi_ai_v143_plan", perplexity_multi_ai_v143_plan, "real-life", "Perplexity Multi AI V143"),
+    ("duck_deepening_v129_plan", duck_deepening_v129_plan, "real-life", "Duck Deepening V129"),
+    ("duck_multi_ai_v129_plan", duck_multi_ai_v129_plan, "real-life", "Duck Multi AI V129"),
+    ("pi_deepening_v155_plan", pi_deepening_v155_plan, "real-life", "Pi Deepening V155"),
+    ("pi_multi_ai_v155_plan", pi_multi_ai_v155_plan, "real-life", "Pi Multi AI V155"),
+    ("qwen_deepening_max_v89_plan", qwen_deepening_max_v89_plan, "real-life", "Qwen Deepening Max V89"),
+    ("qwen_multi_ai_max_v89_plan", qwen_multi_ai_max_v89_plan, "real-life", "Qwen Multi AI Max V89"),
+    ("duck_deepening_v130_plan", duck_deepening_v130_plan, "real-life", "Duck Deepening V130"),
+    ("duck_multi_ai_v130_plan", duck_multi_ai_v130_plan, "real-life", "Duck Multi AI V130"),
+    ("perplexity_deepening_v144_plan", perplexity_deepening_v144_plan, "real-life", "Perplexity Deepening V144"),
+    ("perplexity_multi_ai_v144_plan", perplexity_multi_ai_v144_plan, "real-life", "Perplexity Multi AI V144"),
+    ("duck_deepening_v131_plan", duck_deepening_v131_plan, "real-life", "Duck Deepening V131"),
+    ("duck_multi_ai_v131_plan", duck_multi_ai_v131_plan, "real-life", "Duck Multi AI V131"),
+    ("perplexity_deepening_v145_plan", perplexity_deepening_v145_plan, "real-life", "Perplexity Deepening V145"),
+    ("perplexity_multi_ai_v145_plan", perplexity_multi_ai_v145_plan, "real-life", "Perplexity Multi AI V145"),
+    ("duck_deepening_v132_plan", duck_deepening_v132_plan, "real-life", "Duck Deepening V132"),
+    ("duck_multi_ai_v132_plan", duck_multi_ai_v132_plan, "real-life", "Duck Multi AI V132"),
+    ("duck_deepening_v133_plan", duck_deepening_v133_plan, "real-life", "Duck Deepening V133"),
+    ("duck_multi_ai_v133_plan", duck_multi_ai_v133_plan, "real-life", "Duck Multi AI V133"),
+    ("perplexity_deepening_v146_plan", perplexity_deepening_v146_plan, "real-life", "Perplexity Deepening V146"),
+    ("perplexity_multi_ai_v146_plan", perplexity_multi_ai_v146_plan, "real-life", "Perplexity Multi AI V146"),
+    ("pi_deepening_v156_plan", pi_deepening_v156_plan, "real-life", "Pi Deepening V156"),
+    ("pi_multi_ai_v156_plan", pi_multi_ai_v156_plan, "real-life", "Pi Multi AI V156"),
+    ("duck_deepening_v134_plan", duck_deepening_v134_plan, "real-life", "Duck Deepening V134"),
+    ("duck_multi_ai_v134_plan", duck_multi_ai_v134_plan, "real-life", "Duck Multi AI V134"),
+    ("perplexity_deepening_v147_plan", perplexity_deepening_v147_plan, "real-life", "Perplexity Deepening V147"),
+    ("perplexity_multi_ai_v147_plan", perplexity_multi_ai_v147_plan, "real-life", "Perplexity Multi AI V147"),
+    ("pi_deepening_v157_plan", pi_deepening_v157_plan, "real-life", "Pi Deepening V157"),
+    ("pi_multi_ai_v157_plan", pi_multi_ai_v157_plan, "real-life", "Pi Multi AI V157"),
+    ("duck_deepening_v135_plan", duck_deepening_v135_plan, "real-life", "Duck Deepening V135"),
+    ("duck_multi_ai_v135_plan", duck_multi_ai_v135_plan, "real-life", "Duck Multi AI V135"),
+    ("perplexity_deepening_v148_plan", perplexity_deepening_v148_plan, "real-life", "Perplexity Deepening V148"),
+    ("perplexity_multi_ai_v148_plan", perplexity_multi_ai_v148_plan, "real-life", "Perplexity Multi AI V148"),
+    ("duck_deepening_v136_plan", duck_deepening_v136_plan, "real-life", "Duck Deepening V136"),
+    ("duck_multi_ai_v136_plan", duck_multi_ai_v136_plan, "real-life", "Duck Multi AI V136"),
+    ("perplexity_deepening_v149_plan", perplexity_deepening_v149_plan, "real-life", "Perplexity Deepening V149"),
+    ("perplexity_multi_ai_v149_plan", perplexity_multi_ai_v149_plan, "real-life", "Perplexity Multi AI V149"),
+    ("pi_deepening_v158_plan", pi_deepening_v158_plan, "real-life", "Pi Deepening V158"),
+    ("pi_multi_ai_v158_plan", pi_multi_ai_v158_plan, "real-life", "Pi Multi AI V158"),
+    ("duck_deepening_v137_plan", duck_deepening_v137_plan, "real-life", "Duck Deepening V137"),
+    ("duck_multi_ai_v137_plan", duck_multi_ai_v137_plan, "real-life", "Duck Multi AI V137"),
+    ("perplexity_deepening_v150_plan", perplexity_deepening_v150_plan, "real-life", "Perplexity Deepening V150"),
+    ("perplexity_multi_ai_v150_plan", perplexity_multi_ai_v150_plan, "real-life", "Perplexity Multi AI V150"),
+    ("pi_deepening_v159_plan", pi_deepening_v159_plan, "real-life", "Pi Deepening V159"),
+    ("pi_multi_ai_v159_plan", pi_multi_ai_v159_plan, "real-life", "Pi Multi AI V159"),
+    ("duck_deepening_v138_plan", duck_deepening_v138_plan, "real-life", "Duck Deepening V138"),
+    ("duck_multi_ai_v138_plan", duck_multi_ai_v138_plan, "real-life", "Duck Multi AI V138"),
+    ("qwen_deepening_max_v90_plan", qwen_deepening_max_v90_plan, "real-life", "Qwen Deepening Max V90"),
+    ("qwen_multi_ai_max_v90_plan", qwen_multi_ai_max_v90_plan, "real-life", "Qwen Multi AI Max V90"),
+    ("perplexity_deepening_v151_plan", perplexity_deepening_v151_plan, "real-life", "Perplexity Deepening V151"),
+    ("perplexity_multi_ai_v151_plan", perplexity_multi_ai_v151_plan, "real-life", "Perplexity Multi AI V151"),
+    ("duck_deepening_v139_plan", duck_deepening_v139_plan, "real-life", "Duck Deepening V139"),
+    ("duck_multi_ai_v139_plan", duck_multi_ai_v139_plan, "real-life", "Duck Multi AI V139"),
+    ("perplexity_deepening_v152_plan", perplexity_deepening_v152_plan, "real-life", "Perplexity Deepening V152"),
+    ("perplexity_multi_ai_v152_plan", perplexity_multi_ai_v152_plan, "real-life", "Perplexity Multi AI V152"),
+    ("duck_deepening_v140_plan", duck_deepening_v140_plan, "real-life", "Duck Deepening V140"),
+    ("duck_multi_ai_v140_plan", duck_multi_ai_v140_plan, "real-life", "Duck Multi AI V140"),
+    ("pi_deepening_v160_plan", pi_deepening_v160_plan, "real-life", "Pi Deepening V160"),
+    ("pi_multi_ai_v160_plan", pi_multi_ai_v160_plan, "real-life", "Pi Multi AI V160"),
+    ("perplexity_deepening_v153_plan", perplexity_deepening_v153_plan, "real-life", "Perplexity Deepening V153"),
+    ("perplexity_multi_ai_v153_plan", perplexity_multi_ai_v153_plan, "real-life", "Perplexity Multi AI V153"),
+    ("duck_deepening_v141_plan", duck_deepening_v141_plan, "real-life", "Duck Deepening V141"),
+    ("duck_multi_ai_v141_plan", duck_multi_ai_v141_plan, "real-life", "Duck Multi AI V141"),
+    ("perplexity_deepening_v154_plan", perplexity_deepening_v154_plan, "real-life", "Perplexity Deepening V154"),
+    ("perplexity_multi_ai_v154_plan", perplexity_multi_ai_v154_plan, "real-life", "Perplexity Multi AI V154"),
+    ("pi_deepening_v161_plan", pi_deepening_v161_plan, "real-life", "Pi Deepening V161"),
+    ("pi_multi_ai_v161_plan", pi_multi_ai_v161_plan, "real-life", "Pi Multi AI V161"),
+    ("duck_deepening_v142_plan", duck_deepening_v142_plan, "real-life", "Duck Deepening V142"),
+    ("duck_multi_ai_v142_plan", duck_multi_ai_v142_plan, "real-life", "Duck Multi AI V142"),
+    ("perplexity_deepening_v155_plan", perplexity_deepening_v155_plan, "real-life", "Perplexity Deepening V155"),
+    ("perplexity_multi_ai_v155_plan", perplexity_multi_ai_v155_plan, "real-life", "Perplexity Multi AI V155"),
+    ("duck_deepening_v143_plan", duck_deepening_v143_plan, "real-life", "Duck Deepening V143"),
+    ("duck_multi_ai_v143_plan", duck_multi_ai_v143_plan, "real-life", "Duck Multi AI V143"),
+    ("perplexity_deepening_v156_plan", perplexity_deepening_v156_plan, "real-life", "Perplexity Deepening V156"),
+    ("perplexity_multi_ai_v156_plan", perplexity_multi_ai_v156_plan, "real-life", "Perplexity Multi AI V156"),
+    ("pi_deepening_v162_plan", pi_deepening_v162_plan, "real-life", "Pi Deepening V162"),
+    ("pi_multi_ai_v162_plan", pi_multi_ai_v162_plan, "real-life", "Pi Multi AI V162"),
+    ("duck_deepening_v144_plan", duck_deepening_v144_plan, "real-life", "Duck Deepening V144"),
+    ("duck_multi_ai_v144_plan", duck_multi_ai_v144_plan, "real-life", "Duck Multi AI V144"),
+    ("perplexity_deepening_v157_plan", perplexity_deepening_v157_plan, "real-life", "Perplexity Deepening V157"),
+    ("perplexity_multi_ai_v157_plan", perplexity_multi_ai_v157_plan, "real-life", "Perplexity Multi AI V157"),
+    ("duck_deepening_v145_plan", duck_deepening_v145_plan, "real-life", "Duck Deepening V145"),
+    ("duck_multi_ai_v145_plan", duck_multi_ai_v145_plan, "real-life", "Duck Multi AI V145"),
+    ("pi_deepening_v163_plan", pi_deepening_v163_plan, "real-life", "Pi Deepening V163"),
+    ("pi_multi_ai_v163_plan", pi_multi_ai_v163_plan, "real-life", "Pi Multi AI V163"),
+    ("qwen_deepening_max_v91_plan", qwen_deepening_max_v91_plan, "real-life", "Qwen Deepening Max V91"),
+    ("qwen_multi_ai_max_v91_plan", qwen_multi_ai_max_v91_plan, "real-life", "Qwen Multi AI Max V91"),
+    ("duck_deepening_v146_plan", duck_deepening_v146_plan, "real-life", "Duck Deepening V146"),
+    ("duck_multi_ai_v146_plan", duck_multi_ai_v146_plan, "real-life", "Duck Multi AI V146"),
+    ("perplexity_deepening_v158_plan", perplexity_deepening_v158_plan, "real-life", "Perplexity Deepening V158"),
+    ("perplexity_multi_ai_v158_plan", perplexity_multi_ai_v158_plan, "real-life", "Perplexity Multi AI V158"),
+    ("duck_deepening_v147_plan", duck_deepening_v147_plan, "real-life", "Duck Deepening V147"),
+    ("duck_multi_ai_v147_plan", duck_multi_ai_v147_plan, "real-life", "Duck Multi AI V147"),
+    ("perplexity_deepening_v159_plan", perplexity_deepening_v159_plan, "real-life", "Perplexity Deepening V159"),
+    ("perplexity_multi_ai_v159_plan", perplexity_multi_ai_v159_plan, "real-life", "Perplexity Multi AI V159"),
+    ("pi_deepening_v164_plan", pi_deepening_v164_plan, "real-life", "Pi Deepening V164"),
+    ("pi_multi_ai_v164_plan", pi_multi_ai_v164_plan, "real-life", "Pi Multi AI V164"),
+    ("duck_deepening_v148_plan", duck_deepening_v148_plan, "real-life", "Duck Deepening V148"),
+    ("duck_multi_ai_v148_plan", duck_multi_ai_v148_plan, "real-life", "Duck Multi AI V148"),
+    ("perplexity_deepening_v160_plan", perplexity_deepening_v160_plan, "real-life", "Perplexity Deepening V160"),
+    ("perplexity_multi_ai_v160_plan", perplexity_multi_ai_v160_plan, "real-life", "Perplexity Multi AI V160"),
+    ("duck_deepening_v149_plan", duck_deepening_v149_plan, "real-life", "Duck Deepening V149"),
+    ("duck_multi_ai_v149_plan", duck_multi_ai_v149_plan, "real-life", "Duck Multi AI V149"),
+    ("pi_deepening_v165_plan", pi_deepening_v165_plan, "real-life", "Pi Deepening V165"),
+    ("pi_multi_ai_v165_plan", pi_multi_ai_v165_plan, "real-life", "Pi Multi AI V165"),
+    ("perplexity_deepening_v161_plan", perplexity_deepening_v161_plan, "real-life", "Perplexity Deepening V161"),
+    ("perplexity_multi_ai_v161_plan", perplexity_multi_ai_v161_plan, "real-life", "Perplexity Multi AI V161"),
+    ("duck_deepening_v150_plan", duck_deepening_v150_plan, "real-life", "Duck Deepening V150"),
+    ("duck_multi_ai_v150_plan", duck_multi_ai_v150_plan, "real-life", "Duck Multi AI V150"),
+    ("perplexity_deepening_v162_plan", perplexity_deepening_v162_plan, "real-life", "Perplexity Deepening V162"),
+    ("perplexity_multi_ai_v162_plan", perplexity_multi_ai_v162_plan, "real-life", "Perplexity Multi AI V162"),
+    ("duck_deepening_v151_plan", duck_deepening_v151_plan, "real-life", "Duck Deepening V151"),
+    ("duck_multi_ai_v151_plan", duck_multi_ai_v151_plan, "real-life", "Duck Multi AI V151"),
+    ("pi_deepening_v166_plan", pi_deepening_v166_plan, "real-life", "Pi Deepening V166"),
+    ("pi_multi_ai_v166_plan", pi_multi_ai_v166_plan, "real-life", "Pi Multi AI V166"),
+    ("perplexity_deepening_v163_plan", perplexity_deepening_v163_plan, "real-life", "Perplexity Deepening V163"),
+    ("perplexity_multi_ai_v163_plan", perplexity_multi_ai_v163_plan, "real-life", "Perplexity Multi AI V163"),
+    ("duck_deepening_v152_plan", duck_deepening_v152_plan, "real-life", "Duck Deepening V152"),
+    ("duck_multi_ai_v152_plan", duck_multi_ai_v152_plan, "real-life", "Duck Multi AI V152"),
+    ("perplexity_deepening_v164_plan", perplexity_deepening_v164_plan, "real-life", "Perplexity Deepening V164"),
+    ("perplexity_multi_ai_v164_plan", perplexity_multi_ai_v164_plan, "real-life", "Perplexity Multi AI V164"),
+    ("duck_deepening_v153_plan", duck_deepening_v153_plan, "real-life", "Duck Deepening V153"),
+    ("duck_multi_ai_v153_plan", duck_multi_ai_v153_plan, "real-life", "Duck Multi AI V153"),
+    ("perplexity_deepening_v165_plan", perplexity_deepening_v165_plan, "real-life", "Perplexity Deepening V165"),
+    ("perplexity_multi_ai_v165_plan", perplexity_multi_ai_v165_plan, "real-life", "Perplexity Multi AI V165"),
+    ("pi_deepening_v167_plan", pi_deepening_v167_plan, "real-life", "Pi Deepening V167"),
+    ("pi_multi_ai_v167_plan", pi_multi_ai_v167_plan, "real-life", "Pi Multi AI V167"),
+    ("duck_deepening_v154_plan", duck_deepening_v154_plan, "real-life", "Duck Deepening V154"),
+    ("duck_multi_ai_v154_plan", duck_multi_ai_v154_plan, "real-life", "Duck Multi AI V154"),
+    ("perplexity_deepening_v166_plan", perplexity_deepening_v166_plan, "real-life", "Perplexity Deepening V166"),
+    ("perplexity_multi_ai_v166_plan", perplexity_multi_ai_v166_plan, "real-life", "Perplexity Multi AI V166"),
+    ("duck_deepening_v155_plan", duck_deepening_v155_plan, "real-life", "Duck Deepening V155"),
+    ("duck_multi_ai_v155_plan", duck_multi_ai_v155_plan, "real-life", "Duck Multi AI V155"),
+    ("qwen_deepening_max_v92_plan", qwen_deepening_max_v92_plan, "real-life", "Qwen Deepening Max V92"),
+    ("qwen_multi_ai_max_v92_plan", qwen_multi_ai_max_v92_plan, "real-life", "Qwen Multi AI Max V92"),
+    ("duck_deepening_v156_plan", duck_deepening_v156_plan, "real-life", "Duck Deepening V156"),
+    ("duck_multi_ai_v156_plan", duck_multi_ai_v156_plan, "real-life", "Duck Multi AI V156"),
+    ("perplexity_deepening_v167_plan", perplexity_deepening_v167_plan, "real-life", "Perplexity Deepening V167"),
+    ("perplexity_multi_ai_v167_plan", perplexity_multi_ai_v167_plan, "real-life", "Perplexity Multi AI V167"),
+    ("pi_deepening_v168_plan", pi_deepening_v168_plan, "real-life", "Pi Deepening V168"),
+    ("pi_multi_ai_v168_plan", pi_multi_ai_v168_plan, "real-life", "Pi Multi AI V168"),
+    ("duck_deepening_v157_plan", duck_deepening_v157_plan, "real-life", "Duck Deepening V157"),
+    ("duck_multi_ai_v157_plan", duck_multi_ai_v157_plan, "real-life", "Duck Multi AI V157"),
+    ("perplexity_deepening_v168_plan", perplexity_deepening_v168_plan, "real-life", "Perplexity Deepening V168"),
+    ("perplexity_multi_ai_v168_plan", perplexity_multi_ai_v168_plan, "real-life", "Perplexity Multi AI V168"),
+    ("duck_deepening_v158_plan", duck_deepening_v158_plan, "real-life", "Duck Deepening V158"),
+    ("duck_multi_ai_v158_plan", duck_multi_ai_v158_plan, "real-life", "Duck Multi AI V158"),
+    ("perplexity_deepening_v169_plan", perplexity_deepening_v169_plan, "real-life", "Perplexity Deepening V169"),
+    ("perplexity_multi_ai_v169_plan", perplexity_multi_ai_v169_plan, "real-life", "Perplexity Multi AI V169"),
+    ("duck_deepening_v159_plan", duck_deepening_v159_plan, "real-life", "Duck Deepening V159"),
+    ("duck_multi_ai_v159_plan", duck_multi_ai_v159_plan, "real-life", "Duck Multi AI V159"),
+    ("pi_deepening_v169_plan", pi_deepening_v169_plan, "real-life", "Pi Deepening V169"),
+    ("pi_multi_ai_v169_plan", pi_multi_ai_v169_plan, "real-life", "Pi Multi AI V169"),
+    ("perplexity_deepening_v170_plan", perplexity_deepening_v170_plan, "real-life", "Perplexity Deepening V170"),
+    ("perplexity_multi_ai_v170_plan", perplexity_multi_ai_v170_plan, "real-life", "Perplexity Multi AI V170"),
+    ("duck_deepening_v160_plan", duck_deepening_v160_plan, "real-life", "Duck Deepening V160"),
+    ("duck_multi_ai_v160_plan", duck_multi_ai_v160_plan, "real-life", "Duck Multi AI V160"),
+    ("perplexity_deepening_v171_plan", perplexity_deepening_v171_plan, "real-life", "Perplexity Deepening V171"),
+    ("perplexity_multi_ai_v171_plan", perplexity_multi_ai_v171_plan, "real-life", "Perplexity Multi AI V171"),
+    ("pi_deepening_v170_plan", pi_deepening_v170_plan, "real-life", "Pi Deepening V170"),
+    ("pi_multi_ai_v170_plan", pi_multi_ai_v170_plan, "real-life", "Pi Multi AI V170"),
+    ("duck_deepening_v161_plan", duck_deepening_v161_plan, "real-life", "Duck Deepening V161"),
+    ("duck_multi_ai_v161_plan", duck_multi_ai_v161_plan, "real-life", "Duck Multi AI V161"),
+    ("perplexity_deepening_v172_plan", perplexity_deepening_v172_plan, "real-life", "Perplexity Deepening V172"),
+    ("perplexity_multi_ai_v172_plan", perplexity_multi_ai_v172_plan, "real-life", "Perplexity Multi AI V172"),
+    ("duck_deepening_v162_plan", duck_deepening_v162_plan, "real-life", "Duck Deepening V162"),
+    ("duck_multi_ai_v162_plan", duck_multi_ai_v162_plan, "real-life", "Duck Multi AI V162"),
+    ("perplexity_deepening_v173_plan", perplexity_deepening_v173_plan, "real-life", "Perplexity Deepening V173"),
+    ("perplexity_multi_ai_v173_plan", perplexity_multi_ai_v173_plan, "real-life", "Perplexity Multi AI V173"),
+    ("duck_deepening_v163_plan", duck_deepening_v163_plan, "real-life", "Duck Deepening V163"),
+    ("duck_multi_ai_v163_plan", duck_multi_ai_v163_plan, "real-life", "Duck Multi AI V163"),
+    ("pi_deepening_v171_plan", pi_deepening_v171_plan, "real-life", "Pi Deepening V171"),
+    ("pi_multi_ai_v171_plan", pi_multi_ai_v171_plan, "real-life", "Pi Multi AI V171"),
+    ("perplexity_deepening_v174_plan", perplexity_deepening_v174_plan, "real-life", "Perplexity Deepening V174"),
+    ("perplexity_multi_ai_v174_plan", perplexity_multi_ai_v174_plan, "real-life", "Perplexity Multi AI V174"),
+    ("duck_deepening_v164_plan", duck_deepening_v164_plan, "real-life", "Duck Deepening V164"),
+    ("duck_multi_ai_v164_plan", duck_multi_ai_v164_plan, "real-life", "Duck Multi AI V164"),
+    ("duck_deepening_v165_plan", duck_deepening_v165_plan, "real-life", "Duck Deepening V165"),
+    ("duck_multi_ai_v165_plan", duck_multi_ai_v165_plan, "real-life", "Duck Multi AI V165"),
+    ("perplexity_deepening_v175_plan", perplexity_deepening_v175_plan, "real-life", "Perplexity Deepening V175"),
+    ("perplexity_multi_ai_v175_plan", perplexity_multi_ai_v175_plan, "real-life", "Perplexity Multi AI V175"),
+    ("duck_deepening_v166_plan", duck_deepening_v166_plan, "real-life", "Duck Deepening V166"),
+    ("duck_multi_ai_v166_plan", duck_multi_ai_v166_plan, "real-life", "Duck Multi AI V166"),
+    ("perplexity_deepening_v176_plan", perplexity_deepening_v176_plan, "real-life", "Perplexity Deepening V176"),
+    ("perplexity_multi_ai_v176_plan", perplexity_multi_ai_v176_plan, "real-life", "Perplexity Multi AI V176"),
+    ("pi_deepening_v172_plan", pi_deepening_v172_plan, "real-life", "Pi Deepening V172"),
+    ("pi_multi_ai_v172_plan", pi_multi_ai_v172_plan, "real-life", "Pi Multi AI V172"),
+    ("qwen_deepening_max_v93_plan", qwen_deepening_max_v93_plan, "real-life", "Qwen Deepening Max V93"),
+    ("qwen_multi_ai_max_v93_plan", qwen_multi_ai_max_v93_plan, "real-life", "Qwen Multi AI Max V93"),
+    ("duck_deepening_v167_plan", duck_deepening_v167_plan, "real-life", "Duck Deepening V167"),
+    ("duck_multi_ai_v167_plan", duck_multi_ai_v167_plan, "real-life", "Duck Multi AI V167"),
+    ("perplexity_deepening_v177_plan", perplexity_deepening_v177_plan, "real-life", "Perplexity Deepening V177"),
+    ("perplexity_multi_ai_v177_plan", perplexity_multi_ai_v177_plan, "real-life", "Perplexity Multi AI V177"),
+    ("duck_deepening_v168_plan", duck_deepening_v168_plan, "real-life", "Duck Deepening V168"),
+    ("duck_multi_ai_v168_plan", duck_multi_ai_v168_plan, "real-life", "Duck Multi AI V168"),
+    ("pi_deepening_v173_plan", pi_deepening_v173_plan, "real-life", "Pi Deepening V173"),
+    ("pi_multi_ai_v173_plan", pi_multi_ai_v173_plan, "real-life", "Pi Multi AI V173"),
+    ("perplexity_deepening_v178_plan", perplexity_deepening_v178_plan, "real-life", "Perplexity Deepening V178"),
+    ("perplexity_multi_ai_v178_plan", perplexity_multi_ai_v178_plan, "real-life", "Perplexity Multi AI V178"),
+    ("duck_deepening_v169_plan", duck_deepening_v169_plan, "real-life", "Duck Deepening V169"),
+    ("duck_multi_ai_v169_plan", duck_multi_ai_v169_plan, "real-life", "Duck Multi AI V169"),
+    ("perplexity_deepening_v179_plan", perplexity_deepening_v179_plan, "real-life", "Perplexity Deepening V179"),
+    ("perplexity_multi_ai_v179_plan", perplexity_multi_ai_v179_plan, "real-life", "Perplexity Multi AI V179"),
+    ("duck_deepening_v170_plan", duck_deepening_v170_plan, "real-life", "Duck Deepening V170"),
+    ("duck_multi_ai_v170_plan", duck_multi_ai_v170_plan, "real-life", "Duck Multi AI V170"),
+    ("pi_deepening_v174_plan", pi_deepening_v174_plan, "real-life", "Pi Deepening V174"),
+    ("pi_multi_ai_v174_plan", pi_multi_ai_v174_plan, "real-life", "Pi Multi AI V174"),
+    ("perplexity_deepening_v180_plan", perplexity_deepening_v180_plan, "real-life", "Perplexity Deepening V180"),
+    ("perplexity_multi_ai_v180_plan", perplexity_multi_ai_v180_plan, "real-life", "Perplexity Multi AI V180"),
+    ("duck_deepening_v171_plan", duck_deepening_v171_plan, "real-life", "Duck Deepening V171"),
+    ("duck_multi_ai_v171_plan", duck_multi_ai_v171_plan, "real-life", "Duck Multi AI V171"),
+    ("perplexity_deepening_v181_plan", perplexity_deepening_v181_plan, "real-life", "Perplexity Deepening V181"),
+    ("perplexity_multi_ai_v181_plan", perplexity_multi_ai_v181_plan, "real-life", "Perplexity Multi AI V181"),
+    ("duck_deepening_v172_plan", duck_deepening_v172_plan, "real-life", "Duck Deepening V172"),
+    ("duck_multi_ai_v172_plan", duck_multi_ai_v172_plan, "real-life", "Duck Multi AI V172"),
+    ("pi_deepening_v175_plan", pi_deepening_v175_plan, "real-life", "Pi Deepening V175"),
+    ("pi_multi_ai_v175_plan", pi_multi_ai_v175_plan, "real-life", "Pi Multi AI V175"),
+    ("perplexity_deepening_v182_plan", perplexity_deepening_v182_plan, "real-life", "Perplexity Deepening V182"),
+    ("perplexity_multi_ai_v182_plan", perplexity_multi_ai_v182_plan, "real-life", "Perplexity Multi AI V182"),
+    ("duck_deepening_v173_plan", duck_deepening_v173_plan, "real-life", "Duck Deepening V173"),
+    ("duck_multi_ai_v173_plan", duck_multi_ai_v173_plan, "real-life", "Duck Multi AI V173"),
+    ("qwen_deepening_max_v94_plan", qwen_deepening_max_v94_plan, "real-life", "Qwen Deepening Max V94"),
+    ("qwen_multi_ai_max_v94_plan", qwen_multi_ai_max_v94_plan, "real-life", "Qwen Multi AI Max V94"),
+    ("duck_deepening_v174_plan", duck_deepening_v174_plan, "real-life", "Duck Deepening V174"),
+    ("duck_multi_ai_v174_plan", duck_multi_ai_v174_plan, "real-life", "Duck Multi AI V174"),
+    ("perplexity_deepening_v183_plan", perplexity_deepening_v183_plan, "real-life", "Perplexity Deepening V183"),
+    ("perplexity_multi_ai_v183_plan", perplexity_multi_ai_v183_plan, "real-life", "Perplexity Multi AI V183"),
+    ("duck_deepening_v175_plan", duck_deepening_v175_plan, "real-life", "Duck Deepening V175"),
+    ("duck_multi_ai_v175_plan", duck_multi_ai_v175_plan, "real-life", "Duck Multi AI V175"),
+    ("perplexity_deepening_v184_plan", perplexity_deepening_v184_plan, "real-life", "Perplexity Deepening V184"),
+    ("perplexity_multi_ai_v184_plan", perplexity_multi_ai_v184_plan, "real-life", "Perplexity Multi AI V184"),
+    ("pi_deepening_v176_plan", pi_deepening_v176_plan, "real-life", "Pi Deepening V176"),
+    ("pi_multi_ai_v176_plan", pi_multi_ai_v176_plan, "real-life", "Pi Multi AI V176"),
+    ("duck_deepening_v176_plan", duck_deepening_v176_plan, "real-life", "Duck Deepening V176"),
+    ("duck_multi_ai_v176_plan", duck_multi_ai_v176_plan, "real-life", "Duck Multi AI V176"),
+    ("perplexity_deepening_v185_plan", perplexity_deepening_v185_plan, "real-life", "Perplexity Deepening V185"),
+    ("perplexity_multi_ai_v185_plan", perplexity_multi_ai_v185_plan, "real-life", "Perplexity Multi AI V185"),
+    ("duck_deepening_v177_plan", duck_deepening_v177_plan, "real-life", "Duck Deepening V177"),
+    ("duck_multi_ai_v177_plan", duck_multi_ai_v177_plan, "real-life", "Duck Multi AI V177"),
+    ("pi_deepening_v177_plan", pi_deepening_v177_plan, "real-life", "Pi Deepening V177"),
+    ("pi_multi_ai_v177_plan", pi_multi_ai_v177_plan, "real-life", "Pi Multi AI V177"),
+    ("perplexity_deepening_v186_plan", perplexity_deepening_v186_plan, "real-life", "Perplexity Deepening V186"),
+    ("perplexity_multi_ai_v186_plan", perplexity_multi_ai_v186_plan, "real-life", "Perplexity Multi AI V186"),
+    ("duck_deepening_v178_plan", duck_deepening_v178_plan, "real-life", "Duck Deepening V178"),
+    ("duck_multi_ai_v178_plan", duck_multi_ai_v178_plan, "real-life", "Duck Multi AI V178"),
+    ("perplexity_deepening_v187_plan", perplexity_deepening_v187_plan, "real-life", "Perplexity Deepening V187"),
+    ("perplexity_multi_ai_v187_plan", perplexity_multi_ai_v187_plan, "real-life", "Perplexity Multi AI V187"),
+    ("duck_deepening_v179_plan", duck_deepening_v179_plan, "real-life", "Duck Deepening V179"),
+    ("duck_multi_ai_v179_plan", duck_multi_ai_v179_plan, "real-life", "Duck Multi AI V179"),
+    ("pi_deepening_v178_plan", pi_deepening_v178_plan, "real-life", "Pi Deepening V178"),
+    ("pi_multi_ai_v178_plan", pi_multi_ai_v178_plan, "real-life", "Pi Multi AI V178"),
+    ("perplexity_deepening_v188_plan", perplexity_deepening_v188_plan, "real-life", "Perplexity Deepening V188"),
+    ("perplexity_multi_ai_v188_plan", perplexity_multi_ai_v188_plan, "real-life", "Perplexity Multi AI V188"),
+    ("duck_deepening_v180_plan", duck_deepening_v180_plan, "real-life", "Duck Deepening V180"),
+    ("duck_multi_ai_v180_plan", duck_multi_ai_v180_plan, "real-life", "Duck Multi AI V180"),
+    ("duck_deepening_v181_plan", duck_deepening_v181_plan, "real-life", "Duck Deepening V181"),
+    ("duck_multi_ai_v181_plan", duck_multi_ai_v181_plan, "real-life", "Duck Multi AI V181"),
+    ("perplexity_deepening_v189_plan", perplexity_deepening_v189_plan, "real-life", "Perplexity Deepening V189"),
+    ("perplexity_multi_ai_v189_plan", perplexity_multi_ai_v189_plan, "real-life", "Perplexity Multi AI V189"),
+    ("qwen_deepening_max_v95_plan", qwen_deepening_max_v95_plan, "real-life", "Qwen Deepening Max V95"),
+    ("qwen_multi_ai_max_v95_plan", qwen_multi_ai_max_v95_plan, "real-life", "Qwen Multi AI Max V95"),
+    ("duck_deepening_v182_plan", duck_deepening_v182_plan, "real-life", "Duck Deepening V182"),
+    ("duck_multi_ai_v182_plan", duck_multi_ai_v182_plan, "real-life", "Duck Multi AI V182"),
+    ("duck_deepening_v183_plan", duck_deepening_v183_plan, "real-life", "Duck Deepening V183"),
+    ("duck_multi_ai_v183_plan", duck_multi_ai_v183_plan, "real-life", "Duck Multi AI V183"),
+    ("perplexity_deepening_v190_plan", perplexity_deepening_v190_plan, "real-life", "Perplexity Deepening V190"),
+    ("perplexity_multi_ai_v190_plan", perplexity_multi_ai_v190_plan, "real-life", "Perplexity Multi AI V190"),
+    ("duck_deepening_v184_plan", duck_deepening_v184_plan, "real-life", "Duck Deepening V184"),
+    ("duck_multi_ai_v184_plan", duck_multi_ai_v184_plan, "real-life", "Duck Multi AI V184"),
+    ("pi_deepening_v179_plan", pi_deepening_v179_plan, "real-life", "Pi Deepening V179"),
+    ("pi_multi_ai_v179_plan", pi_multi_ai_v179_plan, "real-life", "Pi Multi AI V179"),
+    ("duck_deepening_v185_plan", duck_deepening_v185_plan, "real-life", "Duck Deepening V185"),
+    ("duck_multi_ai_v185_plan", duck_multi_ai_v185_plan, "real-life", "Duck Multi AI V185"),
+    ("perplexity_deepening_v191_plan", perplexity_deepening_v191_plan, "real-life", "Perplexity Deepening V191"),
+    ("perplexity_multi_ai_v191_plan", perplexity_multi_ai_v191_plan, "real-life", "Perplexity Multi AI V191"),
+    ("duck_deepening_v186_plan", duck_deepening_v186_plan, "real-life", "Duck Deepening V186"),
+    ("duck_multi_ai_v186_plan", duck_multi_ai_v186_plan, "real-life", "Duck Multi AI V186"),
+    ("perplexity_deepening_v192_plan", perplexity_deepening_v192_plan, "real-life", "Perplexity Deepening V192"),
+    ("perplexity_multi_ai_v192_plan", perplexity_multi_ai_v192_plan, "real-life", "Perplexity Multi AI V192"),
+    ("pi_deepening_v180_plan", pi_deepening_v180_plan, "real-life", "Pi Deepening V180"),
+    ("pi_multi_ai_v180_plan", pi_multi_ai_v180_plan, "real-life", "Pi Multi AI V180"),
+    ("duck_deepening_v187_plan", duck_deepening_v187_plan, "real-life", "Duck Deepening V187"),
+    ("duck_multi_ai_v187_plan", duck_multi_ai_v187_plan, "real-life", "Duck Multi AI V187"),
+    ("perplexity_deepening_v193_plan", perplexity_deepening_v193_plan, "real-life", "Perplexity Deepening V193"),
+    ("perplexity_multi_ai_v193_plan", perplexity_multi_ai_v193_plan, "real-life", "Perplexity Multi AI V193"),
+    ("perplexity_deepening_v194_plan", perplexity_deepening_v194_plan, "real-life", "Perplexity Deepening V194"),
+    ("perplexity_multi_ai_v194_plan", perplexity_multi_ai_v194_plan, "real-life", "Perplexity Multi AI V194"),
+    ("pi_deepening_v181_plan", pi_deepening_v181_plan, "real-life", "Pi Deepening V181"),
+    ("pi_multi_ai_v181_plan", pi_multi_ai_v181_plan, "real-life", "Pi Multi AI V181"),
+    ("perplexity_deepening_v195_plan", perplexity_deepening_v195_plan, "real-life", "Perplexity Deepening V195"),
+    ("perplexity_multi_ai_v195_plan", perplexity_multi_ai_v195_plan, "real-life", "Perplexity Multi AI V195"),
+    ("qwen_deepening_max_v96_plan", qwen_deepening_max_v96_plan, "real-life", "Qwen Deepening Max V96"),
+    ("qwen_multi_ai_max_v96_plan", qwen_multi_ai_max_v96_plan, "real-life", "Qwen Multi AI Max V96"),
+    ("perplexity_deepening_v196_plan", perplexity_deepening_v196_plan, "real-life", "Perplexity Deepening V196"),
+    ("perplexity_multi_ai_v196_plan", perplexity_multi_ai_v196_plan, "real-life", "Perplexity Multi AI V196"),
+    ("perplexity_deepening_v197_plan", perplexity_deepening_v197_plan, "real-life", "Perplexity Deepening V197"),
+    ("perplexity_multi_ai_v197_plan", perplexity_multi_ai_v197_plan, "real-life", "Perplexity Multi AI V197"),
+    ("pi_deepening_v182_plan", pi_deepening_v182_plan, "real-life", "Pi Deepening V182"),
+    ("pi_multi_ai_v182_plan", pi_multi_ai_v182_plan, "real-life", "Pi Multi AI V182"),
+    ("perplexity_deepening_v198_plan", perplexity_deepening_v198_plan, "real-life", "Perplexity Deepening V198"),
+    ("perplexity_multi_ai_v198_plan", perplexity_multi_ai_v198_plan, "real-life", "Perplexity Multi AI V198"),
+    ("pi_deepening_v183_plan", pi_deepening_v183_plan, "real-life", "Pi Deepening V183"),
+    ("pi_multi_ai_v183_plan", pi_multi_ai_v183_plan, "real-life", "Pi Multi AI V183"),
+    ("perplexity_deepening_v199_plan", perplexity_deepening_v199_plan, "real-life", "Perplexity Deepening V199"),
+    ("perplexity_multi_ai_v199_plan", perplexity_multi_ai_v199_plan, "real-life", "Perplexity Multi AI V199"),
+    ("perplexity_deepening_v200_plan", perplexity_deepening_v200_plan, "real-life", "Perplexity Deepening V200"),
+    ("perplexity_multi_ai_v200_plan", perplexity_multi_ai_v200_plan, "real-life", "Perplexity Multi AI V200"),
+    ("pi_deepening_v184_plan", pi_deepening_v184_plan, "real-life", "Pi Deepening V184"),
+    ("pi_multi_ai_v184_plan", pi_multi_ai_v184_plan, "real-life", "Pi Multi AI V184"),
+    ("perplexity_deepening_v201_plan", perplexity_deepening_v201_plan, "real-life", "Perplexity Deepening V201"),
+    ("perplexity_multi_ai_v201_plan", perplexity_multi_ai_v201_plan, "real-life", "Perplexity Multi AI V201"),
+    ("perplexity_deepening_v202_plan", perplexity_deepening_v202_plan, "real-life", "Perplexity Deepening V202"),
+    ("perplexity_multi_ai_v202_plan", perplexity_multi_ai_v202_plan, "real-life", "Perplexity Multi AI V202"),
+    ("pi_deepening_v185_plan", pi_deepening_v185_plan, "real-life", "Pi Deepening V185"),
+    ("pi_multi_ai_v185_plan", pi_multi_ai_v185_plan, "real-life", "Pi Multi AI V185"),
+    ("perplexity_deepening_v203_plan", perplexity_deepening_v203_plan, "real-life", "Perplexity Deepening V203"),
+    ("perplexity_multi_ai_v203_plan", perplexity_multi_ai_v203_plan, "real-life", "Perplexity Multi AI V203"),
+    ("qwen_deepening_max_v97_plan", qwen_deepening_max_v97_plan, "real-life", "Qwen Deepening Max V97"),
+    ("qwen_multi_ai_max_v97_plan", qwen_multi_ai_max_v97_plan, "real-life", "Qwen Multi AI Max V97"),
+    ("perplexity_deepening_v204_plan", perplexity_deepening_v204_plan, "real-life", "Perplexity Deepening V204"),
+    ("perplexity_multi_ai_v204_plan", perplexity_multi_ai_v204_plan, "real-life", "Perplexity Multi AI V204"),
+    ("perplexity_deepening_v205_plan", perplexity_deepening_v205_plan, "real-life", "Perplexity Deepening V205"),
+    ("perplexity_multi_ai_v205_plan", perplexity_multi_ai_v205_plan, "real-life", "Perplexity Multi AI V205"),
+    ("pi_deepening_v186_plan", pi_deepening_v186_plan, "real-life", "Pi Deepening V186"),
+    ("pi_multi_ai_v186_plan", pi_multi_ai_v186_plan, "real-life", "Pi Multi AI V186"),
+    ("perplexity_deepening_v206_plan", perplexity_deepening_v206_plan, "real-life", "Perplexity Deepening V206"),
+    ("perplexity_multi_ai_v206_plan", perplexity_multi_ai_v206_plan, "real-life", "Perplexity Multi AI V206"),
+    ("perplexity_deepening_v207_plan", perplexity_deepening_v207_plan, "real-life", "Perplexity Deepening V207"),
+    ("perplexity_multi_ai_v207_plan", perplexity_multi_ai_v207_plan, "real-life", "Perplexity Multi AI V207"),
+    ("pi_deepening_v187_plan", pi_deepening_v187_plan, "real-life", "Pi Deepening V187"),
+    ("pi_multi_ai_v187_plan", pi_multi_ai_v187_plan, "real-life", "Pi Multi AI V187"),
+    ("perplexity_deepening_v208_plan", perplexity_deepening_v208_plan, "real-life", "Perplexity Deepening V208"),
+    ("perplexity_multi_ai_v208_plan", perplexity_multi_ai_v208_plan, "real-life", "Perplexity Multi AI V208"),
+    ("perplexity_deepening_v209_plan", perplexity_deepening_v209_plan, "real-life", "Perplexity Deepening V209"),
+    ("perplexity_multi_ai_v209_plan", perplexity_multi_ai_v209_plan, "real-life", "Perplexity Multi AI V209"),
+    ("perplexity_deepening_v210_plan", perplexity_deepening_v210_plan, "real-life", "Perplexity Deepening V210"),
+    ("perplexity_multi_ai_v210_plan", perplexity_multi_ai_v210_plan, "real-life", "Perplexity Multi AI V210"),
+    ("pi_deepening_v188_plan", pi_deepening_v188_plan, "real-life", "Pi Deepening V188"),
+    ("pi_multi_ai_v188_plan", pi_multi_ai_v188_plan, "real-life", "Pi Multi AI V188"),
+    ("perplexity_deepening_v211_plan", perplexity_deepening_v211_plan, "real-life", "Perplexity Deepening V211"),
+    ("perplexity_multi_ai_v211_plan", perplexity_multi_ai_v211_plan, "real-life", "Perplexity Multi AI V211"),
+    ("perplexity_deepening_v212_plan", perplexity_deepening_v212_plan, "real-life", "Perplexity Deepening V212"),
+    ("perplexity_multi_ai_v212_plan", perplexity_multi_ai_v212_plan, "real-life", "Perplexity Multi AI V212"),
+    ("qwen_deepening_max_v98_plan", qwen_deepening_max_v98_plan, "real-life", "Qwen Deepening Max V98"),
+    ("qwen_multi_ai_max_v98_plan", qwen_multi_ai_max_v98_plan, "real-life", "Qwen Multi AI Max V98"),
+    ("perplexity_deepening_v213_plan", perplexity_deepening_v213_plan, "real-life", "Perplexity Deepening V213"),
+    ("perplexity_multi_ai_v213_plan", perplexity_multi_ai_v213_plan, "real-life", "Perplexity Multi AI V213"),
+    ("perplexity_deepening_v214_plan", perplexity_deepening_v214_plan, "real-life", "Perplexity Deepening V214"),
+    ("perplexity_multi_ai_v214_plan", perplexity_multi_ai_v214_plan, "real-life", "Perplexity Multi AI V214"),
+    ("pi_deepening_v189_plan", pi_deepening_v189_plan, "real-life", "Pi Deepening V189"),
+    ("pi_multi_ai_v189_plan", pi_multi_ai_v189_plan, "real-life", "Pi Multi AI V189"),
+    ("perplexity_deepening_v215_plan", perplexity_deepening_v215_plan, "real-life", "Perplexity Deepening V215"),
+    ("perplexity_multi_ai_v215_plan", perplexity_multi_ai_v215_plan, "real-life", "Perplexity Multi AI V215"),
+    ("perplexity_deepening_v216_plan", perplexity_deepening_v216_plan, "real-life", "Perplexity Deepening V216"),
+    ("perplexity_multi_ai_v216_plan", perplexity_multi_ai_v216_plan, "real-life", "Perplexity Multi AI V216"),
+    ("pi_deepening_v190_plan", pi_deepening_v190_plan, "real-life", "Pi Deepening V190"),
+    ("pi_multi_ai_v190_plan", pi_multi_ai_v190_plan, "real-life", "Pi Multi AI V190"),
+    ("perplexity_deepening_v217_plan", perplexity_deepening_v217_plan, "real-life", "Perplexity Deepening V217"),
+    ("perplexity_multi_ai_v217_plan", perplexity_multi_ai_v217_plan, "real-life", "Perplexity Multi AI V217"),
+    ("perplexity_deepening_v218_plan", perplexity_deepening_v218_plan, "real-life", "Perplexity Deepening V218"),
+    ("perplexity_multi_ai_v218_plan", perplexity_multi_ai_v218_plan, "real-life", "Perplexity Multi AI V218"),
+    ("pi_deepening_v191_plan", pi_deepening_v191_plan, "real-life", "Pi Deepening V191"),
+    ("pi_multi_ai_v191_plan", pi_multi_ai_v191_plan, "real-life", "Pi Multi AI V191"),
+    ("perplexity_deepening_v219_plan", perplexity_deepening_v219_plan, "real-life", "Perplexity Deepening V219"),
+    ("perplexity_multi_ai_v219_plan", perplexity_multi_ai_v219_plan, "real-life", "Perplexity Multi AI V219"),
+    ("perplexity_deepening_v220_plan", perplexity_deepening_v220_plan, "real-life", "Perplexity Deepening V220"),
+    ("perplexity_multi_ai_v220_plan", perplexity_multi_ai_v220_plan, "real-life", "Perplexity Multi AI V220"),
+    ("pi_deepening_v192_plan", pi_deepening_v192_plan, "real-life", "Pi Deepening V192"),
+    ("pi_multi_ai_v192_plan", pi_multi_ai_v192_plan, "real-life", "Pi Multi AI V192"),
+    ("perplexity_deepening_v221_plan", perplexity_deepening_v221_plan, "real-life", "Perplexity Deepening V221"),
+    ("perplexity_multi_ai_v221_plan", perplexity_multi_ai_v221_plan, "real-life", "Perplexity Multi AI V221"),
+    ("perplexity_deepening_v222_plan", perplexity_deepening_v222_plan, "real-life", "Perplexity Deepening V222"),
+    ("perplexity_multi_ai_v222_plan", perplexity_multi_ai_v222_plan, "real-life", "Perplexity Multi AI V222"),
+    ("qwen_deepening_max_v99_plan", qwen_deepening_max_v99_plan, "real-life", "Qwen Deepening Max V99"),
+    ("qwen_multi_ai_max_v99_plan", qwen_multi_ai_max_v99_plan, "real-life", "Qwen Multi AI Max V99"),
+    ("perplexity_deepening_v223_plan", perplexity_deepening_v223_plan, "real-life", "Perplexity Deepening V223"),
+    ("perplexity_multi_ai_v223_plan", perplexity_multi_ai_v223_plan, "real-life", "Perplexity Multi AI V223"),
+    ("pi_deepening_v193_plan", pi_deepening_v193_plan, "real-life", "Pi Deepening V193"),
+    ("pi_multi_ai_v193_plan", pi_multi_ai_v193_plan, "real-life", "Pi Multi AI V193"),
+    ("perplexity_deepening_v224_plan", perplexity_deepening_v224_plan, "real-life", "Perplexity Deepening V224"),
+    ("perplexity_multi_ai_v224_plan", perplexity_multi_ai_v224_plan, "real-life", "Perplexity Multi AI V224"),
+    ("perplexity_deepening_v225_plan", perplexity_deepening_v225_plan, "real-life", "Perplexity Deepening V225"),
+    ("perplexity_multi_ai_v225_plan", perplexity_multi_ai_v225_plan, "real-life", "Perplexity Multi AI V225"),
+    ("perplexity_deepening_v226_plan", perplexity_deepening_v226_plan, "real-life", "Perplexity Deepening V226"),
+    ("perplexity_multi_ai_v226_plan", perplexity_multi_ai_v226_plan, "real-life", "Perplexity Multi AI V226"),
+    ("pi_deepening_v194_plan", pi_deepening_v194_plan, "real-life", "Pi Deepening V194"),
+    ("pi_multi_ai_v194_plan", pi_multi_ai_v194_plan, "real-life", "Pi Multi AI V194"),
+    ("perplexity_deepening_v227_plan", perplexity_deepening_v227_plan, "real-life", "Perplexity Deepening V227"),
+    ("perplexity_multi_ai_v227_plan", perplexity_multi_ai_v227_plan, "real-life", "Perplexity Multi AI V227"),
+    ("perplexity_deepening_v228_plan", perplexity_deepening_v228_plan, "real-life", "Perplexity Deepening V228"),
+    ("perplexity_multi_ai_v228_plan", perplexity_multi_ai_v228_plan, "real-life", "Perplexity Multi AI V228"),
+    ("pi_deepening_v195_plan", pi_deepening_v195_plan, "real-life", "Pi Deepening V195"),
+    ("pi_multi_ai_v195_plan", pi_multi_ai_v195_plan, "real-life", "Pi Multi AI V195"),
+    ("perplexity_deepening_v229_plan", perplexity_deepening_v229_plan, "real-life", "Perplexity Deepening V229"),
+    ("perplexity_multi_ai_v229_plan", perplexity_multi_ai_v229_plan, "real-life", "Perplexity Multi AI V229"),
+    ("pi_deepening_v196_plan", pi_deepening_v196_plan, "real-life", "Pi Deepening V196"),
+    ("pi_multi_ai_v196_plan", pi_multi_ai_v196_plan, "real-life", "Pi Multi AI V196"),
+    ("perplexity_deepening_v230_plan", perplexity_deepening_v230_plan, "real-life", "Perplexity Deepening V230"),
+    ("perplexity_multi_ai_v230_plan", perplexity_multi_ai_v230_plan, "real-life", "Perplexity Multi AI V230"),
+    ("qwen_deepening_max_v100_plan", qwen_deepening_max_v100_plan, "real-life", "Qwen Deepening Max V100"),
+    ("qwen_multi_ai_max_v100_plan", qwen_multi_ai_max_v100_plan, "real-life", "Qwen Multi AI Max V100"),
+    ("perplexity_deepening_v231_plan", perplexity_deepening_v231_plan, "real-life", "Perplexity Deepening V231"),
+    ("perplexity_multi_ai_v231_plan", perplexity_multi_ai_v231_plan, "real-life", "Perplexity Multi AI V231"),
+    ("perplexity_deepening_v232_plan", perplexity_deepening_v232_plan, "real-life", "Perplexity Deepening V232"),
+    ("perplexity_multi_ai_v232_plan", perplexity_multi_ai_v232_plan, "real-life", "Perplexity Multi AI V232"),
+    ("pi_deepening_v197_plan", pi_deepening_v197_plan, "real-life", "Pi Deepening V197"),
+    ("pi_multi_ai_v197_plan", pi_multi_ai_v197_plan, "real-life", "Pi Multi AI V197"),
+    ("perplexity_deepening_v233_plan", perplexity_deepening_v233_plan, "real-life", "Perplexity Deepening V233"),
+    ("perplexity_multi_ai_v233_plan", perplexity_multi_ai_v233_plan, "real-life", "Perplexity Multi AI V233"),
+    ("perplexity_deepening_v234_plan", perplexity_deepening_v234_plan, "real-life", "Perplexity Deepening V234"),
+    ("perplexity_multi_ai_v234_plan", perplexity_multi_ai_v234_plan, "real-life", "Perplexity Multi AI V234"),
+    ("pi_deepening_v198_plan", pi_deepening_v198_plan, "real-life", "Pi Deepening V198"),
+    ("pi_multi_ai_v198_plan", pi_multi_ai_v198_plan, "real-life", "Pi Multi AI V198"),
+    ("perplexity_deepening_v235_plan", perplexity_deepening_v235_plan, "real-life", "Perplexity Deepening V235"),
+    ("perplexity_multi_ai_v235_plan", perplexity_multi_ai_v235_plan, "real-life", "Perplexity Multi AI V235"),
+    ("perplexity_deepening_v236_plan", perplexity_deepening_v236_plan, "real-life", "Perplexity Deepening V236"),
+    ("perplexity_multi_ai_v236_plan", perplexity_multi_ai_v236_plan, "real-life", "Perplexity Multi AI V236"),
+    ("pi_deepening_v199_plan", pi_deepening_v199_plan, "real-life", "Pi Deepening V199"),
+    ("pi_multi_ai_v199_plan", pi_multi_ai_v199_plan, "real-life", "Pi Multi AI V199"),
+    ("perplexity_deepening_v237_plan", perplexity_deepening_v237_plan, "real-life", "Perplexity Deepening V237"),
+    ("perplexity_multi_ai_v237_plan", perplexity_multi_ai_v237_plan, "real-life", "Perplexity Multi AI V237"),
+    ("perplexity_deepening_v238_plan", perplexity_deepening_v238_plan, "real-life", "Perplexity Deepening V238"),
+    ("perplexity_multi_ai_v238_plan", perplexity_multi_ai_v238_plan, "real-life", "Perplexity Multi AI V238"),
+    ("pi_deepening_v200_plan", pi_deepening_v200_plan, "real-life", "Pi Deepening V200"),
+    ("pi_multi_ai_v200_plan", pi_multi_ai_v200_plan, "real-life", "Pi Multi AI V200"),
+    ("perplexity_deepening_v239_plan", perplexity_deepening_v239_plan, "real-life", "Perplexity Deepening V239"),
+    ("perplexity_multi_ai_v239_plan", perplexity_multi_ai_v239_plan, "real-life", "Perplexity Multi AI V239"),
+    ("perplexity_deepening_v240_plan", perplexity_deepening_v240_plan, "real-life", "Perplexity Deepening V240"),
+    ("perplexity_multi_ai_v240_plan", perplexity_multi_ai_v240_plan, "real-life", "Perplexity Multi AI V240"),
+    ("qwen_deepening_max_v101_plan", qwen_deepening_max_v101_plan, "real-life", "Qwen Deepening Max V101"),
+    ("qwen_multi_ai_max_v101_plan", qwen_multi_ai_max_v101_plan, "real-life", "Qwen Multi AI Max V101"),
+    ("perplexity_deepening_v241_plan", perplexity_deepening_v241_plan, "real-life", "Perplexity Deepening V241"),
+    ("perplexity_multi_ai_v241_plan", perplexity_multi_ai_v241_plan, "real-life", "Perplexity Multi AI V241"),
+    ("pi_deepening_v201_plan", pi_deepening_v201_plan, "real-life", "Pi Deepening V201"),
+    ("pi_multi_ai_v201_plan", pi_multi_ai_v201_plan, "real-life", "Pi Multi AI V201"),
+    ("perplexity_deepening_v242_plan", perplexity_deepening_v242_plan, "real-life", "Perplexity Deepening V242"),
+    ("perplexity_multi_ai_v242_plan", perplexity_multi_ai_v242_plan, "real-life", "Perplexity Multi AI V242"),
+    ("perplexity_deepening_v243_plan", perplexity_deepening_v243_plan, "real-life", "Perplexity Deepening V243"),
+    ("perplexity_multi_ai_v243_plan", perplexity_multi_ai_v243_plan, "real-life", "Perplexity Multi AI V243"),
+    ("pi_deepening_v202_plan", pi_deepening_v202_plan, "real-life", "Pi Deepening V202"),
+    ("pi_multi_ai_v202_plan", pi_multi_ai_v202_plan, "real-life", "Pi Multi AI V202"),
+    ("perplexity_deepening_v244_plan", perplexity_deepening_v244_plan, "real-life", "Perplexity Deepening V244"),
+    ("perplexity_multi_ai_v244_plan", perplexity_multi_ai_v244_plan, "real-life", "Perplexity Multi AI V244"),
+    ("perplexity_deepening_v245_plan", perplexity_deepening_v245_plan, "real-life", "Perplexity Deepening V245"),
+    ("perplexity_multi_ai_v245_plan", perplexity_multi_ai_v245_plan, "real-life", "Perplexity Multi AI V245"),
+    ("pi_deepening_v203_plan", pi_deepening_v203_plan, "real-life", "Pi Deepening V203"),
+    ("pi_multi_ai_v203_plan", pi_multi_ai_v203_plan, "real-life", "Pi Multi AI V203"),
+    ("perplexity_deepening_v246_plan", perplexity_deepening_v246_plan, "real-life", "Perplexity Deepening V246"),
+    ("perplexity_multi_ai_v246_plan", perplexity_multi_ai_v246_plan, "real-life", "Perplexity Multi AI V246"),
+    ("perplexity_deepening_v247_plan", perplexity_deepening_v247_plan, "real-life", "Perplexity Deepening V247"),
+    ("perplexity_multi_ai_v247_plan", perplexity_multi_ai_v247_plan, "real-life", "Perplexity Multi AI V247"),
+    ("pi_deepening_v204_plan", pi_deepening_v204_plan, "real-life", "Pi Deepening V204"),
+    ("pi_multi_ai_v204_plan", pi_multi_ai_v204_plan, "real-life", "Pi Multi AI V204"),
+    ("perplexity_deepening_v248_plan", perplexity_deepening_v248_plan, "real-life", "Perplexity Deepening V248"),
+    ("perplexity_multi_ai_v248_plan", perplexity_multi_ai_v248_plan, "real-life", "Perplexity Multi AI V248"),
+    ("perplexity_deepening_v249_plan", perplexity_deepening_v249_plan, "real-life", "Perplexity Deepening V249"),
+    ("perplexity_multi_ai_v249_plan", perplexity_multi_ai_v249_plan, "real-life", "Perplexity Multi AI V249"),
+    ("qwen_deepening_max_v102_plan", qwen_deepening_max_v102_plan, "real-life", "Qwen Deepening Max V102"),
+    ("qwen_multi_ai_max_v102_plan", qwen_multi_ai_max_v102_plan, "real-life", "Qwen Multi AI Max V102"),
+    ("pi_deepening_v205_plan", pi_deepening_v205_plan, "real-life", "Pi Deepening V205"),
+    ("pi_multi_ai_v205_plan", pi_multi_ai_v205_plan, "real-life", "Pi Multi AI V205"),
+    ("perplexity_deepening_v250_plan", perplexity_deepening_v250_plan, "real-life", "Perplexity Deepening V250"),
+    ("perplexity_multi_ai_v250_plan", perplexity_multi_ai_v250_plan, "real-life", "Perplexity Multi AI V250"),
+    ("perplexity_deepening_v251_plan", perplexity_deepening_v251_plan, "real-life", "Perplexity Deepening V251"),
+    ("perplexity_multi_ai_v251_plan", perplexity_multi_ai_v251_plan, "real-life", "Perplexity Multi AI V251"),
+    ("pi_deepening_v206_plan", pi_deepening_v206_plan, "real-life", "Pi Deepening V206"),
+    ("pi_multi_ai_v206_plan", pi_multi_ai_v206_plan, "real-life", "Pi Multi AI V206"),
+    ("perplexity_deepening_v252_plan", perplexity_deepening_v252_plan, "real-life", "Perplexity Deepening V252"),
+    ("perplexity_multi_ai_v252_plan", perplexity_multi_ai_v252_plan, "real-life", "Perplexity Multi AI V252"),
+    ("perplexity_deepening_v253_plan", perplexity_deepening_v253_plan, "real-life", "Perplexity Deepening V253"),
+    ("perplexity_multi_ai_v253_plan", perplexity_multi_ai_v253_plan, "real-life", "Perplexity Multi AI V253"),
+    ("perplexity_deepening_v254_plan", perplexity_deepening_v254_plan, "real-life", "Perplexity Deepening V254"),
+    ("perplexity_multi_ai_v254_plan", perplexity_multi_ai_v254_plan, "real-life", "Perplexity Multi AI V254"),
+    ("pi_deepening_v207_plan", pi_deepening_v207_plan, "real-life", "Pi Deepening V207"),
+    ("pi_multi_ai_v207_plan", pi_multi_ai_v207_plan, "real-life", "Pi Multi AI V207"),
+    ("perplexity_deepening_v255_plan", perplexity_deepening_v255_plan, "real-life", "Perplexity Deepening V255"),
+    ("perplexity_multi_ai_v255_plan", perplexity_multi_ai_v255_plan, "real-life", "Perplexity Multi AI V255"),
+    ("perplexity_deepening_v256_plan", perplexity_deepening_v256_plan, "real-life", "Perplexity Deepening V256"),
+    ("perplexity_multi_ai_v256_plan", perplexity_multi_ai_v256_plan, "real-life", "Perplexity Multi AI V256"),
+    ("pi_deepening_v208_plan", pi_deepening_v208_plan, "real-life", "Pi Deepening V208"),
+    ("pi_multi_ai_v208_plan", pi_multi_ai_v208_plan, "real-life", "Pi Multi AI V208"),
+    ("perplexity_deepening_v257_plan", perplexity_deepening_v257_plan, "real-life", "Perplexity Deepening V257"),
+    ("perplexity_multi_ai_v257_plan", perplexity_multi_ai_v257_plan, "real-life", "Perplexity Multi AI V257"),
+    ("pi_deepening_v209_plan", pi_deepening_v209_plan, "real-life", "Pi Deepening V209"),
+    ("pi_multi_ai_v209_plan", pi_multi_ai_v209_plan, "real-life", "Pi Multi AI V209"),
+    ("perplexity_deepening_v258_plan", perplexity_deepening_v258_plan, "real-life", "Perplexity Deepening V258"),
+    ("perplexity_multi_ai_v258_plan", perplexity_multi_ai_v258_plan, "real-life", "Perplexity Multi AI V258"),
+    ("qwen_deepening_max_v103_plan", qwen_deepening_max_v103_plan, "real-life", "Qwen Deepening Max V103"),
+    ("qwen_multi_ai_max_v103_plan", qwen_multi_ai_max_v103_plan, "real-life", "Qwen Multi AI Max V103"),
+    ("perplexity_deepening_v259_plan", perplexity_deepening_v259_plan, "real-life", "Perplexity Deepening V259"),
+    ("perplexity_multi_ai_v259_plan", perplexity_multi_ai_v259_plan, "real-life", "Perplexity Multi AI V259"),
+    ("perplexity_deepening_v260_plan", perplexity_deepening_v260_plan, "real-life", "Perplexity Deepening V260"),
+    ("perplexity_multi_ai_v260_plan", perplexity_multi_ai_v260_plan, "real-life", "Perplexity Multi AI V260"),
+    ("perplexity_deepening_v261_plan", perplexity_deepening_v261_plan, "real-life", "Perplexity Deepening V261"),
+    ("perplexity_multi_ai_v261_plan", perplexity_multi_ai_v261_plan, "real-life", "Perplexity Multi AI V261"),
+    ("pi_deepening_v210_plan", pi_deepening_v210_plan, "real-life", "Pi Deepening V210"),
+    ("pi_multi_ai_v210_plan", pi_multi_ai_v210_plan, "real-life", "Pi Multi AI V210"),
+    ("perplexity_deepening_v262_plan", perplexity_deepening_v262_plan, "real-life", "Perplexity Deepening V262"),
+    ("perplexity_multi_ai_v262_plan", perplexity_multi_ai_v262_plan, "real-life", "Perplexity Multi AI V262"),
+    ("pi_deepening_v211_plan", pi_deepening_v211_plan, "real-life", "Pi Deepening V211"),
+    ("pi_multi_ai_v211_plan", pi_multi_ai_v211_plan, "real-life", "Pi Multi AI V211"),
+    ("perplexity_deepening_v263_plan", perplexity_deepening_v263_plan, "real-life", "Perplexity Deepening V263"),
+    ("perplexity_multi_ai_v263_plan", perplexity_multi_ai_v263_plan, "real-life", "Perplexity Multi AI V263"),
+    ("perplexity_deepening_v264_plan", perplexity_deepening_v264_plan, "real-life", "Perplexity Deepening V264"),
+    ("perplexity_multi_ai_v264_plan", perplexity_multi_ai_v264_plan, "real-life", "Perplexity Multi AI V264"),
+    ("pi_deepening_v212_plan", pi_deepening_v212_plan, "real-life", "Pi Deepening V212"),
+    ("pi_multi_ai_v212_plan", pi_multi_ai_v212_plan, "real-life", "Pi Multi AI V212"),
+    ("perplexity_deepening_v265_plan", perplexity_deepening_v265_plan, "real-life", "Perplexity Deepening V265"),
+    ("perplexity_multi_ai_v265_plan", perplexity_multi_ai_v265_plan, "real-life", "Perplexity Multi AI V265"),
+    ("perplexity_deepening_v266_plan", perplexity_deepening_v266_plan, "real-life", "Perplexity Deepening V266"),
+    ("perplexity_multi_ai_v266_plan", perplexity_multi_ai_v266_plan, "real-life", "Perplexity Multi AI V266"),
+    ("pi_deepening_v213_plan", pi_deepening_v213_plan, "real-life", "Pi Deepening V213"),
+    ("pi_multi_ai_v213_plan", pi_multi_ai_v213_plan, "real-life", "Pi Multi AI V213"),
+    ("perplexity_deepening_v267_plan", perplexity_deepening_v267_plan, "real-life", "Perplexity Deepening V267"),
+    ("perplexity_multi_ai_v267_plan", perplexity_multi_ai_v267_plan, "real-life", "Perplexity Multi AI V267"),
+    ("qwen_deepening_max_v104_plan", qwen_deepening_max_v104_plan, "real-life", "Qwen Deepening Max V104"),
+    ("qwen_multi_ai_max_v104_plan", qwen_multi_ai_max_v104_plan, "real-life", "Qwen Multi AI Max V104"),
+    ("perplexity_deepening_v268_plan", perplexity_deepening_v268_plan, "real-life", "Perplexity Deepening V268"),
+    ("perplexity_multi_ai_v268_plan", perplexity_multi_ai_v268_plan, "real-life", "Perplexity Multi AI V268"),
+    ("perplexity_deepening_v269_plan", perplexity_deepening_v269_plan, "real-life", "Perplexity Deepening V269"),
+    ("perplexity_multi_ai_v269_plan", perplexity_multi_ai_v269_plan, "real-life", "Perplexity Multi AI V269"),
+    ("perplexity_deepening_v270_plan", perplexity_deepening_v270_plan, "real-life", "Perplexity Deepening V270"),
+    ("perplexity_multi_ai_v270_plan", perplexity_multi_ai_v270_plan, "real-life", "Perplexity Multi AI V270"),
+    ("pi_deepening_v214_plan", pi_deepening_v214_plan, "real-life", "Pi Deepening V214"),
+    ("pi_multi_ai_v214_plan", pi_multi_ai_v214_plan, "real-life", "Pi Multi AI V214"),
+    ("perplexity_deepening_v271_plan", perplexity_deepening_v271_plan, "real-life", "Perplexity Deepening V271"),
+    ("perplexity_multi_ai_v271_plan", perplexity_multi_ai_v271_plan, "real-life", "Perplexity Multi AI V271"),
+    ("pi_deepening_v215_plan", pi_deepening_v215_plan, "real-life", "Pi Deepening V215"),
+    ("pi_multi_ai_v215_plan", pi_multi_ai_v215_plan, "real-life", "Pi Multi AI V215"),
+    ("perplexity_deepening_v272_plan", perplexity_deepening_v272_plan, "real-life", "Perplexity Deepening V272"),
+    ("perplexity_multi_ai_v272_plan", perplexity_multi_ai_v272_plan, "real-life", "Perplexity Multi AI V272"),
+    ("perplexity_deepening_v273_plan", perplexity_deepening_v273_plan, "real-life", "Perplexity Deepening V273"),
+    ("perplexity_multi_ai_v273_plan", perplexity_multi_ai_v273_plan, "real-life", "Perplexity Multi AI V273"),
+    ("pi_deepening_v216_plan", pi_deepening_v216_plan, "real-life", "Pi Deepening V216"),
+    ("pi_multi_ai_v216_plan", pi_multi_ai_v216_plan, "real-life", "Pi Multi AI V216"),
+    ("perplexity_deepening_v274_plan", perplexity_deepening_v274_plan, "real-life", "Perplexity Deepening V274"),
+    ("perplexity_multi_ai_v274_plan", perplexity_multi_ai_v274_plan, "real-life", "Perplexity Multi AI V274"),
+    ("perplexity_deepening_v275_plan", perplexity_deepening_v275_plan, "real-life", "Perplexity Deepening V275"),
+    ("perplexity_multi_ai_v275_plan", perplexity_multi_ai_v275_plan, "real-life", "Perplexity Multi AI V275"),
+    ("pi_deepening_v217_plan", pi_deepening_v217_plan, "real-life", "Pi Deepening V217"),
+    ("pi_multi_ai_v217_plan", pi_multi_ai_v217_plan, "real-life", "Pi Multi AI V217"),
+    ("perplexity_deepening_v276_plan", perplexity_deepening_v276_plan, "real-life", "Perplexity Deepening V276"),
+    ("perplexity_multi_ai_v276_plan", perplexity_multi_ai_v276_plan, "real-life", "Perplexity Multi AI V276"),
+    ("perplexity_deepening_v277_plan", perplexity_deepening_v277_plan, "real-life", "Perplexity Deepening V277"),
+    ("perplexity_multi_ai_v277_plan", perplexity_multi_ai_v277_plan, "real-life", "Perplexity Multi AI V277"),
+    ("perplexity_deepening_v278_plan", perplexity_deepening_v278_plan, "real-life", "Perplexity Deepening V278"),
+    ("perplexity_multi_ai_v278_plan", perplexity_multi_ai_v278_plan, "real-life", "Perplexity Multi AI V278"),
+    ("qwen_deepening_max_v105_plan", qwen_deepening_max_v105_plan, "real-life", "Qwen Deepening Max V105"),
+    ("qwen_multi_ai_max_v105_plan", qwen_multi_ai_max_v105_plan, "real-life", "Qwen Multi AI Max V105"),
+    ("pi_deepening_v218_plan", pi_deepening_v218_plan, "real-life", "Pi Deepening V218"),
+    ("pi_multi_ai_v218_plan", pi_multi_ai_v218_plan, "real-life", "Pi Multi AI V218"),
+    ("perplexity_deepening_v279_plan", perplexity_deepening_v279_plan, "real-life", "Perplexity Deepening V279"),
+    ("perplexity_multi_ai_v279_plan", perplexity_multi_ai_v279_plan, "real-life", "Perplexity Multi AI V279"),
+    ("pi_deepening_v219_plan", pi_deepening_v219_plan, "real-life", "Pi Deepening V219"),
+    ("pi_multi_ai_v219_plan", pi_multi_ai_v219_plan, "real-life", "Pi Multi AI V219"),
+    ("perplexity_deepening_v280_plan", perplexity_deepening_v280_plan, "real-life", "Perplexity Deepening V280"),
+    ("perplexity_multi_ai_v280_plan", perplexity_multi_ai_v280_plan, "real-life", "Perplexity Multi AI V280"),
+    ("perplexity_deepening_v281_plan", perplexity_deepening_v281_plan, "real-life", "Perplexity Deepening V281"),
+    ("perplexity_multi_ai_v281_plan", perplexity_multi_ai_v281_plan, "real-life", "Perplexity Multi AI V281"),
+    ("pi_deepening_v220_plan", pi_deepening_v220_plan, "real-life", "Pi Deepening V220"),
+    ("pi_multi_ai_v220_plan", pi_multi_ai_v220_plan, "real-life", "Pi Multi AI V220"),
+    ("perplexity_deepening_v282_plan", perplexity_deepening_v282_plan, "real-life", "Perplexity Deepening V282"),
+    ("perplexity_multi_ai_v282_plan", perplexity_multi_ai_v282_plan, "real-life", "Perplexity Multi AI V282"),
+    ("perplexity_deepening_v283_plan", perplexity_deepening_v283_plan, "real-life", "Perplexity Deepening V283"),
+    ("perplexity_multi_ai_v283_plan", perplexity_multi_ai_v283_plan, "real-life", "Perplexity Multi AI V283"),
+    ("pi_deepening_v221_plan", pi_deepening_v221_plan, "real-life", "Pi Deepening V221"),
+    ("pi_multi_ai_v221_plan", pi_multi_ai_v221_plan, "real-life", "Pi Multi AI V221"),
+    ("perplexity_deepening_v284_plan", perplexity_deepening_v284_plan, "real-life", "Perplexity Deepening V284"),
+    ("perplexity_multi_ai_v284_plan", perplexity_multi_ai_v284_plan, "real-life", "Perplexity Multi AI V284"),
+    ("perplexity_deepening_v285_plan", perplexity_deepening_v285_plan, "real-life", "Perplexity Deepening V285"),
+    ("perplexity_multi_ai_v285_plan", perplexity_multi_ai_v285_plan, "real-life", "Perplexity Multi AI V285"),
+    ("pi_deepening_v222_plan", pi_deepening_v222_plan, "real-life", "Pi Deepening V222"),
+    ("pi_multi_ai_v222_plan", pi_multi_ai_v222_plan, "real-life", "Pi Multi AI V222"),
+    ("perplexity_deepening_v286_plan", perplexity_deepening_v286_plan, "real-life", "Perplexity Deepening V286"),
+    ("perplexity_multi_ai_v286_plan", perplexity_multi_ai_v286_plan, "real-life", "Perplexity Multi AI V286"),
+    ("qwen_deepening_max_v106_plan", qwen_deepening_max_v106_plan, "real-life", "Qwen Deepening Max V106"),
+    ("qwen_multi_ai_max_v106_plan", qwen_multi_ai_max_v106_plan, "real-life", "Qwen Multi AI Max V106"),
+    ("perplexity_deepening_v287_plan", perplexity_deepening_v287_plan, "real-life", "Perplexity Deepening V287"),
+    ("perplexity_multi_ai_v287_plan", perplexity_multi_ai_v287_plan, "real-life", "Perplexity Multi AI V287"),
+    ("perplexity_deepening_v288_plan", perplexity_deepening_v288_plan, "real-life", "Perplexity Deepening V288"),
+    ("perplexity_multi_ai_v288_plan", perplexity_multi_ai_v288_plan, "real-life", "Perplexity Multi AI V288"),
+    ("pi_deepening_v223_plan", pi_deepening_v223_plan, "real-life", "Pi Deepening V223"),
+    ("pi_multi_ai_v223_plan", pi_multi_ai_v223_plan, "real-life", "Pi Multi AI V223"),
+    ("perplexity_deepening_v289_plan", perplexity_deepening_v289_plan, "real-life", "Perplexity Deepening V289"),
+    ("perplexity_multi_ai_v289_plan", perplexity_multi_ai_v289_plan, "real-life", "Perplexity Multi AI V289"),
+    ("pi_deepening_v224_plan", pi_deepening_v224_plan, "real-life", "Pi Deepening V224"),
+    ("pi_multi_ai_v224_plan", pi_multi_ai_v224_plan, "real-life", "Pi Multi AI V224"),
+    ("perplexity_deepening_v290_plan", perplexity_deepening_v290_plan, "real-life", "Perplexity Deepening V290"),
+    ("perplexity_multi_ai_v290_plan", perplexity_multi_ai_v290_plan, "real-life", "Perplexity Multi AI V290"),
+    ("perplexity_deepening_v291_plan", perplexity_deepening_v291_plan, "real-life", "Perplexity Deepening V291"),
+    ("perplexity_multi_ai_v291_plan", perplexity_multi_ai_v291_plan, "real-life", "Perplexity Multi AI V291"),
+    ("pi_deepening_v225_plan", pi_deepening_v225_plan, "real-life", "Pi Deepening V225"),
+    ("pi_multi_ai_v225_plan", pi_multi_ai_v225_plan, "real-life", "Pi Multi AI V225"),
+    ("perplexity_deepening_v292_plan", perplexity_deepening_v292_plan, "real-life", "Perplexity Deepening V292"),
+    ("perplexity_multi_ai_v292_plan", perplexity_multi_ai_v292_plan, "real-life", "Perplexity Multi AI V292"),
+    ("perplexity_deepening_v293_plan", perplexity_deepening_v293_plan, "real-life", "Perplexity Deepening V293"),
+    ("perplexity_multi_ai_v293_plan", perplexity_multi_ai_v293_plan, "real-life", "Perplexity Multi AI V293"),
+    ("pi_deepening_v226_plan", pi_deepening_v226_plan, "real-life", "Pi Deepening V226"),
+    ("pi_multi_ai_v226_plan", pi_multi_ai_v226_plan, "real-life", "Pi Multi AI V226"),
+    ("perplexity_deepening_v294_plan", perplexity_deepening_v294_plan, "real-life", "Perplexity Deepening V294"),
+    ("perplexity_multi_ai_v294_plan", perplexity_multi_ai_v294_plan, "real-life", "Perplexity Multi AI V294"),
+    ("perplexity_deepening_v295_plan", perplexity_deepening_v295_plan, "real-life", "Perplexity Deepening V295"),
+    ("perplexity_multi_ai_v295_plan", perplexity_multi_ai_v295_plan, "real-life", "Perplexity Multi AI V295"),
+    ("pi_deepening_v227_plan", pi_deepening_v227_plan, "real-life", "Pi Deepening V227"),
+    ("pi_multi_ai_v227_plan", pi_multi_ai_v227_plan, "real-life", "Pi Multi AI V227"),
+    ("perplexity_deepening_v296_plan", perplexity_deepening_v296_plan, "real-life", "Perplexity Deepening V296"),
+    ("perplexity_multi_ai_v296_plan", perplexity_multi_ai_v296_plan, "real-life", "Perplexity Multi AI V296"),
+    ("qwen_deepening_max_v107_plan", qwen_deepening_max_v107_plan, "real-life", "Qwen Deepening Max V107"),
+    ("qwen_multi_ai_max_v107_plan", qwen_multi_ai_max_v107_plan, "real-life", "Qwen Multi AI Max V107"),
+    ("perplexity_deepening_v297_plan", perplexity_deepening_v297_plan, "real-life", "Perplexity Deepening V297"),
+    ("perplexity_multi_ai_v297_plan", perplexity_multi_ai_v297_plan, "real-life", "Perplexity Multi AI V297"),
+    ("perplexity_deepening_v298_plan", perplexity_deepening_v298_plan, "real-life", "Perplexity Deepening V298"),
+    ("perplexity_multi_ai_v298_plan", perplexity_multi_ai_v298_plan, "real-life", "Perplexity Multi AI V298"),
+    ("pi_deepening_v228_plan", pi_deepening_v228_plan, "real-life", "Pi Deepening V228"),
+    ("pi_multi_ai_v228_plan", pi_multi_ai_v228_plan, "real-life", "Pi Multi AI V228"),
+    ("perplexity_deepening_v299_plan", perplexity_deepening_v299_plan, "real-life", "Perplexity Deepening V299"),
+    ("perplexity_multi_ai_v299_plan", perplexity_multi_ai_v299_plan, "real-life", "Perplexity Multi AI V299"),
+    ("pi_deepening_v229_plan", pi_deepening_v229_plan, "real-life", "Pi Deepening V229"),
+    ("pi_multi_ai_v229_plan", pi_multi_ai_v229_plan, "real-life", "Pi Multi AI V229"),
+    ("perplexity_deepening_v300_plan", perplexity_deepening_v300_plan, "real-life", "Perplexity Deepening V300"),
+    ("perplexity_multi_ai_v300_plan", perplexity_multi_ai_v300_plan, "real-life", "Perplexity Multi AI V300"),
+    ("pi_deepening_v230_plan", pi_deepening_v230_plan, "real-life", "Pi Deepening V230"),
+    ("pi_multi_ai_v230_plan", pi_multi_ai_v230_plan, "real-life", "Pi Multi AI V230"),
+    ("perplexity_deepening_v301_plan", perplexity_deepening_v301_plan, "real-life", "Perplexity Deepening V301"),
+    ("perplexity_multi_ai_v301_plan", perplexity_multi_ai_v301_plan, "real-life", "Perplexity Multi AI V301"),
+    ("pi_deepening_v231_plan", pi_deepening_v231_plan, "real-life", "Pi Deepening V231"),
+    ("pi_multi_ai_v231_plan", pi_multi_ai_v231_plan, "real-life", "Pi Multi AI V231"),
+    ("perplexity_deepening_v302_plan", perplexity_deepening_v302_plan, "real-life", "Perplexity Deepening V302"),
+    ("perplexity_multi_ai_v302_plan", perplexity_multi_ai_v302_plan, "real-life", "Perplexity Multi AI V302"),
+    ("perplexity_deepening_v303_plan", perplexity_deepening_v303_plan, "real-life", "Perplexity Deepening V303"),
+    ("perplexity_multi_ai_v303_plan", perplexity_multi_ai_v303_plan, "real-life", "Perplexity Multi AI V303"),
+    ("qwen_deepening_max_v108_plan", qwen_deepening_max_v108_plan, "real-life", "Qwen Deepening Max V108"),
+    ("qwen_multi_ai_max_v108_plan", qwen_multi_ai_max_v108_plan, "real-life", "Qwen Multi AI Max V108"),
+    ("perplexity_deepening_v304_plan", perplexity_deepening_v304_plan, "real-life", "Perplexity Deepening V304"),
+    ("perplexity_multi_ai_v304_plan", perplexity_multi_ai_v304_plan, "real-life", "Perplexity Multi AI V304"),
+    ("pi_deepening_v232_plan", pi_deepening_v232_plan, "real-life", "Pi Deepening V232"),
+    ("pi_multi_ai_v232_plan", pi_multi_ai_v232_plan, "real-life", "Pi Multi AI V232"),
+    ("perplexity_deepening_v305_plan", perplexity_deepening_v305_plan, "real-life", "Perplexity Deepening V305"),
+    ("perplexity_multi_ai_v305_plan", perplexity_multi_ai_v305_plan, "real-life", "Perplexity Multi AI V305"),
+    ("perplexity_deepening_v306_plan", perplexity_deepening_v306_plan, "real-life", "Perplexity Deepening V306"),
+    ("perplexity_multi_ai_v306_plan", perplexity_multi_ai_v306_plan, "real-life", "Perplexity Multi AI V306"),
+    ("pi_deepening_v233_plan", pi_deepening_v233_plan, "real-life", "Pi Deepening V233"),
+    ("pi_multi_ai_v233_plan", pi_multi_ai_v233_plan, "real-life", "Pi Multi AI V233"),
+    ("perplexity_deepening_v307_plan", perplexity_deepening_v307_plan, "real-life", "Perplexity Deepening V307"),
+    ("perplexity_multi_ai_v307_plan", perplexity_multi_ai_v307_plan, "real-life", "Perplexity Multi AI V307"),
+    ("perplexity_deepening_v308_plan", perplexity_deepening_v308_plan, "real-life", "Perplexity Deepening V308"),
+    ("perplexity_multi_ai_v308_plan", perplexity_multi_ai_v308_plan, "real-life", "Perplexity Multi AI V308"),
+    ("pi_deepening_v234_plan", pi_deepening_v234_plan, "real-life", "Pi Deepening V234"),
+    ("pi_multi_ai_v234_plan", pi_multi_ai_v234_plan, "real-life", "Pi Multi AI V234"),
+    ("perplexity_deepening_v309_plan", perplexity_deepening_v309_plan, "real-life", "Perplexity Deepening V309"),
+    ("perplexity_multi_ai_v309_plan", perplexity_multi_ai_v309_plan, "real-life", "Perplexity Multi AI V309"),
+    ("perplexity_deepening_v310_plan", perplexity_deepening_v310_plan, "real-life", "Perplexity Deepening V310"),
+    ("perplexity_multi_ai_v310_plan", perplexity_multi_ai_v310_plan, "real-life", "Perplexity Multi AI V310"),
+    ("pi_deepening_v235_plan", pi_deepening_v235_plan, "real-life", "Pi Deepening V235"),
+    ("pi_multi_ai_v235_plan", pi_multi_ai_v235_plan, "real-life", "Pi Multi AI V235"),
+    ("perplexity_deepening_v311_plan", perplexity_deepening_v311_plan, "real-life", "Perplexity Deepening V311"),
+    ("perplexity_multi_ai_v311_plan", perplexity_multi_ai_v311_plan, "real-life", "Perplexity Multi AI V311"),
+    ("perplexity_deepening_v312_plan", perplexity_deepening_v312_plan, "real-life", "Perplexity Deepening V312"),
+    ("perplexity_multi_ai_v312_plan", perplexity_multi_ai_v312_plan, "real-life", "Perplexity Multi AI V312"),
+    ("qwen_deepening_max_v109_plan", qwen_deepening_max_v109_plan, "real-life", "Qwen Deepening Max V109"),
+    ("qwen_multi_ai_max_v109_plan", qwen_multi_ai_max_v109_plan, "real-life", "Qwen Multi AI Max V109"),
+    ("perplexity_deepening_v313_plan", perplexity_deepening_v313_plan, "real-life", "Perplexity Deepening V313"),
+    ("perplexity_multi_ai_v313_plan", perplexity_multi_ai_v313_plan, "real-life", "Perplexity Multi AI V313"),
+    ("pi_deepening_v236_plan", pi_deepening_v236_plan, "real-life", "Pi Deepening V236"),
+    ("pi_multi_ai_v236_plan", pi_multi_ai_v236_plan, "real-life", "Pi Multi AI V236"),
+    ("perplexity_deepening_v314_plan", perplexity_deepening_v314_plan, "real-life", "Perplexity Deepening V314"),
+    ("perplexity_multi_ai_v314_plan", perplexity_multi_ai_v314_plan, "real-life", "Perplexity Multi AI V314"),
+    ("pi_deepening_v237_plan", pi_deepening_v237_plan, "real-life", "Pi Deepening V237"),
+    ("pi_multi_ai_v237_plan", pi_multi_ai_v237_plan, "real-life", "Pi Multi AI V237"),
+    ("perplexity_deepening_v315_plan", perplexity_deepening_v315_plan, "real-life", "Perplexity Deepening V315"),
+    ("perplexity_multi_ai_v315_plan", perplexity_multi_ai_v315_plan, "real-life", "Perplexity Multi AI V315"),
+    ("pi_deepening_v238_plan", pi_deepening_v238_plan, "real-life", "Pi Deepening V238"),
+    ("pi_multi_ai_v238_plan", pi_multi_ai_v238_plan, "real-life", "Pi Multi AI V238"),
+    ("perplexity_deepening_v316_plan", perplexity_deepening_v316_plan, "real-life", "Perplexity Deepening V316"),
+    ("perplexity_multi_ai_v316_plan", perplexity_multi_ai_v316_plan, "real-life", "Perplexity Multi AI V316"),
+    ("pi_deepening_v239_plan", pi_deepening_v239_plan, "real-life", "Pi Deepening V239"),
+    ("pi_multi_ai_v239_plan", pi_multi_ai_v239_plan, "real-life", "Pi Multi AI V239"),
+    ("perplexity_deepening_v317_plan", perplexity_deepening_v317_plan, "real-life", "Perplexity Deepening V317"),
+    ("perplexity_multi_ai_v317_plan", perplexity_multi_ai_v317_plan, "real-life", "Perplexity Multi AI V317"),
+    ("qwen_deepening_max_v110_plan", qwen_deepening_max_v110_plan, "real-life", "Qwen Deepening Max V110"),
+    ("qwen_multi_ai_max_v110_plan", qwen_multi_ai_max_v110_plan, "real-life", "Qwen Multi AI Max V110"),
+    ("perplexity_deepening_v318_plan", perplexity_deepening_v318_plan, "real-life", "Perplexity Deepening V318"),
+    ("perplexity_multi_ai_v318_plan", perplexity_multi_ai_v318_plan, "real-life", "Perplexity Multi AI V318"),
+    ("pi_deepening_v240_plan", pi_deepening_v240_plan, "real-life", "Pi Deepening V240"),
+    ("pi_multi_ai_v240_plan", pi_multi_ai_v240_plan, "real-life", "Pi Multi AI V240"),
+    ("perplexity_deepening_v319_plan", perplexity_deepening_v319_plan, "real-life", "Perplexity Deepening V319"),
+    ("perplexity_multi_ai_v319_plan", perplexity_multi_ai_v319_plan, "real-life", "Perplexity Multi AI V319"),
+    ("perplexity_deepening_v320_plan", perplexity_deepening_v320_plan, "real-life", "Perplexity Deepening V320"),
+    ("perplexity_multi_ai_v320_plan", perplexity_multi_ai_v320_plan, "real-life", "Perplexity Multi AI V320"),
+    ("pi_deepening_v241_plan", pi_deepening_v241_plan, "real-life", "Pi Deepening V241"),
+    ("pi_multi_ai_v241_plan", pi_multi_ai_v241_plan, "real-life", "Pi Multi AI V241"),
+    ("perplexity_deepening_v321_plan", perplexity_deepening_v321_plan, "real-life", "Perplexity Deepening V321"),
+    ("perplexity_multi_ai_v321_plan", perplexity_multi_ai_v321_plan, "real-life", "Perplexity Multi AI V321"),
+    ("perplexity_deepening_v322_plan", perplexity_deepening_v322_plan, "real-life", "Perplexity Deepening V322"),
+    ("perplexity_multi_ai_v322_plan", perplexity_multi_ai_v322_plan, "real-life", "Perplexity Multi AI V322"),
+    ("pi_deepening_v242_plan", pi_deepening_v242_plan, "real-life", "Pi Deepening V242"),
+    ("pi_multi_ai_v242_plan", pi_multi_ai_v242_plan, "real-life", "Pi Multi AI V242"),
+    ("perplexity_deepening_v323_plan", perplexity_deepening_v323_plan, "real-life", "Perplexity Deepening V323"),
+    ("perplexity_multi_ai_v323_plan", perplexity_multi_ai_v323_plan, "real-life", "Perplexity Multi AI V323"),
+    ("pi_deepening_v243_plan", pi_deepening_v243_plan, "real-life", "Pi Deepening V243"),
+    ("pi_multi_ai_v243_plan", pi_multi_ai_v243_plan, "real-life", "Pi Multi AI V243"),
+    ("perplexity_deepening_v324_plan", perplexity_deepening_v324_plan, "real-life", "Perplexity Deepening V324"),
+    ("perplexity_multi_ai_v324_plan", perplexity_multi_ai_v324_plan, "real-life", "Perplexity Multi AI V324"),
+    ("perplexity_deepening_v325_plan", perplexity_deepening_v325_plan, "real-life", "Perplexity Deepening V325"),
+    ("perplexity_multi_ai_v325_plan", perplexity_multi_ai_v325_plan, "real-life", "Perplexity Multi AI V325"),
+    ("duck_deepening_v188_plan", duck_deepening_v188_plan, "real-life", "Duck Deepening V188"),
+    ("duck_multi_ai_v188_plan", duck_multi_ai_v188_plan, "real-life", "Duck Multi AI V188"),
+    ("qwen_deepening_max_v111_plan", qwen_deepening_max_v111_plan, "real-life", "Qwen Deepening Max V111"),
+    ("qwen_multi_ai_max_v111_plan", qwen_multi_ai_max_v111_plan, "real-life", "Qwen Multi AI Max V111"),
+    ("duck_deepening_v189_plan", duck_deepening_v189_plan, "real-life", "Duck Deepening V189"),
+    ("duck_multi_ai_v189_plan", duck_multi_ai_v189_plan, "real-life", "Duck Multi AI V189"),
+    ("perplexity_deepening_v326_plan", perplexity_deepening_v326_plan, "real-life", "Perplexity Deepening V326"),
+    ("perplexity_multi_ai_v326_plan", perplexity_multi_ai_v326_plan, "real-life", "Perplexity Multi AI V326"),
+    ("duck_deepening_v190_plan", duck_deepening_v190_plan, "real-life", "Duck Deepening V190"),
+    ("duck_multi_ai_v190_plan", duck_multi_ai_v190_plan, "real-life", "Duck Multi AI V190"),
+    ("pi_deepening_v244_plan", pi_deepening_v244_plan, "real-life", "Pi Deepening V244"),
+    ("pi_multi_ai_v244_plan", pi_multi_ai_v244_plan, "real-life", "Pi Multi AI V244"),
+    ("perplexity_deepening_v327_plan", perplexity_deepening_v327_plan, "real-life", "Perplexity Deepening V327"),
+    ("perplexity_multi_ai_v327_plan", perplexity_multi_ai_v327_plan, "real-life", "Perplexity Multi AI V327"),
+    ("duck_deepening_v191_plan", duck_deepening_v191_plan, "real-life", "Duck Deepening V191"),
+    ("duck_multi_ai_v191_plan", duck_multi_ai_v191_plan, "real-life", "Duck Multi AI V191"),
+    ("pi_deepening_v245_plan", pi_deepening_v245_plan, "real-life", "Pi Deepening V245"),
+    ("pi_multi_ai_v245_plan", pi_multi_ai_v245_plan, "real-life", "Pi Multi AI V245"),
+    ("duck_deepening_v192_plan", duck_deepening_v192_plan, "real-life", "Duck Deepening V192"),
+    ("duck_multi_ai_v192_plan", duck_multi_ai_v192_plan, "real-life", "Duck Multi AI V192"),
+    ("perplexity_deepening_v328_plan", perplexity_deepening_v328_plan, "real-life", "Perplexity Deepening V328"),
+    ("perplexity_multi_ai_v328_plan", perplexity_multi_ai_v328_plan, "real-life", "Perplexity Multi AI V328"),
+    ("pi_deepening_v246_plan", pi_deepening_v246_plan, "real-life", "Pi Deepening V246"),
+    ("pi_multi_ai_v246_plan", pi_multi_ai_v246_plan, "real-life", "Pi Multi AI V246"),
+    ("mistral_deepening_v13_plan", mistral_deepening_v13_plan, "real-life", "Mistral Deepening V13"),
+    ("mistral_multi_ai_v13_plan", mistral_multi_ai_v13_plan, "real-life", "Mistral Multi AI V13"),
+    ("qwen_deepening_max_v112_plan", qwen_deepening_max_v112_plan, "real-life", "Qwen Deepening Max V112"),
+    ("qwen_multi_ai_max_v112_plan", qwen_multi_ai_max_v112_plan, "real-life", "Qwen Multi AI Max V112"),
+    ("mistral_deepening_v14_plan", mistral_deepening_v14_plan, "real-life", "Mistral Deepening V14"),
+    ("mistral_multi_ai_v14_plan", mistral_multi_ai_v14_plan, "real-life", "Mistral Multi AI V14"),
+    ("pi_deepening_v247_plan", pi_deepening_v247_plan, "real-life", "Pi Deepening V247"),
+    ("pi_multi_ai_v247_plan", pi_multi_ai_v247_plan, "real-life", "Pi Multi AI V247"),
+    ("mistral_deepening_v15_plan", mistral_deepening_v15_plan, "real-life", "Mistral Deepening V15"),
+    ("mistral_multi_ai_v15_plan", mistral_multi_ai_v15_plan, "real-life", "Mistral Multi AI V15"),
+    ("mistral_deepening_v16_plan", mistral_deepening_v16_plan, "real-life", "Mistral Deepening V16"),
+    ("mistral_multi_ai_v16_plan", mistral_multi_ai_v16_plan, "real-life", "Mistral Multi AI V16"),
+    ("pi_deepening_v248_plan", pi_deepening_v248_plan, "real-life", "Pi Deepening V248"),
+    ("pi_multi_ai_v248_plan", pi_multi_ai_v248_plan, "real-life", "Pi Multi AI V248"),
+    ("pi_deepening_v249_plan", pi_deepening_v249_plan, "real-life", "Pi Deepening V249"),
+    ("pi_multi_ai_v249_plan", pi_multi_ai_v249_plan, "real-life", "Pi Multi AI V249"),
+    ("duck_deepening_v193_plan", duck_deepening_v193_plan, "real-life", "Duck Deepening V193"),
+    ("duck_multi_ai_v193_plan", duck_multi_ai_v193_plan, "real-life", "Duck Multi AI V193"),
+    ("perplexity_deepening_v329_plan", perplexity_deepening_v329_plan, "real-life", "Perplexity Deepening V329"),
+    ("perplexity_multi_ai_v329_plan", perplexity_multi_ai_v329_plan, "real-life", "Perplexity Multi AI V329"),
+    ("pi_deepening_v250_plan", pi_deepening_v250_plan, "real-life", "Pi Deepening V250"),
+    ("pi_multi_ai_v250_plan", pi_multi_ai_v250_plan, "real-life", "Pi Multi AI V250"),
+    ("duck_deepening_v194_plan", duck_deepening_v194_plan, "real-life", "Duck Deepening V194"),
+    ("duck_multi_ai_v194_plan", duck_multi_ai_v194_plan, "real-life", "Duck Multi AI V194"),
+    ("perplexity_deepening_v330_plan", perplexity_deepening_v330_plan, "real-life", "Perplexity Deepening V330"),
+    ("perplexity_multi_ai_v330_plan", perplexity_multi_ai_v330_plan, "real-life", "Perplexity Multi AI V330"),
+    ("duck_deepening_v195_plan", duck_deepening_v195_plan, "real-life", "Duck Deepening V195"),
+    ("duck_multi_ai_v195_plan", duck_multi_ai_v195_plan, "real-life", "Duck Multi AI V195"),
+    ("perplexity_deepening_v331_plan", perplexity_deepening_v331_plan, "real-life", "Perplexity Deepening V331"),
+    ("perplexity_multi_ai_v331_plan", perplexity_multi_ai_v331_plan, "real-life", "Perplexity Multi AI V331"),
+    ("duck_deepening_v196_plan", duck_deepening_v196_plan, "real-life", "Duck Deepening V196"),
+    ("duck_multi_ai_v196_plan", duck_multi_ai_v196_plan, "real-life", "Duck Multi AI V196"),
+    ("perplexity_deepening_v332_plan", perplexity_deepening_v332_plan, "real-life", "Perplexity Deepening V332"),
+    ("perplexity_multi_ai_v332_plan", perplexity_multi_ai_v332_plan, "real-life", "Perplexity Multi AI V332"),
+    ("qwen_deepening_max_v113_plan", qwen_deepening_max_v113_plan, "real-life", "Qwen Deepening Max V113"),
+    ("qwen_multi_ai_max_v113_plan", qwen_multi_ai_max_v113_plan, "real-life", "Qwen Multi AI Max V113"),
+    ("duck_deepening_v197_plan", duck_deepening_v197_plan, "real-life", "Duck Deepening V197"),
+    ("duck_multi_ai_v197_plan", duck_multi_ai_v197_plan, "real-life", "Duck Multi AI V197"),
+    ("pi_deepening_v251_plan", pi_deepening_v251_plan, "real-life", "Pi Deepening V251"),
+    ("pi_multi_ai_v251_plan", pi_multi_ai_v251_plan, "real-life", "Pi Multi AI V251"),
+    ("duck_deepening_v198_plan", duck_deepening_v198_plan, "real-life", "Duck Deepening V198"),
+    ("duck_multi_ai_v198_plan", duck_multi_ai_v198_plan, "real-life", "Duck Multi AI V198"),
+    ("perplexity_deepening_v333_plan", perplexity_deepening_v333_plan, "real-life", "Perplexity Deepening V333"),
+    ("perplexity_multi_ai_v333_plan", perplexity_multi_ai_v333_plan, "real-life", "Perplexity Multi AI V333"),
+    ("duck_deepening_v199_plan", duck_deepening_v199_plan, "real-life", "Duck Deepening V199"),
+    ("duck_multi_ai_v199_plan", duck_multi_ai_v199_plan, "real-life", "Duck Multi AI V199"),
+    ("pi_deepening_v252_plan", pi_deepening_v252_plan, "real-life", "Pi Deepening V252"),
+    ("pi_multi_ai_v252_plan", pi_multi_ai_v252_plan, "real-life", "Pi Multi AI V252"),
+    ("perplexity_deepening_v334_plan", perplexity_deepening_v334_plan, "real-life", "Perplexity_Deepening_V334"),
+    ("perplexity_multi_ai_v334_plan", perplexity_multi_ai_v334_plan, "real-life", "Perplexity_Multi_AI_V334"),
+    ("duck_deepening_v200_plan", duck_deepening_v200_plan, "real-life", "Duck_Deepening_V200"),
+    ("duck_multi_ai_v200_plan", duck_multi_ai_v200_plan, "real-life", "Duck_Multi_AI_V200"),
+    ("duck_deepening_v201_plan", duck_deepening_v201_plan, "real-life", "Duck Deepening V201"),
+    ("duck_multi_ai_v201_plan", duck_multi_ai_v201_plan, "real-life", "Duck Multi AI V201"),
+    ("perplexity_deepening_v335_plan", perplexity_deepening_v335_plan, "real-life", "Perplexity Deepening V335"),
+    ("perplexity_multi_ai_v335_plan", perplexity_multi_ai_v335_plan, "real-life", "Perplexity Multi AI V335"),
+    ("pi_deepening_v253_plan", pi_deepening_v253_plan, "real-life", "Pi Deepening V253"),
+    ("pi_multi_ai_v253_plan", pi_multi_ai_v253_plan, "real-life", "Pi Multi AI V253"),
+    ("duck_deepening_v202_plan", duck_deepening_v202_plan, "real-life", "Duck Deepening V202"),
+    ("duck_multi_ai_v202_plan", duck_multi_ai_v202_plan, "real-life", "Duck Multi AI V202"),
+    ("perplexity_deepening_v336_plan", perplexity_deepening_v336_plan, "real-life", "Perplexity Deepening V336"),
+    ("perplexity_multi_ai_v336_plan", perplexity_multi_ai_v336_plan, "real-life", "Perplexity Multi AI V336"),
+    ("pi_deepening_v254_plan", pi_deepening_v254_plan, "real-life", "Pi Deepening V254"),
+    ("pi_multi_ai_v254_plan", pi_multi_ai_v254_plan, "real-life", "Pi Multi AI V254"),
+    ("duck_deepening_v203_plan", duck_deepening_v203_plan, "real-life", "Duck Deepening V203"),
+    ("duck_multi_ai_v203_plan", duck_multi_ai_v203_plan, "real-life", "Duck Multi AI V203"),
+    ("perplexity_deepening_v337_plan", perplexity_deepening_v337_plan, "real-life", "Perplexity Deepening V337"),
+    ("perplexity_multi_ai_v337_plan", perplexity_multi_ai_v337_plan, "real-life", "Perplexity Multi AI V337"),
+    ("duck_deepening_v204_plan", duck_deepening_v204_plan, "real-life", "Duck Deepening V204"),
+    ("duck_multi_ai_v204_plan", duck_multi_ai_v204_plan, "real-life", "Duck Multi AI V204"),
+    ("perplexity_deepening_v338_plan", perplexity_deepening_v338_plan, "real-life", "Perplexity Deepening V338"),
+    ("perplexity_multi_ai_v338_plan", perplexity_multi_ai_v338_plan, "real-life", "Perplexity Multi AI V338"),
+    ("pi_deepening_v255_plan", pi_deepening_v255_plan, "real-life", "Pi Deepening V255"),
+    ("pi_multi_ai_v255_plan", pi_multi_ai_v255_plan, "real-life", "Pi Multi AI V255"),
+    ("duck_deepening_v205_plan", duck_deepening_v205_plan, "real-life", "Duck Deepening V205"),
+    ("duck_multi_ai_v205_plan", duck_multi_ai_v205_plan, "real-life", "Duck Multi AI V205"),
+    ("perplexity_deepening_v339_plan", perplexity_deepening_v339_plan, "real-life", "Perplexity Deepening V339"),
+    ("perplexity_multi_ai_v339_plan", perplexity_multi_ai_v339_plan, "real-life", "Perplexity Multi AI V339"),
+    ("qwen_deepening_max_v114_plan", qwen_deepening_max_v114_plan, "real-life", "Qwen Deepening Max V114"),
+    ("qwen_multi_ai_max_v114_plan", qwen_multi_ai_max_v114_plan, "real-life", "Qwen Multi AI Max V114"),
+    ("duck_deepening_v206_plan", duck_deepening_v206_plan, "real-life", "Duck_Deepening_V206"),
+    ("duck_multi_ai_v206_plan", duck_multi_ai_v206_plan, "real-life", "Duck_Multi_AI_V206"),
+    ("perplexity_deepening_v340_plan", perplexity_deepening_v340_plan, "real-life", "Perplexity_Deepening_V340"),
+    ("perplexity_multi_ai_v340_plan", perplexity_multi_ai_v340_plan, "real-life", "Perplexity_Multi_AI_V340"),
+    ("duck_deepening_v207_plan", duck_deepening_v207_plan, "real-life", "Duck Deepening V207"),
+    ("duck_multi_ai_v207_plan", duck_multi_ai_v207_plan, "real-life", "Duck Multi AI V207"),
+    ("pi_deepening_v256_plan", pi_deepening_v256_plan, "real-life", "Pi_Deepening_V256"),
+    ("pi_multi_ai_v256_plan", pi_multi_ai_v256_plan, "real-life", "Pi_Multi_AI_V256"),
+    ("perplexity_deepening_v341_plan", perplexity_deepening_v341_plan, "real-life", "Perplexity_Deepening_V341"),
+    ("perplexity_multi_ai_v341_plan", perplexity_multi_ai_v341_plan, "real-life", "Perplexity_Multi_AI_V341"),
+    ("duck_deepening_v208_plan", duck_deepening_v208_plan, "real-life", "Duck Deepening V208"),
+    ("duck_multi_ai_v208_plan", duck_multi_ai_v208_plan, "real-life", "Duck Multi AI V208"),
+    ("duck_deepening_v209_plan", duck_deepening_v209_plan, "real-life", "Duck Deepening V209"),
+    ("duck_multi_ai_v209_plan", duck_multi_ai_v209_plan, "real-life", "Duck Multi AI V209"),
+    ("perplexity_deepening_v342_plan", perplexity_deepening_v342_plan, "real-life", "Perplexity Deepening V342"),
+    ("perplexity_multi_ai_v342_plan", perplexity_multi_ai_v342_plan, "real-life", "Perplexity Multi AI V342"),
+    ("duck_deepening_v210_plan", duck_deepening_v210_plan, "real-life", "Duck Deepening V210"),
+    ("duck_multi_ai_v210_plan", duck_multi_ai_v210_plan, "real-life", "Duck Multi AI V210"),
+    ("pi_deepening_v257_plan", pi_deepening_v257_plan, "real-life", "Pi Deepening V257"),
+    ("pi_multi_ai_v257_plan", pi_multi_ai_v257_plan, "real-life", "Pi Multi AI V257"),
+    ("perplexity_deepening_v343_plan", perplexity_deepening_v343_plan, "real-life", "Perplexity Deepening V343"),
+    ("perplexity_multi_ai_v343_plan", perplexity_multi_ai_v343_plan, "real-life", "Perplexity Multi AI V343"),
+    ("duck_deepening_v211_plan", duck_deepening_v211_plan, "real-life", "Duck Deepening V211"),
+    ("duck_multi_ai_v211_plan", duck_multi_ai_v211_plan, "real-life", "Duck Multi AI V211"),
+    ("duck_deepening_v212_plan", duck_deepening_v212_plan, "real-life", "Duck Deepening V212"),
+    ("duck_multi_ai_v212_plan", duck_multi_ai_v212_plan, "real-life", "Duck Multi AI V212"),
+    ("perplexity_deepening_v344_plan", perplexity_deepening_v344_plan, "real-life", "Perplexity Deepening V344"),
+    ("perplexity_multi_ai_v344_plan", perplexity_multi_ai_v344_plan, "real-life", "Perplexity Multi AI V344"),
+    ("duck_deepening_v213_plan", duck_deepening_v213_plan, "real-life", "Duck Deepening V213"),
+    ("duck_multi_ai_v213_plan", duck_multi_ai_v213_plan, "real-life", "Duck Multi AI V213"),
+    ("pi_deepening_v258_plan", pi_deepening_v258_plan, "real-life", "Pi Deepening V258"),
+    ("pi_multi_ai_v258_plan", pi_multi_ai_v258_plan, "real-life", "Pi Multi AI V258"),
+    ("perplexity_deepening_v345_plan", perplexity_deepening_v345_plan, "real-life", "Perplexity Deepening V345"),
+    ("perplexity_multi_ai_v345_plan", perplexity_multi_ai_v345_plan, "real-life", "Perplexity Multi AI V345"),
+    ("duck_deepening_v214_plan", duck_deepening_v214_plan, "real-life", "Duck Deepening V214"),
+    ("duck_multi_ai_v214_plan", duck_multi_ai_v214_plan, "real-life", "Duck Multi AI V214"),
+    ("qwen_deepening_max_v115_plan", qwen_deepening_max_v115_plan, "real-life", "Qwen Deepening Max V115"),
+    ("qwen_multi_ai_max_v115_plan", qwen_multi_ai_max_v115_plan, "real-life", "Qwen Multi AI Max V115"),
+    ("perplexity_deepening_v346_plan", perplexity_deepening_v346_plan, "real-life", "Perplexity Deepening V346"),
+    ("perplexity_multi_ai_v346_plan", perplexity_multi_ai_v346_plan, "real-life", "Perplexity Multi AI V346"),
+    ("duck_deepening_v215_plan", duck_deepening_v215_plan, "real-life", "Duck Deepening V215"),
+    ("duck_multi_ai_v215_plan", duck_multi_ai_v215_plan, "real-life", "Duck Multi AI V215"),
+    ("duck_deepening_v216_plan", duck_deepening_v216_plan, "real-life", "Duck Deepening V216"),
+    ("duck_multi_ai_v216_plan", duck_multi_ai_v216_plan, "real-life", "Duck Multi AI V216"),
+    ("perplexity_deepening_v347_plan", perplexity_deepening_v347_plan, "real-life", "Perplexity_Deepening_V347"),
+    ("perplexity_multi_ai_v347_plan", perplexity_multi_ai_v347_plan, "real-life", "Perplexity_Multi_AI_V347"),
+    ("pi_deepening_v259_plan", pi_deepening_v259_plan, "real-life", "Pi_Deepening_V259"),
+    ("pi_multi_ai_v259_plan", pi_multi_ai_v259_plan, "real-life", "Pi_Multi_AI_V259"),
+    ("duck_deepening_v217_plan", duck_deepening_v217_plan, "real-life", "Duck Deepening V217"),
+    ("duck_multi_ai_v217_plan", duck_multi_ai_v217_plan, "real-life", "Duck Multi AI V217"),
+    ("perplexity_deepening_v348_plan", perplexity_deepening_v348_plan, "real-life", "Perplexity Deepening V348"),
+    ("perplexity_multi_ai_v348_plan", perplexity_multi_ai_v348_plan, "real-life", "Perplexity Multi AI V348"),
+    ("duck_deepening_v218_plan", duck_deepening_v218_plan, "real-life", "Duck Deepening V218"),
+    ("duck_multi_ai_v218_plan", duck_multi_ai_v218_plan, "real-life", "Duck Multi AI V218"),
+    ("pi_deepening_v260_plan", pi_deepening_v260_plan, "real-life", "Pi Deepening V260"),
+    ("pi_multi_ai_v260_plan", pi_multi_ai_v260_plan, "real-life", "Pi Multi AI V260"),
+    ("perplexity_deepening_v349_plan", perplexity_deepening_v349_plan, "real-life", "Perplexity_Deepening_V349"),
+    ("perplexity_multi_ai_v349_plan", perplexity_multi_ai_v349_plan, "real-life", "Perplexity_Multi_AI_V349"),
+    ("duck_deepening_v219_plan", duck_deepening_v219_plan, "real-life", "Duck_Deepening_V219"),
+    ("duck_multi_ai_v219_plan", duck_multi_ai_v219_plan, "real-life", "Duck_Multi_AI_V219"),
+    ("duck_deepening_v220_plan", duck_deepening_v220_plan, "real-life", "Duck_Deepening_V220"),
+    ("duck_multi_ai_v220_plan", duck_multi_ai_v220_plan, "real-life", "Duck_Multi_AI_V220"),
+    ("perplexity_deepening_v350_plan", perplexity_deepening_v350_plan, "real-life", "Perplexity_Deepening_V350"),
+    ("perplexity_multi_ai_v350_plan", perplexity_multi_ai_v350_plan, "real-life", "Perplexity_Multi_AI_V350"),
+    ("pi_deepening_v261_plan", pi_deepening_v261_plan, "real-life", "Pi_Deepening_V261"),
+    ("pi_multi_ai_v261_plan", pi_multi_ai_v261_plan, "real-life", "Pi_Multi_AI_V261"),
+    ("duck_deepening_v221_plan", duck_deepening_v221_plan, "real-life", "Duck_Deepening_V221"),
+    ("duck_multi_ai_v221_plan", duck_multi_ai_v221_plan, "real-life", "Duck_Multi_AI_V221"),
+    ("perplexity_deepening_v351_plan", perplexity_deepening_v351_plan, "real-life", "Perplexity Deepening V351"),
+    ("perplexity_multi_ai_v351_plan", perplexity_multi_ai_v351_plan, "real-life", "Perplexity Multi AI V351"),
+    ("duck_deepening_v222_plan", duck_deepening_v222_plan, "real-life", "Duck_Deepening_V222"),
+    ("duck_multi_ai_v222_plan", duck_multi_ai_v222_plan, "real-life", "Duck_Multi_AI_V222"),
+    ("pi_deepening_v262_plan", pi_deepening_v262_plan, "real-life", "Pi_Deepening_V262"),
+    ("pi_multi_ai_v262_plan", pi_multi_ai_v262_plan, "real-life", "Pi_Multi_AI_V262"),
+    ("perplexity_deepening_v352_plan", perplexity_deepening_v352_plan, "real-life", "Perplexity Deepening V352"),
+    ("perplexity_multi_ai_v352_plan", perplexity_multi_ai_v352_plan, "real-life", "Perplexity Multi AI V352"),
+    ("duck_deepening_v223_plan", duck_deepening_v223_plan, "real-life", "Duck Deepening V223"),
+    ("duck_multi_ai_v223_plan", duck_multi_ai_v223_plan, "real-life", "Duck Multi AI V223"),
+    ("qwen_deepening_max_v116_plan", qwen_deepening_max_v116_plan, "real-life", "Qwen Deepening Max V116"),
+    ("qwen_multi_ai_max_v116_plan", qwen_multi_ai_max_v116_plan, "real-life", "Qwen Multi AI Max V116"),
+    ("perplexity_deepening_v353_plan", perplexity_deepening_v353_plan, "real-life", "Perplexity Deepening V353"),
+    ("perplexity_multi_ai_v353_plan", perplexity_multi_ai_v353_plan, "real-life", "Perplexity Multi AI V353"),
+    ("duck_deepening_v224_plan", duck_deepening_v224_plan, "real-life", "Duck Deepening V224"),
+    ("duck_multi_ai_v224_plan", duck_multi_ai_v224_plan, "real-life", "Duck Multi AI V224"),
+    ("perplexity_deepening_v354_plan", perplexity_deepening_v354_plan, "real-life", "Perplexity_Deepening_V354"),
+    ("perplexity_multi_ai_v354_plan", perplexity_multi_ai_v354_plan, "real-life", "Perplexity_Multi_AI_V354"),
+    ("pi_deepening_v263_plan", pi_deepening_v263_plan, "real-life", "Pi_Deepening_V263"),
+    ("pi_multi_ai_v263_plan", pi_multi_ai_v263_plan, "real-life", "Pi_Multi_AI_V263"),
+    ("duck_deepening_v225_plan", duck_deepening_v225_plan, "real-life", "Duck Deepening V225"),
+    ("duck_multi_ai_v225_plan", duck_multi_ai_v225_plan, "real-life", "Duck Multi AI V225"),
+    ("perplexity_deepening_v355_plan", perplexity_deepening_v355_plan, "real-life", "Perplexity Deepening V355"),
+    ("perplexity_multi_ai_v355_plan", perplexity_multi_ai_v355_plan, "real-life", "Perplexity Multi AI V355"),
+    ("duck_deepening_v226_plan", duck_deepening_v226_plan, "real-life", "Duck Deepening V226"),
+    ("duck_multi_ai_v226_plan", duck_multi_ai_v226_plan, "real-life", "Duck Multi AI V226"),
+    ("pi_deepening_v264_plan", pi_deepening_v264_plan, "real-life", "Pi Deepening V264"),
+    ("pi_multi_ai_v264_plan", pi_multi_ai_v264_plan, "real-life", "Pi Multi AI V264"),
+    ("perplexity_deepening_v356_plan", perplexity_deepening_v356_plan, "real-life", "Perplexity Deepening V356"),
+    ("perplexity_multi_ai_v356_plan", perplexity_multi_ai_v356_plan, "real-life", "Perplexity Multi AI V356"),
+    ("duck_deepening_v227_plan", duck_deepening_v227_plan, "real-life", "Duck Deepening V227"),
+    ("duck_multi_ai_v227_plan", duck_multi_ai_v227_plan, "real-life", "Duck Multi AI V227"),
+    ("duck_deepening_v228_plan", duck_deepening_v228_plan, "real-life", "Duck_Deepening_V228"),
+    ("duck_multi_ai_v228_plan", duck_multi_ai_v228_plan, "real-life", "Duck_Multi_AI_V228"),
+    ("perplexity_deepening_v357_plan", perplexity_deepening_v357_plan, "real-life", "Perplexity_Deepening_V357"),
+    ("perplexity_multi_ai_v357_plan", perplexity_multi_ai_v357_plan, "real-life", "Perplexity_Multi_AI_V357"),
+    ("chatgpt_deepening_v6_plan", chatgpt_deepening_v6_plan, "real-life", "ChatGPT Deepening V6"),
+    ("chatgpt_multi_ai_v6_plan", chatgpt_multi_ai_v6_plan, "real-life", "ChatGPT Multi AI V6"),
+    ("duck_deepening_v229_plan", duck_deepening_v229_plan, "real-life", "Duck Deepening V229"),
+    ("duck_multi_ai_v229_plan", duck_multi_ai_v229_plan, "real-life", "Duck Multi AI V229"),
+    ("pi_deepening_v265_plan", pi_deepening_v265_plan, "real-life", "Pi Deepening V265"),
+    ("pi_multi_ai_v265_plan", pi_multi_ai_v265_plan, "real-life", "Pi Multi AI V265"),
+    ("perplexity_deepening_v358_plan", perplexity_deepening_v358_plan, "real-life", "Perplexity Deepening V358"),
+    ("perplexity_multi_ai_v358_plan", perplexity_multi_ai_v358_plan, "real-life", "Perplexity Multi AI V358"),
+    ("duck_deepening_v230_plan", duck_deepening_v230_plan, "real-life", "Duck Deepening V230"),
+    ("duck_multi_ai_v230_plan", duck_multi_ai_v230_plan, "real-life", "Duck Multi AI V230"),
+    ("perplexity_deepening_v359_plan", perplexity_deepening_v359_plan, "real-life", "Perplexity Deepening V359"),
+    ("perplexity_multi_ai_v359_plan", perplexity_multi_ai_v359_plan, "real-life", "Perplexity Multi AI V359"),
+    ("duck_deepening_v231_plan", duck_deepening_v231_plan, "real-life", "Duck Deepening V231"),
+    ("duck_multi_ai_v231_plan", duck_multi_ai_v231_plan, "real-life", "Duck Multi AI V231"),
+    ("pi_deepening_v266_plan", pi_deepening_v266_plan, "real-life", "Pi_Deepening_V266"),
+    ("pi_multi_ai_v266_plan", pi_multi_ai_v266_plan, "real-life", "Pi_Multi_AI_V266"),
+    ("perplexity_deepening_v360_plan", perplexity_deepening_v360_plan, "real-life", "Perplexity_Deepening_V360"),
+    ("perplexity_multi_ai_v360_plan", perplexity_multi_ai_v360_plan, "real-life", "Perplexity_Multi_AI_V360"),
+    ("duck_deepening_v232_plan", duck_deepening_v232_plan, "real-life", "Duck Deepening V232"),
+    ("duck_multi_ai_v232_plan", duck_multi_ai_v232_plan, "real-life", "Duck Multi AI V232"),
+    ("duck_deepening_v233_plan", duck_deepening_v233_plan, "real-life", "Duck Deepening V233"),
+    ("duck_multi_ai_v233_plan", duck_multi_ai_v233_plan, "real-life", "Duck Multi AI V233"),
+    ("perplexity_deepening_v361_plan", perplexity_deepening_v361_plan, "real-life", "Perplexity Deepening V361"),
+    ("perplexity_multi_ai_v361_plan", perplexity_multi_ai_v361_plan, "real-life", "Perplexity Multi AI V361"),
+    ("duck_deepening_v234_plan", duck_deepening_v234_plan, "real-life", "Duck Deepening V234"),
+    ("duck_multi_ai_v234_plan", duck_multi_ai_v234_plan, "real-life", "Duck Multi AI V234"),
+    ("perplexity_deepening_v362_plan", perplexity_deepening_v362_plan, "real-life", "Perplexity_Deepening_V362"),
+    ("perplexity_multi_ai_v362_plan", perplexity_multi_ai_v362_plan, "real-life", "Perplexity_Multi_AI_V362"),
+    ("qwen_deepening_max_v117_plan", qwen_deepening_max_v117_plan, "real-life", "Qwen_Deepening_Max_V117"),
+    ("qwen_multi_ai_max_v117_plan", qwen_multi_ai_max_v117_plan, "real-life", "Qwen_Multi_AI_Max_V117"),
+    ("duck_deepening_v235_plan", duck_deepening_v235_plan, "real-life", "Duck Deepening V235"),
+    ("duck_multi_ai_v235_plan", duck_multi_ai_v235_plan, "real-life", "Duck Multi AI V235"),
+    ("perplexity_deepening_v363_plan", perplexity_deepening_v363_plan, "real-life", "Perplexity_Deepening_V363"),
+    ("perplexity_multi_ai_v363_plan", perplexity_multi_ai_v363_plan, "real-life", "Perplexity_Multi_AI_V363"),
+    ("pi_deepening_v267_plan", pi_deepening_v267_plan, "real-life", "Pi_Deepening_V267"),
+    ("pi_multi_ai_v267_plan", pi_multi_ai_v267_plan, "real-life", "Pi_Multi_AI_V267"),
+    ("duck_deepening_v236_plan", duck_deepening_v236_plan, "real-life", "Duck Deepening V236"),
+    ("duck_multi_ai_v236_plan", duck_multi_ai_v236_plan, "real-life", "Duck Multi AI V236"),
+    ("duck_deepening_v237_plan", duck_deepening_v237_plan, "real-life", "Duck Deepening V237"),
+    ("duck_multi_ai_v237_plan", duck_multi_ai_v237_plan, "real-life", "Duck Multi AI V237"),
+    ("perplexity_deepening_v364_plan", perplexity_deepening_v364_plan, "real-life", "Perplexity Deepening V364"),
+    ("perplexity_multi_ai_v364_plan", perplexity_multi_ai_v364_plan, "real-life", "Perplexity Multi AI V364"),
+    ("duck_deepening_v238_plan", duck_deepening_v238_plan, "real-life", "Duck Deepening V238"),
+    ("duck_multi_ai_v238_plan", duck_multi_ai_v238_plan, "real-life", "Duck Multi AI V238"),
+    ("duck_deepening_v239_plan", duck_deepening_v239_plan, "real-life", "Duck_Deepening_V239"),
+    ("duck_multi_ai_v239_plan", duck_multi_ai_v239_plan, "real-life", "Duck_Multi_AI_V239"),
+    ("perplexity_deepening_v365_plan", perplexity_deepening_v365_plan, "real-life", "Perplexity_Deepening_V365"),
+    ("perplexity_multi_ai_v365_plan", perplexity_multi_ai_v365_plan, "real-life", "Perplexity_Multi_AI_V365"),
+    ("duck_deepening_v240_plan", duck_deepening_v240_plan, "real-life", "Duck Deepening V240"),
+    ("duck_multi_ai_v240_plan", duck_multi_ai_v240_plan, "real-life", "Duck Multi AI V240"),
+    ("perplexity_deepening_v366_plan", perplexity_deepening_v366_plan, "real-life", "Perplexity Deepening V366"),
+    ("perplexity_multi_ai_v366_plan", perplexity_multi_ai_v366_plan, "real-life", "Perplexity Multi AI V366"),
+    ("duck_deepening_v241_plan", duck_deepening_v241_plan, "real-life", "Duck Deepening V241"),
+    ("duck_multi_ai_v241_plan", duck_multi_ai_v241_plan, "real-life", "Duck Multi AI V241"),
+    ("pi_deepening_v268_plan", pi_deepening_v268_plan, "real-life", "Pi Deepening V268"),
+    ("pi_multi_ai_v268_plan", pi_multi_ai_v268_plan, "real-life", "Pi Multi AI V268"),
+    ("duck_deepening_v242_plan", duck_deepening_v242_plan, "real-life", "Duck Deepening V242"),
+    ("duck_multi_ai_v242_plan", duck_multi_ai_v242_plan, "real-life", "Duck Multi AI V242"),
+    ("perplexity_deepening_v367_plan", perplexity_deepening_v367_plan, "real-life", "Perplexity Deepening V367"),
+    ("perplexity_multi_ai_v367_plan", perplexity_multi_ai_v367_plan, "real-life", "Perplexity Multi AI V367"),
+    ("duck_deepening_v243_plan", duck_deepening_v243_plan, "real-life", "Duck Deepening V243"),
+    ("duck_multi_ai_v243_plan", duck_multi_ai_v243_plan, "real-life", "Duck Multi AI V243"),
+    ("duck_deepening_v244_plan", duck_deepening_v244_plan, "real-life", "Duck Deepening V244"),
+    ("duck_multi_ai_v244_plan", duck_multi_ai_v244_plan, "real-life", "Duck Multi AI V244"),
+    ("perplexity_deepening_v368_plan", perplexity_deepening_v368_plan, "real-life", "Perplexity Deepening V368"),
+    ("perplexity_multi_ai_v368_plan", perplexity_multi_ai_v368_plan, "real-life", "Perplexity Multi AI V368"),
+    ("duck_deepening_v245_plan", duck_deepening_v245_plan, "real-life", "Duck Deepening V245"),
+    ("duck_multi_ai_v245_plan", duck_multi_ai_v245_plan, "real-life", "Duck Multi AI V245"),
+    ("duck_deepening_v246_plan", duck_deepening_v246_plan, "real-life", "Duck Deepening V246"),
+    ("duck_multi_ai_v246_plan", duck_multi_ai_v246_plan, "real-life", "Duck Multi AI V246"),
+    ("perplexity_deepening_v369_plan", perplexity_deepening_v369_plan, "real-life", "Perplexity Deepening V369"),
+    ("perplexity_multi_ai_v369_plan", perplexity_multi_ai_v369_plan, "real-life", "Perplexity Multi AI V369"),
+    ("pi_deepening_v269_plan", pi_deepening_v269_plan, "real-life", "Pi Deepening V269"),
+    ("pi_multi_ai_v269_plan", pi_multi_ai_v269_plan, "real-life", "Pi Multi AI V269"),
+    ("duck_deepening_v247_plan", duck_deepening_v247_plan, "real-life", "Duck Deepening V247"),
+    ("duck_multi_ai_v247_plan", duck_multi_ai_v247_plan, "real-life", "Duck Multi AI V247"),
+    ("pi_deepening_v270_plan", pi_deepening_v270_plan, "real-life", "Pi_Deepening_V270"),
+    ("pi_multi_ai_v270_plan", pi_multi_ai_v270_plan, "real-life", "Pi_Multi_AI_V270"),
+    ("duck_deepening_v248_plan", duck_deepening_v248_plan, "real-life", "Duck_Deepening_V248"),
+    ("duck_multi_ai_v248_plan", duck_multi_ai_v248_plan, "real-life", "Duck_Multi_AI_V248"),
+    ("pi_deepening_v271_plan", pi_deepening_v271_plan, "real-life", "Pi Deepening V271"),
+    ("pi_multi_ai_v271_plan", pi_multi_ai_v271_plan, "real-life", "Pi Multi AI V271"),
+    ("duck_deepening_v249_plan", duck_deepening_v249_plan, "real-life", "Duck Deepening V249"),
+    ("duck_multi_ai_v249_plan", duck_multi_ai_v249_plan, "real-life", "Duck Multi AI V249"),
+    ("duck_deepening_v250_plan", duck_deepening_v250_plan, "real-life", "Duck Deepening V250"),
+    ("duck_multi_ai_v250_plan", duck_multi_ai_v250_plan, "real-life", "Duck Multi AI V250"),
+    ("pi_deepening_v272_plan", pi_deepening_v272_plan, "real-life", "Pi Deepening V272"),
+    ("pi_multi_ai_v272_plan", pi_multi_ai_v272_plan, "real-life", "Pi Multi AI V272"),
+    ("duck_deepening_v251_plan", duck_deepening_v251_plan, "real-life", "Duck Deepening V251"),
+    ("duck_multi_ai_v251_plan", duck_multi_ai_v251_plan, "real-life", "Duck Multi AI V251"),
+    ("duck_deepening_v252_plan", duck_deepening_v252_plan, "real-life", "Duck Deepening V252"),
+    ("duck_multi_ai_v252_plan", duck_multi_ai_v252_plan, "real-life", "Duck Multi AI V252"),
+    ("pi_deepening_v273_plan", pi_deepening_v273_plan, "real-life", "Pi Deepening V273"),
+    ("pi_multi_ai_v273_plan", pi_multi_ai_v273_plan, "real-life", "Pi Multi AI V273"),
+    ("duck_deepening_v253_plan", duck_deepening_v253_plan, "real-life", "Duck Deepening V253"),
+    ("duck_multi_ai_v253_plan", duck_multi_ai_v253_plan, "real-life", "Duck Multi AI V253"),
+    ("duck_deepening_v254_plan", duck_deepening_v254_plan, "real-life", "Duck Deepening V254"),
+    ("duck_multi_ai_v254_plan", duck_multi_ai_v254_plan, "real-life", "Duck Multi AI V254"),
+    ("pi_deepening_v274_plan", pi_deepening_v274_plan, "real-life", "Pi Deepening V274"),
+    ("pi_multi_ai_v274_plan", pi_multi_ai_v274_plan, "real-life", "Pi Multi AI V274"),
+    ("duck_deepening_v255_plan", duck_deepening_v255_plan, "real-life", "Duck Deepening V255"),
+    ("duck_multi_ai_v255_plan", duck_multi_ai_v255_plan, "real-life", "Duck Multi AI V255"),
+    ("duck_deepening_v256_plan", duck_deepening_v256_plan, "real-life", "Duck Deepening V256"),
+    ("duck_multi_ai_v256_plan", duck_multi_ai_v256_plan, "real-life", "Duck Multi AI V256"),
+    ("pi_deepening_v275_plan", pi_deepening_v275_plan, "real-life", "Pi Deepening V275"),
+    ("pi_multi_ai_v275_plan", pi_multi_ai_v275_plan, "real-life", "Pi Multi AI V275"),
+    ("duck_deepening_v257_plan", duck_deepening_v257_plan, "real-life", "Duck_Deepening_V257"),
+    ("duck_multi_ai_v257_plan", duck_multi_ai_v257_plan, "real-life", "Duck_Multi_AI_V257"),
+    ("pi_deepening_v276_plan", pi_deepening_v276_plan, "real-life", "Pi_Deepening_V276"),
+    ("pi_multi_ai_v276_plan", pi_multi_ai_v276_plan, "real-life", "Pi_Multi_AI_V276"),
+    ("duck_deepening_v258_plan", duck_deepening_v258_plan, "real-life", "Duck_Deepening_V258"),
+    ("duck_multi_ai_v258_plan", duck_multi_ai_v258_plan, "real-life", "Duck_Multi_AI_V258"),
+    ("duck_deepening_v259_plan", duck_deepening_v259_plan, "real-life", "Duck_Deepening_V259"),
+    ("duck_multi_ai_v259_plan", duck_multi_ai_v259_plan, "real-life", "Duck_Multi_AI_V259"),
+    ("pi_deepening_v277_plan", pi_deepening_v277_plan, "real-life", "Pi_Deepening_V277"),
+    ("pi_multi_ai_v277_plan", pi_multi_ai_v277_plan, "real-life", "Pi_Multi_AI_V277"),
+    ("duck_deepening_v260_plan", duck_deepening_v260_plan, "real-life", "Duck_Deepening_V260"),
+    ("duck_multi_ai_v260_plan", duck_multi_ai_v260_plan, "real-life", "Duck_Multi_AI_V260"),
+    ("pi_deepening_v278_plan", pi_deepening_v278_plan, "real-life", "Pi_Deepening_V278"),
+    ("pi_multi_ai_v278_plan", pi_multi_ai_v278_plan, "real-life", "Pi_Multi_AI_V278"),
+    ("duck_deepening_v261_plan", duck_deepening_v261_plan, "real-life", "Duck_Deepening_V261"),
+    ("duck_multi_ai_v261_plan", duck_multi_ai_v261_plan, "real-life", "Duck_Multi_AI_V261"),
+    ("perplexity_deepening_v370_plan", perplexity_deepening_v370_plan, "real-life", "Perplexity_Deepening_V370"),
+    ("perplexity_multi_ai_v370_plan", perplexity_multi_ai_v370_plan, "real-life", "Perplexity_Multi_AI_V370"),
+    ("duck_deepening_v262_plan", duck_deepening_v262_plan, "real-life", "Duck_Deepening_V262"),
+    ("duck_multi_ai_v262_plan", duck_multi_ai_v262_plan, "real-life", "Duck_Multi_AI_V262"),
+    ("pi_deepening_v279_plan", pi_deepening_v279_plan, "real-life", "Pi_Deepening_V279"),
+    ("pi_multi_ai_v279_plan", pi_multi_ai_v279_plan, "real-life", "Pi_Multi_AI_V279"),
+    ("duck_deepening_v263_plan", duck_deepening_v263_plan, "real-life", "Duck_Deepening_V263"),
+    ("duck_multi_ai_v263_plan", duck_multi_ai_v263_plan, "real-life", "Duck_Multi_AI_V263"),
+    ("perplexity_deepening_v371_plan", perplexity_deepening_v371_plan, "real-life", "Perplexity_Deepening_V371"),
+    ("perplexity_multi_ai_v371_plan", perplexity_multi_ai_v371_plan, "real-life", "Perplexity_Multi_AI_V371"),
+    ("pi_deepening_v280_plan", pi_deepening_v280_plan, "real-life", "Pi_Deepening_V280"),
+    ("pi_multi_ai_v280_plan", pi_multi_ai_v280_plan, "real-life", "Pi_Multi_AI_V280"),
     ("grok_deepening_v10_plan", grok_deepening_v10_plan, "real-life", "Grok Deepening V10"),
     ("grok_pilot_max_v10_plan", grok_pilot_max_v10_plan, "real-life", "Grok Pilot Max V10"),
     ("grok_deepening_v8_plan", grok_deepening_v8_plan, "real-life", "Grok Deepening V8"),

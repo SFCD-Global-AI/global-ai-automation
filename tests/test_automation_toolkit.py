@@ -628,6 +628,2192 @@ from automation_toolkit import (
     perplexity_multi_ai_v3_plan,
     mistral_deepening_v1_plan,
     mistral_multi_ai_v1_plan,
+    perplexity_deepening_v4_plan,
+    perplexity_multi_ai_v4_plan,
+    poe_deepening_v3_plan,
+    poe_multi_ai_v3_plan,
+    mistral_deepening_v2_plan,
+    mistral_multi_ai_v2_plan,
+    perplexity_deepening_v5_plan,
+    perplexity_multi_ai_v5_plan,
+    aistudio_deepening_v1_plan,
+    aistudio_multi_ai_v1_plan,
+    qwen_deepening_max_v39_plan,
+    qwen_multi_ai_max_v39_plan,
+    poe_deepening_v4_plan,
+    poe_multi_ai_v4_plan,
+    poe_deepening_v5_plan,
+    poe_multi_ai_v5_plan,
+    aistudio_deepening_v2_plan,
+    aistudio_multi_ai_v2_plan,
+    mistral_deepening_v3_plan,
+    mistral_multi_ai_v3_plan,
+    perplexity_deepening_v6_plan,
+    perplexity_multi_ai_v6_plan,
+    perplexity_deepening_v7_plan,
+    perplexity_multi_ai_v7_plan,
+    copilot_deepening_v1_plan,
+    copilot_multi_ai_v1_plan,
+    aistudio_deepening_v3_plan,
+    aistudio_multi_ai_v3_plan,
+    mistral_deepening_v4_plan,
+    mistral_multi_ai_v4_plan,
+    perplexity_deepening_v8_plan,
+    perplexity_multi_ai_v8_plan,
+    arena_deepening_v1_plan,
+    arena_multi_ai_v1_plan,
+    copilot_deepening_v2_plan,
+    copilot_multi_ai_v2_plan,
+    perplexity_deepening_v9_plan,
+    perplexity_multi_ai_v9_plan,
+    aistudio_deepening_v4_plan,
+    aistudio_multi_ai_v4_plan,
+    perplexity_deepening_v10_plan,
+    perplexity_multi_ai_v10_plan,
+    arena_deepening_v2_plan,
+    arena_multi_ai_v2_plan,
+    mistral_deepening_v5_plan,
+    mistral_multi_ai_v5_plan,
+    copilot_deepening_v3_plan,
+    copilot_multi_ai_v3_plan,
+    qwen_deepening_max_v40_plan,
+    qwen_multi_ai_max_v40_plan,
+    perplexity_deepening_v11_plan,
+    perplexity_multi_ai_v11_plan,
+    aistudio_deepening_v5_plan,
+    aistudio_multi_ai_v5_plan,
+    perplexity_deepening_v12_plan,
+    perplexity_multi_ai_v12_plan,
+    mistral_deepening_v6_plan,
+    mistral_multi_ai_v6_plan,
+    copilot_deepening_v4_plan,
+    copilot_multi_ai_v4_plan,
+    perplexity_deepening_v13_plan,
+    perplexity_multi_ai_v13_plan,
+    arena_deepening_v3_plan,
+    arena_multi_ai_v3_plan,
+    aistudio_deepening_v6_plan,
+    aistudio_multi_ai_v6_plan,
+    copilot_deepening_v5_plan,
+    copilot_multi_ai_v5_plan,
+    copilot_deepening_v6_plan,
+    copilot_multi_ai_v6_plan,
+    aistudio_deepening_v7_plan,
+    aistudio_multi_ai_v7_plan,
+    copilot_deepening_v7_plan,
+    copilot_multi_ai_v7_plan,
+    qwen_deepening_max_v41_plan,
+    qwen_multi_ai_max_v41_plan,
+    arena_deepening_v4_plan,
+    arena_multi_ai_v4_plan,
+    aistudio_deepening_v8_plan,
+    aistudio_multi_ai_v8_plan,
+    copilot_deepening_v8_plan,
+    copilot_multi_ai_v8_plan,
+    copilot_deepening_v9_plan,
+    copilot_multi_ai_v9_plan,
+    arena_deepening_v5_plan,
+    arena_multi_ai_v5_plan,
+    aistudio_deepening_v9_plan,
+    aistudio_multi_ai_v9_plan,
+    copilot_deepening_v10_plan,
+    copilot_multi_ai_v10_plan,
+    copilot_deepening_v11_plan,
+    copilot_multi_ai_v11_plan,
+    aistudio_deepening_v10_plan,
+    aistudio_multi_ai_v10_plan,
+    arena_deepening_v6_plan,
+    arena_multi_ai_v6_plan,
+    copilot_deepening_v12_plan,
+    copilot_multi_ai_v12_plan,
+    qwen_deepening_max_v42_plan,
+    qwen_multi_ai_max_v42_plan,
+    aistudio_deepening_v11_plan,
+    aistudio_multi_ai_v11_plan,
+    arena_deepening_v7_plan,
+    arena_multi_ai_v7_plan,
+    aistudio_deepening_v12_plan,
+    aistudio_multi_ai_v12_plan,
+    aistudio_deepening_v13_plan,
+    aistudio_multi_ai_v13_plan,
+    arena_deepening_v8_plan,
+    arena_multi_ai_v8_plan,
+    perplexity_deepening_v14_plan,
+    perplexity_multi_ai_v14_plan,
+    perplexity_deepening_v15_plan,
+    perplexity_multi_ai_v15_plan,
+    aistudio_deepening_v14_plan,
+    aistudio_multi_ai_v14_plan,
+    perplexity_deepening_v16_plan,
+    perplexity_multi_ai_v16_plan,
+    arena_deepening_v9_plan,
+    arena_multi_ai_v9_plan,
+    perplexity_deepening_v17_plan,
+    perplexity_multi_ai_v17_plan,
+    perplexity_deepening_v18_plan,
+    perplexity_multi_ai_v18_plan,
+    perplexity_deepening_v19_plan,
+    perplexity_multi_ai_v19_plan,
+    aistudio_deepening_v15_plan,
+    aistudio_multi_ai_v15_plan,
+    perplexity_deepening_v20_plan,
+    perplexity_multi_ai_v20_plan,
+    perplexity_deepening_v21_plan,
+    perplexity_multi_ai_v21_plan,
+    qwen_deepening_max_v43_plan,
+    qwen_multi_ai_max_v43_plan,
+    perplexity_deepening_v22_plan,
+    perplexity_multi_ai_v22_plan,
+    arena_deepening_v10_plan,
+    arena_multi_ai_v10_plan,
+    aistudio_deepening_v16_plan,
+    aistudio_multi_ai_v16_plan,
+    perplexity_deepening_v23_plan,
+    perplexity_multi_ai_v23_plan,
+    perplexity_deepening_v24_plan,
+    perplexity_multi_ai_v24_plan,
+    arena_deepening_v11_plan,
+    arena_multi_ai_v11_plan,
+    perplexity_deepening_v25_plan,
+    perplexity_multi_ai_v25_plan,
+    perplexity_deepening_v26_plan,
+    perplexity_multi_ai_v26_plan,
+    aistudio_deepening_v17_plan,
+    aistudio_multi_ai_v17_plan,
+    perplexity_deepening_v27_plan,
+    perplexity_multi_ai_v27_plan,
+    duck_deepening_v5_plan,
+    duck_multi_ai_v5_plan,
+    duck_deepening_v6_plan,
+    duck_multi_ai_v6_plan,
+    perplexity_deepening_v28_plan,
+    perplexity_multi_ai_v28_plan,
+    poe_deepening_v6_plan,
+    poe_multi_ai_v6_plan,
+    duck_deepening_v7_plan,
+    duck_multi_ai_v7_plan,
+    aistudio_deepening_v18_plan,
+    aistudio_multi_ai_v18_plan,
+    perplexity_deepening_v29_plan,
+    perplexity_multi_ai_v29_plan,
+    qwen_deepening_max_v44_plan,
+    qwen_multi_ai_max_v44_plan,
+    deepseek_deepening_v35_plan,
+    deepseek_multi_ai_v35_plan,
+    duck_deepening_v8_plan,
+    duck_multi_ai_v8_plan,
+    perplexity_deepening_v30_plan,
+    perplexity_multi_ai_v30_plan,
+    pi_deepening_v1_plan,
+    pi_multi_ai_v1_plan,
+    duck_deepening_v9_plan,
+    duck_multi_ai_v9_plan,
+    perplexity_deepening_v31_plan,
+    perplexity_multi_ai_v31_plan,
+    duck_deepening_v10_plan,
+    duck_multi_ai_v10_plan,
+    pi_deepening_v2_plan,
+    pi_multi_ai_v2_plan,
+    perplexity_deepening_v32_plan,
+    perplexity_multi_ai_v32_plan,
+    duck_deepening_v11_plan,
+    duck_multi_ai_v11_plan,
+    deepseek_deepening_v36_plan,
+    deepseek_multi_ai_v36_plan,
+    duck_deepening_v12_plan,
+    duck_multi_ai_v12_plan,
+    perplexity_deepening_v33_plan,
+    perplexity_multi_ai_v33_plan,
+    aistudio_deepening_v19_plan,
+    aistudio_multi_ai_v19_plan,
+    duck_deepening_v13_plan,
+    duck_multi_ai_v13_plan,
+    perplexity_deepening_v34_plan,
+    perplexity_multi_ai_v34_plan,
+    duck_deepening_v14_plan,
+    duck_multi_ai_v14_plan,
+    duck_deepening_v15_plan,
+    duck_multi_ai_v15_plan,
+    perplexity_deepening_v35_plan,
+    perplexity_multi_ai_v35_plan,
+    deepseek_deepening_v37_plan,
+    deepseek_multi_ai_v37_plan,
+    duck_deepening_v16_plan,
+    duck_multi_ai_v16_plan,
+    pi_deepening_v3_plan,
+    pi_multi_ai_v3_plan,
+    perplexity_deepening_v36_plan,
+    perplexity_multi_ai_v36_plan,
+    duck_deepening_v17_plan,
+    duck_multi_ai_v17_plan,
+    aistudio_deepening_v20_plan,
+    aistudio_multi_ai_v20_plan,
+    duck_deepening_v18_plan,
+    duck_multi_ai_v18_plan,
+    perplexity_deepening_v37_plan,
+    perplexity_multi_ai_v37_plan,
+    duck_deepening_v19_plan,
+    duck_multi_ai_v19_plan,
+    duck_deepening_v20_plan,
+    duck_multi_ai_v20_plan,
+    perplexity_deepening_v38_plan,
+    perplexity_multi_ai_v38_plan,
+    pi_deepening_v4_plan,
+    pi_multi_ai_v4_plan,
+    deepseek_deepening_v38_plan,
+    deepseek_multi_ai_v38_plan,
+    duck_deepening_v21_plan,
+    duck_multi_ai_v21_plan,
+    perplexity_deepening_v39_plan,
+    perplexity_multi_ai_v39_plan,
+    duck_deepening_v22_plan,
+    duck_multi_ai_v22_plan,
+    qwen_deepening_max_v45_plan,
+    qwen_multi_ai_max_v45_plan,
+    duck_deepening_v23_plan,
+    duck_multi_ai_v23_plan,
+    aistudio_deepening_v21_plan,
+    aistudio_multi_ai_v21_plan,
+    perplexity_deepening_v40_plan,
+    perplexity_multi_ai_v40_plan,
+    pi_deepening_v5_plan,
+    pi_multi_ai_v5_plan,
+    duck_deepening_v24_plan,
+    duck_multi_ai_v24_plan,
+    perplexity_deepening_v41_plan,
+    perplexity_multi_ai_v41_plan,
+    duck_deepening_v25_plan,
+    duck_multi_ai_v25_plan,
+    duck_deepening_v26_plan,
+    duck_multi_ai_v26_plan,
+    perplexity_deepening_v42_plan,
+    perplexity_multi_ai_v42_plan,
+    pi_deepening_v6_plan,
+    pi_multi_ai_v6_plan,
+    duck_deepening_v27_plan,
+    duck_multi_ai_v27_plan,
+    duck_deepening_v28_plan,
+    duck_multi_ai_v28_plan,
+    perplexity_deepening_v43_plan,
+    perplexity_multi_ai_v43_plan,
+    aistudio_deepening_v22_plan,
+    aistudio_multi_ai_v22_plan,
+    duck_deepening_v29_plan,
+    duck_multi_ai_v29_plan,
+    perplexity_deepening_v44_plan,
+    perplexity_multi_ai_v44_plan,
+    duck_deepening_v30_plan,
+    duck_multi_ai_v30_plan,
+    pi_deepening_v7_plan,
+    pi_multi_ai_v7_plan,
+    perplexity_deepening_v45_plan,
+    perplexity_multi_ai_v45_plan,
+    duck_deepening_v31_plan,
+    duck_multi_ai_v31_plan,
+    duck_deepening_v32_plan,
+    duck_multi_ai_v32_plan,
+    perplexity_deepening_v46_plan,
+    perplexity_multi_ai_v46_plan,
+    aistudio_deepening_v23_plan,
+    aistudio_multi_ai_v23_plan,
+    duck_deepening_v33_plan,
+    duck_multi_ai_v33_plan,
+    pi_deepening_v8_plan,
+    pi_multi_ai_v8_plan,
+    perplexity_deepening_v47_plan,
+    perplexity_multi_ai_v47_plan,
+    duck_deepening_v34_plan,
+    duck_multi_ai_v34_plan,
+    perplexity_deepening_v48_plan,
+    perplexity_multi_ai_v48_plan,
+    duck_deepening_v35_plan,
+    duck_multi_ai_v35_plan,
+    duck_deepening_v36_plan,
+    duck_multi_ai_v36_plan,
+    pi_deepening_v9_plan,
+    pi_multi_ai_v9_plan,
+    perplexity_deepening_v49_plan,
+    perplexity_multi_ai_v49_plan,
+    duck_deepening_v37_plan,
+    duck_multi_ai_v37_plan,
+    perplexity_deepening_v50_plan,
+    perplexity_multi_ai_v50_plan,
+    duck_deepening_v38_plan,
+    duck_multi_ai_v38_plan,
+    aistudio_deepening_v24_plan,
+    aistudio_multi_ai_v24_plan,
+    pi_deepening_v10_plan,
+    pi_multi_ai_v10_plan,
+    duck_deepening_v39_plan,
+    duck_multi_ai_v39_plan,
+    perplexity_deepening_v51_plan,
+    perplexity_multi_ai_v51_plan,
+    duck_deepening_v40_plan,
+    duck_multi_ai_v40_plan,
+    perplexity_deepening_v52_plan,
+    perplexity_multi_ai_v52_plan,
+    duck_deepening_v41_plan,
+    duck_multi_ai_v41_plan,
+    perplexity_deepening_v53_plan,
+    perplexity_multi_ai_v53_plan,
+    pi_deepening_v11_plan,
+    pi_multi_ai_v11_plan,
+    duck_deepening_v42_plan,
+    duck_multi_ai_v42_plan,
+    aistudio_deepening_v25_plan,
+    aistudio_multi_ai_v25_plan,
+    perplexity_deepening_v54_plan,
+    perplexity_multi_ai_v54_plan,
+    duck_deepening_v43_plan,
+    duck_multi_ai_v43_plan,
+    duck_deepening_v44_plan,
+    duck_multi_ai_v44_plan,
+    perplexity_deepening_v55_plan,
+    perplexity_multi_ai_v55_plan,
+    pi_deepening_v12_plan,
+    pi_multi_ai_v12_plan,
+    duck_deepening_v45_plan,
+    duck_multi_ai_v45_plan,
+    perplexity_deepening_v56_plan,
+    perplexity_multi_ai_v56_plan,
+    duck_deepening_v46_plan,
+    duck_multi_ai_v46_plan,
+    duck_deepening_v47_plan,
+    duck_multi_ai_v47_plan,
+    perplexity_deepening_v57_plan,
+    perplexity_multi_ai_v57_plan,
+    aistudio_deepening_v26_plan,
+    aistudio_multi_ai_v26_plan,
+    duck_deepening_v48_plan,
+    duck_multi_ai_v48_plan,
+    pi_deepening_v13_plan,
+    pi_multi_ai_v13_plan,
+    perplexity_deepening_v58_plan,
+    perplexity_multi_ai_v58_plan,
+    duck_deepening_v49_plan,
+    duck_multi_ai_v49_plan,
+    qwen_deepening_max_v46_plan,
+    qwen_multi_ai_max_v46_plan,
+    duck_deepening_v50_plan,
+    duck_multi_ai_v50_plan,
+    perplexity_deepening_v59_plan,
+    perplexity_multi_ai_v59_plan,
+    duck_deepening_v51_plan,
+    duck_multi_ai_v51_plan,
+    perplexity_deepening_v60_plan,
+    perplexity_multi_ai_v60_plan,
+    pi_deepening_v14_plan,
+    pi_multi_ai_v14_plan,
+    aistudio_deepening_v27_plan,
+    aistudio_multi_ai_v27_plan,
+    duck_deepening_v52_plan,
+    duck_multi_ai_v52_plan,
+    perplexity_deepening_v61_plan,
+    perplexity_multi_ai_v61_plan,
+    duck_deepening_v53_plan,
+    duck_multi_ai_v53_plan,
+    perplexity_deepening_v62_plan,
+    perplexity_multi_ai_v62_plan,
+    duck_deepening_v54_plan,
+    duck_multi_ai_v54_plan,
+    pi_deepening_v15_plan,
+    pi_multi_ai_v15_plan,
+    perplexity_deepening_v63_plan,
+    perplexity_multi_ai_v63_plan,
+    duck_deepening_v55_plan,
+    duck_multi_ai_v55_plan,
+    perplexity_deepening_v64_plan,
+    perplexity_multi_ai_v64_plan,
+    duck_deepening_v56_plan,
+    duck_multi_ai_v56_plan,
+    aistudio_deepening_v28_plan,
+    aistudio_multi_ai_v28_plan,
+    pi_deepening_v16_plan,
+    pi_multi_ai_v16_plan,
+    perplexity_deepening_v65_plan,
+    perplexity_multi_ai_v65_plan,
+    duck_deepening_v57_plan,
+    duck_multi_ai_v57_plan,
+    duck_deepening_v58_plan,
+    duck_multi_ai_v58_plan,
+    perplexity_deepening_v66_plan,
+    perplexity_multi_ai_v66_plan,
+    duck_deepening_v59_plan,
+    duck_multi_ai_v59_plan,
+    perplexity_deepening_v67_plan,
+    perplexity_multi_ai_v67_plan,
+    pi_deepening_v17_plan,
+    pi_multi_ai_v17_plan,
+    duck_deepening_v60_plan,
+    duck_multi_ai_v60_plan,
+    perplexity_deepening_v68_plan,
+    perplexity_multi_ai_v68_plan,
+    aistudio_deepening_v29_plan,
+    aistudio_multi_ai_v29_plan,
+    duck_deepening_v61_plan,
+    duck_multi_ai_v61_plan,
+    perplexity_deepening_v69_plan,
+    perplexity_multi_ai_v69_plan,
+    duck_deepening_v62_plan,
+    duck_multi_ai_v62_plan,
+    pi_deepening_v18_plan,
+    pi_multi_ai_v18_plan,
+    qwen_deepening_max_v47_plan,
+    qwen_multi_ai_max_v47_plan,
+    perplexity_deepening_v70_plan,
+    perplexity_multi_ai_v70_plan,
+    duck_deepening_v63_plan,
+    duck_multi_ai_v63_plan,
+    perplexity_deepening_v71_plan,
+    perplexity_multi_ai_v71_plan,
+    duck_deepening_v64_plan,
+    duck_multi_ai_v64_plan,
+    aistudio_deepening_v30_plan,
+    aistudio_multi_ai_v30_plan,
+    perplexity_deepening_v72_plan,
+    perplexity_multi_ai_v72_plan,
+    pi_deepening_v19_plan,
+    pi_multi_ai_v19_plan,
+    duck_deepening_v65_plan,
+    duck_multi_ai_v65_plan,
+    perplexity_deepening_v73_plan,
+    perplexity_multi_ai_v73_plan,
+    duck_deepening_v66_plan,
+    duck_multi_ai_v66_plan,
+    duck_deepening_v67_plan,
+    duck_multi_ai_v67_plan,
+    perplexity_deepening_v74_plan,
+    perplexity_multi_ai_v74_plan,
+    duck_deepening_v68_plan,
+    duck_multi_ai_v68_plan,
+    perplexity_deepening_v75_plan,
+    perplexity_multi_ai_v75_plan,
+    pi_deepening_v20_plan,
+    pi_multi_ai_v20_plan,
+    duck_deepening_v69_plan,
+    duck_multi_ai_v69_plan,
+    duck_deepening_v70_plan,
+    duck_multi_ai_v70_plan,
+    aistudio_deepening_v31_plan,
+    aistudio_multi_ai_v31_plan,
+    perplexity_deepening_v76_plan,
+    perplexity_multi_ai_v76_plan,
+    duck_deepening_v71_plan,
+    duck_multi_ai_v71_plan,
+    perplexity_deepening_v77_plan,
+    perplexity_multi_ai_v77_plan,
+    duck_deepening_v72_plan,
+    duck_multi_ai_v72_plan,
+    pi_deepening_v21_plan,
+    pi_multi_ai_v21_plan,
+    duck_deepening_v73_plan,
+    duck_multi_ai_v73_plan,
+    perplexity_deepening_v78_plan,
+    perplexity_multi_ai_v78_plan,
+    duck_deepening_v74_plan,
+    duck_multi_ai_v74_plan,
+    perplexity_deepening_v79_plan,
+    perplexity_multi_ai_v79_plan,
+    duck_deepening_v75_plan,
+    duck_multi_ai_v75_plan,
+    aistudio_deepening_v32_plan,
+    aistudio_multi_ai_v32_plan,
+    perplexity_deepening_v80_plan,
+    perplexity_multi_ai_v80_plan,
+    pi_deepening_v22_plan,
+    pi_multi_ai_v22_plan,
+    duck_deepening_v76_plan,
+    duck_multi_ai_v76_plan,
+    qwen_deepening_max_v48_plan,
+    qwen_multi_ai_max_v48_plan,
+    duck_deepening_v77_plan,
+    duck_multi_ai_v77_plan,
+    perplexity_deepening_v81_plan,
+    perplexity_multi_ai_v81_plan,
+    duck_deepening_v78_plan,
+    duck_multi_ai_v78_plan,
+    perplexity_deepening_v82_plan,
+    perplexity_multi_ai_v82_plan,
+    pi_deepening_v23_plan,
+    pi_multi_ai_v23_plan,
+    duck_deepening_v79_plan,
+    duck_multi_ai_v79_plan,
+    perplexity_deepening_v83_plan,
+    perplexity_multi_ai_v83_plan,
+    perplexity_deepening_v84_plan,
+    perplexity_multi_ai_v84_plan,
+    perplexity_deepening_v85_plan,
+    perplexity_multi_ai_v85_plan,
+    perplexity_deepening_v86_plan,
+    perplexity_multi_ai_v86_plan,
+    perplexity_deepening_v87_plan,
+    perplexity_multi_ai_v87_plan,
+    perplexity_deepening_v88_plan,
+    perplexity_multi_ai_v88_plan,
+    perplexity_deepening_v89_plan,
+    perplexity_multi_ai_v89_plan,
+    perplexity_deepening_v90_plan,
+    perplexity_multi_ai_v90_plan,
+    perplexity_deepening_v91_plan,
+    perplexity_multi_ai_v91_plan,
+    perplexity_deepening_v92_plan,
+    perplexity_multi_ai_v92_plan,
+    perplexity_deepening_v93_plan,
+    perplexity_multi_ai_v93_plan,
+    perplexity_deepening_v94_plan,
+    perplexity_multi_ai_v94_plan,
+    perplexity_deepening_v95_plan,
+    perplexity_multi_ai_v95_plan,
+    perplexity_deepening_v96_plan,
+    perplexity_multi_ai_v96_plan,
+    perplexity_deepening_v97_plan,
+    perplexity_multi_ai_v97_plan,
+    perplexity_deepening_v98_plan,
+    perplexity_multi_ai_v98_plan,
+    claude_deepening_v1_plan,
+    claude_multi_ai_v1_plan,
+    perplexity_deepening_v99_plan,
+    perplexity_multi_ai_v99_plan,
+    perplexity_deepening_v100_plan,
+    perplexity_multi_ai_v100_plan,
+    claude_deepening_v2_plan,
+    claude_multi_ai_v2_plan,
+    qwen_deepening_max_v49_plan,
+    qwen_multi_ai_max_v49_plan,
+    pi_deepening_v24_plan,
+    pi_multi_ai_v24_plan,
+    pi_deepening_v25_plan,
+    pi_multi_ai_v25_plan,
+    qwen_deepening_max_v50_plan,
+    qwen_multi_ai_max_v50_plan,
+    pi_deepening_v26_plan,
+    pi_multi_ai_v26_plan,
+    pi_deepening_v27_plan,
+    pi_multi_ai_v27_plan,
+    qwen_deepening_max_v51_plan,
+    qwen_multi_ai_max_v51_plan,
+    pi_deepening_v28_plan,
+    pi_multi_ai_v28_plan,
+    pi_deepening_v29_plan,
+    pi_multi_ai_v29_plan,
+    qwen_deepening_max_v52_plan,
+    qwen_multi_ai_max_v52_plan,
+    pi_deepening_v30_plan,
+    pi_multi_ai_v30_plan,
+    pi_deepening_v31_plan,
+    pi_multi_ai_v31_plan,
+    pi_deepening_v32_plan,
+    pi_multi_ai_v32_plan,
+    qwen_deepening_max_v53_plan,
+    qwen_multi_ai_max_v53_plan,
+    pi_deepening_v33_plan,
+    pi_multi_ai_v33_plan,
+    pi_deepening_v34_plan,
+    pi_multi_ai_v34_plan,
+    pi_deepening_v35_plan,
+    pi_multi_ai_v35_plan,
+    pi_deepening_v36_plan,
+    pi_multi_ai_v36_plan,
+    qwen_deepening_max_v54_plan,
+    qwen_multi_ai_max_v54_plan,
+    pi_deepening_v37_plan,
+    pi_multi_ai_v37_plan,
+    pi_deepening_v38_plan,
+    pi_multi_ai_v38_plan,
+    pi_deepening_v39_plan,
+    pi_multi_ai_v39_plan,
+    pi_deepening_v40_plan,
+    pi_multi_ai_v40_plan,
+    chatgpt_deepening_v1_plan,
+    chatgpt_multi_ai_v1_plan,
+    pi_deepening_v41_plan,
+    pi_multi_ai_v41_plan,
+    qwen_deepening_max_v55_plan,
+    qwen_multi_ai_max_v55_plan,
+    pi_deepening_v42_plan,
+    pi_multi_ai_v42_plan,
+    pi_deepening_v43_plan,
+    pi_multi_ai_v43_plan,
+    pi_deepening_v44_plan,
+    pi_multi_ai_v44_plan,
+    qwen_deepening_max_v56_plan,
+    qwen_multi_ai_max_v56_plan,
+    pi_deepening_v45_plan,
+    pi_multi_ai_v45_plan,
+    pi_deepening_v46_plan,
+    pi_multi_ai_v46_plan,
+    pi_deepening_v47_plan,
+    pi_multi_ai_v47_plan,
+    qwen_deepening_max_v57_plan,
+    qwen_multi_ai_max_v57_plan,
+    pi_deepening_v48_plan,
+    pi_multi_ai_v48_plan,
+    pi_deepening_v49_plan,
+    pi_multi_ai_v49_plan,
+    pi_deepening_v50_plan,
+    pi_multi_ai_v50_plan,
+    qwen_deepening_max_v58_plan,
+    qwen_multi_ai_max_v58_plan,
+    pi_deepening_v51_plan,
+    pi_multi_ai_v51_plan,
+    pi_deepening_v52_plan,
+    pi_multi_ai_v52_plan,
+    pi_deepening_v53_plan,
+    pi_multi_ai_v53_plan,
+    qwen_deepening_max_v59_plan,
+    qwen_multi_ai_max_v59_plan,
+    pi_deepening_v54_plan,
+    pi_multi_ai_v54_plan,
+    pi_deepening_v55_plan,
+    pi_multi_ai_v55_plan,
+    pi_deepening_v56_plan,
+    pi_multi_ai_v56_plan,
+    pi_deepening_v57_plan,
+    pi_multi_ai_v57_plan,
+    qwen_deepening_max_v60_plan,
+    qwen_multi_ai_max_v60_plan,
+    pi_deepening_v58_plan,
+    pi_multi_ai_v58_plan,
+    pi_deepening_v59_plan,
+    pi_multi_ai_v59_plan,
+    pi_deepening_v60_plan,
+    pi_multi_ai_v60_plan,
+    qwen_deepening_max_v61_plan,
+    qwen_multi_ai_max_v61_plan,
+    pi_deepening_v61_plan,
+    pi_multi_ai_v61_plan,
+    pi_deepening_v62_plan,
+    pi_multi_ai_v62_plan,
+    pi_deepening_v63_plan,
+    pi_multi_ai_v63_plan,
+    qwen_deepening_max_v62_plan,
+    qwen_multi_ai_max_v62_plan,
+    pi_deepening_v64_plan,
+    pi_multi_ai_v64_plan,
+    pi_deepening_v65_plan,
+    pi_multi_ai_v65_plan,
+    pi_deepening_v66_plan,
+    pi_multi_ai_v66_plan,
+    qwen_deepening_max_v63_plan,
+    qwen_multi_ai_max_v63_plan,
+    pi_deepening_v67_plan,
+    pi_multi_ai_v67_plan,
+    pi_deepening_v68_plan,
+    pi_multi_ai_v68_plan,
+    pi_deepening_v69_plan,
+    pi_multi_ai_v69_plan,
+    pi_deepening_v70_plan,
+    pi_multi_ai_v70_plan,
+    qwen_deepening_max_v64_plan,
+    qwen_multi_ai_max_v64_plan,
+    pi_deepening_v71_plan,
+    pi_multi_ai_v71_plan,
+    pi_deepening_v72_plan,
+    pi_multi_ai_v72_plan,
+    pi_deepening_v73_plan,
+    pi_multi_ai_v73_plan,
+    qwen_deepening_max_v65_plan,
+    qwen_multi_ai_max_v65_plan,
+    pi_deepening_v74_plan,
+    pi_multi_ai_v74_plan,
+    pi_deepening_v75_plan,
+    pi_multi_ai_v75_plan,
+    pi_deepening_v76_plan,
+    pi_multi_ai_v76_plan,
+    qwen_deepening_max_v66_plan,
+    qwen_multi_ai_max_v66_plan,
+    pi_deepening_v77_plan,
+    pi_multi_ai_v77_plan,
+    pi_deepening_v78_plan,
+    pi_multi_ai_v78_plan,
+    pi_deepening_v79_plan,
+    pi_multi_ai_v79_plan,
+    pi_deepening_v80_plan,
+    pi_multi_ai_v80_plan,
+    qwen_deepening_max_v67_plan,
+    qwen_multi_ai_max_v67_plan,
+    pi_deepening_v81_plan,
+    pi_multi_ai_v81_plan,
+    pi_deepening_v82_plan,
+    pi_multi_ai_v82_plan,
+    pi_deepening_v83_plan,
+    pi_multi_ai_v83_plan,
+    qwen_deepening_max_v68_plan,
+    qwen_multi_ai_max_v68_plan,
+    pi_deepening_v84_plan,
+    pi_multi_ai_v84_plan,
+    pi_deepening_v85_plan,
+    pi_multi_ai_v85_plan,
+    pi_deepening_v86_plan,
+    pi_multi_ai_v86_plan,
+    qwen_deepening_max_v69_plan,
+    qwen_multi_ai_max_v69_plan,
+    pi_deepening_v87_plan,
+    pi_multi_ai_v87_plan,
+    pi_deepening_v88_plan,
+    pi_multi_ai_v88_plan,
+    pi_deepening_v89_plan,
+    pi_multi_ai_v89_plan,
+    qwen_deepening_max_v70_plan,
+    qwen_multi_ai_max_v70_plan,
+    pi_deepening_v90_plan,
+    pi_multi_ai_v90_plan,
+    pi_deepening_v91_plan,
+    pi_multi_ai_v91_plan,
+    pi_deepening_v92_plan,
+    pi_multi_ai_v92_plan,
+    pi_deepening_v93_plan,
+    pi_multi_ai_v93_plan,
+    qwen_deepening_max_v71_plan,
+    qwen_multi_ai_max_v71_plan,
+    pi_deepening_v94_plan,
+    pi_multi_ai_v94_plan,
+    pi_deepening_v95_plan,
+    pi_multi_ai_v95_plan,
+    pi_deepening_v96_plan,
+    pi_multi_ai_v96_plan,
+    chatgpt_deepening_v5_plan,
+    chatgpt_multi_ai_v5_plan,
+    qwen_deepening_max_v72_plan,
+    qwen_multi_ai_max_v72_plan,
+    pi_deepening_v97_plan,
+    pi_multi_ai_v97_plan,
+    pi_deepening_v98_plan,
+    pi_multi_ai_v98_plan,
+    pi_deepening_v99_plan,
+    pi_multi_ai_v99_plan,
+    qwen_deepening_max_v73_plan,
+    qwen_multi_ai_max_v73_plan,
+    pi_deepening_v100_plan,
+    pi_multi_ai_v100_plan,
+    pi_deepening_v101_plan,
+    pi_multi_ai_v101_plan,
+    pi_deepening_v102_plan,
+    pi_multi_ai_v102_plan,
+    pi_deepening_v103_plan,
+    pi_multi_ai_v103_plan,
+    qwen_deepening_max_v74_plan,
+    qwen_multi_ai_max_v74_plan,
+    pi_deepening_v104_plan,
+    pi_multi_ai_v104_plan,
+    pi_deepening_v105_plan,
+    pi_multi_ai_v105_plan,
+    pi_deepening_v106_plan,
+    pi_multi_ai_v106_plan,
+    qwen_deepening_max_v75_plan,
+    qwen_multi_ai_max_v75_plan,
+    pi_deepening_v107_plan,
+    pi_multi_ai_v107_plan,
+    pi_deepening_v108_plan,
+    pi_multi_ai_v108_plan,
+    pi_deepening_v109_plan,
+    pi_multi_ai_v109_plan,
+    qwen_deepening_max_v76_plan,
+    qwen_multi_ai_max_v76_plan,
+    pi_deepening_v110_plan,
+    pi_multi_ai_v110_plan,
+    pi_deepening_v111_plan,
+    pi_multi_ai_v111_plan,
+    pi_deepening_v112_plan,
+    pi_multi_ai_v112_plan,
+    pi_deepening_v113_plan,
+    pi_multi_ai_v113_plan,
+    qwen_deepening_max_v77_plan,
+    qwen_multi_ai_max_v77_plan,
+    pi_deepening_v114_plan,
+    pi_multi_ai_v114_plan,
+    pi_deepening_v115_plan,
+    pi_multi_ai_v115_plan,
+    pi_deepening_v116_plan,
+    pi_multi_ai_v116_plan,
+    qwen_deepening_max_v78_plan,
+    qwen_multi_ai_max_v78_plan,
+    pi_deepening_v117_plan,
+    pi_multi_ai_v117_plan,
+    pi_deepening_v118_plan,
+    pi_multi_ai_v118_plan,
+    mistral_deepening_v7_plan,
+    mistral_multi_ai_v7_plan,
+    pi_deepening_v119_plan,
+    pi_multi_ai_v119_plan,
+    mistral_deepening_v8_plan,
+    mistral_multi_ai_v8_plan,
+    aistudio_deepening_v33_plan,
+    aistudio_multi_ai_v33_plan,
+    pi_deepening_v120_plan,
+    pi_multi_ai_v120_plan,
+    mistral_deepening_v9_plan,
+    mistral_multi_ai_v9_plan,
+    qwen_deepening_max_v79_plan,
+    qwen_multi_ai_max_v79_plan,
+    mistral_deepening_v10_plan,
+    mistral_multi_ai_v10_plan,
+    pi_deepening_v121_plan,
+    pi_multi_ai_v121_plan,
+    aistudio_deepening_v34_plan,
+    aistudio_multi_ai_v34_plan,
+    mistral_deepening_v11_plan,
+    mistral_multi_ai_v11_plan,
+    pi_deepening_v122_plan,
+    pi_multi_ai_v122_plan,
+    aistudio_deepening_v35_plan,
+    aistudio_multi_ai_v35_plan,
+    mistral_deepening_v12_plan,
+    mistral_multi_ai_v12_plan,
+    pi_deepening_v123_plan,
+    pi_multi_ai_v123_plan,
+    aistudio_deepening_v36_plan,
+    aistudio_multi_ai_v36_plan,
+    pi_deepening_v124_plan,
+    pi_multi_ai_v124_plan,
+    perplexity_deepening_v101_plan,
+    perplexity_multi_ai_v101_plan,
+    duck_deepening_v80_plan,
+    duck_multi_ai_v80_plan,
+    pi_deepening_v125_plan,
+    pi_multi_ai_v125_plan,
+    qwen_deepening_max_v80_plan,
+    qwen_multi_ai_max_v80_plan,
+    perplexity_deepening_v102_plan,
+    perplexity_multi_ai_v102_plan,
+    duck_deepening_v81_plan,
+    duck_multi_ai_v81_plan,
+    aistudio_deepening_v37_plan,
+    aistudio_multi_ai_v37_plan,
+    perplexity_deepening_v103_plan,
+    perplexity_multi_ai_v103_plan,
+    duck_deepening_v82_plan,
+    duck_multi_ai_v82_plan,
+    pi_deepening_v126_plan,
+    pi_multi_ai_v126_plan,
+    perplexity_deepening_v104_plan,
+    perplexity_multi_ai_v104_plan,
+    duck_deepening_v83_plan,
+    duck_multi_ai_v83_plan,
+    aistudio_deepening_v38_plan,
+    aistudio_multi_ai_v38_plan,
+    duck_deepening_v84_plan,
+    duck_multi_ai_v84_plan,
+    perplexity_deepening_v105_plan,
+    perplexity_multi_ai_v105_plan,
+    pi_deepening_v127_plan,
+    pi_multi_ai_v127_plan,
+    duck_deepening_v85_plan,
+    duck_multi_ai_v85_plan,
+    perplexity_deepening_v106_plan,
+    perplexity_multi_ai_v106_plan,
+    aistudio_deepening_v39_plan,
+    aistudio_multi_ai_v39_plan,
+    duck_deepening_v86_plan,
+    duck_multi_ai_v86_plan,
+    qwen_deepening_max_v81_plan,
+    qwen_multi_ai_max_v81_plan,
+    perplexity_deepening_v107_plan,
+    perplexity_multi_ai_v107_plan,
+    duck_deepening_v87_plan,
+    duck_multi_ai_v87_plan,
+    perplexity_deepening_v108_plan,
+    perplexity_multi_ai_v108_plan,
+    pi_deepening_v128_plan,
+    pi_multi_ai_v128_plan,
+    duck_deepening_v88_plan,
+    duck_multi_ai_v88_plan,
+    perplexity_deepening_v109_plan,
+    perplexity_multi_ai_v109_plan,
+    aistudio_deepening_v40_plan,
+    aistudio_multi_ai_v40_plan,
+    duck_deepening_v89_plan,
+    duck_multi_ai_v89_plan,
+    pi_deepening_v129_plan,
+    pi_multi_ai_v129_plan,
+    perplexity_deepening_v110_plan,
+    perplexity_multi_ai_v110_plan,
+    duck_deepening_v90_plan,
+    duck_multi_ai_v90_plan,
+    pi_deepening_v130_plan,
+    pi_multi_ai_v130_plan,
+    perplexity_deepening_v111_plan,
+    perplexity_multi_ai_v111_plan,
+    aistudio_deepening_v41_plan,
+    aistudio_multi_ai_v41_plan,
+    duck_deepening_v91_plan,
+    duck_multi_ai_v91_plan,
+    qwen_deepening_max_v82_plan,
+    qwen_multi_ai_max_v82_plan,
+    duck_deepening_v92_plan,
+    duck_multi_ai_v92_plan,
+    perplexity_deepening_v112_plan,
+    perplexity_multi_ai_v112_plan,
+    pi_deepening_v131_plan,
+    pi_multi_ai_v131_plan,
+    duck_deepening_v93_plan,
+    duck_multi_ai_v93_plan,
+    perplexity_deepening_v113_plan,
+    perplexity_multi_ai_v113_plan,
+    aistudio_deepening_v42_plan,
+    aistudio_multi_ai_v42_plan,
+    pi_deepening_v132_plan,
+    pi_multi_ai_v132_plan,
+    duck_deepening_v94_plan,
+    duck_multi_ai_v94_plan,
+    perplexity_deepening_v114_plan,
+    perplexity_multi_ai_v114_plan,
+    pi_deepening_v133_plan,
+    pi_multi_ai_v133_plan,
+    duck_deepening_v95_plan,
+    duck_multi_ai_v95_plan,
+    perplexity_deepening_v115_plan,
+    perplexity_multi_ai_v115_plan,
+    aistudio_deepening_v43_plan,
+    aistudio_multi_ai_v43_plan,
+    pi_deepening_v134_plan,
+    pi_multi_ai_v134_plan,
+    duck_deepening_v96_plan,
+    duck_multi_ai_v96_plan,
+    perplexity_deepening_v116_plan,
+    perplexity_multi_ai_v116_plan,
+    pi_deepening_v135_plan,
+    pi_multi_ai_v135_plan,
+    duck_deepening_v97_plan,
+    duck_multi_ai_v97_plan,
+    qwen_deepening_max_v83_plan,
+    qwen_multi_ai_max_v83_plan,
+    perplexity_deepening_v117_plan,
+    perplexity_multi_ai_v117_plan,
+    duck_deepening_v98_plan,
+    duck_multi_ai_v98_plan,
+    aistudio_deepening_v44_plan,
+    aistudio_multi_ai_v44_plan,
+    pi_deepening_v136_plan,
+    pi_multi_ai_v136_plan,
+    duck_deepening_v99_plan,
+    duck_multi_ai_v99_plan,
+    perplexity_deepening_v118_plan,
+    perplexity_multi_ai_v118_plan,
+    pi_deepening_v137_plan,
+    pi_multi_ai_v137_plan,
+    duck_deepening_v100_plan,
+    duck_multi_ai_v100_plan,
+    perplexity_deepening_v119_plan,
+    perplexity_multi_ai_v119_plan,
+    aistudio_deepening_v45_plan,
+    aistudio_multi_ai_v45_plan,
+    pi_deepening_v138_plan,
+    pi_multi_ai_v138_plan,
+    duck_deepening_v101_plan,
+    duck_multi_ai_v101_plan,
+    perplexity_deepening_v120_plan,
+    perplexity_multi_ai_v120_plan,
+    pi_deepening_v139_plan,
+    pi_multi_ai_v139_plan,
+    duck_deepening_v102_plan,
+    duck_multi_ai_v102_plan,
+    qwen_deepening_max_v84_plan,
+    qwen_multi_ai_max_v84_plan,
+    perplexity_deepening_v121_plan,
+    perplexity_multi_ai_v121_plan,
+    aistudio_deepening_v46_plan,
+    aistudio_multi_ai_v46_plan,
+    duck_deepening_v103_plan,
+    duck_multi_ai_v103_plan,
+    perplexity_deepening_v122_plan,
+    perplexity_multi_ai_v122_plan,
+    pi_deepening_v140_plan,
+    pi_multi_ai_v140_plan,
+    duck_deepening_v104_plan,
+    duck_multi_ai_v104_plan,
+    perplexity_deepening_v123_plan,
+    perplexity_multi_ai_v123_plan,
+    aistudio_deepening_v47_plan,
+    aistudio_multi_ai_v47_plan,
+    pi_deepening_v141_plan,
+    pi_multi_ai_v141_plan,
+    duck_deepening_v105_plan,
+    duck_multi_ai_v105_plan,
+    perplexity_deepening_v124_plan,
+    perplexity_multi_ai_v124_plan,
+    pi_deepening_v142_plan,
+    pi_multi_ai_v142_plan,
+    duck_deepening_v106_plan,
+    duck_multi_ai_v106_plan,
+    perplexity_deepening_v125_plan,
+    perplexity_multi_ai_v125_plan,
+    aistudio_deepening_v48_plan,
+    aistudio_multi_ai_v48_plan,
+    duck_deepening_v107_plan,
+    duck_multi_ai_v107_plan,
+    perplexity_deepening_v126_plan,
+    perplexity_multi_ai_v126_plan,
+    pi_deepening_v143_plan,
+    pi_multi_ai_v143_plan,
+    duck_deepening_v108_plan,
+    duck_multi_ai_v108_plan,
+    qwen_deepening_max_v85_plan,
+    qwen_multi_ai_max_v85_plan,
+    perplexity_deepening_v127_plan,
+    perplexity_multi_ai_v127_plan,
+    duck_deepening_v109_plan,
+    duck_multi_ai_v109_plan,
+    aistudio_deepening_v49_plan,
+    aistudio_multi_ai_v49_plan,
+    duck_deepening_v110_plan,
+    duck_multi_ai_v110_plan,
+    perplexity_deepening_v128_plan,
+    perplexity_multi_ai_v128_plan,
+    duck_deepening_v111_plan,
+    duck_multi_ai_v111_plan,
+    pi_deepening_v144_plan,
+    pi_multi_ai_v144_plan,
+    perplexity_deepening_v129_plan,
+    perplexity_multi_ai_v129_plan,
+    duck_deepening_v112_plan,
+    duck_multi_ai_v112_plan,
+    aistudio_deepening_v50_plan,
+    aistudio_multi_ai_v50_plan,
+    pi_deepening_v145_plan,
+    pi_multi_ai_v145_plan,
+    perplexity_deepening_v130_plan,
+    perplexity_multi_ai_v130_plan,
+    duck_deepening_v113_plan,
+    duck_multi_ai_v113_plan,
+    perplexity_deepening_v131_plan,
+    perplexity_multi_ai_v131_plan,
+    duck_deepening_v114_plan,
+    duck_multi_ai_v114_plan,
+    pi_deepening_v146_plan,
+    pi_multi_ai_v146_plan,
+    aistudio_deepening_v51_plan,
+    aistudio_multi_ai_v51_plan,
+    duck_deepening_v115_plan,
+    duck_multi_ai_v115_plan,
+    perplexity_deepening_v132_plan,
+    perplexity_multi_ai_v132_plan,
+    qwen_deepening_max_v86_plan,
+    qwen_multi_ai_max_v86_plan,
+    duck_deepening_v116_plan,
+    duck_multi_ai_v116_plan,
+    perplexity_deepening_v133_plan,
+    perplexity_multi_ai_v133_plan,
+    pi_deepening_v147_plan,
+    pi_multi_ai_v147_plan,
+    duck_deepening_v117_plan,
+    duck_multi_ai_v117_plan,
+    aistudio_deepening_v52_plan,
+    aistudio_multi_ai_v52_plan,
+    perplexity_deepening_v134_plan,
+    perplexity_multi_ai_v134_plan,
+    duck_deepening_v118_plan,
+    duck_multi_ai_v118_plan,
+    pi_deepening_v148_plan,
+    pi_multi_ai_v148_plan,
+    duck_deepening_v119_plan,
+    duck_multi_ai_v119_plan,
+    perplexity_deepening_v135_plan,
+    perplexity_multi_ai_v135_plan,
+    pi_deepening_v149_plan,
+    pi_multi_ai_v149_plan,
+    qwen_deepening_max_v87_plan,
+    qwen_multi_ai_max_v87_plan,
+    duck_deepening_v120_plan,
+    duck_multi_ai_v120_plan,
+    duck_deepening_v121_plan,
+    duck_multi_ai_v121_plan,
+    aistudio_deepening_v53_plan,
+    aistudio_multi_ai_v53_plan,
+    perplexity_deepening_v136_plan,
+    perplexity_multi_ai_v136_plan,
+    duck_deepening_v122_plan,
+    duck_multi_ai_v122_plan,
+    perplexity_deepening_v137_plan,
+    perplexity_multi_ai_v137_plan,
+    pi_deepening_v150_plan,
+    pi_multi_ai_v150_plan,
+    duck_deepening_v123_plan,
+    duck_multi_ai_v123_plan,
+    perplexity_deepening_v138_plan,
+    perplexity_multi_ai_v138_plan,
+    aistudio_deepening_v54_plan,
+    aistudio_multi_ai_v54_plan,
+    pi_deepening_v151_plan,
+    pi_multi_ai_v151_plan,
+    duck_deepening_v124_plan,
+    duck_multi_ai_v124_plan,
+    perplexity_deepening_v139_plan,
+    perplexity_multi_ai_v139_plan,
+    pi_deepening_v152_plan,
+    pi_multi_ai_v152_plan,
+    qwen_deepening_max_v88_plan,
+    qwen_multi_ai_max_v88_plan,
+    duck_deepening_v125_plan,
+    duck_multi_ai_v125_plan,
+    aistudio_deepening_v55_plan,
+    aistudio_multi_ai_v55_plan,
+    perplexity_deepening_v140_plan,
+    perplexity_multi_ai_v140_plan,
+    pi_deepening_v153_plan,
+    pi_multi_ai_v153_plan,
+    duck_deepening_v126_plan,
+    duck_multi_ai_v126_plan,
+    perplexity_deepening_v141_plan,
+    perplexity_multi_ai_v141_plan,
+    pi_deepening_v154_plan,
+    pi_multi_ai_v154_plan,
+    duck_deepening_v127_plan,
+    duck_multi_ai_v127_plan,
+    perplexity_deepening_v142_plan,
+    perplexity_multi_ai_v142_plan,
+    claude_deepening_v3_plan,
+    claude_multi_ai_v3_plan,
+    duck_deepening_v128_plan,
+    duck_multi_ai_v128_plan,
+    perplexity_deepening_v143_plan,
+    perplexity_multi_ai_v143_plan,
+    duck_deepening_v129_plan,
+    duck_multi_ai_v129_plan,
+    pi_deepening_v155_plan,
+    pi_multi_ai_v155_plan,
+    qwen_deepening_max_v89_plan,
+    qwen_multi_ai_max_v89_plan,
+    duck_deepening_v130_plan,
+    duck_multi_ai_v130_plan,
+    perplexity_deepening_v144_plan,
+    perplexity_multi_ai_v144_plan,
+    duck_deepening_v131_plan,
+    duck_multi_ai_v131_plan,
+    perplexity_deepening_v145_plan,
+    perplexity_multi_ai_v145_plan,
+    duck_deepening_v132_plan,
+    duck_multi_ai_v132_plan,
+    duck_deepening_v133_plan,
+    duck_multi_ai_v133_plan,
+    perplexity_deepening_v146_plan,
+    perplexity_multi_ai_v146_plan,
+    pi_deepening_v156_plan,
+    pi_multi_ai_v156_plan,
+    duck_deepening_v134_plan,
+    duck_multi_ai_v134_plan,
+    perplexity_deepening_v147_plan,
+    perplexity_multi_ai_v147_plan,
+    pi_deepening_v157_plan,
+    pi_multi_ai_v157_plan,
+    duck_deepening_v135_plan,
+    duck_multi_ai_v135_plan,
+    perplexity_deepening_v148_plan,
+    perplexity_multi_ai_v148_plan,
+    duck_deepening_v136_plan,
+    duck_multi_ai_v136_plan,
+    perplexity_deepening_v149_plan,
+    perplexity_multi_ai_v149_plan,
+    pi_deepening_v158_plan,
+    pi_multi_ai_v158_plan,
+    duck_deepening_v137_plan,
+    duck_multi_ai_v137_plan,
+    perplexity_deepening_v150_plan,
+    perplexity_multi_ai_v150_plan,
+    pi_deepening_v159_plan,
+    pi_multi_ai_v159_plan,
+    duck_deepening_v138_plan,
+    duck_multi_ai_v138_plan,
+    qwen_deepening_max_v90_plan,
+    qwen_multi_ai_max_v90_plan,
+    perplexity_deepening_v151_plan,
+    perplexity_multi_ai_v151_plan,
+    duck_deepening_v139_plan,
+    duck_multi_ai_v139_plan,
+    perplexity_deepening_v152_plan,
+    perplexity_multi_ai_v152_plan,
+    duck_deepening_v140_plan,
+    duck_multi_ai_v140_plan,
+    pi_deepening_v160_plan,
+    pi_multi_ai_v160_plan,
+    perplexity_deepening_v153_plan,
+    perplexity_multi_ai_v153_plan,
+    duck_deepening_v141_plan,
+    duck_multi_ai_v141_plan,
+    perplexity_deepening_v154_plan,
+    perplexity_multi_ai_v154_plan,
+    pi_deepening_v161_plan,
+    pi_multi_ai_v161_plan,
+    duck_deepening_v142_plan,
+    duck_multi_ai_v142_plan,
+    perplexity_deepening_v155_plan,
+    perplexity_multi_ai_v155_plan,
+    duck_deepening_v143_plan,
+    duck_multi_ai_v143_plan,
+    perplexity_deepening_v156_plan,
+    perplexity_multi_ai_v156_plan,
+    pi_deepening_v162_plan,
+    pi_multi_ai_v162_plan,
+    duck_deepening_v144_plan,
+    duck_multi_ai_v144_plan,
+    perplexity_deepening_v157_plan,
+    perplexity_multi_ai_v157_plan,
+    duck_deepening_v145_plan,
+    duck_multi_ai_v145_plan,
+    pi_deepening_v163_plan,
+    pi_multi_ai_v163_plan,
+    qwen_deepening_max_v91_plan,
+    qwen_multi_ai_max_v91_plan,
+    duck_deepening_v146_plan,
+    duck_multi_ai_v146_plan,
+    perplexity_deepening_v158_plan,
+    perplexity_multi_ai_v158_plan,
+    duck_deepening_v147_plan,
+    duck_multi_ai_v147_plan,
+    perplexity_deepening_v159_plan,
+    perplexity_multi_ai_v159_plan,
+    pi_deepening_v164_plan,
+    pi_multi_ai_v164_plan,
+    duck_deepening_v148_plan,
+    duck_multi_ai_v148_plan,
+    perplexity_deepening_v160_plan,
+    perplexity_multi_ai_v160_plan,
+    duck_deepening_v149_plan,
+    duck_multi_ai_v149_plan,
+    pi_deepening_v165_plan,
+    pi_multi_ai_v165_plan,
+    perplexity_deepening_v161_plan,
+    perplexity_multi_ai_v161_plan,
+    duck_deepening_v150_plan,
+    duck_multi_ai_v150_plan,
+    perplexity_deepening_v162_plan,
+    perplexity_multi_ai_v162_plan,
+    duck_deepening_v151_plan,
+    duck_multi_ai_v151_plan,
+    pi_deepening_v166_plan,
+    pi_multi_ai_v166_plan,
+    perplexity_deepening_v163_plan,
+    perplexity_multi_ai_v163_plan,
+    duck_deepening_v152_plan,
+    duck_multi_ai_v152_plan,
+    perplexity_deepening_v164_plan,
+    perplexity_multi_ai_v164_plan,
+    duck_deepening_v153_plan,
+    duck_multi_ai_v153_plan,
+    perplexity_deepening_v165_plan,
+    perplexity_multi_ai_v165_plan,
+    pi_deepening_v167_plan,
+    pi_multi_ai_v167_plan,
+    duck_deepening_v154_plan,
+    duck_multi_ai_v154_plan,
+    perplexity_deepening_v166_plan,
+    perplexity_multi_ai_v166_plan,
+    duck_deepening_v155_plan,
+    duck_multi_ai_v155_plan,
+    qwen_deepening_max_v92_plan,
+    qwen_multi_ai_max_v92_plan,
+    duck_deepening_v156_plan,
+    duck_multi_ai_v156_plan,
+    perplexity_deepening_v167_plan,
+    perplexity_multi_ai_v167_plan,
+    pi_deepening_v168_plan,
+    pi_multi_ai_v168_plan,
+    duck_deepening_v157_plan,
+    duck_multi_ai_v157_plan,
+    perplexity_deepening_v168_plan,
+    perplexity_multi_ai_v168_plan,
+    duck_deepening_v158_plan,
+    duck_multi_ai_v158_plan,
+    perplexity_deepening_v169_plan,
+    perplexity_multi_ai_v169_plan,
+    duck_deepening_v159_plan,
+    duck_multi_ai_v159_plan,
+    pi_deepening_v169_plan,
+    pi_multi_ai_v169_plan,
+    perplexity_deepening_v170_plan,
+    perplexity_multi_ai_v170_plan,
+    duck_deepening_v160_plan,
+    duck_multi_ai_v160_plan,
+    perplexity_deepening_v171_plan,
+    perplexity_multi_ai_v171_plan,
+    pi_deepening_v170_plan,
+    pi_multi_ai_v170_plan,
+    duck_deepening_v161_plan,
+    duck_multi_ai_v161_plan,
+    perplexity_deepening_v172_plan,
+    perplexity_multi_ai_v172_plan,
+    duck_deepening_v162_plan,
+    duck_multi_ai_v162_plan,
+    perplexity_deepening_v173_plan,
+    perplexity_multi_ai_v173_plan,
+    duck_deepening_v163_plan,
+    duck_multi_ai_v163_plan,
+    pi_deepening_v171_plan,
+    pi_multi_ai_v171_plan,
+    perplexity_deepening_v174_plan,
+    perplexity_multi_ai_v174_plan,
+    duck_deepening_v164_plan,
+    duck_multi_ai_v164_plan,
+    duck_deepening_v165_plan,
+    duck_multi_ai_v165_plan,
+    perplexity_deepening_v175_plan,
+    perplexity_multi_ai_v175_plan,
+    duck_deepening_v166_plan,
+    duck_multi_ai_v166_plan,
+    perplexity_deepening_v176_plan,
+    perplexity_multi_ai_v176_plan,
+    pi_deepening_v172_plan,
+    pi_multi_ai_v172_plan,
+    qwen_deepening_max_v93_plan,
+    qwen_multi_ai_max_v93_plan,
+    duck_deepening_v167_plan,
+    duck_multi_ai_v167_plan,
+    perplexity_deepening_v177_plan,
+    perplexity_multi_ai_v177_plan,
+    duck_deepening_v168_plan,
+    duck_multi_ai_v168_plan,
+    pi_deepening_v173_plan,
+    pi_multi_ai_v173_plan,
+    perplexity_deepening_v178_plan,
+    perplexity_multi_ai_v178_plan,
+    duck_deepening_v169_plan,
+    duck_multi_ai_v169_plan,
+    perplexity_deepening_v179_plan,
+    perplexity_multi_ai_v179_plan,
+    duck_deepening_v170_plan,
+    duck_multi_ai_v170_plan,
+    pi_deepening_v174_plan,
+    pi_multi_ai_v174_plan,
+    perplexity_deepening_v180_plan,
+    perplexity_multi_ai_v180_plan,
+    duck_deepening_v171_plan,
+    duck_multi_ai_v171_plan,
+    perplexity_deepening_v181_plan,
+    perplexity_multi_ai_v181_plan,
+    duck_deepening_v172_plan,
+    duck_multi_ai_v172_plan,
+    pi_deepening_v175_plan,
+    pi_multi_ai_v175_plan,
+    perplexity_deepening_v182_plan,
+    perplexity_multi_ai_v182_plan,
+    duck_deepening_v173_plan,
+    duck_multi_ai_v173_plan,
+    qwen_deepening_max_v94_plan,
+    qwen_multi_ai_max_v94_plan,
+    duck_deepening_v174_plan,
+    duck_multi_ai_v174_plan,
+    perplexity_deepening_v183_plan,
+    perplexity_multi_ai_v183_plan,
+    duck_deepening_v175_plan,
+    duck_multi_ai_v175_plan,
+    perplexity_deepening_v184_plan,
+    perplexity_multi_ai_v184_plan,
+    pi_deepening_v176_plan,
+    pi_multi_ai_v176_plan,
+    duck_deepening_v176_plan,
+    duck_multi_ai_v176_plan,
+    perplexity_deepening_v185_plan,
+    perplexity_multi_ai_v185_plan,
+    duck_deepening_v177_plan,
+    duck_multi_ai_v177_plan,
+    pi_deepening_v177_plan,
+    pi_multi_ai_v177_plan,
+    perplexity_deepening_v186_plan,
+    perplexity_multi_ai_v186_plan,
+    duck_deepening_v178_plan,
+    duck_multi_ai_v178_plan,
+    perplexity_deepening_v187_plan,
+    perplexity_multi_ai_v187_plan,
+    duck_deepening_v179_plan,
+    duck_multi_ai_v179_plan,
+    pi_deepening_v178_plan,
+    pi_multi_ai_v178_plan,
+    perplexity_deepening_v188_plan,
+    perplexity_multi_ai_v188_plan,
+    duck_deepening_v180_plan,
+    duck_multi_ai_v180_plan,
+    duck_deepening_v181_plan,
+    duck_multi_ai_v181_plan,
+    perplexity_deepening_v189_plan,
+    perplexity_multi_ai_v189_plan,
+    qwen_deepening_max_v95_plan,
+    qwen_multi_ai_max_v95_plan,
+    duck_deepening_v182_plan,
+    duck_multi_ai_v182_plan,
+    duck_deepening_v183_plan,
+    duck_multi_ai_v183_plan,
+    perplexity_deepening_v190_plan,
+    perplexity_multi_ai_v190_plan,
+    duck_deepening_v184_plan,
+    duck_multi_ai_v184_plan,
+    pi_deepening_v179_plan,
+    pi_multi_ai_v179_plan,
+    duck_deepening_v185_plan,
+    duck_multi_ai_v185_plan,
+    perplexity_deepening_v191_plan,
+    perplexity_multi_ai_v191_plan,
+    duck_deepening_v186_plan,
+    duck_multi_ai_v186_plan,
+    perplexity_deepening_v192_plan,
+    perplexity_multi_ai_v192_plan,
+    pi_deepening_v180_plan,
+    pi_multi_ai_v180_plan,
+    duck_deepening_v187_plan,
+    duck_multi_ai_v187_plan,
+    perplexity_deepening_v193_plan,
+    perplexity_multi_ai_v193_plan,
+    perplexity_deepening_v194_plan,
+    perplexity_multi_ai_v194_plan,
+    pi_deepening_v181_plan,
+    pi_multi_ai_v181_plan,
+    perplexity_deepening_v195_plan,
+    perplexity_multi_ai_v195_plan,
+    qwen_deepening_max_v96_plan,
+    qwen_multi_ai_max_v96_plan,
+    perplexity_deepening_v196_plan,
+    perplexity_multi_ai_v196_plan,
+    perplexity_deepening_v197_plan,
+    perplexity_multi_ai_v197_plan,
+    pi_deepening_v182_plan,
+    pi_multi_ai_v182_plan,
+    perplexity_deepening_v198_plan,
+    perplexity_multi_ai_v198_plan,
+    pi_deepening_v183_plan,
+    pi_multi_ai_v183_plan,
+    perplexity_deepening_v199_plan,
+    perplexity_multi_ai_v199_plan,
+    perplexity_deepening_v200_plan,
+    perplexity_multi_ai_v200_plan,
+    pi_deepening_v184_plan,
+    pi_multi_ai_v184_plan,
+    perplexity_deepening_v201_plan,
+    perplexity_multi_ai_v201_plan,
+    perplexity_deepening_v202_plan,
+    perplexity_multi_ai_v202_plan,
+    pi_deepening_v185_plan,
+    pi_multi_ai_v185_plan,
+    perplexity_deepening_v203_plan,
+    perplexity_multi_ai_v203_plan,
+    qwen_deepening_max_v97_plan,
+    qwen_multi_ai_max_v97_plan,
+    perplexity_deepening_v204_plan,
+    perplexity_multi_ai_v204_plan,
+    perplexity_deepening_v205_plan,
+    perplexity_multi_ai_v205_plan,
+    pi_deepening_v186_plan,
+    pi_multi_ai_v186_plan,
+    perplexity_deepening_v206_plan,
+    perplexity_multi_ai_v206_plan,
+    perplexity_deepening_v207_plan,
+    perplexity_multi_ai_v207_plan,
+    pi_deepening_v187_plan,
+    pi_multi_ai_v187_plan,
+    perplexity_deepening_v208_plan,
+    perplexity_multi_ai_v208_plan,
+    perplexity_deepening_v209_plan,
+    perplexity_multi_ai_v209_plan,
+    perplexity_deepening_v210_plan,
+    perplexity_multi_ai_v210_plan,
+    pi_deepening_v188_plan,
+    pi_multi_ai_v188_plan,
+    perplexity_deepening_v211_plan,
+    perplexity_multi_ai_v211_plan,
+    perplexity_deepening_v212_plan,
+    perplexity_multi_ai_v212_plan,
+    qwen_deepening_max_v98_plan,
+    qwen_multi_ai_max_v98_plan,
+    perplexity_deepening_v213_plan,
+    perplexity_multi_ai_v213_plan,
+    perplexity_deepening_v214_plan,
+    perplexity_multi_ai_v214_plan,
+    pi_deepening_v189_plan,
+    pi_multi_ai_v189_plan,
+    perplexity_deepening_v215_plan,
+    perplexity_multi_ai_v215_plan,
+    perplexity_deepening_v216_plan,
+    perplexity_multi_ai_v216_plan,
+    pi_deepening_v190_plan,
+    pi_multi_ai_v190_plan,
+    perplexity_deepening_v217_plan,
+    perplexity_multi_ai_v217_plan,
+    perplexity_deepening_v218_plan,
+    perplexity_multi_ai_v218_plan,
+    pi_deepening_v191_plan,
+    pi_multi_ai_v191_plan,
+    perplexity_deepening_v219_plan,
+    perplexity_multi_ai_v219_plan,
+    perplexity_deepening_v220_plan,
+    perplexity_multi_ai_v220_plan,
+    pi_deepening_v192_plan,
+    pi_multi_ai_v192_plan,
+    perplexity_deepening_v221_plan,
+    perplexity_multi_ai_v221_plan,
+    perplexity_deepening_v222_plan,
+    perplexity_multi_ai_v222_plan,
+    qwen_deepening_max_v99_plan,
+    qwen_multi_ai_max_v99_plan,
+    perplexity_deepening_v223_plan,
+    perplexity_multi_ai_v223_plan,
+    pi_deepening_v193_plan,
+    pi_multi_ai_v193_plan,
+    perplexity_deepening_v224_plan,
+    perplexity_multi_ai_v224_plan,
+    perplexity_deepening_v225_plan,
+    perplexity_multi_ai_v225_plan,
+    perplexity_deepening_v226_plan,
+    perplexity_multi_ai_v226_plan,
+    pi_deepening_v194_plan,
+    pi_multi_ai_v194_plan,
+    perplexity_deepening_v227_plan,
+    perplexity_multi_ai_v227_plan,
+    perplexity_deepening_v228_plan,
+    perplexity_multi_ai_v228_plan,
+    pi_deepening_v195_plan,
+    pi_multi_ai_v195_plan,
+    perplexity_deepening_v229_plan,
+    perplexity_multi_ai_v229_plan,
+    pi_deepening_v196_plan,
+    pi_multi_ai_v196_plan,
+    perplexity_deepening_v230_plan,
+    perplexity_multi_ai_v230_plan,
+    qwen_deepening_max_v100_plan,
+    qwen_multi_ai_max_v100_plan,
+    perplexity_deepening_v231_plan,
+    perplexity_multi_ai_v231_plan,
+    perplexity_deepening_v232_plan,
+    perplexity_multi_ai_v232_plan,
+    pi_deepening_v197_plan,
+    pi_multi_ai_v197_plan,
+    perplexity_deepening_v233_plan,
+    perplexity_multi_ai_v233_plan,
+    perplexity_deepening_v234_plan,
+    perplexity_multi_ai_v234_plan,
+    pi_deepening_v198_plan,
+    pi_multi_ai_v198_plan,
+    perplexity_deepening_v235_plan,
+    perplexity_multi_ai_v235_plan,
+    perplexity_deepening_v236_plan,
+    perplexity_multi_ai_v236_plan,
+    pi_deepening_v199_plan,
+    pi_multi_ai_v199_plan,
+    perplexity_deepening_v237_plan,
+    perplexity_multi_ai_v237_plan,
+    perplexity_deepening_v238_plan,
+    perplexity_multi_ai_v238_plan,
+    pi_deepening_v200_plan,
+    pi_multi_ai_v200_plan,
+    perplexity_deepening_v239_plan,
+    perplexity_multi_ai_v239_plan,
+    perplexity_deepening_v240_plan,
+    perplexity_multi_ai_v240_plan,
+    qwen_deepening_max_v101_plan,
+    qwen_multi_ai_max_v101_plan,
+    perplexity_deepening_v241_plan,
+    perplexity_multi_ai_v241_plan,
+    pi_deepening_v201_plan,
+    pi_multi_ai_v201_plan,
+    perplexity_deepening_v242_plan,
+    perplexity_multi_ai_v242_plan,
+    perplexity_deepening_v243_plan,
+    perplexity_multi_ai_v243_plan,
+    pi_deepening_v202_plan,
+    pi_multi_ai_v202_plan,
+    perplexity_deepening_v244_plan,
+    perplexity_multi_ai_v244_plan,
+    perplexity_deepening_v245_plan,
+    perplexity_multi_ai_v245_plan,
+    pi_deepening_v203_plan,
+    pi_multi_ai_v203_plan,
+    perplexity_deepening_v246_plan,
+    perplexity_multi_ai_v246_plan,
+    perplexity_deepening_v247_plan,
+    perplexity_multi_ai_v247_plan,
+    pi_deepening_v204_plan,
+    pi_multi_ai_v204_plan,
+    perplexity_deepening_v248_plan,
+    perplexity_multi_ai_v248_plan,
+    perplexity_deepening_v249_plan,
+    perplexity_multi_ai_v249_plan,
+    qwen_deepening_max_v102_plan,
+    qwen_multi_ai_max_v102_plan,
+    pi_deepening_v205_plan,
+    pi_multi_ai_v205_plan,
+    perplexity_deepening_v250_plan,
+    perplexity_multi_ai_v250_plan,
+    perplexity_deepening_v251_plan,
+    perplexity_multi_ai_v251_plan,
+    pi_deepening_v206_plan,
+    pi_multi_ai_v206_plan,
+    perplexity_deepening_v252_plan,
+    perplexity_multi_ai_v252_plan,
+    perplexity_deepening_v253_plan,
+    perplexity_multi_ai_v253_plan,
+    perplexity_deepening_v254_plan,
+    perplexity_multi_ai_v254_plan,
+    pi_deepening_v207_plan,
+    pi_multi_ai_v207_plan,
+    perplexity_deepening_v255_plan,
+    perplexity_multi_ai_v255_plan,
+    perplexity_deepening_v256_plan,
+    perplexity_multi_ai_v256_plan,
+    pi_deepening_v208_plan,
+    pi_multi_ai_v208_plan,
+    perplexity_deepening_v257_plan,
+    perplexity_multi_ai_v257_plan,
+    pi_deepening_v209_plan,
+    pi_multi_ai_v209_plan,
+    perplexity_deepening_v258_plan,
+    perplexity_multi_ai_v258_plan,
+    qwen_deepening_max_v103_plan,
+    qwen_multi_ai_max_v103_plan,
+    perplexity_deepening_v259_plan,
+    perplexity_multi_ai_v259_plan,
+    perplexity_deepening_v260_plan,
+    perplexity_multi_ai_v260_plan,
+    perplexity_deepening_v261_plan,
+    perplexity_multi_ai_v261_plan,
+    pi_deepening_v210_plan,
+    pi_multi_ai_v210_plan,
+    perplexity_deepening_v262_plan,
+    perplexity_multi_ai_v262_plan,
+    pi_deepening_v211_plan,
+    pi_multi_ai_v211_plan,
+    perplexity_deepening_v263_plan,
+    perplexity_multi_ai_v263_plan,
+    perplexity_deepening_v264_plan,
+    perplexity_multi_ai_v264_plan,
+    pi_deepening_v212_plan,
+    pi_multi_ai_v212_plan,
+    perplexity_deepening_v265_plan,
+    perplexity_multi_ai_v265_plan,
+    perplexity_deepening_v266_plan,
+    perplexity_multi_ai_v266_plan,
+    pi_deepening_v213_plan,
+    pi_multi_ai_v213_plan,
+    perplexity_deepening_v267_plan,
+    perplexity_multi_ai_v267_plan,
+    qwen_deepening_max_v104_plan,
+    qwen_multi_ai_max_v104_plan,
+    perplexity_deepening_v268_plan,
+    perplexity_multi_ai_v268_plan,
+    perplexity_deepening_v269_plan,
+    perplexity_multi_ai_v269_plan,
+    perplexity_deepening_v270_plan,
+    perplexity_multi_ai_v270_plan,
+    pi_deepening_v214_plan,
+    pi_multi_ai_v214_plan,
+    perplexity_deepening_v271_plan,
+    perplexity_multi_ai_v271_plan,
+    pi_deepening_v215_plan,
+    pi_multi_ai_v215_plan,
+    perplexity_deepening_v272_plan,
+    perplexity_multi_ai_v272_plan,
+    perplexity_deepening_v273_plan,
+    perplexity_multi_ai_v273_plan,
+    pi_deepening_v216_plan,
+    pi_multi_ai_v216_plan,
+    perplexity_deepening_v274_plan,
+    perplexity_multi_ai_v274_plan,
+    perplexity_deepening_v275_plan,
+    perplexity_multi_ai_v275_plan,
+    pi_deepening_v217_plan,
+    pi_multi_ai_v217_plan,
+    perplexity_deepening_v276_plan,
+    perplexity_multi_ai_v276_plan,
+    perplexity_deepening_v277_plan,
+    perplexity_multi_ai_v277_plan,
+    perplexity_deepening_v278_plan,
+    perplexity_multi_ai_v278_plan,
+    qwen_deepening_max_v105_plan,
+    qwen_multi_ai_max_v105_plan,
+    pi_deepening_v218_plan,
+    pi_multi_ai_v218_plan,
+    perplexity_deepening_v279_plan,
+    perplexity_multi_ai_v279_plan,
+    pi_deepening_v219_plan,
+    pi_multi_ai_v219_plan,
+    perplexity_deepening_v280_plan,
+    perplexity_multi_ai_v280_plan,
+    perplexity_deepening_v281_plan,
+    perplexity_multi_ai_v281_plan,
+    pi_deepening_v220_plan,
+    pi_multi_ai_v220_plan,
+    perplexity_deepening_v282_plan,
+    perplexity_multi_ai_v282_plan,
+    perplexity_deepening_v283_plan,
+    perplexity_multi_ai_v283_plan,
+    pi_deepening_v221_plan,
+    pi_multi_ai_v221_plan,
+    perplexity_deepening_v284_plan,
+    perplexity_multi_ai_v284_plan,
+    perplexity_deepening_v285_plan,
+    perplexity_multi_ai_v285_plan,
+    pi_deepening_v222_plan,
+    pi_multi_ai_v222_plan,
+    perplexity_deepening_v286_plan,
+    perplexity_multi_ai_v286_plan,
+    qwen_deepening_max_v106_plan,
+    qwen_multi_ai_max_v106_plan,
+    perplexity_deepening_v287_plan,
+    perplexity_multi_ai_v287_plan,
+    perplexity_deepening_v288_plan,
+    perplexity_multi_ai_v288_plan,
+    pi_deepening_v223_plan,
+    pi_multi_ai_v223_plan,
+    perplexity_deepening_v289_plan,
+    perplexity_multi_ai_v289_plan,
+    pi_deepening_v224_plan,
+    pi_multi_ai_v224_plan,
+    perplexity_deepening_v290_plan,
+    perplexity_multi_ai_v290_plan,
+    perplexity_deepening_v291_plan,
+    perplexity_multi_ai_v291_plan,
+    pi_deepening_v225_plan,
+    pi_multi_ai_v225_plan,
+    perplexity_deepening_v292_plan,
+    perplexity_multi_ai_v292_plan,
+    perplexity_deepening_v293_plan,
+    perplexity_multi_ai_v293_plan,
+    pi_deepening_v226_plan,
+    pi_multi_ai_v226_plan,
+    perplexity_deepening_v294_plan,
+    perplexity_multi_ai_v294_plan,
+    perplexity_deepening_v295_plan,
+    perplexity_multi_ai_v295_plan,
+    pi_deepening_v227_plan,
+    pi_multi_ai_v227_plan,
+    perplexity_deepening_v296_plan,
+    perplexity_multi_ai_v296_plan,
+    qwen_deepening_max_v107_plan,
+    qwen_multi_ai_max_v107_plan,
+    perplexity_deepening_v297_plan,
+    perplexity_multi_ai_v297_plan,
+    perplexity_deepening_v298_plan,
+    perplexity_multi_ai_v298_plan,
+    pi_deepening_v228_plan,
+    pi_multi_ai_v228_plan,
+    perplexity_deepening_v299_plan,
+    perplexity_multi_ai_v299_plan,
+    pi_deepening_v229_plan,
+    pi_multi_ai_v229_plan,
+    perplexity_deepening_v300_plan,
+    perplexity_multi_ai_v300_plan,
+    pi_deepening_v230_plan,
+    pi_multi_ai_v230_plan,
+    perplexity_deepening_v301_plan,
+    perplexity_multi_ai_v301_plan,
+    pi_deepening_v231_plan,
+    pi_multi_ai_v231_plan,
+    perplexity_deepening_v302_plan,
+    perplexity_multi_ai_v302_plan,
+    perplexity_deepening_v303_plan,
+    perplexity_multi_ai_v303_plan,
+    qwen_deepening_max_v108_plan,
+    qwen_multi_ai_max_v108_plan,
+    perplexity_deepening_v304_plan,
+    perplexity_multi_ai_v304_plan,
+    pi_deepening_v232_plan,
+    pi_multi_ai_v232_plan,
+    perplexity_deepening_v305_plan,
+    perplexity_multi_ai_v305_plan,
+    perplexity_deepening_v306_plan,
+    perplexity_multi_ai_v306_plan,
+    pi_deepening_v233_plan,
+    pi_multi_ai_v233_plan,
+    perplexity_deepening_v307_plan,
+    perplexity_multi_ai_v307_plan,
+    perplexity_deepening_v308_plan,
+    perplexity_multi_ai_v308_plan,
+    pi_deepening_v234_plan,
+    pi_multi_ai_v234_plan,
+    perplexity_deepening_v309_plan,
+    perplexity_multi_ai_v309_plan,
+    perplexity_deepening_v310_plan,
+    perplexity_multi_ai_v310_plan,
+    pi_deepening_v235_plan,
+    pi_multi_ai_v235_plan,
+    perplexity_deepening_v311_plan,
+    perplexity_multi_ai_v311_plan,
+    perplexity_deepening_v312_plan,
+    perplexity_multi_ai_v312_plan,
+    qwen_deepening_max_v109_plan,
+    qwen_multi_ai_max_v109_plan,
+    perplexity_deepening_v313_plan,
+    perplexity_multi_ai_v313_plan,
+    pi_deepening_v236_plan,
+    pi_multi_ai_v236_plan,
+    perplexity_deepening_v314_plan,
+    perplexity_multi_ai_v314_plan,
+    pi_deepening_v237_plan,
+    pi_multi_ai_v237_plan,
+    perplexity_deepening_v315_plan,
+    perplexity_multi_ai_v315_plan,
+    pi_deepening_v238_plan,
+    pi_multi_ai_v238_plan,
+    perplexity_deepening_v316_plan,
+    perplexity_multi_ai_v316_plan,
+    pi_deepening_v239_plan,
+    pi_multi_ai_v239_plan,
+    perplexity_deepening_v317_plan,
+    perplexity_multi_ai_v317_plan,
+    qwen_deepening_max_v110_plan,
+    qwen_multi_ai_max_v110_plan,
+    perplexity_deepening_v318_plan,
+    perplexity_multi_ai_v318_plan,
+    pi_deepening_v240_plan,
+    pi_multi_ai_v240_plan,
+    perplexity_deepening_v319_plan,
+    perplexity_multi_ai_v319_plan,
+    perplexity_deepening_v320_plan,
+    perplexity_multi_ai_v320_plan,
+    pi_deepening_v241_plan,
+    pi_multi_ai_v241_plan,
+    perplexity_deepening_v321_plan,
+    perplexity_multi_ai_v321_plan,
+    perplexity_deepening_v322_plan,
+    perplexity_multi_ai_v322_plan,
+    pi_deepening_v242_plan,
+    pi_multi_ai_v242_plan,
+    perplexity_deepening_v323_plan,
+    perplexity_multi_ai_v323_plan,
+    pi_deepening_v243_plan,
+    pi_multi_ai_v243_plan,
+    perplexity_deepening_v324_plan,
+    perplexity_multi_ai_v324_plan,
+    perplexity_deepening_v325_plan,
+    perplexity_multi_ai_v325_plan,
+    duck_deepening_v188_plan,
+    duck_multi_ai_v188_plan,
+    qwen_deepening_max_v111_plan,
+    qwen_multi_ai_max_v111_plan,
+    duck_deepening_v189_plan,
+    duck_multi_ai_v189_plan,
+    perplexity_deepening_v326_plan,
+    perplexity_multi_ai_v326_plan,
+    duck_deepening_v190_plan,
+    duck_multi_ai_v190_plan,
+    pi_deepening_v244_plan,
+    pi_multi_ai_v244_plan,
+    perplexity_deepening_v327_plan,
+    perplexity_multi_ai_v327_plan,
+    duck_deepening_v191_plan,
+    duck_multi_ai_v191_plan,
+    pi_deepening_v245_plan,
+    pi_multi_ai_v245_plan,
+    duck_deepening_v192_plan,
+    duck_multi_ai_v192_plan,
+    perplexity_deepening_v328_plan,
+    perplexity_multi_ai_v328_plan,
+    pi_deepening_v246_plan,
+    pi_multi_ai_v246_plan,
+    mistral_deepening_v13_plan,
+    mistral_multi_ai_v13_plan,
+    qwen_deepening_max_v112_plan,
+    qwen_multi_ai_max_v112_plan,
+    mistral_deepening_v14_plan,
+    mistral_multi_ai_v14_plan,
+    pi_deepening_v247_plan,
+    pi_multi_ai_v247_plan,
+    mistral_deepening_v15_plan,
+    mistral_multi_ai_v15_plan,
+    mistral_deepening_v16_plan,
+    mistral_multi_ai_v16_plan,
+    pi_deepening_v248_plan,
+    pi_multi_ai_v248_plan,
+    pi_deepening_v249_plan,
+    pi_multi_ai_v249_plan,
+    duck_deepening_v193_plan,
+    duck_multi_ai_v193_plan,
+    perplexity_deepening_v329_plan,
+    perplexity_multi_ai_v329_plan,
+    pi_deepening_v250_plan,
+    pi_multi_ai_v250_plan,
+    duck_deepening_v194_plan,
+    duck_multi_ai_v194_plan,
+    perplexity_deepening_v330_plan,
+    perplexity_multi_ai_v330_plan,
+    duck_deepening_v195_plan,
+    duck_multi_ai_v195_plan,
+    perplexity_deepening_v331_plan,
+    perplexity_multi_ai_v331_plan,
+    duck_deepening_v196_plan,
+    duck_multi_ai_v196_plan,
+    perplexity_deepening_v332_plan,
+    perplexity_multi_ai_v332_plan,
+    qwen_deepening_max_v113_plan,
+    qwen_multi_ai_max_v113_plan,
+    duck_deepening_v197_plan,
+    duck_multi_ai_v197_plan,
+    pi_deepening_v251_plan,
+    pi_multi_ai_v251_plan,
+    duck_deepening_v198_plan,
+    duck_multi_ai_v198_plan,
+    perplexity_deepening_v333_plan,
+    perplexity_multi_ai_v333_plan,
+    duck_deepening_v199_plan,
+    duck_multi_ai_v199_plan,
+    pi_deepening_v252_plan,
+    pi_multi_ai_v252_plan,
+    perplexity_deepening_v334_plan,
+    perplexity_multi_ai_v334_plan,
+    duck_deepening_v200_plan,
+    duck_multi_ai_v200_plan,
+    duck_deepening_v201_plan,
+    duck_multi_ai_v201_plan,
+    perplexity_deepening_v335_plan,
+    perplexity_multi_ai_v335_plan,
+    pi_deepening_v253_plan,
+    pi_multi_ai_v253_plan,
+    duck_deepening_v202_plan,
+    duck_multi_ai_v202_plan,
+    perplexity_deepening_v336_plan,
+    perplexity_multi_ai_v336_plan,
+    pi_deepening_v254_plan,
+    pi_multi_ai_v254_plan,
+    duck_deepening_v203_plan,
+    duck_multi_ai_v203_plan,
+    perplexity_deepening_v337_plan,
+    perplexity_multi_ai_v337_plan,
+    duck_deepening_v204_plan,
+    duck_multi_ai_v204_plan,
+    perplexity_deepening_v338_plan,
+    perplexity_multi_ai_v338_plan,
+    pi_deepening_v255_plan,
+    pi_multi_ai_v255_plan,
+    duck_deepening_v205_plan,
+    duck_multi_ai_v205_plan,
+    perplexity_deepening_v339_plan,
+    perplexity_multi_ai_v339_plan,
+    qwen_deepening_max_v114_plan,
+    qwen_multi_ai_max_v114_plan,
+    duck_deepening_v206_plan,
+    duck_multi_ai_v206_plan,
+    perplexity_deepening_v340_plan,
+    perplexity_multi_ai_v340_plan,
+    duck_deepening_v207_plan,
+    duck_multi_ai_v207_plan,
+    pi_deepening_v256_plan,
+    pi_multi_ai_v256_plan,
+    perplexity_deepening_v341_plan,
+    perplexity_multi_ai_v341_plan,
+    duck_deepening_v208_plan,
+    duck_multi_ai_v208_plan,
+    duck_deepening_v209_plan,
+    duck_multi_ai_v209_plan,
+    perplexity_deepening_v342_plan,
+    perplexity_multi_ai_v342_plan,
+    duck_deepening_v210_plan,
+    duck_multi_ai_v210_plan,
+    pi_deepening_v257_plan,
+    pi_multi_ai_v257_plan,
+    perplexity_deepening_v343_plan,
+    perplexity_multi_ai_v343_plan,
+    duck_deepening_v211_plan,
+    duck_multi_ai_v211_plan,
+    duck_deepening_v212_plan,
+    duck_multi_ai_v212_plan,
+    perplexity_deepening_v344_plan,
+    perplexity_multi_ai_v344_plan,
+    duck_deepening_v213_plan,
+    duck_multi_ai_v213_plan,
+    pi_deepening_v258_plan,
+    pi_multi_ai_v258_plan,
+    perplexity_deepening_v345_plan,
+    perplexity_multi_ai_v345_plan,
+    duck_deepening_v214_plan,
+    duck_multi_ai_v214_plan,
+    qwen_deepening_max_v115_plan,
+    qwen_multi_ai_max_v115_plan,
+    perplexity_deepening_v346_plan,
+    perplexity_multi_ai_v346_plan,
+    duck_deepening_v215_plan,
+    duck_multi_ai_v215_plan,
+    duck_deepening_v216_plan,
+    duck_multi_ai_v216_plan,
+    perplexity_deepening_v347_plan,
+    perplexity_multi_ai_v347_plan,
+    pi_deepening_v259_plan,
+    pi_multi_ai_v259_plan,
+    duck_deepening_v217_plan,
+    duck_multi_ai_v217_plan,
+    perplexity_deepening_v348_plan,
+    perplexity_multi_ai_v348_plan,
+    duck_deepening_v218_plan,
+    duck_multi_ai_v218_plan,
+    pi_deepening_v260_plan,
+    pi_multi_ai_v260_plan,
+    perplexity_deepening_v349_plan,
+    perplexity_multi_ai_v349_plan,
+    duck_deepening_v219_plan,
+    duck_multi_ai_v219_plan,
+    duck_deepening_v220_plan,
+    duck_multi_ai_v220_plan,
+    perplexity_deepening_v350_plan,
+    perplexity_multi_ai_v350_plan,
+    pi_deepening_v261_plan,
+    pi_multi_ai_v261_plan,
+    duck_deepening_v221_plan,
+    duck_multi_ai_v221_plan,
+    perplexity_deepening_v351_plan,
+    perplexity_multi_ai_v351_plan,
+    duck_deepening_v222_plan,
+    duck_multi_ai_v222_plan,
+    pi_deepening_v262_plan,
+    pi_multi_ai_v262_plan,
+    perplexity_deepening_v352_plan,
+    perplexity_multi_ai_v352_plan,
+    duck_deepening_v223_plan,
+    duck_multi_ai_v223_plan,
+    qwen_deepening_max_v116_plan,
+    qwen_multi_ai_max_v116_plan,
+    perplexity_deepening_v353_plan,
+    perplexity_multi_ai_v353_plan,
+    duck_deepening_v224_plan,
+    duck_multi_ai_v224_plan,
+    perplexity_deepening_v354_plan,
+    perplexity_multi_ai_v354_plan,
+    pi_deepening_v263_plan,
+    pi_multi_ai_v263_plan,
+    duck_deepening_v225_plan,
+    duck_multi_ai_v225_plan,
+    perplexity_deepening_v355_plan,
+    perplexity_multi_ai_v355_plan,
+    duck_deepening_v226_plan,
+    duck_multi_ai_v226_plan,
+    pi_deepening_v264_plan,
+    pi_multi_ai_v264_plan,
+    perplexity_deepening_v356_plan,
+    perplexity_multi_ai_v356_plan,
+    duck_deepening_v227_plan,
+    duck_multi_ai_v227_plan,
+    duck_deepening_v228_plan,
+    duck_multi_ai_v228_plan,
+    perplexity_deepening_v357_plan,
+    perplexity_multi_ai_v357_plan,
+    chatgpt_deepening_v6_plan,
+    chatgpt_multi_ai_v6_plan,
+    duck_deepening_v229_plan,
+    duck_multi_ai_v229_plan,
+    pi_deepening_v265_plan,
+    pi_multi_ai_v265_plan,
+    perplexity_deepening_v358_plan,
+    perplexity_multi_ai_v358_plan,
+    duck_deepening_v230_plan,
+    duck_multi_ai_v230_plan,
+    perplexity_deepening_v359_plan,
+    perplexity_multi_ai_v359_plan,
+    duck_deepening_v231_plan,
+    duck_multi_ai_v231_plan,
+    pi_deepening_v266_plan,
+    pi_multi_ai_v266_plan,
+    perplexity_deepening_v360_plan,
+    perplexity_multi_ai_v360_plan,
+    duck_deepening_v232_plan,
+    duck_multi_ai_v232_plan,
+    duck_deepening_v233_plan,
+    duck_multi_ai_v233_plan,
+    perplexity_deepening_v361_plan,
+    perplexity_multi_ai_v361_plan,
+    duck_deepening_v234_plan,
+    duck_multi_ai_v234_plan,
+    perplexity_deepening_v362_plan,
+    perplexity_multi_ai_v362_plan,
+    qwen_deepening_max_v117_plan,
+    qwen_multi_ai_max_v117_plan,
+    duck_deepening_v235_plan,
+    duck_multi_ai_v235_plan,
+    perplexity_deepening_v363_plan,
+    perplexity_multi_ai_v363_plan,
+    pi_deepening_v267_plan,
+    pi_multi_ai_v267_plan,
+    duck_deepening_v236_plan,
+    duck_multi_ai_v236_plan,
+    duck_deepening_v237_plan,
+    duck_multi_ai_v237_plan,
+    perplexity_deepening_v364_plan,
+    perplexity_multi_ai_v364_plan,
+    duck_deepening_v238_plan,
+    duck_multi_ai_v238_plan,
+    duck_deepening_v239_plan,
+    duck_multi_ai_v239_plan,
+    perplexity_deepening_v365_plan,
+    perplexity_multi_ai_v365_plan,
+    duck_deepening_v240_plan,
+    duck_multi_ai_v240_plan,
+    perplexity_deepening_v366_plan,
+    perplexity_multi_ai_v366_plan,
+    duck_deepening_v241_plan,
+    duck_multi_ai_v241_plan,
+    pi_deepening_v268_plan,
+    pi_multi_ai_v268_plan,
+    duck_deepening_v242_plan,
+    duck_multi_ai_v242_plan,
+    perplexity_deepening_v367_plan,
+    perplexity_multi_ai_v367_plan,
+    duck_deepening_v243_plan,
+    duck_multi_ai_v243_plan,
+    duck_deepening_v244_plan,
+    duck_multi_ai_v244_plan,
+    perplexity_deepening_v368_plan,
+    perplexity_multi_ai_v368_plan,
+    duck_deepening_v245_plan,
+    duck_multi_ai_v245_plan,
+    duck_deepening_v246_plan,
+    duck_multi_ai_v246_plan,
+    perplexity_deepening_v369_plan,
+    perplexity_multi_ai_v369_plan,
+    pi_deepening_v269_plan,
+    pi_multi_ai_v269_plan,
+    duck_deepening_v247_plan,
+    duck_multi_ai_v247_plan,
+    pi_deepening_v270_plan,
+    pi_multi_ai_v270_plan,
+    duck_deepening_v248_plan,
+    duck_multi_ai_v248_plan,
+    pi_deepening_v271_plan,
+    pi_multi_ai_v271_plan,
+    duck_deepening_v249_plan,
+    duck_multi_ai_v249_plan,
+    duck_deepening_v250_plan,
+    duck_multi_ai_v250_plan,
+    pi_deepening_v272_plan,
+    pi_multi_ai_v272_plan,
+    duck_deepening_v251_plan,
+    duck_multi_ai_v251_plan,
+    duck_deepening_v252_plan,
+    duck_multi_ai_v252_plan,
+    pi_deepening_v273_plan,
+    pi_multi_ai_v273_plan,
+    duck_deepening_v253_plan,
+    duck_multi_ai_v253_plan,
+    duck_deepening_v254_plan,
+    duck_multi_ai_v254_plan,
+    pi_deepening_v274_plan,
+    pi_multi_ai_v274_plan,
+    duck_deepening_v255_plan,
+    duck_multi_ai_v255_plan,
+    duck_deepening_v256_plan,
+    duck_multi_ai_v256_plan,
+    pi_deepening_v275_plan,
+    pi_multi_ai_v275_plan,
+    duck_deepening_v257_plan,
+    duck_multi_ai_v257_plan,
+    pi_deepening_v276_plan,
+    pi_multi_ai_v276_plan,
+    duck_deepening_v258_plan,
+    duck_multi_ai_v258_plan,
+    duck_deepening_v259_plan,
+    duck_multi_ai_v259_plan,
+    pi_deepening_v277_plan,
+    pi_multi_ai_v277_plan,
+    duck_deepening_v260_plan,
+    duck_multi_ai_v260_plan,
+    pi_deepening_v278_plan,
+    pi_multi_ai_v278_plan,
+    duck_deepening_v261_plan,
+    duck_multi_ai_v261_plan,
+    perplexity_deepening_v370_plan,
+    perplexity_multi_ai_v370_plan,
+    duck_deepening_v262_plan,
+    duck_multi_ai_v262_plan,
+    pi_deepening_v279_plan,
+    pi_multi_ai_v279_plan,
+    duck_deepening_v263_plan,
+    duck_multi_ai_v263_plan,
+    perplexity_deepening_v371_plan,
+    perplexity_multi_ai_v371_plan,
+    pi_deepening_v280_plan,
+    pi_multi_ai_v280_plan,
     grok_deepening_v10_plan,
     grok_pilot_max_v10_plan,
     grok_deepening_v8_plan,
@@ -7792,3 +9978,6561 @@ class TestMistralDeepeningV1(unittest.TestCase):
     def test_mistral_deepening_v1_plan(self):
         self.assertTrue(mistral_deepening_v1_plan("GLOBAL")["ok"])
         self.assertTrue(mistral_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV4(unittest.TestCase):
+    def test_perplexity_deepening_v4_plan(self):
+        self.assertTrue(perplexity_deepening_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v4_plan("GLOBAL")["ok"])
+
+
+class TestPoeDeepeningV3(unittest.TestCase):
+    def test_poe_deepening_v3_plan(self):
+        self.assertTrue(poe_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(poe_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV2(unittest.TestCase):
+    def test_mistral_deepening_v2_plan(self):
+        self.assertTrue(mistral_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV5(unittest.TestCase):
+    def test_perplexity_deepening_v5_plan(self):
+        self.assertTrue(perplexity_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV1(unittest.TestCase):
+    def test_aistudio_deepening_v1_plan(self):
+        self.assertTrue(aistudio_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v39_plan(self):
+        self.assertTrue(qwen_deepening_max_v39_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v39_plan("GLOBAL")["ok"])
+
+
+class TestPoeDeepeningV4(unittest.TestCase):
+    def test_poe_deepening_v4_plan(self):
+        self.assertTrue(poe_deepening_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(poe_multi_ai_v4_plan("GLOBAL")["ok"])
+
+
+class TestPoeDeepeningV5(unittest.TestCase):
+    def test_poe_deepening_v5_plan(self):
+        self.assertTrue(poe_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(poe_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV2(unittest.TestCase):
+    def test_aistudio_deepening_v2_plan(self):
+        self.assertTrue(aistudio_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV3(unittest.TestCase):
+    def test_mistral_deepening_v3_plan(self):
+        self.assertTrue(mistral_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV6(unittest.TestCase):
+    def test_perplexity_deepening_v6_plan(self):
+        self.assertTrue(perplexity_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV7(unittest.TestCase):
+    def test_perplexity_deepening_v7_plan(self):
+        self.assertTrue(perplexity_deepening_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v7_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV1(unittest.TestCase):
+    def test_copilot_deepening_v1_plan(self):
+        self.assertTrue(copilot_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV3(unittest.TestCase):
+    def test_aistudio_deepening_v3_plan(self):
+        self.assertTrue(aistudio_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV4(unittest.TestCase):
+    def test_mistral_deepening_v4_plan(self):
+        self.assertTrue(mistral_deepening_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v4_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV8(unittest.TestCase):
+    def test_perplexity_deepening_v8_plan(self):
+        self.assertTrue(perplexity_deepening_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v8_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV1(unittest.TestCase):
+    def test_arena_deepening_v1_plan(self):
+        self.assertTrue(arena_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV2(unittest.TestCase):
+    def test_copilot_deepening_v2_plan(self):
+        self.assertTrue(copilot_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV9(unittest.TestCase):
+    def test_perplexity_deepening_v9_plan(self):
+        self.assertTrue(perplexity_deepening_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v9_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV4(unittest.TestCase):
+    def test_aistudio_deepening_v4_plan(self):
+        self.assertTrue(aistudio_deepening_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v4_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV10(unittest.TestCase):
+    def test_perplexity_deepening_v10_plan(self):
+        self.assertTrue(perplexity_deepening_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v10_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV2(unittest.TestCase):
+    def test_arena_deepening_v2_plan(self):
+        self.assertTrue(arena_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV5(unittest.TestCase):
+    def test_mistral_deepening_v5_plan(self):
+        self.assertTrue(mistral_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV3(unittest.TestCase):
+    def test_copilot_deepening_v3_plan(self):
+        self.assertTrue(copilot_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v40_plan(self):
+        self.assertTrue(qwen_deepening_max_v40_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v40_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV11(unittest.TestCase):
+    def test_perplexity_deepening_v11_plan(self):
+        self.assertTrue(perplexity_deepening_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v11_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV5(unittest.TestCase):
+    def test_aistudio_deepening_v5_plan(self):
+        self.assertTrue(aistudio_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV12(unittest.TestCase):
+    def test_perplexity_deepening_v12_plan(self):
+        self.assertTrue(perplexity_deepening_v12_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v12_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV6(unittest.TestCase):
+    def test_mistral_deepening_v6_plan(self):
+        self.assertTrue(mistral_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV4(unittest.TestCase):
+    def test_copilot_deepening_v4_plan(self):
+        self.assertTrue(copilot_deepening_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v4_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV13(unittest.TestCase):
+    def test_perplexity_deepening_v13_plan(self):
+        self.assertTrue(perplexity_deepening_v13_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v13_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV3(unittest.TestCase):
+    def test_arena_deepening_v3_plan(self):
+        self.assertTrue(arena_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV6(unittest.TestCase):
+    def test_aistudio_deepening_v6_plan(self):
+        self.assertTrue(aistudio_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV5(unittest.TestCase):
+    def test_copilot_deepening_v5_plan(self):
+        self.assertTrue(copilot_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV6(unittest.TestCase):
+    def test_copilot_deepening_v6_plan(self):
+        self.assertTrue(copilot_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV7(unittest.TestCase):
+    def test_aistudio_deepening_v7_plan(self):
+        self.assertTrue(aistudio_deepening_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v7_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV7(unittest.TestCase):
+    def test_copilot_deepening_v7_plan(self):
+        self.assertTrue(copilot_deepening_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v7_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v41_plan(self):
+        self.assertTrue(qwen_deepening_max_v41_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v41_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV4(unittest.TestCase):
+    def test_arena_deepening_v4_plan(self):
+        self.assertTrue(arena_deepening_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v4_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV8(unittest.TestCase):
+    def test_aistudio_deepening_v8_plan(self):
+        self.assertTrue(aistudio_deepening_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v8_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV8(unittest.TestCase):
+    def test_copilot_deepening_v8_plan(self):
+        self.assertTrue(copilot_deepening_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v8_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV9(unittest.TestCase):
+    def test_copilot_deepening_v9_plan(self):
+        self.assertTrue(copilot_deepening_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v9_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV5(unittest.TestCase):
+    def test_arena_deepening_v5_plan(self):
+        self.assertTrue(arena_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV9(unittest.TestCase):
+    def test_aistudio_deepening_v9_plan(self):
+        self.assertTrue(aistudio_deepening_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v9_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV10(unittest.TestCase):
+    def test_copilot_deepening_v10_plan(self):
+        self.assertTrue(copilot_deepening_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v10_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV11(unittest.TestCase):
+    def test_copilot_deepening_v11_plan(self):
+        self.assertTrue(copilot_deepening_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v11_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV10(unittest.TestCase):
+    def test_aistudio_deepening_v10_plan(self):
+        self.assertTrue(aistudio_deepening_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v10_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV6(unittest.TestCase):
+    def test_arena_deepening_v6_plan(self):
+        self.assertTrue(arena_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestCopilotDeepeningV12(unittest.TestCase):
+    def test_copilot_deepening_v12_plan(self):
+        self.assertTrue(copilot_deepening_v12_plan("GLOBAL")["ok"])
+        self.assertTrue(copilot_multi_ai_v12_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v42_plan(self):
+        self.assertTrue(qwen_deepening_max_v42_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v42_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV11(unittest.TestCase):
+    def test_aistudio_deepening_v11_plan(self):
+        self.assertTrue(aistudio_deepening_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v11_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV7(unittest.TestCase):
+    def test_arena_deepening_v7_plan(self):
+        self.assertTrue(arena_deepening_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v7_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV12(unittest.TestCase):
+    def test_aistudio_deepening_v12_plan(self):
+        self.assertTrue(aistudio_deepening_v12_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v12_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV13(unittest.TestCase):
+    def test_aistudio_deepening_v13_plan(self):
+        self.assertTrue(aistudio_deepening_v13_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v13_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV8(unittest.TestCase):
+    def test_arena_deepening_v8_plan(self):
+        self.assertTrue(arena_deepening_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v8_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV14(unittest.TestCase):
+    def test_perplexity_deepening_v14_plan(self):
+        self.assertTrue(perplexity_deepening_v14_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v14_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV15(unittest.TestCase):
+    def test_perplexity_deepening_v15_plan(self):
+        self.assertTrue(perplexity_deepening_v15_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v15_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV14(unittest.TestCase):
+    def test_aistudio_deepening_v14_plan(self):
+        self.assertTrue(aistudio_deepening_v14_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v14_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV16(unittest.TestCase):
+    def test_perplexity_deepening_v16_plan(self):
+        self.assertTrue(perplexity_deepening_v16_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v16_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV9(unittest.TestCase):
+    def test_arena_deepening_v9_plan(self):
+        self.assertTrue(arena_deepening_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v9_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV17(unittest.TestCase):
+    def test_perplexity_deepening_v17_plan(self):
+        self.assertTrue(perplexity_deepening_v17_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v17_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV18(unittest.TestCase):
+    def test_perplexity_deepening_v18_plan(self):
+        self.assertTrue(perplexity_deepening_v18_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v18_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV19(unittest.TestCase):
+    def test_perplexity_deepening_v19_plan(self):
+        self.assertTrue(perplexity_deepening_v19_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v19_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV15(unittest.TestCase):
+    def test_aistudio_deepening_v15_plan(self):
+        self.assertTrue(aistudio_deepening_v15_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v15_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV20(unittest.TestCase):
+    def test_perplexity_deepening_v20_plan(self):
+        self.assertTrue(perplexity_deepening_v20_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v20_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV21(unittest.TestCase):
+    def test_perplexity_deepening_v21_plan(self):
+        self.assertTrue(perplexity_deepening_v21_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v21_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v43_plan(self):
+        self.assertTrue(qwen_deepening_max_v43_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v43_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV22(unittest.TestCase):
+    def test_perplexity_deepening_v22_plan(self):
+        self.assertTrue(perplexity_deepening_v22_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v22_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV10(unittest.TestCase):
+    def test_arena_deepening_v10_plan(self):
+        self.assertTrue(arena_deepening_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v10_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV16(unittest.TestCase):
+    def test_aistudio_deepening_v16_plan(self):
+        self.assertTrue(aistudio_deepening_v16_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v16_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV23(unittest.TestCase):
+    def test_perplexity_deepening_v23_plan(self):
+        self.assertTrue(perplexity_deepening_v23_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v23_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV24(unittest.TestCase):
+    def test_perplexity_deepening_v24_plan(self):
+        self.assertTrue(perplexity_deepening_v24_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v24_plan("GLOBAL")["ok"])
+
+
+class TestArenaDeepeningV11(unittest.TestCase):
+    def test_arena_deepening_v11_plan(self):
+        self.assertTrue(arena_deepening_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(arena_multi_ai_v11_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV25(unittest.TestCase):
+    def test_perplexity_deepening_v25_plan(self):
+        self.assertTrue(perplexity_deepening_v25_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v25_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV26(unittest.TestCase):
+    def test_perplexity_deepening_v26_plan(self):
+        self.assertTrue(perplexity_deepening_v26_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v26_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV17(unittest.TestCase):
+    def test_aistudio_deepening_v17_plan(self):
+        self.assertTrue(aistudio_deepening_v17_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v17_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV27(unittest.TestCase):
+    def test_perplexity_deepening_v27_plan(self):
+        self.assertTrue(perplexity_deepening_v27_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v27_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV5(unittest.TestCase):
+    def test_duck_deepening_v5_plan(self):
+        self.assertTrue(duck_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV6(unittest.TestCase):
+    def test_duck_deepening_v6_plan(self):
+        self.assertTrue(duck_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV28(unittest.TestCase):
+    def test_perplexity_deepening_v28_plan(self):
+        self.assertTrue(perplexity_deepening_v28_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v28_plan("GLOBAL")["ok"])
+
+
+class TestPoeDeepeningV6(unittest.TestCase):
+    def test_poe_deepening_v6_plan(self):
+        self.assertTrue(poe_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(poe_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV7(unittest.TestCase):
+    def test_duck_deepening_v7_plan(self):
+        self.assertTrue(duck_deepening_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v7_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV18(unittest.TestCase):
+    def test_aistudio_deepening_v18_plan(self):
+        self.assertTrue(aistudio_deepening_v18_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v18_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV29(unittest.TestCase):
+    def test_perplexity_deepening_v29_plan(self):
+        self.assertTrue(perplexity_deepening_v29_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v29_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v44_plan(self):
+        self.assertTrue(qwen_deepening_max_v44_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v44_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV35(unittest.TestCase):
+    def test_deepseek_deepening_v35_plan(self):
+        self.assertTrue(deepseek_deepening_v35_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_multi_ai_v35_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV8(unittest.TestCase):
+    def test_duck_deepening_v8_plan(self):
+        self.assertTrue(duck_deepening_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v8_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV30(unittest.TestCase):
+    def test_perplexity_deepening_v30_plan(self):
+        self.assertTrue(perplexity_deepening_v30_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v30_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV1(unittest.TestCase):
+    def test_pi_deepening_v1_plan(self):
+        self.assertTrue(pi_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV9(unittest.TestCase):
+    def test_duck_deepening_v9_plan(self):
+        self.assertTrue(duck_deepening_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v9_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV31(unittest.TestCase):
+    def test_perplexity_deepening_v31_plan(self):
+        self.assertTrue(perplexity_deepening_v31_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v31_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV10(unittest.TestCase):
+    def test_duck_deepening_v10_plan(self):
+        self.assertTrue(duck_deepening_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v10_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV2(unittest.TestCase):
+    def test_pi_deepening_v2_plan(self):
+        self.assertTrue(pi_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV32(unittest.TestCase):
+    def test_perplexity_deepening_v32_plan(self):
+        self.assertTrue(perplexity_deepening_v32_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v32_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV11(unittest.TestCase):
+    def test_duck_deepening_v11_plan(self):
+        self.assertTrue(duck_deepening_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v11_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV36(unittest.TestCase):
+    def test_deepseek_deepening_v36_plan(self):
+        self.assertTrue(deepseek_deepening_v36_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_multi_ai_v36_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV12(unittest.TestCase):
+    def test_duck_deepening_v12_plan(self):
+        self.assertTrue(duck_deepening_v12_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v12_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV33(unittest.TestCase):
+    def test_perplexity_deepening_v33_plan(self):
+        self.assertTrue(perplexity_deepening_v33_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v33_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV19(unittest.TestCase):
+    def test_aistudio_deepening_v19_plan(self):
+        self.assertTrue(aistudio_deepening_v19_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v19_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV13(unittest.TestCase):
+    def test_duck_deepening_v13_plan(self):
+        self.assertTrue(duck_deepening_v13_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v13_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV34(unittest.TestCase):
+    def test_perplexity_deepening_v34_plan(self):
+        self.assertTrue(perplexity_deepening_v34_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v34_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV14(unittest.TestCase):
+    def test_duck_deepening_v14_plan(self):
+        self.assertTrue(duck_deepening_v14_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v14_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV15(unittest.TestCase):
+    def test_duck_deepening_v15_plan(self):
+        self.assertTrue(duck_deepening_v15_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v15_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV35(unittest.TestCase):
+    def test_perplexity_deepening_v35_plan(self):
+        self.assertTrue(perplexity_deepening_v35_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v35_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV37(unittest.TestCase):
+    def test_deepseek_deepening_v37_plan(self):
+        self.assertTrue(deepseek_deepening_v37_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_multi_ai_v37_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV16(unittest.TestCase):
+    def test_duck_deepening_v16_plan(self):
+        self.assertTrue(duck_deepening_v16_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v16_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV3(unittest.TestCase):
+    def test_pi_deepening_v3_plan(self):
+        self.assertTrue(pi_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV36(unittest.TestCase):
+    def test_perplexity_deepening_v36_plan(self):
+        self.assertTrue(perplexity_deepening_v36_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v36_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV17(unittest.TestCase):
+    def test_duck_deepening_v17_plan(self):
+        self.assertTrue(duck_deepening_v17_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v17_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV20(unittest.TestCase):
+    def test_aistudio_deepening_v20_plan(self):
+        self.assertTrue(aistudio_deepening_v20_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v20_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV18(unittest.TestCase):
+    def test_duck_deepening_v18_plan(self):
+        self.assertTrue(duck_deepening_v18_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v18_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV37(unittest.TestCase):
+    def test_perplexity_deepening_v37_plan(self):
+        self.assertTrue(perplexity_deepening_v37_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v37_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV19(unittest.TestCase):
+    def test_duck_deepening_v19_plan(self):
+        self.assertTrue(duck_deepening_v19_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v19_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV20(unittest.TestCase):
+    def test_duck_deepening_v20_plan(self):
+        self.assertTrue(duck_deepening_v20_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v20_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV38(unittest.TestCase):
+    def test_perplexity_deepening_v38_plan(self):
+        self.assertTrue(perplexity_deepening_v38_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v38_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV4(unittest.TestCase):
+    def test_pi_deepening_v4_plan(self):
+        self.assertTrue(pi_deepening_v4_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v4_plan("GLOBAL")["ok"])
+
+
+class TestDeepseekDeepeningV38(unittest.TestCase):
+    def test_deepseek_deepening_v38_plan(self):
+        self.assertTrue(deepseek_deepening_v38_plan("GLOBAL")["ok"])
+        self.assertTrue(deepseek_multi_ai_v38_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV21(unittest.TestCase):
+    def test_duck_deepening_v21_plan(self):
+        self.assertTrue(duck_deepening_v21_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v21_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV39(unittest.TestCase):
+    def test_perplexity_deepening_v39_plan(self):
+        self.assertTrue(perplexity_deepening_v39_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v39_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV22(unittest.TestCase):
+    def test_duck_deepening_v22_plan(self):
+        self.assertTrue(duck_deepening_v22_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v22_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v45_plan(self):
+        self.assertTrue(qwen_deepening_max_v45_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v45_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV23(unittest.TestCase):
+    def test_duck_deepening_v23_plan(self):
+        self.assertTrue(duck_deepening_v23_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v23_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV21(unittest.TestCase):
+    def test_aistudio_deepening_v21_plan(self):
+        self.assertTrue(aistudio_deepening_v21_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v21_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV40(unittest.TestCase):
+    def test_perplexity_deepening_v40_plan(self):
+        self.assertTrue(perplexity_deepening_v40_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v40_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV5(unittest.TestCase):
+    def test_pi_deepening_v5_plan(self):
+        self.assertTrue(pi_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV24(unittest.TestCase):
+    def test_duck_deepening_v24_plan(self):
+        self.assertTrue(duck_deepening_v24_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v24_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV41(unittest.TestCase):
+    def test_perplexity_deepening_v41_plan(self):
+        self.assertTrue(perplexity_deepening_v41_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v41_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV25(unittest.TestCase):
+    def test_duck_deepening_v25_plan(self):
+        self.assertTrue(duck_deepening_v25_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v25_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV26(unittest.TestCase):
+    def test_duck_deepening_v26_plan(self):
+        self.assertTrue(duck_deepening_v26_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v26_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV42(unittest.TestCase):
+    def test_perplexity_deepening_v42_plan(self):
+        self.assertTrue(perplexity_deepening_v42_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v42_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV6(unittest.TestCase):
+    def test_pi_deepening_v6_plan(self):
+        self.assertTrue(pi_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV27(unittest.TestCase):
+    def test_duck_deepening_v27_plan(self):
+        self.assertTrue(duck_deepening_v27_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v27_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV28(unittest.TestCase):
+    def test_duck_deepening_v28_plan(self):
+        self.assertTrue(duck_deepening_v28_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v28_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV43(unittest.TestCase):
+    def test_perplexity_deepening_v43_plan(self):
+        self.assertTrue(perplexity_deepening_v43_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v43_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV22(unittest.TestCase):
+    def test_aistudio_deepening_v22_plan(self):
+        self.assertTrue(aistudio_deepening_v22_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v22_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV29(unittest.TestCase):
+    def test_duck_deepening_v29_plan(self):
+        self.assertTrue(duck_deepening_v29_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v29_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV44(unittest.TestCase):
+    def test_perplexity_deepening_v44_plan(self):
+        self.assertTrue(perplexity_deepening_v44_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v44_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV30(unittest.TestCase):
+    def test_duck_deepening_v30_plan(self):
+        self.assertTrue(duck_deepening_v30_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v30_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV7(unittest.TestCase):
+    def test_pi_deepening_v7_plan(self):
+        self.assertTrue(pi_deepening_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v7_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV45(unittest.TestCase):
+    def test_perplexity_deepening_v45_plan(self):
+        self.assertTrue(perplexity_deepening_v45_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v45_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV31(unittest.TestCase):
+    def test_duck_deepening_v31_plan(self):
+        self.assertTrue(duck_deepening_v31_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v31_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV32(unittest.TestCase):
+    def test_duck_deepening_v32_plan(self):
+        self.assertTrue(duck_deepening_v32_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v32_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV46(unittest.TestCase):
+    def test_perplexity_deepening_v46_plan(self):
+        self.assertTrue(perplexity_deepening_v46_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v46_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV23(unittest.TestCase):
+    def test_aistudio_deepening_v23_plan(self):
+        self.assertTrue(aistudio_deepening_v23_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v23_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV33(unittest.TestCase):
+    def test_duck_deepening_v33_plan(self):
+        self.assertTrue(duck_deepening_v33_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v33_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV8(unittest.TestCase):
+    def test_pi_deepening_v8_plan(self):
+        self.assertTrue(pi_deepening_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v8_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV47(unittest.TestCase):
+    def test_perplexity_deepening_v47_plan(self):
+        self.assertTrue(perplexity_deepening_v47_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v47_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV34(unittest.TestCase):
+    def test_duck_deepening_v34_plan(self):
+        self.assertTrue(duck_deepening_v34_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v34_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV48(unittest.TestCase):
+    def test_perplexity_deepening_v48_plan(self):
+        self.assertTrue(perplexity_deepening_v48_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v48_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV35(unittest.TestCase):
+    def test_duck_deepening_v35_plan(self):
+        self.assertTrue(duck_deepening_v35_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v35_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV36(unittest.TestCase):
+    def test_duck_deepening_v36_plan(self):
+        self.assertTrue(duck_deepening_v36_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v36_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV9(unittest.TestCase):
+    def test_pi_deepening_v9_plan(self):
+        self.assertTrue(pi_deepening_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v9_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV49(unittest.TestCase):
+    def test_perplexity_deepening_v49_plan(self):
+        self.assertTrue(perplexity_deepening_v49_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v49_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV37(unittest.TestCase):
+    def test_duck_deepening_v37_plan(self):
+        self.assertTrue(duck_deepening_v37_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v37_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV50(unittest.TestCase):
+    def test_perplexity_deepening_v50_plan(self):
+        self.assertTrue(perplexity_deepening_v50_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v50_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV38(unittest.TestCase):
+    def test_duck_deepening_v38_plan(self):
+        self.assertTrue(duck_deepening_v38_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v38_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV24(unittest.TestCase):
+    def test_aistudio_deepening_v24_plan(self):
+        self.assertTrue(aistudio_deepening_v24_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v24_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV10(unittest.TestCase):
+    def test_pi_deepening_v10_plan(self):
+        self.assertTrue(pi_deepening_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v10_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV39(unittest.TestCase):
+    def test_duck_deepening_v39_plan(self):
+        self.assertTrue(duck_deepening_v39_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v39_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV51(unittest.TestCase):
+    def test_perplexity_deepening_v51_plan(self):
+        self.assertTrue(perplexity_deepening_v51_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v51_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV40(unittest.TestCase):
+    def test_duck_deepening_v40_plan(self):
+        self.assertTrue(duck_deepening_v40_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v40_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV52(unittest.TestCase):
+    def test_perplexity_deepening_v52_plan(self):
+        self.assertTrue(perplexity_deepening_v52_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v52_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV41(unittest.TestCase):
+    def test_duck_deepening_v41_plan(self):
+        self.assertTrue(duck_deepening_v41_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v41_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV53(unittest.TestCase):
+    def test_perplexity_deepening_v53_plan(self):
+        self.assertTrue(perplexity_deepening_v53_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v53_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV11(unittest.TestCase):
+    def test_pi_deepening_v11_plan(self):
+        self.assertTrue(pi_deepening_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v11_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV42(unittest.TestCase):
+    def test_duck_deepening_v42_plan(self):
+        self.assertTrue(duck_deepening_v42_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v42_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV25(unittest.TestCase):
+    def test_aistudio_deepening_v25_plan(self):
+        self.assertTrue(aistudio_deepening_v25_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v25_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV54(unittest.TestCase):
+    def test_perplexity_deepening_v54_plan(self):
+        self.assertTrue(perplexity_deepening_v54_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v54_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV43(unittest.TestCase):
+    def test_duck_deepening_v43_plan(self):
+        self.assertTrue(duck_deepening_v43_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v43_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV44(unittest.TestCase):
+    def test_duck_deepening_v44_plan(self):
+        self.assertTrue(duck_deepening_v44_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v44_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV55(unittest.TestCase):
+    def test_perplexity_deepening_v55_plan(self):
+        self.assertTrue(perplexity_deepening_v55_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v55_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV12(unittest.TestCase):
+    def test_pi_deepening_v12_plan(self):
+        self.assertTrue(pi_deepening_v12_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v12_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV45(unittest.TestCase):
+    def test_duck_deepening_v45_plan(self):
+        self.assertTrue(duck_deepening_v45_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v45_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV56(unittest.TestCase):
+    def test_perplexity_deepening_v56_plan(self):
+        self.assertTrue(perplexity_deepening_v56_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v56_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV46(unittest.TestCase):
+    def test_duck_deepening_v46_plan(self):
+        self.assertTrue(duck_deepening_v46_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v46_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV47(unittest.TestCase):
+    def test_duck_deepening_v47_plan(self):
+        self.assertTrue(duck_deepening_v47_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v47_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV57(unittest.TestCase):
+    def test_perplexity_deepening_v57_plan(self):
+        self.assertTrue(perplexity_deepening_v57_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v57_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV26(unittest.TestCase):
+    def test_aistudio_deepening_v26_plan(self):
+        self.assertTrue(aistudio_deepening_v26_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v26_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV48(unittest.TestCase):
+    def test_duck_deepening_v48_plan(self):
+        self.assertTrue(duck_deepening_v48_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v48_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV13(unittest.TestCase):
+    def test_pi_deepening_v13_plan(self):
+        self.assertTrue(pi_deepening_v13_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v13_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV58(unittest.TestCase):
+    def test_perplexity_deepening_v58_plan(self):
+        self.assertTrue(perplexity_deepening_v58_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v58_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV49(unittest.TestCase):
+    def test_duck_deepening_v49_plan(self):
+        self.assertTrue(duck_deepening_v49_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v49_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v46_plan(self):
+        self.assertTrue(qwen_deepening_max_v46_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v46_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV50(unittest.TestCase):
+    def test_duck_deepening_v50_plan(self):
+        self.assertTrue(duck_deepening_v50_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v50_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV59(unittest.TestCase):
+    def test_perplexity_deepening_v59_plan(self):
+        self.assertTrue(perplexity_deepening_v59_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v59_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV51(unittest.TestCase):
+    def test_duck_deepening_v51_plan(self):
+        self.assertTrue(duck_deepening_v51_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v51_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV60(unittest.TestCase):
+    def test_perplexity_deepening_v60_plan(self):
+        self.assertTrue(perplexity_deepening_v60_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v60_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV14(unittest.TestCase):
+    def test_pi_deepening_v14_plan(self):
+        self.assertTrue(pi_deepening_v14_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v14_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV27(unittest.TestCase):
+    def test_aistudio_deepening_v27_plan(self):
+        self.assertTrue(aistudio_deepening_v27_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v27_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV52(unittest.TestCase):
+    def test_duck_deepening_v52_plan(self):
+        self.assertTrue(duck_deepening_v52_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v52_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV61(unittest.TestCase):
+    def test_perplexity_deepening_v61_plan(self):
+        self.assertTrue(perplexity_deepening_v61_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v61_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV53(unittest.TestCase):
+    def test_duck_deepening_v53_plan(self):
+        self.assertTrue(duck_deepening_v53_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v53_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV62(unittest.TestCase):
+    def test_perplexity_deepening_v62_plan(self):
+        self.assertTrue(perplexity_deepening_v62_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v62_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV54(unittest.TestCase):
+    def test_duck_deepening_v54_plan(self):
+        self.assertTrue(duck_deepening_v54_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v54_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV15(unittest.TestCase):
+    def test_pi_deepening_v15_plan(self):
+        self.assertTrue(pi_deepening_v15_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v15_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV63(unittest.TestCase):
+    def test_perplexity_deepening_v63_plan(self):
+        self.assertTrue(perplexity_deepening_v63_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v63_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV55(unittest.TestCase):
+    def test_duck_deepening_v55_plan(self):
+        self.assertTrue(duck_deepening_v55_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v55_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV64(unittest.TestCase):
+    def test_perplexity_deepening_v64_plan(self):
+        self.assertTrue(perplexity_deepening_v64_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v64_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV56(unittest.TestCase):
+    def test_duck_deepening_v56_plan(self):
+        self.assertTrue(duck_deepening_v56_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v56_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV28(unittest.TestCase):
+    def test_aistudio_deepening_v28_plan(self):
+        self.assertTrue(aistudio_deepening_v28_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v28_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV16(unittest.TestCase):
+    def test_pi_deepening_v16_plan(self):
+        self.assertTrue(pi_deepening_v16_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v16_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV65(unittest.TestCase):
+    def test_perplexity_deepening_v65_plan(self):
+        self.assertTrue(perplexity_deepening_v65_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v65_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV57(unittest.TestCase):
+    def test_duck_deepening_v57_plan(self):
+        self.assertTrue(duck_deepening_v57_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v57_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV58(unittest.TestCase):
+    def test_duck_deepening_v58_plan(self):
+        self.assertTrue(duck_deepening_v58_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v58_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV66(unittest.TestCase):
+    def test_perplexity_deepening_v66_plan(self):
+        self.assertTrue(perplexity_deepening_v66_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v66_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV59(unittest.TestCase):
+    def test_duck_deepening_v59_plan(self):
+        self.assertTrue(duck_deepening_v59_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v59_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV67(unittest.TestCase):
+    def test_perplexity_deepening_v67_plan(self):
+        self.assertTrue(perplexity_deepening_v67_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v67_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV17(unittest.TestCase):
+    def test_pi_deepening_v17_plan(self):
+        self.assertTrue(pi_deepening_v17_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v17_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV60(unittest.TestCase):
+    def test_duck_deepening_v60_plan(self):
+        self.assertTrue(duck_deepening_v60_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v60_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV68(unittest.TestCase):
+    def test_perplexity_deepening_v68_plan(self):
+        self.assertTrue(perplexity_deepening_v68_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v68_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV29(unittest.TestCase):
+    def test_aistudio_deepening_v29_plan(self):
+        self.assertTrue(aistudio_deepening_v29_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v29_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV61(unittest.TestCase):
+    def test_duck_deepening_v61_plan(self):
+        self.assertTrue(duck_deepening_v61_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v61_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV69(unittest.TestCase):
+    def test_perplexity_deepening_v69_plan(self):
+        self.assertTrue(perplexity_deepening_v69_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v69_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV62(unittest.TestCase):
+    def test_duck_deepening_v62_plan(self):
+        self.assertTrue(duck_deepening_v62_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v62_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV18(unittest.TestCase):
+    def test_pi_deepening_v18_plan(self):
+        self.assertTrue(pi_deepening_v18_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v18_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v47_plan(self):
+        self.assertTrue(qwen_deepening_max_v47_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v47_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV70(unittest.TestCase):
+    def test_perplexity_deepening_v70_plan(self):
+        self.assertTrue(perplexity_deepening_v70_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v70_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV63(unittest.TestCase):
+    def test_duck_deepening_v63_plan(self):
+        self.assertTrue(duck_deepening_v63_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v63_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV71(unittest.TestCase):
+    def test_perplexity_deepening_v71_plan(self):
+        self.assertTrue(perplexity_deepening_v71_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v71_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV64(unittest.TestCase):
+    def test_duck_deepening_v64_plan(self):
+        self.assertTrue(duck_deepening_v64_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v64_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV30(unittest.TestCase):
+    def test_aistudio_deepening_v30_plan(self):
+        self.assertTrue(aistudio_deepening_v30_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v30_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV72(unittest.TestCase):
+    def test_perplexity_deepening_v72_plan(self):
+        self.assertTrue(perplexity_deepening_v72_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v72_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV19(unittest.TestCase):
+    def test_pi_deepening_v19_plan(self):
+        self.assertTrue(pi_deepening_v19_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v19_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV65(unittest.TestCase):
+    def test_duck_deepening_v65_plan(self):
+        self.assertTrue(duck_deepening_v65_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v65_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV73(unittest.TestCase):
+    def test_perplexity_deepening_v73_plan(self):
+        self.assertTrue(perplexity_deepening_v73_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v73_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV66(unittest.TestCase):
+    def test_duck_deepening_v66_plan(self):
+        self.assertTrue(duck_deepening_v66_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v66_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV67(unittest.TestCase):
+    def test_duck_deepening_v67_plan(self):
+        self.assertTrue(duck_deepening_v67_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v67_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV74(unittest.TestCase):
+    def test_perplexity_deepening_v74_plan(self):
+        self.assertTrue(perplexity_deepening_v74_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v74_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV68(unittest.TestCase):
+    def test_duck_deepening_v68_plan(self):
+        self.assertTrue(duck_deepening_v68_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v68_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV75(unittest.TestCase):
+    def test_perplexity_deepening_v75_plan(self):
+        self.assertTrue(perplexity_deepening_v75_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v75_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV20(unittest.TestCase):
+    def test_pi_deepening_v20_plan(self):
+        self.assertTrue(pi_deepening_v20_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v20_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV69(unittest.TestCase):
+    def test_duck_deepening_v69_plan(self):
+        self.assertTrue(duck_deepening_v69_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v69_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV70(unittest.TestCase):
+    def test_duck_deepening_v70_plan(self):
+        self.assertTrue(duck_deepening_v70_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v70_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV31(unittest.TestCase):
+    def test_aistudio_deepening_v31_plan(self):
+        self.assertTrue(aistudio_deepening_v31_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v31_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV76(unittest.TestCase):
+    def test_perplexity_deepening_v76_plan(self):
+        self.assertTrue(perplexity_deepening_v76_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v76_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV71(unittest.TestCase):
+    def test_duck_deepening_v71_plan(self):
+        self.assertTrue(duck_deepening_v71_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v71_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV77(unittest.TestCase):
+    def test_perplexity_deepening_v77_plan(self):
+        self.assertTrue(perplexity_deepening_v77_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v77_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV72(unittest.TestCase):
+    def test_duck_deepening_v72_plan(self):
+        self.assertTrue(duck_deepening_v72_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v72_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV21(unittest.TestCase):
+    def test_pi_deepening_v21_plan(self):
+        self.assertTrue(pi_deepening_v21_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v21_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV73(unittest.TestCase):
+    def test_duck_deepening_v73_plan(self):
+        self.assertTrue(duck_deepening_v73_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v73_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV78(unittest.TestCase):
+    def test_perplexity_deepening_v78_plan(self):
+        self.assertTrue(perplexity_deepening_v78_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v78_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV74(unittest.TestCase):
+    def test_duck_deepening_v74_plan(self):
+        self.assertTrue(duck_deepening_v74_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v74_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV79(unittest.TestCase):
+    def test_perplexity_deepening_v79_plan(self):
+        self.assertTrue(perplexity_deepening_v79_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v79_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV75(unittest.TestCase):
+    def test_duck_deepening_v75_plan(self):
+        self.assertTrue(duck_deepening_v75_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v75_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV32(unittest.TestCase):
+    def test_aistudio_deepening_v32_plan(self):
+        self.assertTrue(aistudio_deepening_v32_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v32_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV80(unittest.TestCase):
+    def test_perplexity_deepening_v80_plan(self):
+        self.assertTrue(perplexity_deepening_v80_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v80_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV22(unittest.TestCase):
+    def test_pi_deepening_v22_plan(self):
+        self.assertTrue(pi_deepening_v22_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v22_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV76(unittest.TestCase):
+    def test_duck_deepening_v76_plan(self):
+        self.assertTrue(duck_deepening_v76_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v76_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v48_plan(self):
+        self.assertTrue(qwen_deepening_max_v48_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v48_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV77(unittest.TestCase):
+    def test_duck_deepening_v77_plan(self):
+        self.assertTrue(duck_deepening_v77_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v77_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV81(unittest.TestCase):
+    def test_perplexity_deepening_v81_plan(self):
+        self.assertTrue(perplexity_deepening_v81_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v81_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV78(unittest.TestCase):
+    def test_duck_deepening_v78_plan(self):
+        self.assertTrue(duck_deepening_v78_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v78_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV82(unittest.TestCase):
+    def test_perplexity_deepening_v82_plan(self):
+        self.assertTrue(perplexity_deepening_v82_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v82_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV23(unittest.TestCase):
+    def test_pi_deepening_v23_plan(self):
+        self.assertTrue(pi_deepening_v23_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v23_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV79(unittest.TestCase):
+    def test_duck_deepening_v79_plan(self):
+        self.assertTrue(duck_deepening_v79_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v79_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV83(unittest.TestCase):
+    def test_perplexity_deepening_v83_plan(self):
+        self.assertTrue(perplexity_deepening_v83_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v83_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV84(unittest.TestCase):
+    def test_perplexity_deepening_v84_plan(self):
+        self.assertTrue(perplexity_deepening_v84_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v84_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV85(unittest.TestCase):
+    def test_perplexity_deepening_v85_plan(self):
+        self.assertTrue(perplexity_deepening_v85_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v85_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV86(unittest.TestCase):
+    def test_perplexity_deepening_v86_plan(self):
+        self.assertTrue(perplexity_deepening_v86_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v86_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV87(unittest.TestCase):
+    def test_perplexity_deepening_v87_plan(self):
+        self.assertTrue(perplexity_deepening_v87_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v87_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV88(unittest.TestCase):
+    def test_perplexity_deepening_v88_plan(self):
+        self.assertTrue(perplexity_deepening_v88_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v88_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV89(unittest.TestCase):
+    def test_perplexity_deepening_v89_plan(self):
+        self.assertTrue(perplexity_deepening_v89_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v89_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV90(unittest.TestCase):
+    def test_perplexity_deepening_v90_plan(self):
+        self.assertTrue(perplexity_deepening_v90_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v90_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV91(unittest.TestCase):
+    def test_perplexity_deepening_v91_plan(self):
+        self.assertTrue(perplexity_deepening_v91_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v91_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV92(unittest.TestCase):
+    def test_perplexity_deepening_v92_plan(self):
+        self.assertTrue(perplexity_deepening_v92_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v92_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV93(unittest.TestCase):
+    def test_perplexity_deepening_v93_plan(self):
+        self.assertTrue(perplexity_deepening_v93_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v93_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV94(unittest.TestCase):
+    def test_perplexity_deepening_v94_plan(self):
+        self.assertTrue(perplexity_deepening_v94_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v94_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV95(unittest.TestCase):
+    def test_perplexity_deepening_v95_plan(self):
+        self.assertTrue(perplexity_deepening_v95_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v95_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV96(unittest.TestCase):
+    def test_perplexity_deepening_v96_plan(self):
+        self.assertTrue(perplexity_deepening_v96_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v96_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV97(unittest.TestCase):
+    def test_perplexity_deepening_v97_plan(self):
+        self.assertTrue(perplexity_deepening_v97_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v97_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV98(unittest.TestCase):
+    def test_perplexity_deepening_v98_plan(self):
+        self.assertTrue(perplexity_deepening_v98_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v98_plan("GLOBAL")["ok"])
+
+
+class TestClaudeDeepeningV1(unittest.TestCase):
+    def test_claude_deepening_v1_plan(self):
+        self.assertTrue(claude_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(claude_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV99(unittest.TestCase):
+    def test_perplexity_deepening_v99_plan(self):
+        self.assertTrue(perplexity_deepening_v99_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v99_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV100(unittest.TestCase):
+    def test_perplexity_deepening_v100_plan(self):
+        self.assertTrue(perplexity_deepening_v100_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v100_plan("GLOBAL")["ok"])
+
+
+class TestClaudeDeepeningV2(unittest.TestCase):
+    def test_claude_deepening_v2_plan(self):
+        self.assertTrue(claude_deepening_v2_plan("GLOBAL")["ok"])
+        self.assertTrue(claude_multi_ai_v2_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v49_plan(self):
+        self.assertTrue(qwen_deepening_max_v49_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v49_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV24(unittest.TestCase):
+    def test_pi_deepening_v24_plan(self):
+        self.assertTrue(pi_deepening_v24_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v24_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV25(unittest.TestCase):
+    def test_pi_deepening_v25_plan(self):
+        self.assertTrue(pi_deepening_v25_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v25_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v50_plan(self):
+        self.assertTrue(qwen_deepening_max_v50_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v50_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV26(unittest.TestCase):
+    def test_pi_deepening_v26_plan(self):
+        self.assertTrue(pi_deepening_v26_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v26_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV27(unittest.TestCase):
+    def test_pi_deepening_v27_plan(self):
+        self.assertTrue(pi_deepening_v27_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v27_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v51_plan(self):
+        self.assertTrue(qwen_deepening_max_v51_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v51_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV28(unittest.TestCase):
+    def test_pi_deepening_v28_plan(self):
+        self.assertTrue(pi_deepening_v28_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v28_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV29(unittest.TestCase):
+    def test_pi_deepening_v29_plan(self):
+        self.assertTrue(pi_deepening_v29_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v29_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v52_plan(self):
+        self.assertTrue(qwen_deepening_max_v52_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v52_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV30(unittest.TestCase):
+    def test_pi_deepening_v30_plan(self):
+        self.assertTrue(pi_deepening_v30_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v30_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV31(unittest.TestCase):
+    def test_pi_deepening_v31_plan(self):
+        self.assertTrue(pi_deepening_v31_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v31_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV32(unittest.TestCase):
+    def test_pi_deepening_v32_plan(self):
+        self.assertTrue(pi_deepening_v32_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v32_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v53_plan(self):
+        self.assertTrue(qwen_deepening_max_v53_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v53_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV33(unittest.TestCase):
+    def test_pi_deepening_v33_plan(self):
+        self.assertTrue(pi_deepening_v33_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v33_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV34(unittest.TestCase):
+    def test_pi_deepening_v34_plan(self):
+        self.assertTrue(pi_deepening_v34_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v34_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV35(unittest.TestCase):
+    def test_pi_deepening_v35_plan(self):
+        self.assertTrue(pi_deepening_v35_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v35_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV36(unittest.TestCase):
+    def test_pi_deepening_v36_plan(self):
+        self.assertTrue(pi_deepening_v36_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v36_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v54_plan(self):
+        self.assertTrue(qwen_deepening_max_v54_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v54_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV37(unittest.TestCase):
+    def test_pi_deepening_v37_plan(self):
+        self.assertTrue(pi_deepening_v37_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v37_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV38(unittest.TestCase):
+    def test_pi_deepening_v38_plan(self):
+        self.assertTrue(pi_deepening_v38_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v38_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV39(unittest.TestCase):
+    def test_pi_deepening_v39_plan(self):
+        self.assertTrue(pi_deepening_v39_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v39_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV40(unittest.TestCase):
+    def test_pi_deepening_v40_plan(self):
+        self.assertTrue(pi_deepening_v40_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v40_plan("GLOBAL")["ok"])
+
+
+class TestChatgptDeepeningV1(unittest.TestCase):
+    def test_chatgpt_deepening_v1_plan(self):
+        self.assertTrue(chatgpt_deepening_v1_plan("GLOBAL")["ok"])
+        self.assertTrue(chatgpt_multi_ai_v1_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV41(unittest.TestCase):
+    def test_pi_deepening_v41_plan(self):
+        self.assertTrue(pi_deepening_v41_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v41_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v55_plan(self):
+        self.assertTrue(qwen_deepening_max_v55_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v55_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV42(unittest.TestCase):
+    def test_pi_deepening_v42_plan(self):
+        self.assertTrue(pi_deepening_v42_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v42_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV43(unittest.TestCase):
+    def test_pi_deepening_v43_plan(self):
+        self.assertTrue(pi_deepening_v43_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v43_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV44(unittest.TestCase):
+    def test_pi_deepening_v44_plan(self):
+        self.assertTrue(pi_deepening_v44_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v44_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v56_plan(self):
+        self.assertTrue(qwen_deepening_max_v56_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v56_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV45(unittest.TestCase):
+    def test_pi_deepening_v45_plan(self):
+        self.assertTrue(pi_deepening_v45_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v45_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV46(unittest.TestCase):
+    def test_pi_deepening_v46_plan(self):
+        self.assertTrue(pi_deepening_v46_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v46_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV47(unittest.TestCase):
+    def test_pi_deepening_v47_plan(self):
+        self.assertTrue(pi_deepening_v47_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v47_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v57_plan(self):
+        self.assertTrue(qwen_deepening_max_v57_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v57_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV48(unittest.TestCase):
+    def test_pi_deepening_v48_plan(self):
+        self.assertTrue(pi_deepening_v48_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v48_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV49(unittest.TestCase):
+    def test_pi_deepening_v49_plan(self):
+        self.assertTrue(pi_deepening_v49_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v49_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV50(unittest.TestCase):
+    def test_pi_deepening_v50_plan(self):
+        self.assertTrue(pi_deepening_v50_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v50_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v58_plan(self):
+        self.assertTrue(qwen_deepening_max_v58_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v58_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV51(unittest.TestCase):
+    def test_pi_deepening_v51_plan(self):
+        self.assertTrue(pi_deepening_v51_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v51_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV52(unittest.TestCase):
+    def test_pi_deepening_v52_plan(self):
+        self.assertTrue(pi_deepening_v52_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v52_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV53(unittest.TestCase):
+    def test_pi_deepening_v53_plan(self):
+        self.assertTrue(pi_deepening_v53_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v53_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v59_plan(self):
+        self.assertTrue(qwen_deepening_max_v59_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v59_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV54(unittest.TestCase):
+    def test_pi_deepening_v54_plan(self):
+        self.assertTrue(pi_deepening_v54_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v54_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV55(unittest.TestCase):
+    def test_pi_deepening_v55_plan(self):
+        self.assertTrue(pi_deepening_v55_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v55_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV56(unittest.TestCase):
+    def test_pi_deepening_v56_plan(self):
+        self.assertTrue(pi_deepening_v56_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v56_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV57(unittest.TestCase):
+    def test_pi_deepening_v57_plan(self):
+        self.assertTrue(pi_deepening_v57_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v57_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v60_plan(self):
+        self.assertTrue(qwen_deepening_max_v60_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v60_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV58(unittest.TestCase):
+    def test_pi_deepening_v58_plan(self):
+        self.assertTrue(pi_deepening_v58_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v58_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV59(unittest.TestCase):
+    def test_pi_deepening_v59_plan(self):
+        self.assertTrue(pi_deepening_v59_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v59_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV60(unittest.TestCase):
+    def test_pi_deepening_v60_plan(self):
+        self.assertTrue(pi_deepening_v60_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v60_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v61_plan(self):
+        self.assertTrue(qwen_deepening_max_v61_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v61_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV61(unittest.TestCase):
+    def test_pi_deepening_v61_plan(self):
+        self.assertTrue(pi_deepening_v61_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v61_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV62(unittest.TestCase):
+    def test_pi_deepening_v62_plan(self):
+        self.assertTrue(pi_deepening_v62_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v62_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV63(unittest.TestCase):
+    def test_pi_deepening_v63_plan(self):
+        self.assertTrue(pi_deepening_v63_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v63_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v62_plan(self):
+        self.assertTrue(qwen_deepening_max_v62_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v62_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV64(unittest.TestCase):
+    def test_pi_deepening_v64_plan(self):
+        self.assertTrue(pi_deepening_v64_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v64_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV65(unittest.TestCase):
+    def test_pi_deepening_v65_plan(self):
+        self.assertTrue(pi_deepening_v65_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v65_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV66(unittest.TestCase):
+    def test_pi_deepening_v66_plan(self):
+        self.assertTrue(pi_deepening_v66_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v66_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v63_plan(self):
+        self.assertTrue(qwen_deepening_max_v63_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v63_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV67(unittest.TestCase):
+    def test_pi_deepening_v67_plan(self):
+        self.assertTrue(pi_deepening_v67_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v67_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV68(unittest.TestCase):
+    def test_pi_deepening_v68_plan(self):
+        self.assertTrue(pi_deepening_v68_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v68_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV69(unittest.TestCase):
+    def test_pi_deepening_v69_plan(self):
+        self.assertTrue(pi_deepening_v69_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v69_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV70(unittest.TestCase):
+    def test_pi_deepening_v70_plan(self):
+        self.assertTrue(pi_deepening_v70_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v70_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v64_plan(self):
+        self.assertTrue(qwen_deepening_max_v64_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v64_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV71(unittest.TestCase):
+    def test_pi_deepening_v71_plan(self):
+        self.assertTrue(pi_deepening_v71_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v71_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV72(unittest.TestCase):
+    def test_pi_deepening_v72_plan(self):
+        self.assertTrue(pi_deepening_v72_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v72_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV73(unittest.TestCase):
+    def test_pi_deepening_v73_plan(self):
+        self.assertTrue(pi_deepening_v73_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v73_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v65_plan(self):
+        self.assertTrue(qwen_deepening_max_v65_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v65_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV74(unittest.TestCase):
+    def test_pi_deepening_v74_plan(self):
+        self.assertTrue(pi_deepening_v74_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v74_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV75(unittest.TestCase):
+    def test_pi_deepening_v75_plan(self):
+        self.assertTrue(pi_deepening_v75_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v75_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV76(unittest.TestCase):
+    def test_pi_deepening_v76_plan(self):
+        self.assertTrue(pi_deepening_v76_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v76_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v66_plan(self):
+        self.assertTrue(qwen_deepening_max_v66_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v66_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV77(unittest.TestCase):
+    def test_pi_deepening_v77_plan(self):
+        self.assertTrue(pi_deepening_v77_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v77_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV78(unittest.TestCase):
+    def test_pi_deepening_v78_plan(self):
+        self.assertTrue(pi_deepening_v78_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v78_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV79(unittest.TestCase):
+    def test_pi_deepening_v79_plan(self):
+        self.assertTrue(pi_deepening_v79_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v79_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV80(unittest.TestCase):
+    def test_pi_deepening_v80_plan(self):
+        self.assertTrue(pi_deepening_v80_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v80_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v67_plan(self):
+        self.assertTrue(qwen_deepening_max_v67_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v67_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV81(unittest.TestCase):
+    def test_pi_deepening_v81_plan(self):
+        self.assertTrue(pi_deepening_v81_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v81_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV82(unittest.TestCase):
+    def test_pi_deepening_v82_plan(self):
+        self.assertTrue(pi_deepening_v82_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v82_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV83(unittest.TestCase):
+    def test_pi_deepening_v83_plan(self):
+        self.assertTrue(pi_deepening_v83_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v83_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v68_plan(self):
+        self.assertTrue(qwen_deepening_max_v68_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v68_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV84(unittest.TestCase):
+    def test_pi_deepening_v84_plan(self):
+        self.assertTrue(pi_deepening_v84_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v84_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV85(unittest.TestCase):
+    def test_pi_deepening_v85_plan(self):
+        self.assertTrue(pi_deepening_v85_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v85_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV86(unittest.TestCase):
+    def test_pi_deepening_v86_plan(self):
+        self.assertTrue(pi_deepening_v86_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v86_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v69_plan(self):
+        self.assertTrue(qwen_deepening_max_v69_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v69_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV87(unittest.TestCase):
+    def test_pi_deepening_v87_plan(self):
+        self.assertTrue(pi_deepening_v87_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v87_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV88(unittest.TestCase):
+    def test_pi_deepening_v88_plan(self):
+        self.assertTrue(pi_deepening_v88_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v88_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV89(unittest.TestCase):
+    def test_pi_deepening_v89_plan(self):
+        self.assertTrue(pi_deepening_v89_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v89_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v70_plan(self):
+        self.assertTrue(qwen_deepening_max_v70_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v70_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV90(unittest.TestCase):
+    def test_pi_deepening_v90_plan(self):
+        self.assertTrue(pi_deepening_v90_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v90_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV91(unittest.TestCase):
+    def test_pi_deepening_v91_plan(self):
+        self.assertTrue(pi_deepening_v91_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v91_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV92(unittest.TestCase):
+    def test_pi_deepening_v92_plan(self):
+        self.assertTrue(pi_deepening_v92_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v92_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV93(unittest.TestCase):
+    def test_pi_deepening_v93_plan(self):
+        self.assertTrue(pi_deepening_v93_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v93_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v71_plan(self):
+        self.assertTrue(qwen_deepening_max_v71_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v71_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV94(unittest.TestCase):
+    def test_pi_deepening_v94_plan(self):
+        self.assertTrue(pi_deepening_v94_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v94_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV95(unittest.TestCase):
+    def test_pi_deepening_v95_plan(self):
+        self.assertTrue(pi_deepening_v95_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v95_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV96(unittest.TestCase):
+    def test_pi_deepening_v96_plan(self):
+        self.assertTrue(pi_deepening_v96_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v96_plan("GLOBAL")["ok"])
+
+
+class TestChatgptDeepeningV5(unittest.TestCase):
+    def test_chatgpt_deepening_v5_plan(self):
+        self.assertTrue(chatgpt_deepening_v5_plan("GLOBAL")["ok"])
+        self.assertTrue(chatgpt_multi_ai_v5_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v72_plan(self):
+        self.assertTrue(qwen_deepening_max_v72_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v72_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV97(unittest.TestCase):
+    def test_pi_deepening_v97_plan(self):
+        self.assertTrue(pi_deepening_v97_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v97_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV98(unittest.TestCase):
+    def test_pi_deepening_v98_plan(self):
+        self.assertTrue(pi_deepening_v98_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v98_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV99(unittest.TestCase):
+    def test_pi_deepening_v99_plan(self):
+        self.assertTrue(pi_deepening_v99_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v99_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v73_plan(self):
+        self.assertTrue(qwen_deepening_max_v73_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v73_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV100(unittest.TestCase):
+    def test_pi_deepening_v100_plan(self):
+        self.assertTrue(pi_deepening_v100_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v100_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV101(unittest.TestCase):
+    def test_pi_deepening_v101_plan(self):
+        self.assertTrue(pi_deepening_v101_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v101_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV102(unittest.TestCase):
+    def test_pi_deepening_v102_plan(self):
+        self.assertTrue(pi_deepening_v102_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v102_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV103(unittest.TestCase):
+    def test_pi_deepening_v103_plan(self):
+        self.assertTrue(pi_deepening_v103_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v103_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v74_plan(self):
+        self.assertTrue(qwen_deepening_max_v74_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v74_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV104(unittest.TestCase):
+    def test_pi_deepening_v104_plan(self):
+        self.assertTrue(pi_deepening_v104_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v104_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV105(unittest.TestCase):
+    def test_pi_deepening_v105_plan(self):
+        self.assertTrue(pi_deepening_v105_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v105_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV106(unittest.TestCase):
+    def test_pi_deepening_v106_plan(self):
+        self.assertTrue(pi_deepening_v106_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v106_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v75_plan(self):
+        self.assertTrue(qwen_deepening_max_v75_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v75_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV107(unittest.TestCase):
+    def test_pi_deepening_v107_plan(self):
+        self.assertTrue(pi_deepening_v107_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v107_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV108(unittest.TestCase):
+    def test_pi_deepening_v108_plan(self):
+        self.assertTrue(pi_deepening_v108_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v108_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV109(unittest.TestCase):
+    def test_pi_deepening_v109_plan(self):
+        self.assertTrue(pi_deepening_v109_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v109_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v76_plan(self):
+        self.assertTrue(qwen_deepening_max_v76_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v76_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV110(unittest.TestCase):
+    def test_pi_deepening_v110_plan(self):
+        self.assertTrue(pi_deepening_v110_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v110_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV111(unittest.TestCase):
+    def test_pi_deepening_v111_plan(self):
+        self.assertTrue(pi_deepening_v111_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v111_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV112(unittest.TestCase):
+    def test_pi_deepening_v112_plan(self):
+        self.assertTrue(pi_deepening_v112_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v112_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV113(unittest.TestCase):
+    def test_pi_deepening_v113_plan(self):
+        self.assertTrue(pi_deepening_v113_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v113_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v77_plan(self):
+        self.assertTrue(qwen_deepening_max_v77_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v77_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV114(unittest.TestCase):
+    def test_pi_deepening_v114_plan(self):
+        self.assertTrue(pi_deepening_v114_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v114_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV115(unittest.TestCase):
+    def test_pi_deepening_v115_plan(self):
+        self.assertTrue(pi_deepening_v115_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v115_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV116(unittest.TestCase):
+    def test_pi_deepening_v116_plan(self):
+        self.assertTrue(pi_deepening_v116_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v116_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v78_plan(self):
+        self.assertTrue(qwen_deepening_max_v78_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v78_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV117(unittest.TestCase):
+    def test_pi_deepening_v117_plan(self):
+        self.assertTrue(pi_deepening_v117_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v117_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV118(unittest.TestCase):
+    def test_pi_deepening_v118_plan(self):
+        self.assertTrue(pi_deepening_v118_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v118_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV7(unittest.TestCase):
+    def test_mistral_deepening_v7_plan(self):
+        self.assertTrue(mistral_deepening_v7_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v7_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV119(unittest.TestCase):
+    def test_pi_deepening_v119_plan(self):
+        self.assertTrue(pi_deepening_v119_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v119_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV8(unittest.TestCase):
+    def test_mistral_deepening_v8_plan(self):
+        self.assertTrue(mistral_deepening_v8_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v8_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV33(unittest.TestCase):
+    def test_aistudio_deepening_v33_plan(self):
+        self.assertTrue(aistudio_deepening_v33_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v33_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV120(unittest.TestCase):
+    def test_pi_deepening_v120_plan(self):
+        self.assertTrue(pi_deepening_v120_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v120_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV9(unittest.TestCase):
+    def test_mistral_deepening_v9_plan(self):
+        self.assertTrue(mistral_deepening_v9_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v9_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v79_plan(self):
+        self.assertTrue(qwen_deepening_max_v79_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v79_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV10(unittest.TestCase):
+    def test_mistral_deepening_v10_plan(self):
+        self.assertTrue(mistral_deepening_v10_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v10_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV121(unittest.TestCase):
+    def test_pi_deepening_v121_plan(self):
+        self.assertTrue(pi_deepening_v121_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v121_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV34(unittest.TestCase):
+    def test_aistudio_deepening_v34_plan(self):
+        self.assertTrue(aistudio_deepening_v34_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v34_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV11(unittest.TestCase):
+    def test_mistral_deepening_v11_plan(self):
+        self.assertTrue(mistral_deepening_v11_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v11_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV122(unittest.TestCase):
+    def test_pi_deepening_v122_plan(self):
+        self.assertTrue(pi_deepening_v122_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v122_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV35(unittest.TestCase):
+    def test_aistudio_deepening_v35_plan(self):
+        self.assertTrue(aistudio_deepening_v35_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v35_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV12(unittest.TestCase):
+    def test_mistral_deepening_v12_plan(self):
+        self.assertTrue(mistral_deepening_v12_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v12_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV123(unittest.TestCase):
+    def test_pi_deepening_v123_plan(self):
+        self.assertTrue(pi_deepening_v123_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v123_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV36(unittest.TestCase):
+    def test_aistudio_deepening_v36_plan(self):
+        self.assertTrue(aistudio_deepening_v36_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v36_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV124(unittest.TestCase):
+    def test_pi_deepening_v124_plan(self):
+        self.assertTrue(pi_deepening_v124_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v124_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV101(unittest.TestCase):
+    def test_perplexity_deepening_v101_plan(self):
+        self.assertTrue(perplexity_deepening_v101_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v101_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV80(unittest.TestCase):
+    def test_duck_deepening_v80_plan(self):
+        self.assertTrue(duck_deepening_v80_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v80_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV125(unittest.TestCase):
+    def test_pi_deepening_v125_plan(self):
+        self.assertTrue(pi_deepening_v125_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v125_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v80_plan(self):
+        self.assertTrue(qwen_deepening_max_v80_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v80_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV102(unittest.TestCase):
+    def test_perplexity_deepening_v102_plan(self):
+        self.assertTrue(perplexity_deepening_v102_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v102_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV81(unittest.TestCase):
+    def test_duck_deepening_v81_plan(self):
+        self.assertTrue(duck_deepening_v81_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v81_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV37(unittest.TestCase):
+    def test_aistudio_deepening_v37_plan(self):
+        self.assertTrue(aistudio_deepening_v37_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v37_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV103(unittest.TestCase):
+    def test_perplexity_deepening_v103_plan(self):
+        self.assertTrue(perplexity_deepening_v103_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v103_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV82(unittest.TestCase):
+    def test_duck_deepening_v82_plan(self):
+        self.assertTrue(duck_deepening_v82_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v82_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV126(unittest.TestCase):
+    def test_pi_deepening_v126_plan(self):
+        self.assertTrue(pi_deepening_v126_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v126_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV104(unittest.TestCase):
+    def test_perplexity_deepening_v104_plan(self):
+        self.assertTrue(perplexity_deepening_v104_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v104_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV83(unittest.TestCase):
+    def test_duck_deepening_v83_plan(self):
+        self.assertTrue(duck_deepening_v83_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v83_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV38(unittest.TestCase):
+    def test_aistudio_deepening_v38_plan(self):
+        self.assertTrue(aistudio_deepening_v38_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v38_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV84(unittest.TestCase):
+    def test_duck_deepening_v84_plan(self):
+        self.assertTrue(duck_deepening_v84_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v84_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV105(unittest.TestCase):
+    def test_perplexity_deepening_v105_plan(self):
+        self.assertTrue(perplexity_deepening_v105_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v105_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV127(unittest.TestCase):
+    def test_pi_deepening_v127_plan(self):
+        self.assertTrue(pi_deepening_v127_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v127_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV85(unittest.TestCase):
+    def test_duck_deepening_v85_plan(self):
+        self.assertTrue(duck_deepening_v85_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v85_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV106(unittest.TestCase):
+    def test_perplexity_deepening_v106_plan(self):
+        self.assertTrue(perplexity_deepening_v106_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v106_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV39(unittest.TestCase):
+    def test_aistudio_deepening_v39_plan(self):
+        self.assertTrue(aistudio_deepening_v39_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v39_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV86(unittest.TestCase):
+    def test_duck_deepening_v86_plan(self):
+        self.assertTrue(duck_deepening_v86_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v86_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v81_plan(self):
+        self.assertTrue(qwen_deepening_max_v81_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v81_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV107(unittest.TestCase):
+    def test_perplexity_deepening_v107_plan(self):
+        self.assertTrue(perplexity_deepening_v107_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v107_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV87(unittest.TestCase):
+    def test_duck_deepening_v87_plan(self):
+        self.assertTrue(duck_deepening_v87_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v87_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV108(unittest.TestCase):
+    def test_perplexity_deepening_v108_plan(self):
+        self.assertTrue(perplexity_deepening_v108_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v108_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV128(unittest.TestCase):
+    def test_pi_deepening_v128_plan(self):
+        self.assertTrue(pi_deepening_v128_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v128_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV88(unittest.TestCase):
+    def test_duck_deepening_v88_plan(self):
+        self.assertTrue(duck_deepening_v88_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v88_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV109(unittest.TestCase):
+    def test_perplexity_deepening_v109_plan(self):
+        self.assertTrue(perplexity_deepening_v109_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v109_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV40(unittest.TestCase):
+    def test_aistudio_deepening_v40_plan(self):
+        self.assertTrue(aistudio_deepening_v40_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v40_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV89(unittest.TestCase):
+    def test_duck_deepening_v89_plan(self):
+        self.assertTrue(duck_deepening_v89_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v89_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV129(unittest.TestCase):
+    def test_pi_deepening_v129_plan(self):
+        self.assertTrue(pi_deepening_v129_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v129_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV110(unittest.TestCase):
+    def test_perplexity_deepening_v110_plan(self):
+        self.assertTrue(perplexity_deepening_v110_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v110_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV90(unittest.TestCase):
+    def test_duck_deepening_v90_plan(self):
+        self.assertTrue(duck_deepening_v90_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v90_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV130(unittest.TestCase):
+    def test_pi_deepening_v130_plan(self):
+        self.assertTrue(pi_deepening_v130_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v130_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV111(unittest.TestCase):
+    def test_perplexity_deepening_v111_plan(self):
+        self.assertTrue(perplexity_deepening_v111_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v111_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV41(unittest.TestCase):
+    def test_aistudio_deepening_v41_plan(self):
+        self.assertTrue(aistudio_deepening_v41_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v41_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV91(unittest.TestCase):
+    def test_duck_deepening_v91_plan(self):
+        self.assertTrue(duck_deepening_v91_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v91_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v82_plan(self):
+        self.assertTrue(qwen_deepening_max_v82_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v82_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV92(unittest.TestCase):
+    def test_duck_deepening_v92_plan(self):
+        self.assertTrue(duck_deepening_v92_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v92_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV112(unittest.TestCase):
+    def test_perplexity_deepening_v112_plan(self):
+        self.assertTrue(perplexity_deepening_v112_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v112_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV131(unittest.TestCase):
+    def test_pi_deepening_v131_plan(self):
+        self.assertTrue(pi_deepening_v131_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v131_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV93(unittest.TestCase):
+    def test_duck_deepening_v93_plan(self):
+        self.assertTrue(duck_deepening_v93_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v93_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV113(unittest.TestCase):
+    def test_perplexity_deepening_v113_plan(self):
+        self.assertTrue(perplexity_deepening_v113_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v113_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV42(unittest.TestCase):
+    def test_aistudio_deepening_v42_plan(self):
+        self.assertTrue(aistudio_deepening_v42_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v42_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV132(unittest.TestCase):
+    def test_pi_deepening_v132_plan(self):
+        self.assertTrue(pi_deepening_v132_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v132_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV94(unittest.TestCase):
+    def test_duck_deepening_v94_plan(self):
+        self.assertTrue(duck_deepening_v94_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v94_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV114(unittest.TestCase):
+    def test_perplexity_deepening_v114_plan(self):
+        self.assertTrue(perplexity_deepening_v114_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v114_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV133(unittest.TestCase):
+    def test_pi_deepening_v133_plan(self):
+        self.assertTrue(pi_deepening_v133_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v133_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV95(unittest.TestCase):
+    def test_duck_deepening_v95_plan(self):
+        self.assertTrue(duck_deepening_v95_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v95_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV115(unittest.TestCase):
+    def test_perplexity_deepening_v115_plan(self):
+        self.assertTrue(perplexity_deepening_v115_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v115_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV43(unittest.TestCase):
+    def test_aistudio_deepening_v43_plan(self):
+        self.assertTrue(aistudio_deepening_v43_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v43_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV134(unittest.TestCase):
+    def test_pi_deepening_v134_plan(self):
+        self.assertTrue(pi_deepening_v134_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v134_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV96(unittest.TestCase):
+    def test_duck_deepening_v96_plan(self):
+        self.assertTrue(duck_deepening_v96_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v96_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV116(unittest.TestCase):
+    def test_perplexity_deepening_v116_plan(self):
+        self.assertTrue(perplexity_deepening_v116_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v116_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV135(unittest.TestCase):
+    def test_pi_deepening_v135_plan(self):
+        self.assertTrue(pi_deepening_v135_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v135_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV97(unittest.TestCase):
+    def test_duck_deepening_v97_plan(self):
+        self.assertTrue(duck_deepening_v97_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v97_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v83_plan(self):
+        self.assertTrue(qwen_deepening_max_v83_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v83_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV117(unittest.TestCase):
+    def test_perplexity_deepening_v117_plan(self):
+        self.assertTrue(perplexity_deepening_v117_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v117_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV98(unittest.TestCase):
+    def test_duck_deepening_v98_plan(self):
+        self.assertTrue(duck_deepening_v98_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v98_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV44(unittest.TestCase):
+    def test_aistudio_deepening_v44_plan(self):
+        self.assertTrue(aistudio_deepening_v44_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v44_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV136(unittest.TestCase):
+    def test_pi_deepening_v136_plan(self):
+        self.assertTrue(pi_deepening_v136_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v136_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV99(unittest.TestCase):
+    def test_duck_deepening_v99_plan(self):
+        self.assertTrue(duck_deepening_v99_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v99_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV118(unittest.TestCase):
+    def test_perplexity_deepening_v118_plan(self):
+        self.assertTrue(perplexity_deepening_v118_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v118_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV137(unittest.TestCase):
+    def test_pi_deepening_v137_plan(self):
+        self.assertTrue(pi_deepening_v137_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v137_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV100(unittest.TestCase):
+    def test_duck_deepening_v100_plan(self):
+        self.assertTrue(duck_deepening_v100_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v100_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV119(unittest.TestCase):
+    def test_perplexity_deepening_v119_plan(self):
+        self.assertTrue(perplexity_deepening_v119_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v119_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV45(unittest.TestCase):
+    def test_aistudio_deepening_v45_plan(self):
+        self.assertTrue(aistudio_deepening_v45_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v45_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV138(unittest.TestCase):
+    def test_pi_deepening_v138_plan(self):
+        self.assertTrue(pi_deepening_v138_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v138_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV101(unittest.TestCase):
+    def test_duck_deepening_v101_plan(self):
+        self.assertTrue(duck_deepening_v101_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v101_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV120(unittest.TestCase):
+    def test_perplexity_deepening_v120_plan(self):
+        self.assertTrue(perplexity_deepening_v120_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v120_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV139(unittest.TestCase):
+    def test_pi_deepening_v139_plan(self):
+        self.assertTrue(pi_deepening_v139_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v139_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV102(unittest.TestCase):
+    def test_duck_deepening_v102_plan(self):
+        self.assertTrue(duck_deepening_v102_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v102_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v84_plan(self):
+        self.assertTrue(qwen_deepening_max_v84_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v84_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV121(unittest.TestCase):
+    def test_perplexity_deepening_v121_plan(self):
+        self.assertTrue(perplexity_deepening_v121_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v121_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV46(unittest.TestCase):
+    def test_aistudio_deepening_v46_plan(self):
+        self.assertTrue(aistudio_deepening_v46_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v46_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV103(unittest.TestCase):
+    def test_duck_deepening_v103_plan(self):
+        self.assertTrue(duck_deepening_v103_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v103_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV122(unittest.TestCase):
+    def test_perplexity_deepening_v122_plan(self):
+        self.assertTrue(perplexity_deepening_v122_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v122_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV140(unittest.TestCase):
+    def test_pi_deepening_v140_plan(self):
+        self.assertTrue(pi_deepening_v140_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v140_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV104(unittest.TestCase):
+    def test_duck_deepening_v104_plan(self):
+        self.assertTrue(duck_deepening_v104_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v104_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV123(unittest.TestCase):
+    def test_perplexity_deepening_v123_plan(self):
+        self.assertTrue(perplexity_deepening_v123_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v123_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV47(unittest.TestCase):
+    def test_aistudio_deepening_v47_plan(self):
+        self.assertTrue(aistudio_deepening_v47_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v47_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV141(unittest.TestCase):
+    def test_pi_deepening_v141_plan(self):
+        self.assertTrue(pi_deepening_v141_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v141_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV105(unittest.TestCase):
+    def test_duck_deepening_v105_plan(self):
+        self.assertTrue(duck_deepening_v105_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v105_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV124(unittest.TestCase):
+    def test_perplexity_deepening_v124_plan(self):
+        self.assertTrue(perplexity_deepening_v124_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v124_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV142(unittest.TestCase):
+    def test_pi_deepening_v142_plan(self):
+        self.assertTrue(pi_deepening_v142_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v142_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV106(unittest.TestCase):
+    def test_duck_deepening_v106_plan(self):
+        self.assertTrue(duck_deepening_v106_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v106_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV125(unittest.TestCase):
+    def test_perplexity_deepening_v125_plan(self):
+        self.assertTrue(perplexity_deepening_v125_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v125_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV48(unittest.TestCase):
+    def test_aistudio_deepening_v48_plan(self):
+        self.assertTrue(aistudio_deepening_v48_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v48_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV107(unittest.TestCase):
+    def test_duck_deepening_v107_plan(self):
+        self.assertTrue(duck_deepening_v107_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v107_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV126(unittest.TestCase):
+    def test_perplexity_deepening_v126_plan(self):
+        self.assertTrue(perplexity_deepening_v126_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v126_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV143(unittest.TestCase):
+    def test_pi_deepening_v143_plan(self):
+        self.assertTrue(pi_deepening_v143_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v143_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV108(unittest.TestCase):
+    def test_duck_deepening_v108_plan(self):
+        self.assertTrue(duck_deepening_v108_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v108_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v85_plan(self):
+        self.assertTrue(qwen_deepening_max_v85_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v85_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV127(unittest.TestCase):
+    def test_perplexity_deepening_v127_plan(self):
+        self.assertTrue(perplexity_deepening_v127_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v127_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV109(unittest.TestCase):
+    def test_duck_deepening_v109_plan(self):
+        self.assertTrue(duck_deepening_v109_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v109_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV49(unittest.TestCase):
+    def test_aistudio_deepening_v49_plan(self):
+        self.assertTrue(aistudio_deepening_v49_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v49_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV110(unittest.TestCase):
+    def test_duck_deepening_v110_plan(self):
+        self.assertTrue(duck_deepening_v110_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v110_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV128(unittest.TestCase):
+    def test_perplexity_deepening_v128_plan(self):
+        self.assertTrue(perplexity_deepening_v128_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v128_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV111(unittest.TestCase):
+    def test_duck_deepening_v111_plan(self):
+        self.assertTrue(duck_deepening_v111_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v111_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV144(unittest.TestCase):
+    def test_pi_deepening_v144_plan(self):
+        self.assertTrue(pi_deepening_v144_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v144_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV129(unittest.TestCase):
+    def test_perplexity_deepening_v129_plan(self):
+        self.assertTrue(perplexity_deepening_v129_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v129_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV112(unittest.TestCase):
+    def test_duck_deepening_v112_plan(self):
+        self.assertTrue(duck_deepening_v112_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v112_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV50(unittest.TestCase):
+    def test_aistudio_deepening_v50_plan(self):
+        self.assertTrue(aistudio_deepening_v50_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v50_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV145(unittest.TestCase):
+    def test_pi_deepening_v145_plan(self):
+        self.assertTrue(pi_deepening_v145_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v145_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV130(unittest.TestCase):
+    def test_perplexity_deepening_v130_plan(self):
+        self.assertTrue(perplexity_deepening_v130_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v130_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV113(unittest.TestCase):
+    def test_duck_deepening_v113_plan(self):
+        self.assertTrue(duck_deepening_v113_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v113_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV131(unittest.TestCase):
+    def test_perplexity_deepening_v131_plan(self):
+        self.assertTrue(perplexity_deepening_v131_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v131_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV114(unittest.TestCase):
+    def test_duck_deepening_v114_plan(self):
+        self.assertTrue(duck_deepening_v114_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v114_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV146(unittest.TestCase):
+    def test_pi_deepening_v146_plan(self):
+        self.assertTrue(pi_deepening_v146_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v146_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV51(unittest.TestCase):
+    def test_aistudio_deepening_v51_plan(self):
+        self.assertTrue(aistudio_deepening_v51_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v51_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV115(unittest.TestCase):
+    def test_duck_deepening_v115_plan(self):
+        self.assertTrue(duck_deepening_v115_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v115_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV132(unittest.TestCase):
+    def test_perplexity_deepening_v132_plan(self):
+        self.assertTrue(perplexity_deepening_v132_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v132_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v86_plan(self):
+        self.assertTrue(qwen_deepening_max_v86_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v86_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV116(unittest.TestCase):
+    def test_duck_deepening_v116_plan(self):
+        self.assertTrue(duck_deepening_v116_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v116_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV133(unittest.TestCase):
+    def test_perplexity_deepening_v133_plan(self):
+        self.assertTrue(perplexity_deepening_v133_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v133_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV147(unittest.TestCase):
+    def test_pi_deepening_v147_plan(self):
+        self.assertTrue(pi_deepening_v147_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v147_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV117(unittest.TestCase):
+    def test_duck_deepening_v117_plan(self):
+        self.assertTrue(duck_deepening_v117_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v117_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV52(unittest.TestCase):
+    def test_aistudio_deepening_v52_plan(self):
+        self.assertTrue(aistudio_deepening_v52_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v52_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV134(unittest.TestCase):
+    def test_perplexity_deepening_v134_plan(self):
+        self.assertTrue(perplexity_deepening_v134_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v134_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV118(unittest.TestCase):
+    def test_duck_deepening_v118_plan(self):
+        self.assertTrue(duck_deepening_v118_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v118_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV148(unittest.TestCase):
+    def test_pi_deepening_v148_plan(self):
+        self.assertTrue(pi_deepening_v148_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v148_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV119(unittest.TestCase):
+    def test_duck_deepening_v119_plan(self):
+        self.assertTrue(duck_deepening_v119_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v119_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV135(unittest.TestCase):
+    def test_perplexity_deepening_v135_plan(self):
+        self.assertTrue(perplexity_deepening_v135_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v135_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV149(unittest.TestCase):
+    def test_pi_deepening_v149_plan(self):
+        self.assertTrue(pi_deepening_v149_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v149_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v87_plan(self):
+        self.assertTrue(qwen_deepening_max_v87_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v87_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV120(unittest.TestCase):
+    def test_duck_deepening_v120_plan(self):
+        self.assertTrue(duck_deepening_v120_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v120_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV121(unittest.TestCase):
+    def test_duck_deepening_v121_plan(self):
+        self.assertTrue(duck_deepening_v121_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v121_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV53(unittest.TestCase):
+    def test_aistudio_deepening_v53_plan(self):
+        self.assertTrue(aistudio_deepening_v53_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v53_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV136(unittest.TestCase):
+    def test_perplexity_deepening_v136_plan(self):
+        self.assertTrue(perplexity_deepening_v136_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v136_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV122(unittest.TestCase):
+    def test_duck_deepening_v122_plan(self):
+        self.assertTrue(duck_deepening_v122_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v122_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV137(unittest.TestCase):
+    def test_perplexity_deepening_v137_plan(self):
+        self.assertTrue(perplexity_deepening_v137_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v137_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV150(unittest.TestCase):
+    def test_pi_deepening_v150_plan(self):
+        self.assertTrue(pi_deepening_v150_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v150_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV123(unittest.TestCase):
+    def test_duck_deepening_v123_plan(self):
+        self.assertTrue(duck_deepening_v123_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v123_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV138(unittest.TestCase):
+    def test_perplexity_deepening_v138_plan(self):
+        self.assertTrue(perplexity_deepening_v138_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v138_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV54(unittest.TestCase):
+    def test_aistudio_deepening_v54_plan(self):
+        self.assertTrue(aistudio_deepening_v54_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v54_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV151(unittest.TestCase):
+    def test_pi_deepening_v151_plan(self):
+        self.assertTrue(pi_deepening_v151_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v151_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV124(unittest.TestCase):
+    def test_duck_deepening_v124_plan(self):
+        self.assertTrue(duck_deepening_v124_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v124_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV139(unittest.TestCase):
+    def test_perplexity_deepening_v139_plan(self):
+        self.assertTrue(perplexity_deepening_v139_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v139_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV152(unittest.TestCase):
+    def test_pi_deepening_v152_plan(self):
+        self.assertTrue(pi_deepening_v152_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v152_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v88_plan(self):
+        self.assertTrue(qwen_deepening_max_v88_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v88_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV125(unittest.TestCase):
+    def test_duck_deepening_v125_plan(self):
+        self.assertTrue(duck_deepening_v125_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v125_plan("GLOBAL")["ok"])
+
+
+class TestAistudioDeepeningV55(unittest.TestCase):
+    def test_aistudio_deepening_v55_plan(self):
+        self.assertTrue(aistudio_deepening_v55_plan("GLOBAL")["ok"])
+        self.assertTrue(aistudio_multi_ai_v55_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV140(unittest.TestCase):
+    def test_perplexity_deepening_v140_plan(self):
+        self.assertTrue(perplexity_deepening_v140_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v140_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV153(unittest.TestCase):
+    def test_pi_deepening_v153_plan(self):
+        self.assertTrue(pi_deepening_v153_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v153_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV126(unittest.TestCase):
+    def test_duck_deepening_v126_plan(self):
+        self.assertTrue(duck_deepening_v126_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v126_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV141(unittest.TestCase):
+    def test_perplexity_deepening_v141_plan(self):
+        self.assertTrue(perplexity_deepening_v141_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v141_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV154(unittest.TestCase):
+    def test_pi_deepening_v154_plan(self):
+        self.assertTrue(pi_deepening_v154_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v154_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV127(unittest.TestCase):
+    def test_duck_deepening_v127_plan(self):
+        self.assertTrue(duck_deepening_v127_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v127_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV142(unittest.TestCase):
+    def test_perplexity_deepening_v142_plan(self):
+        self.assertTrue(perplexity_deepening_v142_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v142_plan("GLOBAL")["ok"])
+
+
+class TestClaudeDeepeningV3(unittest.TestCase):
+    def test_claude_deepening_v3_plan(self):
+        self.assertTrue(claude_deepening_v3_plan("GLOBAL")["ok"])
+        self.assertTrue(claude_multi_ai_v3_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV128(unittest.TestCase):
+    def test_duck_deepening_v128_plan(self):
+        self.assertTrue(duck_deepening_v128_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v128_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV143(unittest.TestCase):
+    def test_perplexity_deepening_v143_plan(self):
+        self.assertTrue(perplexity_deepening_v143_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v143_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV129(unittest.TestCase):
+    def test_duck_deepening_v129_plan(self):
+        self.assertTrue(duck_deepening_v129_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v129_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV155(unittest.TestCase):
+    def test_pi_deepening_v155_plan(self):
+        self.assertTrue(pi_deepening_v155_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v155_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v89_plan(self):
+        self.assertTrue(qwen_deepening_max_v89_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v89_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV130(unittest.TestCase):
+    def test_duck_deepening_v130_plan(self):
+        self.assertTrue(duck_deepening_v130_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v130_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV144(unittest.TestCase):
+    def test_perplexity_deepening_v144_plan(self):
+        self.assertTrue(perplexity_deepening_v144_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v144_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV131(unittest.TestCase):
+    def test_duck_deepening_v131_plan(self):
+        self.assertTrue(duck_deepening_v131_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v131_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV145(unittest.TestCase):
+    def test_perplexity_deepening_v145_plan(self):
+        self.assertTrue(perplexity_deepening_v145_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v145_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV132(unittest.TestCase):
+    def test_duck_deepening_v132_plan(self):
+        self.assertTrue(duck_deepening_v132_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v132_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV133(unittest.TestCase):
+    def test_duck_deepening_v133_plan(self):
+        self.assertTrue(duck_deepening_v133_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v133_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV146(unittest.TestCase):
+    def test_perplexity_deepening_v146_plan(self):
+        self.assertTrue(perplexity_deepening_v146_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v146_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV156(unittest.TestCase):
+    def test_pi_deepening_v156_plan(self):
+        self.assertTrue(pi_deepening_v156_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v156_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV134(unittest.TestCase):
+    def test_duck_deepening_v134_plan(self):
+        self.assertTrue(duck_deepening_v134_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v134_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV147(unittest.TestCase):
+    def test_perplexity_deepening_v147_plan(self):
+        self.assertTrue(perplexity_deepening_v147_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v147_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV157(unittest.TestCase):
+    def test_pi_deepening_v157_plan(self):
+        self.assertTrue(pi_deepening_v157_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v157_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV135(unittest.TestCase):
+    def test_duck_deepening_v135_plan(self):
+        self.assertTrue(duck_deepening_v135_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v135_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV148(unittest.TestCase):
+    def test_perplexity_deepening_v148_plan(self):
+        self.assertTrue(perplexity_deepening_v148_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v148_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV136(unittest.TestCase):
+    def test_duck_deepening_v136_plan(self):
+        self.assertTrue(duck_deepening_v136_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v136_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV149(unittest.TestCase):
+    def test_perplexity_deepening_v149_plan(self):
+        self.assertTrue(perplexity_deepening_v149_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v149_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV158(unittest.TestCase):
+    def test_pi_deepening_v158_plan(self):
+        self.assertTrue(pi_deepening_v158_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v158_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV137(unittest.TestCase):
+    def test_duck_deepening_v137_plan(self):
+        self.assertTrue(duck_deepening_v137_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v137_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV150(unittest.TestCase):
+    def test_perplexity_deepening_v150_plan(self):
+        self.assertTrue(perplexity_deepening_v150_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v150_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV159(unittest.TestCase):
+    def test_pi_deepening_v159_plan(self):
+        self.assertTrue(pi_deepening_v159_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v159_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV138(unittest.TestCase):
+    def test_duck_deepening_v138_plan(self):
+        self.assertTrue(duck_deepening_v138_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v138_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v90_plan(self):
+        self.assertTrue(qwen_deepening_max_v90_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v90_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV151(unittest.TestCase):
+    def test_perplexity_deepening_v151_plan(self):
+        self.assertTrue(perplexity_deepening_v151_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v151_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV139(unittest.TestCase):
+    def test_duck_deepening_v139_plan(self):
+        self.assertTrue(duck_deepening_v139_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v139_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV152(unittest.TestCase):
+    def test_perplexity_deepening_v152_plan(self):
+        self.assertTrue(perplexity_deepening_v152_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v152_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV140(unittest.TestCase):
+    def test_duck_deepening_v140_plan(self):
+        self.assertTrue(duck_deepening_v140_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v140_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV160(unittest.TestCase):
+    def test_pi_deepening_v160_plan(self):
+        self.assertTrue(pi_deepening_v160_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v160_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV153(unittest.TestCase):
+    def test_perplexity_deepening_v153_plan(self):
+        self.assertTrue(perplexity_deepening_v153_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v153_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV141(unittest.TestCase):
+    def test_duck_deepening_v141_plan(self):
+        self.assertTrue(duck_deepening_v141_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v141_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV154(unittest.TestCase):
+    def test_perplexity_deepening_v154_plan(self):
+        self.assertTrue(perplexity_deepening_v154_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v154_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV161(unittest.TestCase):
+    def test_pi_deepening_v161_plan(self):
+        self.assertTrue(pi_deepening_v161_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v161_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV142(unittest.TestCase):
+    def test_duck_deepening_v142_plan(self):
+        self.assertTrue(duck_deepening_v142_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v142_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV155(unittest.TestCase):
+    def test_perplexity_deepening_v155_plan(self):
+        self.assertTrue(perplexity_deepening_v155_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v155_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV143(unittest.TestCase):
+    def test_duck_deepening_v143_plan(self):
+        self.assertTrue(duck_deepening_v143_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v143_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV156(unittest.TestCase):
+    def test_perplexity_deepening_v156_plan(self):
+        self.assertTrue(perplexity_deepening_v156_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v156_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV162(unittest.TestCase):
+    def test_pi_deepening_v162_plan(self):
+        self.assertTrue(pi_deepening_v162_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v162_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV144(unittest.TestCase):
+    def test_duck_deepening_v144_plan(self):
+        self.assertTrue(duck_deepening_v144_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v144_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV157(unittest.TestCase):
+    def test_perplexity_deepening_v157_plan(self):
+        self.assertTrue(perplexity_deepening_v157_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v157_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV145(unittest.TestCase):
+    def test_duck_deepening_v145_plan(self):
+        self.assertTrue(duck_deepening_v145_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v145_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV163(unittest.TestCase):
+    def test_pi_deepening_v163_plan(self):
+        self.assertTrue(pi_deepening_v163_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v163_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v91_plan(self):
+        self.assertTrue(qwen_deepening_max_v91_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v91_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV146(unittest.TestCase):
+    def test_duck_deepening_v146_plan(self):
+        self.assertTrue(duck_deepening_v146_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v146_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV158(unittest.TestCase):
+    def test_perplexity_deepening_v158_plan(self):
+        self.assertTrue(perplexity_deepening_v158_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v158_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV147(unittest.TestCase):
+    def test_duck_deepening_v147_plan(self):
+        self.assertTrue(duck_deepening_v147_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v147_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV159(unittest.TestCase):
+    def test_perplexity_deepening_v159_plan(self):
+        self.assertTrue(perplexity_deepening_v159_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v159_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV164(unittest.TestCase):
+    def test_pi_deepening_v164_plan(self):
+        self.assertTrue(pi_deepening_v164_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v164_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV148(unittest.TestCase):
+    def test_duck_deepening_v148_plan(self):
+        self.assertTrue(duck_deepening_v148_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v148_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV160(unittest.TestCase):
+    def test_perplexity_deepening_v160_plan(self):
+        self.assertTrue(perplexity_deepening_v160_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v160_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV149(unittest.TestCase):
+    def test_duck_deepening_v149_plan(self):
+        self.assertTrue(duck_deepening_v149_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v149_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV165(unittest.TestCase):
+    def test_pi_deepening_v165_plan(self):
+        self.assertTrue(pi_deepening_v165_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v165_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV161(unittest.TestCase):
+    def test_perplexity_deepening_v161_plan(self):
+        self.assertTrue(perplexity_deepening_v161_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v161_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV150(unittest.TestCase):
+    def test_duck_deepening_v150_plan(self):
+        self.assertTrue(duck_deepening_v150_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v150_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV162(unittest.TestCase):
+    def test_perplexity_deepening_v162_plan(self):
+        self.assertTrue(perplexity_deepening_v162_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v162_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV151(unittest.TestCase):
+    def test_duck_deepening_v151_plan(self):
+        self.assertTrue(duck_deepening_v151_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v151_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV166(unittest.TestCase):
+    def test_pi_deepening_v166_plan(self):
+        self.assertTrue(pi_deepening_v166_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v166_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV163(unittest.TestCase):
+    def test_perplexity_deepening_v163_plan(self):
+        self.assertTrue(perplexity_deepening_v163_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v163_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV152(unittest.TestCase):
+    def test_duck_deepening_v152_plan(self):
+        self.assertTrue(duck_deepening_v152_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v152_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV164(unittest.TestCase):
+    def test_perplexity_deepening_v164_plan(self):
+        self.assertTrue(perplexity_deepening_v164_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v164_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV153(unittest.TestCase):
+    def test_duck_deepening_v153_plan(self):
+        self.assertTrue(duck_deepening_v153_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v153_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV165(unittest.TestCase):
+    def test_perplexity_deepening_v165_plan(self):
+        self.assertTrue(perplexity_deepening_v165_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v165_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV167(unittest.TestCase):
+    def test_pi_deepening_v167_plan(self):
+        self.assertTrue(pi_deepening_v167_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v167_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV154(unittest.TestCase):
+    def test_duck_deepening_v154_plan(self):
+        self.assertTrue(duck_deepening_v154_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v154_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV166(unittest.TestCase):
+    def test_perplexity_deepening_v166_plan(self):
+        self.assertTrue(perplexity_deepening_v166_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v166_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV155(unittest.TestCase):
+    def test_duck_deepening_v155_plan(self):
+        self.assertTrue(duck_deepening_v155_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v155_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v92_plan(self):
+        self.assertTrue(qwen_deepening_max_v92_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v92_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV156(unittest.TestCase):
+    def test_duck_deepening_v156_plan(self):
+        self.assertTrue(duck_deepening_v156_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v156_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV167(unittest.TestCase):
+    def test_perplexity_deepening_v167_plan(self):
+        self.assertTrue(perplexity_deepening_v167_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v167_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV168(unittest.TestCase):
+    def test_pi_deepening_v168_plan(self):
+        self.assertTrue(pi_deepening_v168_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v168_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV157(unittest.TestCase):
+    def test_duck_deepening_v157_plan(self):
+        self.assertTrue(duck_deepening_v157_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v157_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV168(unittest.TestCase):
+    def test_perplexity_deepening_v168_plan(self):
+        self.assertTrue(perplexity_deepening_v168_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v168_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV158(unittest.TestCase):
+    def test_duck_deepening_v158_plan(self):
+        self.assertTrue(duck_deepening_v158_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v158_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV169(unittest.TestCase):
+    def test_perplexity_deepening_v169_plan(self):
+        self.assertTrue(perplexity_deepening_v169_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v169_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV159(unittest.TestCase):
+    def test_duck_deepening_v159_plan(self):
+        self.assertTrue(duck_deepening_v159_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v159_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV169(unittest.TestCase):
+    def test_pi_deepening_v169_plan(self):
+        self.assertTrue(pi_deepening_v169_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v169_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV170(unittest.TestCase):
+    def test_perplexity_deepening_v170_plan(self):
+        self.assertTrue(perplexity_deepening_v170_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v170_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV160(unittest.TestCase):
+    def test_duck_deepening_v160_plan(self):
+        self.assertTrue(duck_deepening_v160_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v160_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV171(unittest.TestCase):
+    def test_perplexity_deepening_v171_plan(self):
+        self.assertTrue(perplexity_deepening_v171_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v171_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV170(unittest.TestCase):
+    def test_pi_deepening_v170_plan(self):
+        self.assertTrue(pi_deepening_v170_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v170_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV161(unittest.TestCase):
+    def test_duck_deepening_v161_plan(self):
+        self.assertTrue(duck_deepening_v161_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v161_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV172(unittest.TestCase):
+    def test_perplexity_deepening_v172_plan(self):
+        self.assertTrue(perplexity_deepening_v172_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v172_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV162(unittest.TestCase):
+    def test_duck_deepening_v162_plan(self):
+        self.assertTrue(duck_deepening_v162_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v162_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV173(unittest.TestCase):
+    def test_perplexity_deepening_v173_plan(self):
+        self.assertTrue(perplexity_deepening_v173_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v173_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV163(unittest.TestCase):
+    def test_duck_deepening_v163_plan(self):
+        self.assertTrue(duck_deepening_v163_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v163_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV171(unittest.TestCase):
+    def test_pi_deepening_v171_plan(self):
+        self.assertTrue(pi_deepening_v171_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v171_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV174(unittest.TestCase):
+    def test_perplexity_deepening_v174_plan(self):
+        self.assertTrue(perplexity_deepening_v174_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v174_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV164(unittest.TestCase):
+    def test_duck_deepening_v164_plan(self):
+        self.assertTrue(duck_deepening_v164_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v164_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV165(unittest.TestCase):
+    def test_duck_deepening_v165_plan(self):
+        self.assertTrue(duck_deepening_v165_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v165_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV175(unittest.TestCase):
+    def test_perplexity_deepening_v175_plan(self):
+        self.assertTrue(perplexity_deepening_v175_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v175_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV166(unittest.TestCase):
+    def test_duck_deepening_v166_plan(self):
+        self.assertTrue(duck_deepening_v166_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v166_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV176(unittest.TestCase):
+    def test_perplexity_deepening_v176_plan(self):
+        self.assertTrue(perplexity_deepening_v176_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v176_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV172(unittest.TestCase):
+    def test_pi_deepening_v172_plan(self):
+        self.assertTrue(pi_deepening_v172_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v172_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v93_plan(self):
+        self.assertTrue(qwen_deepening_max_v93_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v93_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV167(unittest.TestCase):
+    def test_duck_deepening_v167_plan(self):
+        self.assertTrue(duck_deepening_v167_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v167_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV177(unittest.TestCase):
+    def test_perplexity_deepening_v177_plan(self):
+        self.assertTrue(perplexity_deepening_v177_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v177_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV168(unittest.TestCase):
+    def test_duck_deepening_v168_plan(self):
+        self.assertTrue(duck_deepening_v168_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v168_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV173(unittest.TestCase):
+    def test_pi_deepening_v173_plan(self):
+        self.assertTrue(pi_deepening_v173_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v173_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV178(unittest.TestCase):
+    def test_perplexity_deepening_v178_plan(self):
+        self.assertTrue(perplexity_deepening_v178_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v178_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV169(unittest.TestCase):
+    def test_duck_deepening_v169_plan(self):
+        self.assertTrue(duck_deepening_v169_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v169_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV179(unittest.TestCase):
+    def test_perplexity_deepening_v179_plan(self):
+        self.assertTrue(perplexity_deepening_v179_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v179_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV170(unittest.TestCase):
+    def test_duck_deepening_v170_plan(self):
+        self.assertTrue(duck_deepening_v170_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v170_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV174(unittest.TestCase):
+    def test_pi_deepening_v174_plan(self):
+        self.assertTrue(pi_deepening_v174_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v174_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV180(unittest.TestCase):
+    def test_perplexity_deepening_v180_plan(self):
+        self.assertTrue(perplexity_deepening_v180_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v180_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV171(unittest.TestCase):
+    def test_duck_deepening_v171_plan(self):
+        self.assertTrue(duck_deepening_v171_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v171_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV181(unittest.TestCase):
+    def test_perplexity_deepening_v181_plan(self):
+        self.assertTrue(perplexity_deepening_v181_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v181_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV172(unittest.TestCase):
+    def test_duck_deepening_v172_plan(self):
+        self.assertTrue(duck_deepening_v172_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v172_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV175(unittest.TestCase):
+    def test_pi_deepening_v175_plan(self):
+        self.assertTrue(pi_deepening_v175_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v175_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV182(unittest.TestCase):
+    def test_perplexity_deepening_v182_plan(self):
+        self.assertTrue(perplexity_deepening_v182_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v182_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV173(unittest.TestCase):
+    def test_duck_deepening_v173_plan(self):
+        self.assertTrue(duck_deepening_v173_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v173_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v94_plan(self):
+        self.assertTrue(qwen_deepening_max_v94_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v94_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV174(unittest.TestCase):
+    def test_duck_deepening_v174_plan(self):
+        self.assertTrue(duck_deepening_v174_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v174_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV183(unittest.TestCase):
+    def test_perplexity_deepening_v183_plan(self):
+        self.assertTrue(perplexity_deepening_v183_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v183_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV175(unittest.TestCase):
+    def test_duck_deepening_v175_plan(self):
+        self.assertTrue(duck_deepening_v175_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v175_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV184(unittest.TestCase):
+    def test_perplexity_deepening_v184_plan(self):
+        self.assertTrue(perplexity_deepening_v184_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v184_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV176(unittest.TestCase):
+    def test_pi_deepening_v176_plan(self):
+        self.assertTrue(pi_deepening_v176_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v176_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV176(unittest.TestCase):
+    def test_duck_deepening_v176_plan(self):
+        self.assertTrue(duck_deepening_v176_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v176_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV185(unittest.TestCase):
+    def test_perplexity_deepening_v185_plan(self):
+        self.assertTrue(perplexity_deepening_v185_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v185_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV177(unittest.TestCase):
+    def test_duck_deepening_v177_plan(self):
+        self.assertTrue(duck_deepening_v177_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v177_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV177(unittest.TestCase):
+    def test_pi_deepening_v177_plan(self):
+        self.assertTrue(pi_deepening_v177_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v177_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV186(unittest.TestCase):
+    def test_perplexity_deepening_v186_plan(self):
+        self.assertTrue(perplexity_deepening_v186_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v186_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV178(unittest.TestCase):
+    def test_duck_deepening_v178_plan(self):
+        self.assertTrue(duck_deepening_v178_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v178_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV187(unittest.TestCase):
+    def test_perplexity_deepening_v187_plan(self):
+        self.assertTrue(perplexity_deepening_v187_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v187_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV179(unittest.TestCase):
+    def test_duck_deepening_v179_plan(self):
+        self.assertTrue(duck_deepening_v179_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v179_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV178(unittest.TestCase):
+    def test_pi_deepening_v178_plan(self):
+        self.assertTrue(pi_deepening_v178_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v178_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV188(unittest.TestCase):
+    def test_perplexity_deepening_v188_plan(self):
+        self.assertTrue(perplexity_deepening_v188_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v188_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV180(unittest.TestCase):
+    def test_duck_deepening_v180_plan(self):
+        self.assertTrue(duck_deepening_v180_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v180_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV181(unittest.TestCase):
+    def test_duck_deepening_v181_plan(self):
+        self.assertTrue(duck_deepening_v181_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v181_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV189(unittest.TestCase):
+    def test_perplexity_deepening_v189_plan(self):
+        self.assertTrue(perplexity_deepening_v189_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v189_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v95_plan(self):
+        self.assertTrue(qwen_deepening_max_v95_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v95_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV182(unittest.TestCase):
+    def test_duck_deepening_v182_plan(self):
+        self.assertTrue(duck_deepening_v182_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v182_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV183(unittest.TestCase):
+    def test_duck_deepening_v183_plan(self):
+        self.assertTrue(duck_deepening_v183_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v183_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV190(unittest.TestCase):
+    def test_perplexity_deepening_v190_plan(self):
+        self.assertTrue(perplexity_deepening_v190_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v190_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV184(unittest.TestCase):
+    def test_duck_deepening_v184_plan(self):
+        self.assertTrue(duck_deepening_v184_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v184_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV179(unittest.TestCase):
+    def test_pi_deepening_v179_plan(self):
+        self.assertTrue(pi_deepening_v179_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v179_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV185(unittest.TestCase):
+    def test_duck_deepening_v185_plan(self):
+        self.assertTrue(duck_deepening_v185_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v185_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV191(unittest.TestCase):
+    def test_perplexity_deepening_v191_plan(self):
+        self.assertTrue(perplexity_deepening_v191_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v191_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV186(unittest.TestCase):
+    def test_duck_deepening_v186_plan(self):
+        self.assertTrue(duck_deepening_v186_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v186_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV192(unittest.TestCase):
+    def test_perplexity_deepening_v192_plan(self):
+        self.assertTrue(perplexity_deepening_v192_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v192_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV180(unittest.TestCase):
+    def test_pi_deepening_v180_plan(self):
+        self.assertTrue(pi_deepening_v180_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v180_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV187(unittest.TestCase):
+    def test_duck_deepening_v187_plan(self):
+        self.assertTrue(duck_deepening_v187_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v187_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV193(unittest.TestCase):
+    def test_perplexity_deepening_v193_plan(self):
+        self.assertTrue(perplexity_deepening_v193_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v193_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV194(unittest.TestCase):
+    def test_perplexity_deepening_v194_plan(self):
+        self.assertTrue(perplexity_deepening_v194_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v194_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV181(unittest.TestCase):
+    def test_pi_deepening_v181_plan(self):
+        self.assertTrue(pi_deepening_v181_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v181_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV195(unittest.TestCase):
+    def test_perplexity_deepening_v195_plan(self):
+        self.assertTrue(perplexity_deepening_v195_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v195_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v96_plan(self):
+        self.assertTrue(qwen_deepening_max_v96_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v96_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV196(unittest.TestCase):
+    def test_perplexity_deepening_v196_plan(self):
+        self.assertTrue(perplexity_deepening_v196_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v196_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV197(unittest.TestCase):
+    def test_perplexity_deepening_v197_plan(self):
+        self.assertTrue(perplexity_deepening_v197_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v197_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV182(unittest.TestCase):
+    def test_pi_deepening_v182_plan(self):
+        self.assertTrue(pi_deepening_v182_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v182_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV198(unittest.TestCase):
+    def test_perplexity_deepening_v198_plan(self):
+        self.assertTrue(perplexity_deepening_v198_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v198_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV183(unittest.TestCase):
+    def test_pi_deepening_v183_plan(self):
+        self.assertTrue(pi_deepening_v183_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v183_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV199(unittest.TestCase):
+    def test_perplexity_deepening_v199_plan(self):
+        self.assertTrue(perplexity_deepening_v199_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v199_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV200(unittest.TestCase):
+    def test_perplexity_deepening_v200_plan(self):
+        self.assertTrue(perplexity_deepening_v200_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v200_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV184(unittest.TestCase):
+    def test_pi_deepening_v184_plan(self):
+        self.assertTrue(pi_deepening_v184_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v184_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV201(unittest.TestCase):
+    def test_perplexity_deepening_v201_plan(self):
+        self.assertTrue(perplexity_deepening_v201_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v201_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV202(unittest.TestCase):
+    def test_perplexity_deepening_v202_plan(self):
+        self.assertTrue(perplexity_deepening_v202_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v202_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV185(unittest.TestCase):
+    def test_pi_deepening_v185_plan(self):
+        self.assertTrue(pi_deepening_v185_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v185_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV203(unittest.TestCase):
+    def test_perplexity_deepening_v203_plan(self):
+        self.assertTrue(perplexity_deepening_v203_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v203_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v97_plan(self):
+        self.assertTrue(qwen_deepening_max_v97_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v97_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV204(unittest.TestCase):
+    def test_perplexity_deepening_v204_plan(self):
+        self.assertTrue(perplexity_deepening_v204_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v204_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV205(unittest.TestCase):
+    def test_perplexity_deepening_v205_plan(self):
+        self.assertTrue(perplexity_deepening_v205_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v205_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV186(unittest.TestCase):
+    def test_pi_deepening_v186_plan(self):
+        self.assertTrue(pi_deepening_v186_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v186_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV206(unittest.TestCase):
+    def test_perplexity_deepening_v206_plan(self):
+        self.assertTrue(perplexity_deepening_v206_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v206_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV207(unittest.TestCase):
+    def test_perplexity_deepening_v207_plan(self):
+        self.assertTrue(perplexity_deepening_v207_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v207_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV187(unittest.TestCase):
+    def test_pi_deepening_v187_plan(self):
+        self.assertTrue(pi_deepening_v187_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v187_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV208(unittest.TestCase):
+    def test_perplexity_deepening_v208_plan(self):
+        self.assertTrue(perplexity_deepening_v208_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v208_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV209(unittest.TestCase):
+    def test_perplexity_deepening_v209_plan(self):
+        self.assertTrue(perplexity_deepening_v209_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v209_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV210(unittest.TestCase):
+    def test_perplexity_deepening_v210_plan(self):
+        self.assertTrue(perplexity_deepening_v210_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v210_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV188(unittest.TestCase):
+    def test_pi_deepening_v188_plan(self):
+        self.assertTrue(pi_deepening_v188_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v188_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV211(unittest.TestCase):
+    def test_perplexity_deepening_v211_plan(self):
+        self.assertTrue(perplexity_deepening_v211_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v211_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV212(unittest.TestCase):
+    def test_perplexity_deepening_v212_plan(self):
+        self.assertTrue(perplexity_deepening_v212_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v212_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v98_plan(self):
+        self.assertTrue(qwen_deepening_max_v98_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v98_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV213(unittest.TestCase):
+    def test_perplexity_deepening_v213_plan(self):
+        self.assertTrue(perplexity_deepening_v213_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v213_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV214(unittest.TestCase):
+    def test_perplexity_deepening_v214_plan(self):
+        self.assertTrue(perplexity_deepening_v214_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v214_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV189(unittest.TestCase):
+    def test_pi_deepening_v189_plan(self):
+        self.assertTrue(pi_deepening_v189_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v189_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV215(unittest.TestCase):
+    def test_perplexity_deepening_v215_plan(self):
+        self.assertTrue(perplexity_deepening_v215_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v215_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV216(unittest.TestCase):
+    def test_perplexity_deepening_v216_plan(self):
+        self.assertTrue(perplexity_deepening_v216_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v216_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV190(unittest.TestCase):
+    def test_pi_deepening_v190_plan(self):
+        self.assertTrue(pi_deepening_v190_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v190_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV217(unittest.TestCase):
+    def test_perplexity_deepening_v217_plan(self):
+        self.assertTrue(perplexity_deepening_v217_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v217_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV218(unittest.TestCase):
+    def test_perplexity_deepening_v218_plan(self):
+        self.assertTrue(perplexity_deepening_v218_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v218_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV191(unittest.TestCase):
+    def test_pi_deepening_v191_plan(self):
+        self.assertTrue(pi_deepening_v191_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v191_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV219(unittest.TestCase):
+    def test_perplexity_deepening_v219_plan(self):
+        self.assertTrue(perplexity_deepening_v219_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v219_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV220(unittest.TestCase):
+    def test_perplexity_deepening_v220_plan(self):
+        self.assertTrue(perplexity_deepening_v220_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v220_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV192(unittest.TestCase):
+    def test_pi_deepening_v192_plan(self):
+        self.assertTrue(pi_deepening_v192_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v192_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV221(unittest.TestCase):
+    def test_perplexity_deepening_v221_plan(self):
+        self.assertTrue(perplexity_deepening_v221_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v221_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV222(unittest.TestCase):
+    def test_perplexity_deepening_v222_plan(self):
+        self.assertTrue(perplexity_deepening_v222_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v222_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v99_plan(self):
+        self.assertTrue(qwen_deepening_max_v99_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v99_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV223(unittest.TestCase):
+    def test_perplexity_deepening_v223_plan(self):
+        self.assertTrue(perplexity_deepening_v223_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v223_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV193(unittest.TestCase):
+    def test_pi_deepening_v193_plan(self):
+        self.assertTrue(pi_deepening_v193_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v193_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV224(unittest.TestCase):
+    def test_perplexity_deepening_v224_plan(self):
+        self.assertTrue(perplexity_deepening_v224_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v224_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV225(unittest.TestCase):
+    def test_perplexity_deepening_v225_plan(self):
+        self.assertTrue(perplexity_deepening_v225_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v225_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV226(unittest.TestCase):
+    def test_perplexity_deepening_v226_plan(self):
+        self.assertTrue(perplexity_deepening_v226_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v226_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV194(unittest.TestCase):
+    def test_pi_deepening_v194_plan(self):
+        self.assertTrue(pi_deepening_v194_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v194_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV227(unittest.TestCase):
+    def test_perplexity_deepening_v227_plan(self):
+        self.assertTrue(perplexity_deepening_v227_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v227_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV228(unittest.TestCase):
+    def test_perplexity_deepening_v228_plan(self):
+        self.assertTrue(perplexity_deepening_v228_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v228_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV195(unittest.TestCase):
+    def test_pi_deepening_v195_plan(self):
+        self.assertTrue(pi_deepening_v195_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v195_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV229(unittest.TestCase):
+    def test_perplexity_deepening_v229_plan(self):
+        self.assertTrue(perplexity_deepening_v229_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v229_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV196(unittest.TestCase):
+    def test_pi_deepening_v196_plan(self):
+        self.assertTrue(pi_deepening_v196_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v196_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV230(unittest.TestCase):
+    def test_perplexity_deepening_v230_plan(self):
+        self.assertTrue(perplexity_deepening_v230_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v230_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v100_plan(self):
+        self.assertTrue(qwen_deepening_max_v100_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v100_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV231(unittest.TestCase):
+    def test_perplexity_deepening_v231_plan(self):
+        self.assertTrue(perplexity_deepening_v231_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v231_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV232(unittest.TestCase):
+    def test_perplexity_deepening_v232_plan(self):
+        self.assertTrue(perplexity_deepening_v232_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v232_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV197(unittest.TestCase):
+    def test_pi_deepening_v197_plan(self):
+        self.assertTrue(pi_deepening_v197_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v197_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV233(unittest.TestCase):
+    def test_perplexity_deepening_v233_plan(self):
+        self.assertTrue(perplexity_deepening_v233_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v233_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV234(unittest.TestCase):
+    def test_perplexity_deepening_v234_plan(self):
+        self.assertTrue(perplexity_deepening_v234_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v234_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV198(unittest.TestCase):
+    def test_pi_deepening_v198_plan(self):
+        self.assertTrue(pi_deepening_v198_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v198_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV235(unittest.TestCase):
+    def test_perplexity_deepening_v235_plan(self):
+        self.assertTrue(perplexity_deepening_v235_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v235_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV236(unittest.TestCase):
+    def test_perplexity_deepening_v236_plan(self):
+        self.assertTrue(perplexity_deepening_v236_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v236_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV199(unittest.TestCase):
+    def test_pi_deepening_v199_plan(self):
+        self.assertTrue(pi_deepening_v199_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v199_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV237(unittest.TestCase):
+    def test_perplexity_deepening_v237_plan(self):
+        self.assertTrue(perplexity_deepening_v237_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v237_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV238(unittest.TestCase):
+    def test_perplexity_deepening_v238_plan(self):
+        self.assertTrue(perplexity_deepening_v238_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v238_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV200(unittest.TestCase):
+    def test_pi_deepening_v200_plan(self):
+        self.assertTrue(pi_deepening_v200_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v200_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV239(unittest.TestCase):
+    def test_perplexity_deepening_v239_plan(self):
+        self.assertTrue(perplexity_deepening_v239_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v239_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV240(unittest.TestCase):
+    def test_perplexity_deepening_v240_plan(self):
+        self.assertTrue(perplexity_deepening_v240_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v240_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v101_plan(self):
+        self.assertTrue(qwen_deepening_max_v101_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v101_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV241(unittest.TestCase):
+    def test_perplexity_deepening_v241_plan(self):
+        self.assertTrue(perplexity_deepening_v241_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v241_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV201(unittest.TestCase):
+    def test_pi_deepening_v201_plan(self):
+        self.assertTrue(pi_deepening_v201_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v201_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV242(unittest.TestCase):
+    def test_perplexity_deepening_v242_plan(self):
+        self.assertTrue(perplexity_deepening_v242_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v242_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV243(unittest.TestCase):
+    def test_perplexity_deepening_v243_plan(self):
+        self.assertTrue(perplexity_deepening_v243_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v243_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV202(unittest.TestCase):
+    def test_pi_deepening_v202_plan(self):
+        self.assertTrue(pi_deepening_v202_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v202_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV244(unittest.TestCase):
+    def test_perplexity_deepening_v244_plan(self):
+        self.assertTrue(perplexity_deepening_v244_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v244_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV245(unittest.TestCase):
+    def test_perplexity_deepening_v245_plan(self):
+        self.assertTrue(perplexity_deepening_v245_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v245_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV203(unittest.TestCase):
+    def test_pi_deepening_v203_plan(self):
+        self.assertTrue(pi_deepening_v203_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v203_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV246(unittest.TestCase):
+    def test_perplexity_deepening_v246_plan(self):
+        self.assertTrue(perplexity_deepening_v246_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v246_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV247(unittest.TestCase):
+    def test_perplexity_deepening_v247_plan(self):
+        self.assertTrue(perplexity_deepening_v247_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v247_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV204(unittest.TestCase):
+    def test_pi_deepening_v204_plan(self):
+        self.assertTrue(pi_deepening_v204_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v204_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV248(unittest.TestCase):
+    def test_perplexity_deepening_v248_plan(self):
+        self.assertTrue(perplexity_deepening_v248_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v248_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV249(unittest.TestCase):
+    def test_perplexity_deepening_v249_plan(self):
+        self.assertTrue(perplexity_deepening_v249_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v249_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v102_plan(self):
+        self.assertTrue(qwen_deepening_max_v102_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v102_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV205(unittest.TestCase):
+    def test_pi_deepening_v205_plan(self):
+        self.assertTrue(pi_deepening_v205_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v205_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV250(unittest.TestCase):
+    def test_perplexity_deepening_v250_plan(self):
+        self.assertTrue(perplexity_deepening_v250_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v250_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV251(unittest.TestCase):
+    def test_perplexity_deepening_v251_plan(self):
+        self.assertTrue(perplexity_deepening_v251_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v251_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV206(unittest.TestCase):
+    def test_pi_deepening_v206_plan(self):
+        self.assertTrue(pi_deepening_v206_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v206_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV252(unittest.TestCase):
+    def test_perplexity_deepening_v252_plan(self):
+        self.assertTrue(perplexity_deepening_v252_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v252_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV253(unittest.TestCase):
+    def test_perplexity_deepening_v253_plan(self):
+        self.assertTrue(perplexity_deepening_v253_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v253_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV254(unittest.TestCase):
+    def test_perplexity_deepening_v254_plan(self):
+        self.assertTrue(perplexity_deepening_v254_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v254_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV207(unittest.TestCase):
+    def test_pi_deepening_v207_plan(self):
+        self.assertTrue(pi_deepening_v207_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v207_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV255(unittest.TestCase):
+    def test_perplexity_deepening_v255_plan(self):
+        self.assertTrue(perplexity_deepening_v255_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v255_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV256(unittest.TestCase):
+    def test_perplexity_deepening_v256_plan(self):
+        self.assertTrue(perplexity_deepening_v256_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v256_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV208(unittest.TestCase):
+    def test_pi_deepening_v208_plan(self):
+        self.assertTrue(pi_deepening_v208_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v208_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV257(unittest.TestCase):
+    def test_perplexity_deepening_v257_plan(self):
+        self.assertTrue(perplexity_deepening_v257_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v257_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV209(unittest.TestCase):
+    def test_pi_deepening_v209_plan(self):
+        self.assertTrue(pi_deepening_v209_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v209_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV258(unittest.TestCase):
+    def test_perplexity_deepening_v258_plan(self):
+        self.assertTrue(perplexity_deepening_v258_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v258_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v103_plan(self):
+        self.assertTrue(qwen_deepening_max_v103_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v103_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV259(unittest.TestCase):
+    def test_perplexity_deepening_v259_plan(self):
+        self.assertTrue(perplexity_deepening_v259_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v259_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV260(unittest.TestCase):
+    def test_perplexity_deepening_v260_plan(self):
+        self.assertTrue(perplexity_deepening_v260_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v260_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV261(unittest.TestCase):
+    def test_perplexity_deepening_v261_plan(self):
+        self.assertTrue(perplexity_deepening_v261_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v261_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV210(unittest.TestCase):
+    def test_pi_deepening_v210_plan(self):
+        self.assertTrue(pi_deepening_v210_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v210_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV262(unittest.TestCase):
+    def test_perplexity_deepening_v262_plan(self):
+        self.assertTrue(perplexity_deepening_v262_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v262_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV211(unittest.TestCase):
+    def test_pi_deepening_v211_plan(self):
+        self.assertTrue(pi_deepening_v211_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v211_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV263(unittest.TestCase):
+    def test_perplexity_deepening_v263_plan(self):
+        self.assertTrue(perplexity_deepening_v263_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v263_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV264(unittest.TestCase):
+    def test_perplexity_deepening_v264_plan(self):
+        self.assertTrue(perplexity_deepening_v264_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v264_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV212(unittest.TestCase):
+    def test_pi_deepening_v212_plan(self):
+        self.assertTrue(pi_deepening_v212_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v212_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV265(unittest.TestCase):
+    def test_perplexity_deepening_v265_plan(self):
+        self.assertTrue(perplexity_deepening_v265_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v265_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV266(unittest.TestCase):
+    def test_perplexity_deepening_v266_plan(self):
+        self.assertTrue(perplexity_deepening_v266_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v266_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV213(unittest.TestCase):
+    def test_pi_deepening_v213_plan(self):
+        self.assertTrue(pi_deepening_v213_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v213_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV267(unittest.TestCase):
+    def test_perplexity_deepening_v267_plan(self):
+        self.assertTrue(perplexity_deepening_v267_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v267_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v104_plan(self):
+        self.assertTrue(qwen_deepening_max_v104_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v104_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV268(unittest.TestCase):
+    def test_perplexity_deepening_v268_plan(self):
+        self.assertTrue(perplexity_deepening_v268_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v268_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV269(unittest.TestCase):
+    def test_perplexity_deepening_v269_plan(self):
+        self.assertTrue(perplexity_deepening_v269_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v269_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV270(unittest.TestCase):
+    def test_perplexity_deepening_v270_plan(self):
+        self.assertTrue(perplexity_deepening_v270_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v270_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV214(unittest.TestCase):
+    def test_pi_deepening_v214_plan(self):
+        self.assertTrue(pi_deepening_v214_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v214_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV271(unittest.TestCase):
+    def test_perplexity_deepening_v271_plan(self):
+        self.assertTrue(perplexity_deepening_v271_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v271_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV215(unittest.TestCase):
+    def test_pi_deepening_v215_plan(self):
+        self.assertTrue(pi_deepening_v215_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v215_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV272(unittest.TestCase):
+    def test_perplexity_deepening_v272_plan(self):
+        self.assertTrue(perplexity_deepening_v272_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v272_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV273(unittest.TestCase):
+    def test_perplexity_deepening_v273_plan(self):
+        self.assertTrue(perplexity_deepening_v273_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v273_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV216(unittest.TestCase):
+    def test_pi_deepening_v216_plan(self):
+        self.assertTrue(pi_deepening_v216_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v216_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV274(unittest.TestCase):
+    def test_perplexity_deepening_v274_plan(self):
+        self.assertTrue(perplexity_deepening_v274_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v274_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV275(unittest.TestCase):
+    def test_perplexity_deepening_v275_plan(self):
+        self.assertTrue(perplexity_deepening_v275_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v275_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV217(unittest.TestCase):
+    def test_pi_deepening_v217_plan(self):
+        self.assertTrue(pi_deepening_v217_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v217_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV276(unittest.TestCase):
+    def test_perplexity_deepening_v276_plan(self):
+        self.assertTrue(perplexity_deepening_v276_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v276_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV277(unittest.TestCase):
+    def test_perplexity_deepening_v277_plan(self):
+        self.assertTrue(perplexity_deepening_v277_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v277_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV278(unittest.TestCase):
+    def test_perplexity_deepening_v278_plan(self):
+        self.assertTrue(perplexity_deepening_v278_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v278_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v105_plan(self):
+        self.assertTrue(qwen_deepening_max_v105_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v105_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV218(unittest.TestCase):
+    def test_pi_deepening_v218_plan(self):
+        self.assertTrue(pi_deepening_v218_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v218_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV279(unittest.TestCase):
+    def test_perplexity_deepening_v279_plan(self):
+        self.assertTrue(perplexity_deepening_v279_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v279_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV219(unittest.TestCase):
+    def test_pi_deepening_v219_plan(self):
+        self.assertTrue(pi_deepening_v219_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v219_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV280(unittest.TestCase):
+    def test_perplexity_deepening_v280_plan(self):
+        self.assertTrue(perplexity_deepening_v280_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v280_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV281(unittest.TestCase):
+    def test_perplexity_deepening_v281_plan(self):
+        self.assertTrue(perplexity_deepening_v281_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v281_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV220(unittest.TestCase):
+    def test_pi_deepening_v220_plan(self):
+        self.assertTrue(pi_deepening_v220_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v220_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV282(unittest.TestCase):
+    def test_perplexity_deepening_v282_plan(self):
+        self.assertTrue(perplexity_deepening_v282_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v282_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV283(unittest.TestCase):
+    def test_perplexity_deepening_v283_plan(self):
+        self.assertTrue(perplexity_deepening_v283_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v283_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV221(unittest.TestCase):
+    def test_pi_deepening_v221_plan(self):
+        self.assertTrue(pi_deepening_v221_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v221_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV284(unittest.TestCase):
+    def test_perplexity_deepening_v284_plan(self):
+        self.assertTrue(perplexity_deepening_v284_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v284_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV285(unittest.TestCase):
+    def test_perplexity_deepening_v285_plan(self):
+        self.assertTrue(perplexity_deepening_v285_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v285_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV222(unittest.TestCase):
+    def test_pi_deepening_v222_plan(self):
+        self.assertTrue(pi_deepening_v222_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v222_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV286(unittest.TestCase):
+    def test_perplexity_deepening_v286_plan(self):
+        self.assertTrue(perplexity_deepening_v286_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v286_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v106_plan(self):
+        self.assertTrue(qwen_deepening_max_v106_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v106_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV287(unittest.TestCase):
+    def test_perplexity_deepening_v287_plan(self):
+        self.assertTrue(perplexity_deepening_v287_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v287_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV288(unittest.TestCase):
+    def test_perplexity_deepening_v288_plan(self):
+        self.assertTrue(perplexity_deepening_v288_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v288_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV223(unittest.TestCase):
+    def test_pi_deepening_v223_plan(self):
+        self.assertTrue(pi_deepening_v223_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v223_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV289(unittest.TestCase):
+    def test_perplexity_deepening_v289_plan(self):
+        self.assertTrue(perplexity_deepening_v289_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v289_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV224(unittest.TestCase):
+    def test_pi_deepening_v224_plan(self):
+        self.assertTrue(pi_deepening_v224_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v224_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV290(unittest.TestCase):
+    def test_perplexity_deepening_v290_plan(self):
+        self.assertTrue(perplexity_deepening_v290_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v290_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV291(unittest.TestCase):
+    def test_perplexity_deepening_v291_plan(self):
+        self.assertTrue(perplexity_deepening_v291_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v291_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV225(unittest.TestCase):
+    def test_pi_deepening_v225_plan(self):
+        self.assertTrue(pi_deepening_v225_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v225_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV292(unittest.TestCase):
+    def test_perplexity_deepening_v292_plan(self):
+        self.assertTrue(perplexity_deepening_v292_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v292_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV293(unittest.TestCase):
+    def test_perplexity_deepening_v293_plan(self):
+        self.assertTrue(perplexity_deepening_v293_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v293_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV226(unittest.TestCase):
+    def test_pi_deepening_v226_plan(self):
+        self.assertTrue(pi_deepening_v226_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v226_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV294(unittest.TestCase):
+    def test_perplexity_deepening_v294_plan(self):
+        self.assertTrue(perplexity_deepening_v294_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v294_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV295(unittest.TestCase):
+    def test_perplexity_deepening_v295_plan(self):
+        self.assertTrue(perplexity_deepening_v295_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v295_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV227(unittest.TestCase):
+    def test_pi_deepening_v227_plan(self):
+        self.assertTrue(pi_deepening_v227_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v227_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV296(unittest.TestCase):
+    def test_perplexity_deepening_v296_plan(self):
+        self.assertTrue(perplexity_deepening_v296_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v296_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v107_plan(self):
+        self.assertTrue(qwen_deepening_max_v107_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v107_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV297(unittest.TestCase):
+    def test_perplexity_deepening_v297_plan(self):
+        self.assertTrue(perplexity_deepening_v297_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v297_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV298(unittest.TestCase):
+    def test_perplexity_deepening_v298_plan(self):
+        self.assertTrue(perplexity_deepening_v298_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v298_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV228(unittest.TestCase):
+    def test_pi_deepening_v228_plan(self):
+        self.assertTrue(pi_deepening_v228_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v228_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV299(unittest.TestCase):
+    def test_perplexity_deepening_v299_plan(self):
+        self.assertTrue(perplexity_deepening_v299_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v299_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV229(unittest.TestCase):
+    def test_pi_deepening_v229_plan(self):
+        self.assertTrue(pi_deepening_v229_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v229_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV300(unittest.TestCase):
+    def test_perplexity_deepening_v300_plan(self):
+        self.assertTrue(perplexity_deepening_v300_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v300_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV230(unittest.TestCase):
+    def test_pi_deepening_v230_plan(self):
+        self.assertTrue(pi_deepening_v230_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v230_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV301(unittest.TestCase):
+    def test_perplexity_deepening_v301_plan(self):
+        self.assertTrue(perplexity_deepening_v301_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v301_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV231(unittest.TestCase):
+    def test_pi_deepening_v231_plan(self):
+        self.assertTrue(pi_deepening_v231_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v231_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV302(unittest.TestCase):
+    def test_perplexity_deepening_v302_plan(self):
+        self.assertTrue(perplexity_deepening_v302_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v302_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV303(unittest.TestCase):
+    def test_perplexity_deepening_v303_plan(self):
+        self.assertTrue(perplexity_deepening_v303_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v303_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v108_plan(self):
+        self.assertTrue(qwen_deepening_max_v108_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v108_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV304(unittest.TestCase):
+    def test_perplexity_deepening_v304_plan(self):
+        self.assertTrue(perplexity_deepening_v304_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v304_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV232(unittest.TestCase):
+    def test_pi_deepening_v232_plan(self):
+        self.assertTrue(pi_deepening_v232_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v232_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV305(unittest.TestCase):
+    def test_perplexity_deepening_v305_plan(self):
+        self.assertTrue(perplexity_deepening_v305_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v305_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV306(unittest.TestCase):
+    def test_perplexity_deepening_v306_plan(self):
+        self.assertTrue(perplexity_deepening_v306_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v306_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV233(unittest.TestCase):
+    def test_pi_deepening_v233_plan(self):
+        self.assertTrue(pi_deepening_v233_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v233_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV307(unittest.TestCase):
+    def test_perplexity_deepening_v307_plan(self):
+        self.assertTrue(perplexity_deepening_v307_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v307_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV308(unittest.TestCase):
+    def test_perplexity_deepening_v308_plan(self):
+        self.assertTrue(perplexity_deepening_v308_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v308_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV234(unittest.TestCase):
+    def test_pi_deepening_v234_plan(self):
+        self.assertTrue(pi_deepening_v234_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v234_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV309(unittest.TestCase):
+    def test_perplexity_deepening_v309_plan(self):
+        self.assertTrue(perplexity_deepening_v309_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v309_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV310(unittest.TestCase):
+    def test_perplexity_deepening_v310_plan(self):
+        self.assertTrue(perplexity_deepening_v310_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v310_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV235(unittest.TestCase):
+    def test_pi_deepening_v235_plan(self):
+        self.assertTrue(pi_deepening_v235_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v235_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV311(unittest.TestCase):
+    def test_perplexity_deepening_v311_plan(self):
+        self.assertTrue(perplexity_deepening_v311_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v311_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV312(unittest.TestCase):
+    def test_perplexity_deepening_v312_plan(self):
+        self.assertTrue(perplexity_deepening_v312_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v312_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v109_plan(self):
+        self.assertTrue(qwen_deepening_max_v109_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v109_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV313(unittest.TestCase):
+    def test_perplexity_deepening_v313_plan(self):
+        self.assertTrue(perplexity_deepening_v313_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v313_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV236(unittest.TestCase):
+    def test_pi_deepening_v236_plan(self):
+        self.assertTrue(pi_deepening_v236_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v236_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV314(unittest.TestCase):
+    def test_perplexity_deepening_v314_plan(self):
+        self.assertTrue(perplexity_deepening_v314_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v314_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV237(unittest.TestCase):
+    def test_pi_deepening_v237_plan(self):
+        self.assertTrue(pi_deepening_v237_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v237_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV315(unittest.TestCase):
+    def test_perplexity_deepening_v315_plan(self):
+        self.assertTrue(perplexity_deepening_v315_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v315_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV238(unittest.TestCase):
+    def test_pi_deepening_v238_plan(self):
+        self.assertTrue(pi_deepening_v238_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v238_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV316(unittest.TestCase):
+    def test_perplexity_deepening_v316_plan(self):
+        self.assertTrue(perplexity_deepening_v316_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v316_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV239(unittest.TestCase):
+    def test_pi_deepening_v239_plan(self):
+        self.assertTrue(pi_deepening_v239_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v239_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV317(unittest.TestCase):
+    def test_perplexity_deepening_v317_plan(self):
+        self.assertTrue(perplexity_deepening_v317_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v317_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v110_plan(self):
+        self.assertTrue(qwen_deepening_max_v110_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v110_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV318(unittest.TestCase):
+    def test_perplexity_deepening_v318_plan(self):
+        self.assertTrue(perplexity_deepening_v318_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v318_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV240(unittest.TestCase):
+    def test_pi_deepening_v240_plan(self):
+        self.assertTrue(pi_deepening_v240_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v240_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV319(unittest.TestCase):
+    def test_perplexity_deepening_v319_plan(self):
+        self.assertTrue(perplexity_deepening_v319_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v319_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV320(unittest.TestCase):
+    def test_perplexity_deepening_v320_plan(self):
+        self.assertTrue(perplexity_deepening_v320_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v320_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV241(unittest.TestCase):
+    def test_pi_deepening_v241_plan(self):
+        self.assertTrue(pi_deepening_v241_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v241_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV321(unittest.TestCase):
+    def test_perplexity_deepening_v321_plan(self):
+        self.assertTrue(perplexity_deepening_v321_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v321_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV322(unittest.TestCase):
+    def test_perplexity_deepening_v322_plan(self):
+        self.assertTrue(perplexity_deepening_v322_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v322_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV242(unittest.TestCase):
+    def test_pi_deepening_v242_plan(self):
+        self.assertTrue(pi_deepening_v242_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v242_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV323(unittest.TestCase):
+    def test_perplexity_deepening_v323_plan(self):
+        self.assertTrue(perplexity_deepening_v323_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v323_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV243(unittest.TestCase):
+    def test_pi_deepening_v243_plan(self):
+        self.assertTrue(pi_deepening_v243_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v243_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV324(unittest.TestCase):
+    def test_perplexity_deepening_v324_plan(self):
+        self.assertTrue(perplexity_deepening_v324_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v324_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV325(unittest.TestCase):
+    def test_perplexity_deepening_v325_plan(self):
+        self.assertTrue(perplexity_deepening_v325_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v325_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV188(unittest.TestCase):
+    def test_duck_deepening_v188_plan(self):
+        self.assertTrue(duck_deepening_v188_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v188_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v111_plan(self):
+        self.assertTrue(qwen_deepening_max_v111_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v111_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV189(unittest.TestCase):
+    def test_duck_deepening_v189_plan(self):
+        self.assertTrue(duck_deepening_v189_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v189_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV326(unittest.TestCase):
+    def test_perplexity_deepening_v326_plan(self):
+        self.assertTrue(perplexity_deepening_v326_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v326_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV190(unittest.TestCase):
+    def test_duck_deepening_v190_plan(self):
+        self.assertTrue(duck_deepening_v190_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v190_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV244(unittest.TestCase):
+    def test_pi_deepening_v244_plan(self):
+        self.assertTrue(pi_deepening_v244_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v244_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV327(unittest.TestCase):
+    def test_perplexity_deepening_v327_plan(self):
+        self.assertTrue(perplexity_deepening_v327_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v327_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV191(unittest.TestCase):
+    def test_duck_deepening_v191_plan(self):
+        self.assertTrue(duck_deepening_v191_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v191_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV245(unittest.TestCase):
+    def test_pi_deepening_v245_plan(self):
+        self.assertTrue(pi_deepening_v245_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v245_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV192(unittest.TestCase):
+    def test_duck_deepening_v192_plan(self):
+        self.assertTrue(duck_deepening_v192_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v192_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV328(unittest.TestCase):
+    def test_perplexity_deepening_v328_plan(self):
+        self.assertTrue(perplexity_deepening_v328_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v328_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV246(unittest.TestCase):
+    def test_pi_deepening_v246_plan(self):
+        self.assertTrue(pi_deepening_v246_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v246_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV13(unittest.TestCase):
+    def test_mistral_deepening_v13_plan(self):
+        self.assertTrue(mistral_deepening_v13_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v13_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v112_plan(self):
+        self.assertTrue(qwen_deepening_max_v112_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v112_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV14(unittest.TestCase):
+    def test_mistral_deepening_v14_plan(self):
+        self.assertTrue(mistral_deepening_v14_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v14_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV247(unittest.TestCase):
+    def test_pi_deepening_v247_plan(self):
+        self.assertTrue(pi_deepening_v247_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v247_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV15(unittest.TestCase):
+    def test_mistral_deepening_v15_plan(self):
+        self.assertTrue(mistral_deepening_v15_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v15_plan("GLOBAL")["ok"])
+
+
+class TestMistralDeepeningV16(unittest.TestCase):
+    def test_mistral_deepening_v16_plan(self):
+        self.assertTrue(mistral_deepening_v16_plan("GLOBAL")["ok"])
+        self.assertTrue(mistral_multi_ai_v16_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV248(unittest.TestCase):
+    def test_pi_deepening_v248_plan(self):
+        self.assertTrue(pi_deepening_v248_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v248_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV249(unittest.TestCase):
+    def test_pi_deepening_v249_plan(self):
+        self.assertTrue(pi_deepening_v249_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v249_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV193(unittest.TestCase):
+    def test_duck_deepening_v193_plan(self):
+        self.assertTrue(duck_deepening_v193_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v193_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV329(unittest.TestCase):
+    def test_perplexity_deepening_v329_plan(self):
+        self.assertTrue(perplexity_deepening_v329_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v329_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV250(unittest.TestCase):
+    def test_pi_deepening_v250_plan(self):
+        self.assertTrue(pi_deepening_v250_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v250_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV194(unittest.TestCase):
+    def test_duck_deepening_v194_plan(self):
+        self.assertTrue(duck_deepening_v194_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v194_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV330(unittest.TestCase):
+    def test_perplexity_deepening_v330_plan(self):
+        self.assertTrue(perplexity_deepening_v330_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v330_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV195(unittest.TestCase):
+    def test_duck_deepening_v195_plan(self):
+        self.assertTrue(duck_deepening_v195_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v195_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV331(unittest.TestCase):
+    def test_perplexity_deepening_v331_plan(self):
+        self.assertTrue(perplexity_deepening_v331_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v331_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV196(unittest.TestCase):
+    def test_duck_deepening_v196_plan(self):
+        self.assertTrue(duck_deepening_v196_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v196_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV332(unittest.TestCase):
+    def test_perplexity_deepening_v332_plan(self):
+        self.assertTrue(perplexity_deepening_v332_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v332_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v113_plan(self):
+        self.assertTrue(qwen_deepening_max_v113_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v113_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV197(unittest.TestCase):
+    def test_duck_deepening_v197_plan(self):
+        self.assertTrue(duck_deepening_v197_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v197_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV251(unittest.TestCase):
+    def test_pi_deepening_v251_plan(self):
+        self.assertTrue(pi_deepening_v251_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v251_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV198(unittest.TestCase):
+    def test_duck_deepening_v198_plan(self):
+        self.assertTrue(duck_deepening_v198_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v198_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV333(unittest.TestCase):
+    def test_perplexity_deepening_v333_plan(self):
+        self.assertTrue(perplexity_deepening_v333_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v333_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV199(unittest.TestCase):
+    def test_duck_deepening_v199_plan(self):
+        self.assertTrue(duck_deepening_v199_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v199_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV252(unittest.TestCase):
+    def test_pi_deepening_v252_plan(self):
+        self.assertTrue(pi_deepening_v252_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v252_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV334(unittest.TestCase):
+    def test_perplexity_deepening_v334_plan(self):
+        self.assertTrue(perplexity_deepening_v334_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v334_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV200(unittest.TestCase):
+    def test_duck_deepening_v200_plan(self):
+        self.assertTrue(duck_deepening_v200_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v200_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV201(unittest.TestCase):
+    def test_duck_deepening_v201_plan(self):
+        self.assertTrue(duck_deepening_v201_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v201_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV335(unittest.TestCase):
+    def test_perplexity_deepening_v335_plan(self):
+        self.assertTrue(perplexity_deepening_v335_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v335_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV253(unittest.TestCase):
+    def test_pi_deepening_v253_plan(self):
+        self.assertTrue(pi_deepening_v253_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v253_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV202(unittest.TestCase):
+    def test_duck_deepening_v202_plan(self):
+        self.assertTrue(duck_deepening_v202_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v202_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV336(unittest.TestCase):
+    def test_perplexity_deepening_v336_plan(self):
+        self.assertTrue(perplexity_deepening_v336_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v336_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV254(unittest.TestCase):
+    def test_pi_deepening_v254_plan(self):
+        self.assertTrue(pi_deepening_v254_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v254_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV203(unittest.TestCase):
+    def test_duck_deepening_v203_plan(self):
+        self.assertTrue(duck_deepening_v203_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v203_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV337(unittest.TestCase):
+    def test_perplexity_deepening_v337_plan(self):
+        self.assertTrue(perplexity_deepening_v337_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v337_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV204(unittest.TestCase):
+    def test_duck_deepening_v204_plan(self):
+        self.assertTrue(duck_deepening_v204_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v204_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV338(unittest.TestCase):
+    def test_perplexity_deepening_v338_plan(self):
+        self.assertTrue(perplexity_deepening_v338_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v338_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV255(unittest.TestCase):
+    def test_pi_deepening_v255_plan(self):
+        self.assertTrue(pi_deepening_v255_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v255_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV205(unittest.TestCase):
+    def test_duck_deepening_v205_plan(self):
+        self.assertTrue(duck_deepening_v205_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v205_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV339(unittest.TestCase):
+    def test_perplexity_deepening_v339_plan(self):
+        self.assertTrue(perplexity_deepening_v339_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v339_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v114_plan(self):
+        self.assertTrue(qwen_deepening_max_v114_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v114_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV206(unittest.TestCase):
+    def test_duck_deepening_v206_plan(self):
+        self.assertTrue(duck_deepening_v206_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v206_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV340(unittest.TestCase):
+    def test_perplexity_deepening_v340_plan(self):
+        self.assertTrue(perplexity_deepening_v340_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v340_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV207(unittest.TestCase):
+    def test_duck_deepening_v207_plan(self):
+        self.assertTrue(duck_deepening_v207_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v207_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV256(unittest.TestCase):
+    def test_pi_deepening_v256_plan(self):
+        self.assertTrue(pi_deepening_v256_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v256_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV341(unittest.TestCase):
+    def test_perplexity_deepening_v341_plan(self):
+        self.assertTrue(perplexity_deepening_v341_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v341_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV208(unittest.TestCase):
+    def test_duck_deepening_v208_plan(self):
+        self.assertTrue(duck_deepening_v208_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v208_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV209(unittest.TestCase):
+    def test_duck_deepening_v209_plan(self):
+        self.assertTrue(duck_deepening_v209_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v209_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV342(unittest.TestCase):
+    def test_perplexity_deepening_v342_plan(self):
+        self.assertTrue(perplexity_deepening_v342_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v342_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV210(unittest.TestCase):
+    def test_duck_deepening_v210_plan(self):
+        self.assertTrue(duck_deepening_v210_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v210_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV257(unittest.TestCase):
+    def test_pi_deepening_v257_plan(self):
+        self.assertTrue(pi_deepening_v257_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v257_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV343(unittest.TestCase):
+    def test_perplexity_deepening_v343_plan(self):
+        self.assertTrue(perplexity_deepening_v343_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v343_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV211(unittest.TestCase):
+    def test_duck_deepening_v211_plan(self):
+        self.assertTrue(duck_deepening_v211_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v211_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV212(unittest.TestCase):
+    def test_duck_deepening_v212_plan(self):
+        self.assertTrue(duck_deepening_v212_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v212_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV344(unittest.TestCase):
+    def test_perplexity_deepening_v344_plan(self):
+        self.assertTrue(perplexity_deepening_v344_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v344_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV213(unittest.TestCase):
+    def test_duck_deepening_v213_plan(self):
+        self.assertTrue(duck_deepening_v213_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v213_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV258(unittest.TestCase):
+    def test_pi_deepening_v258_plan(self):
+        self.assertTrue(pi_deepening_v258_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v258_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV345(unittest.TestCase):
+    def test_perplexity_deepening_v345_plan(self):
+        self.assertTrue(perplexity_deepening_v345_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v345_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV214(unittest.TestCase):
+    def test_duck_deepening_v214_plan(self):
+        self.assertTrue(duck_deepening_v214_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v214_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v115_plan(self):
+        self.assertTrue(qwen_deepening_max_v115_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v115_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV346(unittest.TestCase):
+    def test_perplexity_deepening_v346_plan(self):
+        self.assertTrue(perplexity_deepening_v346_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v346_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV215(unittest.TestCase):
+    def test_duck_deepening_v215_plan(self):
+        self.assertTrue(duck_deepening_v215_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v215_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV216(unittest.TestCase):
+    def test_duck_deepening_v216_plan(self):
+        self.assertTrue(duck_deepening_v216_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v216_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV347(unittest.TestCase):
+    def test_perplexity_deepening_v347_plan(self):
+        self.assertTrue(perplexity_deepening_v347_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v347_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV259(unittest.TestCase):
+    def test_pi_deepening_v259_plan(self):
+        self.assertTrue(pi_deepening_v259_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v259_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV217(unittest.TestCase):
+    def test_duck_deepening_v217_plan(self):
+        self.assertTrue(duck_deepening_v217_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v217_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV348(unittest.TestCase):
+    def test_perplexity_deepening_v348_plan(self):
+        self.assertTrue(perplexity_deepening_v348_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v348_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV218(unittest.TestCase):
+    def test_duck_deepening_v218_plan(self):
+        self.assertTrue(duck_deepening_v218_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v218_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV260(unittest.TestCase):
+    def test_pi_deepening_v260_plan(self):
+        self.assertTrue(pi_deepening_v260_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v260_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV349(unittest.TestCase):
+    def test_perplexity_deepening_v349_plan(self):
+        self.assertTrue(perplexity_deepening_v349_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v349_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV219(unittest.TestCase):
+    def test_duck_deepening_v219_plan(self):
+        self.assertTrue(duck_deepening_v219_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v219_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV220(unittest.TestCase):
+    def test_duck_deepening_v220_plan(self):
+        self.assertTrue(duck_deepening_v220_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v220_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV350(unittest.TestCase):
+    def test_perplexity_deepening_v350_plan(self):
+        self.assertTrue(perplexity_deepening_v350_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v350_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV261(unittest.TestCase):
+    def test_pi_deepening_v261_plan(self):
+        self.assertTrue(pi_deepening_v261_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v261_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV221(unittest.TestCase):
+    def test_duck_deepening_v221_plan(self):
+        self.assertTrue(duck_deepening_v221_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v221_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV351(unittest.TestCase):
+    def test_perplexity_deepening_v351_plan(self):
+        self.assertTrue(perplexity_deepening_v351_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v351_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV222(unittest.TestCase):
+    def test_duck_deepening_v222_plan(self):
+        self.assertTrue(duck_deepening_v222_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v222_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV262(unittest.TestCase):
+    def test_pi_deepening_v262_plan(self):
+        self.assertTrue(pi_deepening_v262_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v262_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV352(unittest.TestCase):
+    def test_perplexity_deepening_v352_plan(self):
+        self.assertTrue(perplexity_deepening_v352_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v352_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV223(unittest.TestCase):
+    def test_duck_deepening_v223_plan(self):
+        self.assertTrue(duck_deepening_v223_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v223_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v116_plan(self):
+        self.assertTrue(qwen_deepening_max_v116_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v116_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV353(unittest.TestCase):
+    def test_perplexity_deepening_v353_plan(self):
+        self.assertTrue(perplexity_deepening_v353_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v353_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV224(unittest.TestCase):
+    def test_duck_deepening_v224_plan(self):
+        self.assertTrue(duck_deepening_v224_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v224_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV354(unittest.TestCase):
+    def test_perplexity_deepening_v354_plan(self):
+        self.assertTrue(perplexity_deepening_v354_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v354_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV263(unittest.TestCase):
+    def test_pi_deepening_v263_plan(self):
+        self.assertTrue(pi_deepening_v263_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v263_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV225(unittest.TestCase):
+    def test_duck_deepening_v225_plan(self):
+        self.assertTrue(duck_deepening_v225_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v225_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV355(unittest.TestCase):
+    def test_perplexity_deepening_v355_plan(self):
+        self.assertTrue(perplexity_deepening_v355_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v355_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV226(unittest.TestCase):
+    def test_duck_deepening_v226_plan(self):
+        self.assertTrue(duck_deepening_v226_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v226_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV264(unittest.TestCase):
+    def test_pi_deepening_v264_plan(self):
+        self.assertTrue(pi_deepening_v264_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v264_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV356(unittest.TestCase):
+    def test_perplexity_deepening_v356_plan(self):
+        self.assertTrue(perplexity_deepening_v356_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v356_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV227(unittest.TestCase):
+    def test_duck_deepening_v227_plan(self):
+        self.assertTrue(duck_deepening_v227_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v227_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV228(unittest.TestCase):
+    def test_duck_deepening_v228_plan(self):
+        self.assertTrue(duck_deepening_v228_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v228_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV357(unittest.TestCase):
+    def test_perplexity_deepening_v357_plan(self):
+        self.assertTrue(perplexity_deepening_v357_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v357_plan("GLOBAL")["ok"])
+
+
+class TestChatgptDeepeningV6(unittest.TestCase):
+    def test_chatgpt_deepening_v6_plan(self):
+        self.assertTrue(chatgpt_deepening_v6_plan("GLOBAL")["ok"])
+        self.assertTrue(chatgpt_multi_ai_v6_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV229(unittest.TestCase):
+    def test_duck_deepening_v229_plan(self):
+        self.assertTrue(duck_deepening_v229_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v229_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV265(unittest.TestCase):
+    def test_pi_deepening_v265_plan(self):
+        self.assertTrue(pi_deepening_v265_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v265_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV358(unittest.TestCase):
+    def test_perplexity_deepening_v358_plan(self):
+        self.assertTrue(perplexity_deepening_v358_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v358_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV230(unittest.TestCase):
+    def test_duck_deepening_v230_plan(self):
+        self.assertTrue(duck_deepening_v230_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v230_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV359(unittest.TestCase):
+    def test_perplexity_deepening_v359_plan(self):
+        self.assertTrue(perplexity_deepening_v359_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v359_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV231(unittest.TestCase):
+    def test_duck_deepening_v231_plan(self):
+        self.assertTrue(duck_deepening_v231_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v231_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV266(unittest.TestCase):
+    def test_pi_deepening_v266_plan(self):
+        self.assertTrue(pi_deepening_v266_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v266_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV360(unittest.TestCase):
+    def test_perplexity_deepening_v360_plan(self):
+        self.assertTrue(perplexity_deepening_v360_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v360_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV232(unittest.TestCase):
+    def test_duck_deepening_v232_plan(self):
+        self.assertTrue(duck_deepening_v232_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v232_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV233(unittest.TestCase):
+    def test_duck_deepening_v233_plan(self):
+        self.assertTrue(duck_deepening_v233_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v233_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV361(unittest.TestCase):
+    def test_perplexity_deepening_v361_plan(self):
+        self.assertTrue(perplexity_deepening_v361_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v361_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV234(unittest.TestCase):
+    def test_duck_deepening_v234_plan(self):
+        self.assertTrue(duck_deepening_v234_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v234_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV362(unittest.TestCase):
+    def test_perplexity_deepening_v362_plan(self):
+        self.assertTrue(perplexity_deepening_v362_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v362_plan("GLOBAL")["ok"])
+
+
+class TestQwenDeepeningMax(unittest.TestCase):
+    def test_qwen_deepening_max_v117_plan(self):
+        self.assertTrue(qwen_deepening_max_v117_plan("GLOBAL")["ok"])
+        self.assertTrue(qwen_multi_ai_max_v117_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV235(unittest.TestCase):
+    def test_duck_deepening_v235_plan(self):
+        self.assertTrue(duck_deepening_v235_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v235_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV363(unittest.TestCase):
+    def test_perplexity_deepening_v363_plan(self):
+        self.assertTrue(perplexity_deepening_v363_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v363_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV267(unittest.TestCase):
+    def test_pi_deepening_v267_plan(self):
+        self.assertTrue(pi_deepening_v267_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v267_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV236(unittest.TestCase):
+    def test_duck_deepening_v236_plan(self):
+        self.assertTrue(duck_deepening_v236_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v236_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV237(unittest.TestCase):
+    def test_duck_deepening_v237_plan(self):
+        self.assertTrue(duck_deepening_v237_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v237_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV364(unittest.TestCase):
+    def test_perplexity_deepening_v364_plan(self):
+        self.assertTrue(perplexity_deepening_v364_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v364_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV238(unittest.TestCase):
+    def test_duck_deepening_v238_plan(self):
+        self.assertTrue(duck_deepening_v238_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v238_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV239(unittest.TestCase):
+    def test_duck_deepening_v239_plan(self):
+        self.assertTrue(duck_deepening_v239_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v239_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV365(unittest.TestCase):
+    def test_perplexity_deepening_v365_plan(self):
+        self.assertTrue(perplexity_deepening_v365_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v365_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV240(unittest.TestCase):
+    def test_duck_deepening_v240_plan(self):
+        self.assertTrue(duck_deepening_v240_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v240_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV366(unittest.TestCase):
+    def test_perplexity_deepening_v366_plan(self):
+        self.assertTrue(perplexity_deepening_v366_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v366_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV241(unittest.TestCase):
+    def test_duck_deepening_v241_plan(self):
+        self.assertTrue(duck_deepening_v241_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v241_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV268(unittest.TestCase):
+    def test_pi_deepening_v268_plan(self):
+        self.assertTrue(pi_deepening_v268_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v268_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV242(unittest.TestCase):
+    def test_duck_deepening_v242_plan(self):
+        self.assertTrue(duck_deepening_v242_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v242_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV367(unittest.TestCase):
+    def test_perplexity_deepening_v367_plan(self):
+        self.assertTrue(perplexity_deepening_v367_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v367_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV243(unittest.TestCase):
+    def test_duck_deepening_v243_plan(self):
+        self.assertTrue(duck_deepening_v243_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v243_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV244(unittest.TestCase):
+    def test_duck_deepening_v244_plan(self):
+        self.assertTrue(duck_deepening_v244_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v244_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV368(unittest.TestCase):
+    def test_perplexity_deepening_v368_plan(self):
+        self.assertTrue(perplexity_deepening_v368_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v368_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV245(unittest.TestCase):
+    def test_duck_deepening_v245_plan(self):
+        self.assertTrue(duck_deepening_v245_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v245_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV246(unittest.TestCase):
+    def test_duck_deepening_v246_plan(self):
+        self.assertTrue(duck_deepening_v246_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v246_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV369(unittest.TestCase):
+    def test_perplexity_deepening_v369_plan(self):
+        self.assertTrue(perplexity_deepening_v369_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v369_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV269(unittest.TestCase):
+    def test_pi_deepening_v269_plan(self):
+        self.assertTrue(pi_deepening_v269_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v269_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV247(unittest.TestCase):
+    def test_duck_deepening_v247_plan(self):
+        self.assertTrue(duck_deepening_v247_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v247_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV270(unittest.TestCase):
+    def test_pi_deepening_v270_plan(self):
+        self.assertTrue(pi_deepening_v270_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v270_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV248(unittest.TestCase):
+    def test_duck_deepening_v248_plan(self):
+        self.assertTrue(duck_deepening_v248_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v248_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV271(unittest.TestCase):
+    def test_pi_deepening_v271_plan(self):
+        self.assertTrue(pi_deepening_v271_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v271_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV249(unittest.TestCase):
+    def test_duck_deepening_v249_plan(self):
+        self.assertTrue(duck_deepening_v249_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v249_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV250(unittest.TestCase):
+    def test_duck_deepening_v250_plan(self):
+        self.assertTrue(duck_deepening_v250_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v250_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV272(unittest.TestCase):
+    def test_pi_deepening_v272_plan(self):
+        self.assertTrue(pi_deepening_v272_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v272_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV251(unittest.TestCase):
+    def test_duck_deepening_v251_plan(self):
+        self.assertTrue(duck_deepening_v251_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v251_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV252(unittest.TestCase):
+    def test_duck_deepening_v252_plan(self):
+        self.assertTrue(duck_deepening_v252_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v252_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV273(unittest.TestCase):
+    def test_pi_deepening_v273_plan(self):
+        self.assertTrue(pi_deepening_v273_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v273_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV253(unittest.TestCase):
+    def test_duck_deepening_v253_plan(self):
+        self.assertTrue(duck_deepening_v253_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v253_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV254(unittest.TestCase):
+    def test_duck_deepening_v254_plan(self):
+        self.assertTrue(duck_deepening_v254_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v254_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV274(unittest.TestCase):
+    def test_pi_deepening_v274_plan(self):
+        self.assertTrue(pi_deepening_v274_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v274_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV255(unittest.TestCase):
+    def test_duck_deepening_v255_plan(self):
+        self.assertTrue(duck_deepening_v255_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v255_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV256(unittest.TestCase):
+    def test_duck_deepening_v256_plan(self):
+        self.assertTrue(duck_deepening_v256_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v256_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV275(unittest.TestCase):
+    def test_pi_deepening_v275_plan(self):
+        self.assertTrue(pi_deepening_v275_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v275_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV257(unittest.TestCase):
+    def test_duck_deepening_v257_plan(self):
+        self.assertTrue(duck_deepening_v257_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v257_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV276(unittest.TestCase):
+    def test_pi_deepening_v276_plan(self):
+        self.assertTrue(pi_deepening_v276_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v276_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV258(unittest.TestCase):
+    def test_duck_deepening_v258_plan(self):
+        self.assertTrue(duck_deepening_v258_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v258_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV259(unittest.TestCase):
+    def test_duck_deepening_v259_plan(self):
+        self.assertTrue(duck_deepening_v259_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v259_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV277(unittest.TestCase):
+    def test_pi_deepening_v277_plan(self):
+        self.assertTrue(pi_deepening_v277_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v277_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV260(unittest.TestCase):
+    def test_duck_deepening_v260_plan(self):
+        self.assertTrue(duck_deepening_v260_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v260_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV278(unittest.TestCase):
+    def test_pi_deepening_v278_plan(self):
+        self.assertTrue(pi_deepening_v278_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v278_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV261(unittest.TestCase):
+    def test_duck_deepening_v261_plan(self):
+        self.assertTrue(duck_deepening_v261_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v261_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV370(unittest.TestCase):
+    def test_perplexity_deepening_v370_plan(self):
+        self.assertTrue(perplexity_deepening_v370_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v370_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV262(unittest.TestCase):
+    def test_duck_deepening_v262_plan(self):
+        self.assertTrue(duck_deepening_v262_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v262_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV279(unittest.TestCase):
+    def test_pi_deepening_v279_plan(self):
+        self.assertTrue(pi_deepening_v279_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v279_plan("GLOBAL")["ok"])
+
+
+class TestDuckDeepeningV263(unittest.TestCase):
+    def test_duck_deepening_v263_plan(self):
+        self.assertTrue(duck_deepening_v263_plan("GLOBAL")["ok"])
+        self.assertTrue(duck_multi_ai_v263_plan("GLOBAL")["ok"])
+
+
+class TestPerplexityDeepeningV371(unittest.TestCase):
+    def test_perplexity_deepening_v371_plan(self):
+        self.assertTrue(perplexity_deepening_v371_plan("GLOBAL")["ok"])
+        self.assertTrue(perplexity_multi_ai_v371_plan("GLOBAL")["ok"])
+
+
+class TestPiDeepeningV280(unittest.TestCase):
+    def test_pi_deepening_v280_plan(self):
+        self.assertTrue(pi_deepening_v280_plan("GLOBAL")["ok"])
+        self.assertTrue(pi_multi_ai_v280_plan("GLOBAL")["ok"])
