@@ -1,6 +1,6 @@
 # GLOBAL AI AUTOMATION for general-purpose use
 
-## Um botão. Todo tipo de ajuda. Todo mundo no controle.
+## Sem botões. Sem supervisão. Todos os setores, com segurança.
 
 Projeto aberto de segurança e automação para todos, sem exceção: casa,
 pets, estudos, trabalho, pequenos negócios, lojas, fazendas, indústria,
