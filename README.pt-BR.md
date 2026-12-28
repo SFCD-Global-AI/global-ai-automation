@@ -1,6 +1,6 @@
 # GLOBAL AI AUTOMATION for general-purpose use
 
-## Sem botões. Sem supervisão. Todos os setores, com segurança.
+## Um botão. Todo tipo de ajuda. Todo mundo no controle.
 
 Projeto aberto de segurança e automação para todos, sem exceção: casa,
 pets, estudos, trabalho, pequenos negócios, lojas, fazendas, indústria,
@@ -12,6 +12,8 @@ Comprar, pagar, enviar e excluir são interruptores separados, desligados
 por padrão, com limites, confirmação e auditoria definidos pelo dono.
 
 ## Autônomo por exceção
+
+**Direção:** automação máxima — sem botões e sem supervisão onde for seguro, reversível e pré-autorizado, para todos os setores que existem no mundo. Humanos decidem apenas risco, irreversibilidade ou dúvida real; segurança nunca é removida. O controle de robôs hoje é uma camada supervisionada em simulação (43 famílias de robôs, movimento desligado por padrão, parada de emergência que qualquer pessoa aperta); nenhum robô real rodou ainda — cada fabricante/modelo precisa do seu adaptador certificado e de piloto supervisionado. Veja [ROBOTS.md](ROBOTS.md).
 
 - **Verde:** trabalho conhecido, seguro, reversível e pré-autorizado roda sozinho.
 - **Amarelo:** problema pequeno é verificado, reparado ou desfeito.

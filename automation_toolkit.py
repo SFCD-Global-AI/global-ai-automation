@@ -56,6 +56,12 @@ from automation_bridge import (
     dry_run_execution_plan, manufacturer_handoff_package,
     pilot_acceptance_gate, real_world_gap_report,
 )
+from automation_robot_control import (
+    ROBOT_CATALOG, RobotCommand, RobotController, RobotFleet,
+    SimulatedRobotAdapter, adapter_conformance_check, parse_voice_order,
+    robot_catalog, robot_control_report, robot_profile,
+    ros2_command_payload,
+)
 from automation_quality import (
     ai_feature_parity_plan, dissemination_readiness_plan,
     recipe_depth_audit,
@@ -95,9 +101,20 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1660.0"
+__version__ = "3.1662.0"
 
 __all__ = [
+    "ROBOT_CATALOG",
+    "RobotCommand",
+    "RobotController",
+    "RobotFleet",
+    "SimulatedRobotAdapter",
+    "adapter_conformance_check",
+    "parse_voice_order",
+    "robot_catalog",
+    "robot_control_report",
+    "robot_profile",
+    "ros2_command_payload",
     "Task",
     "plan_tasks",
     "parse_reminder",
@@ -55293,5 +55310,8 @@ def export_manifest() -> dict:
             "dependencies": "none (Python 3.10+ standard library)",
             "network_calls_in_core": False,
             "outputs": "plain dicts/strings (JSON-friendly)",
+            "robot_control": "automation_robot_control: supervised "
+                "control for 43 robot families; motion off by default, "
+                "manufacturer certified layer owns real motion",
         },
     }

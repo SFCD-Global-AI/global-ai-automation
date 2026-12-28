@@ -58,3 +58,53 @@ dangerous work, education. Each category carries a risk level and
 required human supervision (`humanoid_catalog`,
 `humanoid_task_plan`, `humanoid_safety_check`). Humanoids always
 identify as robots, never pretend to be human.
+
+## Robot control layer (v3.1662.0)
+
+`automation_robot_control.py` is the bridge from a human order to a
+robot: order -> plan -> simulate -> safety check -> supervisor
+confirmation -> manufacturer adapter -> telemetry -> audit.
+
+- **Parameter: every robot family that exists in the world** —
+  warehouse AMRs/AGVs, autonomous forklifts, industrial arms, cobots,
+  SCARA/delta/cartesian arms, humanoids, wheeled humanoids, quadrupeds,
+  bipeds, domestic, service, delivery, hospital, surgical,
+  rehabilitation/exoskeleton, agricultural, construction, mining,
+  inspection drones, underwater, space, educational, soft and swarm
+  robots — each with conservative speed/payload ceilings, protocols
+  (ROS 2, MQTT, OPC UA, VDA 5050, MAVLink...) and the safety standards
+  that apply (ISO 10218:2025, ISO 3691-4, ISO 13482, ISO/CD 25785-1
+  draft for balancing robots...). The stricter limit always wins.
+- **Motion is off by default.** A named supervisor enables it; in
+  supervised mode every motion command needs their confirmation; in
+  autonomous-by-exception only green commands run alone.
+- **Anyone can press emergency stop.** It latches; only the supervisor
+  resumes, after checking the area, and motion stays off until
+  re-enabled.
+- Geofence, people-nearby slow ceiling, battery/obstacle gates,
+  stale-telemetry refusal, idempotency, command expiry and
+  unknown-outcome retry blocking are enforced before any command
+  reaches an adapter. Every decision lands in a tamper-evident audit
+  chain.
+- Simulation and shadow modes never move real hardware. Surgical,
+  rehabilitation and space robots are plan/checklist only in this
+  layer; critical families need a named responsible professional.
+- A manufacturer supplies the adapter (telemetry / execute /
+  safe_stop) through its certified safety layer, which always owns
+  real motion and can refuse. `SimulatedRobotAdapter` is the
+  reference contract; `adapter_conformance_check` verifies an adapter
+  before it is trusted. Demo: `examples/robot_control_demo.py`
+  (simulation only — no real robot has run this yet).
+
+### Left for each tester / manufacturer to do
+
+What cannot be added here stays with whoever tests on real hardware:
+supply the manufacturer adapter for your exact model and firmware,
+map your robot's real speed/payload/sensor limits (never raise the
+ceilings without your risk assessment), wire the certified safety
+layer and physical emergency stop, run simulation -> shadow ->
+supervised pilot in that order, validate geofence/people detection on
+site, obtain sector certification and a named responsible
+professional where required, and report results back. Until that is
+done and verified, this layer is integrated in code and simulation
+only — it has not controlled a real robot.

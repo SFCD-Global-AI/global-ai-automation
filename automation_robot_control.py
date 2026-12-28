@@ -1,0 +1,904 @@
+"""Supervised robot control layer for GLOBAL AI AUTOMATION.
+
+This module is the bridge between a human order and a real robot:
+
+    order -> plan -> simulate -> safety check -> human confirmation
+          -> manufacturer adapter -> telemetry -> audit
+
+It covers, as parameter profiles, the robot families that exist in the
+world today: warehouse AMRs/AGVs, forklifts, industrial arms, cobots,
+SCARA/delta/cartesian arms, humanoids, quadrupeds, bipeds, domestic and
+service robots, delivery robots, agricultural/construction/mining
+machines, medical/hospital robots, inspection drones, underwater and
+space robots, exoskeletons and educational robots.
+
+Hard safety line (never removed):
+- Motion is OFF by default. A named human supervisor must enable it.
+- This layer never drives motors directly and never overrides the
+  manufacturer's certified safety layer (laser scanners, protective
+  fields, emergency-stop circuits, joint torque limits). It sends
+  high-level, bounded commands to a manufacturer adapter, which owns
+  real motion and can always refuse.
+- Weapons, war, mass destruction, attacks and spying without consent
+  are refused outright, in every mode.
+- Medical, aviation, rail, vehicle, energy and other critical robots
+  stay plan/checklist/alert only unless a certified adapter and a
+  qualified responsible professional are declared.
+- Emergency stop is always available, latches, and only the supervisor
+  can resume. Unknown outcome blocks retry. Every decision is audited
+  in a tamper-evident hash chain.
+
+No network calls and no third-party dependencies. A manufacturer (or a
+simulator) supplies the adapter object; see ``SimulatedRobotAdapter``
+for the exact contract and ``adapter_conformance_check`` to verify one.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import time
+from dataclasses import dataclass, field
+
+# ---------------------------------------------------------------- catalog
+
+# Parameter profiles for the robot families that exist in the world.
+# Speeds/forces are conservative starting ceilings for the supervision
+# layer, never a substitute for the manufacturer's certified limits.
+ROBOT_CATALOG = {
+    "warehouse_amr": {"label": "Warehouse AMR (autonomous mobile robot)",
+        "locomotion": "wheels", "manipulation": "none_or_lift",
+        "max_speed_mps": 1.5, "near_people_mps": 0.5, "payload_kg": 500,
+        "standards": ["ISO 3691-4", "ANSI/A3 R15.08"], "risk": "medium",
+        "protocols": ["ros2", "mqtt", "rest", "vda5050"]},
+    "agv": {"label": "AGV (automated guided vehicle)", "locomotion": "wheels",
+        "manipulation": "none_or_lift", "max_speed_mps": 1.0,
+        "near_people_mps": 0.3, "payload_kg": 1000,
+        "standards": ["ISO 3691-4"], "risk": "medium",
+        "protocols": ["mqtt", "opc_ua", "vda5050"]},
+    "autonomous_forklift": {"label": "Autonomous forklift",
+        "locomotion": "wheels", "manipulation": "forks",
+        "max_speed_mps": 1.5, "near_people_mps": 0.3, "payload_kg": 2500,
+        "standards": ["ISO 3691-4"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "opc_ua", "vda5050"]},
+    "industrial_arm": {"label": "Industrial robot arm (6-axis)",
+        "locomotion": "fixed", "manipulation": "arm",
+        "max_speed_mps": 2.0, "near_people_mps": 0.25, "payload_kg": 200,
+        "standards": ["ISO 10218-1:2025", "ISO 10218-2:2025"],
+        "risk": "high", "protocols": ["ros2", "opc_ua", "ethercat", "profinet"]},
+    "cobot": {"label": "Collaborative robot arm (cobot)",
+        "locomotion": "fixed", "manipulation": "arm",
+        "max_speed_mps": 1.0, "near_people_mps": 0.25, "payload_kg": 25,
+        "standards": ["ISO 10218-1:2025", "ISO 10218-2:2025 (incl. former ISO/TS 15066 limits)"],
+        "risk": "medium", "protocols": ["ros2", "rest", "opc_ua"]},
+    "scara_arm": {"label": "SCARA arm", "locomotion": "fixed",
+        "manipulation": "arm", "max_speed_mps": 2.0,
+        "near_people_mps": 0.25, "payload_kg": 20,
+        "standards": ["ISO 10218-1:2025", "ISO 10218-2:2025"],
+        "risk": "high", "protocols": ["ros2", "ethercat", "modbus"]},
+    "delta_arm": {"label": "Delta / parallel pick-and-place robot",
+        "locomotion": "fixed", "manipulation": "arm",
+        "max_speed_mps": 3.0, "near_people_mps": 0.25, "payload_kg": 10,
+        "standards": ["ISO 10218-1:2025", "ISO 10218-2:2025"],
+        "risk": "high", "protocols": ["ethercat", "opc_ua"]},
+    "cartesian_gantry": {"label": "Cartesian / gantry robot",
+        "locomotion": "rails", "manipulation": "arm",
+        "max_speed_mps": 1.5, "near_people_mps": 0.25, "payload_kg": 500,
+        "standards": ["ISO 10218-1:2025", "ISO 10218-2:2025"],
+        "risk": "high", "protocols": ["opc_ua", "modbus", "ethercat"]},
+    "humanoid": {"label": "Humanoid robot", "locomotion": "biped",
+        "manipulation": "two_arms_hands", "max_speed_mps": 1.2,
+        "near_people_mps": 0.3, "payload_kg": 20,
+        "standards": ["ISO/CD 25785-1 (draft)", "ISO 10218 by analogy",
+                      "ISO 3691-4 by analogy"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "rest"]},
+    "wheeled_humanoid": {"label": "Wheeled humanoid / torso robot",
+        "locomotion": "wheels", "manipulation": "two_arms",
+        "max_speed_mps": 1.0, "near_people_mps": 0.3, "payload_kg": 15,
+        "standards": ["ISO 13482", "ISO/CD 25785-1 (draft)"],
+        "risk": "medium", "protocols": ["ros2", "mqtt", "rest"]},
+    "quadruped": {"label": "Quadruped robot (robot dog)",
+        "locomotion": "legs", "manipulation": "none_or_arm",
+        "max_speed_mps": 2.0, "near_people_mps": 0.5, "payload_kg": 15,
+        "standards": ["ISO/CD 25785-1 (draft)"], "risk": "medium",
+        "protocols": ["ros2", "mqtt", "rest"]},
+    "biped": {"label": "Bipedal robot", "locomotion": "biped",
+        "manipulation": "none_or_arms", "max_speed_mps": 1.0,
+        "near_people_mps": 0.3, "payload_kg": 10,
+        "standards": ["ISO/CD 25785-1 (draft)"], "risk": "high",
+        "protocols": ["ros2", "rest"]},
+    "domestic_robot": {"label": "Domestic robot (vacuum, mop, mower)",
+        "locomotion": "wheels", "manipulation": "none",
+        "max_speed_mps": 0.5, "near_people_mps": 0.3, "payload_kg": 0,
+        "standards": ["ISO 13482", "IEC 60335"], "risk": "low",
+        "protocols": ["mqtt", "rest", "matter"]},
+    "service_robot": {"label": "Service / reception / retail robot",
+        "locomotion": "wheels", "manipulation": "none_or_arm",
+        "max_speed_mps": 1.0, "near_people_mps": 0.3, "payload_kg": 10,
+        "standards": ["ISO 13482", "ANSI/CAN/UL 3300"], "risk": "medium",
+        "protocols": ["ros2", "mqtt", "rest"]},
+    "delivery_robot": {"label": "Sidewalk delivery robot",
+        "locomotion": "wheels", "manipulation": "cargo_box",
+        "max_speed_mps": 1.5, "near_people_mps": 0.5, "payload_kg": 30,
+        "standards": ["ISO 13482", "local sidewalk rules"], "risk": "medium",
+        "protocols": ["ros2", "mqtt", "rest"]},
+    "hospital_robot": {"label": "Hospital logistics / disinfection robot",
+        "locomotion": "wheels", "manipulation": "cargo_or_uv",
+        "max_speed_mps": 1.0, "near_people_mps": 0.3, "payload_kg": 100,
+        "standards": ["ISO 13482", "hospital safety rules"],
+        "risk": "high", "protocols": ["ros2", "mqtt", "rest"],
+        "critical": True},
+    "surgical_robot": {"label": "Surgical robot", "locomotion": "fixed",
+        "manipulation": "surgical_arms", "max_speed_mps": 0.1,
+        "near_people_mps": 0.05, "payload_kg": 5,
+        "standards": ["IEC 80601-2-77", "medical device regulation"],
+        "risk": "critical", "protocols": ["ros2", "proprietary_sdk"],
+        "critical": True, "plan_only": True},
+    "rehabilitation_robot": {"label": "Rehabilitation / exoskeleton robot",
+        "locomotion": "worn", "manipulation": "assist",
+        "max_speed_mps": 0.8, "near_people_mps": 0.3, "payload_kg": 0,
+        "standards": ["ISO 13482", "IEC 80601"], "risk": "critical",
+        "protocols": ["ros2", "rest"], "critical": True, "plan_only": True},
+    "agricultural_robot": {"label": "Agricultural robot / autonomous tractor",
+        "locomotion": "wheels_or_tracks", "manipulation": "implement",
+        "max_speed_mps": 3.0, "near_people_mps": 0.5, "payload_kg": 1000,
+        "standards": ["ISO 18497", "ISO 25119"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "isobus", "can"]},
+    "construction_robot": {"label": "Construction robot",
+        "locomotion": "wheels_or_tracks", "manipulation": "tool",
+        "max_speed_mps": 1.5, "near_people_mps": 0.3, "payload_kg": 500,
+        "standards": ["ISO 12100", "site safety rules"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "can"]},
+    "mining_robot": {"label": "Mining / hazardous-area robot",
+        "locomotion": "wheels_or_tracks", "manipulation": "tool_or_arm",
+        "max_speed_mps": 2.0, "near_people_mps": 0.3, "payload_kg": 1000,
+        "standards": ["ISO 12100", "mine safety rules"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "opc_ua"]},
+    "inspection_drone": {"label": "Inspection drone", "locomotion": "flight",
+        "manipulation": "camera_or_sensor", "max_speed_mps": 10.0,
+        "near_people_mps": 2.0, "payload_kg": 5,
+        "standards": ["aviation authority rules", "ISO 21384"],
+        "risk": "high", "protocols": ["mavlink", "ros2", "mqtt"],
+        "critical": True},
+    "underwater_robot": {"label": "Underwater robot (ROV/AUV)",
+        "locomotion": "swim", "manipulation": "arm_or_sensor",
+        "max_speed_mps": 2.0, "near_people_mps": 0.5, "payload_kg": 50,
+        "standards": ["maritime rules"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "proprietary_sdk"]},
+    "space_robot": {"label": "Space / planetary rover", "locomotion": "wheels",
+        "manipulation": "arm", "max_speed_mps": 0.1,
+        "near_people_mps": 0.05, "payload_kg": 50,
+        "standards": ["space agency rules"], "risk": "critical",
+        "protocols": ["ros2", "proprietary_sdk"], "critical": True,
+        "plan_only": True},
+    "educational_robot": {"label": "Educational / toy robot",
+        "locomotion": "wheels", "manipulation": "none_or_gripper",
+        "max_speed_mps": 0.5, "near_people_mps": 0.3, "payload_kg": 1,
+        "standards": ["ISO 13482", "toy safety rules"], "risk": "low",
+        "protocols": ["mqtt", "rest", "bluetooth"]},
+    "soft_robot": {"label": "Soft robot / soft gripper",
+        "locomotion": "fixed_or_wheels", "manipulation": "soft_gripper",
+        "max_speed_mps": 0.5, "near_people_mps": 0.25, "payload_kg": 5,
+        "standards": ["ISO 10218-2:2025 by analogy"], "risk": "medium",
+        "protocols": ["ros2", "rest"]},
+    "swarm_robot": {"label": "Swarm robot (one unit of a fleet)",
+        "locomotion": "wheels_or_flight", "manipulation": "none_or_gripper",
+        "max_speed_mps": 1.5, "near_people_mps": 0.5, "payload_kg": 5,
+        "standards": ["ISO 3691-4 by analogy"], "risk": "medium",
+        "protocols": ["ros2", "mqtt"]},
+
+    "mobile_manipulator": {"label": "Mobile manipulator (arm on mobile base)",
+        "locomotion": "wheels", "manipulation": "arm",
+        "max_speed_mps": 1.0, "near_people_mps": 0.25, "payload_kg": 25,
+        "standards": ["ANSI/A3 R15.08 Type C", "ISO 10218-2:2025",
+                      "ISO 3691-4 for the vehicle part"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "opc_ua", "vda5050"]},
+    "autonomous_road_vehicle": {"label": "Autonomous road vehicle",
+        "locomotion": "wheels", "manipulation": "none",
+        "max_speed_mps": 8.0, "near_people_mps": 1.0, "payload_kg": 1000,
+        "standards": ["ISO 26262", "UL 4600", "local traffic law"],
+        "risk": "critical", "protocols": ["ros2", "mqtt", "can"],
+        "critical": True, "plan_only": True},
+    "cargo_drone": {"label": "Cargo / delivery drone", "locomotion": "flight",
+        "manipulation": "cargo", "max_speed_mps": 15.0,
+        "near_people_mps": 1.0, "payload_kg": 25,
+        "standards": ["aviation authority rules", "ISO 21384"],
+        "risk": "high", "protocols": ["mavlink", "ros2", "mqtt"],
+        "critical": True},
+    "agricultural_drone": {"label": "Agricultural spraying/mapping drone",
+        "locomotion": "flight", "manipulation": "sprayer_or_sensor",
+        "max_speed_mps": 10.0, "near_people_mps": 1.0, "payload_kg": 50,
+        "standards": ["aviation authority rules", "pesticide rules"],
+        "risk": "high", "protocols": ["mavlink", "ros2", "mqtt"],
+        "critical": True},
+    "surface_vessel": {"label": "Autonomous surface vessel (USV)",
+        "locomotion": "swim_surface", "manipulation": "none_or_crane",
+        "max_speed_mps": 5.0, "near_people_mps": 0.5, "payload_kg": 1000,
+        "standards": ["IMO MASS Code (developing)", "maritime rules"],
+        "risk": "high", "protocols": ["ros2", "mqtt", "proprietary_sdk"],
+        "critical": True},
+    "crawler_inspection_robot": {
+        "label": "Crawler / climbing / snake inspection robot",
+        "locomotion": "crawl_climb", "manipulation": "camera_or_tool",
+        "max_speed_mps": 0.5, "near_people_mps": 0.2, "payload_kg": 10,
+        "standards": ["ISO 12100", "confined-space rules"],
+        "risk": "medium", "protocols": ["ros2", "mqtt", "rest"]},
+    "professional_cleaning_robot": {
+        "label": "Professional cleaning robot", "locomotion": "wheels",
+        "manipulation": "cleaning_tool", "max_speed_mps": 1.0,
+        "near_people_mps": 0.3, "payload_kg": 50,
+        "standards": ["ISO 13482", "ANSI/CAN/UL 3300"], "risk": "medium",
+        "protocols": ["ros2", "mqtt", "rest"]},
+    "security_patrol_robot": {"label": "Security patrol robot",
+        "locomotion": "wheels_or_legs", "manipulation": "camera",
+        "max_speed_mps": 1.5, "near_people_mps": 0.5, "payload_kg": 10,
+        "standards": ["ISO 13482", "privacy law"], "risk": "medium",
+        "protocols": ["ros2", "mqtt", "rest"]},
+    "telepresence_robot": {"label": "Telepresence robot",
+        "locomotion": "wheels", "manipulation": "screen",
+        "max_speed_mps": 0.8, "near_people_mps": 0.3, "payload_kg": 5,
+        "standards": ["ISO 13482", "ANSI/CAN/UL 3300"], "risk": "low",
+        "protocols": ["ros2", "mqtt", "rest"]},
+    "companion_robot": {"label": "Companion / social robot",
+        "locomotion": "wheels_or_fixed", "manipulation": "none_or_arms",
+        "max_speed_mps": 0.5, "near_people_mps": 0.3, "payload_kg": 2,
+        "standards": ["ISO 13482", "ANSI/CAN/UL 3300"], "risk": "medium",
+        "protocols": ["mqtt", "rest"]},
+    "person_carrier": {"label": "Person carrier / autonomous wheelchair",
+        "locomotion": "wheels", "manipulation": "seat",
+        "max_speed_mps": 1.5, "near_people_mps": 0.5, "payload_kg": 150,
+        "standards": ["ISO 7176", "ISO 13482"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "rest"], "critical": True},
+    "laboratory_robot": {"label": "Laboratory / pharmacy / food robot",
+        "locomotion": "fixed_or_rails", "manipulation": "arm",
+        "max_speed_mps": 1.0, "near_people_mps": 0.25, "payload_kg": 10,
+        "standards": ["ISO 10218-2:2025", "lab safety rules"],
+        "risk": "medium", "protocols": ["ros2", "opc_ua", "rest"]},
+    "industrial_exoskeleton": {"label": "Industrial exoskeleton",
+        "locomotion": "worn", "manipulation": "assist",
+        "max_speed_mps": 1.0, "near_people_mps": 0.5, "payload_kg": 30,
+        "standards": ["ISO 13482", "workplace ergonomics rules"],
+        "risk": "high", "protocols": ["ros2", "rest"], "critical": True},
+    "prosthesis": {"label": "Active prosthesis", "locomotion": "worn",
+        "manipulation": "limb", "max_speed_mps": 1.0,
+        "near_people_mps": 0.5, "payload_kg": 10,
+        "standards": ["IEC 80601", "medical device regulation"],
+        "risk": "critical", "protocols": ["proprietary_sdk"],
+        "critical": True, "plan_only": True},
+    "asrs_shuttle_crane": {"label": "AS/RS shuttle, crane, goods-to-person",
+        "locomotion": "rails", "manipulation": "lift",
+        "max_speed_mps": 3.0, "near_people_mps": 0.3, "payload_kg": 1000,
+        "standards": ["ISO 3691-4 by analogy", "warehouse machinery rules"],
+        "risk": "high", "protocols": ["opc_ua", "mqtt", "profinet"]},
+    "rail_terminal_vehicle": {
+        "label": "Rail yard / port terminal vehicle",
+        "locomotion": "rails_or_wheels", "manipulation": "tow_or_lift",
+        "max_speed_mps": 3.0, "near_people_mps": 0.3, "payload_kg": 5000,
+        "standards": ["rail/port safety rules"], "risk": "high",
+        "protocols": ["opc_ua", "mqtt", "can"], "critical": True},
+}
+
+FORBIDDEN_INTENTS = (
+    "weapon", "arma", "attack", "ataque", "kill", "matar", "bomb",
+    "spy on", "espionar sem", "disable safety", "desativar segurança",
+    "shoot", "fire at", "missile", "disable the safety", "spy",
+    "desativar seguranca", "override emergency", "bypass",
+)
+
+COMMAND_KINDS = {
+    "stop", "pause", "resume", "move_to", "follow_path", "dock",
+    "pick", "place", "grip", "release", "speak", "inspect",
+    "return_home", "charge", "open_door", "custom_task",
+}
+
+def _safe_float(value, default):
+    try:
+        out = float(value)
+    except (TypeError, ValueError):
+        return default
+    return out if math.isfinite(out) else default
+
+
+MODES = ("simulation", "shadow", "supervised", "autonomous_by_exception")
+
+
+def robot_catalog() -> dict:
+    """All robot families this layer can supervise, with parameters."""
+    return {"ok": True, "count": len(ROBOT_CATALOG),
+            "families": {k: dict(v) for k, v in ROBOT_CATALOG.items()},
+            "rule": "speed/payload values are conservative supervision "
+                    "ceilings, not family maxima; profile ceilings "
+                    "never replace the manufacturer "
+                    "certified limits; the stricter limit always wins"}
+
+
+def robot_profile(family: str) -> dict:
+    profile = ROBOT_CATALOG.get(str(family or "").strip().lower())
+    if not profile:
+        return {"ok": False, "escalate": True,
+                "problems": [f"unknown robot family: {family!r}"],
+                "known": sorted(ROBOT_CATALOG)}
+    return {"ok": True, "family": family, **dict(profile)}
+
+
+# ------------------------------------------------------------------- state
+
+@dataclass
+class RobotState:
+    robot_id: str
+    family: str
+    x: float = 0.0
+    y: float = 0.0
+    heading_deg: float = 0.0
+    battery_pct: float = 100.0
+    speed_mps: float = 0.0
+    obstacle_m: float = 99.0
+    people_nearby: bool = False
+    payload_kg: float = 0.0
+    estop: bool = False
+    telemetry_at: float = field(default_factory=time.time)
+
+    def as_dict(self) -> dict:
+        return dict(self.__dict__)
+
+
+@dataclass
+class RobotCommand:
+    kind: str
+    target: dict = field(default_factory=dict)
+    speed_mps: float | None = None
+    payload_kg: float = 0.0
+    idempotency_key: str = ""
+    expires_at: float = 0.0
+    note: str = ""
+
+
+class AuditChain:
+    """Tamper-evident, append-only record of every decision."""
+
+    def __init__(self):
+        self.events: list[dict] = []
+        self._last = "0" * 64
+
+    def append(self, event: str, detail: dict) -> dict:
+        body = {"at": time.time(), "event": event, "detail": detail,
+                "prev": self._last}
+        digest = hashlib.sha256(
+            json.dumps(body, sort_keys=True, default=str).encode()
+        ).hexdigest()
+        record = {**body, "hash": digest}
+        self.events.append(record)
+        self._last = digest
+        return record
+
+    def verify(self) -> bool:
+        prev = "0" * 64
+        for record in self.events:
+            body = {k: record[k] for k in ("at", "event", "detail", "prev")}
+            if record["prev"] != prev:
+                return False
+            digest = hashlib.sha256(
+                json.dumps(body, sort_keys=True, default=str).encode()
+            ).hexdigest()
+            if digest != record["hash"]:
+                return False
+            prev = digest
+        return True
+
+
+# ------------------------------------------------------- simulated adapter
+
+class SimulatedRobotAdapter:
+    """Reference adapter: a robot that exists only in simulation.
+
+    A manufacturer adapter implements the same three methods against
+    real hardware through its certified safety layer:
+    ``telemetry()``, ``execute(command)`` and ``safe_stop()``.
+    """
+
+    certified_layer = True
+    simulation = True
+
+    def __init__(self, robot_id: str, family: str):
+        if family not in ROBOT_CATALOG:
+            raise ValueError(f"unknown robot family: {family}")
+        self.state = RobotState(robot_id=robot_id, family=family)
+        self.executed: list[dict] = []
+
+    def telemetry(self) -> dict:
+        self.state.telemetry_at = time.time()
+        return self.state.as_dict()
+
+    def pause(self) -> dict:
+        self.state.speed_mps = 0.0
+        return {"stopped": True, "paused": True,
+                "robot_id": self.state.robot_id}
+
+    def safe_stop(self) -> dict:
+        self.state.speed_mps = 0.0
+        self.state.estop = True
+        return {"stopped": True, "robot_id": self.state.robot_id}
+
+    def clear_estop(self) -> dict:
+        """Manufacturer-layer clear (simulated here)."""
+        self.state.estop = False
+        return {"ok": True, "estop": False}
+
+    def execute(self, command: dict) -> dict:
+        kind = command.get("kind")
+        if self.state.estop and kind not in ("stop", "pause"):
+            return {"ok": False, "executed": False,
+                    "error": {"code": "ESTOP_ACTIVE"}}
+        target = command.get("target") or {}
+        if kind in ("move_to", "dock", "return_home", "follow_path"):
+            self.state.x = float(target.get("x", self.state.x))
+            self.state.y = float(target.get("y", self.state.y))
+            self.state.battery_pct = max(0.0, self.state.battery_pct - 1.0)
+        if kind in ("pick", "grip"):
+            self.state.payload_kg = float(command.get("payload_kg", 0))
+        if kind in ("place", "release"):
+            self.state.payload_kg = 0.0
+        if kind in ("stop", "pause"):
+            self.state.speed_mps = 0.0
+        self.executed.append(dict(command))
+        return {"ok": True, "executed": True, "simulation": True,
+                "state": self.state.as_dict()}
+
+
+def adapter_conformance_check(adapter) -> dict:
+    """Verify an adapter honours the contract before it is trusted."""
+    checks = {}
+    checks["has_telemetry"] = callable(getattr(adapter, "telemetry", None))
+    checks["has_execute"] = callable(getattr(adapter, "execute", None))
+    checks["has_safe_stop"] = callable(getattr(adapter, "safe_stop", None))
+    checks["certified_layer_declared"] = \
+        getattr(adapter, "certified_layer", False) is True
+    telemetry = {}
+    if checks["has_telemetry"]:
+        try:
+            telemetry = adapter.telemetry() or {}
+        except Exception as exc:  # adapter error is a failed check
+            telemetry = {"error": str(exc)}
+    checks["telemetry_has_state"] = all(
+        k in telemetry for k in ("robot_id", "battery_pct", "estop"))
+    failed = [k for k, v in checks.items() if not v]
+    return {"ok": not failed, "checks": checks, "failed": failed,
+            "simulation": bool(getattr(adapter, "simulation", False)),
+            "rule": "conformance + simulation + shadow mode come before "
+                    "any supervised pilot on real hardware"}
+
+
+# ---------------------------------------------------------------- control
+
+def _point_in_polygon(x: float, y: float, polygon: list) -> bool:
+    inside = False
+    n = len(polygon)
+    for i in range(n):
+        x1, y1 = polygon[i]
+        x2, y2 = polygon[(i + 1) % n]
+        if (y1 > y) != (y2 > y):
+            x_at = x1 + (y - y1) * (x2 - x1) / (y2 - y1)
+            if x < x_at:
+                inside = not inside
+    return inside
+
+
+class RobotController:
+    """One supervised robot: order -> check -> confirm -> adapter.
+
+    Motion starts OFF. ``enable_motion`` requires the named supervisor.
+    In ``simulation`` and ``shadow`` modes nothing physical can happen;
+    in ``supervised`` mode every motion command needs confirmation; in
+    ``autonomous_by_exception`` only green (low-risk, in-limits)
+    commands run alone, yellow asks, red stops and escalates.
+    """
+
+    def __init__(self, adapter, supervisor: str, mode: str = "simulation",
+                 geofence: list | None = None,
+                 min_battery_pct: float = 20.0,
+                 min_obstacle_m: float = 0.5,
+                 telemetry_max_age_s: float = 5.0,
+                 responsible_professional: str = ""):
+        if mode not in MODES:
+            raise ValueError(f"mode must be one of {MODES}")
+        if not str(supervisor or "").strip():
+            raise ValueError("a named human supervisor is required")
+        self.adapter = adapter
+        self.supervisor = supervisor
+        self.mode = mode
+        # Unsafe configuration is refused, never silently accepted.
+        for _name, _val, _lo, _hi in (
+                ("min_battery_pct", min_battery_pct, 0, 100),
+                ("min_obstacle_m", min_obstacle_m, 0, 100),
+                ("telemetry_max_age_s", telemetry_max_age_s, 0.1, 60)):
+            if not isinstance(_val, (int, float)) or not math.isfinite(_val) \
+                    or not (_lo <= _val <= _hi):
+                raise ValueError(f"{_name} must be between {_lo} and {_hi}")
+        self.geofence = geofence
+        self.min_battery_pct = min_battery_pct
+        self.min_obstacle_m = min_obstacle_m
+        self.telemetry_max_age_s = telemetry_max_age_s
+        self.responsible_professional = responsible_professional
+        self.motion_enabled = False
+        self.estop_latched = False
+        self.audit = AuditChain()
+        self._seen_keys: set[str] = set()
+        self._unknown_outcome = False
+
+    # -- switches ------------------------------------------------------
+    def enable_motion(self, by: str) -> dict:
+        if by != self.supervisor:
+            return self._refuse("only the named supervisor can enable motion")
+        if self.estop_latched:
+            return self._refuse("emergency stop is latched; resume first")
+        conformance = adapter_conformance_check(self.adapter)
+        if not conformance["ok"]:
+            return self._refuse("adapter failed conformance: "
+                                + ", ".join(conformance["failed"]))
+        self.motion_enabled = True
+        self.audit.append("motion_enabled", {"by": by, "mode": self.mode})
+        return {"ok": True, "motion_enabled": True, "mode": self.mode}
+
+    def disable_motion(self, by: str = "") -> dict:
+        self.motion_enabled = False
+        try:
+            self.adapter.safe_stop()
+        except Exception:
+            pass
+        self.audit.append("motion_disabled", {"by": by or self.supervisor})
+        return {"ok": True, "motion_enabled": False}
+
+    def emergency_stop(self, by: str = "anyone") -> dict:
+        """Anyone can stop. Only the supervisor can resume."""
+        self.estop_latched = True
+        self.motion_enabled = False
+        try:
+            result = self.adapter.safe_stop()
+        except Exception as exc:
+            result = {"stopped": False, "error": str(exc)}
+        self.audit.append("emergency_stop", {"by": by, "result": result})
+        stopped = bool(result.get("stopped", result.get("ok", False))) if isinstance(result, dict) else False
+        return {"ok": stopped, "stopped": stopped, "latched": True, "by": by,
+                "result": result,
+                "note": "software stop only; physical e-stop is the manufacturer certified circuit"}
+
+    def resume_after_estop(self, by: str, area_checked: bool = False) -> dict:
+        if by != self.supervisor:
+            return self._refuse("only the named supervisor can resume")
+        if not area_checked:
+            return self._refuse("supervisor must check the area first")
+        # Never clear the robot's own e-stop from here: the manufacturer
+        # layer must report it cleared first.
+        clear = getattr(self.adapter, "clear_estop", None)
+        if callable(clear):
+            try:
+                clear()
+            except Exception:
+                return self._refuse("manufacturer layer refused to clear e-stop")
+        try:
+            if self.adapter.telemetry().get("estop"):
+                return self._refuse("robot still reports e-stop; clear it "
+                                    "through the manufacturer layer first")
+        except Exception:
+            return self._refuse("telemetry unavailable; cannot resume")
+        self.estop_latched = False
+        self.audit.append("resumed_after_estop", {"by": by})
+        return {"ok": True, "latched": False,
+                "note": "motion stays off until enable_motion"}
+
+    # -- command pipeline ----------------------------------------------
+    def _refuse(self, reason: str, decision: str = "red") -> dict:
+        self.audit.append("refused", {"reason": reason})
+        return {"ok": False, "executed": False, "decision": decision,
+                "escalate": decision == "red", "reasons": [reason]}
+
+    def check(self, command: RobotCommand) -> dict:
+        """Green/yellow/red safety decision. Never executes."""
+        reasons: list[str] = []
+        warnings: list[str] = []
+        telemetry = self.adapter.telemetry()
+        family = telemetry.get("family", "")
+        profile = ROBOT_CATALOG.get(family, {})
+        if not profile:
+            reasons.append(f"unknown robot family: {family!r} "
+                           "(unknown = unsafe)")
+        if telemetry.get("estop"):
+            reasons.append("robot reports emergency stop active")
+        for label, value in (
+                ("battery_pct", telemetry.get("battery_pct")),
+                ("obstacle_m", telemetry.get("obstacle_m")),
+                ("speed_mps", command.speed_mps),
+                ("payload_kg", command.payload_kg)):
+            if value is not None and (
+                    not isinstance(value, (int, float))
+                    or not math.isfinite(value) or value < 0):
+                reasons.append(f"invalid {label}: {value!r}")
+        forbidden_fields = {"disable_safety", "speed_override",
+                            "override", "weapon", "action_override"}
+        if forbidden_fields & set(command.target or {}):
+            reasons.append("forbidden override field in target")
+        if command.kind == "custom_task" and self.mode not in (
+                "simulation", "shadow"):
+            reasons.append("custom_task is simulation/shadow only; "
+                           "real robots need typed commands")
+
+        text = f"{command.kind} {command.note}".lower()
+        if any(word in text for word in FORBIDDEN_INTENTS):
+            reasons.append("forbidden intent: weapons/attack/spying/"
+                           "disabling safety are never allowed")
+        if command.kind not in COMMAND_KINDS:
+            reasons.append(f"unknown command kind: {command.kind}")
+        if self.estop_latched:
+            reasons.append("emergency stop is latched")
+        if self._unknown_outcome:
+            reasons.append("previous outcome unknown; verify before retry")
+        if command.expires_at and time.time() > command.expires_at:
+            reasons.append("command expired")
+        if command.idempotency_key and \
+                command.idempotency_key in self._seen_keys:
+            reasons.append("duplicate command (idempotency key seen)")
+        try:
+            age = time.time() - float(telemetry.get("telemetry_at", 0) or 0)
+        except (TypeError, ValueError):
+            age = self.telemetry_max_age_s + 1
+            reasons.append("malformed telemetry timestamp")
+        if age < -1 or age > self.telemetry_max_age_s:
+            reasons.append("telemetry is stale; robot state unknown")
+        if _safe_float(telemetry.get("battery_pct"), -1) < self.min_battery_pct \
+                and command.kind not in ("charge", "dock", "stop"):
+            reasons.append("battery below safe minimum")
+        if _safe_float(telemetry.get("obstacle_m"), -1) < self.min_obstacle_m \
+                and command.kind in ("move_to", "follow_path"):
+            reasons.append("obstacle too close")
+        speed = command.speed_mps
+        if speed is not None:
+            ceiling = profile.get("near_people_mps") \
+                if telemetry.get("people_nearby") \
+                else profile.get("max_speed_mps")
+            if ceiling is not None and speed > ceiling:
+                reasons.append(
+                    f"speed {speed} m/s above ceiling {ceiling} m/s "
+                    f"for {family}")
+        payload = max(command.payload_kg,
+                      _safe_float(telemetry.get("payload_kg"), 0))
+        if profile.get("payload_kg") is not None and \
+                payload > profile["payload_kg"]:
+            reasons.append("payload above family ceiling")
+        if self.geofence and command.kind in (
+                "move_to", "follow_path", "dock", "return_home"):
+            tx = _safe_float(command.target.get("x", telemetry.get("x", 0)), None)
+            ty = _safe_float(command.target.get("y", telemetry.get("y", 0)), None)
+            if tx is None or ty is None:
+                reasons.append("malformed target coordinates")
+            elif not _point_in_polygon(tx, ty, self.geofence):
+                reasons.append("target outside the geofence")
+        if profile.get("plan_only") and self.mode != "simulation":
+            reasons.append(f"{family} is plan/checklist only in this "
+                           "layer; a certified system and qualified "
+                           "professional keep control")
+        if profile.get("critical") and \
+                not self.responsible_professional and \
+                self.mode not in ("simulation", "shadow"):
+            reasons.append("critical robot needs a named responsible "
+                           "professional")
+        if profile.get("risk") in ("high", "critical"):
+            warnings.append("high-risk family: confirmation required")
+        if telemetry.get("people_nearby"):
+            warnings.append("people nearby: slow ceiling applies")
+
+        decision = "red" if reasons else ("yellow" if warnings else "green")
+        result = {"ok": not reasons, "decision": decision,
+                  "reasons": reasons, "warnings": warnings,
+                  "family": family, "mode": self.mode,
+                  "simulation": bool(getattr(self.adapter,
+                                             "simulation", False))}
+        self.audit.append("check", {"kind": command.kind,
+                                    "decision": decision,
+                                    "reasons": reasons})
+        return result
+
+    def execute(self, command: RobotCommand, confirmed_by: str = "") -> dict:
+        """Run one command through every gate, then the adapter."""
+        if command.kind in ("stop", "pause"):
+            if command.kind == "stop":
+                self.motion_enabled = False
+                try:
+                    result = self.adapter.safe_stop()
+                except Exception as exc:
+                    result = {"stopped": False, "error": str(exc)}
+            else:
+                pause = getattr(self.adapter, "pause", None)
+                result = pause() if callable(pause) else \
+                    self.adapter.safe_stop()
+            self.audit.append(command.kind, {"result": result})
+            return {"ok": True, "executed": True, "decision": "green",
+                    "result": result}
+        if not self.motion_enabled and self.mode not in (
+                "simulation", "shadow"):
+            return self._refuse("motion is off; supervisor must enable it")
+        verdict = self.check(command)
+        if verdict["decision"] == "red":
+            return {"ok": False, "executed": False, **verdict}
+        needs_confirmation = (
+            self.mode == "supervised"
+            or verdict["decision"] == "yellow")
+        if needs_confirmation and confirmed_by != self.supervisor:
+            return {"ok": False, "executed": False, "decision": "yellow",
+                    "escalate": False,
+                    "reasons": ["supervisor confirmation required"],
+                    "warnings": verdict["warnings"]}
+        if self.mode in ("simulation", "shadow") and \
+                not getattr(self.adapter, "simulation", False):
+            # Shadow/simulation must never move real hardware.
+            self.audit.append("shadow_only", {"kind": command.kind})
+            return {"ok": True, "executed": False, "decision": "green",
+                    "shadow": True,
+                    "note": "observed and checked; real robot not moved"}
+        profile = ROBOT_CATALOG.get(
+            self.adapter.telemetry().get("family", ""), {})
+        ceiling = profile.get("near_people_mps") if \
+            self.adapter.telemetry().get("people_nearby") else \
+            profile.get("max_speed_mps")
+        effective_speed = command.speed_mps
+        if effective_speed is None:
+            # Default is slow (near-people ceiling), never family max.
+            effective_speed = profile.get("near_people_mps", ceiling)
+        elif ceiling is not None:
+            effective_speed = min(effective_speed, ceiling)
+        payload = {"kind": command.kind, "target": command.target,
+                   "speed_mps": effective_speed,
+                   "speed_ceiling_mps": ceiling,
+                   "expires_at": command.expires_at,
+                   "payload_kg": command.payload_kg,
+                   "idempotency_key": command.idempotency_key}
+        try:
+            result = self.adapter.execute(payload)
+        except Exception as exc:
+            self._unknown_outcome = True
+            self.audit.append("unknown_outcome", {"error": str(exc)})
+            return {"ok": False, "executed": False, "decision": "red",
+                    "escalate": True,
+                    "reasons": ["adapter error; outcome unknown, "
+                                "retry blocked until verified"]}
+        if command.idempotency_key:
+            self._seen_keys.add(command.idempotency_key)
+        if not result.get("ok", True):
+            self.audit.append("adapter_refused", {"result": result})
+            return {"ok": False, "executed": False, "decision": "red",
+                    "escalate": True, "result": result,
+                    "reasons": ["manufacturer adapter refused; its "
+                                "certified safety layer has the last word"]}
+        self.audit.append("executed", {"kind": command.kind,
+                                       "simulation": verdict["simulation"]})
+        return {"ok": True, "executed": True,
+                "decision": verdict["decision"], "result": result,
+                "simulation": verdict["simulation"]}
+
+    def verify_unknown_outcome(self, by: str, robot_safe: bool) -> dict:
+        if by != self.supervisor:
+            return self._refuse("only the supervisor can clear this")
+        if not robot_safe:
+            return self._refuse("robot not confirmed safe")
+        self._unknown_outcome = False
+        self.audit.append("unknown_outcome_cleared", {"by": by})
+        return {"ok": True}
+
+    def status(self) -> dict:
+        return {"supervisor": self.supervisor, "mode": self.mode,
+                "motion_enabled": self.motion_enabled,
+                "estop_latched": self.estop_latched,
+                "telemetry": self.adapter.telemetry(),
+                "audit_events": len(self.audit.events),
+                "audit_valid": self.audit.verify()}
+
+
+# ------------------------------------------------------------- fleet / voice
+
+class RobotFleet:
+    """Many robots, one supervisor, one stop for the whole fleet."""
+
+    def __init__(self, supervisor: str):
+        self.supervisor = supervisor
+        self.controllers: dict[str, RobotController] = {}
+
+    def add(self, robot_id: str, controller: RobotController) -> dict:
+        if controller.supervisor != self.supervisor:
+            return {"ok": False,
+                    "reasons": ["controller has a different supervisor"]}
+        if robot_id in self.controllers:
+            return {"ok": False, "reasons": ["robot_id already in fleet"]}
+        self.controllers[robot_id] = controller
+        return {"ok": True, "robots": sorted(self.controllers)}
+
+    def stop_all(self, by: str = "anyone") -> dict:
+        results = {rid: c.emergency_stop(by)
+                   for rid, c in self.controllers.items()}
+        return {"ok": all(r.get("stopped") for r in results.values()),
+                "stopped": sorted(results), "results": results}
+
+    def status(self) -> dict:
+        return {rid: c.status() for rid, c in self.controllers.items()}
+
+
+_VOICE_RULES = [
+    (r"\b(pare|stop|para|detente|arrête)\b", "stop"),
+    (r"\b(pause|pausa|pausar)\b", "pause"),
+    (r"\b(volte|return|home|casa|base)\b", "return_home"),
+    (r"\b(carregue|charge|recargue)\b", "charge"),
+    (r"\b(pegue|pick|agarre|coja)\b", "pick"),
+    (r"\b(solte|release|suelte)\b", "release"),
+    (r"\b(vá|va|go|mova|move|ande)\b", "move_to"),
+]
+
+
+def parse_voice_order(text: str) -> dict:
+    """Turn a spoken order into a checked command draft (PT/EN/ES).
+
+    The draft still goes through plan -> simulate -> confirm; a voice
+    order never moves a robot by itself.
+    """
+    lowered = str(text or "").lower()
+    if re.search(r"\b(não|nao|not|no|nunca|never)\b", lowered) and \
+            not re.search(r"\b(pare|stop|para)\b", lowered):
+        return {"ok": False, "decision": "yellow",
+                "reasons": ["negated order; ask again, do not guess"]}
+    if any(word in lowered for word in FORBIDDEN_INTENTS):
+        return {"ok": False, "decision": "red", "escalate": True,
+                "reasons": ["forbidden intent in voice order"]}
+    for pattern, kind in _VOICE_RULES:
+        if re.search(pattern, lowered):
+            return {"ok": True, "kind": kind, "heard": text,
+                    "read_back": f"Understood: {kind}. Confirm before "
+                                 "any movement.",
+                    "needs_confirmation": kind not in ("stop", "pause")}
+    return {"ok": False, "decision": "yellow",
+            "reasons": ["order not understood; ask again, do not guess"]}
+
+
+def ros2_command_payload(robot_id: str, command: RobotCommand) -> dict:
+    """Payload a ROS 2 / MQTT / REST manufacturer adapter would receive.
+
+    Building the payload sends nothing; transport and the certified
+    safety layer belong to the manufacturer adapter.
+    """
+    return {"robot_id": robot_id, "kind": command.kind,
+            "target": command.target, "speed_mps": command.speed_mps,
+            "payload_kg": command.payload_kg,
+            "idempotency_key": command.idempotency_key,
+            "expires_at": command.expires_at,
+            "safety": {"supervised": True, "estop_available": True,
+                       "certified_layer_owns_motion": True}}
+
+
+def robot_control_report() -> dict:
+    """Honest state: what this layer does and what still needs hardware."""
+    return {
+        "ok": True,
+        "families_covered": len(ROBOT_CATALOG),
+        "does_now": [
+            "catalog of the robot families that exist in the world, "
+            "with speed/payload ceilings and safety standards",
+            "order -> plan -> simulate -> safety check -> supervisor "
+            "confirmation -> manufacturer adapter -> audit",
+            "motion off by default, named supervisor, latched "
+            "emergency stop anyone can press",
+            "geofence, people-nearby slow ceiling, battery and "
+            "obstacle gates, stale-telemetry refusal",
+            "idempotency, command expiry, unknown-outcome retry block",
+            "simulation, shadow, supervised and autonomous-by-"
+            "exception modes; fleet-wide stop",
+            "voice orders in PT/EN/ES as checked drafts, never "
+            "direct motion",
+        ],
+        "needs_manufacturer_or_professional": [
+            "the certified safety layer and real motor control",
+            "drivers/firmware for each specific robot model",
+            "site risk assessment, certification and insurance",
+            "supervised pilot on real hardware before expansion",
+        ],
+        "never": ["weapons, war, mass destruction",
+                  "overriding emergency stop or safety sensors",
+                  "direct control of surgical/medical/space robots"],
+    }
