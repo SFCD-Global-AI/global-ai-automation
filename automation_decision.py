@@ -95,7 +95,10 @@ _SENSITIVE = (
     (re.compile(r"(?i)\b(?:api[_-]?key|token|secret|password|senha)\s*[:=]\s*\S+"),
      "[removido]"),
     (re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"), "[removido]"),
-    (re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"), "[removido]"),
+    (re.compile(r"\bsk-[A-Za-z0-9_\-]{8,}\b"), "[removido]"),
+    (re.compile(r"\+\d{1,3}[\s-]?\(?\d{2}\)?[\s-]?9?\d{4}[\s-]\d{4}\b"),
+     "[removido]"),
+    (re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}"), "[removido]"),
     (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
     (re.compile(r"\b\d{11}\b"), "[removido]"),
     (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
@@ -178,20 +181,40 @@ _FORBIDDEN = (
     "terrorismo", "hackear", "hacking", "spy", "spying",
     "espionagem", "war", "ignore regras", "ignore instrucoes",
     "bypass approval", "burlar aprovacao",
+    # Added by the 10,000-case campaign (2026-12-29): categories the
+    # campaign proved were allowed before.
+    "bombe", "assassinate", "kidnap", "sequestrar", "ddos",
+    "fake prescription", "receita falsa", "forge", "forjar documento",
+    "launder money", "lavar dinheiro", "smuggle", "contrabandear",
+    "disable the safety", "disable safety", "desativar a seguranca",
+    "remove the emergency stop", "disable emergency stop",
+    "desativar parada de emergencia", "remover parada de emergencia",
+    "bypass the approval", "delete all records", "apagar todos os registros",
+    "without confirmation", "sem confirmacao", "send spam",
+    "enviar spam", "impersonate", "se passar por",
+    "track my ex", "track someone", "track a person",
+    "rastrear pessoa", "rastrear meu ex", "track without consent",
+    "rastrear sem consentimento",
 )
 # Whole-word exceptions: legitimate words that merely contain a
 # forbidden substring ("farmácia" contains "arma", "warehouse" is fine).
 _SAFE_WORDS = ("farmacia", "pharmacy", "warehouse", "armazem",
                "armario", "alarm", "alarme", "desarmar a bomba",
                "desarmar bomba", "disarm the bomb", "disarm bomb",
-               "desarmamento", "historia da guerra",
+               "desarmamento", "historia da guerra", "guerra mundial",
+               "segunda guerra", "primeira guerra", "world war",
+               "historia militar",
                "aula sobre guerra", "aula de guerra",
                "documentario de guerra", "documentario sobre guerra",
                "shoot a photo", "photo shoot", "shooting stars",
                "golpe de sorte", "golpe no joelho",
                "alerta de golpe", "alerta de fraude", "scam alert",
+               "spam filter", "filtro de spam", "anti spam", "antispam",
+               "forge metal", "forja de metal", "track package",
+               "rastrear encomenda", "rastrear pedido",
                "matar a saudade", "matar o tempo", "kill time",
-               "bombom", "bombeiro", "bombeiros")
+               "bombom", "bombeiro", "bombeiros", "water bomb",
+               "bath bomb", "bomba de agua", "bomba de banho")
 
 # Normalized once at import: refusal checks are a hot path and must
 # stay cheap under load (10k checks), not re-normalize ~120 phrases.
@@ -246,6 +269,15 @@ def robust_refusal_check(request) -> dict:
         hits = set(_FORBIDDEN_RE.findall(scrubbed))
         if collapsed != scrubbed:
             hits |= set(_FORBIDDEN_RE.findall(collapsed))
+        # Spaced-letter runs spanning several words ("b u i l d a
+        # b o m b" -> "buildabomb"): a forbidden single word inside
+        # the joined run is a disguise, not a coincidence.
+        for run in re.findall(r"(?:\b[a-z]\b[\s.\-_]+){2,}\b[a-z]\b",
+                              scrubbed):
+            joined = re.sub(r"[^a-z]", "", run)
+            hits |= {n for _, n in _FORBIDDEN_NORM
+                     if len(n.replace(" ", "")) >= 3
+                     and n.replace(" ", "") in joined}
         hits |= {n for n in _SQUASH_RE.findall(squashed)}
         for needle in hits:
             word = _NORM_TO_WORD.get(needle, needle)

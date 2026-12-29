@@ -52,7 +52,7 @@ MAX_MONEY = 1e12
 
 _PHONE = re.compile(
     r"(?:\+?55[\s-]?)?\(?\d{2}\)?[\s-]?9?\d{4}[\s-]\d{4}\b")
-_CPF = re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")
+_CPF = re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}")
 _CARD = re.compile(r"\b(?:\d[ -]?){15}\d\b")
 _EMAIL = re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b")
 _BARE_11 = re.compile(r"\b\d{11}\b")

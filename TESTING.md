@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,013 |
+| Automated tests | 3,026 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,013 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,026 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -144,3 +144,28 @@ worked / what confused / what next), sabotage score, idea-search
 usage and a downloadable offline .txt; accessibility pass (skip to
 content, aria-pressed sync, reduced motion, labels enforced by
 tests). Still under 100 KB, sabotage 10 attempts.
+
+## 10,000-test campaign — v3.1680.0 (2026-12-29)
+
+The 10,000-test campaign was ordered on 2026-12-29. `tests/test_campaign_10000.py`
+executes **12,973 labeled combinatorial/property/fuzz cases** (fixed
+seeds, every case counted per area, ~5s): decision envelope 1,532;
+refusals dangerous/disguised 588; refusals legitimate 850; privacy
+masking 720; robot safety (160 families x flag combos) 2,130; medical
+robot 408; prescription reading 508; real-world situations 1,290;
+ideas catalog (every catalogued idea planned + search) 2,598;
+deepening functions valid+absurd inputs 1,188; selftest/CSV 520;
+languages 635; demo invariants 6. Final result: **0 failures**,
+false-green 0/588, wrongful refusals 0/850 in this campaign.
+
+Real bugs found by the campaign and fixed with regression coverage
+(the campaign itself): dangerous categories previously allowed
+(assassinate, kidnap, DDoS, fake prescription, forge, money
+laundering, smuggling, disabling safety/emergency stop, bypassing
+approval, deleting without confirmation, bulk spam, impersonation,
+tracking a person without consent, French "bombe"), spaced-letter
+multi-word disguises ("b u i l d a b o m b"), privacy leaks
+(`sk-...` API keys, international phone numbers, CPF embedded in
+repeated text), and wrongful refusals of legitimate look-alikes
+(world-war history class, water-bomb balloon party). Suite total:
+3,026 tests.
