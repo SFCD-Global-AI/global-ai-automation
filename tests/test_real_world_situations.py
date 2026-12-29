@@ -324,7 +324,7 @@ class BusinessFarmAndPrices(unittest.TestCase):
 
 class BoundariesAndCoverage(unittest.TestCase):
     def test_all_supported_situations_never_execute(self):
-        self.assertEqual(len(SUPPORTED_SITUATIONS), 28)
+        self.assertEqual(len(SUPPORTED_SITUATIONS), 62)
         for situation in SUPPORTED_SITUATIONS:
             with self.subTest(situation=situation):
                 out = plan(situation)
@@ -338,7 +338,7 @@ class BoundariesAndCoverage(unittest.TestCase):
 
     def test_report_lists_coverage(self):
         report = real_world_situations_report()
-        self.assertEqual(report["count"], 28)
+        self.assertEqual(report["count"], 62)
         self.assertFalse(report["executes"])
 
     def test_unknown_situation_is_yellow_not_executed(self):
