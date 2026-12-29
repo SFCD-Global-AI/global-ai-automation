@@ -9,12 +9,12 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 2,832 |
+| Automated tests | 2,849 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
 | Robot families (simulation) | 160 |
-| Ideas implemented (100 + 1,000) | 1,100 |
+| Ideas implemented (100 + 1,000 + 540) | 1,640 |
 | Languages (essential phrases) | 275 |
 | Kaggle notebooks executed | 8 |
 | Coverage on Kaggle | 93% |
@@ -55,7 +55,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 2,832 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 2,849 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task

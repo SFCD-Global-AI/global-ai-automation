@@ -102,7 +102,7 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1674.0"
+__version__ = "3.1675.0"
 
 __all__ = [
     "ROBOT_CATALOG",

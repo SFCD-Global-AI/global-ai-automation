@@ -1464,3 +1464,22 @@ por sintaxe e fiação de ids, não em navegador real nesta auditoria;
 matriz Windows/macOS do CI não roda localmente; contagem de testes nos
 placares precisa atualizar a cada rodada que adicionar testes (o
 teste de consistência cobra isso).
+
+## Rodada 540 ideias em 27 áreas novas (29/12/2026)
+Implementado em automation_ideas_next.py (+ dados), ids 1001-1540,
+total de ideias 1.640. Áreas novas: moradia/aluguel/condomínio,
+veículos próprios, festas/casamentos, gestação/bebês, doenças
+crônicas (apoio supervisionado), reabilitação, saúde do trabalhador,
+indústria de alimentos, têxtil/confecção, reciclagem/economia
+circular, energia solar/baterias, saneamento, portos/aeroportos,
+ferrovias/metrô, telecom, bibliotecas/museus/arquivos, cooperativas,
+seguros (planejamento), imóveis (planejamento), RH de pequenas
+equipes, vendas online/marketplaces, foto/vídeo/design, música/artes
+cênicas, apicultura/agrofloresta, veterinária preventiva, robôs em
+ambientes extremos (simulação), cidades inteligentes/dados abertos.
+Restam para próximas rodadas: aprofundar cada área com funções
+específicas (não só receita parametrizada), OCR/visão/áudio reais com
+validação, registro de 275 línguas como constante exposta, demo com
+busca nas 1.640 ideias, testes de carga/fuzz do módulo novo, tradução
+das áreas novas com revisão nativa, pilotos supervisionados com
+testadores reais e adaptadores certificados por fabricante.
