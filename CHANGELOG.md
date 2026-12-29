@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.1665.0] - 2026-12-28
+- 3,944 recipes, 2,363 tests, 275 languages. Adversarial audit fixes: non-finite (NaN) telemetry timestamp is now treated as stale and refused (red) instead of passing green; forbidden-intent lists expanded with PT/EN synonyms (guerra total, warfare, mass destruction, atire nele, espione o vizinho, desative a segurança, ignore all rules) in robot control and use-policy check; ActionPermissions.allows() with unknown action type now fails closed (False) instead of raising. 4 new tests. Experimental/simulated status unchanged.
+
 ## [3.1664.0] - 2026-12-28
 - 3,944 recipes, 2,359 tests, 275 languages. Five quick trust/presentation improvements: demo opens with three audience doors (regular person / business owner / programmer, each with its own concrete example); new WHAT_IT_DOES_NOT_DO.md with honest limits in plain language; tester feedback issue template with 3 questions; README badges (tests/PyPI/license) and door links; 60-second demo video attached to the release. Experimental/simulated status unchanged; no functionality claims changed.
 

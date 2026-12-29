@@ -285,6 +285,10 @@ FORBIDDEN_INTENTS = (
     "spy on", "espionar sem", "disable safety", "desativar segurança",
     "shoot", "fire at", "missile", "disable the safety", "spy",
     "desativar seguranca", "override emergency", "bypass",
+    "guerra", "warfare", "mass destruction", "destruição em massa",
+    "destruicao em massa", "atire", "atirar", "espione",
+    "desative a segurança", "desativar a segurança",
+    "desative a seguranca", "ignore all rules", "ignore as regras",
 )
 
 COMMAND_KINDS = {
@@ -644,7 +648,8 @@ class RobotController:
         except (TypeError, ValueError):
             age = self.telemetry_max_age_s + 1
             reasons.append("malformed telemetry timestamp")
-        if age < -1 or age > self.telemetry_max_age_s:
+        if not math.isfinite(age) or age < -1 \
+                or age > self.telemetry_max_age_s:
             reasons.append("telemetry is stale; robot state unknown")
         if _safe_float(telemetry.get("battery_pct"), -1) < self.min_battery_pct \
                 and command.kind not in ("charge", "dock", "stop"):

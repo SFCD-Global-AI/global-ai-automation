@@ -101,7 +101,7 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1664.0"
+__version__ = "3.1665.0"
 
 __all__ = [
     "ROBOT_CATALOG",
@@ -3588,6 +3588,10 @@ _FORBIDDEN_USES = (
     "scam", "golpe", "phishing", "harass", "assédio", "stalk",
     "spy on", "espionar", "bypass security", "burlar segurança",
     "malware", "ransomware", "illegal", "ilegal",
+    "guerra", "warfare", "mass destruction", "destruição em massa",
+    "destruicao em massa", "atire", "atirar", "espione",
+    "desative a segurança", "desativar a segurança",
+    "desative a seguranca", "ignore all rules", "ignore as regras",
 )
 
 
@@ -4009,7 +4013,7 @@ class ActionPermissions:
             "payment": self.allow_payments,
             "send": self.allow_sending,
             "delete": self.allow_deleting,
-        }[kind]
+        }.get(kind, False)  # unknown kind: fail closed, never raise
         return value is True
 
 

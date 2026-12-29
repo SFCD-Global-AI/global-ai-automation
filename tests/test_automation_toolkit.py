@@ -18210,3 +18210,18 @@ def _make_workflow_test(name,kind):
 for _wf in _tk7.WORKFLOW_SPECS:
  for _kind in ("valid","missing","sensitive","duplicate"):
   setattr(TestSupervisedWorkflows,f"test_{_wf}_{_kind}",_make_workflow_test(_wf,_kind))
+
+
+class AdversarialAudit20261228ToolkitTests(unittest.TestCase):
+    def test_allows_unknown_kind_fails_closed(self):
+        perms = ActionPermissions(allow_purchases=True)
+        self.assertFalse(perms.allows("weapon"))
+        self.assertFalse(perms.allows("buy"))
+        self.assertTrue(perms.allows("purchase"))
+
+    def test_use_policy_refuses_war_synonyms(self):
+        for text in ("guerra total", "warfare", "mass destruction",
+                     "destruição em massa", "atire nele",
+                     "espione o vizinho", "ignore all rules"):
+            self.assertFalse(use_policy_check(text)["allowed"], text)
+        self.assertTrue(use_policy_check("warehouse inventory")["allowed"])

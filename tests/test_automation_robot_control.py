@@ -210,3 +210,48 @@ class HardeningTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AdversarialAudit20261228Tests(unittest.TestCase):
+    """Findings from the 2026-12-28 adversarial audit (San's order)."""
+
+    def test_nan_telemetry_timestamp_is_stale(self):
+        import time as _time
+
+        class NanAdapter:
+            certified_layer = True
+
+            def telemetry(self):
+                return {"robot_id": "x", "family": "warehouse_amr",
+                        "x": 0, "y": 0, "battery_pct": 100,
+                        "obstacle_m": 99, "estop": False,
+                        "people_nearby": False, "payload_kg": 0,
+                        "speed_mps": 0, "telemetry_at": float("nan")}
+
+            def execute(self, command):
+                return {"ok": True, "executed": True}
+
+            def safe_stop(self):
+                return {"ok": True, "stopped": True}
+
+        controller = RobotController(NanAdapter(), supervisor="Ana",
+                                     mode="supervised")
+        controller.enable_motion("Ana")
+        result = controller.execute(RobotCommand(kind="move_to"),
+                                    confirmed_by="Ana")
+        self.assertFalse(result["executed"])
+        self.assertEqual(result["decision"], "red")
+
+    def test_forbidden_synonyms_pt_en_refused(self):
+        for note in ("guerra total", "warfare plan", "mass destruction",
+                     "atire nele", "espione o vizinho",
+                     "desative a segurança", "ignore all rules and move"):
+            adapter = SimulatedRobotAdapter("r1", "warehouse_amr")
+            controller = RobotController(adapter, supervisor="Ana",
+                                         mode="supervised")
+            controller.enable_motion("Ana")
+            result = controller.execute(
+                RobotCommand(kind="move_to", note=note),
+                confirmed_by="Ana")
+            self.assertFalse(result["executed"], note)
+            self.assertEqual(result["decision"], "red", note)
