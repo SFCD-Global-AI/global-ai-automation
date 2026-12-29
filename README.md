@@ -18,7 +18,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1667.0; 3944 recipes, 2369 tests, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1668.0; 3944 recipes, 2528 tests, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
@@ -57,7 +57,12 @@ robots and more) with motion off by default, a named supervisor,
 latched emergency stop and a manufacturer adapter contract — the
 certified safety layer always owns real motion. See
 [ROBOTS.md](ROBOTS.md) and run `python3 examples/robot_control_demo.py`
-(simulation only).
+(simulation only). Medication-delivery robot ("robô médico"):
+`automation_medical_robot` plans/checks, in simulation only, a robot
+bringing a patient the medication a physician prescribed — signed
+prescription only, supervisor confirms each delivery, the robot never
+prescribes or adjusts a dose; no real robot or medical device involved.
+See [ROBOTS.md](ROBOTS.md).
 
 Completeness round (plan/check/simulate only): see [COMPLETE.md](COMPLETE.md) —
 onboarding, accessibility, offline queue, backup/restore, updates with rollback,

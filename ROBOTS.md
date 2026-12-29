@@ -108,3 +108,33 @@ site, obtain sector certification and a named responsible
 professional where required, and report results back. Until that is
 done and verified, this layer is integrated in code and simulation
 only — it has not controlled a real robot.
+
+## Medication-delivery robot ("robô médico") — simulation only
+
+`automation_medical_robot.py` plans and checks a robot/humanoid bringing
+a patient, in hospital or at home, the medication a physician prescribed:
+
+- Only a **signed prescription from an identified physician** enters
+  (medication, dose, route, schedule, validity). The robot **never
+  prescribes, never adjusts a dose and never decides**.
+- Every delivery is checked green/yellow/red: wrong patient, known
+  allergy, expired medication or prescription, any dose/medication/
+  route deviation, outside the prescribed window, stale telemetry, low
+  battery or obstacle = stop and escalate to a human.
+- A **named supervisor confirms each delivery** (nurse/physician/
+  pharmacist in hospital, named responsible caregiver at home).
+  High-alert medication needs a second confirmer in hospital and is
+  refused at home. Injectable routes are professional-only.
+- Patient refusal and missed doses are recorded and escalated to the
+  physician; the robot never forces, never retries and never doubles
+  the next dose. Duplicates are blocked. Patient unwell = immediate
+  alert with the local emergency number; the robot does not treat.
+- Patients are identified **by code only**; no real patient data is
+  stored. Every decision lands in a tamper-evident audit chain.
+
+Honest status: this is a simulation/planning layer. It commands no
+medical device, dispenses and administers nothing, and no real robot
+has run it. Any real use requires medical validation, health
+regulation approval (ANVISA/FDA/EMA), a certified manufacturer adapter,
+a named responsible professional and a supervised pilot
+(simulation -> shadow -> supervised) first.
