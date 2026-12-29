@@ -435,7 +435,7 @@ automation-toolkit app</pre>
   <section class="card" aria-labelledby="score-title" style="border-color:#38bdf8">
     <h2 id="score-title">🏆 Public test scoreboard / Placar público de testes</h2>
     <div class="scoreboard">
-      <div class="score"><strong>2,897</strong>automated tests / testes automáticos</div>
+      <div class="score"><strong>2,962</strong>automated tests / testes automáticos</div>
       <div class="score"><strong>3,944</strong>recipes / receitas</div>
       <div class="score"><strong>62</strong>everyday scenarios / cenários do dia a dia</div>
       <div class="score"><strong>62</strong>real-world situations / situações do mundo real</div>
@@ -448,6 +448,26 @@ automation-toolkit app</pre>
     <p class="sub">Re-run them yourself: Kaggle profile globalaiautomation,
     results in TESTING.md in the repository. Numbers grow each release;
     "included" is not "proven in your shop" until a third party tests it.</p>
+  </section>
+
+<section class="card" aria-labelledby="ideas-title" style="border-color:#38bdf8">
+    <h2 id="ideas-title">💡 Search the ideas / Buscar nas ideias</h2>
+    <p class="sub">2,440 ideas in 117 areas. Offline search here covers the
+    117 areas (2,340 catalogued ideas) by area name and two real example
+    titles per area; the full catalog is IDEAS_1000.md in the repository.
+    / 2.440 ideias em 117 áreas. A busca offline cobre as 117 áreas
+    (2.340 ideias catalogadas) pelo nome da área e dois títulos reais de
+    exemplo por área; o catálogo completo está no repositório.</p>
+    <label for="ideaSearch">Search ideas by word or area /
+    Buscar ideias por palavra ou área (ex.: viveiro, escola, geladeira)</label>
+    <input id="ideaSearch" type="search" autocomplete="off"
+      placeholder="viveiro, escola, geladeira…"
+      aria-describedby="ideaCount">
+    <button id="ideaClearBtn" class="secondary" type="button">Clear / Limpar</button>
+    <p><strong id="ideaCount" aria-live="polite">117 areas / áreas ·
+    2,340 catalogued ideas / ideias catalogadas — type to filter /
+    digite para filtrar.</strong></p>
+    <pre id="ideaOut" aria-live="polite"></pre>
   </section>
 
   <section class="card" aria-labelledby="notdo-title">
@@ -509,7 +529,7 @@ document.querySelectorAll("[data-door]").forEach(btn=>btn.addEventListener("clic
   const m={
     person:"YOUR EXAMPLE — Saturday home routine: grocery list from what is missing (green, runs alone), price check with your target (yellow, verifies), and before any purchase it stops and asks you (red). Nothing is bought without your approval. Try sections 5-7 below.",
     business:"YOUR EXAMPLE — the Monday paperwork hour above: orders into the spreadsheet (green), mismatched total self-checked (yellow), supplier e-mail held at the approval stop (red) until you approve. That is the demo right below this card.",
-    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (2,897 tests). Contribute: issues labeled good first issue."
+    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (2,962 tests). Contribute: issues labeled good first issue."
   };
   $("doorOut").textContent=m[btn.dataset.door];
 }));
@@ -947,6 +967,143 @@ $("certBtn").addEventListener("click",()=>{
 $("copyCertBtn").addEventListener("click",()=>{
   if(!$("certOut").textContent)$("certBtn").click();
   copyText($("certOut").textContent,$("copyCertMsg"));});
+// Idea search: compact offline catalog, area|count|example|example.
+const IDEA_CATALOG=`Casa e cozinha|20|Organizar geladeira por data de vencimento semanal|Alerta de alimento descongelado fora da geladeira
+Limpeza e manutenção doméstica|20|Calendário de limpeza profunda por cômodo mensal|Registro de garantia de eletrodomésticos da casa
+Família e crianças|20|Quadro de rotina matinal para crianças pequenas|Registro de altura e peso das crianças
+Idosos e cuidadores|20|Lembrete de remédios com confirmação de tomada|Checklist de acessibilidade para banheiro e corredores
+Animais de estimação|20|Lembrete de vacina e vermífugo do pet|Checklist para viagem de carro com pet
+Jardim e horta urbana|20|Calendário de plantio por estação e região|Lembrete para trocar terra de vasos anualmente
+Lojinha e varejo|20|Registro de produtos mais vendidos por semana|Plano de vitrine física para datas comemorativas
+Restaurante e comida|20|Ficha técnica de custo por prato servido|Checklist de higiene para equipe de cozinha
+Serviços de autônomos|20|Agenda de atendimentos com confirmação automática cliente|Organização de fotos antes e depois serviço
+Escritório e administração|20|Organização de e-mails por urgência e assunto|Calculadora de custo de reunião por participante
+Campo e grãos|20|Planejar plantio milho conforme previsão chuva local|Planejar rotação culturas evitar solo cansado
+Pecuária e animais de fazenda|20|Registrar peso bezerros desmama cada mês|Checklist cerca elétrica antes soltar rebanho
+Viveiro e hortifruti|20|Planejar semeadura alface escalonada toda semana|Registrar pragas pulgão plantas vizinhas afetadas
+Pesca e aquicultura|20|Registrar temperatura água tanque peixes manhã|Fotografar lesões peixes consultar técnico responsável
+Saúde preventiva|20|Lembrar beber água garrafa marcada horários|Alertar postura tela pausas alongamento curtas
+Farmácia e medicamentos|20|Conferir validade remédios caixa casa trimestralmente|Planejar viagem medicamentos bagagem mão sempre
+Hospital e clínica|20|Organizar documentos internação pasta única identificada|Alertar jejum exame horário início término
+Bem-estar e saúde mental|20|Registrar humor diário palavras simples próprias|Criar lista músicas relaxantes momentos descanso
+Escola fundamental|20|Organizar mochila noite anterior lista visual|Organizar uniformes limpos dias semana escolar
+Ensino médio e vestibular|20|Montar cronograma revisão matérias prova mensal|Planejar visita feira profissões perguntas preparadas
+Universidade e pesquisa|20|Organizar prazos de bolsas de estudo|Acompanhar gastos de projeto universitário
+Idiomas e aprendizagem|20|Praticar conversa diária em outro idioma|Montar plano semanal de estudos linguísticos
+Acessibilidade: visão|20|Descrever cardápio impresso em voz alta|Mapear banheiros acessíveis em prédio público
+Acessibilidade: audição, mobilidade e cognição|20|Transcrever conversa presencial em legendas claras|Conferir largura de portas para cadeira rodas
+Robôs em casa|20|Simular robô aspirador mapeando sala pequena supervisionado|Planejar robô dobrando roupas simples supervisionado
+Robôs na indústria e no trabalho|20|Simular robô soldador em célula fechada supervisionado|Planejar robô separando encomendas por tamanho supervisionado
+Robôs na cidade e serviços públicos|20|Simular robô varrendo praça vazia supervisionado|Planejar robô transportando remédios entre postos supervisionado
+Drones civis|20|Simular drone fotografando lavoura pequena supervisionado|Planejar drone semeando área degradada supervisionado
+Transporte público|20|Avisar atraso do ônibus da manhã|Sugerir horário menos cheio para consulta
+Mobilidade pessoal e trânsito|20|Calcular combustível para viagem de fim semana|Dividir custos de viagem entre colegas
+Logística e entregas|20|Rota de entregas por bairro próximo|Aviso de janela de entrega combinada
+Clima no dia a dia|20|Roupa adequada para mudança de temperatura|Ajuste de horário trabalho pelo calor
+Desastres e emergência|20|Lista telefones úteis colada na geladeira|Lembrete desligar gás água conforme orientação
+Água e energia em casa e no bairro|20|Registro consumo água semana a semana|Plano aproveitar luz natural durante dia
+Dinheiro pessoal e família|20|Lista gastos fixos do mês inteiro|Lembrete renovar documento sem pagar multa
+Finanças do pequeno negócio|20|Registro venda diária por forma pagamento|Plano promoção sem prejuízo para loja
+Internet e segurança digital|20|Checklist atualizar aplicativo celular toda semana|Plano ensinar avós reconhecer golpe telefone
+Privacidade e dados|20|Checklist foto postar sem endereço visível|Plano separar conta pessoal e trabalho
+Línguas, cultura e migrantes|20|Frases essenciais chegada cidade nova país|Alerta tradução automática pode mudar sentido
+Contextos do mundo (países e regiões)|20|Plano chuva monção guardar documento seco|Checklist rio cheio travessia só autorizada
+Profissões: construção, limpeza e manutenção|20|Checklist diário segurança obra pequena|Plano manutenção preventiva elevador prédio
+Profissões: comércio, beleza, hotelaria e serviços|20|Checklist abertura loja todos dias|Plano escala funcionários feriado prolongado
+Comunidade, bairro e voluntariado|20|Mapa pontos coleta reciclagem bairro|Plano biblioteca troca livros bairro
+Serviços públicos e cidadania|20|Checklist documentos renovar carteira identidade|Lembrete atualizar cadastro endereço oficial
+Meio ambiente e natureza|20|Registro consumo energia casa mensal|Lembrete limpar calhas evitar dengue
+Esporte, lazer e turismo|20|Plano treino corrida iniciante semana|Rascunho convite torneio xadrez bairro
+Cultura, mídia e criação|20|Rascunho roteiro curta metragem caseiro|Registro instrumentos emprestados oficina música
+Demo, testes e qualidade do projeto|20|Checklist testar demo celular antigo|Alerta exemplo desatualizado página demo
+Divulgação e comunidade do projeto|20|Rascunho apresentação projeto escola técnica|Checklist revisar perfil público projeto
+Segurança, limites e recusas protetivas|20|Recusa pedido arma explicação segura|Recusa comandar máquina industrial real
+Moradia, aluguel e condomínio|20|Comparar custo total de aluguel com taxas escondidas|Checklist de segurança de elevador para síndico leigo
+Veículos próprios e manutenção|20|Calendário de revisão por quilometragem e tempo|Comparar oficinas por orçamento itemizado
+Festas, casamentos e eventos familiares|20|Orçamento de festa por convidado confirmado|Plano B para chuva em festa ao ar livre
+Gestação, bebês e primeira infância|20|Calendário de consultas de pré-natal com lembretes|Plano de apoio pós-parto com rede de ajuda
+Doenças crônicas e acompanhamento supervisionado|20|Diário de pressão arterial para levar ao médico|Rascunho de perguntas para consulta de retorno
+Reabilitação e fisioterapia supervisionada|20|Diário de exercícios prescritos pelo fisioterapeuta|Aviso de manutenção de cadeira de rodas e muletas
+Saúde do trabalhador e ergonomia|20|Checklist ergonômico da estação de trabalho|Calendário de treinamentos obrigatórios de segurança
+Indústria de alimentos e qualidade|20|Checklist de boas práticas na produção de alimentos|Cronograma de calibração de balanças e termômetros
+Têxtil, confecção e moda sustentável|20|Registro de tecidos por composição e metragem|Plano de precificação de peça artesanal com tempo
+Reciclagem e economia circular|20|Mapa de pontos de coleta seletiva do bairro|Plano de feira de troca de objetos usados
+Energia solar, baterias e eficiência|20|Calculadora simples de retorno de painel solar|Comparar lâmpadas por consumo e durabilidade
+Saneamento, água e resíduos municipais|20|Registro de vazamentos na rua para órgão responsável|Checklist de prevenção de dengue em reservatórios
+Portos, aeroportos e terminais de transporte|20|Checklist de documentos para viagem aérea nacional|Organizar documentos de carga portuária administrativa
+Ferrovias, metrô e mobilidade urbana|20|Plano de trajeto combinando metrô e ônibus|Checklist de segurança em passagem de nível
+Telecomunicações e redes locais|20|Comparar planos de internet por velocidade real medida|Checklist de backup de configurações de rede
+Bibliotecas, museus e arquivos|20|Catalogação simples de biblioteca comunitária|Registro de doações de acervo com procedência
+Cooperativas e associações|20|Ata simples de reunião de cooperativa|Aviso de prazos estatutários e registros
+Seguros e proteção familiar planejada|20|Comparar seguro de vida por cobertura e exclusões|Checklist de seguro viagem por destino e atividade
+Imóveis, compra e venda planejada|20|Comparar custo total de compra com impostos e taxas|Registro de despesas de reforma pós-compra
+Recursos humanos de pequenas equipes|20|Checklist de admissão de funcionário novo|Checklist de desligamento respeitoso e documentos
+Vendas online e marketplaces|20|Checklist de anúncio com foto real e medidas|Comparar transportadoras por prazo e avaria
+Fotografia, vídeo e design autônomos|20|Checklist de equipamento antes de ensaio fotográfico|Checklist de acessibilidade em vídeo com legendas
+Música, artes cênicas e produção cultural|20|Cronograma de ensaios de banda ou teatro|Calculadora de cachê e custos de produção
+Apicultura, polinizadores e agrofloresta|20|Registro de colmeias, rainha e postura observada|Plano agroflorestal por estratos e espaçamento
+Veterinária preventiva e bem-estar animal|20|Calendário de vacinas e vermífugos orientado pelo veterinário|Aviso de validade de medicamentos veterinários
+Robôs subaquáticos, espaciais e ambientes extremos|20|Plano simulado de inspeção subaquática de represa|Checklist de descontaminação pós-missão simulada
+Cidades inteligentes e dados abertos|20|Mapa de problemas urbanos reportados por moradores|Comparar tempos de ônibus com dados oficiais
+Turismo, viagens e hospedagem familiar|20|Plano roteiro familiar fim semana|Checklist documentos carro alugado viagem
+Esportes amadores e ligas de bairro|20|Plano treinos semanais time bairro|Checklist primeiros socorros bolsa esportiva
+Construção: pedreiro, eletricista e encanador|20|Plano reforma banheiro etapas semanais|Checklist segurança escada andaime simples
+Beleza: salão, barbearia e estética|20|Plano agenda salão semana cheia|Checklist higiene navalhas tesouras escovas
+Alimentação: marmitas, food truck e feiras|20|Plano cardápio marmitas semana inteira|Checklist higiene bancada utensílios cozinha
+Cuidado de idosos em casa|20|Plano rotina diária idoso casa|Checklist documentos saúde pasta organizada
+Crianças: escola, transporte e atividades|20|Plano rotina estudos criança tarde|Checklist lanche saudável merendeira diária
+Vida rural e pequenas propriedades|20|Plano plantio horta estação chuvosa|Checklist cerca porteira curral simples
+Vida urbana e transporte por aplicativo|20|Plano trajeto trabalho horário pico|Checklist limpeza carro início turno
+Dívidas, renegociação e orçamento apertado|20|Plano orçamento apertado mês difícil|Checklist documentos renegociação organizados pasta
+Documentos, certidões e burocracia cidadã|20|Checklist para reunir documentos de identidade|Relatório de documentos faltantes por pessoa
+ONGs, projetos sociais e captação|20|Plano de captação mensal de doadores|Checklist de triagem de famílias atendidas
+Comunidades de fé: logística neutra|20|Plano de escala de voluntários dominicais|Registro de equipamentos emprestados para evento
+Eventos comunitários e feiras locais|20|Plano de feira livre de bairro|Checklist de banheiros e água potável
+Transporte: ônibus, van e fretamento|20|Plano de rota escolar matinal diária|Registro de passageiros confirmados por viagem
+Motoboys, entregadores e logística urbana|20|Plano de rotas por bairro agrupado|Registro de gastos com combustível mensal
+Pequenas indústrias e oficinas|20|Plano de produção semanal da oficina|Registro de horas trabalhadas por funcionário
+Comércio de bairro: padaria, mercado e farmácia|20|Plano de fornadas da manhã padaria|Registro de fiado autorizado por cliente
+Serviços domésticos e diaristas|20|Plano de faxina por cômodos priorizados|Registro de chaves recebidas temporariamente autorizadas
+Agricultura familiar e feiras do produtor|20|Plano de plantio por estação chuvosa|Registro de sementes guardadas por variedade
+Acessibilidade em serviços e atendimento|20|Plano de atendimento acessível em lojas|Checklist de banheiros acessíveis próximos
+Saúde mental: rotina e rede de apoio|20|Plano semanal rotina sono tranquila|Checklist ambiente tranquilo para descansar
+Emergências domésticas e primeiros socorros planejados|20|Plano evacuação incêndio em apartamento|Checklist primeiros socorros para revisão
+Clima extremo: calor, frio e tempestades|20|Plano hidratação dias calor intenso|Checklist roupas frio intenso organizado
+Animais: abrigo, adoção e cuidados|20|Plano rotina alimentação cão adotado|Checklist segurança casa para filhotes
+Jardinagem, hortas e compostagem doméstica|20|Plano horta varanda sol manhã|Checklist ferramentas jardinagem manutenção básica
+Energia em casa: conta de luz e aparelhos|20|Plano redução conta luz mensal|Checklist lâmpadas eficientes troca gradual
+Água em casa: caixa, vazamentos e economia|20|Plano economia água banho diário|Checklist vedação registros e conexões
+Segurança digital para idosos e famílias|20|Plano senhas fortes família toda|Checklist privacidade redes sociais idosos
+Estudos: concursos, idiomas e reforço|20|Plano estudos concurso noventa dias|Checklist ambiente estudo sem distrações
+Robôs de serviço em lojas e escritórios|20|Plano em simulação: recepção orientada, supervisor nomeado, parada por proximidade|Checklist em simulação: transporte caixas, supervisor nomeado, parada por proximidade
+Robôs em hospitais: logística supervisionada|20|Checklist em simulação: entrega refeições, supervisor nomeado, parada por proximidade|Alerta em simulação: reposição materiais, supervisor nomeado, parada por proximidade
+Drones civis: inspeção e mapeamento autorizado|20|Alerta em simulação: inspeção telhados, supervisor nomeado, parada por proximidade|Registro em simulação: mapeamento parques, supervisor nomeado, parada por proximidade
+Cidades: zeladoria, praças e iluminação|20|Registro supervisionado de poda de árvores conferido|Rascunho supervisionado sobre reparo de cercas para revisão
+Escolas: merenda, transporte e manutenção|20|Rascunho supervisionado sobre cardápio da merenda para revisão|Cálculo supervisionado de inspeção de ônibus estimado
+Universidades: laboratórios e bibliotecas|20|Cálculo supervisionado de inventário de reagentes estimado|Lembrete supervisionado sobre estoque de vidrarias agendado
+Pequenos negócios digitais e redes sociais|20|Lembrete supervisionado sobre calendário de postagens agendado|Relatório supervisionado de entregas de encomendas resumido
+Trabalho remoto e equipes distribuídas|20|Relatório supervisionado de agenda de reuniões resumido|Plano supervisionado de suporte técnico remoto com aprovação
+Mudanças, fretes e guarda-móveis|20|Plano supervisionado de inventário de móveis com aprovação|Checklist supervisionado para entrega de chaves revisado
+Luto, inventário e organização familiar planejada|20|Checklist supervisionado para documentos da família revisado|Alerta supervisionado sobre senhas em cofre pendente`.split("\n").map(l=>l.split("|"));
+const fold=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function ideaSearchRun(){
+  const words=fold($("ideaSearch").value.trim()).split(/\s+/).filter(Boolean);
+  const hits=IDEA_CATALOG.filter(r=>words.every(w=>fold(r.join(" ")).includes(w)));
+  const ideas=hits.reduce((n,r)=>n+Number(r[1]),0);
+  $("ideaCount").textContent=hits.length+" area(s) / área(s) · "+ideas+
+    " ideas in them / ideias nelas (of 2,340 catalogued in 117 areas / "+
+    "de 2.340 catalogadas em 117 áreas)";
+  $("ideaOut").textContent=!words.length?"":!hits.length?
+    "No area or example matches. Try one word, e.g. escola. / "+
+    "Nenhuma área ou exemplo bate. Tente uma palavra, ex.: escola.":
+    hits.slice(0,20).map(r=>"• "+r[0]+" — "+r[1]+" ideas / ideias\n"+
+      "  ex.: "+r[2]+"; "+r[3]).join("\n")+
+    (hits.length>20?"\n… refine the search / refine a busca ("+
+      hits.length+" areas / áreas)":"");
+}
+$("ideaSearch").addEventListener("input",ideaSearchRun);
+$("ideaClearBtn").addEventListener("click",()=>{
+  $("ideaSearch").value="";ideaSearchRun();$("ideaSearch").focus();});
 updateProgress();
 </script>
 </body>

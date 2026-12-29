@@ -10,14 +10,25 @@ avisa — e para para perguntar a um humano antes de gastar, enviar,
 apagar ou mover um robô. Nada neste guia envia, paga, apaga ou move
 nada de verdade.
 
+Current numbers / Números atuais: public release v3.1678.0, 3,944 recipes, 2,962 automated
+tests confirmed so far (the count grows every release), 2,440 ideas
+in 117 areas, 160 robot families in simulation, 275 languages with
+essential phrases. Repository:
+https://github.com/SFCD-Global-AI/global-ai-automation-project
+Versão pública atual v3.1678.0, 3.944 receitas, 2.962 testes automáticos confirmados até
+aqui (o número cresce a cada versão), 2.440 ideias em 117 áreas, 160
+famílias de robôs em simulação e 275 línguas com frases essenciais.
+
 ## 1. Test in the browser (10 minutes) / Testar no navegador (10 minutos)
 
-1. Open the demo: `docs/index.html` in this repository, or the public
-   demo page linked from the README. No account, no install. Save the
-   page and it keeps working offline, even on a weak phone.
-   Abra a demo: `docs/index.html` neste repositório, ou a página pública
-   indicada no README. Sem conta, sem instalar. Salve a página e ela
-   continua funcionando offline, até em celular fraco.
+1. Open the demo:
+   https://sfcd-global-ai.github.io/global-ai-automation-project/
+   (or `docs/index.html` in this repository). No account, no install.
+   Save the page and it keeps working offline, even on a weak phone —
+   the whole demo is under 100 KB.
+   Abra a demo no link acima (ou `docs/index.html` neste repositório).
+   Sem conta, sem instalar. Salve a página e ela continua funcionando
+   offline, até em celular fraco — a demo inteira tem menos de 100 KB.
 2. Read "Start here / Comece aqui" and watch the 4-step progress bar.
    Leia "Start here / Comece aqui" e acompanhe a barra de progresso de
    4 passos.
@@ -33,13 +44,20 @@ nada de verdade.
    Edite o exemplo preenchido com a sua realidade (nada sai da página),
    leia verde / amarelo / vermelho em linguagem simples e **aprove ou
    recuse** no ponto de aprovação, vendo a consequência.
-5. Optional fun: "Try to break it / Tente quebrar" (six attempts, all
+5. Optional fun: "Try to break it / Tente quebrar" (ten attempts, all
    should be refused) and "One whole day, simulated / Um dia inteiro
    simulado" (start, pause, or step moment by moment).
-   Diversão opcional: "Tente quebrar" (seis tentativas, todas devem ser
+   Diversão opcional: "Tente quebrar" (dez tentativas, todas devem ser
    recusadas) e "Um dia inteiro simulado" (começar, pausar ou avançar
    momento a momento).
-6. Copy your shareable summary or test certificate at the end.
+6. Search the ideas: "Search the ideas / Buscar nas ideias" filters
+   the 117 areas (2,340 catalogued ideas, of 2,440 total) by area name
+   and real example titles, offline, accents optional — try
+   "viveiro", "escola" or "geladeira".
+   Busque nas ideias: a busca filtra as 117 áreas (2.340 ideias
+   catalogadas, de 2.440 no total) pelo nome da área e títulos reais
+   de exemplo, offline e sem precisar de acento.
+7. Copy your shareable summary or test certificate at the end.
    Copie seu resumo compartilhável ou certificado de teste no final.
 
 Green runs alone, yellow checks itself, red stops and asks a human.
@@ -64,7 +82,8 @@ automation-toolkit safety-lab
 `doctor` shows the version, recipe count and sectors. `safety-lab`
 shows deduplication, rollback, audit and priority — planning only.
 Zero dependencies; Python 3.10+ is enough. The one-button local app is
-`automation-toolkit app` (runs only on your computer).
+`automation-toolkit app` (runs only on your computer). Package page:
+https://pypi.org/project/ai-automation-toolkit/
 
 O `doctor` mostra versão, número de receitas e setores. O
 `safety-lab` mostra duplicidades, desfazer, auditoria e prioridade —
@@ -74,11 +93,11 @@ computador).
 
 ## 3. Report feedback in 3 answers / Contar o feedback em 3 respostas
 
-On the testers issue (#4) in the project repository, paste your copied
-summary and answer:
+On the testers issue, paste your copied summary and answer:
+https://github.com/SFCD-Global-AI/global-ai-automation-project/issues/4
 
-Na issue de testadores (#4) do repositório do projeto, cole seu resumo
-copiado e responda:
+Na issue de testadores (link acima), cole seu resumo copiado e
+responda:
 
 1. Which task did you pick? / Qual tarefa você escolheu?
 2. Where did it confuse you? / Onde confundiu você?
@@ -87,7 +106,38 @@ copiado e responda:
 "I got confused at step X" is valuable feedback, not a failure.
 "Travei no passo X" é feedback valioso, não é fracasso.
 
-## 4. Example: nursery tester kit / Exemplo: kit do testador de viveiro
+## 4. Real-world supervised pilot / Piloto supervisionado no mundo real
+
+Do you run a shop, a farm, a school, or own a robot? That is exactly
+the test this project still needs: no real shop, farm, school or robot
+has run it yet, and honest third-party feedback is worth more than
+another thousand lab tests. A supervised pilot is small and safe:
+
+- Pick **one** routine that costs you time (stock list, pickup list,
+  planting calendar, robot route plan).
+- Run it in shadow/planning mode first: the project plans, checks and
+  alerts; you approve or reject at the approval stop; nothing is
+  bought, sent, deleted or moved without your explicit approval.
+- Robots, vehicles and medical devices stay simulation and
+  supervision only — a named human confirms every real-world step,
+  and weapons/war requests are always refused.
+- Report back on the testers issue (link in section 3) with the same
+  3 answers, plus what was missing for your real place.
+
+Você tem uma loja, uma fazenda, uma escola ou um robô? É exatamente
+esse o teste que ainda falta: nenhuma loja, fazenda, escola ou robô de
+verdade rodou o projeto ainda, e o retorno honesto de terceiros vale
+mais que mil testes de laboratório. O piloto supervisionado é pequeno
+e seguro: escolha **uma** rotina que toma seu tempo, rode primeiro em
+modo de planejamento/sombra (o projeto planeja, confere e avisa; você
+aprova ou recusa no ponto de aprovação; nada é comprado, enviado,
+apagado ou movido sem sua aprovação explícita), robôs, veículos e
+aparelhos médicos ficam só em simulação e supervisão com um humano
+nomeado confirmando cada passo real, e conte o resultado na issue de
+testadores com as mesmas 3 respostas, mais o que faltou para o seu
+lugar de verdade.
+
+## 5. Example: nursery tester kit / Exemplo: kit do testador de viveiro
 
 For someone who runs a seedling nursery and sells seedlings and fruit,
 the farm task is the entry point. The project already simulates, with

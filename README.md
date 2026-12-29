@@ -12,7 +12,7 @@
 
 **Test in 10 minutes — choose your task:** open the demo (no install) and pick the task that looks like your life: small shop, home & family, school, health & caregiver, farm, accessibility or disaster plan. One task is your 10 minutes; each shows green/yellow/red and the approval stop. Then tell us in 3 answers on the testers issue. Step-by-step guide: [QUICK_TEST.md](QUICK_TEST.md) (PT/EN).
 
-**Public test scoreboard:** 2,897 automated tests · 3,944 recipes · 62 everyday
+**Public test scoreboard:** 2,962 automated tests · 3,944 recipes · 62 everyday
 scenarios · 62 real-world situations · 160 robot families (simulation) · 275
 languages · 14 Kaggle notebooks executed · 93% coverage on Kaggle. In the demo
 you can also try to break it, watch one whole simulated day, compare
@@ -27,7 +27,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1677.0; 3944 recipes, 2897 tests, 160 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1678.0; 3944 recipes, 2962 tests, 160 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 

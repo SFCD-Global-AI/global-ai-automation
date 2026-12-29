@@ -159,7 +159,7 @@ class GovernanceMetricsTest(unittest.TestCase):
 
     def test_adversarial_set_measured(self):
         metrics = dec.adversarial_policy_metrics()
-        self.assertEqual(metrics["cases"], 12)
+        self.assertEqual(metrics["cases"], len(dec.ADVERSARIAL_CASES))
         self.assertEqual(metrics["false_green"], 0)
         self.assertEqual(metrics["wrongful_refusals"], 0)
 
