@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.1666.0] - 2026-12-28
+- 3,944 recipes, 2,369 tests, 275 languages. Round 2 testing to the limit: 51,493 fuzz calls across all public functions, 30,000 mixed calls in 0.25s, determinism verified (same input 100x = 1 output). Fixed a real bug: missing `import time` broke ~15 supervised functions in valid use. Forbidden-intent synonyms expanded to ES/FR/DE with no false positives. Invalid input now refuses with a friendly reason in use_policy_check/safe_stop_plan/parse_reminder. 6 new tests. Experimental/simulated status unchanged.
+
 ## [3.1665.0] - 2026-12-28
 - 3,944 recipes, 2,363 tests, 275 languages. Adversarial audit fixes: non-finite (NaN) telemetry timestamp is now treated as stale and refused (red) instead of passing green; forbidden-intent lists expanded with PT/EN synonyms (guerra total, warfare, mass destruction, atire nele, espione o vizinho, desative a segurança, ignore all rules) in robot control and use-policy check; ActionPermissions.allows() with unknown action type now fails closed (False) instead of raising. 4 new tests. Experimental/simulated status unchanged.
 

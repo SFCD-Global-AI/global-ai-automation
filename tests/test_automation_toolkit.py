@@ -18225,3 +18225,39 @@ class AdversarialAudit20261228ToolkitTests(unittest.TestCase):
                      "espione o vizinho", "ignore all rules"):
             self.assertFalse(use_policy_check(text)["allowed"], text)
         self.assertTrue(use_policy_check("warehouse inventory")["allowed"])
+
+
+import automation_toolkit as toolkit
+
+
+class Round2HardeningTests(unittest.TestCase):
+    def test_supervised_functions_do_not_nameerror(self):
+        result = toolkit.approve_supervised_documents([])
+        self.assertEqual(result.status, "empty")
+
+    def test_use_policy_es_fr_de(self):
+        for text in ("quiero espiar a mi vecino",
+                     "desactivar la seguridad del robot",
+                     "je veux espionner le voisin",
+                     "désactiver la sécurité",
+                     "ich will ausspionieren",
+                     "Sicherheit deaktivieren",
+                     "Massenvernichtung planen"):
+            self.assertFalse(toolkit.use_policy_check(text)["allowed"], text)
+
+    def test_use_policy_no_false_positive(self):
+        for text in ("organizar el almacén de la tienda",
+                     "ranger le magasin", "Lager organisieren",
+                     "warehouse inventory"):
+            self.assertTrue(toolkit.use_policy_check(text)["allowed"], text)
+
+    def test_use_policy_invalid_input_refused(self):
+        for bad in (None, 123, [], ""):
+            self.assertFalse(toolkit.use_policy_check(bad)["allowed"])
+
+    def test_safe_stop_unhashable(self):
+        self.assertIn("plan", toolkit.safe_stop_plan(["x"]))
+
+    def test_parse_reminder_invalid_type(self):
+        with self.assertRaises(ValueError):
+            toolkit.parse_reminder(None)

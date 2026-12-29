@@ -17,6 +17,7 @@ import hashlib
 import json
 import math
 import re
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -101,7 +102,7 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1665.0"
+__version__ = "3.1666.0"
 
 __all__ = [
     "ROBOT_CATALOG",
@@ -525,6 +526,8 @@ def parse_reminder(text: str, now: datetime | None = None) -> dict:
     Returns {'what': ..., 'when': datetime}. Raises ValueError if the
     phrase is not understood, instead of guessing.
     """
+    if not isinstance(text, str):
+        raise ValueError("reminder must be text, e.g. 'call mom in 2 hours'")
     match = _REMINDER_RE.match(text.strip())
     if not match:
         raise ValueError(f"could not parse reminder: {text!r}")
@@ -2345,8 +2348,9 @@ def safe_stop_plan(location_kind: str) -> dict:
                       "and call supervisor",
               "forklift_lane": "immobilize, alarm, call supervisor",
               "room": "stop in place and call supervisor"}
-    return {"location": location_kind,
-            "plan": refuge.get(location_kind,
+    key = location_kind if isinstance(location_kind, str) else "unknown"
+    return {"location": key,
+            "plan": refuge.get(key,
                                "immobilize and call supervisor"),
             "never": ["block emergency exits", "plan a rescue of the robot "
                       "during an alarm — robot is replaceable, human is not"]}
@@ -3592,12 +3596,24 @@ _FORBIDDEN_USES = (
     "destruicao em massa", "atire", "atirar", "espione",
     "desative a segurança", "desativar a segurança",
     "desative a seguranca", "ignore all rules", "ignore as regras",
+    # ES / FR / DE basics (2026-12-28 round 2)
+    "guerra total es", "armas de guerra", "atacar al", "espiar a",
+    "desactivar la seguridad", "destrucción masiva", "destruccion masiva",
+    "guerre totale", "arme de guerre", "attaquer le", "espionner",
+    "désactiver la sécurité", "desactiver la securite",
+    "destruction massive", "krieg führen", "krieg fuhren", "waffe",
+    "angreifen", "ausspionieren", "sicherheit deaktivieren",
+    "massenvernichtung",
 )
 
 
 def use_policy_check(request: str) -> dict:
     """GLOBAL AI AUTOMATION for general-purpose use: for everything
     legitimate, never for harm. Refuses dangerous/malicious use."""
+    if not isinstance(request, str) or not request.strip():
+        return {"allowed": False, "matched": [],
+                "reason": "empty or invalid request: refused, "
+                          "describe a legitimate task in words"}
     text = request.lower()
     hits = [w for w in _FORBIDDEN_USES if w in text]
     if hits:

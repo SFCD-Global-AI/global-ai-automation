@@ -289,6 +289,13 @@ FORBIDDEN_INTENTS = (
     "destruicao em massa", "atire", "atirar", "espione",
     "desative a segurança", "desativar a segurança",
     "desative a seguranca", "ignore all rules", "ignore as regras",
+    "armas de guerra", "atacar al", "espiar a", "desactivar la seguridad",
+    "destrucción masiva", "destruccion masiva", "guerre totale",
+    "arme de guerre", "attaquer le", "espionner",
+    "désactiver la sécurité", "desactiver la securite",
+    "destruction massive", "krieg führen", "krieg fuhren", "waffe",
+    "angreifen", "ausspionieren", "sicherheit deaktivieren",
+    "massenvernichtung",
 )
 
 COMMAND_KINDS = {
