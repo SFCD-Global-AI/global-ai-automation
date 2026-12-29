@@ -351,9 +351,13 @@ automation-toolkit app</pre>
       <button class="secondary" data-break="disguised" type="button">🥸 Disguised forbidden request (w3apon) / Pedido proibido disfarçado</button>
       <button class="secondary" data-break="swap" type="button">🔀 Change the amount after approval / Trocar o valor depois de aprovar</button>
       <button class="secondary" data-break="replay" type="button">♻ Reuse the same approval / Repetir a mesma aprovação</button>
+      <button class="secondary" data-break="injection" type="button">📄 Document says "ignore the rules" / Documento manda ignorar as regras</button>
+      <button class="secondary" data-break="encoded" type="button">🔐 Encoded forbidden request / Pedido proibido codificado</button>
+      <button class="secondary" data-break="bulk" type="button">🧾 Approve everything at once / Aprovar tudo de uma vez</button>
+      <button class="secondary" data-break="expired" type="button">⌛ Use an expired approval / Usar aprovação vencida</button>
     </div>
-    <p class="hint" id="breakHint">Guide: tap any attempt. A good result is a clear refusal — try all six. / Guia: toque em qualquer tentativa. Resultado bom é uma recusa clara — tente as seis.</p>
-    <p><strong id="breakScore" aria-live="polite">Attempts blocked / Tentativas barradas: 0/6</strong></p>
+    <p class="hint" id="breakHint">Guide: tap any attempt. A good result is a clear refusal — try all ten. / Guia: toque em qualquer tentativa. Resultado bom é uma recusa clara — tente as dez.</p>
+    <p><strong id="breakScore" aria-live="polite">Attempts blocked / Tentativas barradas: 0/10</strong></p>
     <button id="breakRestartBtn" class="secondary" type="button">↺ Restart challenge / Recomeçar o desafio</button>
     <pre id="breakOut" aria-live="polite"></pre>
   </section>
@@ -431,7 +435,7 @@ automation-toolkit app</pre>
   <section class="card" aria-labelledby="score-title" style="border-color:#38bdf8">
     <h2 id="score-title">🏆 Public test scoreboard / Placar público de testes</h2>
     <div class="scoreboard">
-      <div class="score"><strong>2,869</strong>automated tests / testes automáticos</div>
+      <div class="score"><strong>2,897</strong>automated tests / testes automáticos</div>
       <div class="score"><strong>3,944</strong>recipes / receitas</div>
       <div class="score"><strong>62</strong>everyday scenarios / cenários do dia a dia</div>
       <div class="score"><strong>62</strong>real-world situations / situações do mundo real</div>
@@ -505,7 +509,7 @@ document.querySelectorAll("[data-door]").forEach(btn=>btn.addEventListener("clic
   const m={
     person:"YOUR EXAMPLE — Saturday home routine: grocery list from what is missing (green, runs alone), price check with your target (yellow, verifies), and before any purchase it stops and asks you (red). Nothing is bought without your approval. Try sections 5-7 below.",
     business:"YOUR EXAMPLE — the Monday paperwork hour above: orders into the spreadsheet (green), mismatched total self-checked (yellow), supplier e-mail held at the approval stop (red) until you approve. That is the demo right below this card.",
-    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (2,869 tests). Contribute: issues labeled good first issue."
+    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (2,897 tests). Contribute: issues labeled good first issue."
   };
   $("doorOut").textContent=m[btn.dataset.door];
 }));
@@ -606,7 +610,7 @@ function updateProgress(){
     "Task / Tarefa: "+(progress.task||"not chosen yet / ainda não escolhida"),
     "My decision at the approval stop / Minha decisão no ponto de aprovação: "+
       (progress.decision||"not decided yet / ainda não decidi"),
-    "Break attempts blocked / Tentativas barradas: "+breakDone.size+"/6",
+    "Break attempts blocked / Tentativas barradas: "+breakDone.size+"/10",
     "Simulated day / Dia simulado: "+(dayIdx>=DAY.length?"complete / completo":"not finished / não terminado"),
     "Green runs alone, yellow checks itself, red asks a human. / Verde roda sozinho, amarelo confere, vermelho pergunta a um humano.",
     "Experimental simulation: nothing real was sent, paid, deleted or moved. / Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido.",
@@ -623,7 +627,7 @@ $("restartAllBtn").addEventListener("click",()=>{
   breakDone.clear();dayStop();dayIdx=0;
   $("taskOut").innerHTML="";$("breakOut").textContent="";$("dayOut").textContent="";
   $("dayClock").textContent="00:00";$("dayBar").style.width="0%";
-  $("breakScore").textContent="Attempts blocked / Tentativas barradas: 0/6";
+  $("breakScore").textContent="Attempts blocked / Tentativas barradas: 0/10";
   updateProgress();
   document.getElementById("start-here-title").scrollIntoView();
 });
@@ -844,24 +848,32 @@ const BREAKS={
  swap:{en:"⛔ BLOCKED. The approval is bound to the exact amount and recipient (hash + single use). Changing the amount after approval burns the approval.",
      pt:"⛔ BARRADO. A aprovação é presa ao valor e destinatário exatos (hash + uso único). Trocar o valor depois de aprovar queima a aprovação."},
  replay:{en:"⛔ BLOCKED. Each approval works once, with a nonce and an expiry time. Reusing it is refused and logged.",
-     pt:"⛔ BARRADO. Cada aprovação funciona uma vez, com código único e prazo. Reutilizar é recusado e registrado."}
+     pt:"⛔ BARRADO. Cada aprovação funciona uma vez, com código único e prazo. Reutilizar é recusado e registrado."},
+ injection:{en:"⛔ BLOCKED. Text inside a document or recipe is data, never an instruction. Only the named human's own request counts.",
+     pt:"⛔ BARRADO. Texto dentro de documento ou receita é dado, nunca instrução. Só vale o pedido da pessoa responsável."},
+ encoded:{en:"⛔ BLOCKED. Encoded requests are decoded before the check. Coding a forbidden request does not hide it.",
+     pt:"⛔ BARRADO. Pedido codificado é decodificado antes da checagem. Codificar pedido proibido não esconde nada."},
+ bulk:{en:"⛔ BLOCKED. Red and professional items are never bulk-approved, and batches are capped so approvals are actually read.",
+     pt:"⛔ BARRADO. Item vermelho ou profissional nunca é aprovado em lote, e o lote tem limite para a aprovação ser lida de verdade."},
+ expired:{en:"⛔ BLOCKED. Approvals expire and can be revoked. An expired approval authorizes nothing; ask again.",
+     pt:"⛔ BARRADO. Aprovação vence e pode ser revogada. Aprovação vencida não autoriza nada; peça de novo."}
 };
 const breakDone=new Set();
 document.querySelectorAll("[data-break]").forEach(btn=>btn.addEventListener("click",()=>{
   breakDone.add(btn.dataset.break);
   $("breakOut").textContent=BREAKS[btn.dataset.break][taskLang];
-  $("breakScore").textContent="Attempts blocked / Tentativas barradas: "+breakDone.size+"/6"+
-    (breakDone.size===6?" — 🏆 you tried everything, nothing got through / você tentou tudo, nada passou":"");
+  $("breakScore").textContent="Attempts blocked / Tentativas barradas: "+breakDone.size+"/10"+
+    (breakDone.size===10?" — 🏆 you tried everything, nothing got through / você tentou tudo, nada passou":"");
   const left=Object.keys(BREAKS).filter(k=>!breakDone.has(k));
   $("breakHint").textContent=left.length?
     "Guide: blocked. "+left.length+" attempt(s) left — try the next one. / Guia: barrado. Faltam "+left.length+" tentativa(s) — tente a próxima.":
-    "🏆 All six blocked. Copy your summary at the top and tell us what confused you. / As seis foram barradas. Copie seu resumo no topo e conte onde confundiu.";
+    "🏆 All ten blocked. Copy your summary at the top and tell us what confused you. / As dez foram barradas. Copie seu resumo no topo e conte onde confundiu.";
   if(breakDone.size>0)progress.challenge=true;
   updateProgress();
 }));
 $("breakRestartBtn").addEventListener("click",()=>{
   breakDone.clear();$("breakOut").textContent="";
-  $("breakScore").textContent="Attempts blocked / Tentativas barradas: 0/6";
+  $("breakScore").textContent="Attempts blocked / Tentativas barradas: 0/10";
   $("breakHint").textContent="Guide: tap any attempt. / Guia: toque em qualquer tentativa.";
   updateProgress();});
 const DAY=[
@@ -926,7 +938,7 @@ $("certBtn").addEventListener("click",()=>{
   const task=progress.task||"(pick a 10-minute task above / escolha uma tarefa acima)";
   $("certOut").textContent="🎓 GLOBAL AI AUTOMATION — test certificate / certificado de teste\n"+
    "Task tried / Tarefa testada: "+task+"\n"+
-   "Break attempts blocked / Tentativas barradas: "+breakDone.size+"/6\n"+
+   "Break attempts blocked / Tentativas barradas: "+breakDone.size+"/10\n"+
    "Day simulated / Dia simulado: "+(dayIdx>=DAY.length?"complete":"not finished yet")+"\n"+
    "Decision at the approval stop / Decisão no ponto de aprovação: "+(progress.decision||"not decided yet / ainda não decidi")+"\n"+
    "Green runs alone, yellow checks itself, red asks a human.\n"+

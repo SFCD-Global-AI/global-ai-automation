@@ -233,14 +233,21 @@ def symptom_voice_record_plan(patient_code, transcript,
         _check_text(27, transcript)
     if bad:
         return bad
-    if wants_diagnosis or any(w in _norm(transcript)
+    flags = _red_flag(str(transcript or ""))
+    if wants_diagnosis is True or any(w in _norm(transcript)
                                for w in _DIAGNOSIS_WORDS):
+        # Refusing to diagnose never swallows an urgent alert.
         return _result(27, "refused", ok=False, problems=[
             "this record never diagnoses and never suggests a "
             "medicine; it only keeps your own words for the "
-            "professional"],
+            "professional"] + ([
+            f"possible urgent symptom in the record ({flags[0]}): "
+            "seek urgent care or call the local emergency number "
+            "now"] if flags else []),
             steps=["show the record to a health professional and "
-                   "ask them"])
+                   "ask them"] + (["seek urgent care first"]
+                                  if flags else []),
+            red_flags=flags, urgent_alert=bool(flags))
     text = str(transcript or "").strip()
     if not text:
         return _result(27, "yellow", questions=[
@@ -524,7 +531,7 @@ def school_meal_allergy_plan(student_code, allergies=(),
         return _result(34, "yellow", questions=[
             "which allergy/restriction did the family report? "
             "Without it there is nothing safe to record"])
-    if not family_consent:
+    if family_consent is not True:
         return _result(34, "refused", ok=False, problems=[
             "no family consent: allergy information is health "
             "information and is not recorded or shown without it"],

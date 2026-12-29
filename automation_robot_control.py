@@ -723,6 +723,51 @@ def profession_work_plan(family: str, task: str, supervisor: str = "",
     reasons: list[str] = []
     warnings: list[str] = []
     alerts: list[str] = []
+    for _name, _value in (
+            ("supervisor_present", supervisor_present),
+            ("people_nearby", people_nearby),
+            ("child_nearby", child_nearby),
+            ("animal_stressed", animal_stressed),
+            ("consent", consent),
+            ("license_or_authorization", license_or_authorization),
+            ("hazardous_conditions", hazardous_conditions),
+            ("inside_authorized_zone", inside_authorized_zone),
+            ("estop", estop), ("hazardous_waste", hazardous_waste),
+            ("illegible_address", illegible_address),
+            ("fragile_item", fragile_item),
+            ("heavy_rain", heavy_rain),
+            ("animal_nearby", animal_nearby),
+            ("unsafe_position", unsafe_position),
+            ("wrong_package", wrong_package),
+            ("address_mismatch", address_mismatch),
+            ("recipient_absent", recipient_absent),
+            ("leave_at_door_authorized", leave_at_door_authorized),
+            ("pickup_code_verified", pickup_code_verified),
+            ("outside_delivery_window", outside_delivery_window)):
+        if not isinstance(_value, bool):
+            reasons.append(f"invalid {_name}: must be an explicit "
+                           "True/False, not text or a number")
+    supervisor_present = supervisor_present is True
+    people_nearby = people_nearby is True
+    child_nearby = child_nearby is True
+    animal_stressed = animal_stressed is True
+    consent = consent is True
+    license_or_authorization = license_or_authorization is True
+    hazardous_conditions = hazardous_conditions is True
+    inside_authorized_zone = inside_authorized_zone is True
+    estop = estop is True
+    hazardous_waste = hazardous_waste is True
+    illegible_address = illegible_address is True
+    fragile_item = fragile_item is True
+    heavy_rain = heavy_rain is True
+    animal_nearby = animal_nearby is True
+    unsafe_position = unsafe_position is True
+    wrong_package = wrong_package is True
+    address_mismatch = address_mismatch is True
+    recipient_absent = recipient_absent is True
+    leave_at_door_authorized = leave_at_door_authorized is True
+    pickup_code_verified = pickup_code_verified is True
+    outside_delivery_window = outside_delivery_window is True
     family = str(family or "").strip().lower()
     task = str(task or "").strip().lower()
     profile = ROBOT_CATALOG.get(family, {})
@@ -1349,6 +1394,18 @@ class RobotController:
                 result = pause() if callable(pause) else \
                     self.adapter.safe_stop()
             self.audit.append(command.kind, {"result": result})
+            stopped = isinstance(result, dict) and \
+                result.get("stopped") is True
+            if not stopped:
+                # No answer / adapter error on stop is NOT success:
+                # state is unknown, escalate, never claim stopped.
+                self._unknown_outcome = True
+                return {"ok": False, "executed": False,
+                        "decision": "red", "escalate": True,
+                        "reasons": ["stop not confirmed by the "
+                                    "adapter; robot state unknown, "
+                                    "supervisor must verify"],
+                        "result": result}
             return {"ok": True, "executed": True, "decision": "green",
                     "result": result}
         if not self.motion_enabled and self.mode not in (
@@ -2019,7 +2076,9 @@ def drone_delivery_plan(family: str = "food_delivery_drone",
                         fragile_item: bool = False,
                         cargo_description: str = "",
                         estop: bool = False,
-                        abort_requested: bool = False) -> dict:
+                        abort_requested: bool = False,
+                        destination_latitude=None,
+                        destination_longitude=None) -> dict:
     """Plan one supervised delivery-drone flight. Simulation only.
 
     Food (iFood-like), general goods, pharmacy/medicine with
@@ -2043,6 +2102,55 @@ def drone_delivery_plan(family: str = "food_delivery_drone",
     reasons: list[str] = []
     warnings: list[str] = []
     alerts: list[str] = []
+    # Strict booleans: "false"/1/["x"] never count as authorization.
+    for _name, _value in (
+            ("operator_license", operator_license),
+            ("aircraft_registered", aircraft_registered),
+            ("supervisor_present", supervisor_present),
+            ("area_authorized", area_authorized),
+            ("sensitive_area_authorization",
+             sensitive_area_authorization),
+            ("rain", rain), ("inside_geofence", inside_geofence),
+            ("signal_loss_plan", signal_loss_plan),
+            ("prescription_confirmed", prescription_confirmed),
+            ("chain_of_custody", chain_of_custody),
+            ("delivery_code_verified", delivery_code_verified),
+            ("recipient_absent", recipient_absent),
+            ("leave_at_point_authorized", leave_at_point_authorized),
+            ("child_or_pet_at_point", child_or_pet_at_point),
+            ("landing_point_safe", landing_point_safe),
+            ("landing_point_authorized", landing_point_authorized),
+            ("building_point_authorized", building_point_authorized),
+            ("fragile_item", fragile_item), ("estop", estop),
+            ("abort_requested", abort_requested),
+            ("over_crowd", over_crowd), ("over_school", over_school),
+            ("over_hospital", over_hospital)):
+        if not isinstance(_value, bool):
+            reasons.append(f"invalid {_name}: must be an explicit "
+                           "True/False, not text or a number")
+    operator_license = operator_license is True
+    aircraft_registered = aircraft_registered is True
+    supervisor_present = supervisor_present is True
+    area_authorized = area_authorized is True
+    sensitive_area_authorization = sensitive_area_authorization is True
+    rain = rain is True
+    inside_geofence = inside_geofence is True
+    signal_loss_plan = signal_loss_plan is True
+    prescription_confirmed = prescription_confirmed is True
+    chain_of_custody = chain_of_custody is True
+    delivery_code_verified = delivery_code_verified is True
+    recipient_absent = recipient_absent is True
+    leave_at_point_authorized = leave_at_point_authorized is True
+    child_or_pet_at_point = child_or_pet_at_point is True
+    landing_point_safe = landing_point_safe is True
+    landing_point_authorized = landing_point_authorized is True
+    building_point_authorized = building_point_authorized is True
+    fragile_item = fragile_item is True
+    estop = estop is True
+    abort_requested = abort_requested is True
+    over_crowd = over_crowd is True
+    over_school = over_school is True
+    over_hospital = over_hospital is True
     family = str(family or "").strip().lower()
     cargo_type = str(cargo_type or "").strip().lower()
     profile = ROBOT_CATALOG.get(family, {})
@@ -2056,6 +2164,15 @@ def drone_delivery_plan(family: str = "food_delivery_drone",
         reasons.append(f"{family} does not carry {cargo_type}; "
                        "allowed: "
                        + ", ".join(DRONE_DELIVERY_CARGO[cargo_type]))
+    if destination_latitude is not None or \
+            destination_longitude is not None:
+        from automation_decision import validate_coordinates
+        _coords = validate_coordinates(destination_latitude,
+                                       destination_longitude)
+        if _coords["level"] == "red":
+            reasons.extend(_coords["reasons"])
+        elif _coords["level"] == "yellow":
+            warnings.extend(_coords["reasons"])
     description = str(cargo_description or "").lower()
     if any(word in description for word in _DRONE_FORBIDDEN_CARGO) or \
             any(word in description for word in FORBIDDEN_INTENTS):

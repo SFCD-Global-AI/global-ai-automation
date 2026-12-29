@@ -127,7 +127,8 @@ def _num(value, default=None):
 
 
 def _anonymize(text) -> str:
-    out = str(text or "")
+    from automation_decision import mask_sensitive
+    out = mask_sensitive(str(text or ""))
     for pattern, replacement in _PERSONAL_PATTERNS:
         out = pattern.sub(replacement, out)
     return out
@@ -182,10 +183,13 @@ def simulate_robot_2d_grid(width, height, start, goal, obstacles=(),
     for index, pos in enumerate(path):
         near_person = any(abs(pos[0] - p[0]) + abs(pos[1] - p[1]) <= 1
                           for p in people_c)
-        if near_person and index > 0:
-            stopped_at, stop_reason = path[index - 1], (
+        if near_person:
+            # Also at the start cell: a person next to the robot
+            # before it moves means it does not start moving.
+            stopped_at = path[index - 1] if index > 0 else pos
+            stop_reason = (
                 "pessoa perto do caminho: robô simulado para antes dela")
-            walked = path[:index]
+            walked = path[:index] if index > 0 else [pos]
             break
         walked.append(pos)
     reached = stopped_at is None

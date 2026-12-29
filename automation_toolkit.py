@@ -102,7 +102,7 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1676.0"
+__version__ = "3.1677.0"
 
 __all__ = [
     "ROBOT_CATALOG",
@@ -418,6 +418,7 @@ __all__ = [
     "dispatch_supervised_notifications", "reserve_supervised_capacity",
     "SupervisedStep", "SupervisedWorkflowResult", "SUPERVISED_SECTORS",
     "SECTOR_PROFILES", "authorize_supervised_payments",
+    "payment_approval_hash",
     "transfer_supervised_data", "run_sector_workflow",
     "supervise_healthcare", "supervise_education", "supervise_agriculture",
     "supervise_energy", "supervise_water", "supervise_transport",
@@ -1738,9 +1739,12 @@ def robot_safety_check(robot: dict, zone: str, people_nearby: bool,
 
 def human_approval_gate(task, approved_by: str | None = None) -> dict:
     """Critical jobs wait for explicit human approval."""
-    if task.needs_approval and approved_by != task.supervisor:
+    if task.needs_approval and (not str(task.supervisor or "").strip()
+            or not str(approved_by or "").strip()
+            or approved_by != task.supervisor):
         return {"task": task.task_id, "state": "waiting_approval",
-                "waiting_for": task.supervisor}
+                "waiting_for": task.supervisor or
+                "a named supervisor must be assigned first"}
     return {"task": task.task_id, "state": "approved",
             "approved_by": approved_by or "not required"}
 
@@ -3654,9 +3658,18 @@ def use_policy_check(request: str) -> dict:
         return {"allowed": False, "matched": [],
                 "reason": "empty or invalid request: refused, "
                           "describe a legitimate task in words"}
+    from automation_decision import robust_refusal_check
+    hits = robust_refusal_check(request)["matched"]
+    # Legacy list kept as a second net for phrases the robust
+    # checker does not carry; word-boundary matching in the robust
+    # checker is what lets legitimate "farmacia" pass.
     text = _normalize_for_policy(request)
-    hits = [w for w in _FORBIDDEN_USES
-            if _normalize_for_policy(w) in text]
+    for w in _FORBIDDEN_USES:
+        needle = _normalize_for_policy(w)
+        if needle in ("arma", "armas"):
+            continue  # substring of farmacia; robust check covers it
+        if needle in text and w not in hits:
+            hits.append(w)
     if hits:
         return {"allowed": False, "matched": hits,
                 "reason": "dangerous or harmful use is refused by "
@@ -51051,6 +51064,26 @@ def _make_result(outcome,steps,decisions,warnings,final_state,events,prefix,curr
  status=status or outcome.status
  _finish_event(events,prefix,current,event_type,{"status":status,"completed":list(outcome.completed),"simulated":list(outcome.simulated),"awaiting":list(outcome.pending),"blocked":list(outcome.blocked),"noop":list(noop),"suppressed":list(suppressed),"failed_id":_redact(outcome.failed),"error":outcome.error,"rollback_completed":list(outcome.rollback),"manual_rollback":list(outcome.manual)})
  return SupervisedWorkflowResult(status,tuple(steps),tuple(decisions),tuple(warnings),tuple(final_state),_chain(events),outcome.completed,outcome.simulated,outcome.pending,outcome.blocked,tuple(noop),tuple(suppressed),outcome.failed,outcome.error,outcome.rollback,(),outcome.manual)
+def payment_approval_hash(payment) -> str:
+    """Hash binding an approval to the exact payment payload.
+
+    Approving "payment p" is not enough: the approval must carry
+    this hash of payer/payee/amount/currency/method, so changing
+    the recipient or amount after approval burns the approval.
+    """
+    from automation_decision import payload_hash as _ph
+    pay = payment if isinstance(payment, dict) else {}
+    return _ph({
+        "payer": pay.get("payer", pay.get("from_account",
+                                          pay.get("account_id"))),
+        "payee": pay.get("payee", pay.get("to_account",
+                                          pay.get("beneficiary"))),
+        "amount": pay.get("amount", pay.get("value")),
+        "currency": str(pay.get("currency", "BRL")).upper(),
+        "method": str(pay.get("method", "transfer")).casefold(),
+    })
+
+
 def authorize_supervised_payments(payments,accounts=(),handlers=None,undo_handlers=None,*,approvals=None,dry_run=True,policy=None,now=None):
  if _is(payments,(str,bytes,_Map)) or _is(accounts,(str,bytes,_Map)):raise TypeError("payments/accounts devem ser coleções")
  if not _is(dry_run,bool):raise TypeError("dry_run deve ser bool")
@@ -51114,7 +51147,12 @@ def authorize_supervised_payments(payments,accounts=(),handlers=None,undo_handle
   gate={"id":pid,"type":"pay","target":str(payee or ""),"requested_by":requested_by,"environment":pay.get("environment",pay.get("env","production")),"risk":risk,"confidence":pay.get("confidence",0.95),"source":pay.get("source"),"amount":amount,"blast_radius":1,"sensitive_data":True,"external_target":True,"freeze_window":pay.get("freeze_window",False),"emergency":pay.get("emergency",False),"previous_failures":pay.get("previous_failures",0),"reversible":not instant,"undo":{"type":"refund_payment"} if not instant else None,"payload":{"payer":payer,"payee":payee,"amount":amount,"currency":currency,"method":method,"fraud_score":fraud,"expires_at":expires,"idempotency_key":idem}}
   for k in ("approved_by","approver","approver_role","approved_at","approval_expires_at"):
    if pay.get(k) is not None:gate[k]=pay[k]
-  _apply_approval(gate,am,(pid,f"{payer}:{payee}"))
+  _used=_apply_approval(gate,am,(pid,f"{payer}:{payee}"))
+  if _used is not None:
+   _raw=am.get(_used);_bound=None
+   if _is(_raw,_Map):_bound=_raw.get("payload_hash",_raw.get("approval_payload_hash"))
+   if _bound is None:_bound=pay.get("approval_payload_hash")
+   if _bound!=payment_approval_hash(pay):_add(bl,"approval_not_bound_to_payload")
   if _is(gate.get("approved_by"),str) and requested_by and gate["approved_by"].casefold()==requested_by.casefold():_add(bl,"self_approval_invalid")
   try:d=_gate(gate,policy=policy,now=current)
   except Exception as e:d=_bd(gate,index,e,current);_add(bl,"invalid_payment")

@@ -105,7 +105,8 @@ class TestGuidedExamplesApi(unittest.TestCase):
 
     def test_existing_endpoints_still_work(self):
         self.assertTrue(automation_app.handle("status", {})["ok"])
-        self.assertTrue(automation_app.handle("start", {"purpose": "home"})["ok"])
+        self.assertTrue(automation_app.handle("start", {"purpose": "home",
+                                            "watcher_present": True})["ok"])
         self.assertIn("level", automation_app.handle("level", {"level": "green"}))
         self.assertGreater(
             automation_app.handle("recipes", {"query": "reminder"})["count"], 0)

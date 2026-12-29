@@ -26,7 +26,8 @@ def payment_example() -> dict:
     account = [{"id": "acc1", "balance": 1000, "currency": "BRL",
                 "daily_limit": 500}]
     approved = tk.authorize_supervised_payments(
-        [payment], account, NEVER, approvals={"p1": "bob"},
+        [payment], account, NEVER, approvals={"p1": {"approved_by": "bob",
+                          "payload_hash": tk.payment_approval_hash(payment)}},
         dry_run=True, now=1000)
     without = tk.authorize_supervised_payments(
         [payment], account, NEVER, dry_run=True, now=1000)

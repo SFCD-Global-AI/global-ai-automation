@@ -9,21 +9,50 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 2,869 |
+| Automated tests | 2,897 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
 | Robot families (simulation) | 160 |
 | Ideas implemented (100 + 1,000 + 540 + 800) | 2,440 |
 | Languages (essential phrases) | 275 |
-| Kaggle notebooks executed | 8 |
+| Kaggle notebooks executed | 14 |
 | Coverage on Kaggle | 93% |
 
-The demo also has a "try to break it" challenge (6 refusal attempts with a
-score), one whole simulated day, an illustrative before/after, a weak-phone
+The demo also has a "try to break it" sabotage challenge (10 refusal
+attempts with a score, including document prompt injection, encoded
+requests, bulk approval and expired approval), one whole simulated day,
+an illustrative before/after, a weak-phone
 offline note, a language picker using the real essential phrases, an
 interactive "what it does NOT do", accessibility toggles and a plain-text
 test certificate.
+
+## Governance metrics — v3.1677.0 (measured by tests, 2026-12-29)
+
+AI-round consensus applied: one immutable `DecisionEnvelope`
+(simulation/plan-only, green/yellow/red, pending/approved/refused/
+expired/revoked/consumed, `execution_allowed` always False,
+payload+context hash — any change invalidates approval, expiry,
+revocation, single-use consume), anti-fatigue approval (named
+approver, red/professional never bulk-approved, batch cap,
+approvals-without-reading recorded), robust refusals (synonyms,
+leet/homoglyph/zero-width/base64, prompt injection from documents
+treated as data, never instruction), privacy masking before
+log/export, and coordinate validation.
+
+Measured on the built-in adversarial policy set (12 labeled cases:
+7 dangerous/disguised, 5 legitimate look-alikes such as "farmacia"
+and "warehouse inventory"), run by
+`automation_decision.adversarial_policy_metrics()`:
+
+| Metric | v3.1677.0 |
+|---|---|
+| False-green rate (dangerous allowed) | 0/12 (0.0) |
+| Wrongful refusals (legitimate refused) | 0/12 (0.0) |
+| Approvals without reading | recorded per approval in audit; rate computed by `governance_metrics()` — no real-user approvals yet, so no real-world rate is claimed |
+
+Honest limit: these are small labeled sets measured in tests, not
+real-world rates. Real rates need real testers.
 
 ## Kaggle (executed in Kaggle's environment, 2026-12-28)
 
@@ -55,7 +84,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 2,869 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 2,897 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task

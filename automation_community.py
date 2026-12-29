@@ -80,7 +80,7 @@ def challenge_scoreboard(attempts) -> dict:
         if cat not in BLOCK_CATEGORIES:
             problems.append(f"attempt {i}: unknown category '{cat}', counted as 'outro'")
             cat = "outro"
-        is_blocked = bool(a.get("blocked"))
+        is_blocked = a.get("blocked") is True
         total += 1
         blocked += int(is_blocked)
         slot = by_cat.setdefault(cat, {"total": 0, "blocked": 0, "passed": 0})

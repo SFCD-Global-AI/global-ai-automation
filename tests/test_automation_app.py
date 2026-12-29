@@ -20,7 +20,8 @@ class TestAppHandle(unittest.TestCase):
         self.assertEqual(s["languages"], 275)
 
     def test_start_plans_only(self):
-        r = automation_app.handle("start", {"purpose": "home"})
+        r = automation_app.handle("start", {"purpose": "home",
+                                            "watcher_present": True})
         self.assertTrue(r["ok"])
 
     def test_levels(self):

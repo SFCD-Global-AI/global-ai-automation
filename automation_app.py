@@ -91,7 +91,8 @@ def _example_payment() -> dict:
     account = [{"id": "acc1", "balance": 1000, "currency": "BRL",
                 "daily_limit": 500}]
     approved = tk.authorize_supervised_payments(
-        [payment], account, _NEVER, approvals={"p1": "bob"},
+        [payment], account, _NEVER, approvals={"p1": {"approved_by": "bob",
+                          "payload_hash": tk.payment_approval_hash(payment)}},
         dry_run=True, now=1000)
     without = tk.authorize_supervised_payments(
         [payment], account, _NEVER, dry_run=True, now=1000)
@@ -414,7 +415,8 @@ def handle(action: str, payload: dict) -> dict:
         return _jsonable(tk.one_button_start(
             str(payload.get("owner") or "GLOBAL"),
             str(payload.get("purpose") or "home"),
-            responsible_on_call=True,
+            responsible_on_call=payload.get("responsible_on_call") is True,
+            watcher_present=payload.get("watcher_present") is True,
             language=str(payload.get("language") or ""),
             country=str(payload.get("country") or ""),
             schedule=str(payload.get("schedule") or "")))
@@ -635,7 +637,7 @@ function setLang(next){lang=next;document.documentElement.lang=next==="pt"?"pt-B
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
  const a=b.dataset.act;const payload=
-  a==="start"?{purpose:$("purpose").value,language:$("language").value,country:$("country").value}:
+  a==="start"?{purpose:$("purpose").value,language:$("language").value,country:$("country").value,watcher_present:true}:
   a==="sector"?{sector:$("sector").value}:
   a==="phrases"?{language:$("lang").value}:
   a==="recipes"?{query:$("query").value}:{};

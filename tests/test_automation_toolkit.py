@@ -2825,7 +2825,8 @@ from automation_toolkit import (
     plan_supervised_batch, reconcile_supervised_state,
     grant_supervised_access, resolve_supervised_conflicts,
     dispatch_supervised_notifications, reserve_supervised_capacity,
-    authorize_supervised_payments, transfer_supervised_data,
+    authorize_supervised_payments, payment_approval_hash,
+    transfer_supervised_data,
     run_sector_workflow, SUPERVISED_SECTORS, SECTOR_PROFILES,
     grok_deepening_v10_plan,
     grok_pilot_max_v10_plan,
@@ -18113,23 +18114,25 @@ def _pay(**kw):
 def _run_payment(case):
  payments,accounts,kwargs,expected=case
  result=authorize_supervised_payments(payments,accounts,{"default":lambda a:{"ok":True,"amount":a["amount"],"currency":a["currency"]}},{"default":_ok},now=1000,**kwargs);_check(result,expected);assert result.audit_verified
+def _bound(pay):
+ return {"approved_by":"bob","payload_hash":payment_approval_hash(pay)}
 _acc=[{"id":"acc1","balance":1000,"currency":"BRL","daily_limit":500}]
 _PAYMENT_CASES=[
- ([_pay()],_acc,{"approvals":{"p1":"bob"}},{"status":"simulated","simulated_ids":("p1",)}),
- ([_pay()],_acc,{"approvals":{"p1":"bob"},"dry_run":False},{"status":"completed","completed_ids":("p1",)}),
+ ([_pay()],_acc,{"approvals":{"p1":_bound(_pay())}},{"status":"simulated","simulated_ids":("p1",)}),
+ ([_pay()],_acc,{"approvals":{"p1":_bound(_pay())},"dry_run":False},{"status":"completed","completed_ids":("p1",)}),
  ([_pay()],_acc,{},{"status":"blocked"}),
  ([_pay(payee="acc1")],_acc,{},{"status":"blocked"}),
  ([_pay(amount=2000)],_acc,{},{"status":"blocked"}),
  ([_pay(currency="USD")],_acc,{},{"status":"blocked"}),
  ([_pay(fraud_score=0.95)],_acc,{},{"status":"blocked"}),
- ([_pay(fraud_score=0.7)],_acc,{"approvals":{"p1":"bob"}},{"status":"simulated"}),
+ ([_pay(fraud_score=0.7)],_acc,{"approvals":{"p1":_bound(_pay(fraud_score=0.7))}},{"status":"simulated"}),
  ([_pay(expires_at=900)],_acc,{},{"status":"blocked"}),
  ([_pay(),_pay()],_acc,{},{"status":"blocked"}),
- ([_pay(id="p1",idempotency_key="k"),_pay(id="p2",idempotency_key="k")],_acc,{"approvals":{"p1":"bob","p2":"bob"}},{"status":"simulated","noop_ids":("p2",)}),
+ ([_pay(id="p1",idempotency_key="k"),_pay(id="p2",idempotency_key="k")],_acc,{"approvals":{"p1":_bound(_pay(id="p1",idempotency_key="k")),"p2":_bound(_pay(id="p2",idempotency_key="k"))}},{"status":"simulated","noop_ids":("p2",)}),
  ([_pay(id="p1",idempotency_key="k"),_pay(id="p2",idempotency_key="k",amount=101)],_acc,{},{"status":"blocked"}),
  ([_pay(method="pix")],_acc,{},{"status":"blocked"}),
- ([_pay(method="pix")],_acc,{"approvals":{"p1":"bob"}},{"status":"simulated"}),
- ([_pay(amount=600)],_acc,{"approvals":{"p1":"bob"}},{"status":"simulated"}),
+ ([_pay(method="pix")],_acc,{"approvals":{"p1":_bound(_pay(method="pix"))}},{"status":"simulated"}),
+ ([_pay(amount=600)],_acc,{"approvals":{"p1":_bound(_pay(amount=600))}},{"status":"simulated"}),
  ([_pay(payer="x")],_acc,{},{"status":"blocked"}),
  ([_pay(amount=0)],_acc,{},{"status":"blocked"}),
  ([_pay(currency="real")],_acc,{},{"status":"blocked"}),

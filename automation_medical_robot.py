@@ -211,6 +211,7 @@ class MedicalRobotController:
         self._delivered_slots = set()   # (prescription_id, scheduled_at)
         self._closed_slots = set()      # refused/missed slots, never retry
         self._idempotency_keys = set()
+        self._revoked_ids = set()  # revocation survives re-import
 
     # ------------------------------------------------------------- setup
     def register_patient(self, patient: PatientProfile) -> dict:
@@ -255,6 +256,10 @@ class MedicalRobotController:
             problems.append("prescription validity period invalid")
         if not rx.scheduled_times:
             problems.append("no scheduled dose times")
+        if rx.prescription_id in self._revoked_ids or rx.revoked:
+            problems.append("prescription was revoked by the "
+                            "physician; re-registering it does not "
+                            "undo the revocation")
         if problems:
             self.audit.add("prescription_refused",
                            {"prescription_id": rx.prescription_id,
@@ -280,6 +285,7 @@ class MedicalRobotController:
             return {"ok": False, "level": "red",
                     "reason": "only the prescribing physician revokes"}
         rx.revoked = True
+        self._revoked_ids.add(prescription_id)
         self.audit.add("prescription_revoked",
                        {"prescription_id": prescription_id, "by": by}, now)
         return {"ok": True, "revoked": prescription_id}
@@ -414,7 +420,20 @@ class MedicalRobotController:
             return {"ok": False, "level": "yellow", "delivered": False,
                     "reason": "high-alert medication needs a second, "
                               "different confirmer"}
-        if not patient_accepts:
+        if patient_accepts is not True:
+            if patient_accepts is not False:
+                # "false"/1/["x"] is not acceptance and not a clear
+                # refusal either: do not deliver, do not close.
+                self.audit.add("delivery_blocked", {
+                    "prescription_id": prescription_id,
+                    "level": "yellow",
+                    "reasons": ["patient acceptance must be an "
+                                "explicit True/False"]}, now)
+                return {"ok": False, "level": "yellow",
+                        "delivered": False,
+                        "reason": "patient acceptance must be an "
+                                  "explicit True/False; nothing "
+                                  "delivered"}
             self._closed_slots.add(slot)
             self.audit.add("patient_refused_escalated",
                            {"prescription_id": prescription_id,

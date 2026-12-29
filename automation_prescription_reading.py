@@ -322,9 +322,11 @@ def _as_line(raw):
     return None
 
 
-def _fingerprint(patient_code, lines, prescription_expires_on=None):
+def _fingerprint(patient_code, lines, prescription_expires_on=None,
+                 level=None, questions=None):
     payload = {"patient_code": patient_code, "lines": lines,
-               "prescription_expires_on": prescription_expires_on}
+               "prescription_expires_on": prescription_expires_on,
+               "level": level, "questions": list(questions or [])}
     blob = json.dumps(payload, sort_keys=True, ensure_ascii=False,
                       default=str)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
@@ -345,7 +347,8 @@ def _analysis_intact(analysis):
         return False
     expected = _fingerprint(
         analysis.get("patient_code"), clean,
-        analysis.get("prescription_expires_on"))
+        analysis.get("prescription_expires_on"),
+        analysis.get("level"), analysis.get("questions"))
     return expected == analysis.get("fingerprint")
 
 
@@ -684,7 +687,8 @@ def analyze_prescription_reading(patient_code, lines, *,
         lines=line_reports, clean_lines=clean_lines,
         fingerprint=_fingerprint(
             patient_code.strip(), clean_lines,
-            expires_on.isoformat() if expires_on else None),
+            expires_on.isoformat() if expires_on else None,
+            worst, questions),
         card_allowed=False,
         note="no medication card yet: a named pharmacist/physician "
              "must confirm this exact reading first",
@@ -733,7 +737,7 @@ def confirm_reading(analysis, *, professional_name, professional_role,
                       "transcribed again"],
             questions=analysis.get("questions", []),
             steps=analysis.get("steps", []))
-    if analysis.get("level") == "yellow" and not acknowledges_questions:
+    if analysis.get("level") == "yellow" and acknowledges_questions is not True:
         return _result(
             "yellow", ok=False,
             problems=["yellow reading: the professional must "
@@ -753,7 +757,7 @@ def confirm_reading(analysis, *, professional_name, professional_role,
             "professional_role": role,
             "patient_code": analysis.get("patient_code"),
             "fingerprint": analysis.get("fingerprint"),
-            "acknowledged_questions": bool(acknowledges_questions),
+            "acknowledged_questions": acknowledges_questions is True,
             "synthetic_example": True,
         },
         card_allowed=True,
@@ -826,6 +830,13 @@ def build_medication_card(analysis, confirmation=None, *, today=None):
     if analysis.get("level") == "red":
         return _result("red", ok=False,
                        problems=["red reading never becomes a card"])
+    if analysis.get("level") == "yellow" and \
+            conf.get("acknowledged_questions") is not True:
+        return _result(
+            "red", ok=False,
+            problems=["yellow reading: the professional must "
+                      "acknowledge answering every question before "
+                      "a card; a new doubt needs a new confirmation"])
 
     card_lines = []
     for clean in analysis.get("clean_lines", []):

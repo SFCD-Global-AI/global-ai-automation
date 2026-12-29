@@ -12,13 +12,14 @@ PYPROJECT = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
 
 class DemoExtrasTests(unittest.TestCase):
-    def test_break_it_six_attempts_bilingual(self):
+    def test_break_it_ten_attempts_bilingual(self):
         for attempt in ("pay", "delete", "impersonate", "disguised",
-                        "swap", "replay"):
+                        "swap", "replay", "injection", "encoded",
+                        "bulk", "expired"):
             with self.subTest(attempt=attempt):
                 self.assertIn(f'data-break="{attempt}"', DEMO)
         self.assertIn("Try to break it / Tente quebrar", DEMO)
-        self.assertIn("Attempts blocked / Tentativas barradas: 0/6", DEMO)
+        self.assertIn("Attempts blocked / Tentativas barradas: 0/10", DEMO)
         self.assertIn("w3apon", DEMO)
         self.assertIn("Armas, guerra e destruição em massa são sempre "
                       "recusados", DEMO)
@@ -54,7 +55,7 @@ class DemoExtrasTests(unittest.TestCase):
         self.assertIn("sign languages are never", DEMO)
 
     def test_scoreboard_demo_readme_testing(self):
-        for needle in ("2,869", "3,944", "62", "160", "275", "93%", "2,440"):
+        for needle in ("2,897", "3,944", "62", "160", "275", "93%", "2,440"):
             self.assertIn(needle, DEMO)
             self.assertIn(needle, TESTING)
         self.assertIn("Public test scoreboard", README)
