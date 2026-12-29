@@ -102,7 +102,7 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1670.0"
+__version__ = "3.1671.0"
 
 __all__ = [
     "ROBOT_CATALOG",
@@ -55455,7 +55455,7 @@ def export_manifest() -> dict:
             "network_calls_in_core": False,
             "outputs": "plain dicts/strings (JSON-friendly)",
             "robot_control": "automation_robot_control: supervised "
-                "control for 43 robot families; motion off by default, "
+                "control for 52 robot families; motion off by default, "
                 "manufacturer certified layer owns real motion",
         },
     }

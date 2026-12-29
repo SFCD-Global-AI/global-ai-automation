@@ -8,7 +8,7 @@ about this project, they are wrong.
   confirmation and audit. Red actions stop and ask the human.
 - **It does not drive vehicles, fly drones, or move real robots by
   itself.** Robot control today is a supervised simulation layer
-  (43 families). Real motion belongs to each manufacturer's certified
+  (52 families). Real motion belongs to each manufacturer's certified
   safety layer, with a named responsible professional and a supervised
   pilot. No real robot has run this project yet.
 - **It does not command medical devices, industrial machinery, trains,

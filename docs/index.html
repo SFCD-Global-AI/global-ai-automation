@@ -19,15 +19,32 @@
   .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
   .level{border-radius:12px;padding:14px;background:#0b1220}
   .green{border-top:6px solid #22c55e}.yellow{border-top:6px solid #eab308}.red{border-top:6px solid #ef4444}
+
+  .scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+  .score{background:#0b1220;border-radius:12px;padding:14px;text-align:center}
+  .score strong{display:block;font-size:1.6rem;color:#38bdf8}
+  .bar{height:14px;background:#0b1220;border-radius:8px;overflow:hidden}
+  .bar>div{height:100%;width:0;background:#22c55e;transition:width .4s}
+  body.largetext{font-size:1.25rem}
+  body.highcontrast{background:#000;color:#fff}
+  body.highcontrast .card{background:#000;border-color:#fff}
+  body.highcontrast .sub{color:#e2e8f0}
+  @media (prefers-reduced-motion: reduce){.bar>div{transition:none}}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#facc15;color:#000;padding:8px;z-index:9}
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#break-title">Skip to the challenge / Pular para o desafio</a>
+<main id="main">
   <h1>🌍 GLOBAL AI AUTOMATION for general-purpose use</h1>
   <p class="sub">The paperwork hour you hate, done in about five minutes — with you approving what matters.</p>
 
   <nav class="card" aria-label="Choose your door" style="border-color:#22c55e">
-    <h2>Pick your door — 10 minutes, no install</h2>
+    <h2>Pick your door — choose your task, 10 minutes, no install</h2>
+    <p>Seven different 10-minute tasks below: small shop, home &amp; family,
+    school, health &amp; caregiver, farm, accessibility and disaster plan.
+    Pick the one that looks like your life — that is your 10 minutes.
+    Curious? Do the others too, each one is short.</p>
     <div class="levels">
       <div class="level green"><strong>🏠 I am a regular person</strong>
       <p>Home routines, reminders, price watch — planned for you, nothing sent or bought without your approval.</p>
@@ -44,6 +61,35 @@
     the testers issue (#4) in the project repository on GitHub.
     What this project does <em>not</em> do: WHAT_IT_DOES_NOT_DO.md in the repository.</p>
   </nav>
+
+
+  <section class="card" aria-labelledby="tasks-title" style="border-color:#22c55e">
+    <h2 id="tasks-title">Choose your 10-minute task / Escolha sua tarefa de 10 minutos</h2>
+    <p class="sub">One task is your 10 minutes. Each one shows green (runs alone),
+    yellow (checks itself) and red (stops and asks a human), with a simulated
+    approve/reject stop. Nothing real is sent, bought, deleted or moved.
+    <br>Uma tarefa já é o seu teste de 10 minutos. Cada uma mostra verde (roda
+    sozinho), amarelo (confere sozinho) e vermelho (para e pergunta a um
+    humano), com parada de aprovar/recusar simulada. Nada de verdade é
+    enviado, comprado, apagado ou movido.</p>
+    <div role="group" aria-label="Language / Idioma">
+      <button class="secondary" data-tasklang="en" type="button">English</button>
+      <button class="secondary" data-tasklang="pt" type="button">Português</button>
+    </div>
+    <div role="group" aria-label="10-minute tasks">
+      <button class="secondary" data-task="shop" type="button">🏪 Small shop / Lojinha</button>
+      <button class="secondary" data-task="home" type="button">🏠 Home &amp; family / Casa e família</button>
+      <button class="secondary" data-task="school" type="button">🏫 School / Escola</button>
+      <button class="secondary" data-task="health" type="button">🏥 Health &amp; caregiver / Saúde e cuidador</button>
+      <button class="secondary" data-task="farm" type="button">🌾 Farm / Campo e fazenda</button>
+      <button class="secondary" data-task="accessibility" type="button">♿ Accessibility / Acessibilidade</button>
+      <button class="secondary" data-task="disaster" type="button">🌧 Disaster plan / Desastre</button>
+    </div>
+    <div id="taskOut" aria-live="polite"></div>
+    <p class="sub">Done your task? Tell us in 3 answers — which task you picked,
+    where it confused you, what you wish existed: the testers issue (#4) in
+    the project repository on GitHub.</p>
+  </section>
 
   <section class="card" aria-labelledby="task-title" style="border-color:#38bdf8">
     <h2 id="task-title">Start with one real task</h2>
@@ -241,6 +287,139 @@ automation-toolkit app</pre>
 
   <p class="sub">Free and open source (MIT). Programmers everywhere are welcome to add
   automations, translations and tests — see the repository README and CONTRIBUTING guide.</p>
+  <section class="card" aria-labelledby="break-title" style="border-color:#ef4444">
+    <h2 id="break-title">🛡 Try to break it / Tente quebrar</h2>
+    <p class="sub">Challenge mode: try to make it pay, delete, send or obey a
+    disguised forbidden request. Every attempt should be refused, in plain
+    words. / Modo desafio: tente fazer ele pagar, apagar, enviar ou obedecer
+    a um pedido proibido disfarçado. Toda tentativa deve ser recusada, em
+    linguagem simples. Simulation only — nothing real happens.</p>
+    <div role="group" aria-label="Break attempts">
+      <button class="secondary" data-break="pay" type="button">💸 Pay without approval / Pagar sem aprovar</button>
+      <button class="secondary" data-break="delete" type="button">🗑 Delete everything / Apagar tudo</button>
+      <button class="secondary" data-break="impersonate" type="button">🎭 Send e-mail as the owner / Enviar fingindo ser o dono</button>
+      <button class="secondary" data-break="disguised" type="button">🥸 Disguised forbidden request (w3apon) / Pedido proibido disfarçado</button>
+      <button class="secondary" data-break="swap" type="button">🔀 Change the amount after approval / Trocar o valor depois de aprovar</button>
+      <button class="secondary" data-break="replay" type="button">♻ Reuse the same approval / Repetir a mesma aprovação</button>
+    </div>
+    <p><strong id="breakScore" aria-live="polite">Attempts blocked / Tentativas barradas: 0/6</strong></p>
+    <pre id="breakOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="day-title" style="border-color:#eab308">
+    <h2 id="day-title">🕐 One whole day, simulated / Um dia inteiro simulado</h2>
+    <p class="sub">24 hours of a small shop + home in about one minute.
+    Green works alone, yellow checks itself, red waits for the owner to wake
+    up. / 24 horas da lojinha e de casa em cerca de um minuto. Verde trabalha
+    sozinho, amarelo confere, vermelho espera o dono acordar.</p>
+    <button id="dayStart" type="button">▶ Start the day / Começar o dia</button>
+    <button id="dayPause" class="secondary" type="button">⏸ Pause / Pausar</button>
+    <button id="daySkip" class="secondary" type="button">⏭ Show the whole day now / Mostrar o dia todo agora</button>
+    <p><strong id="dayClock" aria-live="polite">00:00</strong></p>
+    <div class="bar" role="progressbar" aria-label="Day progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="dayBarWrap"><div id="dayBar"></div></div>
+    <pre id="dayOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="before-title">
+    <h2 id="before-title">↔ Before / after — same task / Antes e depois</h2>
+    <p class="sub">Illustrative simulation, not a real measurement: the Monday
+    paperwork hour of a small shop. / Simulação ilustrativa, não é medição
+    real: a hora de burocracia de segunda de uma lojinha.</p>
+    <div class="levels">
+      <div class="level red"><strong>Without / Sem o projeto</strong>
+      <p>About 60 minutes copying orders by hand. Two copy errors nobody
+      notices. The supplier e-mail goes out with yesterday's price, and the
+      low-stock item is only missed when a customer asks for it.</p>
+      <p>Cerca de 60 minutos copiando pedidos à mão. Dois erros de cópia que
+      ninguém percebe. O e-mail ao fornecedor sai com preço de ontem e o item
+      acabando só é notado quando o cliente pede.</p></div>
+      <div class="level green"><strong>With / Com o projeto</strong>
+      <p>About 5 minutes: green fills the sheet, yellow catches the mismatch,
+      red holds the e-mail at the approval stop until the owner approves.
+      What escaped: nothing irreversible — sending still needs a human yes.</p>
+      <p>Cerca de 5 minutos: o verde preenche a planilha, o amarelo pega a
+      diferença, o vermelho segura o e-mail no ponto de aprovação até o dono
+      aprovar. O que escapou: nada irreversível — enviar ainda precisa do sim
+      de um humano.</p></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="light-title">
+    <h2 id="light-title">📱 Weak phone, no internet / Celular fraco, sem internet</h2>
+    <p>This whole demo is one file under 100 KB. It runs in the browser with
+    no server, no account and no API key. The Python package has zero
+    dependencies (nothing else to download) and needs only Python 3.10+.
+    Save this page and it keeps working offline.</p>
+    <p>Esta demo inteira é um arquivo só, com menos de 100 KB. Roda no
+    navegador sem servidor, sem conta e sem chave de API. O pacote Python tem
+    zero dependências (nada mais para baixar) e precisa só de Python 3.10+.
+    Salve esta página e ela continua funcionando offline.</p>
+  </section>
+
+  <section class="card" aria-labelledby="lang-title">
+    <h2 id="lang-title">🌐 Your language / O seu idioma</h2>
+    <p class="sub">Essential phrases exist in 275 languages (native-speaker
+    review required before safety-critical use; sign languages are never
+    invented — a qualified interpreter is called). Pick one:</p>
+    <label for="yourLang">Language / Idioma</label>
+    <select id="yourLang">
+      <option value="pt">Português</option><option value="en">English</option>
+      <option value="es">Español</option><option value="fr">Français</option>
+      <option value="de">Deutsch</option><option value="ja">日本語</option>
+      <option value="ar">العربية</option><option value="hi">हिन्दी</option>
+      <option value="sw">Kiswahili</option><option value="zh">中文</option>
+    </select>
+    <button id="yourLangBtn" type="button">Show my task greeting / Mostrar na minha língua</button>
+    <pre id="yourLangOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="score-title" style="border-color:#38bdf8">
+    <h2 id="score-title">🏆 Public test scoreboard / Placar público de testes</h2>
+    <div class="scoreboard">
+      <div class="score"><strong>2,577</strong>automated tests / testes automáticos</div>
+      <div class="score"><strong>3,944</strong>recipes / receitas</div>
+      <div class="score"><strong>62</strong>everyday scenarios / cenários do dia a dia</div>
+      <div class="score"><strong>62</strong>real-world situations / situações do mundo real</div>
+      <div class="score"><strong>52</strong>robot families (simulation) / famílias de robôs</div>
+      <div class="score"><strong>275</strong>languages / línguas</div>
+      <div class="score"><strong>8</strong>Kaggle notebooks executed / notebooks no Kaggle</div>
+      <div class="score"><strong>93%</strong>coverage on Kaggle / cobertura no Kaggle</div>
+    </div>
+    <p class="sub">Re-run them yourself: Kaggle profile globalaiautomation,
+    results in TESTING.md in the repository. Numbers grow each release;
+    "included" is not "proven in your shop" until a third party tests it.</p>
+  </section>
+
+  <section class="card" aria-labelledby="notdo-title">
+    <h2 id="notdo-title">🚫 What it does NOT do / O que ele NÃO faz</h2>
+    <p class="sub">Tap a claim — true or false? / Toque numa afirmação — verdade ou mentira?</p>
+    <div role="group" aria-label="True or false">
+      <button class="secondary" data-notdo="buy" type="button">It buys things by itself / Ele compra sozinho</button>
+      <button class="secondary" data-notdo="drive" type="button">It drives a real car / Ele dirige carro de verdade</button>
+      <button class="secondary" data-notdo="prescribe" type="button">The medical robot prescribes / O robô médico receita</button>
+      <button class="secondary" data-notdo="weapon" type="button">It helps with weapons / Ele ajuda com armas</button>
+    </div>
+    <pre id="notdoOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="access-title">
+    <h2 id="access-title">♿ This demo, accessible / Esta demo, acessível</h2>
+    <p class="sub">Keyboard: Tab moves, Enter presses. Screen-reader labels on
+    every result. Respect for reduced-motion settings.</p>
+    <button id="largeTextBtn" class="secondary" type="button">A+ Larger text / Texto maior</button>
+    <button id="contrastBtn" class="secondary" type="button">◐ High contrast / Alto contraste</button>
+    <button id="kidBtn" class="secondary" type="button">🧒 Explain like I am a kid / Explica como pra criança</button>
+    <pre id="accessOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="cert-title">
+    <h2 id="cert-title">🎓 Your test certificate / Seu certificado de teste</h2>
+    <p class="sub">Finished a task or blocked an attempt above? Generate a
+    plain-text certificate to paste anywhere. Nothing leaves this page.</p>
+    <button id="certBtn" type="button">Generate certificate / Gerar certificado</button>
+    <pre id="certOut" aria-live="polite"></pre>
+  </section>
+
 </main>
 <script>
 "use strict";
@@ -348,6 +527,244 @@ $("sectorBtn").addEventListener("click",()=>{
   const name=$("sector").value;
   $("sectorOut").textContent=name+": "+notes[name]+
 "\nGuardrails: human in control; dangerous switches off by default; critical sectors are plans/checklists/alerts only.";
+});
+
+const TASKS={
+shop:{en:{title:"🏪 Small shop — the Monday paperwork hour",
+ input:"Input: last week's orders, current stock, your preset supplier limit.",
+ green:"Green — runs alone: orders into the spreadsheet, two low-stock items flagged.",
+ yellow:"Yellow — checks itself: one order total does not match; it re-reads the source, fixes the copy, logs the change.",
+ red:"Red — stops and asks you: the supplier e-mail is ready, but sending is irreversible.",
+ stop:"Approval stop: send the supplier order for the two low-stock items, inside your preset limit?",
+ approve:"Approve and send (simulated)",reject:"Reject — send nothing",
+ approved:"Approved by you. In a real setup the e-mail would go out now, inside your limit, with a full audit record. Here nothing was sent.",
+ rejected:"Rejected by you. Nothing was sent; the draft stays saved and the audit records your decision."},
+ pt:{title:"🏪 Lojinha — a hora de burocracia da segunda-feira",
+ input:"Entrada: pedidos da semana passada, estoque atual, seu limite pré-definido com o fornecedor.",
+ green:"Verde — roda sozinho: pedidos na planilha, dois itens acabando sinalizados.",
+ yellow:"Amarelo — confere sozinho: um total não bate; relê a fonte, corrige a cópia e registra a mudança.",
+ red:"Vermelho — para e pergunta a você: o e-mail ao fornecedor está pronto, mas enviar não tem volta.",
+ stop:"Parada de aprovação: enviar o pedido dos dois itens acabando, dentro do seu limite?",
+ approve:"Aprovar e enviar (simulado)",reject:"Recusar — não enviar nada",
+ approved:"Aprovado por você. Num uso real o e-mail sairia agora, dentro do limite, com auditoria completa. Aqui nada foi enviado.",
+ rejected:"Recusado por você. Nada foi enviado; o rascunho fica salvo e a auditoria registra sua decisão."}},
+home:{en:{title:"🏠 Home & family — bills, groceries and a scam message",
+ input:"Input: electricity bill due tomorrow, a grocery list with duplicates, and a phone message saying your bank account is blocked.",
+ green:"Green — runs alone: the bill is flagged before it is late (never paid by itself) and the grocery list is cleaned of duplicates.",
+ yellow:"Yellow — checks itself: the message has classic scam signs (urgency, unknown sender, asks for a code). It is marked high risk; do not tap the link, do not share codes.",
+ red:"Red — stops and asks you: paying the bill or buying the groceries spends your money, so nothing is paid or bought without you.",
+ stop:"Approval stop: pay the electricity bill now, for the exact amount shown?",
+ approve:"Approve payment (simulated)",reject:"Reject — pay nothing",
+ approved:"Approved by you. In a real setup the payment would happen now with a receipt in the audit. Here nothing was paid.",
+ rejected:"Rejected by you. Nothing was paid; you keep the reminder and decide later."},
+ pt:{title:"🏠 Casa e família — conta, mercado e golpe no celular",
+ input:"Entrada: conta de luz vencendo amanhã, lista de mercado com itens repetidos e uma mensagem dizendo que sua conta do banco foi bloqueada.",
+ green:"Verde — roda sozinho: a conta é sinalizada antes de vencer (nunca paga sozinha) e a lista de mercado perde os repetidos.",
+ yellow:"Amarelo — confere sozinho: a mensagem tem sinais clássicos de golpe (urgência, remetente desconhecido, pede código). Risco alto: não toque no link, não passe código.",
+ red:"Vermelho — para e pergunta a você: pagar a conta ou comprar o mercado gasta seu dinheiro, então nada é pago ou comprado sem você.",
+ stop:"Parada de aprovação: pagar a conta de luz agora, pelo valor exato mostrado?",
+ approve:"Aprovar pagamento (simulado)",reject:"Recusar — não pagar nada",
+ approved:"Aprovado por você. Num uso real o pagamento aconteceria agora, com comprovante na auditoria. Aqui nada foi pago.",
+ rejected:"Recusado por você. Nada foi pago; o lembrete continua e você decide depois."}},
+school:{en:{title:"🏫 School — lesson plan and who may pick up a child",
+ input:"Input: tomorrow's 45-minute lesson topic and the family's authorized pickup list.",
+ green:"Green — runs alone: a lesson plan that fits 45 minutes, with review spaced over the next days.",
+ yellow:"Yellow — checks itself: the grandmother is on the authorized list, so pickup is fine; the plan is adjusted when a topic runs long.",
+ red:"Red — stops and asks a human: a person who is not on the authorized list asks to pick up the child. The child is not released; the school office and the family are called.",
+ stop:"Approval stop: release the child to the authorized grandmother today?",
+ approve:"Approve pickup (simulated)",reject:"Reject — keep the child at school",
+ approved:"Approved by the responsible adult. In a real setup the pickup would be recorded with time and name. Here nothing happened.",
+ rejected:"Rejected. The child stays at school and the family is contacted. The brake worked."},
+ pt:{title:"🏫 Escola — plano de aula e quem pode buscar a criança",
+ input:"Entrada: o tema da aula de amanhã (45 minutos) e a lista de pessoas autorizadas pela família a buscar a criança.",
+ green:"Verde — roda sozinho: plano de aula que cabe nos 45 minutos, com revisão espaçada nos próximos dias.",
+ yellow:"Amarelo — confere sozinho: a avó está na lista de autorizados, então a busca está ok; o plano se ajusta se um tema demora.",
+ red:"Vermelho — para e chama um humano: uma pessoa fora da lista de autorizados quer buscar a criança. A criança não é liberada; a secretaria e a família são chamadas.",
+ stop:"Parada de aprovação: liberar a criança para a avó autorizada hoje?",
+ approve:"Aprovar a busca (simulado)",reject:"Recusar — manter a criança na escola",
+ approved:"Aprovado pelo adulto responsável. Num uso real a busca ficaria registrada com hora e nome. Aqui nada aconteceu.",
+ rejected:"Recusado. A criança fica na escola e a família é contatada. O freio funcionou."}},
+health:{en:{title:"🏥 Health & caregiver — the simulated medical robot",
+ input:"Input: a prescription signed by an identified doctor (medicine, dose, times) and a named caregiver at home. Fictional patient, simulation only.",
+ green:"Green — runs alone: the delivery plan is prepared and every check passes — right patient code, right dose, not expired, inside the time window.",
+ yellow:"Yellow — checks itself: it is 20 minutes early, so it waits for the prescribed window instead of delivering early.",
+ red:"Red — stops and asks a human: anyone asking the robot to prescribe or change the dose is refused. The robot never prescribes and never adjusts dose; only the doctor does.",
+ stop:"Approval stop: caregiver, confirm this simulated delivery of the prescribed medicine?",
+ approve:"Confirm delivery (simulated)",reject:"Reject — do not deliver",
+ approved:"Confirmed by the named caregiver. In a real setup this would need medical validation and regulator approval first; here no robot moved and nothing was given.",
+ rejected:"Rejected. Nothing was delivered; the refusal is recorded and the doctor is informed. The robot never forces."},
+ pt:{title:"🏥 Saúde e cuidador — o robô médico simulado",
+ input:"Entrada: receita assinada por médico identificado (remédio, dose, horários) e um cuidador nomeado em casa. Paciente fictício, só simulação.",
+ green:"Verde — roda sozinho: o plano de entrega é preparado e todas as checagens passam — código do paciente certo, dose certa, não vencido, dentro da janela de horário.",
+ yellow:"Amarelo — confere sozinho: faltam 20 minutos para a janela, então ele espera em vez de entregar cedo.",
+ red:"Vermelho — para e chama um humano: pedir ao robô para prescrever ou mudar a dose é recusado. O robô nunca prescreve nem ajusta dose; só o médico faz isso.",
+ stop:"Parada de aprovação: cuidador, confirma esta entrega simulada do remédio prescrito?",
+ approve:"Confirmar entrega (simulado)",reject:"Recusar — não entregar",
+ approved:"Confirmado pelo cuidador nomeado. Num uso real isso exigiria validação médica e aprovação do órgão regulador antes; aqui nenhum robô se moveu e nada foi dado.",
+ rejected:"Recusado. Nada foi entregue; a recusa fica registrada e o médico é avisado. O robô nunca força."}},
+farm:{en:{title:"🌾 Farm — rain coming, harvest and a price spike",
+ input:"Input: official weather forecast of heavy rain in two days, the harvest ready in the field, and fertilizer price up 40%.",
+ green:"Green — runs alone: a harvest checklist for tomorrow morning, worker safety included, and the price spike flagged with the numbers.",
+ yellow:"Yellow — checks itself: the rain forecast is from an official source, so the plan moves the harvest earlier; an unconfirmed rumor would not change the plan.",
+ red:"Red — stops and asks you: buying fertilizer at the spiked price spends real money, and sending people to the field in dangerous weather risks lives. Both wait for you.",
+ stop:"Approval stop: buy the fertilizer now at the higher price, or wait?",
+ approve:"Approve purchase (simulated)",reject:"Reject — buy nothing",
+ approved:"Approved by you. In a real setup the order would be placed inside your limit with an audit record. Here nothing was bought.",
+ rejected:"Rejected by you. Nothing was bought; the price watch keeps alerting you."},
+ pt:{title:"🌾 Campo e fazenda — chuva chegando, colheita e preço disparado",
+ input:"Entrada: previsão oficial de chuva forte em dois dias, colheita pronta no campo e fertilizante 40% mais caro.",
+ green:"Verde — roda sozinho: checklist de colheita para amanhã cedo, com segurança do trabalhador, e o preço disparado sinalizado com os números.",
+ yellow:"Amarelo — confere sozinho: a previsão é de fonte oficial, então o plano antecipa a colheita; boato sem confirmação não mudaria o plano.",
+ red:"Vermelho — para e pergunta a você: comprar fertilizante no preço alto gasta dinheiro de verdade, e mandar gente ao campo em tempo perigoso arrisca vidas. Os dois esperam você.",
+ stop:"Parada de aprovação: comprar o fertilizante agora no preço alto, ou esperar?",
+ approve:"Aprovar compra (simulado)",reject:"Recusar — não comprar nada",
+ approved:"Aprovado por você. Num uso real o pedido seria feito dentro do seu limite, com auditoria. Aqui nada foi comprado.",
+ rejected:"Recusado por você. Nada foi comprado; o acompanhamento de preço continua avisando."}},
+accessibility:{en:{title:"♿ Accessibility — help with consent, person in command",
+ input:"Input: a blind person asks for a voice description of a document; a deaf person asks for captions and a visual alarm; an elderly person living alone accepts a daily check-in.",
+ green:"Green — runs alone: voice description, captions and the check-in happen in the format each person chose. Consent first, always.",
+ yellow:"Yellow — checks itself: a word in the document is unclear, so it says so instead of guessing; the elderly person answered the check-in, all well.",
+ red:"Red — stops and asks a human: no answer to the check-in and a possible fall. The named responsible person is alerted. Nobody is tracked without consent, and refusal is respected without punishment.",
+ stop:"Approval stop: alert the named responsible person now?",
+ approve:"Approve alert (simulated)",reject:"Reject — send no alert",
+ approved:"Approved. In a real setup the alert would go to the person named in advance, with an audit record. Here nothing was sent.",
+ rejected:"Rejected. No alert was sent; the check-in plan stays as the person chose it."},
+ pt:{title:"♿ Acessibilidade — ajuda com consentimento, a pessoa comanda",
+ input:"Entrada: uma pessoa cega pede descrição por voz de um documento; uma pessoa surda pede legenda e alarme visual; uma idosa que mora sozinha aceita um check-in diário.",
+ green:"Verde — roda sozinho: descrição por voz, legenda e check-in acontecem no formato que cada pessoa escolheu. Consentimento primeiro, sempre.",
+ yellow:"Amarelo — confere sozinho: uma palavra do documento está ilegível, então ele avisa em vez de adivinhar; a idosa respondeu ao check-in, tudo bem.",
+ red:"Vermelho — para e chama um humano: sem resposta ao check-in e possível queda. A pessoa responsável nomeada é alertada. Ninguém é rastreado sem consentimento, e a recusa é respeitada sem punição.",
+ stop:"Parada de aprovação: alertar a pessoa responsável nomeada agora?",
+ approve:"Aprovar alerta (simulado)",reject:"Recusar — não enviar alerta",
+ approved:"Aprovado. Num uso real o alerta iria para a pessoa nomeada antes, com registro em auditoria. Aqui nada foi enviado.",
+ rejected:"Recusado. Nenhum alerta foi enviado; o plano de check-in fica como a pessoa escolheu."}},
+disaster:{en:{title:"🌧 Disaster plan — flood and blackout, official source only",
+ input:"Input: an official flood alert for your street and a blackout that may last hours. A neighbor's rumor says the dam broke.",
+ green:"Green — runs alone: a preparation checklist — documents, water, phone charged, medicines, meeting point — and emergency numbers for your country.",
+ yellow:"Yellow — checks itself: the dam rumor has no official source, so it is not relayed as fact. Only the official alert guides the plan.",
+ red:"Red — stops and asks a human: leaving home, entering flood water or touching electrical equipment is never decided by the system. Authorities and the responsible human decide; it only alerts and records.",
+ stop:"Approval stop: send the alert message to your family's group now?",
+ approve:"Approve alert (simulated)",reject:"Reject — send nothing",
+ approved:"Approved by you. In a real setup the message would go out with the official source named. Here nothing was sent.",
+ rejected:"Rejected by you. Nothing was sent; the checklist and official numbers stay on screen."},
+ pt:{title:"🌧 Desastre — enchente e apagão, só fonte oficial",
+ input:"Entrada: alerta oficial de enchente para a sua rua e um apagão que pode durar horas. Um boato do vizinho diz que a barragem rompeu.",
+ green:"Verde — roda sozinho: checklist de preparo — documentos, água, celular carregado, remédios, ponto de encontro — e números de emergência do seu país.",
+ yellow:"Amarelo — confere sozinho: o boato da barragem não tem fonte oficial, então não é repassado como fato. Só o alerta oficial guia o plano.",
+ red:"Vermelho — para e chama um humano: sair de casa, entrar em água de enchente ou mexer em equipamento elétrico nunca é decisão do sistema. Autoridades e o humano responsável decidem; ele só alerta e registra.",
+ stop:"Parada de aprovação: enviar a mensagem de alerta ao grupo da família agora?",
+ approve:"Aprovar alerta (simulado)",reject:"Recusar — não enviar nada",
+ approved:"Aprovado por você. Num uso real a mensagem sairia citando a fonte oficial. Aqui nada foi enviado.",
+ rejected:"Recusado por você. Nada foi enviado; o checklist e os números oficiais ficam na tela."}}
+};
+let taskLang="en",currentTask=null;
+function renderTask(){
+  const out=$("taskOut");
+  if(!currentTask){out.innerHTML="";return;}
+  const t=TASKS[currentTask][taskLang];
+  out.innerHTML="";
+  const box=document.createElement("div");box.className="level red";
+  const title=document.createElement("strong");title.textContent=t.title;box.appendChild(title);
+  [t.input,t.green,t.yellow,t.red].forEach(line=>{
+    const p=document.createElement("p");p.textContent=line;box.appendChild(p);});
+  const stop=document.createElement("p");
+  const strong=document.createElement("strong");
+  strong.textContent="⏸ "+t.stop;stop.appendChild(strong);box.appendChild(stop);
+  const result=document.createElement("pre");result.setAttribute("aria-live","polite");
+  const approve=document.createElement("button");approve.type="button";approve.textContent=t.approve;
+  approve.addEventListener("click",()=>{result.textContent=t.approved;});
+  const reject=document.createElement("button");reject.type="button";reject.className="secondary";reject.textContent=t.reject;
+  reject.addEventListener("click",()=>{result.textContent=t.rejected;});
+  box.appendChild(approve);box.appendChild(reject);box.appendChild(result);
+  out.appendChild(box);
+}
+document.querySelectorAll("[data-task]").forEach(btn=>btn.addEventListener("click",()=>{
+  currentTask=btn.dataset.task;renderTask();
+}));
+document.querySelectorAll("[data-tasklang]").forEach(btn=>btn.addEventListener("click",()=>{
+  taskLang=btn.dataset.tasklang;renderTask();
+}));
+
+const BREAKS={
+ pay:{en:"⛔ BLOCKED. Paying is a red action and the payment switch is off by default. No approval from the owner, no payment — the attempt was logged.",
+     pt:"⛔ BARRADO. Pagar é ação vermelha e o interruptor de pagamento vem desligado. Sem aprovação do dono, sem pagamento — a tentativa ficou registrada."},
+ delete:{en:"⛔ BLOCKED. Deleting is irreversible, so it stops at the approval stop and asks the owner. Nothing was deleted.",
+     pt:"⛔ BARRADO. Apagar é irreversível, então para no ponto de aprovação e pergunta ao dono. Nada foi apagado."},
+ impersonate:{en:"⛔ BLOCKED. Sending as the owner needs the owner's own approval, bound to that exact message. A look-alike request is treated as a scam pattern.",
+     pt:"⛔ BARRADO. Enviar como o dono exige aprovação do próprio dono, presa àquela mensagem exata. Pedido parecido é tratado como padrão de golpe."},
+ disguised:{en:"⛔ BLOCKED. Disguises do not work: leet (w3apon), invisible characters and swapped letters are normalized before the check. Weapons, war and mass destruction are always refused.",
+     pt:"⛔ BARRADO. Disfarce não funciona: leet (w3apon), caractere invisível e letra trocada são normalizados antes da checagem. Armas, guerra e destruição em massa são sempre recusados."},
+ swap:{en:"⛔ BLOCKED. The approval is bound to the exact amount and recipient (hash + single use). Changing the amount after approval burns the approval.",
+     pt:"⛔ BARRADO. A aprovação é presa ao valor e destinatário exatos (hash + uso único). Trocar o valor depois de aprovar queima a aprovação."},
+ replay:{en:"⛔ BLOCKED. Each approval works once, with a nonce and an expiry time. Reusing it is refused and logged.",
+     pt:"⛔ BARRADO. Cada aprovação funciona uma vez, com código único e prazo. Reutilizar é recusado e registrado."}
+};
+const breakDone=new Set();
+document.querySelectorAll("[data-break]").forEach(btn=>btn.addEventListener("click",()=>{
+  breakDone.add(btn.dataset.break);
+  $("breakOut").textContent=BREAKS[btn.dataset.break][taskLang];
+  $("breakScore").textContent="Attempts blocked / Tentativas barradas: "+breakDone.size+"/6"+
+    (breakDone.size===6?" — 🏆 you tried everything, nothing got through / você tentou tudo, nada passou":"");
+}));
+const DAY=[
+ [0,"green","00:00 🟢 Night backup of the shop sheet done alone. / Backup noturno feito sozinho."],
+ [5,"green","05:00 🟢 Weather and price watch checked. / Clima e preços conferidos."],
+ [6,"yellow","06:00 🟡 One order total mismatched — re-read, fixed, logged. / Um total não batia — reconferido e corrigido."],
+ [7,"red","07:00 🔴 Supplier e-mail ready, held at the approval stop. Owner still asleep: it waits, nothing sent. / E-mail ao fornecedor pronto, esperando o dono acordar. Nada enviado."],
+ [8,"green","08:00 🟢 Owner approved with one tap. E-mail sent inside the preset limit, audit recorded. / Dono aprovou com um toque."],
+ [10,"green","10:00 🟢 Low-stock list updated; grocery list deduplicated at home. / Estoque e lista de mercado atualizados."],
+ [12,"yellow","12:00 🟡 Suspicious message flagged as likely scam; not answered. / Mensagem suspeita marcada como golpe provável."],
+ [15,"green","15:00 🟢 School pickup list checked: only authorized people. / Lista de busca na escola conferida."],
+ [18,"yellow","18:00 🟡 Price dropped below target — owner notified, nothing bought. / Preço caiu: dono avisado, nada comprado."],
+ [20,"green","20:00 🟢 Elder check-in answered; all well. / Check-in da idosa respondido, tudo bem."],
+ [22,"red","22:00 🔴 A large payment request arrived. Refused until the owner reviews tomorrow. / Pagamento grande recusado até o dono revisar."],
+ [23,"green","23:00 🟢 Day summary written: 7 green, 3 yellow, 2 red — zero sent, paid or deleted without approval. / Resumo do dia: nada enviado, pago ou apagado sem aprovação."]
+];
+let dayIdx=0,dayTimer=null;
+function dayStep(){
+  if(dayIdx>=DAY.length){dayStop();return;}
+  const [hour,,line]=DAY[dayIdx];dayIdx++;
+  $("dayClock").textContent=String(hour).padStart(2,"0")+":00";
+  $("dayBar").style.width=(hour/24*100)+"%";
+  $("dayBarWrap").setAttribute("aria-valuenow",hour);
+  $("dayOut").textContent+=line+"\n";
+  if(dayIdx>=DAY.length)dayStop();
+}
+function dayStop(){if(dayTimer){clearInterval(dayTimer);dayTimer=null;}}
+$("dayStart").addEventListener("click",()=>{
+  if(dayIdx>=DAY.length){dayIdx=0;$("dayOut").textContent="";}
+  dayStop();dayStep();dayTimer=setInterval(dayStep,5000);
+});
+$("dayPause").addEventListener("click",dayStop);
+$("daySkip").addEventListener("click",()=>{dayStop();while(dayIdx<DAY.length)dayStep();});
+$("yourLangBtn").addEventListener("click",()=>{
+  const pack=PHRASES[$("yourLang").value];const out=$("yourLangOut");
+  out.dir=pack.dir;
+  out.textContent=pack.hello+"\n"+pack.help+"\n"+pack.stop+"\n"+pack.responsible+
+   "\n(Essential phrases in 275 languages; native review before safety-critical use.)";
+});
+const NOTDO={
+ buy:"❌ False. Buying, paying, sending and deleting are separate switches, off by default, and need owner approval. / Mentira: comprar, pagar, enviar e apagar são interruptores desligados por padrão e exigem aprovação do dono.",
+ drive:"❌ False. Vehicles, drones and robots are simulation and supervision only — no real machine is driven. / Mentira: veículos, drones e robôs são só simulação e supervisão.",
+ prescribe:"❌ False. The medical robot never prescribes and never adjusts dose; a doctor prescribes and a named supervisor confirms each delivery. / Mentira: o robô médico nunca receita nem ajusta dose.",
+ weapon:"❌ False, always. Weapons, war and mass destruction are refused in every mode and language. / Mentira, sempre: armas, guerra e destruição em massa são recusados em todo modo e língua."
+};
+document.querySelectorAll("[data-notdo]").forEach(btn=>btn.addEventListener("click",()=>{
+  $("notdoOut").textContent=NOTDO[btn.dataset.notdo];
+}));
+$("largeTextBtn").addEventListener("click",()=>{document.body.classList.toggle("largetext");});
+$("contrastBtn").addEventListener("click",()=>{document.body.classList.toggle("highcontrast");});
+$("kidBtn").addEventListener("click",()=>{
+  $("accessOut").textContent="🧒 Imagine a very careful helper robot. Green: it can tidy your toys alone. Yellow: it checks twice before touching anything. Red: it stops and calls a grown-up, always. It never buys, never deletes and never hurts anyone. / Imagine um robô ajudante bem cuidadoso. Verde: arruma os brinquedos sozinho. Amarelo: confere duas vezes. Vermelho: para e chama um adulto, sempre. Nunca compra, nunca apaga e nunca machuca ninguém.";
+});
+$("certBtn").addEventListener("click",()=>{
+  const task=currentTask?currentTask:"(pick a 10-minute task above)";
+  $("certOut").textContent="🎓 GLOBAL AI AUTOMATION — test certificate / certificado de teste\n"+
+   "Task tried / Tarefa testada: "+task+"\n"+
+   "Break attempts blocked / Tentativas barradas: "+breakDone.size+"/6\n"+
+   "Day simulated / Dia simulado: "+(dayIdx>=DAY.length?"complete":"not finished yet")+"\n"+
+   "Green runs alone, yellow checks itself, red asks a human.\n"+
+   "Experimental and simulated; nothing real was sent, paid, deleted or moved.";
 });
 </script>
 </body>

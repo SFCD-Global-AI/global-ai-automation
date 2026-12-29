@@ -109,6 +109,36 @@ professional where required, and report results back. Until that is
 done and verified, this layer is integrated in code and simulation
 only — it has not controlled a real robot.
 
+## Agricultural robots — planting, harvesting, autonomous tractors
+
+Simulation/planning only, like the rest of this layer. The catalog now
+names the agricultural families that exist in the world as parameter
+profiles (52 robot families in total): autonomous tractor, autonomous
+combine harvester, robotic planter/seeder, mechanical weeding robot,
+fruit/vegetable picking robot, farm humanoid worker, automatic
+milking robot, livestock feeding robot, greenhouse robot, plus the
+generic agricultural field robot and the spraying/mapping drone —
+each with conservative speed/payload ceilings and the standards that
+apply (ISO 18497, ISO 25119, NR-31 by analogy in Brazil...).
+
+`agricultural_work_plan(...)` plans and checks one supervised farm
+workday (jornada): planting row by row inside the geofence,
+harvesting, tilling, weeding, milking, feeding, greenhouse work and
+a humanoid carrying crates within its weight limit. The named
+supervisor confirms each workday. Work stops (red) on: a child in
+the field (total stop), a person near the harvester, an animal or
+obstacle in the path, stale telemetry, low battery/fuel, heavy rain
+in the field, a route outside the geofence, overload, or a latched
+emergency stop anyone can press. Spraying is plan-only and refused
+without a spraying licence and a named responsible professional
+(agronomist/applicator).
+
+Honest status: no real tractor, combine harvester or farm robot has
+run this. Any real use requires the manufacturer's certified adapter
+and safety layer, site risk assessment, NR/ISO compliance, a named
+responsible professional and a supervised pilot
+(simulation -> shadow -> supervised) first.
+
 ## Medication-delivery robot ("robô médico") — simulation only
 
 `automation_medical_robot.py` plans and checks a robot/humanoid bringing

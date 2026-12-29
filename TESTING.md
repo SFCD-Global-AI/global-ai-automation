@@ -4,6 +4,26 @@ Experimental project, seeking real-world testers. Every result below can
 be re-run by anyone. "Included" is not "working in your shop" until a
 third party tests it there and reports back.
 
+
+## Public test scoreboard
+
+| What | Number |
+|---|---|
+| Automated tests | 2,577 |
+| Recipes | 3,944 |
+| Everyday scenarios | 62 |
+| Real-world situations | 62 |
+| Robot families (simulation) | 52 |
+| Languages (essential phrases) | 275 |
+| Kaggle notebooks executed | 8 |
+| Coverage on Kaggle | 93% |
+
+The demo also has a "try to break it" challenge (6 refusal attempts with a
+score), one whole simulated day, an illustrative before/after, a weak-phone
+offline note, a language picker using the real essential phrases, an
+interactive "what it does NOT do", accessibility toggles and a plain-text
+test certificate.
+
 ## Kaggle (executed in Kaggle's environment, 2026-12-28)
 
 Profile: https://www.kaggle.com/globalaiautomation
@@ -36,8 +56,15 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
 - Current suite: 2,369 tests.
 
-## How to test in 10 minutes
+## How to test in 10 minutes — choose your task
 
 Demo (no install): https://sfcd-global-ai.github.io/global-ai-automation-project/
+Pick the task that looks like your life — one task is your 10 minutes:
+small shop (paperwork hour + approval stop), home & family (bill, grocery
+list, scam message), school (lesson plan, authorized pickup), health &
+caregiver (simulated medical robot), farm (rain, harvest, price spike),
+accessibility (consent-first help) or disaster plan (flood/blackout,
+official source only). Each task shows green/yellow/red and a simulated
+approve/reject stop, in English or Portuguese. Curious? Do the others too.
 Feedback in 3 answers: https://github.com/SFCD-Global-AI/global-ai-automation-project/issues/4
 Honest limits: WHAT_IT_DOES_NOT_DO.md

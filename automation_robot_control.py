@@ -141,11 +141,76 @@ ROBOT_CATALOG = {
         "max_speed_mps": 0.8, "near_people_mps": 0.3, "payload_kg": 0,
         "standards": ["ISO 13482", "IEC 80601"], "risk": "critical",
         "protocols": ["ros2", "rest"], "critical": True, "plan_only": True},
-    "agricultural_robot": {"label": "Agricultural robot / autonomous tractor",
+    "agricultural_robot": {"label": "Agricultural field robot (generic)",
         "locomotion": "wheels_or_tracks", "manipulation": "implement",
         "max_speed_mps": 3.0, "near_people_mps": 0.5, "payload_kg": 1000,
         "standards": ["ISO 18497", "ISO 25119"], "risk": "high",
-        "protocols": ["ros2", "mqtt", "isobus", "can"]},
+        "protocols": ["ros2", "mqtt", "isobus", "can"],
+        "sector": "agriculture"},
+    # --- agricultural families (simulation/planning only) ---
+    "autonomous_tractor": {"label": "Autonomous tractor",
+        "locomotion": "wheels_or_tracks", "manipulation": "implement",
+        "max_speed_mps": 3.0, "near_people_mps": 0.5, "payload_kg": 2000,
+        "standards": ["ISO 18497", "ISO 25119", "NR-31 (BR) by analogy"],
+        "risk": "high", "protocols": ["ros2", "mqtt", "isobus", "can"],
+        "sector": "agriculture",
+        "examples": "driverless tractors tilling/planting mapped fields"},
+    "autonomous_combine_harvester": {
+        "label": "Autonomous combine harvester",
+        "locomotion": "wheels_or_tracks", "manipulation": "harvester_head",
+        "max_speed_mps": 2.5, "near_people_mps": 0.3, "payload_kg": 5000,
+        "standards": ["ISO 18497", "ISO 25119", "NR-31 (BR) by analogy"],
+        "risk": "high", "protocols": ["ros2", "mqtt", "isobus", "can"],
+        "sector": "agriculture",
+        "examples": "self-driving grain harvesters following crop rows"},
+    "robotic_planter_seeder": {"label": "Robotic planter / seeder",
+        "locomotion": "wheels", "manipulation": "seed_metering",
+        "max_speed_mps": 2.0, "near_people_mps": 0.3, "payload_kg": 500,
+        "standards": ["ISO 18497", "ISO 25119"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "isobus", "can"],
+        "sector": "agriculture",
+        "examples": "solar field robots sowing seed by seed in rows"},
+    "weeding_robot": {"label": "Mechanical weeding robot",
+        "locomotion": "wheels", "manipulation": "hoe_or_laser_free_tool",
+        "max_speed_mps": 1.0, "near_people_mps": 0.3, "payload_kg": 100,
+        "standards": ["ISO 18497", "ISO 25119"], "risk": "medium",
+        "protocols": ["ros2", "mqtt"], "sector": "agriculture",
+        "examples": "camera-guided robots removing weeds between rows"},
+    "fruit_picking_robot": {"label": "Fruit / vegetable picking robot",
+        "locomotion": "wheels_or_rails", "manipulation": "soft_gripper_arm",
+        "max_speed_mps": 0.8, "near_people_mps": 0.25, "payload_kg": 100,
+        "standards": ["ISO 18497", "ISO 10218-2:2025 by analogy"],
+        "risk": "medium", "protocols": ["ros2", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "orchard/greenhouse robots picking ripe fruit gently"},
+    "farm_humanoid_worker": {"label": "Farm humanoid worker",
+        "locomotion": "biped", "manipulation": "two_arms_hands",
+        "max_speed_mps": 1.0, "near_people_mps": 0.3, "payload_kg": 20,
+        "standards": ["ISO/CD 25785-1 (draft)", "ISO 18497 by analogy",
+                      "NR-31 (BR) by analogy"], "risk": "high",
+        "protocols": ["ros2", "mqtt", "rest"], "sector": "agriculture",
+        "examples": "humanoids carrying crates and tending crop rows"},
+    "milking_robot": {"label": "Automatic milking robot",
+        "locomotion": "fixed", "manipulation": "milking_arm",
+        "max_speed_mps": 0.2, "near_people_mps": 0.1, "payload_kg": 50,
+        "standards": ["ISO 20966", "animal welfare rules"],
+        "risk": "medium", "protocols": ["opc_ua", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "voluntary milking stations cows walk into alone"},
+    "livestock_feeding_robot": {"label": "Livestock feeding robot",
+        "locomotion": "wheels_or_rails", "manipulation": "feed_dispenser",
+        "max_speed_mps": 0.8, "near_people_mps": 0.3, "payload_kg": 500,
+        "standards": ["ISO 18497", "animal welfare rules"],
+        "risk": "medium", "protocols": ["mqtt", "opc_ua", "rest"],
+        "sector": "agriculture",
+        "examples": "barn robots pushing/mixing feed along the alley"},
+    "greenhouse_robot": {"label": "Greenhouse robot",
+        "locomotion": "rails_or_wheels", "manipulation": "arm_or_sensor",
+        "max_speed_mps": 0.8, "near_people_mps": 0.25, "payload_kg": 50,
+        "standards": ["ISO 18497 by analogy", "ISO 10218-2:2025 by analogy"],
+        "risk": "medium", "protocols": ["ros2", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "rail robots scouting, pruning and picking in greenhouses"},
     "construction_robot": {"label": "Construction robot",
         "locomotion": "wheels_or_tracks", "manipulation": "tool",
         "max_speed_mps": 1.5, "near_people_mps": 0.3, "payload_kg": 500,
@@ -212,7 +277,7 @@ ROBOT_CATALOG = {
         "max_speed_mps": 10.0, "near_people_mps": 1.0, "payload_kg": 50,
         "standards": ["aviation authority rules", "pesticide rules"],
         "risk": "high", "protocols": ["mavlink", "ros2", "mqtt"],
-        "critical": True},
+        "critical": True, "sector": "agriculture"},
     "surface_vessel": {"label": "Autonomous surface vessel (USV)",
         "locomotion": "swim_surface", "manipulation": "none_or_crane",
         "max_speed_mps": 5.0, "near_people_mps": 0.5, "payload_kg": 1000,
@@ -884,6 +949,134 @@ def ros2_command_payload(robot_id: str, command: RobotCommand) -> dict:
                        "certified_layer_owns_motion": True}}
 
 
+
+# ---------------------------------------------------------- agriculture
+
+AGRICULTURAL_FAMILIES = frozenset(
+    k for k, v in ROBOT_CATALOG.items() if v.get("sector") == "agriculture")
+
+FARM_TASKS = ("plant", "harvest", "weed", "spray", "monitor", "milk",
+              "feed", "carry", "prune", "till")
+_FIELD_TASKS = ("plant", "harvest", "weed", "spray", "till", "carry")
+
+
+def agricultural_work_plan(family: str, task: str, supervisor: str = "",
+                           confirmed_by: str = "", *,
+                           people_nearby: bool = False,
+                           child_in_field: bool = False,
+                           animal_in_path: bool = False,
+                           obstacle_m: float = 99.0,
+                           energy_pct: float = 100.0,
+                           telemetry_age_s: float = 0.0,
+                           heavy_rain: bool = False,
+                           inside_geofence: bool = True,
+                           spraying_license: bool = False,
+                           responsible_professional: str = "",
+                           payload_kg: float = 0.0,
+                           speed_mps: float | None = None,
+                           estop: bool = False,
+                           rows: int = 0, row_spacing_m: float = 0.0) -> dict:
+    """Plan one supervised farm workday (jornada). Simulation only.
+
+    Planting rows, harvesting, an autonomous tractor/combine, a farm
+    humanoid, milking/feeding/greenhouse robots and spraying drones
+    are planned and checked here; nothing drives a real machine.
+    The named supervisor confirms each workday before any simulated
+    run. Spraying is plan-only and needs a spraying licence plus a
+    named responsible professional. A child in the field, a person
+    near a harvester, an animal in the path, stale telemetry, low
+    battery/fuel, heavy rain or leaving the geofence all stop work.
+    """
+    reasons: list[str] = []
+    warnings: list[str] = []
+    family = str(family or "").strip().lower()
+    task = str(task or "").strip().lower()
+    profile = ROBOT_CATALOG.get(family, {})
+    if family not in AGRICULTURAL_FAMILIES:
+        reasons.append(f"not an agricultural robot family: {family!r}")
+    if task not in FARM_TASKS:
+        reasons.append(f"unknown farm task: {task!r}")
+    if not str(supervisor or "").strip():
+        reasons.append("a named human supervisor is required")
+    if estop:
+        reasons.append("emergency stop is latched")
+    if child_in_field:
+        reasons.append("child in the field: total stop, supervisor "
+                       "clears the area before any restart")
+    if people_nearby and task == "harvest":
+        reasons.append("person near the harvester: stop harvesting")
+    elif people_nearby:
+        warnings.append("people nearby: slow ceiling applies")
+    if animal_in_path:
+        reasons.append("animal in the path: stop and wait/escalate")
+    for label, value in (("obstacle_m", obstacle_m),
+                         ("energy_pct", energy_pct),
+                         ("telemetry_age_s", telemetry_age_s),
+                         ("payload_kg", payload_kg),
+                         ("speed_mps", speed_mps)):
+        if value is not None and (not isinstance(value, (int, float))
+                                  or not math.isfinite(value)
+                                  or value < 0):
+            reasons.append(f"invalid {label}: {value!r}")
+    if isinstance(obstacle_m, (int, float)) and obstacle_m < 0.5 \
+            and task in _FIELD_TASKS:
+        reasons.append("obstacle too close")
+    if isinstance(energy_pct, (int, float)) and energy_pct < 20:
+        reasons.append("battery/fuel below safe minimum for the workday")
+    if isinstance(telemetry_age_s, (int, float)) and telemetry_age_s > 5:
+        reasons.append("telemetry is stale; machine state unknown")
+    if heavy_rain and task in _FIELD_TASKS:
+        reasons.append("heavy rain: field work suspended")
+    if not inside_geofence:
+        reasons.append("route outside the field geofence")
+    if task == "spray":
+        if not spraying_license:
+            reasons.append("spraying refused without a spraying licence")
+        if not str(responsible_professional or "").strip():
+            reasons.append("spraying needs a named responsible "
+                           "professional (agronomist/applicator)")
+        warnings.append("spraying is plan-only here; a licensed "
+                        "professional owns any real application")
+    if profile and isinstance(payload_kg, (int, float)) \
+            and payload_kg > profile.get("payload_kg", 0):
+        reasons.append("payload above family ceiling "
+                       f"({profile.get('payload_kg')} kg)")
+    if profile and speed_mps is not None and isinstance(
+            speed_mps, (int, float)) and math.isfinite(speed_mps):
+        ceiling = profile.get("near_people_mps") if people_nearby \
+            else profile.get("max_speed_mps")
+        if ceiling is not None and speed_mps > ceiling:
+            reasons.append(f"speed {speed_mps} m/s above ceiling "
+                           f"{ceiling} m/s for {family}")
+    if profile.get("risk") in ("high", "critical"):
+        warnings.append("high-risk family: supervisor confirms the workday")
+    needs_confirmation = bool(supervisor) and confirmed_by != supervisor
+    if confirmed_by and supervisor and confirmed_by != supervisor:
+        reasons.append("only the named supervisor confirms the workday")
+    decision = "red" if reasons else (
+        "yellow" if (warnings or needs_confirmation) else "green")
+    plan = []
+    if not reasons:
+        plan = [
+            "supervisor confirms this workday (jornada) by name",
+            "check geofence, people/animals clear, energy and telemetry",
+            f"simulated {task} with {family} inside the geofence",
+            "stop on person/animal/obstacle/rain; audit every decision",
+        ]
+        if task == "plant" and rows > 0:
+            plan.insert(2, f"plant {rows} rows"
+                           + (f" at {row_spacing_m} m spacing"
+                              if row_spacing_m else "")
+                           + ", row by row inside the geofence")
+    return {"ok": not reasons, "decision": decision, "executed": False,
+            "simulation": True, "family": family, "task": task,
+            "supervisor": supervisor,
+            "needs_supervisor_confirmation": needs_confirmation,
+            "reasons": reasons, "warnings": warnings, "plan": plan,
+            "rule": "simulation/planning only; no real tractor, "
+                    "harvester or robot is driven by this layer"}
+
+
 def robot_control_report() -> dict:
     """Honest state: what this layer does and what still needs hardware."""
     return {
@@ -903,6 +1096,10 @@ def robot_control_report() -> dict:
             "exception modes; fleet-wide stop",
             "voice orders in PT/EN/ES as checked drafts, never "
             "direct motion",
+            "agricultural families (autonomous tractor/combine, "
+            "planter, weeding and fruit-picking robots, farm "
+            "humanoid, milking/feeding/greenhouse robots, spraying "
+            "drone) with supervised workday plans",
         ],
         "needs_manufacturer_or_professional": [
             "the certified safety layer and real motor control",
