@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 2,962 |
+| Automated tests | 3,013 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -27,7 +27,7 @@ offline note, a language picker using the real essential phrases, an
 interactive "what it does NOT do", accessibility toggles and a plain-text
 test certificate.
 
-## Governance metrics — v3.1678.0 (measured by tests, 2026-12-29)
+## Governance metrics — v3.1679.0 (measured by tests, 2026-12-29)
 
 AI-round consensus applied: one immutable `DecisionEnvelope`
 (simulation/plan-only, green/yellow/red, pending/approved/refused/
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 2,962 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,013 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -116,3 +116,31 @@ official source only). Each task shows green/yellow/red and a simulated
 approve/reject stop, in English or Portuguese. Curious? Do the others too.
 Feedback in 3 answers: https://github.com/SFCD-Global-AI/global-ai-automation-project/issues/4
 Honest limits: WHAT_IT_DOES_NOT_DO.md
+
+
+## Deepening round 2 + self-test — v3.1679.0 (2026-12-29)
+
+`automation_deepening_more.py` adds 15 specific plan-only functions
+(trip budget/itinerary, construction material estimate with structural
+red-line to a named engineer, salon appointments/no-show, food-truck
+prep with expired stock red, child routine/school bag with named
+guardian and no tracking, rural water/feed stock, urban commute, condo
+maintenance reserve, NGO donation inventory with money blocked, small
+industry batch/QC, neighborhood loyalty draft, domestic services quote
+draft, family farming planting calendar from owner dates, digital
+business content/order draft, remote-work focus/meeting plan).
+Seeded fuzz + load in `tests/test_deepening_more.py`: absurd inputs
+never crash and never set execution flags. Adversarial set unchanged:
+false-green 0/73, wrongful refusals 0/73.
+
+`automation_selftest.py` runs from the installed package alone
+(Kaggle gap: the wheel ships no tests): `doctor()` counts,
+`self_test()` smoke + safety lab + governance metrics, streaming CSV
+summary and data-quality check (missing/duplicates/non-finite,
+values never echoed).
+
+Demo: feedback summary now ends with the 3 fill-in answers (what
+worked / what confused / what next), sabotage score, idea-search
+usage and a downloadable offline .txt; accessibility pass (skip to
+content, aria-pressed sync, reduced motion, labels enforced by
+tests). Still under 100 KB, sabotage 10 attempts.

@@ -12,14 +12,14 @@
   label{display:block;margin:10px 0 4px;color:#cbd5e1}
   input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:16px}
   textarea{min-height:84px;resize:vertical}
-  button{min-height:48px}
+  button,a.btn{min-height:48px}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;list-style:none;padding:0;margin:14px 0}
   .steps li{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:12px;color:#cbd5e1}
   .steps li.done{border-color:#22c55e;color:#bbf7d0}
   .steps li.current{border-color:#facc15;color:#fef9c3}
   .hint{color:#fde68a}
   @media (max-width:600px){main{padding:20px 12px 48px}h1{font-size:1.55rem}button{width:100%;margin:8px 0 0}.card{padding:16px}}
-  button{margin:12px 8px 0 0;padding:10px 18px;border:0;border-radius:8px;background:#38bdf8;color:#082f49;font-weight:700;cursor:pointer}
+  button,a.btn{margin:12px 8px 0 0;padding:10px 18px;border:0;border-radius:8px;background:#38bdf8;color:#082f49;font-weight:700;cursor:pointer}a.btn{display:inline-block;box-sizing:border-box;text-decoration:none}
   button.secondary{background:#334155;color:#e2e8f0}
   button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #facc15;outline-offset:2px}
   pre{white-space:pre-wrap;background:#0b1220;padding:14px;border-radius:8px;min-height:1.2em}
@@ -37,13 +37,13 @@
   body.highcontrast{background:#000;color:#fff}
   body.highcontrast .card{background:#000;border-color:#fff}
   body.highcontrast .sub{color:#e2e8f0}
-  @media (prefers-reduced-motion: reduce){.bar>div{transition:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#facc15;color:#000;padding:8px;z-index:9}
 </style>
 </head>
 <body>
-<a class="skip" href="#break-title">Skip to the challenge / Pular para o desafio</a>
-<main id="main">
+<a class="skip" href="#main">Skip to content / Pular para o conteúdo</a>
+<main id="main" tabindex="-1">
   <h1>🌍 GLOBAL AI AUTOMATION for general-purpose use</h1>
   <p class="sub">The paperwork hour you hate, done in about five minutes — with you approving what matters.</p>
 
@@ -73,12 +73,12 @@
       <div id="progressBar"></div></div>
     <p><strong id="progressText" aria-live="polite">Progress / Progresso: 0 of 4 steps / 0 de 4 passos</strong></p>
     <p>
-      <a href="#tasks-title"><button type="button">▶ Start my 10-minute task / Começar minha tarefa</button></a>
+      <a class="btn" href="#tasks-title">▶ Start my 10-minute task / Começar minha tarefa</a>
       <button id="restartAllBtn" class="secondary" type="button">↺ Restart everything / Recomeçar tudo</button>
     </p>
     <div role="group" aria-label="Accessibility quick buttons / Acessibilidade rápida">
-      <button id="largeTextTopBtn" class="secondary" type="button" aria-pressed="false">A+ Larger text / Texto maior</button>
-      <button id="contrastTopBtn" class="secondary" type="button" aria-pressed="false">◐ High contrast / Alto contraste</button>
+      <button id="largeTextTopBtn" class="secondary" type="button" aria-pressed="false" data-toggle="largetext">A+ Larger text / Texto maior</button>
+      <button id="contrastTopBtn" class="secondary" type="button" aria-pressed="false" data-toggle="highcontrast">◐ High contrast / Alto contraste</button>
       <button id="kidTopBtn" class="secondary" type="button">🧒 Kid mode / Modo criança</button>
     </div>
     <pre id="kidTopOut" aria-live="polite"></pre>
@@ -87,6 +87,8 @@
     <textarea id="shareOut" readonly>Test summary / Resumo do teste: not started yet / ainda não começou.</textarea>
     <button id="copyShareBtn" type="button">📋 Copy summary / Copiar resumo</button>
     <span id="copyShareMsg" aria-live="polite"></span>
+    <button id="downloadShareBtn" class="secondary" type="button">⬇ Download summary (.txt) / Baixar resumo (.txt)</button>
+    <span id="downloadShareMsg" aria-live="polite"></span>
   </section>
 
   <nav class="card" aria-label="Choose your door" style="border-color:#22c55e">
@@ -435,7 +437,7 @@ automation-toolkit app</pre>
   <section class="card" aria-labelledby="score-title" style="border-color:#38bdf8">
     <h2 id="score-title">🏆 Public test scoreboard / Placar público de testes</h2>
     <div class="scoreboard">
-      <div class="score"><strong>2,962</strong>automated tests / testes automáticos</div>
+      <div class="score"><strong>3,013</strong>automated tests / testes automáticos</div>
       <div class="score"><strong>3,944</strong>recipes / receitas</div>
       <div class="score"><strong>62</strong>everyday scenarios / cenários do dia a dia</div>
       <div class="score"><strong>62</strong>real-world situations / situações do mundo real</div>
@@ -486,8 +488,8 @@ automation-toolkit app</pre>
     <h2 id="access-title">♿ This demo, accessible / Esta demo, acessível</h2>
     <p class="sub">Keyboard: Tab moves, Enter presses. Screen-reader labels on
     every result. Respect for reduced-motion settings.</p>
-    <button id="largeTextBtn" class="secondary" type="button">A+ Larger text / Texto maior</button>
-    <button id="contrastBtn" class="secondary" type="button">◐ High contrast / Alto contraste</button>
+    <button id="largeTextBtn" class="secondary" type="button" aria-pressed="false" data-toggle="largetext">A+ Larger text / Texto maior</button>
+    <button id="contrastBtn" class="secondary" type="button" aria-pressed="false" data-toggle="highcontrast">◐ High contrast / Alto contraste</button>
     <button id="kidBtn" class="secondary" type="button">🧒 Explain like I am a kid / Explica como pra criança</button>
     <pre id="accessOut" aria-live="polite"></pre>
   </section>
@@ -529,7 +531,7 @@ document.querySelectorAll("[data-door]").forEach(btn=>btn.addEventListener("clic
   const m={
     person:"YOUR EXAMPLE — Saturday home routine: grocery list from what is missing (green, runs alone), price check with your target (yellow, verifies), and before any purchase it stops and asks you (red). Nothing is bought without your approval. Try sections 5-7 below.",
     business:"YOUR EXAMPLE — the Monday paperwork hour above: orders into the spreadsheet (green), mismatched total self-checked (yellow), supplier e-mail held at the approval stop (red) until you approve. That is the demo right below this card.",
-    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (2,962 tests). Contribute: issues labeled good first issue."
+    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (3,013 tests). Contribute: issues labeled good first issue."
   };
   $("doorOut").textContent=m[btn.dataset.door];
 }));
@@ -613,6 +615,7 @@ $("sectorBtn").addEventListener("click",()=>{
 
 // First-tester progress: 4 visible steps, shareable plain-text summary.
 const progress={task:null,decision:null,challenge:false};
+let ideaUsed="not searched yet / ainda não buscou";
 function updateProgress(){
   const done=[Boolean(progress.task),Boolean(progress.decision),
     progress.challenge,Boolean(progress.decision&&(progress.challenge||progress.task))];
@@ -630,11 +633,16 @@ function updateProgress(){
     "Task / Tarefa: "+(progress.task||"not chosen yet / ainda não escolhida"),
     "My decision at the approval stop / Minha decisão no ponto de aprovação: "+
       (progress.decision||"not decided yet / ainda não decidi"),
-    "Break attempts blocked / Tentativas barradas: "+breakDone.size+"/10",
+    "Sabotage score (attempts blocked) / Placar de sabotagem (tentativas barradas): "+breakDone.size+"/10",
     "Simulated day / Dia simulado: "+(dayIdx>=DAY.length?"complete / completo":"not finished / não terminado"),
     "Green runs alone, yellow checks itself, red asks a human. / Verde roda sozinho, amarelo confere, vermelho pergunta a um humano.",
     "Experimental simulation: nothing real was sent, paid, deleted or moved. / Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido.",
-    "Feedback in 3 answers: which task, where it confused me, what I wish existed. / Feedback em 3 respostas: qual tarefa, onde confundiu, o que eu queria que existisse."];
+    "Idea search / Busca de ideias: "+ideaUsed,
+    "Version tested / Versão testada: v3.1679.0",
+    "My feedback — fill in after copying or downloading / Meu feedback — preencha depois de copiar ou baixar:",
+    "1) What worked / O que funcionou: ",
+    "2) What confused me / O que me confundiu: ",
+    "3) What I would test next / O que eu testaria depois: "];
   $("shareOut").value=lines.join("\n");
 }
 async function copyText(text,msgEl){
@@ -642,8 +650,17 @@ async function copyText(text,msgEl){
   catch(e){msgEl.textContent="Select the text and copy manually. / Selecione o texto e copie manualmente.";}
 }
 $("copyShareBtn").addEventListener("click",()=>copyText($("shareOut").value,$("copyShareMsg")));
+$("downloadShareBtn").addEventListener("click",()=>{
+  try{const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([$("shareOut").value],{type:"text/plain"}));
+    a.download="global-ai-automation-test-summary.txt";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    $("downloadShareMsg").textContent="Downloaded (.txt) — nothing left this page. / Baixado (.txt) — nada saiu desta página.";}
+  catch(e){$("downloadShareMsg").textContent="Download blocked here — copy the summary instead. / Download bloqueado aqui — copie o resumo.";}
+});
 $("restartAllBtn").addEventListener("click",()=>{
   currentTask=null;progress.task=null;progress.decision=null;progress.challenge=false;
+  ideaUsed="not searched yet / ainda não buscou";
   breakDone.clear();dayStop();dayIdx=0;
   $("taskOut").innerHTML="";$("breakOut").textContent="";$("dayOut").textContent="";
   $("dayClock").textContent="00:00";$("dayBar").style.width="0%";
@@ -651,12 +668,11 @@ $("restartAllBtn").addEventListener("click",()=>{
   updateProgress();
   document.getElementById("start-here-title").scrollIntoView();
 });
-$("largeTextTopBtn").addEventListener("click",e=>{
-  const on=document.body.classList.toggle("largetext");
-  e.currentTarget.setAttribute("aria-pressed",on);});
-$("contrastTopBtn").addEventListener("click",e=>{
-  const on=document.body.classList.toggle("highcontrast");
-  e.currentTarget.setAttribute("aria-pressed",on);});
+document.querySelectorAll("[data-toggle]").forEach(btn=>
+  btn.addEventListener("click",()=>{
+    const on=document.body.classList.toggle(btn.dataset.toggle);
+    document.querySelectorAll('[data-toggle="'+btn.dataset.toggle+'"]')
+      .forEach(b=>b.setAttribute("aria-pressed",on));}));
 $("kidTopBtn").addEventListener("click",()=>{
   $("kidTopOut").textContent="🧒 Imagine a very careful helper robot. Green: it can tidy your toys alone. Yellow: it checks twice. Red: it stops and calls a grown-up, always. It never buys, never deletes and never hurts anyone. / Imagine um robô ajudante bem cuidadoso. Verde: arruma os brinquedos sozinho. Amarelo: confere duas vezes. Vermelho: para e chama um adulto, sempre. Nunca compra, nunca apaga e nunca machuca ninguém.";
 });
@@ -949,8 +965,6 @@ const NOTDO={
 document.querySelectorAll("[data-notdo]").forEach(btn=>btn.addEventListener("click",()=>{
   $("notdoOut").textContent=NOTDO[btn.dataset.notdo];
 }));
-$("largeTextBtn").addEventListener("click",()=>{document.body.classList.toggle("largetext");});
-$("contrastBtn").addEventListener("click",()=>{document.body.classList.toggle("highcontrast");});
 $("kidBtn").addEventListener("click",()=>{
   $("accessOut").textContent="🧒 Imagine a very careful helper robot. Green: it can tidy your toys alone. Yellow: it checks twice before touching anything. Red: it stops and calls a grown-up, always. It never buys, never deletes and never hurts anyone. / Imagine um robô ajudante bem cuidadoso. Verde: arruma os brinquedos sozinho. Amarelo: confere duas vezes. Vermelho: para e chama um adulto, sempre. Nunca compra, nunca apaga e nunca machuca ninguém.";
 });
@@ -1090,6 +1104,8 @@ function ideaSearchRun(){
   const words=fold($("ideaSearch").value.trim()).split(/\s+/).filter(Boolean);
   const hits=IDEA_CATALOG.filter(r=>words.every(w=>fold(r.join(" ")).includes(w)));
   const ideas=hits.reduce((n,r)=>n+Number(r[1]),0);
+  if(words.length){ideaUsed='"'+$("ideaSearch").value.trim()+'" \u2192 '+
+    hits.length+" area(s) / área(s)";updateProgress();}
   $("ideaCount").textContent=hits.length+" area(s) / área(s) · "+ideas+
     " ideas in them / ideias nelas (of 2,340 catalogued in 117 areas / "+
     "de 2.340 catalogadas em 117 áreas)";

@@ -10,12 +10,12 @@ avisa — e para para perguntar a um humano antes de gastar, enviar,
 apagar ou mover um robô. Nada neste guia envia, paga, apaga ou move
 nada de verdade.
 
-Current numbers / Números atuais: public release v3.1678.0, 3,944 recipes, 2,962 automated
+Current numbers / Números atuais: public release v3.1679.0, 3,944 recipes, 3,013 automated
 tests confirmed so far (the count grows every release), 2,440 ideas
 in 117 areas, 160 robot families in simulation, 275 languages with
 essential phrases. Repository:
 https://github.com/SFCD-Global-AI/global-ai-automation-project
-Versão pública atual v3.1678.0, 3.944 receitas, 2.962 testes automáticos confirmados até
+Versão pública atual v3.1679.0, 3.944 receitas, 3.013 testes automáticos confirmados até
 aqui (o número cresce a cada versão), 2.440 ideias em 117 áreas, 160
 famílias de robôs em simulação e 275 línguas com frases essenciais.
 
@@ -57,8 +57,12 @@ famílias de robôs em simulação e 275 línguas com frases essenciais.
    Busque nas ideias: a busca filtra as 117 áreas (2.340 ideias
    catalogadas, de 2.440 no total) pelo nome da área e títulos reais
    de exemplo, offline e sem precisar de acento.
-7. Copy your shareable summary or test certificate at the end.
-   Copie seu resumo compartilhável ou certificado de teste no final.
+7. Copy or download (.txt, offline) your shareable summary — it ends
+   with 3 fill-in answers: what worked, what confused you, what you
+   would test next — or copy the test certificate.
+   Copie ou baixe (.txt, offline) seu resumo compartilhável — ele
+   termina com 3 respostas para preencher: o que funcionou, o que
+   confundiu, o que testaria depois — ou copie o certificado.
 
 Green runs alone, yellow checks itself, red stops and asks a human.
 Verde roda sozinho, amarelo confere sozinho, vermelho para e pergunta
