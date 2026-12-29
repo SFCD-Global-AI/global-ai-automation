@@ -4,6 +4,8 @@ GLOBAL AI AUTOMATION for general-purpose use is an open-source safety
 and automation layer. Recipes plan, draft, check, alert and supervise.
 They do not buy, pay, send, delete or move a real machine by default.
 
+First time testing for someone else? See [QUICK_TEST.md](QUICK_TEST.md): 10 minutes, no install, feedback in 3 answers (PT/EN).
+
 ## Install
 
 ```bash

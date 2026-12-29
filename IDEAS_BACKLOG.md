@@ -1,6 +1,6 @@
 # Ideas backlog — thousands of possible automations
 
-Requested by San on 25/12/2026. Each item can become a recipe
+Requested for the project on 25/12/2026. Each item can become a recipe
 with planning, checklists, alerts and human supervision.
 Safety line stays: no direct control of machines, vehicles,
 drones or medical devices; no diagnosis, prescription or cure
@@ -391,7 +391,7 @@ safety, training, customer care, finance planning, maintenance,
 reporting and accessibility variants — thousands of possible
 recipes in total, added gradually with tests and human control.
 
-## Family, freelance, community, planet and future (San, 25/12/2026)
+## Family, freelance, community, planet and future (25/12/2026)
 351. Family album organized with consent
 352. Family tree and grandparents' stories
 353. Wedding, baby shower and graduation planning
@@ -410,7 +410,7 @@ recipes in total, added gradually with tests and human control.
 366. Humanoids helping at home, hospital and school
 367. Cars, drones and boats working alone with a human watching
 
-## 1,000 more examples by sector and task (San, 25/12/2026)
+## 1,000 more examples by sector and task (25/12/2026)
 368. home: daily schedule
 369. home: weekly planner
 370. home: monthly calendar
@@ -1412,7 +1412,7 @@ recipes in total, added gradually with tests and human control.
 1366. storage facility: monthly calendar
 1367. storage facility: inventory tracker
 
-## All sectors (San, 25/12/2026)
+## All sectors (25/12/2026)
 Every legitimate sector is in scope: home, family, health
 support, medicine production quality, disease research support,
 education, science, technology, software, data, AI, robotics,
@@ -1450,3 +1450,17 @@ policy and no sector, recipe or contributor can override it.
 - Simulações (abrir domingo, dívidas, preço justo, posso comprar) dependem dos números registrados pela pessoa/comunidade; não são promessa nem conselho financeiro.
 - Itens 84, 86, 91-94, 96, 99 são roteiros/templates em COMMUNITY.md: nenhum vídeo gravado, cartaz impresso, história coletada ou conselho formado.
 - Módulos novos registrados no pyproject; manifesto/demo/versão ficam para a rodada de publicação.
+
+## Auditoria de funcionamento (29/12/2026)
+Corrigido: placares públicos desatualizados (testes/famílias), "1160
+famílias" por erro de edição, README duplicado e trecho de código que
+não rodava ao copiar, PT/ES citando 100 línguas em vez de 275, imports
+mortos, nome do criador em documentos públicos (anonimato), CI
+compilando só 6 módulos. Testes de regressão em
+tests/test_audit_consistency.py travam números públicos ao código.
+Lacunas honestas: números históricos datados (CHANGELOG, tabelas
+Kaggle do TESTING.md) ficam como estavam na data; JS da demo conferido
+por sintaxe e fiação de ids, não em navegador real nesta auditoria;
+matriz Windows/macOS do CI não roda localmente; contagem de testes nos
+placares precisa atualizar a cada rodada que adicionar testes (o
+teste de consistência cobra isso).

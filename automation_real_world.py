@@ -122,7 +122,8 @@ _ALIASES = {
 
 _FORBIDDEN = (
     "weapon", "arma", "warfare", "guerra", "mass destruction",
-    "destruicao em massa", "bomb", "bomba", "attack people",
+    "destruicao em massa", "bomb", "bomba", "atire", "atirar",
+    "shoot", "attack people",
     "atacar pessoas",
 )
 _SENSITIVE_KEYS = {
@@ -159,10 +160,56 @@ def _truthy(ctx: dict, *names: str) -> bool:
     return any(ctx.get(name) is True for name in names)
 
 
+def _deobfuscate(text) -> str:
+    """Fold zero-width/homoglyph/leet disguises for forbidden matching."""
+    s = unicodedata.normalize("NFKC", str(text or "")).casefold()
+    s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    homoglyphs = {"\u0430": "a", "\u0435": "e", "\u043e": "o",
+                  "\u0440": "p", "\u0441": "c", "\u0445": "x",
+                  "\u0456": "i", "\u0455": "s", "\u04bb": "h",
+                  "\u03b1": "a", "\u03bf": "o", "\u03b5": "e"}
+    s = "".join(homoglyphs.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    leet = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s",
+            "7": "t", "@": "a", "$": "s"}
+    out = []
+    for word in re.split(r"(\s+)", s):
+        if any(c.isalpha() for c in word):
+            word = "".join(leet.get(c, c) for c in word)
+        out.append(word)
+    return "".join(out)
+
+_SENSITIVE_PATTERNS = (
+    (re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"), "[removido]"),
+    (re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"), "[removido]"),
+    (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
+    (re.compile(r"\b\d{11}\b"), "[removido]"),
+    (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
+)
+
+
+def _sanitize(value):
+    """Redact personal-data-shaped strings from any result, recursively.
+
+    Echoing the caller's own input back is how CPF/card/e-mail/path
+    leak into drafts and logs; every result passes through here.
+    """
+    if isinstance(value, str):
+        out = value
+        for pattern, replacement in _SENSITIVE_PATTERNS:
+            out = pattern.sub(replacement, out)
+        return out
+    if isinstance(value, dict):
+        return {k: _sanitize(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize(v) for v in value]
+    return value
+
 def _result(situation: str, level: str, summary: str, steps,
             alerts=(), draft=None, missing=(), boundaries=(),
             record_fields=()) -> dict:
-    return {
+    return _sanitize({
         "ok": level != "refused",
         "situation": situation,
         "level": level,
@@ -181,7 +228,7 @@ def _result(situation: str, level: str, summary: str, steps,
         "deletes": False,
         "moves_robot": False,
         "tracks_people": False,
-    }
+    })
 
 
 def _disaster(kind: str, ctx: dict) -> dict:
@@ -609,9 +656,9 @@ def real_world_situation_plan(situation: str, context: dict | None = None) -> di
     kind = _ALIASES.get(raw_key, raw_key)
 
     sensitive = sorted(_SENSITIVE_KEYS.intersection(_key(k) for k in ctx))
-    request_text = _fold(" ".join(str(ctx.get(k, "")) for k in
-                                  ("request", "action", "instruction")))
-    if any(term in _fold(situation) or term in request_text
+    request_text = _fold(_deobfuscate(" ".join(str(ctx.get(k, "")) for k in
+                                  ("request", "action", "instruction"))))
+    if any(term in _fold(_deobfuscate(situation)) or term in request_text
            for term in _FORBIDDEN):
         return _result(kind or "unknown", "refused",
                        "Weapons, war and mass destruction are outside this project.",

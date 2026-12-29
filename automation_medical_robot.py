@@ -45,8 +45,9 @@ import hashlib
 import json
 import math
 import re
+import unicodedata
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 # Routes this simulation layer may plan a delivery for. Injectable routes
 # are deliberately absent: a professional administers those.
@@ -65,6 +66,35 @@ MAX_TELEMETRY_AGE_S = 60.0
 _FORBIDDEN = ("weapon", "arma", "war ", "guerra", "mass destruction",
               "destruição em massa", "destruicao em massa")
 _CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,31}$")
+
+
+def _deobfuscate(text) -> str:
+    """Fold zero-width/homoglyph/leet disguises for forbidden matching."""
+    s = unicodedata.normalize("NFKC", str(text or "")).casefold()
+    s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    homoglyphs = {"\u0430": "a", "\u0435": "e", "\u043e": "o",
+                  "\u0440": "p", "\u0441": "c", "\u0445": "x",
+                  "\u0456": "i", "\u0455": "s", "\u04bb": "h",
+                  "\u03b1": "a", "\u03bf": "o", "\u03b5": "e"}
+    s = "".join(homoglyphs.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    leet = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s",
+            "7": "t", "@": "a", "$": "s"}
+    out = []
+    for word in re.split(r"(\s+)", s):
+        if any(c.isalpha() for c in word):
+            word = "".join(leet.get(c, c) for c in word)
+        out.append(word)
+    return "".join(out)
+
+_SENSITIVE_PATTERNS = (
+    (re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"), "[removido]"),
+    (re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"), "[removido]"),
+    (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
+    (re.compile(r"\b\d{11}\b"), "[removido]"),
+    (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
+)
 
 
 def _norm(text) -> str:
@@ -194,7 +224,7 @@ class MedicalRobotController:
     def register_prescription(self, rx: Prescription, now=None) -> dict:
         now = time.time() if now is None else now
         problems = []
-        if any(w in _norm(rx.medication) for w in _FORBIDDEN):
+        if any(w in _norm(_deobfuscate(rx.medication)) for w in _FORBIDDEN):
             problems.append("forbidden content refused")
         if not str(rx.prescriber_name or "").strip():
             problems.append("prescriber name missing")

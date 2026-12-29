@@ -8,7 +8,7 @@ about this project, they are wrong.
   confirmation and audit. Red actions stop and ask the human.
 - **It does not drive vehicles, fly drones, or move real robots by
   itself.** Robot control today is a supervised simulation layer
-  (60 families). Real motion belongs to each manufacturer's certified
+  (160 families). Real motion belongs to each manufacturer's certified
   safety layer, with a named responsible professional and a supervised
   pilot. No real robot has run this project yet.
 - **It does not command medical devices, industrial machinery, trains,
@@ -24,7 +24,7 @@ about this project, they are wrong.
   public demo runs entirely in your browser; nothing you type leaves
   the page. The toolkit core has zero dependencies and works offline.
 - **It is not finished or proven in the real world yet.** It is
-  experimental: 3,944 recipes and 2,359 automated tests, still seeking
+  experimental: 3,944 recipes and 2,832 automated tests, still seeking
   real-world testers. "Included" is not "working in your shop" until
   someone tests it there and reports back.
 - **275 languages means essential phrases**, marked for native-speaker

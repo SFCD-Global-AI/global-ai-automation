@@ -40,7 +40,7 @@ Report privately via SECURITY.md. Maintainers can revert, revoke
 recipes, block accounts and publish an advisory. The project stays
 open — bad-faith actors lose access, good contributors keep it.
 
-## Use policy (San, 2026-12-25)
+## Use policy (2026-12-25)
 
 GLOBAL AI AUTOMATION for general-purpose use is for everything legitimate:
 home, work, study, business, health routines, industry, hospitals

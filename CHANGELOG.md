@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.1674.0] - 2026-12-29
+- 3,944 recipes, 2,832 tests, 275 languages, 160 robot families, 1,100 ideas. Deep testing round: 8,836 adversarial calls on new modules, giant-text hang fixed, 52 personal-data echoes sanitized to zero, disguised forbidden requests blocked, loose approval tightened, 93% coverage on new modules. Full audit: public numbers consistent, README code snippet fixed, creator name removed from public docs (license unchanged by owner choice), CI compiles all 26 modules, consistency test fails if scoreboard goes stale. Adversarial round 2 from 6 external AIs applied: prescription validity required and expired never green, ambiguous decimal comma rejected, confirmation invalidated by later dose change, duplicate idea IDs rejected, drone delivery code unverified is red block, battery over 100% invalid, locker never presumes verification, nursery crates never negative, stopped_for_person explicit. Demo improved for first-time real testers: start-here screen PT/EN, 4-step progress, editable examples, copyable summary, guided break-it and simulated day, mobile/accessibility, QUICK_TEST.md guide. Experimental/simulated status unchanged; no real robot or drone operated.
+
 ## [3.1673.0] - 2026-12-29
 - 3,944 recipes, 2,776 tests, 275 languages, 160 robot families. 100 ideas implemented (92 code+tests, 8 documents/templates) plus handwritten-prescription reading simulation: low-confidence words ask, ambiguous medicine/dose/route is red and never guesses, look-alike medicine names flagged, plain-language medicine card only after pharmacist/doctor confirms the exact reading. Robot professions: 94 new families (120 profession families in 36 areas) including street sweepers/garis, mail carriers, e-commerce delivery, construction, kitchen, retail, logistics, industry, energy, airport, hospitality, laboratory, forest, aquaculture, museum, sport, media. Drone delivery deepened: food, pharmacy, urgent document, rural, building and pickup-point drones with licensing, weather, battery reserve, lost-signal plan and drone-vs-human choice. 1,000 new ideas in 50 areas implemented as supervised parameterized recipes (IDEAS_1000.md), adapted originally from formats that work in the world, none executes/sends/spends/deletes/moves robots/tracks people. Experimental/simulated status unchanged; no real robot or drone operated.
 
@@ -281,7 +284,7 @@
   GOVERNANCE.md.
 
 ## [0.38.0] - 2026-12-25
-- Meta AI suggestions (via San): THREAT_MODEL.md, caregiver support,
+- Meta AI suggestions (via the project owner): THREAT_MODEL.md, caregiver support,
   planned undo, consequence simulation, rule conflict check and
   mandatory risk levels (LOW/MEDIUM/HIGH/CRITICAL).
 

@@ -8,10 +8,20 @@ dispensed or administered -- this is a reading-grading simulation.
 import unittest
 
 from automation_prescription_reading import (
-    analyze_prescription_reading, build_medication_card,
-    confirm_reading, edit_distance, look_alike_candidates,
-    name_similarity, prescription_reading_report, refuse_prescribing,
+    analyze_prescription_reading as _analyze_raw,
+    build_medication_card, confirm_reading, edit_distance,
+    look_alike_candidates, name_similarity,
+    prescription_reading_report, refuse_prescribing,
 )
+
+
+def analyze_prescription_reading(*args, **kwargs):
+    # Validity is explicit since the adversarial round 2: the clean
+    # fixtures declare a future expiry; regression tests for missing/
+    # expired validity call _analyze_raw directly.
+    kwargs.setdefault("prescription_expires_on", "2099-01-01")
+    kwargs.setdefault("today", "2026-12-29")
+    return _analyze_raw(*args, **kwargs)
 
 
 def clean_line(**over):

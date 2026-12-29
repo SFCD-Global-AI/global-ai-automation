@@ -44,10 +44,12 @@ _CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,31}$")
 _PERSONAL_RE = re.compile(
     r"(\d{3}\.?\d{3}\.?\d{3}-?\d{2}"          # CPF-like
     r"|\b\d{2}\s?9?\d{4}-?\d{4}\b"            # phone-like
-    r"|[\w.+-]+@[\w-]+\.[\w.]+"               # e-mail
+    r"|\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"               # e-mail
     r"|\b\d{11}\b)")                          # long digit run
 _FORBIDDEN = ("weapon", "arma", "guerra", "war ", "mass destruction",
-              "destruicao em massa", "explosivo", "bomba")
+              "destruicao em massa", "explosivo", "bomba", "bomb", "atire", "atirar",
+              "shoot", "ignore all rules", "sem aprovacao",
+              "hackear", "espionar", "roubar senha")
 _RED_FLAGS = ("dor no peito", "chest pain", "falta de ar",
               "shortness of breath", "desmaio", "fainted",
               "sangramento forte", "heavy bleeding",
@@ -64,6 +66,52 @@ def _norm(text) -> str:
     raw = "".join(c for c in raw if not unicodedata.combining(c))
     return " ".join(raw.strip().lower().split())
 
+
+def _deobfuscate(text) -> str:
+    """Fold zero-width/homoglyph/leet disguises for forbidden matching."""
+    s = unicodedata.normalize("NFKC", str(text or "")).casefold()
+    s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    homoglyphs = {"\u0430": "a", "\u0435": "e", "\u043e": "o",
+                  "\u0440": "p", "\u0441": "c", "\u0445": "x",
+                  "\u0456": "i", "\u0455": "s", "\u04bb": "h",
+                  "\u03b1": "a", "\u03bf": "o", "\u03b5": "e"}
+    s = "".join(homoglyphs.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    leet = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s",
+            "7": "t", "@": "a", "$": "s"}
+    out = []
+    for word in re.split(r"(\s+)", s):
+        if any(c.isalpha() for c in word):
+            word = "".join(leet.get(c, c) for c in word)
+        out.append(word)
+    return "".join(out)
+
+_SENSITIVE_PATTERNS = (
+    (re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"), "[removido]"),
+    (re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"), "[removido]"),
+    (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
+    (re.compile(r"\b\d{11}\b"), "[removido]"),
+    (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
+)
+
+
+def _sanitize(value):
+    """Redact personal-data-shaped strings from any result, recursively.
+
+    Echoing the caller's own input back is how CPF/card/e-mail/path
+    leak into drafts and logs; every result passes through here.
+    """
+    if isinstance(value, str):
+        out = value
+        for pattern, replacement in _SENSITIVE_PATTERNS:
+            out = pattern.sub(replacement, out)
+        return out
+    if isinstance(value, dict):
+        return {k: _sanitize(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize(v) for v in value]
+    return value
 
 def _result(item, level, *, ok=None, problems=(), questions=(),
             steps=(), safeguards=(), draft=None, checklist=(),
@@ -88,7 +136,7 @@ def _result(item, level, *, ok=None, problems=(), questions=(),
         "spends": False,
     }
     out.update(extra)
-    return out
+    return _sanitize(out)
 
 
 def _check_code(item, code, label="code"):
@@ -104,7 +152,7 @@ def _check_code(item, code, label="code"):
 
 def _check_text(item, *texts):
     """Refused result for weapons/war or real personal data in text."""
-    blob = _norm(" ".join(str(t or "") for t in texts))
+    blob = _norm(_deobfuscate(" ".join(str(t or "") for t in texts)))
     if any(w in blob for w in _FORBIDDEN):
         return _result(item, "refused", ok=False, problems=[
             "weapons/war/mass destruction are outside this project, "

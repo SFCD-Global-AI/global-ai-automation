@@ -13,7 +13,7 @@ por padrão, com limites, confirmação e auditoria definidos pelo dono.
 
 ## Autônomo por exceção
 
-**Direção:** automação máxima — sem botões e sem supervisão onde for seguro, reversível e pré-autorizado, para todos os setores que existem no mundo. Humanos decidem apenas risco, irreversibilidade ou dúvida real; segurança nunca é removida. O controle de robôs hoje é uma camada supervisionada em simulação (60 famílias de robôs, movimento desligado por padrão, parada de emergência que qualquer pessoa aperta); nenhum robô real rodou ainda — cada fabricante/modelo precisa do seu adaptador certificado e de piloto supervisionado. Veja [ROBOTS.md](ROBOTS.md).
+**Direção:** automação máxima — sem botões e sem supervisão onde for seguro, reversível e pré-autorizado, para todos os setores que existem no mundo. Humanos decidem apenas risco, irreversibilidade ou dúvida real; segurança nunca é removida. O controle de robôs hoje é uma camada supervisionada em simulação (160 famílias de robôs, movimento desligado por padrão, parada de emergência que qualquer pessoa aperta); nenhum robô real rodou ainda — cada fabricante/modelo precisa do seu adaptador certificado e de piloto supervisionado. Veja [ROBOTS.md](ROBOTS.md).
 
 - **Verde:** trabalho conhecido, seguro, reversível e pré-autorizado roda sozinho.
 - **Amarelo:** problema pequeno é verificado, reparado ou desfeito.
@@ -37,7 +37,7 @@ a demonstração clicável em `docs/index.html`.
 
 ## Línguas e acessibilidade
 
-Frases essenciais e catálogo principal (26 textos) completos em 100
+Frases essenciais e catálogo principal (26 textos) completos em 275
 línguas, marcados para revisão por falantes nativos antes de uso
 crítico. Documentos completos em inglês, português e espanhol. Língua de sinais é a local,
 com intérpretes qualificados — o projeto nunca inventa sinais.

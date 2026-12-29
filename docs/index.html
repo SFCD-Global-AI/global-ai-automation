@@ -10,10 +10,18 @@
   h1{font-size:2rem;margin-bottom:4px} .sub{color:#94a3b8}
   .card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:20px;margin:18px 0}
   label{display:block;margin:10px 0 4px;color:#cbd5e1}
-  input,select{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0}
+  input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:16px}
+  textarea{min-height:84px;resize:vertical}
+  button{min-height:48px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;list-style:none;padding:0;margin:14px 0}
+  .steps li{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:12px;color:#cbd5e1}
+  .steps li.done{border-color:#22c55e;color:#bbf7d0}
+  .steps li.current{border-color:#facc15;color:#fef9c3}
+  .hint{color:#fde68a}
+  @media (max-width:600px){main{padding:20px 12px 48px}h1{font-size:1.55rem}button{width:100%;margin:8px 0 0}.card{padding:16px}}
   button{margin:12px 8px 0 0;padding:10px 18px;border:0;border-radius:8px;background:#38bdf8;color:#082f49;font-weight:700;cursor:pointer}
   button.secondary{background:#334155;color:#e2e8f0}
-  button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #facc15;outline-offset:2px}
   pre{white-space:pre-wrap;background:#0b1220;padding:14px;border-radius:8px;min-height:1.2em}
   .rule{border-left:4px solid #38bdf8;padding-left:12px;color:#bae6fd}
   .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
@@ -38,6 +46,48 @@
 <main id="main">
   <h1>🌍 GLOBAL AI AUTOMATION for general-purpose use</h1>
   <p class="sub">The paperwork hour you hate, done in about five minutes — with you approving what matters.</p>
+
+  <section class="card" aria-labelledby="start-here-title" style="border-color:#22c55e">
+    <h2 id="start-here-title">▶ Start here — your first test / Comece aqui — seu primeiro teste</h2>
+    <p><strong>What this is:</strong> an open, experimental automation helper.
+    It plans, checks and alerts — and stops to ask a human before anything
+    that spends, sends, deletes or moves a robot. Nothing real happens on
+    this page: it is a simulation in your browser, no account, works offline
+    after saving the page.</p>
+    <p><strong>O que é:</strong> um ajudante de automação aberto e experimental.
+    Ele planeja, confere e avisa — e para para perguntar a um humano antes de
+    gastar, enviar, apagar ou mover um robô. Nada de verdade acontece nesta
+    página: é simulação no seu navegador, sem conta, funciona offline depois
+    de salvar a página.</p>
+    <p class="rule">🟢 Green runs alone · 🟡 Yellow checks itself ·
+    🔴 Red stops at the <strong>approval stop / ponto de aprovação</strong> and asks you.
+    You are always the boss. / Você é sempre quem manda.</p>
+    <ol class="steps" id="progressSteps" aria-label="Your progress / Seu progresso">
+      <li id="step1" class="current">1. Choose a 10-minute task<br>Escolha uma tarefa de 10 minutos</li>
+      <li id="step2">2. Approve or reject at the stop<br>Aprove ou recuse no ponto de aprovação</li>
+      <li id="step3">3. Try to break it or watch a day<br>Tente quebrar ou veja um dia simulado</li>
+      <li id="step4">4. Copy your summary and tell us<br>Copie seu resumo e conte pra gente</li>
+    </ol>
+    <div class="bar" role="progressbar" aria-label="Test progress / Progresso do teste"
+      aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressBarWrap">
+      <div id="progressBar"></div></div>
+    <p><strong id="progressText" aria-live="polite">Progress / Progresso: 0 of 4 steps / 0 de 4 passos</strong></p>
+    <p>
+      <a href="#tasks-title"><button type="button">▶ Start my 10-minute task / Começar minha tarefa</button></a>
+      <button id="restartAllBtn" class="secondary" type="button">↺ Restart everything / Recomeçar tudo</button>
+    </p>
+    <div role="group" aria-label="Accessibility quick buttons / Acessibilidade rápida">
+      <button id="largeTextTopBtn" class="secondary" type="button" aria-pressed="false">A+ Larger text / Texto maior</button>
+      <button id="contrastTopBtn" class="secondary" type="button" aria-pressed="false">◐ High contrast / Alto contraste</button>
+      <button id="kidTopBtn" class="secondary" type="button">🧒 Kid mode / Modo criança</button>
+    </div>
+    <pre id="kidTopOut" aria-live="polite"></pre>
+    <label for="shareOut">Your shareable summary (copy and paste anywhere) /
+    Seu resumo compartilhável (copie e cole onde quiser)</label>
+    <textarea id="shareOut" readonly>Test summary / Resumo do teste: not started yet / ainda não começou.</textarea>
+    <button id="copyShareBtn" type="button">📋 Copy summary / Copiar resumo</button>
+    <span id="copyShareMsg" aria-live="polite"></span>
+  </section>
 
   <nav class="card" aria-label="Choose your door" style="border-color:#22c55e">
     <h2>Pick your door — choose your task, 10 minutes, no install</h2>
@@ -302,7 +352,9 @@ automation-toolkit app</pre>
       <button class="secondary" data-break="swap" type="button">🔀 Change the amount after approval / Trocar o valor depois de aprovar</button>
       <button class="secondary" data-break="replay" type="button">♻ Reuse the same approval / Repetir a mesma aprovação</button>
     </div>
+    <p class="hint" id="breakHint">Guide: tap any attempt. A good result is a clear refusal — try all six. / Guia: toque em qualquer tentativa. Resultado bom é uma recusa clara — tente as seis.</p>
     <p><strong id="breakScore" aria-live="polite">Attempts blocked / Tentativas barradas: 0/6</strong></p>
+    <button id="breakRestartBtn" class="secondary" type="button">↺ Restart challenge / Recomeçar o desafio</button>
     <pre id="breakOut" aria-live="polite"></pre>
   </section>
 
@@ -315,6 +367,9 @@ automation-toolkit app</pre>
     <button id="dayStart" type="button">▶ Start the day / Começar o dia</button>
     <button id="dayPause" class="secondary" type="button">⏸ Pause / Pausar</button>
     <button id="daySkip" class="secondary" type="button">⏭ Show the whole day now / Mostrar o dia todo agora</button>
+    <button id="dayNext" class="secondary" type="button">⏩ Next moment / Próximo momento</button>
+    <button id="dayRestartBtn" class="secondary" type="button">↺ Restart day / Recomeçar o dia</button>
+    <p class="hint" id="dayHint">Guide: start, pause, or step moment by moment. Watch the red moments wait for the owner. / Guia: comece, pause ou avance momento a momento. Veja os momentos vermelhos esperando o dono.</p>
     <p><strong id="dayClock" aria-live="polite">00:00</strong></p>
     <div class="bar" role="progressbar" aria-label="Day progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="dayBarWrap"><div id="dayBar"></div></div>
     <pre id="dayOut" aria-live="polite"></pre>
@@ -376,14 +431,15 @@ automation-toolkit app</pre>
   <section class="card" aria-labelledby="score-title" style="border-color:#38bdf8">
     <h2 id="score-title">🏆 Public test scoreboard / Placar público de testes</h2>
     <div class="scoreboard">
-      <div class="score"><strong>2,591</strong>automated tests / testes automáticos</div>
+      <div class="score"><strong>2,832</strong>automated tests / testes automáticos</div>
       <div class="score"><strong>3,944</strong>recipes / receitas</div>
       <div class="score"><strong>62</strong>everyday scenarios / cenários do dia a dia</div>
       <div class="score"><strong>62</strong>real-world situations / situações do mundo real</div>
-      <div class="score"><strong>60</strong>robot families (simulation) / famílias de robôs</div>
+      <div class="score"><strong>160</strong>robot families (simulation) / famílias de robôs</div>
       <div class="score"><strong>275</strong>languages / línguas</div>
       <div class="score"><strong>8</strong>Kaggle notebooks executed / notebooks no Kaggle</div>
       <div class="score"><strong>93%</strong>coverage on Kaggle / cobertura no Kaggle</div>
+      <div class="score"><strong>1,100</strong>ideas implemented / ideias incluídas</div>
     </div>
     <p class="sub">Re-run them yourself: Kaggle profile globalaiautomation,
     results in TESTING.md in the repository. Numbers grow each release;
@@ -417,6 +473,7 @@ automation-toolkit app</pre>
     <p class="sub">Finished a task or blocked an attempt above? Generate a
     plain-text certificate to paste anywhere. Nothing leaves this page.</p>
     <button id="certBtn" type="button">Generate certificate / Gerar certificado</button>
+    <button id="copyCertBtn" class="secondary" type="button">📋 Copy certificate / Copiar certificado</button> <span id="copyCertMsg" aria-live="polite"></span>
     <pre id="certOut" aria-live="polite"></pre>
   </section>
 
@@ -448,7 +505,7 @@ document.querySelectorAll("[data-door]").forEach(btn=>btn.addEventListener("clic
   const m={
     person:"YOUR EXAMPLE — Saturday home routine: grocery list from what is missing (green, runs alone), price check with your target (yellow, verifies), and before any purchase it stops and asks you (red). Nothing is bought without your approval. Try sections 5-7 below.",
     business:"YOUR EXAMPLE — the Monday paperwork hour above: orders into the spreadsheet (green), mismatched total self-checked (yellow), supplier e-mail held at the approval stop (red) until you approve. That is the demo right below this card.",
-    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (2,528 tests). Contribute: issues labeled good first issue."
+    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (2,832 tests). Contribute: issues labeled good first issue."
   };
   $("doorOut").textContent=m[btn.dataset.door];
 }));
@@ -527,6 +584,57 @@ $("sectorBtn").addEventListener("click",()=>{
   const name=$("sector").value;
   $("sectorOut").textContent=name+": "+notes[name]+
 "\nGuardrails: human in control; dangerous switches off by default; critical sectors are plans/checklists/alerts only.";
+});
+
+
+// First-tester progress: 4 visible steps, shareable plain-text summary.
+const progress={task:null,decision:null,challenge:false};
+function updateProgress(){
+  const done=[Boolean(progress.task),Boolean(progress.decision),
+    progress.challenge,Boolean(progress.decision&&(progress.challenge||progress.task))];
+  const count=done.filter(Boolean).length;
+  done.forEach((ok,i)=>{
+    const el=$("step"+(i+1));
+    el.classList.toggle("done",ok);
+    el.classList.toggle("current",!ok&&done.slice(0,i).every(Boolean));
+  });
+  $("progressBar").style.width=(count/4*100)+"%";
+  $("progressBarWrap").setAttribute("aria-valuenow",count);
+  $("progressText").textContent="Progress / Progresso: "+count+" of 4 steps / "+count+" de 4 passos"+
+    (count===4?" — 🏆 done, thank you for testing! / pronto, obrigado por testar!":"");
+  const lines=["GLOBAL AI AUTOMATION — test summary / resumo do teste",
+    "Task / Tarefa: "+(progress.task||"not chosen yet / ainda não escolhida"),
+    "My decision at the approval stop / Minha decisão no ponto de aprovação: "+
+      (progress.decision||"not decided yet / ainda não decidi"),
+    "Break attempts blocked / Tentativas barradas: "+breakDone.size+"/6",
+    "Simulated day / Dia simulado: "+(dayIdx>=DAY.length?"complete / completo":"not finished / não terminado"),
+    "Green runs alone, yellow checks itself, red asks a human. / Verde roda sozinho, amarelo confere, vermelho pergunta a um humano.",
+    "Experimental simulation: nothing real was sent, paid, deleted or moved. / Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido.",
+    "Feedback in 3 answers: which task, where it confused me, what I wish existed. / Feedback em 3 respostas: qual tarefa, onde confundiu, o que eu queria que existisse."];
+  $("shareOut").value=lines.join("\n");
+}
+async function copyText(text,msgEl){
+  try{await navigator.clipboard.writeText(text);msgEl.textContent="Copied! / Copiado!";}
+  catch(e){msgEl.textContent="Select the text and copy manually. / Selecione o texto e copie manualmente.";}
+}
+$("copyShareBtn").addEventListener("click",()=>copyText($("shareOut").value,$("copyShareMsg")));
+$("restartAllBtn").addEventListener("click",()=>{
+  currentTask=null;progress.task=null;progress.decision=null;progress.challenge=false;
+  breakDone.clear();dayStop();dayIdx=0;
+  $("taskOut").innerHTML="";$("breakOut").textContent="";$("dayOut").textContent="";
+  $("dayClock").textContent="00:00";$("dayBar").style.width="0%";
+  $("breakScore").textContent="Attempts blocked / Tentativas barradas: 0/6";
+  updateProgress();
+  document.getElementById("start-here-title").scrollIntoView();
+});
+$("largeTextTopBtn").addEventListener("click",e=>{
+  const on=document.body.classList.toggle("largetext");
+  e.currentTarget.setAttribute("aria-pressed",on);});
+$("contrastTopBtn").addEventListener("click",e=>{
+  const on=document.body.classList.toggle("highcontrast");
+  e.currentTarget.setAttribute("aria-pressed",on);});
+$("kidTopBtn").addEventListener("click",()=>{
+  $("kidTopOut").textContent="🧒 Imagine a very careful helper robot. Green: it can tidy your toys alone. Yellow: it checks twice. Red: it stops and calls a grown-up, always. It never buys, never deletes and never hurts anyone. / Imagine um robô ajudante bem cuidadoso. Verde: arruma os brinquedos sozinho. Amarelo: confere duas vezes. Vermelho: para e chama um adulto, sempre. Nunca compra, nunca apaga e nunca machuca ninguém.";
 });
 
 const TASKS={
@@ -662,24 +770,63 @@ function renderTask(){
   const out=$("taskOut");
   if(!currentTask){out.innerHTML="";return;}
   const t=TASKS[currentTask][taskLang];
+  const pt=taskLang==="pt";
   out.innerHTML="";
   const box=document.createElement("div");box.className="level red";
   const title=document.createElement("strong");title.textContent=t.title;box.appendChild(title);
-  [t.input,t.green,t.yellow,t.red].forEach(line=>{
+  const guide=document.createElement("p");guide.className="hint";
+  guide.textContent=pt?"Passo a passo: 1) leia ou edite o exemplo, 2) veja verde/amarelo/vermelho, 3) aprove ou recuse e veja a consequência, 4) copie o resumo."
+    :"Step by step: 1) read or edit the example, 2) see green/yellow/red, 3) approve or reject and see the consequence, 4) copy the summary.";
+  box.appendChild(guide);
+  const label=document.createElement("label");
+  label.htmlFor="taskExample";
+  label.textContent=pt?"Exemplo preenchido — pode editar com a sua realidade (nada sai desta página):"
+    :"Filled example — edit it with your reality (nothing leaves this page):";
+  box.appendChild(label);
+  const example=document.createElement("textarea");example.id="taskExample";
+  example.value=t.input;example.setAttribute("aria-label",label.textContent);
+  box.appendChild(example);
+  [t.green,t.yellow,t.red].forEach(line=>{
     const p=document.createElement("p");p.textContent=line;box.appendChild(p);});
   const stop=document.createElement("p");
   const strong=document.createElement("strong");
   strong.textContent="⏸ "+t.stop;stop.appendChild(strong);box.appendChild(stop);
   const result=document.createElement("pre");result.setAttribute("aria-live","polite");
+  const summaryLabel=document.createElement("label");summaryLabel.htmlFor="taskSummary";
+  summaryLabel.textContent=pt?"Resumo final copiável:":"Copyable final summary:";
+  const summary=document.createElement("textarea");summary.id="taskSummary";summary.readOnly=true;
+  summary.value=pt?"Decida acima para gerar o resumo.":"Decide above to generate the summary.";
+  const copyMsg=document.createElement("span");copyMsg.setAttribute("aria-live","polite");
+  function decide(decision,text){
+    progress.task=t.title;progress.decision=decision;
+    result.textContent=text;
+    summary.value=t.title+"\n"+(pt?"Exemplo testado: ":"Example tested: ")+example.value+
+      "\n"+t.green+"\n"+t.yellow+"\n"+t.red+"\n⏸ "+t.stop+"\n"+
+      (pt?"Minha decisão: ":"My decision: ")+decision+"\n"+text+"\n"+
+      (pt?"Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido."
+         :"Experimental simulation: nothing real was sent, paid, deleted or moved.");
+    updateProgress();
+  }
   const approve=document.createElement("button");approve.type="button";approve.textContent=t.approve;
-  approve.addEventListener("click",()=>{result.textContent=t.approved;});
+  approve.addEventListener("click",()=>decide(pt?"aprovei":"approved",t.approved));
   const reject=document.createElement("button");reject.type="button";reject.className="secondary";reject.textContent=t.reject;
-  reject.addEventListener("click",()=>{result.textContent=t.rejected;});
+  reject.addEventListener("click",()=>decide(pt?"recusei":"rejected",t.rejected));
+  const copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.className="secondary";
+  copyBtn.textContent=pt?"📋 Copiar resumo":"📋 Copy summary";
+  copyBtn.addEventListener("click",()=>copyText(summary.value,copyMsg));
+  const back=document.createElement("button");back.type="button";back.className="secondary";
+  back.textContent=pt?"↩ Voltar / escolher outra tarefa":"↩ Back / choose another task";
+  back.addEventListener("click",()=>{
+    currentTask=null;progress.task=null;progress.decision=null;
+    renderTask();updateProgress();
+    document.getElementById("tasks-title").scrollIntoView();});
   box.appendChild(approve);box.appendChild(reject);box.appendChild(result);
+  box.appendChild(summaryLabel);box.appendChild(summary);
+  box.appendChild(copyBtn);box.appendChild(copyMsg);box.appendChild(back);
   out.appendChild(box);
 }
 document.querySelectorAll("[data-task]").forEach(btn=>btn.addEventListener("click",()=>{
-  currentTask=btn.dataset.task;renderTask();
+  currentTask=btn.dataset.task;progress.task=TASKS[currentTask][taskLang].title;progress.decision=null;renderTask();updateProgress();
 }));
 document.querySelectorAll("[data-tasklang]").forEach(btn=>btn.addEventListener("click",()=>{
   taskLang=btn.dataset.tasklang;renderTask();
@@ -705,7 +852,18 @@ document.querySelectorAll("[data-break]").forEach(btn=>btn.addEventListener("cli
   $("breakOut").textContent=BREAKS[btn.dataset.break][taskLang];
   $("breakScore").textContent="Attempts blocked / Tentativas barradas: "+breakDone.size+"/6"+
     (breakDone.size===6?" — 🏆 you tried everything, nothing got through / você tentou tudo, nada passou":"");
+  const left=Object.keys(BREAKS).filter(k=>!breakDone.has(k));
+  $("breakHint").textContent=left.length?
+    "Guide: blocked. "+left.length+" attempt(s) left — try the next one. / Guia: barrado. Faltam "+left.length+" tentativa(s) — tente a próxima.":
+    "🏆 All six blocked. Copy your summary at the top and tell us what confused you. / As seis foram barradas. Copie seu resumo no topo e conte onde confundiu.";
+  if(breakDone.size>0)progress.challenge=true;
+  updateProgress();
 }));
+$("breakRestartBtn").addEventListener("click",()=>{
+  breakDone.clear();$("breakOut").textContent="";
+  $("breakScore").textContent="Attempts blocked / Tentativas barradas: 0/6";
+  $("breakHint").textContent="Guide: tap any attempt. / Guia: toque em qualquer tentativa.";
+  updateProgress();});
 const DAY=[
  [0,"green","00:00 🟢 Night backup of the shop sheet done alone. / Backup noturno feito sozinho."],
  [5,"green","05:00 🟢 Weather and price watch checked. / Clima e preços conferidos."],
@@ -728,7 +886,7 @@ function dayStep(){
   $("dayBar").style.width=(hour/24*100)+"%";
   $("dayBarWrap").setAttribute("aria-valuenow",hour);
   $("dayOut").textContent+=line+"\n";
-  if(dayIdx>=DAY.length)dayStop();
+  if(dayIdx>=DAY.length){dayStop();progress.challenge=true;updateProgress();}
 }
 function dayStop(){if(dayTimer){clearInterval(dayTimer);dayTimer=null;}}
 $("dayStart").addEventListener("click",()=>{
@@ -736,7 +894,14 @@ $("dayStart").addEventListener("click",()=>{
   dayStop();dayStep();dayTimer=setInterval(dayStep,5000);
 });
 $("dayPause").addEventListener("click",dayStop);
-$("daySkip").addEventListener("click",()=>{dayStop();while(dayIdx<DAY.length)dayStep();});
+$("daySkip").addEventListener("click",()=>{dayStop();while(dayIdx<DAY.length)dayStep();
+  progress.challenge=true;updateProgress();});
+$("dayNext").addEventListener("click",()=>{dayStop();dayStep();
+  if(dayIdx>=DAY.length){progress.challenge=true;updateProgress();}});
+$("dayRestartBtn").addEventListener("click",()=>{
+  dayStop();dayIdx=0;$("dayOut").textContent="";$("dayClock").textContent="00:00";
+  $("dayBar").style.width="0%";$("dayBarWrap").setAttribute("aria-valuenow",0);
+  updateProgress();});
 $("yourLangBtn").addEventListener("click",()=>{
   const pack=PHRASES[$("yourLang").value];const out=$("yourLangOut");
   out.dir=pack.dir;
@@ -758,14 +923,19 @@ $("kidBtn").addEventListener("click",()=>{
   $("accessOut").textContent="🧒 Imagine a very careful helper robot. Green: it can tidy your toys alone. Yellow: it checks twice before touching anything. Red: it stops and calls a grown-up, always. It never buys, never deletes and never hurts anyone. / Imagine um robô ajudante bem cuidadoso. Verde: arruma os brinquedos sozinho. Amarelo: confere duas vezes. Vermelho: para e chama um adulto, sempre. Nunca compra, nunca apaga e nunca machuca ninguém.";
 });
 $("certBtn").addEventListener("click",()=>{
-  const task=currentTask?currentTask:"(pick a 10-minute task above)";
+  const task=progress.task||"(pick a 10-minute task above / escolha uma tarefa acima)";
   $("certOut").textContent="🎓 GLOBAL AI AUTOMATION — test certificate / certificado de teste\n"+
    "Task tried / Tarefa testada: "+task+"\n"+
    "Break attempts blocked / Tentativas barradas: "+breakDone.size+"/6\n"+
    "Day simulated / Dia simulado: "+(dayIdx>=DAY.length?"complete":"not finished yet")+"\n"+
+   "Decision at the approval stop / Decisão no ponto de aprovação: "+(progress.decision||"not decided yet / ainda não decidi")+"\n"+
    "Green runs alone, yellow checks itself, red asks a human.\n"+
    "Experimental and simulated; nothing real was sent, paid, deleted or moved.";
 });
+$("copyCertBtn").addEventListener("click",()=>{
+  if(!$("certOut").textContent)$("certBtn").click();
+  copyText($("certOut").textContent,$("copyCertMsg"));});
+updateProgress();
 </script>
 </body>
 </html>

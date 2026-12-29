@@ -19,8 +19,34 @@ _BASE = {"executes": False, "sends": False, "publishes": False,
          "draft_only": True, "human_in_control": True}
 
 
+_SENSITIVE_PATTERNS = (
+    (re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"), "[removido]"),
+    (re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"), "[removido]"),
+    (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
+    (re.compile(r"\b\d{11}\b"), "[removido]"),
+    (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
+)
+
+
+def _sanitize(value):
+    """Redact personal-data-shaped strings from any result, recursively.
+
+    Echoing the caller's own input back is how CPF/card/e-mail/path
+    leak into drafts and logs; every result passes through here.
+    """
+    if isinstance(value, str):
+        out = value
+        for pattern, replacement in _SENSITIVE_PATTERNS:
+            out = pattern.sub(replacement, out)
+        return out
+    if isinstance(value, dict):
+        return {k: _sanitize(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize(v) for v in value]
+    return value
+
 def _out(**kw):
-    return {**_BASE, **kw}
+    return _sanitize({**_BASE, **kw})
 
 
 def _text(v) -> str:

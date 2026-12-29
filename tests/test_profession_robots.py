@@ -21,6 +21,8 @@ def plan(family, task, **kw):
     kw.setdefault("consent", True)
     kw.setdefault("license_or_authorization", True)
     kw.setdefault("responsible_professional", "Pro Responsável")
+    # Locker code is never presumed verified (round 2): declare it.
+    kw.setdefault("pickup_code_verified", True)
     return profession_work_plan(family, task, **kw)
 
 

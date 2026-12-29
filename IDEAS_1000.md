@@ -1,6 +1,6 @@
 # 1.000 novas ideias para analisar e adicionar — GLOBAL AI AUTOMATION
 
-Pedidas pelo San em 29/12/2026: buscar mais 1.000 ideias e incluir,
+Pedidas para o projeto em 29/12/2026: buscar mais 1.000 ideias e incluir,
 adaptando de tudo que já existe sem copiar igual (redação original,
 só inspiração de formato). Sem repetir as 100 anteriores nem o que
 já existia (3.944 receitas, 2.768 testes, 160 famílias de robôs,

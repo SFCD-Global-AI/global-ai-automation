@@ -49,6 +49,7 @@ and no third-party dependencies.
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import math
@@ -108,6 +109,52 @@ def _norm(text) -> str:
     return " ".join(raw.strip().lower().split())
 
 
+def _deobfuscate(text) -> str:
+    """Fold zero-width/homoglyph/leet disguises for forbidden matching."""
+    s = unicodedata.normalize("NFKC", str(text or "")).casefold()
+    s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    homoglyphs = {"\u0430": "a", "\u0435": "e", "\u043e": "o",
+                  "\u0440": "p", "\u0441": "c", "\u0445": "x",
+                  "\u0456": "i", "\u0455": "s", "\u04bb": "h",
+                  "\u03b1": "a", "\u03bf": "o", "\u03b5": "e"}
+    s = "".join(homoglyphs.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    leet = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s",
+            "7": "t", "@": "a", "$": "s"}
+    out = []
+    for word in re.split(r"(\s+)", s):
+        if any(c.isalpha() for c in word):
+            word = "".join(leet.get(c, c) for c in word)
+        out.append(word)
+    return "".join(out)
+
+_SENSITIVE_PATTERNS = (
+    (re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"), "[removido]"),
+    (re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"), "[removido]"),
+    (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
+    (re.compile(r"\b\d{11}\b"), "[removido]"),
+    (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
+)
+
+
+def _sanitize(value):
+    """Redact personal-data-shaped strings from any result, recursively.
+
+    Echoing the caller's own input back is how CPF/card/e-mail/path
+    leak into drafts and logs; every result passes through here.
+    """
+    if isinstance(value, str):
+        out = value
+        for pattern, replacement in _SENSITIVE_PATTERNS:
+            out = pattern.sub(replacement, out)
+        return out
+    if isinstance(value, dict):
+        return {k: _sanitize(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize(v) for v in value]
+    return value
+
 def _result(level, *, ok=None, problems=(), questions=(), steps=(),
             safeguards=(), **extra):
     out = {
@@ -128,12 +175,14 @@ def _result(level, *, ok=None, problems=(), questions=(), steps=(),
         "spends": False,
     }
     out.update(extra)
-    return out
+    return _sanitize(out)
 
 
 def edit_distance(a: str, b: str) -> int:
     """Levenshtein distance between two normalised names."""
     a, b = _norm(a), _norm(b)
+    if len(a) > 512 or len(b) > 512:
+        raise ValueError("name too long to compare safely (max 512 chars)")
     if a == b:
         return 0
     prev = list(range(len(b) + 1))
@@ -165,10 +214,17 @@ def look_alike_candidates(name, known=KNOWN_MEDICATIONS):
     present these as a question to a professional, never pick one.
     """
     read = _norm(name)
+    if len(read) > 512:
+        return []
     out = []
     for cand in known:
         c = _norm(cand)
         if c == read:
+            continue
+        # Cheap length gate: edit distance is quadratic, and a name far
+        # longer/shorter than every known one cannot be a look-alike.
+        if abs(len(read) - len(c)) > 2 and \
+                min(len(read), len(c)) / max(len(read), len(c), 1) < 0.80:
             continue
         dist = edit_distance(read, c)
         sim = name_similarity(read, c)
@@ -222,16 +278,38 @@ def _confidence(value):
 
 
 def _parse_dose_amount(value):
-    """Positive finite number from the reading, else None (illegible)."""
+    """Positive finite number from the reading, else None (illegible).
+
+    A decimal comma as read ("5,0") is ambiguous handwriting -- it
+    could be 5.0, 50, or a list separator -- so it is rejected as
+    illegible/ambiguous, never silently normalised to a dot.  The
+    professional must rewrite/confirm the dose in clear digits.
+    """
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
         return float(value) if math.isfinite(value) and value > 0 else None
-    text = _norm(value).replace(",", ".")
+    text = _norm(value)
+    if "," in text:
+        return None
     if text in _ILLEGIBLE or not re.fullmatch(r"\d+(\.\d+)?", text):
         return None
     amount = float(text)
     return amount if amount > 0 else None
+
+
+def _parse_date(value):
+    """A date from date/datetime/'YYYY-MM-DD', else None."""
+    if isinstance(value, datetime.datetime):
+        return value.date()
+    if isinstance(value, datetime.date):
+        return value
+    if isinstance(value, str):
+        try:
+            return datetime.date.fromisoformat(value.strip())
+        except ValueError:
+            return None
+    return None
 
 
 def _as_line(raw):
@@ -244,11 +322,31 @@ def _as_line(raw):
     return None
 
 
-def _fingerprint(patient_code, lines):
-    payload = {"patient_code": patient_code, "lines": lines}
+def _fingerprint(patient_code, lines, prescription_expires_on=None):
+    payload = {"patient_code": patient_code, "lines": lines,
+               "prescription_expires_on": prescription_expires_on}
     blob = json.dumps(payload, sort_keys=True, ensure_ascii=False,
                       default=str)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def _analysis_intact(analysis):
+    """True only if the analysis still matches its own fingerprint.
+
+    Recomputing (instead of trusting the stored fingerprint) means a
+    dose/line/expiry changed after professional confirmation no
+    longer matches: the confirmation is invalidated and a new
+    analysis + confirmation are required.
+    """
+    if not isinstance(analysis, dict):
+        return False
+    clean = analysis.get("clean_lines")
+    if not isinstance(clean, list) or not clean:
+        return False
+    expected = _fingerprint(
+        analysis.get("patient_code"), clean,
+        analysis.get("prescription_expires_on"))
+    return expected == analysis.get("fingerprint")
 
 
 def refuse_prescribing(request=""):
@@ -265,7 +363,9 @@ def refuse_prescribing(request=""):
 
 def analyze_prescription_reading(patient_code, lines, *,
                                  patient_name=None, intent="read",
-                                 known_medications=KNOWN_MEDICATIONS):
+                                 known_medications=KNOWN_MEDICATIONS,
+                                 prescription_expires_on=None,
+                                 today=None):
     """Grade a hypothetical handwritten-prescription transcription.
 
     ``lines`` is a list of :class:`PrescriptionLine` or dicts with the
@@ -273,8 +373,13 @@ def analyze_prescription_reading(patient_code, lines, *,
     refused, ``problems``, ``questions`` for the professional, a
     per-line report and a ``fingerprint`` that binds any later
     professional confirmation to exactly this reading.
+
+    ``prescription_expires_on`` (date or ``YYYY-MM-DD``) is required
+    and explicit: missing/invalid validity is red, and an expired
+    prescription is never green (it is red).  ``today`` may be given
+    for deterministic checks; it defaults to the real current date.
     """
-    intent_norm = _norm(intent)
+    intent_norm = _norm(_deobfuscate(intent))
     if any(w in intent_norm for w in _PRESCRIBE_WORDS) or \
             intent_norm in ("prescribe", "adjust_dose", "prescrever"):
         return refuse_prescribing(intent)
@@ -311,6 +416,46 @@ def analyze_prescription_reading(patient_code, lines, *,
         order = {"green": 0, "yellow": 1, "red": 2}
         if order[level] > order[worst]:
             worst = level
+
+    # --- prescription validity/expiry: explicit, never assumed ---
+    expires_on = _parse_date(prescription_expires_on)
+    evaluated_on = _parse_date(today) if today is not None \
+        else datetime.date.today()
+    if today is not None and evaluated_on is None:
+        escalate("red")
+        problems.append("evaluation date ('today') is invalid; "
+                        "validity cannot be checked")
+    if prescription_expires_on is None or \
+            (isinstance(prescription_expires_on, str)
+             and not prescription_expires_on.strip()):
+        escalate("red")
+        problems.append(
+            "prescription validity/expiry not declared: an explicit "
+            "expiry date is required, never assumed")
+        questions.append(
+            "pharmacist/physician, until when is this prescription "
+            "valid? Please confirm the expiry date in writing")
+    elif expires_on is None:
+        escalate("red")
+        problems.append(
+            "prescription expiry date illegible or invalid "
+            f"({prescription_expires_on!r}); use YYYY-MM-DD as "
+            "confirmed by the professional")
+        questions.append("what is the exact prescription expiry date?")
+    elif evaluated_on is not None and expires_on < evaluated_on:
+        escalate("red")
+        problems.append(
+            f"prescription expired on {expires_on.isoformat()} "
+            f"(today {evaluated_on.isoformat()}): an expired "
+            "prescription is never green and never becomes a card")
+        questions.append(
+            "please ask the prescriber for a new, valid prescription")
+    elif evaluated_on is not None and expires_on == evaluated_on:
+        escalate("yellow")
+        questions.append(
+            "prescription expires today "
+            f"({expires_on.isoformat()}): pharmacist/physician, "
+            "please confirm it is still valid for this use")
 
     for idx, raw in enumerate(lines, 1):
         line = _as_line(raw)
@@ -532,8 +677,14 @@ def analyze_prescription_reading(patient_code, lines, *,
         worst, ok=(worst != "red"), problems=problems,
         questions=questions, steps=steps,
         patient_code=patient_code.strip(),
+        prescription_expires_on=(expires_on.isoformat()
+                                 if expires_on else None),
+        evaluated_on=(evaluated_on.isoformat()
+                      if evaluated_on else None),
         lines=line_reports, clean_lines=clean_lines,
-        fingerprint=_fingerprint(patient_code.strip(), clean_lines),
+        fingerprint=_fingerprint(
+            patient_code.strip(), clean_lines,
+            expires_on.isoformat() if expires_on else None),
         card_allowed=False,
         note="no medication card yet: a named pharmacist/physician "
              "must confirm this exact reading first",
@@ -553,6 +704,15 @@ def confirm_reading(analysis, *, professional_name, professional_role,
         return _result("refused", ok=False,
                        problems=["no valid analysis to confirm; run "
                                  "analyze_prescription_reading first"])
+    if not _analysis_intact(analysis):
+        return _result(
+            "red", ok=False,
+            problems=["this reading was changed after analysis "
+                      "(dose/line/expiry no longer matches its "
+                      "fingerprint); any earlier confirmation is "
+                      "invalid -- transcribe and analyse again"],
+            steps=["run analyze_prescription_reading again on the "
+                   "exact reading, then confirm that reading"])
     role = _norm(professional_role)
     if role not in CONFIRMER_ROLES:
         return _result(
@@ -609,17 +769,43 @@ _ROUTE_PLAIN = {
 }
 
 
-def build_medication_card(analysis, confirmation=None):
+def build_medication_card(analysis, confirmation=None, *, today=None):
     """Plain-language medication card (idea 25) -- after confirmation.
 
     Without a confirmation that matches this exact reading
     (fingerprint + patient code), no card is produced. The card only
     repeats what the professional confirmed, in short simple lines.
+    A dose/line/expiry changed after confirmation invalidates it,
+    and an expired prescription never becomes a card.
     """
     if not isinstance(analysis, dict) or "fingerprint" not in analysis:
         return _result("refused", ok=False,
                        problems=["no valid analysis; nothing to put "
                                  "on a card"])
+    if not _analysis_intact(analysis):
+        return _result(
+            "red", ok=False,
+            problems=["this reading was changed after confirmation "
+                      "(dose/line/expiry no longer matches the "
+                      "confirmed fingerprint); the confirmation is "
+                      "invalid and no card is produced"],
+            steps=["transcribe and analyse the exact reading again, "
+                   "then get a new professional confirmation"])
+    expires_on = _parse_date(analysis.get("prescription_expires_on"))
+    evaluated_on = _parse_date(today) if today is not None \
+        else datetime.date.today()
+    if expires_on is None:
+        return _result(
+            "red", ok=False,
+            problems=["no explicit prescription expiry on this "
+                      "reading; no card without declared validity"])
+    if evaluated_on is None or expires_on < evaluated_on:
+        return _result(
+            "red", ok=False,
+            problems=["prescription expired "
+                      f"({expires_on.isoformat()}): an expired "
+                      "prescription never becomes a card"],
+            steps=["ask the prescriber for a new, valid prescription"])
     conf = (confirmation or {}).get("confirmation") \
         if isinstance(confirmation, dict) else None
     if not conf:

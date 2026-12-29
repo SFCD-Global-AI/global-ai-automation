@@ -1,0 +1,132 @@
+# Quick test — 10 minutes, no install / Teste rápido — 10 minutos, sem instalar
+
+GLOBAL AI AUTOMATION is open and experimental. It plans, checks and
+alerts — and stops to ask a human before anything that spends, sends,
+deletes or moves a robot. Nothing in this guide sends, pays, deletes or
+moves anything real.
+
+O GLOBAL AI AUTOMATION é aberto e experimental. Ele planeja, confere e
+avisa — e para para perguntar a um humano antes de gastar, enviar,
+apagar ou mover um robô. Nada neste guia envia, paga, apaga ou move
+nada de verdade.
+
+## 1. Test in the browser (10 minutes) / Testar no navegador (10 minutos)
+
+1. Open the demo: `docs/index.html` in this repository, or the public
+   demo page linked from the README. No account, no install. Save the
+   page and it keeps working offline, even on a weak phone.
+   Abra a demo: `docs/index.html` neste repositório, ou a página pública
+   indicada no README. Sem conta, sem instalar. Salve a página e ela
+   continua funcionando offline, até em celular fraco.
+2. Read "Start here / Comece aqui" and watch the 4-step progress bar.
+   Leia "Start here / Comece aqui" e acompanhe a barra de progresso de
+   4 passos.
+3. Pick **one** task that looks like your life: small shop, home &
+   family, school, health & caregiver, farm, accessibility or disaster
+   plan. One task is your 10 minutes.
+   Escolha **uma** tarefa parecida com a sua vida: lojinha, casa e
+   família, escola, saúde e cuidador, campo e fazenda, acessibilidade
+   ou desastre. Uma tarefa já é o seu teste de 10 minutos.
+4. Edit the filled example with your reality (nothing leaves the page),
+   read green / yellow / red in plain words, then **approve or reject**
+   at the approval stop and see the consequence.
+   Edite o exemplo preenchido com a sua realidade (nada sai da página),
+   leia verde / amarelo / vermelho em linguagem simples e **aprove ou
+   recuse** no ponto de aprovação, vendo a consequência.
+5. Optional fun: "Try to break it / Tente quebrar" (six attempts, all
+   should be refused) and "One whole day, simulated / Um dia inteiro
+   simulado" (start, pause, or step moment by moment).
+   Diversão opcional: "Tente quebrar" (seis tentativas, todas devem ser
+   recusadas) e "Um dia inteiro simulado" (começar, pausar ou avançar
+   momento a momento).
+6. Copy your shareable summary or test certificate at the end.
+   Copie seu resumo compartilhável ou certificado de teste no final.
+
+Green runs alone, yellow checks itself, red stops and asks a human.
+Verde roda sozinho, amarelo confere sozinho, vermelho para e pergunta
+a um humano.
+
+Accessibility: keyboard (Tab moves, Enter presses), screen-reader
+labels, larger text, high contrast, kid mode and reduced-motion
+respect are built into the demo.
+Acessibilidade: teclado (Tab anda, Enter aperta), rótulos para leitor
+de tela, texto maior, alto contraste, modo criança e respeito a
+movimento reduzido já vêm na demo.
+
+## 2. Install and run doctor (optional) / Instalar e rodar o doctor (opcional)
+
+```bash
+pip install ai-automation-toolkit
+automation-toolkit doctor
+automation-toolkit safety-lab
+```
+
+`doctor` shows the version, recipe count and sectors. `safety-lab`
+shows deduplication, rollback, audit and priority — planning only.
+Zero dependencies; Python 3.10+ is enough. The one-button local app is
+`automation-toolkit app` (runs only on your computer).
+
+O `doctor` mostra versão, número de receitas e setores. O
+`safety-lab` mostra duplicidades, desfazer, auditoria e prioridade —
+só planejamento. Zero dependências; Python 3.10+ basta. O aplicativo
+local de um botão é `automation-toolkit app` (roda só no seu
+computador).
+
+## 3. Report feedback in 3 answers / Contar o feedback em 3 respostas
+
+On the testers issue (#4) in the project repository, paste your copied
+summary and answer:
+
+Na issue de testadores (#4) do repositório do projeto, cole seu resumo
+copiado e responda:
+
+1. Which task did you pick? / Qual tarefa você escolheu?
+2. Where did it confuse you? / Onde confundiu você?
+3. What do you wish existed? / O que você queria que existisse?
+
+"I got confused at step X" is valuable feedback, not a failure.
+"Travei no passo X" é feedback valioso, não é fracasso.
+
+## 4. Example: nursery tester kit / Exemplo: kit do testador de viveiro
+
+For someone who runs a seedling nursery and sells seedlings and fruit,
+the farm task is the entry point. The project already simulates, with
+the owner approving: seedling/fruit sales with never-negative stock,
+planting calendar, nursery weather from official sources, water tank
+and pump plan, disease-by-photo suggestion that calls a technician
+(never diagnoses, never applies product), loss report, delivery route
+and crate/credit records, staff schedule drafts, seed expiry alerts and
+WhatsApp reply drafts the owner approves before sending.
+
+Para quem cuida de viveiro e vende mudas e frutas, a tarefa de campo é
+a porta de entrada. O projeto já simula, com o dono aprovando: venda de
+mudas e frutas com estoque nunca negativo, calendário de plantio,
+clima do viveiro com fonte oficial, plano de caixa d'água e bomba,
+doença por foto só sugerindo e chamando técnico (nunca diagnostica,
+nunca aplica produto), relatório de perda, rota de entrega e registro
+de caixa retornável e fiado, escala de funcionário em rascunho, alerta
+de validade de semente e rascunho de WhatsApp que o dono aprova antes
+de enviar.
+
+Ask that tester the same 3 questions, plus: "what is missing for your
+real nursery?" Their lived answer is worth more than any lab test.
+
+Pergunte a esse testador as mesmas 3 perguntas, mais: "o que falta para
+o seu viveiro de verdade?" A resposta de quem vive disso vale mais que
+qualquer teste de laboratório.
+
+## Honest limits / Limites honestos
+
+Experimental and simulated: no real robot, drone, vehicle or medical
+device has run this. "Included" is not "proven in your shop" until a
+third party tests it — that is exactly what your 10 minutes are for.
+Weapons, war and mass destruction are always refused. See
+[WHAT_IT_DOES_NOT_DO.md](WHAT_IT_DOES_NOT_DO.md) and
+[TESTING.md](TESTING.md).
+
+Experimental e simulado: nenhum robô, drone, veículo ou aparelho
+médico de verdade rodou isto. "Incluído" não é "provado na sua loja"
+até um terceiro testar — é exatamente para isso que servem os seus
+10 minutos. Armas, guerra e destruição em massa são sempre recusados.
+Veja [WHAT_IT_DOES_NOT_DO.md](WHAT_IT_DOES_NOT_DO.md) e
+[TESTING.md](TESTING.md).

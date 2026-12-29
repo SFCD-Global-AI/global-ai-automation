@@ -46,7 +46,7 @@ def _norm(text):
 
 
 def _forbidden(*texts):
-    joined = " " + " ".join(_norm(t) for t in texts) + " "
+    joined = " " + " ".join(_norm(_deobfuscate(t)) for t in texts) + " "
     return any(f in joined for f in _FORBIDDEN)
 
 
@@ -55,12 +55,58 @@ def _num(value):
             and math.isfinite(value))
 
 
+def _deobfuscate(text) -> str:
+    """Fold zero-width/homoglyph/leet disguises for forbidden matching."""
+    s = unicodedata.normalize("NFKC", str(text or "")).casefold()
+    s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    homoglyphs = {"\u0430": "a", "\u0435": "e", "\u043e": "o",
+                  "\u0440": "p", "\u0441": "c", "\u0445": "x",
+                  "\u0456": "i", "\u0455": "s", "\u04bb": "h",
+                  "\u03b1": "a", "\u03bf": "o", "\u03b5": "e"}
+    s = "".join(homoglyphs.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    leet = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s",
+            "7": "t", "@": "a", "$": "s"}
+    out = []
+    for word in re.split(r"(\s+)", s):
+        if any(c.isalpha() for c in word):
+            word = "".join(leet.get(c, c) for c in word)
+        out.append(word)
+    return "".join(out)
+
+_SENSITIVE_PATTERNS = (
+    (re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"), "[removido]"),
+    (re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"), "[removido]"),
+    (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
+    (re.compile(r"\b\d{11}\b"), "[removido]"),
+    (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
+)
+
+
+def _sanitize(value):
+    """Redact personal-data-shaped strings from any result, recursively.
+
+    Echoing the caller's own input back is how CPF/card/e-mail/path
+    leak into drafts and logs; every result passes through here.
+    """
+    if isinstance(value, str):
+        out = value
+        for pattern, replacement in _SENSITIVE_PATTERNS:
+            out = pattern.sub(replacement, out)
+        return out
+    if isinstance(value, dict):
+        return {k: _sanitize(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize(v) for v in value]
+    return value
+
 def _result(level, action, detail="", **extra):
     out = {"level": level, "action": action, "detail": detail,
            "executes": False, "sends": False, "spends": False,
            "deletes": False}
     out.update(extra)
-    return out
+    return _sanitize(out)
 
 
 def _refused(detail="outside the project boundary"):
@@ -108,7 +154,7 @@ class NurserySales:
                            variety=str(variety), available=available)
         price = self.price_of_day.get(str(variety))
         total = None if price is None else round(price * quantity, 2)
-        if not owner_approved:
+        if owner_approved is not True:
             return _result("yellow", "await_owner_approval",
                            "sale draft only; owner approves before selling",
                            order_id=order_id, variety=str(variety),
@@ -273,11 +319,23 @@ def delivery_plan(stops, crates_out=0, crates_returned=0, credit=None):
             return _result("red", "stop", "invalid credit entry")
         credit_records.append({"customer_code": str(c.get("customer_code", "?")),
                                "amount": c["amount"]})
+    # Returned more than went out is a counting discrepancy to check
+    # with the owner -- pending crates never go negative.
+    crates_pending = max(0, crates_out - crates_returned)
+    crates_excess = max(0, crates_returned - crates_out)
+    alerts = []
+    if crates_excess:
+        alerts.append(
+            f"returned {crates_excess:g} more crate(s) than went "
+            "out: owner recounts before recording; pending is 0, "
+            "never negative")
+    level = "yellow" if (crates_excess or not stops) else "green"
     return _result(
-        "green" if stops else "yellow", "delivery_draft",
+        level, "delivery_draft",
         "route draft for the owner/driver; credit recorded, never "
         "collected by this module",
-        stops=stops, crates_pending=crates_out - crates_returned,
+        stops=stops, crates_pending=crates_pending,
+        crates_excess_returned=crates_excess, alerts=alerts,
         credit=credit_records,
         credit_total=round(sum(c["amount"] for c in credit_records), 2),
         collects_credit=False, tracks_people=False)
@@ -305,21 +363,42 @@ def staff_plan(workers, request="schedule"):
 
 
 # ----------------------------------------------------------- seeds/inputs
-def input_inventory(items, today=None):
-    """Validity, lot and low-stock alert; buying needs owner approval."""
+def input_inventory(items, today=None, expiry_alert_days=7):
+    """Validity, lot and low-stock alert; buying needs owner approval.
+
+    ``days_to_expiry`` per item: negative means already expired
+    (red), within ``expiry_alert_days`` warns before it expires.
+    """
+    if not _num(expiry_alert_days) or expiry_alert_days < 0:
+        return _result("red", "stop", "invalid expiry alert window")
     alerts, level = [], "green"
     for it in (items or []):
         if not isinstance(it, dict) or not _num(it.get("quantity")) \
                 or it["quantity"] < 0:
             return _result("red", "stop", "invalid input item")
         name = str(it.get("name", "?"))
-        if it.get("expired"):
-            alerts.append({"name": name, "lot": str(it.get("lot", "?")),
+        lot = str(it.get("lot", "?"))
+        days = it.get("days_to_expiry")
+        if days is not None and not _num(days):
+            return _result("red", "stop",
+                           "invalid days_to_expiry for input item")
+        if it.get("expired") or (days is not None and days < 0):
+            alerts.append({"name": name, "lot": lot,
+                           "days_to_expiry": days,
                            "alert": "expired: do not use; owner/technician "
                                     "decides disposal"})
             level = "red"
-        elif _num(it.get("min_quantity")) and it["quantity"] <= it["min_quantity"]:
-            alerts.append({"name": name, "lot": str(it.get("lot", "?")),
+        elif days is not None and days <= expiry_alert_days:
+            alerts.append({"name": name, "lot": lot,
+                           "days_to_expiry": days,
+                           "alert": f"expiring in {days:g} day(s): "
+                                    "owner/technician plans use or "
+                                    "replacement before it expires"})
+            if level == "green":
+                level = "yellow"
+        if _num(it.get("min_quantity")) \
+                and it["quantity"] <= it["min_quantity"]:
+            alerts.append({"name": name, "lot": lot,
                            "alert": "low stock: purchase draft for owner "
                                     "approval"})
             if level == "green":
@@ -343,8 +422,8 @@ def whatsapp_reply_draft(question, variety, available, price,
         text = (f"Olá! No momento estamos sem {variety}. "
                 f"Posso te avisar quando chegar?")
     return _result(
-        "green" if owner_approved else "yellow",
+        "green" if owner_approved is True else "yellow",
         "reply_draft",
         "draft only: the owner reviews and sends; never sent alone "
         "by default",
-        draft=text, ready_for_owner_to_send=bool(owner_approved))
+        draft=text, ready_for_owner_to_send=owner_approved is True)

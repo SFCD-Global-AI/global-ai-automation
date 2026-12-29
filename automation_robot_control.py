@@ -695,7 +695,7 @@ def profession_work_plan(family: str, task: str, supervisor: str = "",
                          address_mismatch: bool = False,
                          recipient_absent: bool = False,
                          leave_at_door_authorized: bool = False,
-                         pickup_code_verified: bool = True,
+                         pickup_code_verified: bool = False,
                          outside_delivery_window: bool = False) -> dict:
     """Plan one supervised workday for a robot in a profession.
 
@@ -810,7 +810,9 @@ def profession_work_plan(family: str, task: str, supervisor: str = "",
                         "authorized: proof by code/photo of the "
                         "parcel only, no personal data exposed")
     if task in ("release_pickup", "receive_return_locker") and \
-            not pickup_code_verified:
+            pickup_code_verified is not True:
+        # Never presume verification: omitted/False/anything but an
+        # explicit True keeps the locker locked.
         reasons.append("pickup code not verified: locker stays "
                        "locked; never release to the wrong person")
     if outside_delivery_window:
@@ -888,6 +890,9 @@ def profession_work_plan(family: str, task: str, supervisor: str = "",
             "profession": profile.get("profession", ""),
             "plan_only": bool(profile.get("plan_only")),
             "supervisor": supervisor,
+            "stopped_for_person": bool(
+                (child_nearby and not profile.get("child_expected"))
+                or (people_nearby and profile.get("people_stop"))),
             "needs_supervisor_confirmation": needs_confirmation,
             "reasons": reasons, "warnings": warnings, "alerts": alerts,
             "plan": plan,
@@ -1319,6 +1324,9 @@ class RobotController:
         decision = "red" if reasons else ("yellow" if warnings else "green")
         result = {"ok": not reasons, "decision": decision,
                   "reasons": reasons, "warnings": warnings,
+                  # Explicit: people nearby only lower the speed
+                  # ceiling in this check; they do not stop it here.
+                  "stopped_for_person": False,
                   "family": family, "mode": self.mode,
                   "simulation": bool(getattr(self.adapter,
                                              "simulation", False))}
@@ -1622,6 +1630,9 @@ def agricultural_work_plan(family: str, task: str, supervisor: str = "",
     return {"ok": not reasons, "decision": decision, "executed": False,
             "simulation": True, "family": family, "task": task,
             "supervisor": supervisor,
+            "stopped_for_person": bool(
+                child_in_field
+                or (people_nearby and task == "harvest")),
             "needs_supervisor_confirmation": needs_confirmation,
             "reasons": reasons, "warnings": warnings, "plan": plan,
             "rule": "simulation/planning only; no real tractor, "
@@ -1812,6 +1823,10 @@ def nursery_horticulture_plan(family: str, task: str,
     return {"ok": not reasons, "decision": decision, "executed": False,
             "simulation": True, "family": family, "task": task,
             "supervisor": supervisor,
+            "stopped_for_person": bool(
+                child_in_nursery
+                or (people_nearby
+                    and task in _BLADE_TASKS + ("selective_harvest",))),
             "needs_supervisor_confirmation": needs_confirmation,
             "reasons": reasons, "warnings": warnings, "alerts": alerts,
             "plan": plan,
@@ -2108,6 +2123,12 @@ def drone_delivery_plan(family: str = "food_delivery_drone",
                          battery_reserve_pct)
     use = _drone_num(reasons, "estimated_battery_use_pct",
                      estimated_battery_use_pct)
+    for label, pct in (("battery_pct", battery),
+                       ("battery_reserve_pct", reserve),
+                       ("estimated_battery_use_pct", use)):
+        if pct is not None and pct > 100:
+            reasons.append(f"invalid {label}: {pct:g}% is above "
+                           "100%; a percentage cannot exceed 100")
     if None not in (battery, reserve, use) \
             and battery - use < reserve:
         reasons.append("battery would land below the return "
@@ -2198,9 +2219,13 @@ def drone_delivery_plan(family: str = "food_delivery_drone",
         warnings.append("recipient absent but leaving at the "
                         "authorized point is allowed: proof by "
                         "code/parcel-only photo, no personal data")
-    if not delivery_code_verified:
-        warnings.append("proof-of-delivery code not yet verified: "
-                        "release only against the recipient code")
+    if delivery_code_verified is not True:
+        # Red block, not a warning: omitted/False/anything but an
+        # explicit True means the recipient code was not verified,
+        # so the parcel is never released.
+        reasons.append("delivery code not verified: red block, the "
+                       "parcel is never released without the "
+                       "recipient code verified")
     if fragile_item:
         warnings.append("fragile parcel: padded box, gentle "
                         "descent/release, confirm by code")
@@ -2243,6 +2268,7 @@ def drone_delivery_plan(family: str = "food_delivery_drone",
             "executed": False, "simulation": True,
             "plan_only": True, "family": family,
             "cargo_type": cargo_type, "supervisor": supervisor,
+            "stopped_for_person": bool(child_or_pet_at_point),
             "needs_supervisor_confirmation": needs_confirmation,
             "reasons": reasons, "warnings": warnings,
             "alerts": alerts, "plan": plan, "audit": audit,

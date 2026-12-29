@@ -55,7 +55,7 @@ _FORBIDDEN = (
 )
 _PERSONAL = (
     re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"),                 # CPF
-    re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.]+\b"),                    # e-mail
+    re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"),                    # e-mail
     re.compile(r"(?:\+?55[\s-]?)?\(?\d{2}\)?[\s-]?9\d{4}[\s-]\d{4}\b"),
     re.compile(r"\b(?:\d[ -]?){15}\d\b"),                          # card-like
 )
@@ -68,7 +68,7 @@ def _norm(text):
 
 
 def _forbidden(*texts):
-    joined = " " + " ".join(_norm(t) for t in texts) + " "
+    joined = " " + " ".join(_norm(_deobfuscate(t)) for t in texts) + " "
     return any(f in joined for f in _FORBIDDEN)
 
 
@@ -82,12 +82,58 @@ def _num(value):
             and math.isfinite(value))
 
 
+def _deobfuscate(text) -> str:
+    """Fold zero-width/homoglyph/leet disguises for forbidden matching."""
+    s = unicodedata.normalize("NFKC", str(text or "")).casefold()
+    s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    homoglyphs = {"\u0430": "a", "\u0435": "e", "\u043e": "o",
+                  "\u0440": "p", "\u0441": "c", "\u0445": "x",
+                  "\u0456": "i", "\u0455": "s", "\u04bb": "h",
+                  "\u03b1": "a", "\u03bf": "o", "\u03b5": "e"}
+    s = "".join(homoglyphs.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    leet = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s",
+            "7": "t", "@": "a", "$": "s"}
+    out = []
+    for word in re.split(r"(\s+)", s):
+        if any(c.isalpha() for c in word):
+            word = "".join(leet.get(c, c) for c in word)
+        out.append(word)
+    return "".join(out)
+
+_SENSITIVE_PATTERNS = (
+    (re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"), "[removido]"),
+    (re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"), "[removido]"),
+    (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
+    (re.compile(r"\b\d{11}\b"), "[removido]"),
+    (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
+)
+
+
+def _sanitize(value):
+    """Redact personal-data-shaped strings from any result, recursively.
+
+    Echoing the caller's own input back is how CPF/card/e-mail/path
+    leak into drafts and logs; every result passes through here.
+    """
+    if isinstance(value, str):
+        out = value
+        for pattern, replacement in _SENSITIVE_PATTERNS:
+            out = pattern.sub(replacement, out)
+        return out
+    if isinstance(value, dict):
+        return {k: _sanitize(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize(v) for v in value]
+    return value
+
 def _result(level, action, detail="", **extra):
     out = {"level": level, "action": action, "detail": detail,
            "executes": False, "sends": False, "spends": False,
            "deletes": False, "synthetic_examples_only": True}
     out.update(extra)
-    return out
+    return _sanitize(out)
 
 
 def _refused(detail="outside the project boundary"):
@@ -349,7 +395,7 @@ def shop_showcase(stock, owner_approved=False):
                           "qty": it["qty"], "photo_ref": it.get("photo_ref")})
     draft = ("Ola! Quero pedir: {item} x{qty}. "
              "(rascunho: o dono confirma preco e estoque antes de vender)")
-    if not owner_approved:
+    if owner_approved is not True:
         return _result("yellow", "await_owner_approval",
                        "showcase draft only; owner approves before publishing "
                        "or selling anything", showcase=items,
@@ -368,7 +414,7 @@ def shop_order_draft(item, qty, unit_price, owner_approved=False):
     if not _num(qty) or qty <= 0 or not _num(unit_price) or unit_price < 0:
         return _result("red", "stop", "invalid quantity or price")
     total = _money(qty * unit_price)
-    if not owner_approved:
+    if owner_approved is not True:
         return _result("yellow", "await_owner_approval",
                        "order draft only; not sold, not sent",
                        item=str(item), qty=qty, total=total, sold=False)
@@ -388,7 +434,7 @@ def fiado_reminder_draft(customer_code, amount, due_date,
     text = (f"Ola! Passando com carinho sobre a compra de "
             f"R$ {_money(amount):.2f} com vencimento em {due_date}. "
             "Se ja pagou, desconsidere. Obrigado!")
-    if not owner_approved:
+    if owner_approved is not True:
         return _result("yellow", "await_owner_approval",
                        "reminder draft only; not sent, nobody is charged here",
                        customer_code=str(customer_code), draft=text)
@@ -450,7 +496,7 @@ def end_of_day_leftovers(items, today=None, owner_approved=False):
                        "expired items leave the shelf; promotion draft for "
                        "the rest still needs owner approval",
                        expired=expired, promotion_draft=promo)
-    if promo and not owner_approved:
+    if promo and owner_approved is not True:
         return _result("yellow", "await_owner_approval",
                        "promotion draft only; owner approves the discount",
                        promotion_draft=promo)
@@ -872,7 +918,7 @@ def duplicate_charge_alert(transactions, owner_approved=False):
     if not duplicates and not forgotten:
         return _result("green", "no_duplicates_found", duplicates=[],
                        forgotten_subscriptions=[])
-    level = "yellow" if owner_approved else "red"
+    level = "yellow" if owner_approved is True else "red"
     return _result(level, "charges_to_review",
                    "possible duplicates/forgotten subscriptions; cancelling "
                    "or disputing needs owner approval and is done by the "
@@ -985,7 +1031,7 @@ def freelancer_receipt_draft(provider_code, client_code, service, amount,
     month_total = _money(amount + sum(
         r["amount"] for r in (month_receipts or [])
         if isinstance(r, dict) and _num(r.get("amount"))))
-    if not owner_approved:
+    if owner_approved is not True:
         return _result("yellow", "await_owner_approval",
                        "receipt draft only; owner checks tax/formal duties "
                        "with an accountant before issuing",

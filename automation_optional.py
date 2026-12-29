@@ -9,9 +9,7 @@ the core, gated by consent, limits, dry-run and audit.
 from __future__ import annotations
 
 import hashlib
-import json
 import re
-from pathlib import Path
 
 
 def _text(value) -> str:

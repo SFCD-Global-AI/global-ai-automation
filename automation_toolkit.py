@@ -102,7 +102,7 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1673.0"
+__version__ = "3.1674.0"
 
 __all__ = [
     "ROBOT_CATALOG",
@@ -1247,7 +1247,7 @@ def redact_sensitive_data(text: str) -> dict:
     patterns = {
         "path": r"(?:[A-Za-z]:\\|\\\\|/(?:home|Users)/)[^\s\"']+",
         "cpf": r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b",
-        "email": r"[\w.+-]+@[\w-]+\.[\w.]+",
+        "email": r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b",
         "token": r"\b(?:sk|ghp|github_pat_|gho_|AKIA|xox[bap]-)[A-Za-z0-9_\-]{8,}\b",
         "phone": r"\+\d{1,3}[\s-]?\(?\d{2}\)?[\s-]?9?\d{4}-?\d{4}\b",
     }

@@ -24,7 +24,7 @@ Invariants (ChatGPT + Meta AI audit, 2026-12-25):
 Maturity: experimental / preview / stable / deprecated. Stable means
 contract-tested, not "worked in one example".
 
-## Minimal human intervention (San, 2026-12-25)
+## Minimal human intervention (2026-12-25)
 
 Goal: the least human intervention possible. Humans step in only on
 errors, problems, contradictions, risk or irreversible actions.
