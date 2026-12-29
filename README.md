@@ -8,11 +8,11 @@
 [🏪 business owner](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
 [💻 programmer](#try-it-in-two-minutes) ·
 [🧪 testers wanted](https://github.com/SFCD-Global-AI/global-ai-automation-project/issues/4) ·
-[🚫 what it does NOT do](WHAT_IT_DOES_NOT_DO.md) · [🧪 testing results](TESTING.md) · [✅ ready for any real test](REAL_TEST_READY.md) · [🤖 shadow pilot kit](SHADOW_PILOT.md) · [🎙️ voice conversation](VOICE_CONVERSATION.md) · [🧪 tester results](TESTER_RESULTS.md)
+[🚫 what it does NOT do](WHAT_IT_DOES_NOT_DO.md) · [🧪 testing results](TESTING.md) · [✅ ready for any real test](REAL_TEST_READY.md) · [🤖 shadow pilot kit](SHADOW_PILOT.md) · [🎙️ voice conversation](VOICE_CONVERSATION.md) · [🛎️ voice counter pilot](VOICE_COUNTER.md) · [🧪 tester results](TESTER_RESULTS.md)
 
 **Test in 10 minutes — choose your task:** open the demo (no install) and pick the task that looks like your life: small shop, home & family, school, health & caregiver, farm, accessibility or disaster plan. One task is your 10 minutes; each shows green/yellow/red and the approval stop. Then tell us in 3 answers on the testers issue. Step-by-step guide: [QUICK_TEST.md](QUICK_TEST.md) (PT/EN).
 
-**Public test scoreboard:** 3,256 automated tests · 3,944 recipes · 124 everyday
+**Public test scoreboard:** 3,264 automated tests · 3,944 recipes · 124 everyday
 scenarios (62 + 62 pack 2) · 62 real-world situations · 163 robot families (simulation) · 275
 languages · 18 Kaggle notebooks executed · 93% coverage on Kaggle. In the demo
 you can also try to break it, watch one whole simulated day, compare
@@ -27,7 +27,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1684.0; 3944 recipes, 3256 tests, 163 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1685.0; 3944 recipes, 3264 tests, 163 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 

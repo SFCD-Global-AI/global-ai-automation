@@ -57,6 +57,7 @@ def counts() -> dict:
            "shadow_pilot_families": None,
            "voice_languages": None, "everyday_more_situations": None,
            "manufacturer_profiles": None,
+           "voice_counter_intents": None,
            "version": None, "notes": []}
     try:
         import automation_toolkit as tk
@@ -117,6 +118,8 @@ def counts() -> dict:
              "everyday_more_catalog", "count"),
             ("manufacturer_profiles", "automation_manufacturer_adapters",
              "manufacturer_catalog", "count"),
+            ("voice_counter_intents", "automation_voice_counter",
+             "voice_counter_catalog", "count"),
             ("translation_review_pending",
              "automation_translation_review",
              "translation_review_catalog", "pending_count")):
