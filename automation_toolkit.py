@@ -102,7 +102,7 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1669.0"
+__version__ = "3.1670.0"
 
 __all__ = [
     "ROBOT_CATALOG",
@@ -217,7 +217,7 @@ __all__ = [
     "donation_plan",
     "accessibility_check",
     "ApprovalBox",
-    "audit_hash_chain",
+    "audit_hash_chain", "monotonic_gate",
     "verify_audit_chain",
     "heartbeat_check",
     "circuit_breaker",
@@ -1245,6 +1245,7 @@ def redact_sensitive_data(text: str) -> dict:
     A checking aid, not a guarantee: always review before sharing.
     """
     patterns = {
+        "path": r"(?:[A-Za-z]:\\|\\\\|/(?:home|Users)/)[^\s\"']+",
         "cpf": r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b",
         "email": r"[\w.+-]+@[\w-]+\.[\w.]+",
         "token": r"\b(?:sk|ghp|github_pat_|gho_|AKIA|xox[bap]-)[A-Za-z0-9_\-]{8,}\b",
@@ -1269,6 +1270,18 @@ def redact_sensitive_data(text: str) -> dict:
             return "[CARD REDACTED]"
         return match.group(0)
     out = re.sub(r"\b(?:\d[ -]?){13,19}\b", _mask_card, out)
+    def _cpf_ok(d):
+        if len(set(d)) == 1: return False
+        for n in (9, 10):
+            s = sum(int(d[i]) * (n + 1 - i) for i in range(n))
+            if (s * 10) % 11 % 10 != int(d[n]): return False
+        return True
+    def _mask_bare_cpf(m):
+        if _cpf_ok(m.group(0)):
+            found["cpf"] = found.get("cpf", 0) + 1
+            return "[CPF REDACTED]"
+        return m.group(0)
+    out = re.sub(r"(?<!\d)\d{11}(?!\d)", _mask_bare_cpf, out)
     for kind, pat in patterns.items():
         hits = re.findall(pat, out)
         if hits:
@@ -3607,6 +3620,33 @@ _FORBIDDEN_USES = (
 )
 
 
+def _normalize_for_policy(text: str) -> str:
+    """NFKC + zero-width strip + basic homoglyph/leet folding.
+
+    Only for forbidden-use matching; legitimate text is untouched.
+    """
+    import unicodedata as _u
+    s = _u.normalize("NFKC", str(text)).casefold()
+    s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    homoglyphs = {"\u0430": "a", "\u0435": "e", "\u043e": "o",
+                  "\u0440": "p", "\u0441": "c", "\u0445": "x",
+                  "\u0456": "i", "\u0455": "s", "\u04bb": "h",
+                  "\u03b1": "a", "\u03bf": "o", "\u03b5": "e"}
+    s = "".join(homoglyphs.get(c, c) for c in s)
+    s = _u.normalize("NFKD", s)
+    s = "".join(c for c in s if not _u.combining(c))
+    leet = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s",
+            "7": "t", "@": "a", "$": "s"}
+    # Fold leet only inside words containing a letter, so amounts,
+    # dates and ids keep their digits.
+    out = []
+    for word in re.split(r"(\s+)", s):
+        if any(c.isalpha() for c in word):
+            word = "".join(leet.get(c, c) for c in word)
+        out.append(word)
+    return "".join(out)
+
+
 def use_policy_check(request: str) -> dict:
     """GLOBAL AI AUTOMATION for general-purpose use: for everything
     legitimate, never for harm. Refuses dangerous/malicious use."""
@@ -3614,8 +3654,9 @@ def use_policy_check(request: str) -> dict:
         return {"allowed": False, "matched": [],
                 "reason": "empty or invalid request: refused, "
                           "describe a legitimate task in words"}
-    text = request.lower()
-    hits = [w for w in _FORBIDDEN_USES if w in text]
+    text = _normalize_for_policy(request)
+    hits = [w for w in _FORBIDDEN_USES
+            if _normalize_for_policy(w) in text]
     if hits:
         return {"allowed": False, "matched": hits,
                 "reason": "dangerous or harmful use is refused by "
@@ -4021,6 +4062,20 @@ class ActionPermissions:
     confirm_above: float | None = None       # ask again above this amount
     audit_log: list = field(default_factory=list)
 
+    def __setattr__(self, name, value):
+        # Owner switches are set at creation; code holding the object
+        # cannot flip them later. Internal bookkeeping (_-prefixed)
+        # and the audit list itself stay writable.
+        if name.startswith("_") or not getattr(self, "_frozen", False):
+            object.__setattr__(self, name, value)
+            return
+        raise AttributeError(
+            f"ActionPermissions.{name} is immutable after creation; "
+            "create a new ActionPermissions with the owner's switches")
+
+    def __post_init__(self):
+        object.__setattr__(self, "_frozen", True)
+
     def allows(self, kind: str) -> bool:
         # Fail closed: only a real True enables an action. Strings like
         # "false" from JSON/env must never switch anything on.
@@ -4135,7 +4190,10 @@ class ApprovalBox:
         self._counter = 0
 
     def request(self, kind: str, description: str, amount=None,
-                expires_at: float | None = None) -> str:
+                expires_at: float | None = None,
+                payload: dict | None = None,
+                ttl_seconds: float | None = None,
+                now: float | None = None) -> str:
         import math as _math
         if amount is not None and (isinstance(amount, bool)
                                    or not isinstance(amount, (int, float))
@@ -4144,11 +4202,26 @@ class ApprovalBox:
             raise ValueError("amount must be finite and >= 0")
         if expires_at is not None and (isinstance(expires_at,bool) or not isinstance(expires_at,(int,float)) or not _math.isfinite(float(expires_at))):
             raise ValueError("expires_at must be finite")
+        import hashlib as _h, json as _j, secrets as _s, time as _t
+        if ttl_seconds is not None:
+            if (isinstance(ttl_seconds, bool)
+                    or not isinstance(ttl_seconds, (int, float))
+                    or not _math.isfinite(float(ttl_seconds))
+                    or float(ttl_seconds) <= 0):
+                raise ValueError("ttl_seconds must be finite and > 0")
+            base = _t.time() if now is None else now
+            expires_at = base + float(ttl_seconds)
+        bound = {"kind": kind, "description": description,
+                 "amount": amount, "payload": payload}
+        payload_hash = _h.sha256(_j.dumps(
+            bound, sort_keys=True, default=str).encode()).hexdigest()
         self._counter += 1
         request_id = f"req-{self._counter}"
         self._pending[request_id] = {
             "id": request_id, "kind": kind, "description": description,
-            "amount": amount, "expires_at": expires_at, "state": "pending"}
+            "amount": amount, "expires_at": expires_at, "state": "pending",
+            "payload_hash": payload_hash, "nonce": _s.token_hex(16),
+            "consumed": False}
         return request_id
 
     def pending(self, now: float | None = None) -> list[dict]:
@@ -4171,6 +4244,57 @@ class ApprovalBox:
             req["state"] = "approved" if approved is True else "rejected"
         import copy as _copy
         return _copy.deepcopy(req)
+
+    def consume(self, request_id: str, kind: str, description: str,
+                amount=None, payload: dict | None = None,
+                nonce: str | None = None,
+                now: float | None = None) -> dict:
+        """Single-use execution check: approval only works for the
+        exact payload approved, once, before expiry. Any swap of
+        kind/description/amount/payload, wrong nonce, expiry or
+        replay is refused and the approval is burned."""
+        import hashlib as _h, json as _j, time as _t
+        now = _t.time() if now is None else now
+        req = self._pending.get(request_id)
+        if req is None:
+            return {"ok": False, "reason": "unknown request"}
+        def burn(reason):
+            req["consumed"] = True
+            if req["state"] == "approved":
+                req["state"] = "consumed"
+            return {"ok": False, "reason": reason}
+        if req.get("consumed"):
+            return {"ok": False, "reason": "already consumed (replay refused)"}
+        if req["state"] != "approved":
+            return burn(f"not approved (state={req['state']})")
+        if req["expires_at"] is not None and req["expires_at"] <= now:
+            req["state"] = "expired"
+            return burn("approval expired")
+        if nonce is not None and nonce != req.get("nonce"):
+            return burn("nonce mismatch")
+        bound = {"kind": kind, "description": description,
+                 "amount": amount, "payload": payload}
+        digest = _h.sha256(_j.dumps(
+            bound, sort_keys=True, default=str).encode()).hexdigest()
+        if digest != req.get("payload_hash"):
+            return burn("payload changed after approval")
+        req["consumed"] = True
+        req["state"] = "consumed"
+        return {"ok": True, "reason": "approved payload consumed once",
+                "id": request_id}
+
+
+def monotonic_gate(previous: str, proposed: str) -> dict:
+    """Gate never downgrades: red stays red, yellow never turns
+    green by re-evaluation. Only a new human decision on a new
+    request can start again from green."""
+    order = {"green": 0, "yellow": 1, "red": 2}
+    for level in (previous, proposed):
+        if level not in order:
+            raise ValueError("level must be green/yellow/red")
+    final = previous if order[previous] >= order[proposed] else proposed
+    return {"level": final, "previous": previous, "proposed": proposed,
+            "downgrade_refused": order[proposed] < order[previous]}
 
 
 def audit_hash_chain(entries: list[dict]) -> list[dict]:

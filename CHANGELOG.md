@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.1670.0] - 2026-12-29
+- 3,944 recipes, 2,548 tests, 275 languages. Fixes from external AI adversarial review (ChatGPT, Grok, Gemini, DeepSeek, Qwen, Perplexity, Copilot consulted 2026-12-28): privacy sanitizer now masks unformatted CPF (check-digit aware) and Windows/home paths; approvals bound to exact payload hash + nonce + TTL with single-use consume (post-approval swap and replay refused); monotonic gate (red never downgrades); ActionPermissions immutable after creation; classifier normalization NFKC/zero-width/homoglyph/leet anti-bypass without blocking legitimate use. TESTING.md updated with Kaggle round 2 results (62 real-world situations notebook). Experimental/simulated status unchanged.
+
 ## [3.1669.0] - 2026-12-28
 - 3,944 recipes, 2,535 tests, 275 languages. Historical/large-scale situations added to automation_real_world.py (62 situations total): pandemic, prolonged blackout, rationing, historic flood, landslide, dam failure, tsunami, hurricane, extreme cold, general strike, fuel shortage, empty shelves, runaway inflation, cyberattack, data breach, ransomware, plane/train/bus crash family support, shipwreck, building/school/hospital fire, refugees, mass payment failure, bank run, election, census, viral rumor, authority deepfake, mass scam, essential medicine shortage, product/food recall, industrial/chemical accident, oil spill, prolonged drought, crop pest, livestock death. Plan/checklist/alert/record only; unconfirmed facts never relayed as fact; never executes, sends, spends, deletes, moves robots or tracks people. REAL_WORLD.md updated. Experimental/simulated status unchanged.
 
