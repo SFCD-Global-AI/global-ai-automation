@@ -1,5 +1,15 @@
 # GLOBAL AI AUTOMATION for general-purpose use
 
+[![Tests](https://github.com/SFCD-Global-AI/global-ai-automation-project/actions/workflows/tests.yml/badge.svg)](https://github.com/SFCD-Global-AI/global-ai-automation-project/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/ai-automation-toolkit)](https://pypi.org/project/ai-automation-toolkit/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+**Pick your door:** [🏠 regular person](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
+[🏪 business owner](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
+[💻 programmer](#try-it-in-two-minutes) ·
+[🧪 testers wanted](https://github.com/SFCD-Global-AI/global-ai-automation-project/issues/4) ·
+[🚫 what it does NOT do](WHAT_IT_DOES_NOT_DO.md)
+
 ### ai-automation-toolkit — the open safety layer for automation
 
 A **general-purpose automation toolkit for everyone**: open-source tools
@@ -8,7 +18,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1663.0; 3944 recipes, 2359 tests, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1664.0; 3944 recipes, 2359 tests, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 

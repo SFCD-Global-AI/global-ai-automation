@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.1664.0] - 2026-12-28
+- 3,944 recipes, 2,359 tests, 275 languages. Five quick trust/presentation improvements: demo opens with three audience doors (regular person / business owner / programmer, each with its own concrete example); new WHAT_IT_DOES_NOT_DO.md with honest limits in plain language; tester feedback issue template with 3 questions; README badges (tests/PyPI/license) and door links; 60-second demo video attached to the release. Experimental/simulated status unchanged; no functionality claims changed.
+
 ## [3.1663.0] - 2026-12-28
 - 3,944 recipes, 2,359 tests, 275 languages. Demo-first presentation change from external builder feedback (AI Lounge): the public demo now opens with one concrete hated task (the small-shop Monday paperwork hour: orders into a spreadsheet, stock check, supplier e-mail) instead of abstract principles, and shows the visible approval stop at the top -- green runs alone, yellow self-checks, red stops and asks the human, with working Approve/Reject simulation buttons proving nothing is sent without the owner's decision. Experimental/simulated status stays explicit; no functionality claims changed.
 

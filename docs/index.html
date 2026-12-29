@@ -26,6 +26,25 @@
   <h1>🌍 GLOBAL AI AUTOMATION for general-purpose use</h1>
   <p class="sub">The paperwork hour you hate, done in about five minutes — with you approving what matters.</p>
 
+  <nav class="card" aria-label="Choose your door" style="border-color:#22c55e">
+    <h2>Pick your door — 10 minutes, no install</h2>
+    <div class="levels">
+      <div class="level green"><strong>🏠 I am a regular person</strong>
+      <p>Home routines, reminders, price watch — planned for you, nothing sent or bought without your approval.</p>
+      <button class="secondary" data-door="person" type="button">Show my example</button></div>
+      <div class="level yellow"><strong>🏪 I run a business</strong>
+      <p>The Monday paperwork hour: orders, stock and the supplier e-mail, with the approval stop before anything goes out.</p>
+      <button class="secondary" data-door="business" type="button">Show my example</button></div>
+      <div class="level red"><strong>💻 I am a programmer</strong>
+      <p>3,944 recipes, green/yellow/red gate, audit chain, robot supervision layer. Install, run the tests, open an issue.</p>
+      <button class="secondary" data-door="dev" type="button">Show my example</button></div>
+    </div>
+    <pre id="doorOut" aria-live="polite"></pre>
+    <p class="sub">Tested it? Tell us in 3 answers — what worked, where it confused you, what you wish existed:
+    the testers issue (#4) in the project repository on GitHub.
+    What this project does <em>not</em> do: WHAT_IT_DOES_NOT_DO.md in the repository.</p>
+  </nav>
+
   <section class="card" aria-labelledby="task-title" style="border-color:#38bdf8">
     <h2 id="task-title">Start with one real task</h2>
     <p>Every Monday, a small shop owner spends about an hour copying last week's
@@ -245,6 +264,15 @@ $("approveBtn").addEventListener("click",()=>{
 $("rejectBtn").addEventListener("click",()=>{
   $("approveOut").textContent="Rejected by you. Nothing was sent, the draft stays saved, and the audit records your decision. The brake worked.";
 });
+
+document.querySelectorAll("[data-door]").forEach(btn=>btn.addEventListener("click",()=>{
+  const m={
+    person:"YOUR EXAMPLE — Saturday home routine: grocery list from what is missing (green, runs alone), price check with your target (yellow, verifies), and before any purchase it stops and asks you (red). Nothing is bought without your approval. Try sections 5-7 below.",
+    business:"YOUR EXAMPLE — the Monday paperwork hour above: orders into the spreadsheet (green), mismatched total self-checked (yellow), supplier e-mail held at the approval stop (red) until you approve. That is the demo right below this card.",
+    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (2,359 tests). Contribute: issues labeled good first issue."
+  };
+  $("doorOut").textContent=m[btn.dataset.door];
+}));
 document.querySelectorAll("[data-level]").forEach(btn=>btn.addEventListener("click",()=>{
   const messages={
     green:"GREEN: safe routine completed alone. Audit recorded. Nobody had to watch.",
