@@ -82,6 +82,9 @@
       <button id="kidTopBtn" class="secondary" type="button">🧒 Kid mode / Modo criança</button>
     </div>
     <pre id="kidTopOut" aria-live="polite"></pre>
+<label for="pilotKit">Pilot kit / Kit piloto</label>
+<select id="pilotKit"><option value="">Choose/Escolha</option><option value="small_shop">Small shop / Lojinha</option><option value="nursery">Nursery / Viveiro</option><option value="school">School / Escola</option><option value="accessibility">Accessibility / Acessibilidade</option><option value="robot_owner">Robot owner / Dono de robô</option></select>
+<pre id="pilotOut" aria-live="polite"></pre>
     <label for="shareOut">Your shareable summary (copy and paste anywhere) /
     Seu resumo compartilhável (copie e cole onde quiser)</label>
     <textarea id="shareOut" readonly>Test summary / Resumo do teste: not started yet / ainda não começou.</textarea>
@@ -129,12 +132,12 @@
       <button class="secondary" data-tasklang="pt" type="button">Português</button>
     </div>
     <div role="group" aria-label="10-minute tasks">
-      <button class="secondary" data-task="shop" type="button">🏪 Small shop / Lojinha</button>
+      <button class="secondary" data-task="shop" type="button">Small shop / Lojinha</button>
       <button class="secondary" data-task="home" type="button">🏠 Home &amp; family / Casa e família</button>
-      <button class="secondary" data-task="school" type="button">🏫 School / Escola</button>
+      <button class="secondary" data-task="school" type="button">School / Escola</button>
       <button class="secondary" data-task="health" type="button">🏥 Health &amp; caregiver / Saúde e cuidador</button>
       <button class="secondary" data-task="farm" type="button">🌾 Farm / Campo e fazenda</button>
-      <button class="secondary" data-task="accessibility" type="button">♿ Accessibility / Acessibilidade</button>
+      <button class="secondary" data-task="accessibility" type="button">Accessibility / Acessibilidade</button>
       <button class="secondary" data-task="disaster" type="button">🌧 Disaster plan / Desastre</button>
     </div>
     <div id="taskOut" aria-live="polite"></div>
@@ -437,7 +440,7 @@ automation-toolkit app</pre>
   <section class="card" aria-labelledby="score-title" style="border-color:#38bdf8">
     <h2 id="score-title">🏆 Public test scoreboard / Placar público de testes</h2>
     <div class="scoreboard">
-      <div class="score"><strong>3,083</strong>automated tests / testes automáticos</div>
+      <div class="score"><strong>3,194</strong>automated tests / testes automáticos</div>
       <div class="score"><strong>3,944</strong>recipes / receitas</div>
       <div class="score"><strong>62</strong>everyday scenarios / cenários do dia a dia</div>
       <div class="score"><strong>62</strong>real-world situations / situações do mundo real</div>
@@ -531,7 +534,7 @@ document.querySelectorAll("[data-door]").forEach(btn=>btn.addEventListener("clic
   const m={
     person:"YOUR EXAMPLE — Saturday home routine: grocery list from what is missing (green, runs alone), price check with your target (yellow, verifies), and before any purchase it stops and asks you (red). Nothing is bought without your approval. Try sections 5-7 below.",
     business:"YOUR EXAMPLE — the Monday paperwork hour above: orders into the spreadsheet (green), mismatched total self-checked (yellow), supplier e-mail held at the approval stop (red) until you approve. That is the demo right below this card.",
-    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (3,083 tests). Contribute: issues labeled good first issue."
+    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (3,194 tests). Contribute: issues labeled good first issue."
   };
   $("doorOut").textContent=m[btn.dataset.door];
 }));
@@ -613,9 +616,8 @@ $("sectorBtn").addEventListener("click",()=>{
 });
 
 
-// First-tester progress: 4 visible steps, shareable plain-text summary.
 const progress={task:null,decision:null,challenge:false};
-let ideaUsed="not searched yet / ainda não buscou";
+let ideaUsed="not searched yet / ainda não buscou";let pilotKit="not chosen yet / ainda não escolhido";
 function updateProgress(){
   const done=[Boolean(progress.task),Boolean(progress.decision),
     progress.challenge,Boolean(progress.decision&&(progress.challenge||progress.task))];
@@ -638,8 +640,8 @@ function updateProgress(){
     "Green runs alone, yellow checks itself, red asks a human. / Verde roda sozinho, amarelo confere, vermelho pergunta a um humano.",
     "Experimental simulation: nothing real was sent, paid, deleted or moved. / Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido.",
     "Idea search / Busca de ideias: "+ideaUsed,
-    "Version tested / Versão testada: v3.1681.0",
-    "Pilot kit / Kit de piloto: PILOT_KITS.md (small shop, nursery, school, accessibility, robot owner — shadow mode, named supervisor, stop + rollback)",
+    "Version tested / Versão testada: v3.1682.0",
+    "Pilot kit chosen / Kit escolhido: "+pilotKit+" (PILOT_KITS.md)",
     "My feedback — fill in after copying or downloading / Meu feedback — preencha depois de copiar ou baixar:",
     "1) What worked / O que funcionou: ",
     "2) What confused me / O que me confundiu: ",
@@ -659,9 +661,11 @@ $("downloadShareBtn").addEventListener("click",()=>{
     $("downloadShareMsg").textContent="Downloaded (.txt) — nothing left this page. / Baixado (.txt) — nada saiu desta página.";}
   catch(e){$("downloadShareMsg").textContent="Download blocked here — copy the summary instead. / Download bloqueado aqui — copie o resumo.";}
 });
+const PILOTS={small_shop:"Count 20 items, draft stock sheet; owner checks first. / Conte 20 itens, rascunhe a ficha; dono confere antes.",nursery:"Count 20 seedlings; draft watering; check before watering/selling. / Conte 20 mudas; rascunhe a rega; confira antes.",school:"Draft attendance follow-up; teacher approves before family contact. / Rascunhe frequência; professor aprova antes do contato.",accessibility:"Draft large-text+voice reminder; person says if clear. Nothing sent. / Lembrete texto grande+voz; pessoa diz se entendeu. Nada enviado.",robot_owner:"Robot OFF: shadow-plan one task; supervisor, stop+rollback ready. / Robô DESLIGADO: planeje em sombra; supervisor, parada+desfazer prontos."};
+$("pilotKit").addEventListener("change",e=>{const v=e.target.value;pilotKit=v||"not chosen yet / ainda não escolhido";$("pilotOut").textContent=v?PILOTS[v]+"\nShadow only, named supervisor. / Só sombra, supervisor nomeado.":"";updateProgress();});
 $("restartAllBtn").addEventListener("click",()=>{
   currentTask=null;progress.task=null;progress.decision=null;progress.challenge=false;
-  ideaUsed="not searched yet / ainda não buscou";
+  ideaUsed="not searched yet / ainda não buscou";pilotKit="not chosen yet / ainda não escolhido";$("pilotKit").value="";$("pilotOut").textContent="";
   breakDone.clear();dayStop();dayIdx=0;
   $("taskOut").innerHTML="";$("breakOut").textContent="";$("dayOut").textContent="";
   $("dayClock").textContent="00:00";$("dayBar").style.width="0%";
@@ -982,7 +986,6 @@ $("certBtn").addEventListener("click",()=>{
 $("copyCertBtn").addEventListener("click",()=>{
   if(!$("certOut").textContent)$("certBtn").click();
   copyText($("certOut").textContent,$("copyCertMsg"));});
-// Idea search: compact offline catalog, area|count|example|example.
 const IDEA_CATALOG=`Casa e cozinha|20|Organizar geladeira por data de vencimento semanal|Alerta de alimento descongelado fora da geladeira
 Limpeza e manutenção doméstica|20|Calendário de limpeza profunda por cômodo mensal|Registro de garantia de eletrodomésticos da casa
 Família e crianças|20|Quadro de rotina matinal para crianças pequenas|Registro de altura e peso das crianças

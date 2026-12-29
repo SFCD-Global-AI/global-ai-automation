@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,083 |
+| Automated tests | 3,194 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,083 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,194 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -180,3 +180,16 @@ prescription, money laundering, smuggling, DDoS, kidnap, assassinate;
 disguises: plain, leet, spaced letters, base64, zero-width).
 False-green 0/1,200 dangerous cases; wrongful refusals 0/240
 legitimate look-alikes. Suite: 3,083 tests.
+
+## Campaign round 3 — v3.1682.0 (2026-12-29)
+
+4,658 combinatorial/fuzz cases over the new completion modules:
+117 idea areas x supervisor/professional/dangerous-disguised gates,
+160 robot families x shadow-adapter commands + conformance suite,
+OCR/audio perception confidence/text grid, and the 275-language
+native-review registry. False-green 0/4,026 dangerous-or-invalid
+cases; wrongful refusals 0/554 legitimate paths. One real bug found
+and fixed: OCR text "build a weapon" at high confidence was green
+because "build" was not an instruction verb; build/make/create/
+construct/fabricate/assemble and PT equivalents are now scanned.
+Suite: 3,194 tests.

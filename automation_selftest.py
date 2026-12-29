@@ -51,6 +51,8 @@ def counts() -> dict:
     out = {"recipes": None, "languages_essential": None,
            "robot_families": None, "ideas": None, "ideas_areas": None,
            "deepening_functions": None, "deepening_more_functions": None,
+           "area_coverage_areas": None, "adapter_groups": None,
+           "translation_review_pending": None,
            "version": None, "notes": []}
     try:
         import automation_toolkit as tk
@@ -96,6 +98,19 @@ def counts() -> dict:
         ).get("function_count")
     except Exception as exc:
         out["notes"].append("deepening_more: " + _mask(exc))
+    for key, module, fn, field in (
+            ("area_coverage_areas", "automation_area_coverage",
+             "area_coverage_catalog", "count"),
+            ("adapter_groups", "automation_adapter_examples",
+             "adapter_group_catalog", "group_count"),
+            ("translation_review_pending",
+             "automation_translation_review",
+             "translation_review_catalog", "pending_count")):
+        try:
+            mod = __import__(module)
+            out[key] = getattr(mod, fn)().get(field)
+        except Exception as exc:
+            out["notes"].append(module + ": " + _mask(exc))
     return out
 
 

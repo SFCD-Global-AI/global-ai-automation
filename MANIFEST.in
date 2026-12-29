@@ -1,8 +1,8 @@
 include README.md README.pt-BR.md README.es.md CHANGELOG.md LICENSE
 include ROBOTS.md PILOT_KITS.md QUICK_TEST.md TESTING.md WHAT_IT_DOES_NOT_DO.md llms.txt CONTRIBUTING.md INTEGRATION.md ROADMAP.md VISION.md
-include INSTALL.md TRY_IT.md SUPPORT.md SECURITY.md TRANSLATIONS.md
+include INSTALL.md TRY_IT.md SUPPORT.md SECURITY.md TRANSLATIONS.md TRANSLATION_REVIEW.md
 include PROMOTION.md PRESS_KIT.md SOCIAL_KIT.md VIDEO_SCRIPTS.md SAFETY_LAB.md COMPLETE.md install.sh install.ps1
-recursive-include docs *.html
+recursive-include docs *.html *.md
 recursive-include examples *.py *.md *.json
 recursive-include tests *.py
 global-exclude *.pyc
