@@ -1440,3 +1440,13 @@ mass destruction, attacks, invasion, theft, fraud, scams,
 phishing, harassment, spying without consent, malware and any
 illegal or dangerous use. This exclusion is part of the project
 policy and no sector, recipe or contributor can override it.
+
+## Lacunas da rodada 100 ideias + garrancho (29/12/2026)
+- Sem OCR/visão/áudio reais: receita manuscrita, foto de despensa/rótulo/cardápio/telhado e voz entram como transcrição/leitura hipotética com confiança declarada. Ligar OCR de verdade exige validação com farmacêuticos/médicos e regulação de saúde.
+- Lista de medicamentos do garrancho é pequena e ilustrativa, não é formulário.
+- QR (cartão de emergência, etiqueta, cartaz) é só texto/payload; gerar imagem/imprimir é com a ferramenta do dono.
+- Traduções não inventadas: item 32 só sinaliza tradução a conferir; item 79 usa pacotes existentes; texto simples (43/77) é heurística, não reescrita jurídica nem diz "seguro assinar".
+- Selo de conformidade do adaptador (48) é rascunho de teste, não certificação nem libera robô real.
+- Simulações (abrir domingo, dívidas, preço justo, posso comprar) dependem dos números registrados pela pessoa/comunidade; não são promessa nem conselho financeiro.
+- Itens 84, 86, 91-94, 96, 99 são roteiros/templates em COMMUNITY.md: nenhum vídeo gravado, cartaz impresso, história coletada ou conselho formado.
+- Módulos novos registrados no pyproject; manifesto/demo/versão ficam para a rodada de publicação.

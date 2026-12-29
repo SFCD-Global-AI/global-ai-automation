@@ -38,8 +38,8 @@ class CatalogTests(unittest.TestCase):
             self.assertLessEqual(profile["near_people_mps"],
                                  profile["max_speed_mps"])
 
-    def test_catalog_count_is_60(self):
-        self.assertEqual(robot_catalog()["count"], 60)
+    def test_catalog_count(self):
+        self.assertEqual(robot_catalog()["count"], 160)
         self.assertEqual(len(AGRICULTURAL_FAMILIES), 19)
         self.assertEqual(len(NURSERY_FAMILIES), 8)
 

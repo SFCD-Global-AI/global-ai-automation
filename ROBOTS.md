@@ -113,7 +113,7 @@ only — it has not controlled a real robot.
 
 Simulation/planning only, like the rest of this layer. The catalog now
 names the agricultural families that exist in the world as parameter
-profiles (60 robot families in total): autonomous tractor, autonomous
+profiles (160 robot families in total today): autonomous tractor, autonomous
 combine harvester, robotic planter/seeder, mechanical weeding robot,
 fruit/vegetable picking robot, farm humanoid worker, automatic
 milking robot, livestock feeding robot, greenhouse robot, plus the
@@ -142,7 +142,7 @@ responsible professional and a supervised pilot
 ## Seedling nursery and fruit/vegetable robots (viveiro/hortifruti)
 
 Simulation/planning only, like the rest of this layer. Eight more
-agricultural families (19 agricultural, 60 robot families in total):
+agricultural families (19 agricultural, 160 robot families in total today):
 seedling nursery robot (tray seeding, transplanting/repicagem,
 precision irrigation), grafting robot (enxertia), pruning robot
 (poda), crop scouting robot (pest/disease imaging), selective
@@ -171,6 +171,132 @@ use requires the manufacturer's certified adapter and safety layer,
 site risk assessment, NR/ISO and food-hygiene compliance, a named
 responsible professional and a supervised pilot
 (simulation -> shadow -> supervised) first.
+
+
+## Robots working in varied professions (profissões)
+
+Simulation/planning only, like the rest of this layer. The catalog
+covers **160 robot families**; **126 of them are profession families
+across 37 professions** (`profession_catalog()` groups them,
+`profession_work_plan(...)` plans and checks one supervised workday):
+construction (bricklayer, house 3D printer, demolition plan-only,
+rebar), cleaning (window/facade, sewer inspection, beach), kitchen
+(chef, waiter, barista, dishwashing, bakery), retail (shelf stocker,
+inventory scanner, assisted checkout), logistics (order picker,
+palletizer, tugger, forklift, sidewalk delivery), health (pharmacy
+separator, UV disinfection, patient transfer, plus surgical/
+rehabilitation/prosthesis/hospital plan-or-professional-only),
+education (tutor, librarian), office (archivist, receptionist, mail
+sorting), industry (welder, painter, quality inspector, machine
+tending, electronics/semiconductor, textile, food processing,
+pharmaceutical packaging, chemical-plant inspection, cobot),
+energy (solar, wind turbine, powerline drone, substation, offshore,
+nuclear decommissioning plan-only), water (pipe, treatment, dam),
+mining (haul truck plan-only, tunnel), port (crane, hull cleaning,
+terminal vehicle), airport (baggage, runway, aircraft tug
+plan-only), hotel (concierge, housekeeping, luggage porter), beauty
+(hairdressing assistant plan-only), security patrol (never armed,
+never force), fire/rescue support (plan/professional), fishing and
+aquaculture, forest (tree planting, monitoring drone, logging
+plan-only), laboratory (pipetting, sample analysis), museum guide,
+sport (referee assist -- the human referee decides --, ball
+retrieval/gandula, line marking), media camera robot, funeral admin
+assistant (documents only), pet grooming/care assistant, city work
+(recycling sorting, waste collection, road repair, snow removal,
+bridge/railway inspection, parking valet plan-only, laundry) and
+home/office companions.
+
+### Sanitation workers (garis) and postal workers (correios)
+
+Street/sidewalk sweeper robot, curbside recycling collector,
+garbage-collector humanoid assistant (lixeiro assistido), mail
+carrier robot, rural mail carrier, mail sorting and post-office
+counter robot. Person, child or animal on the sidewalk/route stops
+work; hazardous waste (glass, syringe/sharps, chemical) is alert
+only -- the robot never touches it and calls a human crew with
+protective equipment; nobody rides or walks behind a moving
+collection truck without a certified safety system and crew
+procedure; an illegible address means ask the supervisor/recipient
+and never open the mail (postal secrecy); fragile parcels get slow
+handling; heavy rain suspends outdoor routes; the supervisor
+confirms each route and anyone can press e-stop.
+
+### E-commerce delivery (entregadores tipo Amazon/Mercado Livre)
+
+E-commerce delivery robot for sidewalk, building and condominium
+gate, delivery drone plan-only with licence and responsible
+professional, smart parcel locker, distribution-center
+sorter/packer and returns processing. Route/delivery-window planning
+is supervised; proof of delivery is by pickup/delivery code (and
+parcel-only photo if used), never exposing recipient name, address,
+phone or document data; wrong package or address mismatch stops and
+asks, parcel stays sealed; recipient absent without authorization
+never leaves the parcel on the street (hold, locker or concierge by
+rule); locker release needs a verified pickup code; fragile/heavy
+limits apply; person, child or pet in the path stops the robot;
+supervisor confirms the route; e-stop always available.
+
+Rules for every profession: named supervisor confirms each workday;
+person nearby stops hazardous work; child nearby is a total stop
+outside child-expected settings (tutor, museum, ball retrieval,
+still supervised); supervisor present, consent, licence and named
+responsible professional are required where the profession demands
+them; plan-only professions stay plan/checklist; armed, force,
+spying, prescribing/diagnosing and deciding-for-humans tasks are
+refused outright. Honest status: no real robot in any of these
+professions has run this layer. Real use requires the
+manufacturer's certified adapter and safety layer, site risk
+assessment, sector rules/certification, a named responsible
+professional where required and a supervised pilot
+(simulation -> shadow -> supervised) first.
+
+## Delivery drones (drone de entrega: comida, mercadorias, farmácia)
+
+Delivery drones already fly for real in some places -- food apps
+(iFood-like), general goods, pharmacy, urgent documents and rural
+areas -- each under its local aviation regulation. This layer does
+not fly any of them: it deepens the plan-only cargo drone into a
+useful, supervised flight-planning layer (`drone_delivery_plan`,
+`drone_delivery_estimate`, `drone_delivery_queue` in
+`automation_robot_control.py`), simulation only.
+
+Six new families (160 robot families in total today): food delivery
+drone, pharmacy delivery drone, document courier drone, rural/remote
+delivery drone, building delivery drone (window/balcony point only
+with resident/building authorization and a safe point) and drone
+landing/pickup station, plus the generic cargo drone for general
+goods.
+
+Every simulated flight is checked green/yellow/red: licensed
+operator and registered aircraft, named responsible professional,
+supervisor present and confirming each flight by name, authorized
+area and a configurable altitude ceiling (the local rule is a
+parameter, never invented here), no crowd/school/hospital overflight
+without authorization, wind/rain suspension, battery with return
+reserve, geofence route, signal-loss return or planned safe
+landing, fresh telemetry, payload weight/size limits, food time
+since ready and temperature range, medicine only with prescription/
+pharmacy confirmation and a sealed chain of custody, safe and
+authorized landing/delivery point, child/pet at the point waits or
+aborts, absent recipient never means dropping the parcel (return or
+pickup station, unless leaving at the authorized point was allowed),
+proof of delivery by recipient code with no personal data exposed,
+e-stop/safe abort always available, and an audit record of the
+decision. Weapons/explosives/illegal cargo are refused outright.
+
+Practical utility, all declared illustrative simulation: delivery
+time and window estimate, simulated cost, drone-vs-human-courier
+choice by distance/payload/weather/urgency, and an order queue
+(medicine and urgent documents first, then food by waiting time,
+then the rest) that dispatches nothing -- the supervisor confirms
+the queue and each flight.
+
+Honest status: no real drone has flown this layer. Any real
+operation requires the local aviation licence/registration, the
+manufacturer's certified aircraft and safety systems, area/route
+authorization, insurance where required, a named responsible
+operator and a supervised pilot (simulation -> shadow ->
+supervised) first.
 
 ## Medication-delivery robot ("robô médico") — simulation only
 
