@@ -24,11 +24,38 @@
 <body>
 <main>
   <h1>🌍 GLOBAL AI AUTOMATION for general-purpose use</h1>
-  <p class="sub">One button to start. Automation for everything legitimate, with humans in control.</p>
-  <p class="rule"><strong>Human always in control — autonomous by exception.</strong> Configure the boundaries once.
-  Safe work runs alone, small problems are repaired or rolled back, and red exceptions
-  safe-stop and call the responsible human. Nobody must watch constantly.
-  This demo is simulated and runs entirely in your browser — nothing you type leaves this page.</p>
+  <p class="sub">The paperwork hour you hate, done in about five minutes — with you approving what matters.</p>
+
+  <section class="card" aria-labelledby="task-title" style="border-color:#38bdf8">
+    <h2 id="task-title">Start with one real task</h2>
+    <p>Every Monday, a small shop owner spends about an hour copying last week's
+    orders into a spreadsheet, checking stock, and writing the same supplier
+    e-mail again. Here is that hour, automated — watch where it stops for you:</p>
+    <ol>
+      <li><strong>Green — runs alone:</strong> reads the week's orders, fills the
+      spreadsheet, flags the two items running low. Safe and reversible.</li>
+      <li><strong>Yellow — checks itself:</strong> one order total does not match.
+      It re-reads the source, fixes the copy, and logs what changed.</li>
+      <li><strong>Red — stops and asks you:</strong> the supplier e-mail is ready,
+      but sending is irreversible. Nothing goes out until you approve.</li>
+    </ol>
+    <div class="level red" role="group" aria-label="Approval stop demo">
+      <strong>⏸ Approval stop — your decision</strong>
+      <p>Draft ready: “Supplier order for the two low-stock items, total within
+      your preset limit.” Approve, edit, or reject. Until you choose, nothing is sent.</p>
+      <button id="approveBtn" type="button">Approve and send (simulated)</button>
+      <button id="rejectBtn" class="secondary" type="button">Reject — send nothing</button>
+      <pre id="approveOut" aria-live="polite"></pre>
+    </div>
+    <p class="sub"><strong>Human always in control — autonomous by exception.</strong>
+    That stop is the point: delegation you can trust, because the
+    brake is visible. Configure the boundaries once; safe work runs alone,
+    small problems are repaired or rolled back, and red exceptions safe-stop
+    and call the responsible human. Nobody must watch constantly.</p>
+    <p class="rule">Experimental and simulated: this demo runs entirely in your
+    browser — nothing you type leaves this page, no real e-mail is sent, and
+    broad real-world testing by third parties has not happened yet.</p>
+  </section>
 
   <section class="card" aria-labelledby="start-title">
     <h2 id="start-title">1. One-button start</h2>
@@ -211,6 +238,12 @@ Schedule: ${$("schedule").value}
 Mode: autonomous by exception.
 Dangerous switches: off by default.
 Human called only for red exceptions.`;
+});
+$("approveBtn").addEventListener("click",()=>{
+  $("approveOut").textContent="Approved by you. In a real setup the e-mail would go out now, inside your preset limit, with a full audit record. In this demo nothing was sent.";
+});
+$("rejectBtn").addEventListener("click",()=>{
+  $("approveOut").textContent="Rejected by you. Nothing was sent, the draft stays saved, and the audit records your decision. The brake worked.";
 });
 document.querySelectorAll("[data-level]").forEach(btn=>btn.addEventListener("click",()=>{
   const messages={
