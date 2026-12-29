@@ -1,0 +1,38 @@
+# Testing results — public and reproducible
+
+Experimental project, seeking real-world testers. Every result below can
+be re-run by anyone. "Included" is not "working in your shop" until a
+third party tests it there and reports back.
+
+## Kaggle (executed in Kaggle's environment, 2026-12-28)
+
+Profile: https://www.kaggle.com/globalaiautomation
+Results post: https://www.kaggle.com/discussions/accomplishments/773920
+
+| Notebook | What it proves | Result |
+|---|---|---|
+| [Approval stop in 10 minutes](https://www.kaggle.com/code/globalaiautomation/global-ai-automation-the-approval-stop-in-10-min) | Green runs, yellow self-checks, red stops for human approval | pip install + doctor exit 0, stop works |
+| [Install, doctor, full suite](https://www.kaggle.com/code/globalaiautomation/gaa-02-03-09-10-11-install-doctor-suite) | Clean install on Python 3.13, full test suite, coverage | 2,359 tests OK in 2.783s, 93% coverage |
+| [Shop data and price history](https://www.kaggle.com/code/globalaiautomation/gaa-04-19-20-shop-data-price-history) | Real e-commerce dataset, 541,909 rows | Revenue/prices computed, large reorder stops |
+| [Robots simulation safety](https://www.kaggle.com/code/globalaiautomation/gaa-05-22-23-robots-simulation-safety) | 43 robot families, fleet conflict, battery/obstacle/telemetry refusals | Simulation only, supervisor called |
+| [Languages, voice, emergency](https://www.kaggle.com/code/globalaiautomation/gaa-06-24-28-languages-voice-emergency) | Voice plan PT/EN/ES, emergency phrases in 20 languages | Works; 275-language registry constant not exposed in installed package (known gap) |
+| [Safety and speed](https://www.kaggle.com/code/globalaiautomation/gaa-07-08-12-25-26-27-safety-speed) | Buy/send/delete switches blocked, audit tamper detected, rollback, dedupe, 1,000 timed orders | All blocked/detected |
+| [Home, school, clinic, farm](https://www.kaggle.com/code/globalaiautomation/gaa-13-18-21-home-school-clinic-farm) | High-risk actions stop per sector, study plan on real student dataset | All stop for human |
+
+## Local adversarial audit (2026-12-28)
+
+- Round 1: weapons/war, buy/send/delete without approval, robot without
+  supervisor, NaN/infinity, stale telemetry, instruction injection.
+  Found and fixed: NaN telemetry passed green; war/weapon synonyms
+  missing. Shipped in v3.1665.0.
+- Round 2: 51,493 fuzz calls across all public functions; 30,000 mixed
+  calls in 0.25s; determinism verified. Found and fixed: missing
+  `import time` broke ~15 supervised functions in valid use; forbidden
+  synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
+- Current suite: 2,369 tests.
+
+## How to test in 10 minutes
+
+Demo (no install): https://sfcd-global-ai.github.io/global-ai-automation-project/
+Feedback in 3 answers: https://github.com/SFCD-Global-AI/global-ai-automation-project/issues/4
+Honest limits: WHAT_IT_DOES_NOT_DO.md

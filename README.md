@@ -8,7 +8,7 @@
 [🏪 business owner](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
 [💻 programmer](#try-it-in-two-minutes) ·
 [🧪 testers wanted](https://github.com/SFCD-Global-AI/global-ai-automation-project/issues/4) ·
-[🚫 what it does NOT do](WHAT_IT_DOES_NOT_DO.md)
+[🚫 what it does NOT do](WHAT_IT_DOES_NOT_DO.md) · [🧪 testing results](TESTING.md)
 
 ### ai-automation-toolkit — the open safety layer for automation
 
@@ -18,7 +18,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1666.0; 3944 recipes, 2369 tests, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1667.0; 3944 recipes, 2369 tests, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 

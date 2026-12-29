@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.1667.0] - 2026-12-28
+- 3,944 recipes, 2,369 tests, 275 languages. New TESTING.md with public reproducible results: 7 Kaggle notebooks covering 28 tests executed in Kaggle's environment (approval stop; clean install + full suite 2,359 OK + 93% coverage; real 541,909-row e-commerce dataset; 43 robot families simulation; languages/voice/emergency; safety/speed; home/school/clinic/farm), local adversarial audit rounds 1-2, and the 10-minute tester path. README links to it. Known gap recorded: 275-language registry constant not exposed in installed package. Experimental/simulated status unchanged.
+
 ## [3.1666.0] - 2026-12-28
 - 3,944 recipes, 2,369 tests, 275 languages. Round 2 testing to the limit: 51,493 fuzz calls across all public functions, 30,000 mixed calls in 0.25s, determinism verified (same input 100x = 1 output). Fixed a real bug: missing `import time` broke ~15 supervised functions in valid use. Forbidden-intent synonyms expanded to ES/FR/DE with no false positives. Invalid input now refuses with a friendly reason in use_policy_check/safe_stop_plan/parse_reminder. 6 new tests. Experimental/simulated status unchanged.
 
