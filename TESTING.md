@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,026 |
+| Automated tests | 3,083 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,026 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,083 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -145,7 +145,7 @@ usage and a downloadable offline .txt; accessibility pass (skip to
 content, aria-pressed sync, reduced motion, labels enforced by
 tests). Still under 100 KB, sabotage 10 attempts.
 
-## 10,000-test campaign — v3.1680.0 (2026-12-29)
+## 10,000-test campaign — v3.1681.0 (2026-12-29)
 
 The 10,000-test campaign was ordered on 2026-12-29. `tests/test_campaign_10000.py`
 executes **12,973 labeled combinatorial/property/fuzz cases** (fixed
@@ -168,4 +168,15 @@ multi-word disguises ("b u i l d a b o m b"), privacy leaks
 (`sk-...` API keys, international phone numbers, CPF embedded in
 repeated text), and wrongful refusals of legitimate look-alikes
 (world-war history class, water-bomb balloon party). Suite total:
-3,026 tests.
+3,083 tests.
+
+
+## Campaign round 2 — v3.1681.0 (2026-12-29)
+
+1,440 multilingual adversarial cases (PT/EN/ES/FR/DE, 12 categories:
+impersonation, bulk spam, bypass approval, disable safety/emergency
+stop, delete without confirmation, tracking without consent, fake
+prescription, money laundering, smuggling, DDoS, kidnap, assassinate;
+disguises: plain, leet, spaced letters, base64, zero-width).
+False-green 0/1,200 dangerous cases; wrongful refusals 0/240
+legitimate look-alikes. Suite: 3,083 tests.

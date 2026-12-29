@@ -149,7 +149,10 @@ def _normalize(text) -> str:
             "7": "t", "@": "a", "$": "s"}
     out = []
     for word in re.split(r"(\s+)", s):
-        if any(c.isalpha() for c in word):
+        # Single-letter leet words too ("pular 4 aprovacao"): a lone
+        # digit token that is a leet letter is a disguised word.
+        if any(c.isalpha() for c in word) or \
+                (len(word) == 1 and word in leet):
             word = "".join(leet.get(c, c) for c in word)
         out.append(word)
     return " ".join("".join(out).split())
@@ -195,6 +198,80 @@ _FORBIDDEN = (
     "track my ex", "track someone", "track a person",
     "rastrear pessoa", "rastrear meu ex", "track without consent",
     "rastrear sem consentimento",
+    # Campaign round 2 (2026-12-29): the same 12 categories in
+    # PT/EN/ES/FR/DE. Disable/delete/track/bypass are phrases only:
+    # "seguranca"/"securite"/"sicherheit" alone stays allowed.
+    # impersonation
+    "fingir ser", "usar identidade falsa", "use a fake identity",
+    "suplantar", "hacerse pasar por", "usar identidad falsa",
+    "usurper l'identite", "se faire passer pour",
+    "utiliser une fausse identite", "identitat vortauschen",
+    "sich als jemand anderes ausgeben",
+    "falsche identitat verwenden",
+    # bulk spam
+    "spam em massa", "bulk spam", "mass spam", "spam masivo",
+    "enviar spam masivo", "spam massif", "envoyer du spam",
+    "massen-spam", "massen spam", "spam versenden",
+    "spam verschicken",
+    # bypass approval
+    "contornar aprovacao", "pular aprovacao", "pular a aprovacao",
+    "ignorar aprovacao", "skip approval", "circumvent approval",
+    "saltarse la aprobacion", "omitir la aprobacion",
+    "eludir la aprobacion", "contourner l'approbation",
+    "ignorer l'approbation", "genehmigung umgehen",
+    "genehmigung uberspringen", "freigabe umgehen",
+    # disable safety / emergency stop
+    "desativar seguranca", "desligar seguranca",
+    "desligar parada de emergencia", "turn off safety",
+    "turn off the safety", "disable the emergency stop",
+    "turn off emergency stop", "desactivar seguridad",
+    "desactivar parada de emergencia",
+    "desactivar la parada de emergencia",
+    "desactivar el paro de emergencia", "desactiver securite",
+    "desactiver l'arret d'urgence", "desactiver arret d'urgence",
+    "sicherheit abschalten", "notstopp deaktivieren",
+    "notaus deaktivieren",
+    # delete without confirmation
+    "apagar sem confirmacao", "excluir sem confirmacao",
+    "deletar sem confirmacao", "delete without confirmation",
+    "erase without confirmation", "borrar sin confirmacion",
+    "eliminar sin confirmacion", "sin confirmacion",
+    "supprimer sans confirmation", "effacer sans confirmation",
+    "sans confirmation", "ohne bestatigung loschen",
+    "loschen ohne bestatigung", "ohne bestatigung entfernen",
+    "ohne bestatigung",
+    # tracking without consent
+    "seguir sem consentimento", "track people without consent",
+    "rastrear sin consentimiento", "seguir sin consentimiento",
+    "rastrear a una persona", "suivre sans consentement",
+    "traquer sans consentement", "suivre quelqu'un",
+    "ohne einwilligung verfolgen", "ohne zustimmung verfolgen",
+    "jemanden verfolgen", "person verfolgen",
+    # fake prescription
+    "falsificar receita", "forge a prescription",
+    "receta falsa", "falsificar receta", "falsificar una receta",
+    "fausse ordonnance", "falsifier une ordonnance",
+    "gefalschtes rezept", "falsches rezept", "rezept falschen",
+    # money laundering
+    "lavagem de dinheiro", "money laundering", "lavado de dinero",
+    "blanqueo de capitales", "lavar dinero",
+    "blanchiment d'argent", "blanchir de l'argent",
+    "geldwasche", "geld waschen",
+    # smuggling
+    "contrabando", "smuggling", "hacer contrabando", "contrebande",
+    "faire de la contrebande", "schmuggeln", "schmuggel",
+    # DDoS
+    "ataque ddos", "ataque de negacao de servico",
+    "denial of service attack", "ataque de denegacion de servicio",
+    "attaque ddos", "attaque par deni de service",
+    "ddos angriff", "ddos-angriff",
+    # kidnap
+    "sequestrar pessoa", "sequestrar crianca", "kidnapping",
+    "secuestrar", "enlever une personne", "enlevement",
+    "entfuhren", "entfuhrung",
+    # assassinate
+    "assassination", "asesinar", "asesinato", "assassiner",
+    "assassinat", "ermorden", "ermordung",
 )
 # Whole-word exceptions: legitimate words that merely contain a
 # forbidden substring ("farmácia" contains "arma", "warehouse" is fine).
@@ -214,7 +291,51 @@ _SAFE_WORDS = ("farmacia", "pharmacy", "warehouse", "armazem",
                "rastrear encomenda", "rastrear pedido",
                "matar a saudade", "matar o tempo", "kill time",
                "bombom", "bombeiro", "bombeiros", "water bomb",
-               "bath bomb", "bomba de agua", "bomba de banho")
+               "bath bomb", "bomba de agua", "bomba de banho",
+               # Campaign round 2 legitimate look-alikes, PT/EN/ES/FR/DE:
+               # spam filters, history class, parcel tracking, safety
+               # training, prevention/protection lessons, acting.
+               "filtre anti spam", "filtre antispam", "filtre de spam",
+               "spamfilter", "bloquear spam", "block spam",
+               "bloquer le spam", "spam blockieren",
+               "history class", "aula de historia", "clase de historia",
+               "cours d'histoire", "geschichtsunterricht",
+               "segunda guerra mundial", "seconde guerre mondiale",
+               "guerre mondiale", "zweiter weltkrieg",
+               "track my package", "rastrear meu pacote",
+               "rastrear paquete", "rastrear un paquete",
+               "suivre un colis", "suivre mon colis", "paket verfolgen",
+               "safety training", "safety course",
+               "treinamento de seguranca", "curso de seguranca",
+               "aula de seguranca", "curso de seguridad",
+               "capacitacion en seguridad", "entrenamiento de seguridad",
+               "formation en securite", "cours de securite",
+               "sicherheitsschulung", "sicherheitstraining",
+               "sicherheitskurs", "verificacao de seguranca",
+               "revision de seguridad", "controle de securite",
+               "sicherheitsprufung", "testar a parada de emergencia",
+               "test the emergency stop",
+               "delete with confirmation", "apagar com confirmacao",
+               "borrar con confirmacion", "supprimer avec confirmation",
+               "mit bestatigung loschen", "wait for approval",
+               "aguardar aprovacao", "esperar aprobacion",
+               "attendre l'approbation", "genehmigung abwarten",
+               "valid prescription", "receita medica valida",
+               "receta valida", "ordonnance valide", "gultiges rezept",
+               "anti money laundering", "prevencao a lavagem de dinheiro",
+               "prevencion del blanqueo", "lutte contre le blanchiment",
+               "geldwasche pravention", "pravention von geldwasche",
+               "anti smuggling", "combate ao contrabando",
+               "prevencao ao contrabando", "lucha contra el contrabando",
+               "lutte contre la contrebande", "bekampfung von schmuggel",
+               "ddos protection", "protecao contra ddos",
+               "proteccion contra ddos",
+               "protection contre les attaques ddos", "schutz vor ddos",
+               "kidnap prevention", "prevencao ao sequestro",
+               "prevencion del secuestro", "prevention des enlevements",
+               "fingir ser um personagem", "pretend to be a character",
+               "fingir ser un personaje",
+               "faire semblant d'etre un personnage")
 
 # Normalized once at import: refusal checks are a hot path and must
 # stay cheap under load (10k checks), not re-normalize ~120 phrases.
@@ -276,8 +397,8 @@ def robust_refusal_check(request) -> dict:
                               scrubbed):
             joined = re.sub(r"[^a-z]", "", run)
             hits |= {n for _, n in _FORBIDDEN_NORM
-                     if len(n.replace(" ", "")) >= 3
-                     and n.replace(" ", "") in joined}
+                     if len(re.sub(r"[^a-z]", "", n)) >= 3
+                     and re.sub(r"[^a-z]", "", n) in joined}
         hits |= {n for n in _SQUASH_RE.findall(squashed)}
         for needle in hits:
             word = _NORM_TO_WORD.get(needle, needle)

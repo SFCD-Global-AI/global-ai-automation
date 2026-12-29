@@ -10,12 +10,12 @@ avisa — e para para perguntar a um humano antes de gastar, enviar,
 apagar ou mover um robô. Nada neste guia envia, paga, apaga ou move
 nada de verdade.
 
-Current numbers / Números atuais: public release v3.1680.0, 3,944 recipes, 3,026 automated
+Current numbers / Números atuais: public release v3.1681.0, 3,944 recipes, 3,083 automated
 tests confirmed so far (the count grows every release), 2,440 ideas
 in 117 areas, 160 robot families in simulation, 275 languages with
 essential phrases. Repository:
 https://github.com/SFCD-Global-AI/global-ai-automation-project
-Versão pública atual v3.1680.0, 3.944 receitas, 3.026 testes automáticos confirmados até
+Versão pública atual v3.1681.0, 3.944 receitas, 3.083 testes automáticos confirmados até
 aqui (o número cresce a cada versão), 2.440 ideias em 117 áreas, 160
 famílias de robôs em simulação e 275 línguas com frases essenciais.
 
@@ -184,3 +184,14 @@ até um terceiro testar — é exatamente para isso que servem os seus
 10 minutos. Armas, guerra e destruição em massa são sempre recusados.
 Veja [WHAT_IT_DOES_NOT_DO.md](WHAT_IT_DOES_NOT_DO.md) e
 [TESTING.md](TESTING.md).
+
+
+## Pilot kits / Kits de piloto
+
+Ready to go beyond 10 minutes? See [PILOT_KITS.md](PILOT_KITS.md):
+small shop, nursery, school, accessibility and robot-owner kits in
+shadow mode (observe and suggest only), with a named supervisor, stop
+conditions and rollback. / Quer ir além dos 10 minutos? Veja
+[PILOT_KITS.md](PILOT_KITS.md): kits de lojinha, viveiro, escola,
+acessibilidade e dono de robô em modo sombra, com supervisor nomeado,
+condições de parada e rollback.
