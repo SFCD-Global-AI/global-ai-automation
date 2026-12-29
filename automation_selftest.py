@@ -55,6 +55,8 @@ def counts() -> dict:
            "translation_review_pending": None,
            "real_test_tester_types": None,
            "shadow_pilot_families": None,
+           "voice_languages": None, "everyday_more_situations": None,
+           "manufacturer_profiles": None,
            "version": None, "notes": []}
     try:
         import automation_toolkit as tk
@@ -109,6 +111,12 @@ def counts() -> dict:
              "real_test_catalog", "tester_type_count"),
             ("shadow_pilot_families", "automation_shadow_pilot",
              "shadow_pilot_catalog", "count"),
+            ("voice_languages", "automation_voice_conversation",
+             "voice_catalog", "count"),
+            ("everyday_more_situations", "automation_everyday_more",
+             "everyday_more_catalog", "count"),
+            ("manufacturer_profiles", "automation_manufacturer_adapters",
+             "manufacturer_catalog", "count"),
             ("translation_review_pending",
              "automation_translation_review",
              "translation_review_catalog", "pending_count")):
