@@ -38,9 +38,10 @@ class CatalogTests(unittest.TestCase):
             self.assertLessEqual(profile["near_people_mps"],
                                  profile["max_speed_mps"])
 
-    def test_catalog_count_is_52(self):
-        self.assertEqual(robot_catalog()["count"], 52)
-        self.assertEqual(len(AGRICULTURAL_FAMILIES), 11)
+    def test_catalog_count_is_60(self):
+        # 52 + 8 seedling-nursery / hortifruti families (2026-12-29).
+        self.assertEqual(robot_catalog()["count"], 60)
+        self.assertEqual(len(AGRICULTURAL_FAMILIES), 19)
 
 
 class FarmWorkdayTests(unittest.TestCase):

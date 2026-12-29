@@ -9,11 +9,11 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 2,577 |
+| Automated tests | 2,591 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
-| Robot families (simulation) | 52 |
+| Robot families (simulation) | 60 |
 | Languages (essential phrases) | 275 |
 | Kaggle notebooks executed | 8 |
 | Coverage on Kaggle | 93% |

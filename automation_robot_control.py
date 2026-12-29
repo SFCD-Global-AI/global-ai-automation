@@ -211,6 +211,85 @@ ROBOT_CATALOG = {
         "risk": "medium", "protocols": ["ros2", "mqtt", "rest"],
         "sector": "agriculture",
         "examples": "rail robots scouting, pruning and picking in greenhouses"},
+    # --- seedling nursery + fruit/vegetable (hortifruti) families ---
+    "seedling_nursery_robot": {
+        "label": "Seedling nursery robot (tray seeding, transplanting, "
+                 "precision irrigation)",
+        "locomotion": "rails_or_wheels",
+        "manipulation": "seeder_transplanter_irrigation",
+        "max_speed_mps": 0.5, "near_people_mps": 0.2, "payload_kg": 30,
+        "standards": ["ISO 18497 by analogy",
+                      "ISO 10218-2:2025 by analogy", "NR-31 (BR) by analogy"],
+        "risk": "medium", "protocols": ["ros2", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "nursery lines sowing trays seed by seed, "
+                    "transplanting seedlings and watering precisely"},
+    "grafting_robot": {"label": "Grafting robot (enxertia)",
+        "locomotion": "fixed", "manipulation": "blade_and_clip",
+        "max_speed_mps": 0.2, "near_people_mps": 0.05, "payload_kg": 5,
+        "standards": ["ISO 10218-2:2025 by analogy",
+                      "machine guarding rules"],
+        "risk": "high", "protocols": ["ros2", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "bench robots cutting and joining rootstock/scion "
+                    "seedlings; blade work needs a supervisor present"},
+    "pruning_robot": {"label": "Pruning robot (poda)",
+        "locomotion": "wheels_or_rails", "manipulation": "pruning_tool",
+        "max_speed_mps": 0.5, "near_people_mps": 0.2, "payload_kg": 20,
+        "standards": ["ISO 18497 by analogy",
+                      "ISO 10218-2:2025 by analogy"],
+        "risk": "high", "protocols": ["ros2", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "orchard/vine robots trimming branches by plan"},
+    "crop_scouting_robot": {
+        "label": "Crop scouting robot (pest/disease imaging, alert only)",
+        "locomotion": "wheels_or_rails", "manipulation": "camera_sensor",
+        "max_speed_mps": 0.8, "near_people_mps": 0.25, "payload_kg": 10,
+        "standards": ["ISO 18497 by analogy", "privacy law"],
+        "risk": "medium", "protocols": ["ros2", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "camera robots spotting pests/disease and alerting "
+                    "the agronomist; never applies product by itself"},
+    "selective_harvest_robot": {
+        "label": "Selective fruit/vegetable harvest robot (ripeness)",
+        "locomotion": "wheels_or_rails", "manipulation": "soft_gripper_arm",
+        "max_speed_mps": 0.6, "near_people_mps": 0.2, "payload_kg": 60,
+        "standards": ["ISO 18497 by analogy",
+                      "ISO 10218-2:2025 by analogy",
+                      "food hygiene rules"],
+        "risk": "medium", "protocols": ["ros2", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "robots picking only ripe produce, leaving the rest "
+                    "to mature"},
+    "produce_sorting_robot": {
+        "label": "Post-harvest sorting/grading robot (seleção)",
+        "locomotion": "fixed", "manipulation": "conveyor_vision_sorter",
+        "max_speed_mps": 0.5, "near_people_mps": 0.2, "payload_kg": 100,
+        "standards": ["ISO 10218-2:2025 by analogy",
+                      "food hygiene rules"],
+        "risk": "medium", "protocols": ["opc_ua", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "vision lines grading produce and separating "
+                    "damaged/rotten items"},
+    "produce_packing_robot": {
+        "label": "Produce packing robot (embalagem)",
+        "locomotion": "fixed", "manipulation": "packer_arm",
+        "max_speed_mps": 0.5, "near_people_mps": 0.2, "payload_kg": 50,
+        "standards": ["ISO 10218-2:2025 by analogy",
+                      "food hygiene rules"],
+        "risk": "medium", "protocols": ["opc_ua", "mqtt", "rest"],
+        "sector": "agriculture",
+        "examples": "packing-house robots boxing graded produce gently"},
+    "monitored_cold_room": {
+        "label": "Monitored cold room / cold chain (câmara fria)",
+        "locomotion": "fixed", "manipulation": "climate_sensors_alerts",
+        "max_speed_mps": 0.1, "near_people_mps": 0.05, "payload_kg": 1000,
+        "standards": ["food cold-chain rules",
+                      "refrigeration safety rules"],
+        "risk": "medium", "protocols": ["mqtt", "opc_ua", "rest"],
+        "sector": "agriculture",
+        "examples": "sensor-monitored cold storage alerting on "
+                    "temperature breaks; people decide any discard"},
     "construction_robot": {"label": "Construction robot",
         "locomotion": "wheels_or_tracks", "manipulation": "tool",
         "max_speed_mps": 1.5, "near_people_mps": 0.3, "payload_kg": 500,
@@ -1077,6 +1156,199 @@ def agricultural_work_plan(family: str, task: str, supervisor: str = "",
                     "harvester or robot is driven by this layer"}
 
 
+# ------------------------------------------- nursery / hortifruti
+
+NURSERY_FAMILIES = frozenset({
+    "seedling_nursery_robot", "grafting_robot", "pruning_robot",
+    "crop_scouting_robot", "selective_harvest_robot",
+    "produce_sorting_robot", "produce_packing_robot",
+    "monitored_cold_room",
+})
+
+NURSERY_TASKS = {
+    "seed_tray": ("seedling_nursery_robot", "greenhouse_robot"),
+    "transplant": ("seedling_nursery_robot", "greenhouse_robot"),
+    "irrigate": ("seedling_nursery_robot", "greenhouse_robot"),
+    "graft": ("grafting_robot",),
+    "prune": ("pruning_robot", "greenhouse_robot"),
+    "scout": ("crop_scouting_robot", "greenhouse_robot"),
+    "selective_harvest": ("selective_harvest_robot",
+                          "fruit_picking_robot"),
+    "sort": ("produce_sorting_robot",),
+    "pack": ("produce_packing_robot",),
+    "cold_store": ("monitored_cold_room",),
+}
+_BLADE_TASKS = ("graft", "prune")
+
+
+def nursery_horticulture_plan(family: str, task: str,
+                              supervisor: str = "",
+                              confirmed_by: str = "", *,
+                              supervisor_present: bool = False,
+                              people_nearby: bool = False,
+                              child_in_nursery: bool = False,
+                              estop: bool = False,
+                              humidity_pct: float | None = None,
+                              humidity_min_pct: float = 60.0,
+                              humidity_max_pct: float = 90.0,
+                              sensor_age_s: float = 0.0,
+                              pest_or_disease_detected: bool = False,
+                              apply_product: bool = False,
+                              ripe_only: bool = True,
+                              unripe_picked: int = 0,
+                              rotten_detected: bool = False,
+                              rotten_separated: bool = False,
+                              cold_chain_broken: bool = False,
+                              temperature_c: float | None = None,
+                              temperature_max_c: float = 8.0,
+                              tray_variety_mismatch: bool = False,
+                              energy_pct: float = 100.0,
+                              telemetry_age_s: float = 0.0,
+                              payload_kg: float = 0.0) -> dict:
+    """Plan one supervised nursery / fruit-vegetable workday.
+
+    Seedling nursery (tray seeding, transplanting, precision
+    irrigation), grafting, pruning, pest/disease scouting by image,
+    selective harvest at ripeness, post-harvest sorting, packing and
+    monitored cold storage -- simulation/planning only, nothing moves
+    a real robot. The named supervisor confirms each workday; blade
+    work (grafting/pruning) also needs the supervisor present.
+    Scouting only alerts the agronomist: applying any product is
+    refused here and decided by the responsible professional
+    (agronomist/technician), who also owns crop management decisions.
+    """
+    reasons: list[str] = []
+    warnings: list[str] = []
+    alerts: list[str] = []
+    family = str(family or "").strip().lower()
+    task = str(task or "").strip().lower()
+    profile = ROBOT_CATALOG.get(family, {})
+    if family not in AGRICULTURAL_FAMILIES:
+        reasons.append(f"not an agricultural robot family: {family!r}")
+    if task not in NURSERY_TASKS:
+        reasons.append(f"unknown nursery/horticulture task: {task!r}")
+    elif family in AGRICULTURAL_FAMILIES and \
+            family not in NURSERY_TASKS[task]:
+        reasons.append(f"{family} does not do {task}; allowed: "
+                       + ", ".join(NURSERY_TASKS[task]))
+    if not str(supervisor or "").strip():
+        reasons.append("a named human supervisor is required")
+    if estop:
+        reasons.append("emergency stop is latched")
+    if child_in_nursery:
+        reasons.append("child in the nursery: total stop, supervisor "
+                       "clears the area before any restart")
+    if task in _BLADE_TASKS and not supervisor_present:
+        reasons.append("blade work (grafting/pruning) needs the "
+                       "supervisor present")
+    if people_nearby and task in _BLADE_TASKS + ("selective_harvest",):
+        reasons.append("person near blade/harvest arm: stop")
+    elif people_nearby:
+        warnings.append("people nearby: slow ceiling applies")
+    for label, value in (("humidity_pct", humidity_pct),
+                         ("sensor_age_s", sensor_age_s),
+                         ("temperature_c", temperature_c),
+                         ("energy_pct", energy_pct),
+                         ("telemetry_age_s", telemetry_age_s),
+                         ("payload_kg", payload_kg),
+                         ("unripe_picked", unripe_picked)):
+        if value is not None and (not isinstance(value, (int, float))
+                                  or isinstance(value, bool)
+                                  or not math.isfinite(value)
+                                  or value < 0 and label != "temperature_c"):
+            reasons.append(f"invalid {label}: {value!r}")
+    if humidity_pct is not None and isinstance(humidity_pct, (int, float)) \
+            and math.isfinite(humidity_pct) and not (
+                humidity_min_pct <= humidity_pct <= humidity_max_pct):
+        warnings.append(
+            f"humidity {humidity_pct}% outside the seedling range "
+            f"{humidity_min_pct}-{humidity_max_pct}%")
+        alerts.append("alert supervisor: sensitive seedlings outside "
+                      "the humidity range; check before continuing")
+    if isinstance(sensor_age_s, (int, float)) and sensor_age_s > 300:
+        if task == "irrigate":
+            reasons.append("irrigation refused: humidity/soil sensor "
+                           "reading is stale; water by guesswork can "
+                           "kill seedlings")
+        else:
+            warnings.append("sensor reading is stale; verify manually")
+    if pest_or_disease_detected:
+        alerts.append("alert the agronomist/technician: pest or disease "
+                      "spotted by image; professional decides any "
+                      "treatment")
+        warnings.append("pest/disease detected: alert only, no product "
+                        "applied by this layer")
+    if apply_product:
+        reasons.append("applying pesticide/product is refused here; "
+                       "the responsible professional decides and owns "
+                       "any application")
+    if task == "selective_harvest":
+        if not ripe_only:
+            reasons.append("selective harvest picks ripe produce only; "
+                           "unripe stays to mature")
+        if isinstance(unripe_picked, (int, float)) and unripe_picked > 0:
+            reasons.append("unripe produce was picked: stop and review "
+                           "the ripeness setting with the supervisor")
+    if rotten_detected and not rotten_separated:
+        if task == "pack":
+            reasons.append("rotten produce in the batch was not "
+                           "separated: do not pack it")
+        else:
+            warnings.append("rotten produce detected: separate it "
+                            "before packing")
+            alerts.append("alert supervisor: rotten produce to separate")
+    if cold_chain_broken:
+        reasons.append("cold chain broken: stop, alert the supervisor; "
+                       "people decide any discard, never the robot")
+    if task == "cold_store" and temperature_c is not None and \
+            isinstance(temperature_c, (int, float)) and \
+            math.isfinite(temperature_c) and \
+            temperature_c > temperature_max_c:
+        reasons.append(
+            f"cold room at {temperature_c} C above the "
+            f"{temperature_max_c} C limit: cold chain at risk")
+    if tray_variety_mismatch:
+        reasons.append("tray variety does not match the plan: stop, "
+                       "supervisor checks labels before seeding/"
+                       "transplanting")
+    if isinstance(energy_pct, (int, float)) and energy_pct < 20:
+        reasons.append("battery below safe minimum for the workday")
+    if isinstance(telemetry_age_s, (int, float)) and telemetry_age_s > 5:
+        reasons.append("telemetry is stale; machine state unknown")
+    if profile and isinstance(payload_kg, (int, float)) \
+            and payload_kg > profile.get("payload_kg", 0):
+        reasons.append("payload above family ceiling "
+                       f"({profile.get('payload_kg')} kg)")
+    if profile.get("risk") in ("high", "critical"):
+        warnings.append("high-risk family: supervisor confirms the workday")
+    needs_confirmation = bool(supervisor) and confirmed_by != supervisor
+    if confirmed_by and supervisor and confirmed_by != supervisor:
+        reasons.append("only the named supervisor confirms the workday")
+    decision = "red" if reasons else (
+        "yellow" if (warnings or needs_confirmation) else "green")
+    plan = []
+    if not reasons:
+        plan = [
+            "supervisor confirms this workday (jornada) by name",
+            "check trays/labels, people clear, sensors fresh, energy",
+            f"simulated {task} with {family}",
+            "alert agronomist/technician on pest, disease or climate "
+            "problems; never apply product from this layer",
+            "stop on child/person/blade risk/cold-chain break; "
+            "audit every decision",
+        ]
+    return {"ok": not reasons, "decision": decision, "executed": False,
+            "simulation": True, "family": family, "task": task,
+            "supervisor": supervisor,
+            "needs_supervisor_confirmation": needs_confirmation,
+            "reasons": reasons, "warnings": warnings, "alerts": alerts,
+            "plan": plan,
+            "rule": "simulation/planning only; no real nursery or "
+                    "horticulture robot is driven by this layer; the "
+                    "agronomist/technician decides product and crop "
+                    "management"}
+
+
 def robot_control_report() -> dict:
     """Honest state: what this layer does and what still needs hardware."""
     return {
@@ -1100,6 +1372,12 @@ def robot_control_report() -> dict:
             "planter, weeding and fruit-picking robots, farm "
             "humanoid, milking/feeding/greenhouse robots, spraying "
             "drone) with supervised workday plans",
+            "seedling nursery and fruit/vegetable robots (tray "
+            "seeding/transplanting/precision irrigation, grafting, "
+            "pruning, pest/disease scouting alert-only, selective "
+            "harvest, sorting, packing, monitored cold room) with "
+            "supervised workday plans; product decisions stay with "
+            "the agronomist/technician",
         ],
         "needs_manufacturer_or_professional": [
             "the certified safety layer and real motor control",

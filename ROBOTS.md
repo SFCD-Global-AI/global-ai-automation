@@ -113,7 +113,7 @@ only — it has not controlled a real robot.
 
 Simulation/planning only, like the rest of this layer. The catalog now
 names the agricultural families that exist in the world as parameter
-profiles (52 robot families in total): autonomous tractor, autonomous
+profiles (60 robot families in total): autonomous tractor, autonomous
 combine harvester, robotic planter/seeder, mechanical weeding robot,
 fruit/vegetable picking robot, farm humanoid worker, automatic
 milking robot, livestock feeding robot, greenhouse robot, plus the
@@ -136,6 +136,39 @@ without a spraying licence and a named responsible professional
 Honest status: no real tractor, combine harvester or farm robot has
 run this. Any real use requires the manufacturer's certified adapter
 and safety layer, site risk assessment, NR/ISO compliance, a named
+responsible professional and a supervised pilot
+(simulation -> shadow -> supervised) first.
+
+## Seedling nursery and fruit/vegetable robots (viveiro/hortifruti)
+
+Simulation/planning only, like the rest of this layer. Eight more
+agricultural families (19 agricultural, 60 robot families in total):
+seedling nursery robot (tray seeding, transplanting/repicagem,
+precision irrigation), grafting robot (enxertia), pruning robot
+(poda), crop scouting robot (pest/disease imaging), selective
+fruit/vegetable harvest robot (only ripe produce), post-harvest
+sorting/grading robot (seleção/classificação), produce packing robot
+(embalagem) and monitored cold room (câmara fria).
+
+`nursery_horticulture_plan(...)` plans and checks one supervised
+workday; the named supervisor confirms each workday, and blade work
+(grafting/pruning) also needs the supervisor present. Humidity
+outside the seedling range alerts; irrigation with a stale sensor is
+refused; a tray whose variety does not match the plan stops work; a
+child in the nursery is a total stop; unripe produce picked or rotten
+produce left unseparated stops harvest/packing; a broken cold chain
+or an over-temperature cold room is red, and people — never the
+robot — decide any discard.
+
+Scouting is **alert only**: pest or disease spotted by image alerts
+the agronomist/technician, and applying any product from this layer
+is refused. The responsible professional (agrônomo/técnico) decides
+defensive/product use and crop management.
+
+Honest status: no real nursery, grafting, pruning, scouting,
+harvest, sorting, packing or cold-room robot has run this. Any real
+use requires the manufacturer's certified adapter and safety layer,
+site risk assessment, NR/ISO and food-hygiene compliance, a named
 responsible professional and a supervised pilot
 (simulation -> shadow -> supervised) first.
 

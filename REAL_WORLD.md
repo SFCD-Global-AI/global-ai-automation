@@ -56,3 +56,22 @@ feeds (alerts, rationing schedules, shortage/recall lists must be
 confirmed by a human in the official source); no medical, veterinary,
 banking, legal, electoral or forensic decisions; no rescue,
 firefighting, cleanup, payment, message sending or people tracking.
+
+## Nursery / hortifruti business (2026-12-29)
+
+`automation_nursery_business.py` covers the business around a seedling
+nursery and fruit/vegetable sales, plan/draft/checklist/alert/record
+only: stock by variety, price of the day and owner-approved orders
+(duplicate blocked, stock never negative); planting-calendar structure
+with reminders (real dates from the owner/technician, examples declared
+illustrative); frost/extreme-heat/strong-wind alerts only with an
+official source (rumor never relayed as fact); tank/cistern level, pump
+fault and weekend water plan; leaf-photo triage that suggests
+possibilities and calls the technician -- never a diagnosis, never a
+prescribed product; loss ledger (dead seedlings, spoiled fruit) with a
+where-it-leaks report; fair/market delivery draft, returnable crates and
+credit recorded but never collected; staff schedule/daily-rate/task
+draft (never hiring/firing); seed/input validity, lot and low-stock
+alert (buying only with owner approval); and a WhatsApp reply draft with
+price/availability that the owner reviews and sends -- never sent alone
+by default. Tests: `tests/test_nursery_business.py`.
