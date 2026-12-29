@@ -577,6 +577,18 @@ _ALIASES = {
 
 }
 
+# Public registry constants (Kaggle round 1 gap: the 275-language
+# registry must be discoverable in the installed package, not only
+# inside a function result).  Essential phrases only, not full UI
+# translation; native-speaker review still required.
+ESSENTIAL_LANGUAGE_CODES = tuple(sorted(_PHRASES))
+ESSENTIAL_LANGUAGE_COUNT = len(ESSENTIAL_LANGUAGE_CODES)
+ESSENTIAL_LANGUAGES = tuple(
+    {"code": code, "name": _PHRASES[code]["name"],
+     "direction": _PHRASES[code]["direction"]}
+    for code in ESSENTIAL_LANGUAGE_CODES
+)
+
 
 def essential_phrase_pack(language: str) -> dict:
     """Return essential phrases for one supported language code/name."""

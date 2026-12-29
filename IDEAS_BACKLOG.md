@@ -1483,3 +1483,14 @@ validação, registro de 275 línguas como constante exposta, demo com
 busca nas 1.640 ideias, testes de carga/fuzz do módulo novo, tradução
 das áreas novas com revisão nativa, pilotos supervisionados com
 testadores reais e adaptadores certificados por fabricante.
+
+## Rodada 800 ideias em 40 áreas novas (29/12/2026)
+Implementado em automation_ideas_more.py (+ dados), ids 1541-2340,
+total de ideias 2.440 (117 áreas catalogadas). Busca única em todas
+as 2.340 ideias catalogadas (search_all/total_stats). Lacuna do
+Kaggle rodada 1 corrigida: constante das 275 línguas exposta no
+pacote (ESSENTIAL_LANGUAGE_CODES/COUNT/LANGUAGES).
+Restam: aprofundar áreas com funções específicas, busca das 2.440
+ideias na demo, OCR/visão/áudio reais com validação, tradução com
+revisão nativa, fuzz/carga do módulo novo, pilotos supervisionados
+com testadores reais, adaptadores certificados por fabricante.
