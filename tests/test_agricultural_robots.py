@@ -40,7 +40,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_catalog_count(self):
         # 60 + 84 profession + 6 garis/correios families (2026-12-29).
-        self.assertEqual(robot_catalog()["count"], 160)
+        self.assertEqual(robot_catalog()["count"], 163)
         self.assertEqual(len(AGRICULTURAL_FAMILIES), 19)
 
 

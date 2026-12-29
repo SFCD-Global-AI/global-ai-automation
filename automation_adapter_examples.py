@@ -6,7 +6,7 @@ What this module is
 -------------------
 A worked *example* of the manufacturer-adapter contract
 (``telemetry()`` / ``execute(command)`` / ``safe_stop()``) for every one
-of the 160 robot families in
+of the 163 robot families in
 :data:`automation_robot_control.ROBOT_CATALOG`, grouped programmatically
 into a small number of family groups (see :func:`adapter_group_catalog`).
 

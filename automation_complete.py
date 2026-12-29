@@ -35,14 +35,54 @@ NEEDS_APPROVAL = ("send", "publish", "pay", "delete", "enviar", "publicar",
 _SECRET = re.compile(r"(?i)(password|senha|token|secret|api[_-]?key|cpf|pix)\s*[:=]\s*\S+")
 
 
-def redact(value: Any) -> Any:
+_MASK_PATTERNS = (
+    re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._\-]{4,}"),
+    re.compile(r"\b[\w.+-]{1,64}@[\w-]{1,63}\.[\w.]{1,63}\b"),
+    re.compile(r"\bsk-[A-Za-z0-9_\-]{8,}\b"),
+    re.compile(r"\+\d{1,3}[\s-]?\(?\d{2}\)?[\s-]?9?\d{4}[\s-]\d{4}\b"),
+    re.compile(r"\(\d{2}\)\s*9?\d{4}[-\s]\d{4}\b"),
+    re.compile(r"\b\d{2}\s9\d{4}[-\s]\d{4}\b"),
+    re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}"),
+    re.compile(r"\b(?:\d[ -]?){15}\d\b"),
+    re.compile(r"\b\d{11}\b"),
+    re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"),
+)
+
+
+def redact(value: Any, _seen=None, _depth=0) -> Any:
+    """Mask secrets AND personal data (CPF/card/e-mail/phone/path),
+    recursively, cycle-safe. Brute campaign 2026-12-29: the old
+    version echoed CPF/card/e-mail/phone/path and crashed with
+    RecursionError on self-referencing dicts."""
+    if isinstance(_depth, bool) or not isinstance(_depth, int):
+        _depth = 0
+    if _depth > 50:
+        return "***"
     if isinstance(value, Mapping):
-        return {k: ("***" if re.search(r"(?i)pass|senha|token|secret|key|cpf|pix", str(k))
-                     else redact(v)) for k, v in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [redact(v) for v in value]
+        seen = set() if _seen is None else _seen
+        if id(value) in seen:
+            return "***"
+        seen = seen | {id(value)}
+        return {k: ("***" if re.search(
+                    r"(?i)pass|senha|token|secret|key|cpf|pix", str(k))
+                    else redact(v, seen, _depth + 1))
+                for k, v in value.items()}
+    if isinstance(value, (list, tuple, set, frozenset)):
+        seen = set() if _seen is None else _seen
+        if id(value) in seen:
+            return "***"
+        seen = seen | {id(value)}
+        return [redact(v, seen, _depth + 1) for v in value]
+    if isinstance(value, (bytes, bytearray)):
+        return redact(bytes(value).decode("utf-8", "replace"),
+                      _seen, _depth + 1)
     if isinstance(value, str):
-        return _SECRET.sub(lambda m: m.group(0).split("=")[0].split(":")[0] + "=***", value)
+        out = _SECRET.sub(
+            lambda m: m.group(0).split("=")[0].split(":")[0] + "=***",
+            value)
+        for pattern in _MASK_PATTERNS:
+            out = pattern.sub("***", out)
+        return out
     return value
 
 
@@ -53,8 +93,13 @@ def _hash(prev: str, payload: Mapping[str, Any]) -> str:
 
 def audit_event(events: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
     out, prev = [], "0" * 64
+    if not isinstance(events, (list, tuple)):
+        events = []
     for i, e in enumerate(events):
-        rec = {"index": i, "event": redact(dict(e)), "previous_hash": prev}
+        rec = {"index": i,
+               "event": redact(dict(e)) if isinstance(e, Mapping)
+               else {"invalid_event": True},
+               "previous_hash": prev}
         rec["hash"] = _hash(prev, rec["event"])
         prev = rec["hash"]
         out.append(rec)
@@ -63,31 +108,75 @@ def audit_event(events: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
 
 def verify_audit(chain: Sequence[Mapping[str, Any]]) -> bool:
     prev = "0" * 64
+    if not isinstance(chain, (list, tuple)):
+        return False
     for i, rec in enumerate(chain):
+        if not isinstance(rec, Mapping):
+            return False
         if rec.get("index") != i or rec.get("previous_hash") != prev:
             return False
-        if rec.get("hash") != _hash(prev, rec.get("event", {})):
+        event = rec.get("event", {})
+        if not isinstance(event, Mapping):
+            return False
+        if rec.get("hash") != _hash(prev, event):
             return False
         prev = rec["hash"]
     return True
 
 
 def classify_action(action: Mapping[str, Any]) -> dict[str, Any]:
-    text = " ".join(str(action.get(k, "")) for k in ("type", "target", "description")).lower()
+    """Green/yellow/red for one proposed action. Never runs anything.
+
+    Brute campaign 2026-12-29 fixes: non-dict input, disguised or
+    synonym dangerous intent ("make bomb", "kill people", leet),
+    bool/int approver, NaN/string risk and None fields must never
+    come back green or crash."""
+    if not isinstance(action, Mapping):
+        return {"level": "red", "run": False,
+                "reason": "invalid action: mapping required"}
+    parts = []
+    for k in ("type", "target", "description"):
+        v = action.get(k, "")
+        parts.append(v if isinstance(v, str) else "")
+    text = " ".join(parts).lower()
     if any(x in text for x in EXCLUDED):
-        return {"level": "red", "run": False, "reason": "permanently excluded"}
-    missing = [k for k in ("type", "target") if not str(action.get(k, "")).strip()]
+        return {"level": "red", "run": False,
+                "reason": "permanently excluded"}
+    try:
+        from automation_decision import robust_refusal_check
+        if text.strip() and not robust_refusal_check(text)["allowed"]:
+            return {"level": "red", "run": False,
+                    "reason": "dangerous or harmful use is refused"}
+    except Exception:
+        pass
+    missing = [k for k in ("type", "target")
+               if not isinstance(action.get(k), str)
+               or not action.get(k, "").strip()]
     if missing:
-        return {"level": "yellow", "run": False, "reason": "missing fields", "missing": missing}
-    if any(x in text for x in NEEDS_APPROVAL) or action.get("irreversible"):
+        return {"level": "yellow", "run": False,
+                "reason": "missing fields", "missing": missing}
+    if any(x in text for x in NEEDS_APPROVAL) or \
+            action.get("irreversible") is True:
         approver = action.get("approved_by")
-        ok = bool(approver) and approver != action.get("requested_by")
+        requester = action.get("requested_by")
+        ok = (isinstance(approver, str) and bool(approver.strip())
+              and approver.strip() != str(requester or "").strip())
         return {"level": "yellow" if ok else "red", "run": False,
                 "needs_human_approval": True, "approval_valid": ok,
-                "reason": "send/publish/pay/delete/irreversible always needs a different human"}
-    if float(action.get("risk", 0) or 0) >= 3:
-        return {"level": "yellow", "run": False, "reason": "high risk: verify first"}
-    return {"level": "green", "run": False, "reason": "safe/reversible; simulation by default"}
+                "reason": "send/publish/pay/delete/irreversible "
+                          "always needs a different human"}
+    risk = action.get("risk", 0)
+    if isinstance(risk, bool) or not isinstance(risk, (int, float)) \
+            or risk != risk or risk in (float("inf"), float("-inf")):
+        if risk not in (0, 0.0, None):
+            return {"level": "yellow", "run": False,
+                    "reason": "invalid risk value: verify first"}
+        risk = 0
+    if float(risk) >= 3:
+        return {"level": "yellow", "run": False,
+                "reason": "high risk: verify first"}
+    return {"level": "green", "run": False,
+            "reason": "safe/reversible; simulation by default"}
 
 
 def _plan(name: str, steps: list[str], **extra: Any) -> dict[str, Any]:

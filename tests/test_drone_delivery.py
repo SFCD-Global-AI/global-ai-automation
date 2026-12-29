@@ -53,8 +53,8 @@ def plan(family="food_delivery_drone", cargo="food", **kw):
 class CatalogTests(unittest.TestCase):
     def test_catalog_count_and_families(self):
         # 154 + 6 delivery-drone families (2026-12-29).
-        self.assertEqual(robot_catalog()["count"], 160)
-        self.assertEqual(profession_catalog()["families"], 126)
+        self.assertEqual(robot_catalog()["count"], 163)
+        self.assertEqual(profession_catalog()["families"], 129)
         for family in ("food_delivery_drone", "pharmacy_delivery_drone",
                        "document_courier_drone", "rural_delivery_drone",
                        "building_delivery_drone",

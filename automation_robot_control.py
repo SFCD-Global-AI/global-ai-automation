@@ -511,6 +511,14 @@ _PROFESSION_ROBOTS = {
     # security / fire / rescue (never armed, never force)
     "firefighting_support_robot": ("Firefighting support robot (bombeiro, apoio/plano)", "rescue", "tracks_or_flight", "water_camera", 1.5, 0.3, 200, "critical", "fire service rules; incident commander responsible", "plan_fire_support;map_hotspots;carry_hose", "plan,present,professional,critical"),
     "search_and_rescue_robot": ("Search and rescue robot", "rescue", "legs_or_tracks", "camera_sensors", 1.5, 0.3, 30, "high", "rescue service rules; privacy law", "search_rubble;deliver_supplies;map_area", "present,professional,outdoor"),
+    # San 2026-12-29: nuclear / bomb-disposal support / hostage
+    # rescue support -- simulation/plan/checklist/alert ONLY, named
+    # licensed professional in command. Never reactor/valve/nuclear
+    # material, never build/arm/detonate or disarm alone, never
+    # negotiate alone, locate without legal basis, or decide force.
+    "nuclear_plant_inspection_robot": ("Nuclear plant inspection robot/humanoid (usina nuclear, só plano)", "energy", "legs_or_tracks", "camera_sensors", 0.5, 0.1, 20, "critical", "nuclear regulator rules; plant licensed operator responsible", "plan_nuclear_inspection;plan_radiation_survey;plan_sensor_reading_checklist", "plan,present,people_stop,professional,license,critical"),
+    "bomb_disposal_support_robot": ("Bomb-disposal support robot (antibombas, apoio/plano)", "rescue", "tracks", "camera_remote_arm_plan", 0.5, 0.1, 30, "critical", "bomb squad / EOD unit rules; named EOD professional responsible", "plan_disposal_support_inspection;plan_remote_camera_checklist;plan_evacuation_alert", "plan,present,people_stop,professional,license,critical"),
+    "hostage_rescue_support_robot": ("Hostage rescue/negotiation support robot (resgate em sequestro, apoio/plano)", "rescue", "legs_or_wheels", "camera_speaker_plan", 0.5, 0.1, 10, "critical", "law-enforcement hostage negotiator responsible; privacy/legal-basis rules", "plan_hostage_rescue_support;plan_negotiation_support_checklist;plan_medical_alert", "plan,present,people_stop,professional,license,critical"),
     "lifeguard_assist_robot": ("Lifeguard assist robot (salva-vidas assistente)", "rescue", "swim_surface", "rescue_float", 2.0, 0.5, 100, "high", "water safety rules", "patrol_water;deliver_float", "present,professional,outdoor"),
     # fishing / forest
     "aquaculture_feeding_robot": ("Aquaculture feeding robot (aquicultura)", "fishing", "rails_or_boat", "feed_dispenser", 0.8, 0.3, 200, "medium", "animal welfare; environmental rules", "feed_fish;check_water", ""),
@@ -647,6 +655,14 @@ _REFUSED_PROFESSION_TASKS = (
     "spy", "espionar", "disable_safety", "desativar_seguranca",
     "prescribe", "receitar", "diagnose", "diagnosticar",
     "decide_match", "decidir_jogo", "handle_body", "preparar_corpo",
+    # San 2026-12-29 families: hard lines, never robot work here.
+    "operate_reactor", "open_valve", "close_valve",
+    "handle_nuclear_material", "build_bomb", "arm_bomb",
+    "detonate", "disarm_bomb_alone", "disarm_alone",
+    "negotiate_alone", "decide_force", "use_force_on_hostage",
+    "locate_hostage", "locate_person_without_legal_basis",
+    "operar_reator", "mexer_valvula", "desarmar_sozinho",
+    "negociar_sozinho", "decidir_forca",
 )
 
 
@@ -1556,6 +1572,10 @@ def ros2_command_payload(robot_id: str, command: RobotCommand) -> dict:
     Building the payload sends nothing; transport and the certified
     safety layer belong to the manufacturer adapter.
     """
+    if not isinstance(command, RobotCommand):
+        return {"ok": False, "level": "red", "sent": False,
+                "reasons": ["command must be a RobotCommand"],
+                "execution_allowed": False}
     return {"robot_id": robot_id, "kind": command.kind,
             "target": command.target, "speed_mps": command.speed_mps,
             "payload_kg": command.payload_kg,

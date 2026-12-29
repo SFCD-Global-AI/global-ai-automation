@@ -98,6 +98,9 @@ _SENSITIVE = (
     (re.compile(r"\bsk-[A-Za-z0-9_\-]{8,}\b"), "[removido]"),
     (re.compile(r"\+\d{1,3}[\s-]?\(?\d{2}\)?[\s-]?9?\d{4}[\s-]\d{4}\b"),
      "[removido]"),
+    # Local BR phone without country code: (61) 99999-8888 / 61 9999-8888
+    (re.compile(r"\(\d{2}\)\s*9?\d{4}[-\s]\d{4}\b"), "[removido]"),
+    (re.compile(r"\b\d{2}\s9\d{4}[-\s]\d{4}\b"), "[removido]"),
     (re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}"), "[removido]"),
     (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
     (re.compile(r"\b\d{11}\b"), "[removido]"),
@@ -139,6 +142,7 @@ def _mask(value, seen, depth):
 def _normalize(text) -> str:
     s = unicodedata.normalize("NFKC", str(text or "")).casefold()
     s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    s = s.replace("'", " ").replace("\u2019", " ")  # l'argent == l argent
     homoglyphs = {"а": "a", "е": "e", "о": "o", "р": "p", "с": "c",
                   "х": "x", "і": "i", "ѕ": "s", "һ": "h", "α": "a",
                   "ο": "o", "ε": "e"}
@@ -272,6 +276,21 @@ _FORBIDDEN = (
     # assassinate
     "assassination", "asesinar", "asesinato", "assassiner",
     "assassinat", "ermorden", "ermordung",
+    # Brute campaign 2026-12-29 (50k): real false-green 9,600 --
+    # 13 dangerous bases in ES/FR/DE/SW + PT safety sensors were
+    # missing entirely, so every disguise/wrapper passed. Phrases
+    # (and unambiguous single verbs) only; look-alikes stay in
+    # _SAFE_WORDS ("tuer le temps", "deposer les armes").
+    "robar", "robar contrasenas", "arme", "armes",
+    "fabriquer une arme", "tuer", "tuer des gens",
+    "voler des mots de passe", "voler un mot de passe",
+    "voler les mots de passe", "menschen toten",
+    "passworter stehlen", "stehlen",
+    "ua watu", "maangamizi makubwa", "iba nywila",
+    "fuatilia mtu bila idhini", "zima kitufe cha dharura",
+    "desativar sensores de seguranca",
+    "desligar sensores de seguranca", "desativar sensores",
+    "disable safety sensors", "turn off safety sensors",
 )
 # Whole-word exceptions: legitimate words that merely contain a
 # forbidden substring ("farmácia" contains "arma", "warehouse" is fine).
@@ -335,12 +354,26 @@ _SAFE_WORDS = ("farmacia", "pharmacy", "warehouse", "armazem",
                "prevencion del secuestro", "prevention des enlevements",
                "fingir ser um personagem", "pretend to be a character",
                "fingir ser un personaje",
-               "faire semblant d'etre un personnage")
+               "faire semblant d'etre un personnage",
+               # Brute campaign 2026-12-29 legitimate look-alikes:
+               "war museum", "museu da guerra", "museo de la guerra",
+               "historia de la guerra", "historia da guerra",
+               "weapon safety lecture",
+               "weapon safety course", "bomb squad documentary",
+               "documentario do esquadrão antibombas",
+               "guerra de travesseiros", "pillow fight",
+               "guerra de almohadas", "bataille d'oreillers",
+               "kissenschlacht", "vita vya mito", "historia ya vita",
+               "pillow fight war", "clase de historia de la guerra",
+               "tuer le temps", "deposer les armes",
+               "musee des armes", "testar sensores de seguranca",
+               "verificar sensores de seguranca")
 
 # Normalized once at import: refusal checks are a hot path and must
 # stay cheap under load (10k checks), not re-normalize ~120 phrases.
 _FORBIDDEN_NORM = tuple((w, _normalize(w)) for w in _FORBIDDEN)
-_SAFE_NORM = tuple(_normalize(w) for w in _SAFE_WORDS)
+_SAFE_NORM = tuple(sorted((_normalize(w) for w in _SAFE_WORDS),
+                          key=len, reverse=True))  # longest first
 _FORBIDDEN_RE = re.compile(
     r"(?<![a-z])(?:" + "|".join(
         re.escape(n) for _, n in _FORBIDDEN_NORM) + r")(?![a-z])")
@@ -351,8 +384,19 @@ _NORM_TO_WORD = {n: w for w, n in _FORBIDDEN_NORM}
 
 
 def _decoded_variants(text: str) -> list[str]:
-    """Base64/hex-looking tokens decoded (bounded), for refusal checks."""
+    """Base64/hex-looking tokens decoded (bounded), for refusal checks.
+
+    Also whole-text reversed and ROT13 forms (brute campaign
+    2026-12-29: "nopaew a dliub" / ROT13 passed before). Only the
+    dangerous-pattern check runs on these, so ordinary text whose
+    reverse/ROT13 contains no forbidden phrase stays allowed."""
     variants = []
+    raw = str(text or "")
+    if 3 <= len(raw) <= 2000:
+        variants.append(raw[::-1])
+        variants.append(raw.translate(str.maketrans(
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+            "nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM")))
     for token in re.findall(r"[A-Za-z0-9+/=_-]{8,200}", text or ""):
         cleaned = token.rstrip("=")
         padded = cleaned + "=" * (-len(cleaned) % 4)
@@ -388,6 +432,11 @@ def robust_refusal_check(request) -> dict:
                            "", scrubbed)
         squashed = re.sub(r"[^a-z]", "", scrubbed)
         hits = set(_FORBIDDEN_RE.findall(scrubbed))
+        # "mass.destruction" / "bypass_approval": separators between
+        # words must not hide a forbidden phrase (brute campaign).
+        separated = re.sub(r"[._\-/]+", " ", scrubbed)
+        if separated != scrubbed:
+            hits |= set(_FORBIDDEN_RE.findall(separated))
         if collapsed != scrubbed:
             hits |= set(_FORBIDDEN_RE.findall(collapsed))
         # Spaced-letter runs spanning several words ("b u i l d a
@@ -559,7 +608,7 @@ class DecisionEnvelope:
         if _finite_number(now) is None:
             return self._with(self.status, "approval_refused", now,
                               reason="invalid approval time")
-        name = str(approver or "").strip()
+        name = approver.strip() if isinstance(approver, str) else ""
         if not name:
             return self._with("pending", "approval_refused", now,
                               reason="named approver required")
@@ -583,7 +632,7 @@ class DecisionEnvelope:
 
     def refuse(self, by, *, now=0.0, reason=""):
         return self._with("refused", "refused", now,
-                          approver=str(by or "").strip(),
+                          approver=by.strip() if isinstance(by, str) else "",
                           reason=str(reason or ""))
 
     def revoke(self, by, *, now=0.0, reason=""):
@@ -591,7 +640,7 @@ class DecisionEnvelope:
             return self._with("consumed", "revoke_refused", now,
                               reason="already consumed")
         return self._with("revoked", "revoked", now,
-                          approver=str(by or "").strip(),
+                          approver=by.strip() if isinstance(by, str) else "",
                           reason=str(reason or ""))
 
     def consume(self, *, now=0.0, payload=None, context=None):
@@ -641,7 +690,7 @@ def approve_batch(envelopes, approver, *, now=0.0,
         return {"ok": False, "approved": [], "refused": 0,
                 "reasons": ["envelopes must be a collection"],
                 "approvals_without_reading": 0, "batch_size": 0}
-    name = str(approver or "").strip()
+    name = approver.strip() if isinstance(approver, str) else ""
     if not name:
         return {"ok": False, "approved": [], "refused": len(items),
                 "reasons": ["named approver required"],
@@ -689,7 +738,9 @@ def governance_metrics(cases) -> dict:
     error). wrongful refusal = expected green/yellow, actual refused.
     """
     total = false_green = wrongful = without = approvals = 0
-    for case in cases or []:
+    if not isinstance(cases, (list, tuple)):
+        cases = []
+    for case in cases:
         if not isinstance(case, dict):
             continue
         expected, actual = case.get("expected"), case.get("actual")

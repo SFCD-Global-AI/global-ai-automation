@@ -39,7 +39,7 @@ class CatalogTests(unittest.TestCase):
                                  profile["max_speed_mps"])
 
     def test_catalog_count(self):
-        self.assertEqual(robot_catalog()["count"], 160)
+        self.assertEqual(robot_catalog()["count"], 163)
         self.assertEqual(len(AGRICULTURAL_FAMILIES), 19)
         self.assertEqual(len(NURSERY_FAMILIES), 8)
 

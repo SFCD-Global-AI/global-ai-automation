@@ -8,12 +8,12 @@
 [🏪 business owner](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
 [💻 programmer](#try-it-in-two-minutes) ·
 [🧪 testers wanted](https://github.com/SFCD-Global-AI/global-ai-automation-project/issues/4) ·
-[🚫 what it does NOT do](WHAT_IT_DOES_NOT_DO.md) · [🧪 testing results](TESTING.md)
+[🚫 what it does NOT do](WHAT_IT_DOES_NOT_DO.md) · [🧪 testing results](TESTING.md) · [✅ ready for any real test](REAL_TEST_READY.md) · [🤖 shadow pilot kit](SHADOW_PILOT.md)
 
 **Test in 10 minutes — choose your task:** open the demo (no install) and pick the task that looks like your life: small shop, home & family, school, health & caregiver, farm, accessibility or disaster plan. One task is your 10 minutes; each shows green/yellow/red and the approval stop. Then tell us in 3 answers on the testers issue. Step-by-step guide: [QUICK_TEST.md](QUICK_TEST.md) (PT/EN).
 
-**Public test scoreboard:** 3,194 automated tests · 3,944 recipes · 62 everyday
-scenarios · 62 real-world situations · 160 robot families (simulation) · 275
+**Public test scoreboard:** 3,235 automated tests · 3,944 recipes · 62 everyday
+scenarios · 62 real-world situations · 163 robot families (simulation) · 275
 languages · 18 Kaggle notebooks executed · 93% coverage on Kaggle. In the demo
 you can also try to break it, watch one whole simulated day, compare
 before/after, and pick your language. Details: [TESTING.md](TESTING.md).
@@ -27,11 +27,11 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1682.0; 3944 recipes, 3194 tests, 160 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1683.0; 3944 recipes, 3235 tests, 163 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
-**Direction:** maximum automation — no buttons and no supervision where it is safe, reversible and pre-authorized, for every sector that exists in the world. Humans decide only risk, irreversibility or real doubt; safety is never removed. Robot control is a supervised simulation layer today (160 robot families, motion off by default, emergency stop anyone can press); no real robot has run it yet — each manufacturer/model still needs its certified adapter and a supervised pilot. See [ROBOTS.md](ROBOTS.md).
+**Direction:** maximum automation — no buttons and no supervision where it is safe, reversible and pre-authorized, for every sector that exists in the world. Humans decide only risk, irreversibility or real doubt; safety is never removed. Robot control is a supervised simulation layer today (163 robot families, motion off by default, emergency stop anyone can press); no real robot has run it yet — each manufacturer/model still needs its certified adapter and a supervised pilot. See [ROBOTS.md](ROBOTS.md).
 
 ## One button. Every kind of help. Everyone in control.
 

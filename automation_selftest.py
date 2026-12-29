@@ -53,6 +53,8 @@ def counts() -> dict:
            "deepening_functions": None, "deepening_more_functions": None,
            "area_coverage_areas": None, "adapter_groups": None,
            "translation_review_pending": None,
+           "real_test_tester_types": None,
+           "shadow_pilot_families": None,
            "version": None, "notes": []}
     try:
         import automation_toolkit as tk
@@ -103,6 +105,10 @@ def counts() -> dict:
              "area_coverage_catalog", "count"),
             ("adapter_groups", "automation_adapter_examples",
              "adapter_group_catalog", "group_count"),
+            ("real_test_tester_types", "automation_real_test_ready",
+             "real_test_catalog", "tester_type_count"),
+            ("shadow_pilot_families", "automation_shadow_pilot",
+             "shadow_pilot_catalog", "count"),
             ("translation_review_pending",
              "automation_translation_review",
              "translation_review_catalog", "pending_count")):
@@ -209,6 +215,12 @@ def summarize_csv_lines(lines, max_rows=200000, max_columns=200) -> dict:
             or max_rows < 0:
         return {"ok": False, "level": "yellow",
                 "problems": ["max_rows must be an int >= 0"], **_BASE}
+    if isinstance(max_columns, bool) \
+            or not isinstance(max_columns, int) or max_columns < 0:
+        return {"ok": False, "level": "yellow",
+                "problems": ["max_columns must be an int >= 0"],
+                **_BASE}
+    max_columns = min(max_columns, 200)
     rows = malformed = sensitive_cells = 0
     header = None
     truncated = False
@@ -248,6 +260,12 @@ def data_quality_check(rows, required_fields=(), max_rows=10000) -> dict:
     if not isinstance(rows, (list, tuple)):
         return {"ok": False, "level": "yellow",
                 "problems": ["rows must be a list of dicts"], **_BASE}
+    if isinstance(max_rows, bool) or not isinstance(max_rows, int) \
+            or max_rows < 0:
+        return {"ok": False, "level": "yellow",
+                "problems": ["max_rows must be an int >= 0"], **_BASE}
+    if isinstance(required_fields, str) or required_fields is None:
+        required_fields = (required_fields,) if required_fields else ()
     for row in rows[:max_rows]:
         if not isinstance(row, dict):
             problems.append("row is not a dict")

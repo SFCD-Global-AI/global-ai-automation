@@ -889,7 +889,8 @@ def medication_reminder_schedule_plan(medications, professional_name=None,
             not isinstance(professional_name, str)
             or len(professional_name) > 120):
         problems.append("professional_name_invalid")
-    professional = (professional_name.strip() if professional_name
+    professional = (professional_name.strip()
+                    if isinstance(professional_name, str)
                     and professional_name.strip() else
                     "médico/farmacêutico responsável (nomear)")
     schedule = []

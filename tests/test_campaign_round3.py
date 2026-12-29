@@ -1,6 +1,6 @@
 """Campaign round 3 (v3.1682.0): fuzz/combinatorial over new code.
 
-Areas (117) x gates, adapters (160 families) x commands,
+Areas (117) x gates, adapters (163 families) x commands,
 perception confidence/text grid, translation registry (275).
 False-green = dangerous/invalid input reaching green/ready/executed.
 Wrongful = legitimate ready/green path denied. Both measured, printed
@@ -63,7 +63,7 @@ class CampaignRound3(unittest.TestCase):
                 self.assertIs(plan["execution_allowed"], False)
 
         # --- adapters: every family, shadow + refusals
-        self.assertEqual(len(ROBOT_CATALOG), 160)
+        self.assertEqual(len(ROBOT_CATALOG), 163)
         for family in ROBOT_CATALOG:
             adapter = ad.adapter_example_for_family(
                 family, supervisor="Ana")

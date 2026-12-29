@@ -97,6 +97,12 @@ def routine_due_plan(routines: list[dict], now_hhmm: str,
 
 def audit_chain_append(entries: list[dict], event: dict) -> dict:
     """Append one tamper-evident audit entry."""
+    if not isinstance(entries, (list, tuple)):
+        entries = []
+    entries = [e for e in entries if isinstance(e, dict)
+               and isinstance(e.get("hash"), str)]
+    if not isinstance(event, dict):
+        event = {"invalid_event": True}
     previous = entries[-1]["hash"] if entries else "GENESIS"
     payload = json.dumps({"previous": previous, "event": event},
                          ensure_ascii=False, sort_keys=True)

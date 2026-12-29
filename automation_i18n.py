@@ -1144,7 +1144,7 @@ def translate_ui_string(key: str, language: str = "en") -> dict:
     """Translate one core UI string with explicit fallback status."""
     pack = essential_phrase_pack(language)
     code = pack.get("code", str(language or "en").strip().lower())
-    if key not in SOURCE_STRINGS:
+    if not isinstance(key, str) or key not in SOURCE_STRINGS:
         return {"ok": False, "escalate": True, "key": key,
                 "reason": "unknown source string"}
     catalog = CATALOGS.get(code, {})

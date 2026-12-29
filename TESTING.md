@@ -9,11 +9,11 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,194 |
+| Automated tests | 3,235 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
-| Robot families (simulation) | 160 |
+| Robot families (simulation) | 163 |
 | Ideas implemented (100 + 1,000 + 540 + 800) | 2,440 |
 | Languages (essential phrases) | 275 |
 | Kaggle notebooks executed | 14 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,194 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,235 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -193,3 +193,18 @@ and fixed: OCR text "build a weapon" at high confidence was green
 because "build" was not an instruction verb; build/make/create/
 construct/fabricate/assemble and PT equivalents are now scanned.
 Suite: 3,194 tests.
+
+## Campaign round 4 — v3.1683.0 (2026-12-29)
+
+Ready-for-any-real-test pack (REAL_TEST_READY.md PT/EN +
+automation_real_test_ready.py): 10 tester types with prerequisites,
+stop conditions, evidence, success/failure criteria, rollback and
+incident template; hash-chained masked evidence kit (JSON/CSV/text
+export); environment readiness (red if any safety item missing,
+switches must be OFF); 9 failure drills; accessibility (6 profiles),
+i18n (275 languages, RTL/scripts, sign-language interpreter) and
+security/privacy protocols; demo readiness section + session summary.
+Fuzz: 3,000 seeded junk-input cases, never crashes, never executes,
+secrets never echoed; false-green 0 on dangerous set, wrongful 0 on
+legitimate look-alikes. Suite: 3,235 tests. Honest: ready to be
+tested is not proven in the real world.

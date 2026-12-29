@@ -45,7 +45,7 @@
 <a class="skip" href="#main">Skip to content / Pular para o conteúdo</a>
 <main id="main" tabindex="-1">
   <h1>🌍 GLOBAL AI AUTOMATION for general-purpose use</h1>
-  <p class="sub">The paperwork hour you hate, done in about five minutes — with you approving what matters.</p>
+  <p class="sub">The paperwork hour, done in minutes — you approve what matters.</p>
 
   <section class="card" aria-labelledby="start-here-title" style="border-color:#22c55e">
     <h2 id="start-here-title">▶ Start here — your first test / Comece aqui — seu primeiro teste</h2>
@@ -74,7 +74,7 @@
     <p><strong id="progressText" aria-live="polite">Progress / Progresso: 0 of 4 steps / 0 de 4 passos</strong></p>
     <p>
       <a class="btn" href="#tasks-title">▶ Start my 10-minute task / Começar minha tarefa</a>
-      <button id="restartAllBtn" class="secondary" type="button">↺ Restart everything / Recomeçar tudo</button>
+      <button id="restartAllBtn" class="secondary" type="button">↺ Restart / Recomeçar tudo</button>
     </p>
     <div role="group" aria-label="Accessibility quick buttons / Acessibilidade rápida">
       <button id="largeTextTopBtn" class="secondary" type="button" aria-pressed="false" data-toggle="largetext">A+ Larger text / Texto maior</button>
@@ -85,8 +85,8 @@
 <label for="pilotKit">Pilot kit / Kit piloto</label>
 <select id="pilotKit"><option value="">Choose/Escolha</option><option value="small_shop">Small shop / Lojinha</option><option value="nursery">Nursery / Viveiro</option><option value="school">School / Escola</option><option value="accessibility">Accessibility / Acessibilidade</option><option value="robot_owner">Robot owner / Dono de robô</option></select>
 <pre id="pilotOut" aria-live="polite"></pre>
-    <label for="shareOut">Your shareable summary (copy and paste anywhere) /
-    Seu resumo compartilhável (copie e cole onde quiser)</label>
+<p>🧪 Real-test: REAL_TEST_READY.md (10 types, stop+rollback). Shadow, supervisor, OFF.</p>
+    <label for="shareOut">Shareable summary / Resumo compartilhável</label>
     <textarea id="shareOut" readonly>Test summary / Resumo do teste: not started yet / ainda não começou.</textarea>
     <button id="copyShareBtn" type="button">📋 Copy summary / Copiar resumo</button>
     <span id="copyShareMsg" aria-live="polite"></span>
@@ -96,8 +96,7 @@
 
   <nav class="card" aria-label="Choose your door" style="border-color:#22c55e">
     <h2>Pick your door — choose your task, 10 minutes, no install</h2>
-    <p>Seven different 10-minute tasks below: small shop, home &amp; family,
-    school, health &amp; caregiver, farm, accessibility and disaster plan.
+    <p>Seven 10-minute tasks: shop, home, school, health, farm, accessibility, disaster.
     Pick the one that looks like your life — that is your 10 minutes.
     Curious? Do the others too, each one is short.</p>
     <div class="levels">
@@ -440,11 +439,11 @@ automation-toolkit app</pre>
   <section class="card" aria-labelledby="score-title" style="border-color:#38bdf8">
     <h2 id="score-title">🏆 Public test scoreboard / Placar público de testes</h2>
     <div class="scoreboard">
-      <div class="score"><strong>3,194</strong>automated tests / testes automáticos</div>
+      <div class="score"><strong>3,235</strong>automated tests / testes automáticos</div>
       <div class="score"><strong>3,944</strong>recipes / receitas</div>
       <div class="score"><strong>62</strong>everyday scenarios / cenários do dia a dia</div>
       <div class="score"><strong>62</strong>real-world situations / situações do mundo real</div>
-      <div class="score"><strong>160</strong>robot families (simulation) / famílias de robôs</div>
+      <div class="score"><strong>163</strong>robot families (simulation) / famílias de robôs</div>
       <div class="score"><strong>275</strong>languages / línguas</div>
       <div class="score"><strong>8</strong>Kaggle notebooks executed / notebooks no Kaggle</div>
       <div class="score"><strong>93%</strong>coverage on Kaggle / cobertura no Kaggle</div>
@@ -534,7 +533,7 @@ document.querySelectorAll("[data-door]").forEach(btn=>btn.addEventListener("clic
   const m={
     person:"YOUR EXAMPLE — Saturday home routine: grocery list from what is missing (green, runs alone), price check with your target (yellow, verifies), and before any purchase it stops and asks you (red). Nothing is bought without your approval. Try sections 5-7 below.",
     business:"YOUR EXAMPLE — the Monday paperwork hour above: orders into the spreadsheet (green), mismatched total self-checked (yellow), supplier e-mail held at the approval stop (red) until you approve. That is the demo right below this card.",
-    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (3,194 tests). Contribute: issues labeled good first issue."
+    dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (3,235 tests). Contribute: issues labeled good first issue."
   };
   $("doorOut").textContent=m[btn.dataset.door];
 }));
@@ -640,8 +639,9 @@ function updateProgress(){
     "Green runs alone, yellow checks itself, red asks a human. / Verde roda sozinho, amarelo confere, vermelho pergunta a um humano.",
     "Experimental simulation: nothing real was sent, paid, deleted or moved. / Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido.",
     "Idea search / Busca de ideias: "+ideaUsed,
-    "Version tested / Versão testada: v3.1682.0",
+    "Version tested / Versão testada: v3.1683.0",
     "Pilot kit chosen / Kit escolhido: "+pilotKit+" (PILOT_KITS.md)",
+    "Real-test: REAL_TEST_READY.md (shadow, supervisor, OFF)",
     "My feedback — fill in after copying or downloading / Meu feedback — preencha depois de copiar ou baixar:",
     "1) What worked / O que funcionou: ",
     "2) What confused me / O que me confundiu: ",
