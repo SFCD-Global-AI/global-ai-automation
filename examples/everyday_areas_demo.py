@@ -51,5 +51,18 @@ print(json.dumps({
          {"supplier": "loja b", "item": "arroz",
           "unit_price": 11, "qty": 2}],
         owner_approved=True),
+    "accessible_document": areas.accessible_document_checklist_plan(
+        "carta do banco", ["letra grande"], consent=True,
+        formats=["papel grande"]),
+    "neighbour_checkin": areas.neighbour_checkin_plan(
+        [{"label": "vizinha do 12", "role": "check-in"}],
+        consent_all=True,
+        official_alert_source="official: defesa civil"),
+    "tool_maintenance": areas.tool_maintenance_reminder_draft_plan(
+        [{"name": "enxada", "next_due": "2027-02-01"}],
+        today="2026-12-30", owner_approved=True),
+    "shelf_labels": areas.price_label_shelf_checklist_draft_plan(
+        [{"name": "arroz", "price": 10, "label_price": 10,
+          "qty": 3}], owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

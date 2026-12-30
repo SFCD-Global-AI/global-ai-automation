@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1692.0"
+__version__ = "3.1693.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -31,6 +31,10 @@ __all__ = [
     "seasonal_hazard_review_plan",
     "seed_tool_inventory_draft_plan",
     "supplier_quote_comparison_draft_plan",
+    "accessible_document_checklist_plan",
+    "neighbour_checkin_plan",
+    "tool_maintenance_reminder_draft_plan",
+    "price_label_shelf_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -45,14 +49,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_3_done",
-     "next": "accessible document/letter checklist with consent"},
-    {"area": "civil_emergencies", "status": "increment_3_done",
-     "next": "neighbour check-in plan, consent and official alerts"},
-    {"area": "family_farming", "status": "increment_3_done",
-     "next": "tool maintenance reminder draft, owner dates"},
-    {"area": "small_shops", "status": "increment_3_done",
-     "next": "price-label and shelf checklist draft"},
+    {"area": "accessibility", "status": "increment_4_done",
+     "next": "accessible form-filling support checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_4_done",
+     "next": "community cooling/warming point checklist, official"},
+    {"area": "family_farming", "status": "increment_4_done",
+     "next": "rainwater tank level log draft, owner readings"},
+    {"area": "small_shops", "status": "increment_4_done",
+     "next": "delivery receiving checklist draft, owner approves"},
 )
 
 
@@ -124,7 +128,11 @@ def everyday_areas_catalog():
                        "accessibility_service_desk_checklist_plan",
                        "seasonal_hazard_review_plan",
                        "seed_tool_inventory_draft_plan",
-                       "supplier_quote_comparison_draft_plan"],
+                       "supplier_quote_comparison_draft_plan",
+                       "accessible_document_checklist_plan",
+                       "neighbour_checkin_plan",
+                       "tool_maintenance_reminder_draft_plan",
+                       "price_label_shelf_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -848,6 +856,233 @@ def supplier_quote_comparison_draft_plan(quotes, budget=None,
                    plan_hash=_hash([compared, limit]))
 
 
+_CONTACT_RE = re.compile(r"(@|\b\d{7,}\b|https?://)", re.I)
+
+
+def accessible_document_checklist_plan(document_label, needs=None,
+                                       consent=False,
+                                       formats=None):
+    """Checklist to make a document/letter accessible. Consent first.
+
+    Plan only: never rewrites, sends or stores the document, never
+    gives legal/medical advice. Labels only, no personal data.
+    """
+    refused = _guard(document_label, needs, formats)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(document_label, str) or \
+            not document_label.strip() or \
+            _CONTACT_RE.search(document_label):
+        return _result("yellow", "verify_document_label",
+                       detail="use a short label only; no contact "
+                              "or document number")
+    needs = needs or []
+    formats = formats or []
+    for value, name in ((needs, "needs"), (formats, "formats")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    steps = ["confirm needs with the person, in their words",
+             "plain language: short sentences, one idea per line",
+             "large readable type, strong contrast, wide spacing",
+             "headings in reading order for screen readers",
+             "describe images in words; never rely on colour alone",
+             "offer the formats the person asked for, on request",
+             "person checks the final version before any sending"]
+    level = "green" if needs else "yellow"
+    return _result(level, "plan_ready" if needs
+                   else "verify_needs",
+                   document=document_label.strip()[:80],
+                   needs=[n.strip()[:120] for n in needs],
+                   formats=[f.strip()[:60] for f in formats],
+                   checklist=steps,
+                   note="checklist only; document is not rewritten, "
+                        "stored or sent; legal/medical content "
+                        "stays with a qualified professional",
+                   plan_hash=_hash([document_label, needs, formats]))
+
+
+def neighbour_checkin_plan(neighbours, consent_all=False,
+                           official_alert_source="",
+                           immediate_danger=False):
+    """Neighbour check-in plan during heat/flood/blackout.
+
+    Every neighbour consents first; roles/labels only, no contact
+    data, no tracking, no location. Alerts only from a named
+    official source. Immediate danger: call local emergency.
+    """
+    refused = _guard(neighbours, official_alert_source)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if consent_all is not True:
+        return _result("red", "needs_consent",
+                       detail="each neighbour must agree first; "
+                              "nothing is recorded or tracked")
+    if not isinstance(neighbours, (list, tuple)) or not neighbours:
+        return _result("yellow", "verify",
+                       detail="list neighbour labels/roles")
+    labels = []
+    for entry in neighbours:
+        label = entry.get("label") if isinstance(entry, dict) \
+            else entry
+        role = entry.get("role", "check-in") \
+            if isinstance(entry, dict) else "check-in"
+        if not isinstance(label, str) or not label.strip() or \
+                _CONTACT_RE.search(label) or \
+                not isinstance(role, str) or not role.strip():
+            return _result("yellow", "verify_neighbour_label",
+                           detail="labels/roles only; no phone, "
+                                  "address or document number")
+        labels.append({"label": label.strip()[:60],
+                       "role": role.strip()[:60]})
+    source = official_alert_source.strip() \
+        if isinstance(official_alert_source, str) else ""
+    official = source.lower().startswith("official:")
+    steps = ["agree check-in times and a knock/call signal",
+             "share only official alerts, named as such",
+             "if no answer and worry is real, call local "
+             "emergency or a named family contact role",
+             "never enter a home uninvited; never track anyone"]
+    level = "green" if official else "yellow"
+    return _result(level, "plan_ready" if official
+                   else "verify_official_source",
+                   neighbours=labels,
+                   official_alert_source=source[:120] if official
+                   else "",
+                   checklist=steps,
+                   note="plan only; nobody is contacted, tracked "
+                        "or located by this tool",
+                   plan_hash=_hash([labels, official]))
+
+
+def tool_maintenance_reminder_draft_plan(tools, today=None,
+                                         owner_approved=False):
+    """Draft reminders from owner dates. No repair instructions.
+
+    Overdue = yellow verify with the owner; nothing is booked,
+    bought or sent. Dangerous repairs stay with a professional.
+    """
+    refused = _guard(tools)
+    if refused:
+        return refused
+    if not isinstance(tools, (list, tuple)) or not tools:
+        return _result("yellow", "verify",
+                       detail="list tools with owner dates")
+    try:
+        today_d = date.fromisoformat(today) if today \
+            else date.today()
+    except (TypeError, ValueError):
+        return _result("yellow", "verify",
+                       detail="today must be YYYY-MM-DD")
+    rows, overdue = [], []
+    for tool in tools:
+        if not isinstance(tool, dict):
+            return _result("yellow", "verify",
+                           detail="each tool is an object")
+        name = tool.get("name")
+        nxt = tool.get("next_due")
+        if not isinstance(name, str) or not name.strip():
+            return _result("yellow", "verify",
+                           detail="each tool needs a name")
+        try:
+            due = date.fromisoformat(nxt)
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="next_due must be YYYY-MM-DD, "
+                                  "set by the owner")
+        days = (due - today_d).days
+        status = "overdue" if days < 0 else \
+            "due_soon" if days <= 14 else "scheduled"
+        if days < 0:
+            overdue.append(name.strip()[:80])
+        rows.append({"name": name.strip()[:80],
+                     "next_due": due.isoformat(),
+                     "days_until": days, "status": status})
+    rows.sort(key=lambda r: r["next_due"])
+    if overdue:
+        level, decision = "yellow", "verify_overdue"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, tools=rows, overdue=overdue,
+                   note="reminder draft only; no repair advice, "
+                        "nothing booked, bought or sent; powered/"
+                        "sharp tool repair stays with a "
+                        "professional",
+                   plan_hash=_hash([rows, today_d.isoformat()]))
+
+
+def price_label_shelf_checklist_draft_plan(items,
+                                           owner_approved=False):
+    """Shelf/price-label checklist draft for a small shop.
+
+    Expired = red, never sell/promote. Label mismatch or missing
+    label = yellow verify. Nothing is priced, printed or sent.
+    """
+    refused = _guard(items)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list shelf items")
+    rows, expired, mismatch, missing = [], [], [], []
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        name = item.get("name")
+        price = _num(item.get("price"))
+        label = _num(item.get("label_price")) \
+            if item.get("label_price") is not None else None
+        qty = _num(item.get("qty", 0))
+        if not isinstance(name, str) or not name.strip() or \
+                price is None or price < 0 or qty is None or qty < 0:
+            return _result("yellow", "verify",
+                           detail="name, non-negative price and "
+                                  "qty are required")
+        is_expired = item.get("expired") is True
+        if is_expired:
+            expired.append(name.strip()[:80])
+        if label is None:
+            missing.append(name.strip()[:80])
+        elif abs(label - price) > 0.005:
+            mismatch.append(name.strip()[:80])
+        rows.append({"name": name.strip()[:80], "price": price,
+                     "label_price": label, "qty": qty,
+                     "expired": is_expired})
+    if expired:
+        level, decision = "red", "expired_remove_from_shelf"
+    elif mismatch:
+        level, decision = "yellow", "verify_label_mismatch"
+    elif missing:
+        level, decision = "yellow", "verify_missing_label"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision, items=rows, expired=expired,
+                   label_mismatch=mismatch, missing_label=missing,
+                   checklist=["label matches shelf price",
+                              "expired items off the shelf, "
+                              "never sold or promoted",
+                              "heavy items low, clear walkway",
+                              "owner checks before printing"],
+                   note="checklist draft only; nothing priced, "
+                        "printed, sold or sent",
+                   plan_hash=_hash(rows))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -894,5 +1129,20 @@ def run_all_tests():
          {"supplier": "loja b", "item": "arroz",
           "unit_price": 12, "qty": 2}],
         owner_approved=True)["cheapest_total"] == 20)
+    checks.append(accessible_document_checklist_plan(
+        "carta do banco", ["letra grande"], consent=True,
+        formats=["papel grande"])["level"] == "green")
+    checks.append(neighbour_checkin_plan(
+        [{"label": "vizinha do 12", "role": "check-in"}],
+        consent_all=True,
+        official_alert_source="official: defesa civil")
+        ["level"] == "green")
+    checks.append(tool_maintenance_reminder_draft_plan(
+        [{"name": "enxada", "next_due": "2027-02-01"}],
+        today="2026-12-30", owner_approved=True)["level"]
+        == "green")
+    checks.append(price_label_shelf_checklist_draft_plan(
+        [{"name": "arroz", "price": 10, "label_price": 9,
+          "qty": 3}])["decision"] == "verify_label_mismatch")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

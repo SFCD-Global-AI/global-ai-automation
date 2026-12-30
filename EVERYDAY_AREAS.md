@@ -63,13 +63,31 @@ Example: `examples/everyday_areas_demo.py`
   flagged, cheapest flagged but never auto-chosen; nothing is
   ordered, messaged or paid.
 
+## Increment 4 (v3.1693.0)
+
+- **Accessibility** — `accessible_document_checklist_plan`:
+  accessible document/letter checklist with explicit consent,
+  plain language, large type, contrast, reading order and the
+  formats the person asked for; labels only, document never
+  rewritten, stored or sent.
+- **Civil emergencies** — `neighbour_checkin_plan`: neighbour
+  check-in plan, every neighbour consents, labels/roles only,
+  official alerts only, nobody tracked or located; immediate
+  danger = call local emergency services.
+- **Family farming** — `tool_maintenance_reminder_draft_plan`:
+  reminder draft from owner dates, overdue/due-soon flagged;
+  no repair advice, nothing booked or bought.
+- **Small shops** — `price_label_shelf_checklist_draft_plan`:
+  price-label and shelf checklist draft; expired red, label
+  mismatch/missing flagged, owner checks before printing.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: accessible document/letter checklist with consent.
-- Civil emergencies: neighbour check-in plan, consent and official
-  alerts.
-- Family farming: tool maintenance reminder draft, owner dates.
-- Small shops: price-label and shelf checklist draft.
+- Accessibility: accessible form-filling support checklist, consent.
+- Civil emergencies: community cooling/warming point checklist,
+  official sources only.
+- Family farming: rainwater tank level log draft, owner readings.
+- Small shops: delivery receiving checklist draft, owner approves.
 
 ## Em português simples
 
@@ -83,5 +101,9 @@ fechamento semanal, rascunho de reposição e comparação de
 orçamentos; produto vencido nunca vender). Incremento 3: balcão de
 atendimento acessível com consentimento, revisão sazonal de riscos
 só com fonte oficial, inventário de sementes/ferramentas e
-comparação de orçamentos de fornecedores. Tudo é plano, checklist
+comparação de orçamentos de fornecedores. Incremento 4: documento/
+carta acessível com consentimento, checagem de vizinhos com
+consentimento e alerta oficial, lembrete de manutenção de
+ferramentas com datas do dono e checklist de etiquetas/prateleira.
+Tudo é plano, checklist
 e rascunho — nada executa, envia, compra ou gasta sozinho.

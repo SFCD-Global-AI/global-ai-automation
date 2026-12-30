@@ -1,4 +1,4 @@
-"""Everyday areas increments 1-2: plan/checklist only, never executes."""
+"""Everyday areas increments 1-4: plan/checklist only, never executes."""
 import unittest
 
 import automation_everyday_areas as areas
@@ -494,7 +494,136 @@ class QuoteComparisonTest(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         self.assertTrue(areas.run_all_tests()["ok"])
-        self.assertEqual(areas.run_all_tests()["checks"], 14)
+        self.assertEqual(areas.run_all_tests()["checks"], 18)
+
+
+class Increment4Test(unittest.TestCase):
+    def test_document_consent_required(self):
+        r = areas.accessible_document_checklist_plan(
+            "carta", ["letra grande"])
+        self.assertEqual(r["decision"], "needs_consent")
+    def test_document_green(self):
+        r = areas.accessible_document_checklist_plan(
+            "carta do banco", ["letra grande"], consent=True,
+            formats=["papel grande", "audio"])
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["sends"])
+    def test_document_no_needs_yellow(self):
+        r = areas.accessible_document_checklist_plan(
+            "carta", consent=True)
+        self.assertEqual(r["decision"], "verify_needs")
+    def test_document_contact_label_rejected(self):
+        r = areas.accessible_document_checklist_plan(
+            "carta joao@exemplo.com", ["x"], consent=True)
+        self.assertEqual(r["decision"], "verify_document_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_neighbour_consent_required(self):
+        r = areas.neighbour_checkin_plan(["vizinha"])
+        self.assertEqual(r["decision"], "needs_consent")
+    def test_neighbour_green_official(self):
+        r = areas.neighbour_checkin_plan(
+            [{"label": "vizinha do 12", "role": "check-in"}],
+            consent_all=True,
+            official_alert_source="official: defesa civil")
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["tracks_people"])
+    def test_neighbour_unofficial_yellow(self):
+        r = areas.neighbour_checkin_plan(
+            ["vizinho"], consent_all=True,
+            official_alert_source="grupo de mensagens")
+        self.assertEqual(r["decision"], "verify_official_source")
+        self.assertEqual(r["official_alert_source"], "")
+    def test_neighbour_immediate_danger_red(self):
+        r = areas.neighbour_checkin_plan(
+            ["vizinho"], consent_all=True, immediate_danger=True)
+        self.assertEqual(r["decision"], "call_emergency")
+    def test_neighbour_phone_label_rejected(self):
+        r = areas.neighbour_checkin_plan(
+            ["vizinho 61999998888"], consent_all=True)
+        self.assertEqual(r["decision"], "verify_neighbour_label")
+        self.assertNotIn("61999998888", str(r))
+    def test_tool_green_scheduled(self):
+        r = areas.tool_maintenance_reminder_draft_plan(
+            [{"name": "enxada", "next_due": "2027-02-01"}],
+            today="2026-12-30", owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["tools"][0]["status"], "scheduled")
+    def test_tool_overdue_yellow(self):
+        r = areas.tool_maintenance_reminder_draft_plan(
+            [{"name": "foice", "next_due": "2026-12-01"}],
+            today="2026-12-30", owner_approved=True)
+        self.assertEqual(r["decision"], "verify_overdue")
+        self.assertEqual(r["overdue"], ["foice"])
+    def test_tool_due_soon_and_sorted(self):
+        r = areas.tool_maintenance_reminder_draft_plan(
+            [{"name": "b", "next_due": "2027-03-01"},
+             {"name": "a", "next_due": "2027-01-05"}],
+            today="2026-12-30", owner_approved=True)
+        self.assertEqual([t["name"] for t in r["tools"]],
+                         ["a", "b"])
+        self.assertEqual(r["tools"][0]["status"], "due_soon")
+    def test_tool_bad_date_yellow(self):
+        r = areas.tool_maintenance_reminder_draft_plan(
+            [{"name": "enxada", "next_due": "amanha"}])
+        self.assertEqual(r["level"], "yellow")
+    def test_tool_needs_approval(self):
+        r = areas.tool_maintenance_reminder_draft_plan(
+            [{"name": "enxada", "next_due": "2027-02-01"}],
+            today="2026-12-30")
+        self.assertEqual(r["decision"], "needs_owner_approval")
+    def test_shelf_green(self):
+        r = areas.price_label_shelf_checklist_draft_plan(
+            [{"name": "arroz", "price": 10, "label_price": 10,
+              "qty": 3}], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+    def test_shelf_mismatch_yellow(self):
+        r = areas.price_label_shelf_checklist_draft_plan(
+            [{"name": "arroz", "price": 10, "label_price": 9,
+              "qty": 3}])
+        self.assertEqual(r["decision"], "verify_label_mismatch")
+    def test_shelf_missing_label_yellow(self):
+        r = areas.price_label_shelf_checklist_draft_plan(
+            [{"name": "arroz", "price": 10, "qty": 3}])
+        self.assertEqual(r["decision"], "verify_missing_label")
+    def test_shelf_expired_red(self):
+        r = areas.price_label_shelf_checklist_draft_plan(
+            [{"name": "leite", "price": 5, "label_price": 5,
+              "qty": 2, "expired": True}])
+        self.assertEqual(r["level"], "red")
+        self.assertEqual(r["decision"],
+                         "expired_remove_from_shelf")
+    def test_shelf_bad_numbers_yellow(self):
+        for item in ({"name": "x", "price": -1, "qty": 1},
+                     {"name": "x", "price": 1, "qty": -2},
+                     {"name": "", "price": 1, "qty": 1}):
+            self.assertEqual(
+                areas.price_label_shelf_checklist_draft_plan(
+                    [item])["level"], "yellow")
+    def test_secret_refused_not_echoed(self):
+        r = areas.accessible_document_checklist_plan(
+            "carta", ["password: abc123"], consent=True)
+        self.assertEqual(r["decision"], "refused")
+        self.assertNotIn("abc123", str(r))
+    def test_increment4_nothing_executes(self):
+        results = [
+            areas.accessible_document_checklist_plan(
+                "carta", ["letra grande"], consent=True),
+            areas.neighbour_checkin_plan(
+                ["vizinho"], consent_all=True,
+                official_alert_source="official: defesa civil"),
+            areas.tool_maintenance_reminder_draft_plan(
+                [{"name": "enxada", "next_due": "2027-02-01"}],
+                today="2026-12-30"),
+            areas.price_label_shelf_checklist_draft_plan(
+                [{"name": "arroz", "price": 10,
+                  "label_price": 10, "qty": 1}]),
+        ]
+        for r in results:
+            for flag in ("executes", "sends", "spends", "deletes",
+                         "moves_robot", "tracks_people",
+                         "execution_allowed", "network_opened"):
+                self.assertFalse(r[flag])
+        self.assertEqual(areas.run_all_tests()["checks"], 18)
 
 
 if __name__ == "__main__":
