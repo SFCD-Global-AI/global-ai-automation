@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/ai-automation-toolkit)](https://pypi.org/project/ai-automation-toolkit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+
 **Pick your door:** [🏠 regular person](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
 [🏪 business owner](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
 [💻 programmer](#try-it-in-two-minutes) ·
@@ -237,3 +238,4 @@ start with [CONTRIBUTING.md](CONTRIBUTING.md) and the good-first-issues.
 ## License
 
 MIT. Use it, improve it, share it.
+[![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/) [![Listed on AgentIndex](https://agentindex.app/badge/sfcd-global-ai-global-ai-automation-project.svg)](https://agentindex.app/en/tool/sfcd-global-ai-global-ai-automation-project/)
