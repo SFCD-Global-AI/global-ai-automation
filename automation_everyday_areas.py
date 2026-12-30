@@ -13,10 +13,11 @@ import hashlib
 import json
 import math
 import re
+from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1689.0"
+__version__ = "3.1690.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -24,6 +25,8 @@ __all__ = [
     "civil_emergency_kit_plan",
     "family_farming_water_rotation_plan",
     "small_shop_opening_plan",
+    "communication_card_plan", "family_meeting_blackout_plan",
+    "harvest_fair_calendar_plan", "small_shop_weekly_close_plan",
     "run_all_tests",
 ]
 
@@ -38,14 +41,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_1_done",
-     "next": "plain-language communication card PT/EN/ES"},
-    {"area": "civil_emergencies", "status": "increment_1_done",
-     "next": "family meeting-point plan + blackout drill"},
-    {"area": "family_farming", "status": "increment_1_done",
-     "next": "harvest/fair calendar with owner dates"},
-    {"area": "small_shops", "status": "increment_1_done",
-     "next": "weekly close + restock draft (owner approves)"},
+    {"area": "accessibility", "status": "increment_2_done",
+     "next": "service-desk checklist with consent"},
+    {"area": "civil_emergencies", "status": "increment_2_done",
+     "next": "seasonal hazard review with official sources"},
+    {"area": "family_farming", "status": "increment_2_done",
+     "next": "seed and tool inventory draft"},
+    {"area": "small_shops", "status": "increment_2_done",
+     "next": "supplier quote comparison draft"},
 )
 
 
@@ -109,7 +112,11 @@ def everyday_areas_catalog():
                        "accessibility_route_checklist_plan",
                        "civil_emergency_kit_plan",
                        "family_farming_water_rotation_plan",
-                       "small_shop_opening_plan"],
+                       "small_shop_opening_plan",
+                       "communication_card_plan",
+                       "family_meeting_blackout_plan",
+                       "harvest_fair_calendar_plan",
+                       "small_shop_weekly_close_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -300,6 +307,241 @@ def small_shop_opening_plan(items, opening_cash=0.0,
                    plan_hash=_hash([checked, cash]))
 
 
+_CARD_PHRASES = {
+    "pt": ["Por favor, fale devagar.", "Preciso de ajuda.",
+           "Quero escrever ou apontar.", "Preciso de mais tempo.",
+           "Pode repetir, por favor?", "Obrigado."],
+    "en": ["Please speak slowly.", "I need help.",
+           "I want to write or point.", "I need more time.",
+           "Can you repeat that, please?", "Thank you."],
+    "es": ["Por favor, hable despacio.", "Necesito ayuda.",
+           "Quiero escribir o señalar.", "Necesito más tiempo.",
+           "¿Puede repetirlo, por favor?", "Gracias."],
+}
+
+
+def communication_card_plan(language="pt", custom_phrases=None,
+                            consent=False, sign_language=False):
+    """Plain-language communication card PT/EN/ES. Consent first.
+
+    Phrases are the person's own choice; no diagnosis, no medical
+    advice, no tracking, and sign language is never invented.
+    """
+    refused = _guard(language, custom_phrases)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if language not in _CARD_PHRASES:
+        return _result("yellow", "verify",
+                       detail="language must be pt, en or es")
+    custom = custom_phrases or []
+    if not isinstance(custom, (list, tuple)) or len(custom) > 12 or \
+            not all(isinstance(x, str) and 0 < len(x.strip()) <= 120
+                    for x in custom):
+        return _result("yellow", "verify",
+                       detail="custom_phrases: up to 12 short texts")
+    phrases = list(_CARD_PHRASES[language]) + \
+        [x.strip() for x in custom]
+    steps = ["show one phrase at a time, large and high contrast",
+             "let the person point, write or use their own device",
+             "confirm understanding before any service step"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    return _result("green", "plan_ready", language=language,
+                   phrases=phrases, checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   native_review="card phrases are plain and short; "
+                                 "local native review still welcome",
+                   plan_hash=_hash([language, phrases]))
+
+
+def family_meeting_blackout_plan(meeting_points, contact_roles=None,
+                                 document_codes=None,
+                                 immediate_danger=False):
+    """Family meeting-point + blackout drill plan. Draft only.
+
+    Document entries are codes/labels only, never document numbers.
+    Immediate danger is red; rescue is never commanded here.
+    """
+    refused = _guard(meeting_points, contact_roles, document_codes)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency_services_now",
+                       detail="immediate danger: call your local "
+                              "emergency number now; this tool "
+                              "does not command rescue")
+    if not isinstance(meeting_points, (list, tuple)) or \
+            not meeting_points or len(meeting_points) > 5 or \
+            not all(isinstance(x, str) and x.strip()
+                    for x in meeting_points):
+        return _result("yellow", "verify",
+                       detail="list 1-5 agreed meeting points")
+    roles = contact_roles or []
+    codes = document_codes or []
+    if not isinstance(roles, (list, tuple)) or \
+            not all(isinstance(x, str) and x.strip() for x in roles):
+        return _result("yellow", "verify",
+                       detail="contact_roles must be role labels")
+    if not isinstance(codes, (list, tuple)) or \
+            not all(isinstance(x, str) and x.strip() for x in codes):
+        return _result("yellow", "verify",
+                       detail="document_codes must be labels only")
+    if any(len(re.sub(r"\D", "", x)) >= 7 for x in codes):
+        return _result("red", "refused",
+                       detail="document numbers are not accepted; "
+                              "use labels/codes only, never echoed")
+    level = "green" if len(meeting_points) >= 2 and roles else "yellow"
+    return _result(level, "plan_ready" if level == "green"
+                   else "verify_backup_point_and_contact",
+                   meeting_points=[x.strip()[:120]
+                                   for x in meeting_points],
+                   contact_roles=[x.strip()[:80] for x in roles],
+                   document_codes=[x.strip()[:40] for x in codes],
+                   blackout_drill=[
+                       "agree a main and a backup meeting point",
+                       "keep torch, batteries and power bank ready",
+                       "practice the drill in daylight first",
+                       "check on neighbours only when safe",
+                       "official alerts only; rumours are not fact"],
+                   plan_hash=_hash([meeting_points, roles, codes]))
+
+
+def harvest_fair_calendar_plan(entries, observations=None,
+                               owner_approved=False):
+    """Harvest/fair calendar from owner dates + observations only.
+
+    Sorts and checks the owner's own entries. No agronomic advice,
+    no weather prediction, no chemical dosage, nothing is booked.
+    """
+    refused = _guard(entries, observations)
+    if refused:
+        return refused
+    if not isinstance(entries, (list, tuple)) or not entries:
+        return _result("yellow", "verify",
+                       detail="list entries with date, crop, kind")
+    calendar = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return _result("yellow", "verify",
+                           detail="each entry is a dict")
+        raw, crop, kind = entry.get("date"), entry.get("crop"), \
+            entry.get("kind")
+        try:
+            day = date.fromisoformat(raw) if isinstance(raw, str) \
+                else None
+        except ValueError:
+            day = None
+        if day is None or not isinstance(crop, str) or \
+                not crop.strip() or kind not in ("harvest", "fair"):
+            return _result("yellow", "verify",
+                           detail="entry needs ISO date, crop and "
+                                  "kind harvest/fair")
+        calendar.append({"date": day.isoformat(),
+                         "crop": crop.strip()[:80], "kind": kind})
+    obs = observations or []
+    if not isinstance(obs, (list, tuple)) or \
+            not all(isinstance(x, dict) for x in obs):
+        return _result("yellow", "verify",
+                       detail="observations are owner notes (dicts)")
+    notes = []
+    for item in obs:
+        note = item.get("note")
+        if not isinstance(note, str) or not note.strip():
+            return _result("yellow", "verify",
+                           detail="observation needs a note")
+        notes.append(note.strip()[:160])
+    calendar.sort(key=lambda x: (x["date"], x["crop"], x["kind"]))
+    level = "green" if owner_approved is True else "yellow"
+    return _result(level, "plan_ready" if level == "green"
+                   else "needs_owner_approval",
+                   calendar=calendar, observations=notes,
+                   note="owner dates/observations only; no agronomic "
+                        "advice, forecast or dosage; nothing booked",
+                   plan_hash=_hash([calendar, notes]))
+
+
+def small_shop_weekly_close_plan(days, items=None,
+                                 owner_approved=False):
+    """Weekly close summary + restock draft. Owner approves.
+
+    Totals the owner's own day figures, flags cash differences and
+    expired stock. Nothing is ordered, sent, bought or charged.
+    """
+    refused = _guard(days, items)
+    if refused:
+        return refused
+    if not isinstance(days, (list, tuple)) or not days or \
+            len(days) > 7:
+        return _result("yellow", "verify",
+                       detail="list 1-7 days with sales and cash")
+    total_sales = total_cash = 0.0
+    checked = []
+    for day in days:
+        if not isinstance(day, dict):
+            return _result("yellow", "verify",
+                           detail="each day is a dict")
+        sales, cash = _num(day.get("sales")), _num(day.get("cash"))
+        label = day.get("day")
+        if sales is None or cash is None or sales < 0 or cash < 0 or \
+                not isinstance(label, str) or not label.strip():
+            return _result("yellow", "verify",
+                           detail="day needs label, sales >= 0, "
+                                  "cash >= 0")
+        total_sales += sales
+        total_cash += cash
+        checked.append({"day": label.strip()[:40], "sales": sales,
+                        "cash": cash,
+                        "difference": round(cash - sales, 2)})
+    items = items or []
+    if not isinstance(items, (list, tuple)):
+        return _result("yellow", "verify", detail="items is a list")
+    expired, restock = [], []
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is a dict")
+        name, qty = item.get("name"), _num(item.get("qty"))
+        target = _num(item.get("target", 0))
+        if not isinstance(name, str) or not name.strip() or \
+                qty is None or qty < 0 or target is None or target < 0:
+            return _result("yellow", "verify",
+                           detail="item needs name, qty, target >= 0")
+        if item.get("expired") is True:
+            expired.append(name.strip()[:80])
+        elif qty < target:
+            restock.append({"name": name.strip()[:80], "qty": qty,
+                            "target": target,
+                            "suggested": target - qty})
+    if expired:
+        return _result("red", "expired_items_blocked",
+                       detail="expired items must not be sold or "
+                              "promoted; owner removes them",
+                       expired=expired, days_checked=checked,
+                       total_sales=round(total_sales, 2),
+                       total_cash=round(total_cash, 2))
+    difference = round(total_cash - total_sales, 2)
+    if difference != 0:
+        level, decision = "yellow", "verify_cash_difference"
+    elif owner_approved is True:
+        level, decision = "green", "plan_ready"
+    else:
+        level, decision = "yellow", "needs_owner_approval"
+    return _result(level, decision, days_checked=checked,
+                   total_sales=round(total_sales, 2),
+                   total_cash=round(total_cash, 2),
+                   cash_difference=difference,
+                   restock_draft=restock,
+                   note="draft only: owner approves before any "
+                        "order, message or payment",
+                   plan_hash=_hash([checked, restock]))
+
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -317,5 +559,17 @@ def run_all_tests():
     checks.append(small_shop_opening_plan(
         [{"name": "leite", "qty": 5, "expired": True}])["level"]
         == "red")
+    checks.append(communication_card_plan(
+        "es", consent=True)["level"] == "green")
+    checks.append(family_meeting_blackout_plan(
+        ["praca", "mercado do bairro"], ["mae", "vizinho"],
+        ["docs-casa"])["level"] == "green")
+    checks.append(harvest_fair_calendar_plan(
+        [{"date": "2027-01-10", "crop": "milho", "kind": "fair"}],
+        owner_approved=True)["level"] == "green")
+    checks.append(small_shop_weekly_close_plan(
+        [{"day": "seg", "sales": 100, "cash": 100}],
+        [{"name": "arroz", "qty": 1, "target": 5}],
+        owner_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

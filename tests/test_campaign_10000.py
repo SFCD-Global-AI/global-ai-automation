@@ -669,7 +669,7 @@ class Campaign10000Tests(unittest.TestCase):
             "https://" not in html,
             "http://" not in html,
             "sabotage" in html.lower() or "sabotagem" in html.lower(),
-            "3,389" in html or "3389" in html,
+            "3,413" in html or "3413" in html,
         ]
         for i, ok in enumerate(checks):
             case(area, ok, f"demo check {i}")

@@ -45,7 +45,7 @@ import re
 import automation_decision as _decision
 import automation_ros2_mqtt_shadow as _shadow
 
-__version__ = "3.1689.0"
+__version__ = "3.1690.0"
 
 __all__ = [
     "CHECKLIST", "FAULT_SCENARIOS",

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,389 |
+| Automated tests | 3,413 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,389 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,413 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -254,3 +254,13 @@ limit, small-shop opening checklist with expired items blocked.
 23 new tests, plus 16 accessible/offline demo tests. Plan/checklist
 only; nothing executes, sends, spends or tracks people.
 Full suite: 3,389 tests passing.
+
+## v3.1690.0 (2026-12-30, local)
+
+Everyday real-world areas increment 2: plain-language communication
+card PT/EN/ES with explicit consent, family meeting-point + blackout
+drill (document labels only, never numbers), harvest/fair calendar
+from owner dates and observations, small-shop weekly close with cash
+difference check and restock draft. 24 new tests. Plan/checklist
+only; nothing executes, sends, spends, orders or tracks people.
+Full suite: 3,413 tests passing.

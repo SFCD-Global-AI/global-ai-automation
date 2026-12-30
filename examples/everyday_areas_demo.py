@@ -20,5 +20,19 @@ print(json.dumps({
     "small_shop": areas.small_shop_opening_plan(
         [{"name": "arroz", "qty": 10}], opening_cash=50,
         owner_approved=True),
+    "communication_card": areas.communication_card_plan(
+        "pt", consent=True),
+    "family_meeting": areas.family_meeting_blackout_plan(
+        ["praca", "mercado do bairro"], ["mae", "vizinho"],
+        ["docs-casa"]),
+    "harvest_calendar": areas.harvest_fair_calendar_plan(
+        [{"date": "2027-01-10", "crop": "milho", "kind": "harvest"},
+         {"date": "2027-01-12", "crop": "milho", "kind": "fair"}],
+        observations=[{"note": "chuva ontem"}],
+        owner_approved=True),
+    "weekly_close": areas.small_shop_weekly_close_plan(
+        [{"day": "seg", "sales": 100, "cash": 100}],
+        [{"name": "arroz", "qty": 1, "target": 5}],
+        owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
