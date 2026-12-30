@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1690.0"
+__version__ = "3.1692.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -27,6 +27,10 @@ __all__ = [
     "small_shop_opening_plan",
     "communication_card_plan", "family_meeting_blackout_plan",
     "harvest_fair_calendar_plan", "small_shop_weekly_close_plan",
+    "accessibility_service_desk_checklist_plan",
+    "seasonal_hazard_review_plan",
+    "seed_tool_inventory_draft_plan",
+    "supplier_quote_comparison_draft_plan",
     "run_all_tests",
 ]
 
@@ -41,14 +45,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_2_done",
-     "next": "service-desk checklist with consent"},
-    {"area": "civil_emergencies", "status": "increment_2_done",
-     "next": "seasonal hazard review with official sources"},
-    {"area": "family_farming", "status": "increment_2_done",
-     "next": "seed and tool inventory draft"},
-    {"area": "small_shops", "status": "increment_2_done",
-     "next": "supplier quote comparison draft"},
+    {"area": "accessibility", "status": "increment_3_done",
+     "next": "accessible document/letter checklist with consent"},
+    {"area": "civil_emergencies", "status": "increment_3_done",
+     "next": "neighbour check-in plan, consent and official alerts"},
+    {"area": "family_farming", "status": "increment_3_done",
+     "next": "tool maintenance reminder draft, owner dates"},
+    {"area": "small_shops", "status": "increment_3_done",
+     "next": "price-label and shelf checklist draft"},
 )
 
 
@@ -116,7 +120,11 @@ def everyday_areas_catalog():
                        "communication_card_plan",
                        "family_meeting_blackout_plan",
                        "harvest_fair_calendar_plan",
-                       "small_shop_weekly_close_plan"],
+                       "small_shop_weekly_close_plan",
+                       "accessibility_service_desk_checklist_plan",
+                       "seasonal_hazard_review_plan",
+                       "seed_tool_inventory_draft_plan",
+                       "supplier_quote_comparison_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -542,6 +550,304 @@ def small_shop_weekly_close_plan(days, items=None,
 
 
 
+def accessibility_service_desk_checklist_plan(
+        service, needs, consent=False, sign_language=False,
+        barriers=None, staff_role=""):
+    """Service-desk accessibility checklist. Consent first.
+
+    The person's own stated needs drive the plan. No tracking, no
+    diagnosis or medical advice, no recording, and sign language is
+    never invented: a qualified interpreter is required.
+    """
+    refused = _guard(service, needs, barriers, staff_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(service, str) or not service.strip():
+        return _result("yellow", "verify",
+                       detail="name the service in plain words")
+    if not isinstance(needs, (list, tuple)) or not needs or \
+            not all(isinstance(n, str) and n.strip() for n in needs):
+        return _result("yellow", "verify",
+                       detail="list the person's own stated needs")
+    barriers = barriers or []
+    if not isinstance(barriers, (list, tuple)) or \
+            not all(isinstance(b, str) for b in barriers):
+        return _result("yellow", "verify",
+                       detail="barriers must be a list of texts")
+    if not isinstance(staff_role, str):
+        return _result("yellow", "verify",
+                       detail="staff_role is a role label")
+    steps = ["ask the person's preferred way to communicate",
+             "offer seating, a quieter spot and extra time",
+             "use plain language; offer large print when asked",
+             "explain each step and the price before starting",
+             "confirm understanding before any signature/payment",
+             "feedback is optional and needs separate consent"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if barriers:
+        level, decision = "yellow", "verify_barriers"
+    elif not staff_role.strip():
+        level, decision = "yellow", "verify_staff_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision,
+                   service=service.strip()[:120],
+                   needs=[n.strip()[:120] for n in needs],
+                   barriers=[b.strip()[:120] for b in barriers],
+                   staff_role=staff_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="consent-based checklist only; no tracking, "
+                        "recording, diagnosis or medical advice",
+                   plan_hash=_hash([service, needs, barriers,
+                                    staff_role, sign_language]))
+
+
+_SEASON_CHECKS = {
+    "rainy": ["clear drains and gutters where safe",
+              "keep documents and medicines dry and reachable"],
+    "dry": ["store water safely, covered",
+            "keep flammable material away from heat sources"],
+    "cold": ["check blankets and safe heating with a professional",
+             "protect exposed pipes where the owner knows how"],
+    "heat": ["plan shade, water and rest for people and animals",
+             "never leave a person or animal in a closed vehicle"],
+    "storm": ["secure loose outdoor items when safe to do so",
+              "stay away from windows during the storm"],
+    "wildfire": ["follow official evacuation guidance only",
+                 "keep the family meeting plan and kit ready"],
+}
+
+
+def seasonal_hazard_review_plan(season, hazards,
+                                official_sources=None,
+                                last_review_date=None,
+                                review_date=None,
+                                immediate_danger=False):
+    """Seasonal hazard review from official sources. Draft only.
+
+    No forecast is made and no alert is relayed as fact here.
+    Immediate danger is red: call local emergency services now.
+    """
+    refused = _guard(season, hazards, official_sources)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency_services_now",
+                       detail="immediate danger: call your local "
+                              "emergency number now; this tool "
+                              "does not command rescue")
+    if season not in _SEASON_CHECKS:
+        return _result("yellow", "verify",
+                       detail="season must be rainy, dry, cold, "
+                              "heat, storm or wildfire")
+    if not isinstance(hazards, (list, tuple)) or not hazards or \
+            not all(isinstance(h, str) and h.strip()
+                    for h in hazards):
+        return _result("yellow", "verify",
+                       detail="list the hazards to review")
+    sources = official_sources or []
+    if not isinstance(sources, (list, tuple)) or \
+            not all(isinstance(x, str) for x in sources):
+        return _result("yellow", "verify",
+                       detail="official_sources are text labels")
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    parsed = {}
+    for key, raw in (("last", last_review_date),
+                     ("review", review_date)):
+        if raw is None:
+            parsed[key] = None
+            continue
+        try:
+            parsed[key] = date.fromisoformat(raw) \
+                if isinstance(raw, str) else None
+        except ValueError:
+            parsed[key] = None
+        if parsed[key] is None:
+            return _result("yellow", "verify",
+                           detail="dates must be ISO YYYY-MM-DD")
+    stale = bool(parsed["last"] and parsed["review"] and
+                 (parsed["review"] - parsed["last"]).days > 180)
+    if parsed["last"] and parsed["review"] and \
+            parsed["review"] < parsed["last"]:
+        return _result("yellow", "verify",
+                       detail="review_date is before last review")
+    if not official:
+        level, decision = "yellow", "verify_official_source"
+    elif stale:
+        level, decision = "yellow", "review_due"
+    else:
+        level, decision = "green", "plan_ready"
+    next_review = None
+    if parsed["review"]:
+        from datetime import timedelta
+        next_review = (parsed["review"] +
+                       timedelta(days=90)).isoformat()
+    return _result(level, decision, season=season,
+                   hazards=[h.strip()[:120] for h in hazards],
+                   official_sources=official,
+                   unverified_source_count=len(sources) - len(official),
+                   checklist=["check the named official source",
+                              "review kit, meeting point and contacts",
+                              ] + _SEASON_CHECKS[season] +
+                             ["write what changed; owner decides"],
+                   review_stale=stale,
+                   next_review_suggested=next_review,
+                   note="review checklist only; no forecast, and "
+                        "unverified alerts are never fact",
+                   plan_hash=_hash([season, hazards, official,
+                                    last_review_date, review_date]))
+
+
+def seed_tool_inventory_draft_plan(items, owner_approved=False):
+    """Seed/tool inventory draft from owner-declared items.
+
+    Counts and flags only: no planting or chemical advice, no
+    dosage, and nothing is bought, sold or thrown away here.
+    """
+    refused = _guard(items)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list items with name, kind, qty")
+    checked, expired, repair, low, unknown = [], [], [], [], []
+    totals = {"seed": 0.0, "tool": 0.0}
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is a dict")
+        name, kind = item.get("name"), item.get("kind")
+        qty = _num(item.get("qty"))
+        condition = item.get("condition", "ok")
+        threshold = _num(item.get("low_threshold", 0))
+        if not isinstance(name, str) or not name.strip() or \
+                kind not in totals or qty is None or qty < 0 or \
+                threshold is None or threshold < 0 or \
+                condition not in ("ok", "needs_repair", "expired",
+                                  "unknown"):
+            return _result("yellow", "verify",
+                           detail="item needs name, kind seed/tool, "
+                                  "qty >= 0 and a known condition")
+        entry = {"name": name.strip()[:80], "kind": kind,
+                 "qty": qty, "condition": condition}
+        checked.append(entry)
+        totals[kind] += qty
+        if condition == "expired":
+            expired.append(entry["name"])
+        elif condition == "needs_repair":
+            repair.append(entry["name"])
+        elif condition == "unknown":
+            unknown.append(entry["name"])
+        if qty <= threshold and condition == "ok":
+            low.append(entry["name"])
+    if expired:
+        return _result("red", "expired_items_blocked",
+                       detail="expired items are flagged for the "
+                              "owner; not used, sold or promoted "
+                              "from this draft",
+                       expired=expired, needs_repair=repair,
+                       inventory=checked, totals=totals)
+    if repair or unknown:
+        level, decision = "yellow", "verify_condition"
+    elif owner_approved is True:
+        level, decision = "green", "plan_ready"
+    else:
+        level, decision = "yellow", "needs_owner_approval"
+    return _result(level, decision, inventory=checked,
+                   totals=totals, needs_repair=repair,
+                   unknown_condition=unknown, low_stock=low,
+                   note="inventory draft only; no planting/chemical "
+                        "advice or dosage; nothing bought or sold",
+                   plan_hash=_hash([checked, totals]))
+
+
+def supplier_quote_comparison_draft_plan(quotes, budget=None,
+                                         owner_approved=False):
+    """Supplier quote comparison draft. The owner decides.
+
+    Supplier entries are labels only (no contact/personal data).
+    Totals are arithmetic on owner-entered figures; cheapest is
+    flagged, never chosen automatically. Nothing is ordered,
+    messaged or paid from this draft.
+    """
+    refused = _guard(quotes)
+    if refused:
+        return refused
+    limit = None
+    if budget is not None:
+        limit = _num(budget)
+        if limit is None or limit < 0:
+            return _result("yellow", "verify",
+                           detail="budget must be >= 0")
+    if not isinstance(quotes, (list, tuple)) or not quotes:
+        return _result("yellow", "verify",
+                       detail="list quotes to compare")
+    compared, seen = [], set()
+    for quote in quotes:
+        if not isinstance(quote, dict):
+            return _result("yellow", "verify",
+                           detail="each quote is a dict")
+        supplier, item = quote.get("supplier"), quote.get("item")
+        price, qty = _num(quote.get("unit_price")), \
+            _num(quote.get("qty"))
+        freight = _num(quote.get("freight", 0))
+        days = _num(quote.get("delivery_days", 0))
+        if not isinstance(supplier, str) or not supplier.strip() or \
+                not isinstance(item, str) or not item.strip() or \
+                price is None or price < 0 or qty is None or \
+                qty <= 0 or freight is None or freight < 0 or \
+                days is None or days < 0:
+            return _result("yellow", "verify",
+                           detail="quote needs supplier label, item, "
+                                  "unit_price >= 0, qty > 0")
+        if "@" in supplier or \
+                len(re.sub(r"\D", "", supplier)) >= 8:
+            return _result("yellow", "verify_supplier_label",
+                           detail="supplier is a label only; no "
+                                  "contact or personal data")
+        key = (supplier.strip().lower(), item.strip().lower())
+        if key in seen:
+            return _result("yellow", "verify_duplicate_quote",
+                           detail="same supplier and item twice; "
+                                  "owner confirms which quote")
+        seen.add(key)
+        total = round(price * qty + freight, 2)
+        compared.append({
+            "supplier": supplier.strip()[:80],
+            "item": item.strip()[:80], "unit_price": price,
+            "qty": qty, "freight": freight,
+            "delivery_days": days, "total": total,
+            "over_budget": bool(limit is not None and
+                                total > limit)})
+    compared.sort(key=lambda q: (q["total"], q["delivery_days"],
+                                 q["supplier"]))
+    cheapest = compared[0]
+    saving = round(compared[1]["total"] - cheapest["total"], 2) \
+        if len(compared) > 1 else 0.0
+    if cheapest["over_budget"]:
+        level, decision = "yellow", "over_budget"
+    elif owner_approved is True:
+        level, decision = "green", "plan_ready"
+    else:
+        level, decision = "yellow", "needs_owner_approval"
+    return _result(level, decision, quotes=compared,
+                   cheapest_supplier=cheapest["supplier"],
+                   cheapest_total=cheapest["total"],
+                   saving_vs_next=saving, budget=limit,
+                   note="comparison draft only; owner weighs quality, "
+                        "warranty and delivery; nothing ordered, "
+                        "messaged or paid",
+                   plan_hash=_hash([compared, limit]))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -571,5 +877,22 @@ def run_all_tests():
         [{"day": "seg", "sales": 100, "cash": 100}],
         [{"name": "arroz", "qty": 1, "target": 5}],
         owner_approved=True)["level"] == "green")
+    checks.append(accessibility_service_desk_checklist_plan(
+        "balcao da loja", ["letra grande"], consent=True,
+        staff_role="atendente")["level"] == "green")
+    checks.append(seasonal_hazard_review_plan(
+        "rainy", ["alagamento"],
+        official_sources=["official: defesa civil"])["level"]
+        == "green")
+    checks.append(seed_tool_inventory_draft_plan(
+        [{"name": "milho", "kind": "seed", "qty": 3},
+         {"name": "enxada", "kind": "tool", "qty": 1}],
+        owner_approved=True)["level"] == "green")
+    checks.append(supplier_quote_comparison_draft_plan(
+        [{"supplier": "loja a", "item": "arroz",
+          "unit_price": 10, "qty": 2},
+         {"supplier": "loja b", "item": "arroz",
+          "unit_price": 12, "qty": 2}],
+        owner_approved=True)["cheapest_total"] == 20)
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

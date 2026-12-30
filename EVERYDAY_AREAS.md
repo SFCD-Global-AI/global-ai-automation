@@ -42,12 +42,34 @@ Example: `examples/everyday_areas_demo.py`
   cash-difference check, expired stock blocked, restock draft the
   owner approves before any order, message or payment.
 
+## Increment 3 (v3.1692.0)
+
+- **Accessibility** — `accessibility_service_desk_checklist_plan`:
+  service-desk checklist from the person's own stated needs,
+  explicit consent required, named staff role, barriers verify,
+  qualified sign-language interpreter when requested; no tracking,
+  recording, diagnosis or medical advice.
+- **Civil emergencies** — `seasonal_hazard_review_plan`: seasonal
+  (rainy/dry/cold/heat/storm/wildfire) hazard review from named
+  official sources only, stale review flagged, next review
+  suggested; no forecast, unverified alerts are never fact.
+- **Family farming** — `seed_tool_inventory_draft_plan`: seed/tool
+  inventory draft with totals, expired blocked, needs-repair,
+  unknown-condition and low-stock flags; no planting or chemical
+  advice or dosage, nothing bought or sold.
+- **Small shops** — `supplier_quote_comparison_draft_plan`: quote
+  comparison draft, supplier labels only (contact/personal data
+  rejected), freight in the totals, over-budget and duplicates
+  flagged, cheapest flagged but never auto-chosen; nothing is
+  ordered, messaged or paid.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: service-desk checklist with consent.
-- Civil emergencies: seasonal hazard review, official sources.
-- Family farming: seed and tool inventory draft.
-- Small shops: supplier quote comparison draft.
+- Accessibility: accessible document/letter checklist with consent.
+- Civil emergencies: neighbour check-in plan, consent and official
+  alerts.
+- Family farming: tool maintenance reminder draft, owner dates.
+- Small shops: price-label and shelf checklist draft.
 
 ## Em português simples
 
@@ -57,6 +79,9 @@ pessoa), emergências civis (kit em casa, ponto de encontro da
 família e simulado de apagão; perigo imediato = ligar emergência),
 agricultura familiar (rodízio de água e calendário de colheita/
 feira com datas do dono) e pequenos comércios (abertura do dia,
-fechamento semanal e rascunho de reposição; produto vencido nunca
-vender). Tudo é plano e checklist — nada executa, envia ou gasta
-sozinho.
+fechamento semanal, rascunho de reposição e comparação de
+orçamentos; produto vencido nunca vender). Incremento 3: balcão de
+atendimento acessível com consentimento, revisão sazonal de riscos
+só com fonte oficial, inventário de sementes/ferramentas e
+comparação de orçamentos de fornecedores. Tudo é plano, checklist
+e rascunho — nada executa, envia, compra ou gasta sozinho.

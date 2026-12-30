@@ -307,5 +307,195 @@ class WeeklyCloseTest(unittest.TestCase):
                 self.assertFalse(r[flag])
 
 
+class ServiceDeskTest(unittest.TestCase):
+    def test_green_with_consent_and_staff(self):
+        r = areas.accessibility_service_desk_checklist_plan(
+            "balcao", ["letra grande"], consent=True,
+            staff_role="atendente")
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["tracks_people"])
+    def test_no_consent_red(self):
+        r = areas.accessibility_service_desk_checklist_plan(
+            "balcao", ["letra grande"])
+        self.assertEqual(r["decision"], "needs_consent")
+    def test_barriers_yellow(self):
+        r = areas.accessibility_service_desk_checklist_plan(
+            "balcao", ["rampa"], consent=True,
+            barriers=["degrau na entrada"], staff_role="atendente")
+        self.assertEqual(r["decision"], "verify_barriers")
+    def test_no_staff_yellow(self):
+        r = areas.accessibility_service_desk_checklist_plan(
+            "balcao", ["rampa"], consent=True)
+        self.assertEqual(r["decision"], "verify_staff_role")
+    def test_sign_language_interpreter(self):
+        r = areas.accessibility_service_desk_checklist_plan(
+            "balcao", ["interprete"], consent=True,
+            sign_language=True, staff_role="atendente")
+        self.assertTrue(r["interpreter_required"])
+        self.assertTrue(any("never invent signs" in x
+                            for x in r["checklist"]))
+    def test_empty_needs_yellow(self):
+        r = areas.accessibility_service_desk_checklist_plan(
+            "balcao", [], consent=True, staff_role="atendente")
+        self.assertEqual(r["level"], "yellow")
+    def test_secret_refused_not_echoed(self):
+        r = areas.accessibility_service_desk_checklist_plan(
+            "balcao", ["password hunter2"], consent=True)
+        self.assertEqual(r["level"], "red")
+        self.assertNotIn("hunter2", str(r))
+
+
+class SeasonalReviewTest(unittest.TestCase):
+    def test_green_official(self):
+        r = areas.seasonal_hazard_review_plan(
+            "rainy", ["alagamento"],
+            official_sources=["official: defesa civil"],
+            last_review_date="2026-10-01",
+            review_date="2026-12-30")
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["next_review_suggested"], "2027-03-30")
+    def test_no_official_yellow(self):
+        r = areas.seasonal_hazard_review_plan(
+            "rainy", ["alagamento"],
+            official_sources=["blog qualquer"])
+        self.assertEqual(r["decision"], "verify_official_source")
+        self.assertEqual(r["unverified_source_count"], 1)
+    def test_immediate_danger_red(self):
+        r = areas.seasonal_hazard_review_plan(
+            "storm", ["vento"], immediate_danger=True)
+        self.assertEqual(r["decision"],
+                         "call_emergency_services_now")
+    def test_stale_review_yellow(self):
+        r = areas.seasonal_hazard_review_plan(
+            "dry", ["seca"],
+            official_sources=["official: defesa civil"],
+            last_review_date="2026-01-01",
+            review_date="2026-12-30")
+        self.assertEqual(r["decision"], "review_due")
+        self.assertTrue(r["review_stale"])
+    def test_bad_season_and_date_yellow(self):
+        self.assertEqual(areas.seasonal_hazard_review_plan(
+            "spring", ["x"])["level"], "yellow")
+        self.assertEqual(areas.seasonal_hazard_review_plan(
+            "rainy", ["x"], review_date="30/12/2026")["level"],
+            "yellow")
+    def test_review_before_last_yellow(self):
+        r = areas.seasonal_hazard_review_plan(
+            "heat", ["calor"],
+            official_sources=["official: defesa civil"],
+            last_review_date="2026-12-30",
+            review_date="2026-01-01")
+        self.assertEqual(r["level"], "yellow")
+    def test_no_forecast_note(self):
+        r = areas.seasonal_hazard_review_plan(
+            "cold", ["frio"],
+            official_sources=["official: defesa civil"])
+        self.assertIn("no forecast", r["note"])
+
+
+class SeedToolInventoryTest(unittest.TestCase):
+    def test_green_totals(self):
+        r = areas.seed_tool_inventory_draft_plan(
+            [{"name": "milho", "kind": "seed", "qty": 3},
+             {"name": "enxada", "kind": "tool", "qty": 1}],
+            owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["totals"], {"seed": 3.0, "tool": 1.0})
+        self.assertFalse(r["spends"])
+    def test_expired_red(self):
+        r = areas.seed_tool_inventory_draft_plan(
+            [{"name": "feijao", "kind": "seed", "qty": 1,
+              "condition": "expired"}])
+        self.assertEqual(r["level"], "red")
+    def test_repair_and_unknown_yellow(self):
+        r = areas.seed_tool_inventory_draft_plan(
+            [{"name": "enxada", "kind": "tool", "qty": 1,
+              "condition": "needs_repair"}],
+            owner_approved=True)
+        self.assertEqual(r["decision"], "verify_condition")
+        r = areas.seed_tool_inventory_draft_plan(
+            [{"name": "pa", "kind": "tool", "qty": 1,
+              "condition": "unknown"}], owner_approved=True)
+        self.assertEqual(r["unknown_condition"], ["pa"])
+    def test_low_stock_flagged(self):
+        r = areas.seed_tool_inventory_draft_plan(
+            [{"name": "milho", "kind": "seed", "qty": 1,
+              "low_threshold": 2}], owner_approved=True)
+        self.assertEqual(r["low_stock"], ["milho"])
+    def test_bad_kind_qty_condition_yellow(self):
+        for item in ({"name": "x", "kind": "chemical", "qty": 1},
+                     {"name": "x", "kind": "seed", "qty": -1},
+                     {"name": "x", "kind": "seed", "qty": 1,
+                      "condition": "broken"}):
+            self.assertEqual(
+                areas.seed_tool_inventory_draft_plan([item])["level"],
+                "yellow")
+    def test_needs_approval_yellow(self):
+        r = areas.seed_tool_inventory_draft_plan(
+            [{"name": "milho", "kind": "seed", "qty": 1}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+
+
+class QuoteComparisonTest(unittest.TestCase):
+    QUOTES = [{"supplier": "loja a", "item": "arroz",
+               "unit_price": 10, "qty": 2, "freight": 5,
+               "delivery_days": 3},
+              {"supplier": "loja b", "item": "arroz",
+               "unit_price": 11, "qty": 2, "delivery_days": 1}]
+    def test_green_cheapest_with_freight(self):
+        r = areas.supplier_quote_comparison_draft_plan(
+            self.QUOTES, owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["cheapest_supplier"], "loja b")
+        self.assertEqual(r["cheapest_total"], 22)
+        self.assertEqual(r["saving_vs_next"], 3)
+        self.assertFalse(r["spends"])
+        self.assertFalse(r["sends"])
+    def test_over_budget_yellow(self):
+        r = areas.supplier_quote_comparison_draft_plan(
+            self.QUOTES, budget=20, owner_approved=True)
+        self.assertEqual(r["decision"], "over_budget")
+    def test_contact_label_refused_as_label(self):
+        r = areas.supplier_quote_comparison_draft_plan(
+            [{"supplier": "loja@exemplo.com", "item": "arroz",
+              "unit_price": 10, "qty": 1}])
+        self.assertEqual(r["decision"], "verify_supplier_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_duplicate_yellow(self):
+        r = areas.supplier_quote_comparison_draft_plan(
+            [self.QUOTES[0], dict(self.QUOTES[0])])
+        self.assertEqual(r["decision"], "verify_duplicate_quote")
+    def test_bad_numbers_yellow(self):
+        for q in ({"supplier": "a", "item": "x",
+                   "unit_price": -1, "qty": 1},
+                  {"supplier": "a", "item": "x",
+                   "unit_price": 1, "qty": 0}):
+            self.assertEqual(
+                areas.supplier_quote_comparison_draft_plan(
+                    [q])["level"], "yellow")
+    def test_needs_approval_yellow(self):
+        r = areas.supplier_quote_comparison_draft_plan(self.QUOTES)
+        self.assertEqual(r["decision"], "needs_owner_approval")
+    def test_increment3_nothing_executes(self):
+        results = [
+            areas.accessibility_service_desk_checklist_plan(
+                "balcao", ["letra grande"], consent=True,
+                staff_role="atendente"),
+            areas.seasonal_hazard_review_plan(
+                "rainy", ["alagamento"],
+                official_sources=["official: defesa civil"]),
+            areas.seed_tool_inventory_draft_plan(
+                [{"name": "milho", "kind": "seed", "qty": 1}]),
+            areas.supplier_quote_comparison_draft_plan(self.QUOTES),
+        ]
+        for r in results:
+            for flag in ("executes", "sends", "spends", "deletes",
+                         "moves_robot", "tracks_people",
+                         "execution_allowed", "network_opened"):
+                self.assertFalse(r[flag])
+        self.assertTrue(areas.run_all_tests()["ok"])
+        self.assertEqual(areas.run_all_tests()["checks"], 14)
+
+
 if __name__ == "__main__":
     unittest.main()

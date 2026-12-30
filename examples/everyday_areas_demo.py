@@ -34,5 +34,22 @@ print(json.dumps({
         [{"day": "seg", "sales": 100, "cash": 100}],
         [{"name": "arroz", "qty": 1, "target": 5}],
         owner_approved=True),
+    "service_desk": areas.accessibility_service_desk_checklist_plan(
+        "balcao da loja", ["letra grande"], consent=True,
+        staff_role="atendente"),
+    "seasonal_review": areas.seasonal_hazard_review_plan(
+        "rainy", ["alagamento"],
+        official_sources=["official: defesa civil"],
+        last_review_date="2026-10-01", review_date="2026-12-30"),
+    "seed_tool_inventory": areas.seed_tool_inventory_draft_plan(
+        [{"name": "milho", "kind": "seed", "qty": 3},
+         {"name": "enxada", "kind": "tool", "qty": 1}],
+        owner_approved=True),
+    "quote_comparison": areas.supplier_quote_comparison_draft_plan(
+        [{"supplier": "loja a", "item": "arroz",
+          "unit_price": 10, "qty": 2, "freight": 5},
+         {"supplier": "loja b", "item": "arroz",
+          "unit_price": 11, "qty": 2}],
+        owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
