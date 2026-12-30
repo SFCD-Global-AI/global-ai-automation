@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.1687.0] - 2026-12-30
+- New ROS 2 / MQTT shadow adapters (automation_ros2_mqtt_shadow.py + ROS2_MQTT_SHADOW.md): observe and simulate only, never command anything real. ROS 2 name/domain/QoS validation, telemetry-only subscriptions, stale/person-nearby telemetry stops, command-shaped plans (Twist, goal pose, joint trajectory) with named supervisor, fresh telemetry and hard caps refused-not-rewritten. MQTT topic/filter validation (wildcards subscribe-only), QoS and payload caps, secrets refused, retained command messages refused, broker is a text label never connected to. No rclpy/paho/socket imports; every plan envelope carries would_send=False and a deterministic plan_hash; latched emergency stop cleared only by a named supervisor in person. CLI: automation-toolkit ros2-mqtt; example: examples/ros2_mqtt_shadow_demo.py; 26 new tests, suite: 3,326 tests. Experimental/simulated status unchanged; no real robot or broker contacted.
+
 ## [3.1686.0] - 2026-12-29
 Fixes from an adversarial review of 3.1685.0 (each has a regression test).
 - Approvals: single use and revocation now hold through older references; omitting `now` no longer skips expiry; red decisions need the payload at consume time.

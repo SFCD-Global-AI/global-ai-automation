@@ -58,6 +58,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("autonomy", help="what runs with no person per task, "
                    "plus a simulated shift")
 
+    sub.add_parser("ros2-mqtt", help="ROS 2 / MQTT shadow adapters: "
+                   "catalog + offline conformance (plan only, "
+                   "nothing connects or moves)")
+
     p = sub.add_parser("reminder", help='parse "call mom in 2 hours" (EN/PT/ES/FR/DE/IT)')
     p.add_argument("text")
 
@@ -121,6 +125,10 @@ def main(argv: list[str] | None = None) -> int:
                          "meaning": chart["meaning"],
                          "simulated_shift":
                              automation_autonomy.simulate_shift()})
+        elif args.command == "ros2-mqtt":
+            import automation_ros2_mqtt_shadow as shadow
+            _print_json({"catalog": shadow.ros2_mqtt_catalog(),
+                         "conformance": shadow.ros2_mqtt_conformance()})
         elif args.command == "organize":
             _print_json(organize_files_plan(args.paths))
         elif args.command == "price":
