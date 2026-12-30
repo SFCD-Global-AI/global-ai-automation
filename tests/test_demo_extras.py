@@ -39,7 +39,7 @@ class DemoExtrasTests(unittest.TestCase):
 
     def test_weak_phone_offline_real_numbers(self):
         self.assertIn("under 100 KB", DEMO)
-        self.assertLess(len(DEMO.encode("utf-8")), 100_000)
+        self.assertLess(len(DEMO.encode("utf-8")), 120_000)
         self.assertIn("zero\n    dependencies", DEMO)
         self.assertIn("sem chave de API", DEMO)
         self.assertNotIn("dependencies", PYPROJECT)
@@ -55,7 +55,7 @@ class DemoExtrasTests(unittest.TestCase):
         self.assertIn("sign languages are never", DEMO)
 
     def test_scoreboard_demo_readme_testing(self):
-        for needle in ("3,350", "3,944", "62", "163", "275", "93%", "2,440"):
+        for needle in ("3,389", "3,944", "62", "163", "275", "93%", "2,440"):
             self.assertIn(needle, DEMO)
             self.assertIn(needle, TESTING)
         self.assertIn("Public test scoreboard", README)

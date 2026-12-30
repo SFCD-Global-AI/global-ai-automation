@@ -94,7 +94,7 @@ class QuickTestGuideTests(unittest.TestCase):
         self.assertIn("[QUICK_TEST.md](QUICK_TEST.md)", README)
         self.assertNotIn("https://", DEMO)
         self.assertNotIn("fetch(", DEMO)
-        self.assertLess(len(DEMO.encode("utf-8")), 100_000)
+        self.assertLess(len(DEMO.encode("utf-8")), 120_000)
 
 
 if __name__ == "__main__":

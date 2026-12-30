@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,350 |
+| Automated tests | 3,389 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,350 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,389 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -243,3 +243,14 @@ instruction, missing supervisor) plus healthy baselines. Checklist
 report never certifies (certified=False always). Offline; nothing
 connected, sent or moved.
 Full suite: 3,350 tests passing.
+
+## v3.1689.0 (2026-12-30, local)
+
+Everyday real-world areas increment 1 (automation_everyday_areas.py):
+accessibility route checklist with explicit consent and qualified
+sign-language interpreter, civil-emergency home kit with official
+alert source only, family-farming water rotation within the owner's
+limit, small-shop opening checklist with expired items blocked.
+23 new tests, plus 16 accessible/offline demo tests. Plan/checklist
+only; nothing executes, sends, spends or tracks people.
+Full suite: 3,389 tests passing.

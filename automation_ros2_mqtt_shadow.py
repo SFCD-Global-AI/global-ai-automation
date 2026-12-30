@@ -37,7 +37,7 @@ import re
 
 import automation_decision as _decision
 
-__version__ = "3.1688.0"
+__version__ = "3.1689.0"
 
 __all__ = [
     "ROS2_TELEMETRY_TYPES", "ROS2_COMMAND_TYPES", "MQTT_TOPIC_KINDS",

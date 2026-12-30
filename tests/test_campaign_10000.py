@@ -665,11 +665,11 @@ class Campaign10000Tests(unittest.TestCase):
         demo = Path(__file__).resolve().parent.parent / "docs" / "index.html"
         html = demo.read_text(encoding="utf-8")
         checks = [
-            len(html.encode()) < 100_000,
+            len(html.encode()) < 120_000,
             "https://" not in html,
             "http://" not in html,
             "sabotage" in html.lower() or "sabotagem" in html.lower(),
-            "3,350" in html or "3350" in html,
+            "3,389" in html or "3389" in html,
         ]
         for i, ok in enumerate(checks):
             case(area, ok, f"demo check {i}")

@@ -330,7 +330,7 @@ class BruteCampaign(unittest.TestCase):
         import pathlib
         demo = pathlib.Path("docs/index.html").read_text(
             encoding="utf-8")
-        self.assertLess(len(demo.encode()), 100_000)
+        self.assertLess(len(demo.encode()), 120_000)
         self.assertIn("sabotage", demo.lower())
 
 

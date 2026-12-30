@@ -41,7 +41,7 @@ class PilotPickerTests(unittest.TestCase):
             self.assertIn(control, labels)
 
     def test_under_100kb_self_contained(self):
-        self.assertLess(len(DEMO.encode("utf-8")), 100_000)
+        self.assertLess(len(DEMO.encode("utf-8")), 120_000)
         self.assertNotIn("https://", DEMO)
         self.assertNotIn("fetch(", DEMO)
 

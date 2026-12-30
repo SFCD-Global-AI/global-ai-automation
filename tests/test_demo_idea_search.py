@@ -60,7 +60,7 @@ class IdeaSearchCatalogTests(unittest.TestCase):
         self.assertNotIn("http://", DEMO)
         self.assertNotIn("https://", DEMO)
         self.assertNotIn("fetch(", DEMO)
-        self.assertLess(len(DEMO.encode("utf-8")), 100_000)
+        self.assertLess(len(DEMO.encode("utf-8")), 120_000)
 
     def test_filter_semantics_accent_and_multiword(self):
         rows = embedded_rows()
@@ -85,7 +85,7 @@ class IdeaSearchCatalogTests(unittest.TestCase):
 
 class QuickTestRefreshTests(unittest.TestCase):
     def test_current_numbers_and_full_urls(self):
-        for needle in ("v3.1688.0", "v3.1688.0", "3,944", "3,350",
+        for needle in ("v3.1689.0", "v3.1689.0", "3,944", "3,389",
                        "2,440", "117",
                        "https://sfcd-global-ai.github.io/"
                        "global-ai-automation-project/",

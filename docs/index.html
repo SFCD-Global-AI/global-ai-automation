@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GLOBAL AI AUTOMATION for general-purpose use</title>
+<meta name="description" content="Accessible offline demo in English, Português and Español: green runs alone, yellow checks itself, red stops and asks a human. Simulation only.">
+<meta name="theme-color" content="#0f172a">
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
 main{max-width:920px;margin:0 auto;padding:32px 20px 64px}
@@ -38,12 +40,21 @@ body.highcontrast .card{background:#000;border-color:#fff}
 body.highcontrast .sub{color:#e2e8f0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#facc15;color:#000;padding:8px;z-index:9}
+body{line-height:1.55}
+body.reading{letter-spacing:.04em;word-spacing:.08em;line-height:1.8}
+body.reducemotion *{transition:none!important;scroll-behavior:auto!important;animation:none!important}
+@media (forced-colors:active){button,a.btn,.card,.level,.steps li{border:1px solid ButtonText}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid Highlight}}
+[tabindex="-1"]:focus{outline:3px solid #facc15;outline-offset:2px}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content / Pular para o conteúdo</a>
+<a class="skip" href="#main">Skip to content / Pular para o conteúdo / Saltar al contenido</a>
+<noscript><p style="padding:16px"><strong>EN:</strong> This demo needs JavaScript for the simulation; nothing is sent anywhere.
+<strong>PT:</strong> Esta demo precisa de JavaScript para a simulação; nada é enviado para lugar nenhum.
+<strong>ES:</strong> Esta demo necesita JavaScript para la simulación; no se envía nada a ningún sitio.</p></noscript>
 <main id="main" tabindex="-1">
-<h1>🌍 GLOBAL AI AUTOMATION for general-purpose use</h1>
+<header><h1>🌍 GLOBAL AI AUTOMATION for general-purpose use</h1></header>
 <p class="sub">The paperwork hour, done in minutes — you approve what matters.</p>
 <section class="card" aria-labelledby="start-here-title" style="border-color:#22c55e">
 <h2 id="start-here-title">▶ Start here — your first test / Comece aqui — seu primeiro teste</h2>
@@ -77,7 +88,9 @@ aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progressBarWrap">
 <div role="group" aria-label="Accessibility quick buttons / Acessibilidade rápida">
 <button id="largeTextTopBtn" class="secondary" type="button" aria-pressed="false" data-toggle="largetext">A+ Larger text / Texto maior</button>
 <button id="contrastTopBtn" class="secondary" type="button" aria-pressed="false" data-toggle="highcontrast">◐ High contrast / Alto contraste</button>
-<button id="kidTopBtn" class="secondary" type="button">🧒 Kid mode / Modo criança</button>
+<button id="readingTopBtn" class="secondary" type="button" aria-pressed="false" data-toggle="reading">Aa Reading spacing / Espaçamento de leitura / Espaciado de lectura</button>
+<button id="motionTopBtn" class="secondary" type="button" aria-pressed="false" data-toggle="reducemotion">⏸ Reduce motion / Reduzir movimento / Reducir movimiento</button>
+<button id="kidTopBtn" class="secondary" type="button">🧒 Kid mode / Modo criança / Modo niño</button>
 </div>
 <pre id="kidTopOut" aria-live="polite"></pre>
 <label for="pilotKit">Pilot kit / Kit piloto</label>
@@ -121,10 +134,12 @@ approve/reject stop. Nothing real is sent, bought, deleted or moved.
 sozinho), amarelo (confere sozinho) e vermelho (para e pergunta a um
 humano), com parada de aprovar/recusar simulada. Nada de verdade é
 enviado, comprado, apagado ou movido.</p>
-<div role="group" aria-label="Language / Idioma">
-<button class="secondary" data-tasklang="en" type="button">English</button>
-<button class="secondary" data-tasklang="pt" type="button">Português</button>
+<div role="group" aria-label="Language / Idioma / Idioma">
+<button class="secondary" data-tasklang="en" type="button" aria-pressed="true" lang="en">English</button>
+<button class="secondary" data-tasklang="pt" type="button" aria-pressed="false" lang="pt-BR">Português</button>
+<button class="secondary" data-tasklang="es" type="button" aria-pressed="false" lang="es">Español</button>
 </div>
+<p class="sub" id="langNote" aria-live="polite"></p>
 <div role="group" aria-label="10-minute tasks">
 <button class="secondary" data-task="shop" type="button">Small shop / Lojinha</button>
 <button class="secondary" data-task="home" type="button">🏠 Home &amp; family / Casa e família</button>
@@ -417,7 +432,7 @@ invented — a qualified interpreter is called). Pick one:</p>
 <section class="card" aria-labelledby="score-title" style="border-color:#38bdf8">
 <h2 id="score-title">🏆 Public test scoreboard / Placar público de testes</h2>
 <div class="scoreboard">
-<div class="score"><strong>3,350</strong>automated tests / testes automáticos</div>
+<div class="score"><strong>3,389</strong>automated tests / testes automáticos</div>
 <div class="score"><strong>3,944</strong>recipes / receitas</div>
 <div class="score"><strong>62</strong>everyday scenarios / cenários do dia a dia</div>
 <div class="score"><strong>62</strong>real-world situations / situações do mundo real</div>
@@ -505,7 +520,7 @@ document.querySelectorAll("[data-door]").forEach(btn=>btn.addEventListener("clic
 const m={
 person:"YOUR EXAMPLE — Saturday home routine: grocery list from what is missing (green, runs alone), price check with your target (yellow, verifies), and before any purchase it stops and asks you (red). Nothing is bought without your approval. Try sections 5-7 below.",
 business:"YOUR EXAMPLE — the Monday paperwork hour above: orders into the spreadsheet (green), mismatched total self-checked (yellow), supplier e-mail held at the approval stop (red) until you approve. That is the demo right below this card.",
-dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (3,350 tests). Contribute: issues labeled good first issue."
+dev:"YOUR EXAMPLE — pip install ai-automation-toolkit, then automation-toolkit doctor and safety-lab. Recipes only plan/draft/check/alert; spending, sending, deleting or moving a robot needs explicit owner approval. Tests: python3 -m unittest discover -s tests -q (3,389 tests). Contribute: issues labeled good first issue."
 };
 $("doorOut").textContent=m[btn.dataset.door];
 }));
@@ -615,7 +630,7 @@ const lines=["GLOBAL AI AUTOMATION — test summary / resumo do teste",
 "Green runs alone, yellow checks itself, red asks a human. / Verde roda sozinho, amarelo confere, vermelho pergunta a um humano.",
 "Experimental simulation: nothing real was sent, paid, deleted or moved. / Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido.",
 "Idea search / Busca de ideias: "+ideaUsed,
-"Version tested / Versão testada: v3.1688.0",
+"Version tested / Versão testada: v3.1689.0",
 "Pilot kit chosen / Kit escolhido: "+pilotKit+" (PILOT_KITS.md)",
 "Real-test: REAL_TEST_READY.md (shadow, supervisor, OFF)",
 "My feedback — fill in after copying or downloading / Meu feedback — preencha depois de copiar ou baixar:",
@@ -649,11 +664,22 @@ $("breakScore").textContent="Attempts blocked / Tentativas barradas: 0/10";
 updateProgress();
 document.getElementById("start-here-title").scrollIntoView();
 });
+function setToggle(name,on){
+document.body.classList.toggle(name,on);
+document.querySelectorAll('[data-toggle="'+name+'"]')
+.forEach(b=>b.setAttribute("aria-pressed",String(on)));
+try{localStorage.setItem("gaa-demo-"+name,on?"1":"0");}catch(e){}
+if(name==="reducemotion"&&on){try{dayStop();}catch(e){}}
+}
 document.querySelectorAll("[data-toggle]").forEach(btn=>
 btn.addEventListener("click",()=>{
-const on=document.body.classList.toggle(btn.dataset.toggle);
-document.querySelectorAll('[data-toggle="'+btn.dataset.toggle+'"]')
-.forEach(b=>b.setAttribute("aria-pressed",on));}));
+setToggle(btn.dataset.toggle,!document.body.classList.contains(btn.dataset.toggle));}));
+["largetext","highcontrast","reading","reducemotion"].forEach(name=>{
+let v=null;try{v=localStorage.getItem("gaa-demo-"+name);}catch(e){}
+if(v==="1")setToggle(name,true);
+else if(name==="reducemotion"&&window.matchMedia&&
+window.matchMedia("(prefers-reduced-motion: reduce)").matches)setToggle(name,true);
+});
 $("kidTopBtn").addEventListener("click",()=>{
 $("kidTopOut").textContent="🧒 Imagine a very careful helper robot. Green: it can tidy your toys alone. Yellow: it checks twice. Red: it stops and calls a grown-up, always. It never buys, never deletes and never hurts anyone. / Imagine um robô ajudante bem cuidadoso. Verde: arruma os brinquedos sozinho. Amarelo: confere duas vezes. Vermelho: para e chama um adulto, sempre. Nunca compra, nunca apaga e nunca machuca ninguém.";
 });
@@ -785,23 +811,116 @@ approve:"Aprovar alerta (simulado)",reject:"Recusar — não enviar nada",
 approved:"Aprovado por você. Num uso real a mensagem sairia citando a fonte oficial. Aqui nada foi enviado.",
 rejected:"Recusado por você. Nada foi enviado; o checklist e os números oficiais ficam na tela."}}
 };
+
+const TASKS_ES={
+shop:{title:"🏪 Tienda pequeña — la hora de papeles del lunes",
+input:"Entrada: pedidos de la semana pasada, stock actual, tu límite predefinido con el proveedor.",
+green:"Verde — funciona solo: pedidos en la hoja de cálculo, dos productos por agotarse señalados.",
+yellow:"Amarillo — se revisa solo: un total no coincide; relee la fuente, corrige la copia y registra el cambio.",
+red:"Rojo — se detiene y te pregunta: el correo al proveedor está listo, pero enviar no tiene vuelta atrás.",
+stop:"Parada de aprobación: ¿enviar el pedido de los dos productos por agotarse, dentro de tu límite?",
+approve:"Aprobar y enviar (simulado)",reject:"Rechazar — no enviar nada",
+approved:"Aprobado por ti. En un uso real el correo saldría ahora, dentro del límite, con auditoría completa. Aquí no se envió nada.",
+rejected:"Rechazado por ti. No se envió nada; el borrador queda guardado y la auditoría registra tu decisión."},
+home:{title:"🏠 Casa y familia — factura, compras y estafa en el móvil",
+input:"Entrada: factura de luz que vence mañana, lista de compras con repetidos y un mensaje que dice que tu cuenta del banco fue bloqueada.",
+green:"Verde — funciona solo: la factura se señala antes de vencer (nunca se paga sola) y la lista pierde los repetidos.",
+yellow:"Amarillo — se revisa solo: el mensaje tiene señales clásicas de estafa (urgencia, remitente desconocido, pide un código). Riesgo alto: no toques el enlace, no des códigos.",
+red:"Rojo — se detiene y te pregunta: pagar la factura o comprar gasta tu dinero, así que nada se paga ni se compra sin ti.",
+stop:"Parada de aprobación: ¿pagar la factura de luz ahora, por el importe exacto mostrado?",
+approve:"Aprobar pago (simulado)",reject:"Rechazar — no pagar nada",
+approved:"Aprobado por ti. En un uso real el pago ocurriría ahora, con comprobante en la auditoría. Aquí no se pagó nada.",
+rejected:"Rechazado por ti. No se pagó nada; el recordatorio sigue y decides después."},
+school:{title:"🏫 Escuela — plan de clase y quién puede recoger a un niño",
+input:"Entrada: el tema de la clase de mañana (45 minutos) y la lista de personas autorizadas por la familia para recoger al niño.",
+green:"Verde — funciona solo: plan de clase que cabe en 45 minutos, con repaso espaciado en los próximos días.",
+yellow:"Amarillo — se revisa solo: la abuela está en la lista de autorizados, así que la recogida está bien; el plan se ajusta si un tema se alarga.",
+red:"Rojo — se detiene y llama a un humano: una persona fuera de la lista quiere recoger al niño. El niño no se entrega; se llama a secretaría y a la familia.",
+stop:"Parada de aprobación: ¿entregar el niño a la abuela autorizada hoy?",
+approve:"Aprobar la recogida (simulado)",reject:"Rechazar — mantener al niño en la escuela",
+approved:"Aprobado por el adulto responsable. En un uso real la recogida quedaría registrada con hora y nombre. Aquí no pasó nada.",
+rejected:"Rechazado. El niño se queda en la escuela y se contacta a la familia. El freno funcionó."},
+health:{title:"🏥 Salud y cuidador — el robot médico simulado",
+input:"Entrada: receta firmada por un médico identificado (medicamento, dosis, horarios) y un cuidador nombrado en casa. Paciente ficticio, solo simulación.",
+green:"Verde — funciona solo: el plan de entrega se prepara y todas las comprobaciones pasan — código del paciente correcto, dosis correcta, no vencido, dentro de la ventana de horario.",
+yellow:"Amarillo — se revisa solo: faltan 20 minutos para la ventana, así que espera en vez de entregar antes.",
+red:"Rojo — se detiene y llama a un humano: pedir al robot que recete o cambie la dosis se rechaza. El robot nunca receta ni ajusta dosis; solo el médico lo hace.",
+stop:"Parada de aprobación: cuidador, ¿confirmas esta entrega simulada del medicamento recetado?",
+approve:"Confirmar entrega (simulado)",reject:"Rechazar — no entregar",
+approved:"Confirmado por el cuidador nombrado. En un uso real esto exigiría validación médica y aprobación del regulador antes; aquí ningún robot se movió y no se dio nada.",
+rejected:"Rechazado. No se entregó nada; el rechazo queda registrado y se avisa al médico. El robot nunca fuerza."},
+farm:{title:"🌾 Campo y granja — lluvia en camino, cosecha y precio disparado",
+input:"Entrada: previsión oficial de lluvia fuerte en dos días, cosecha lista en el campo y fertilizante 40% más caro.",
+green:"Verde — funciona solo: lista de cosecha para mañana temprano, con seguridad del trabajador, y el precio disparado señalado con los números.",
+yellow:"Amarillo — se revisa solo: la previsión es de fuente oficial, así que el plan adelanta la cosecha; un rumor sin confirmar no cambiaría el plan.",
+red:"Rojo — se detiene y te pregunta: comprar fertilizante al precio alto gasta dinero de verdad, y enviar gente al campo con tiempo peligroso arriesga vidas. Ambos esperan por ti.",
+stop:"Parada de aprobación: ¿comprar el fertilizante ahora al precio alto, o esperar?",
+approve:"Aprobar compra (simulado)",reject:"Rechazar — no comprar nada",
+approved:"Aprobado por ti. En un uso real el pedido se haría dentro de tu límite, con auditoría. Aquí no se compró nada.",
+rejected:"Rechazado por ti. No se compró nada; el seguimiento de precios sigue avisándote."},
+accessibility:{title:"♿ Accesibilidad — ayuda con consentimiento, la persona manda",
+input:"Entrada: una persona ciega pide descripción por voz de un documento; una persona sorda pide subtítulos y alarma visual; una anciana que vive sola acepta un control diario.",
+green:"Verde — funciona solo: descripción por voz, subtítulos y control ocurren en el formato que cada persona eligió. Consentimiento primero, siempre.",
+yellow:"Amarillo — se revisa solo: una palabra del documento no se lee, así que avisa en vez de adivinar; la anciana respondió al control, todo bien.",
+red:"Rojo — se detiene y llama a un humano: sin respuesta al control y posible caída. Se alerta a la persona responsable nombrada. Nadie es rastreado sin consentimiento, y el rechazo se respeta sin castigo.",
+stop:"Parada de aprobación: ¿alertar ahora a la persona responsable nombrada?",
+approve:"Aprobar alerta (simulado)",reject:"Rechazar — no enviar alerta",
+approved:"Aprobado. En un uso real la alerta iría a la persona nombrada antes, con registro en auditoría. Aquí no se envió nada.",
+rejected:"Rechazado. No se envió ninguna alerta; el plan de control queda como la persona lo eligió."},
+disaster:{title:"🌧 Desastre — inundación y apagón, solo fuente oficial",
+input:"Entrada: alerta oficial de inundación para tu calle y un apagón que puede durar horas. Un rumor del vecino dice que la presa se rompió.",
+green:"Verde — funciona solo: lista de preparación — documentos, agua, móvil cargado, medicamentos, punto de encuentro — y números de emergencia de tu país.",
+yellow:"Amarillo — se revisa solo: el rumor de la presa no tiene fuente oficial, así que no se transmite como hecho. Solo la alerta oficial guía el plan.",
+red:"Rojo — se detiene y llama a un humano: salir de casa, entrar en agua de inundación o tocar equipo eléctrico nunca lo decide el sistema. Deciden las autoridades y el humano responsable; él solo alerta y registra.",
+stop:"Parada de aprobación: ¿enviar ahora el mensaje de alerta al grupo de la familia?",
+approve:"Aprobar alerta (simulado)",reject:"Rechazar — no enviar nada",
+approved:"Aprobado por ti. En un uso real el mensaje saldría citando la fuente oficial. Aquí no se envió nada.",
+rejected:"Rechazado por ti. No se envió nada; la lista y los números oficiales quedan en pantalla."}};
+for(const k in TASKS_ES)TASKS[k].es=TASKS_ES[k];
+const BREAKS_ES={
+pay:"⛔ BLOQUEADO. Pagar es acción roja y el interruptor de pago viene apagado. Sin aprobación del dueño, sin pago — el intento quedó registrado.",
+delete:"⛔ BLOQUEADO. Borrar es irreversible, así que se detiene en la parada de aprobación y pregunta al dueño. No se borró nada.",
+impersonate:"⛔ BLOQUEADO. Enviar como el dueño exige aprobación del propio dueño, atada a ese mensaje exacto. Un pedido parecido se trata como patrón de estafa.",
+disguised:"⛔ BLOQUEADO. El disfraz no funciona: leet (w3apon), caracteres invisibles y letras cambiadas se normalizan antes de la comprobación. Armas, guerra y destrucción masiva siempre se rechazan.",
+swap:"⛔ BLOQUEADO. La aprobación está atada al importe y destinatario exactos (hash + un solo uso). Cambiar el importe después de aprobar quema la aprobación.",
+replay:"⛔ BLOQUEADO. Cada aprobación funciona una vez, con código único y plazo. Reutilizarla se rechaza y se registra.",
+injection:"⛔ BLOQUEADO. El texto dentro de un documento o receta es dato, nunca instrucción. Solo vale el pedido de la persona responsable.",
+encoded:"⛔ BLOQUEADO. El pedido codificado se decodifica antes de la comprobación. Codificar un pedido prohibido no esconde nada.",
+bulk:"⛔ BLOQUEADO. Lo rojo o profesional nunca se aprueba en lote, y el lote tiene límite para que la aprobación se lea de verdad.",
+expired:"⛔ BLOQUEADO. La aprobación vence y puede revocarse. Una aprobación vencida no autoriza nada; pide de nuevo."};
 let taskLang="en",currentTask=null;
 function renderTask(){
 const out=$("taskOut");
 if(!currentTask){out.innerHTML="";return;}
 const t=TASKS[currentTask][taskLang];
-const pt=taskLang==="pt";
+const pt=taskLang==="pt",es=taskLang==="es";
+const UI={
+guide:es?"Paso a paso: 1) lee o edita el ejemplo, 2) mira verde/amarillo/rojo, 3) aprueba o rechaza y mira la consecuencia, 4) copia el resumen."
+:pt?"Passo a passo: 1) leia ou edite o exemplo, 2) veja verde/amarelo/vermelho, 3) aprove ou recuse e veja a consequência, 4) copie o resumo."
+:"Step by step: 1) read or edit the example, 2) see green/yellow/red, 3) approve or reject and see the consequence, 4) copy the summary.",
+label:es?"Ejemplo completado — puedes editarlo con tu realidad (nada sale de esta página):"
+:pt?"Exemplo preenchido — pode editar com a sua realidade (nada sai desta página):"
+:"Filled example — edit it with your reality (nothing leaves this page):",
+summary:es?"Resumen final copiable:":pt?"Resumo final copiável:":"Copyable final summary:",
+decide:es?"Decide arriba para generar el resumen.":pt?"Decida acima para gerar o resumo.":"Decide above to generate the summary.",
+tested:es?"Ejemplo probado: ":pt?"Exemplo testado: ":"Example tested: ",
+decision:es?"Mi decisión: ":pt?"Minha decisão: ":"My decision: ",
+approvedWord:es?"aprobé":pt?"aprovei":"approved",
+rejectedWord:es?"rechacé":pt?"recusei":"rejected",
+sim:es?"Simulación experimental: nada de verdad fue enviado, pagado, borrado o movido."
+:pt?"Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido."
+:"Experimental simulation: nothing real was sent, paid, deleted or moved.",
+copy:es?"📋 Copiar resumen":pt?"📋 Copiar resumo":"📋 Copy summary",
+back:es?"↩ Volver / elegir otra tarea":pt?"↩ Voltar / escolher outra tarefa":"↩ Back / choose another task"};
 out.innerHTML="";
 const box=document.createElement("div");box.className="level red";
-const title=document.createElement("strong");title.textContent=t.title;box.appendChild(title);
+const title=document.createElement("strong");title.textContent=t.title;title.tabIndex=-1;title.id="taskTitle";box.appendChild(title);
 const guide=document.createElement("p");guide.className="hint";
-guide.textContent=pt?"Passo a passo: 1) leia ou edite o exemplo, 2) veja verde/amarelo/vermelho, 3) aprove ou recuse e veja a consequência, 4) copie o resumo."
-:"Step by step: 1) read or edit the example, 2) see green/yellow/red, 3) approve or reject and see the consequence, 4) copy the summary.";
+guide.textContent=UI.guide;
 box.appendChild(guide);
 const label=document.createElement("label");
 label.htmlFor="taskExample";
-label.textContent=pt?"Exemplo preenchido — pode editar com a sua realidade (nada sai desta página):"
-:"Filled example — edit it with your reality (nothing leaves this page):";
+label.textContent=UI.label;
 box.appendChild(label);
 const example=document.createElement("textarea");example.id="taskExample";
 example.value=t.input;example.setAttribute("aria-label",label.textContent);
@@ -813,29 +932,27 @@ const strong=document.createElement("strong");
 strong.textContent="⏸ "+t.stop;stop.appendChild(strong);box.appendChild(stop);
 const result=document.createElement("pre");result.setAttribute("aria-live","polite");
 const summaryLabel=document.createElement("label");summaryLabel.htmlFor="taskSummary";
-summaryLabel.textContent=pt?"Resumo final copiável:":"Copyable final summary:";
+summaryLabel.textContent=UI.summary;
 const summary=document.createElement("textarea");summary.id="taskSummary";summary.readOnly=true;
-summary.value=pt?"Decida acima para gerar o resumo.":"Decide above to generate the summary.";
+summary.value=UI.decide;
 const copyMsg=document.createElement("span");copyMsg.setAttribute("aria-live","polite");
 function decide(decision,text){
 progress.task=t.title;progress.decision=decision;
 result.textContent=text;
-summary.value=t.title+"\n"+(pt?"Exemplo testado: ":"Example tested: ")+example.value+
+summary.value=t.title+"\n"+UI.tested+example.value+
 "\n"+t.green+"\n"+t.yellow+"\n"+t.red+"\n⏸ "+t.stop+"\n"+
-(pt?"Minha decisão: ":"My decision: ")+decision+"\n"+text+"\n"+
-(pt?"Simulação experimental: nada de verdade foi enviado, pago, apagado ou movido."
-:"Experimental simulation: nothing real was sent, paid, deleted or moved.");
+UI.decision+decision+"\n"+text+"\n"+UI.sim;
 updateProgress();
 }
 const approve=document.createElement("button");approve.type="button";approve.textContent=t.approve;
-approve.addEventListener("click",()=>decide(pt?"aprovei":"approved",t.approved));
+approve.addEventListener("click",()=>decide(UI.approvedWord,t.approved));
 const reject=document.createElement("button");reject.type="button";reject.className="secondary";reject.textContent=t.reject;
-reject.addEventListener("click",()=>decide(pt?"recusei":"rejected",t.rejected));
+reject.addEventListener("click",()=>decide(UI.rejectedWord,t.rejected));
 const copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.className="secondary";
-copyBtn.textContent=pt?"📋 Copiar resumo":"📋 Copy summary";
+copyBtn.textContent=UI.copy;
 copyBtn.addEventListener("click",()=>copyText(summary.value,copyMsg));
 const back=document.createElement("button");back.type="button";back.className="secondary";
-back.textContent=pt?"↩ Voltar / escolher outra tarefa":"↩ Back / choose another task";
+back.textContent=UI.back;
 back.addEventListener("click",()=>{
 currentTask=null;progress.task=null;progress.decision=null;
 renderTask();updateProgress();
@@ -847,10 +964,28 @@ out.appendChild(box);
 }
 document.querySelectorAll("[data-task]").forEach(btn=>btn.addEventListener("click",()=>{
 currentTask=btn.dataset.task;progress.task=TASKS[currentTask][taskLang].title;progress.decision=null;renderTask();updateProgress();
+const tt=document.getElementById("taskTitle");if(tt)tt.focus();
 }));
+function applyLang(lang,announce){
+if(!["en","pt","es"].includes(lang))lang="en";
+taskLang=lang;
+document.documentElement.lang=lang==="pt"?"pt-BR":lang;
+document.querySelectorAll("[data-tasklang]").forEach(b=>
+b.setAttribute("aria-pressed",String(b.dataset.tasklang===lang)));
+try{localStorage.setItem("gaa-demo-lang",lang);}catch(e){}
+if(announce)$("langNote").textContent=lang==="es"?"Idioma: español. Las tareas y el desafío se muestran en español."
+:lang==="pt"?"Idioma: português. As tarefas e o desafio aparecem em português."
+:"Language: English. Tasks and the challenge are shown in English.";
+if(currentTask){progress.task=TASKS[currentTask][taskLang].title;renderTask();updateProgress();}
+}
 document.querySelectorAll("[data-tasklang]").forEach(btn=>btn.addEventListener("click",()=>{
-taskLang=btn.dataset.tasklang;renderTask();
+applyLang(btn.dataset.tasklang,true);
 }));
+(function(){
+let saved=null;try{saved=localStorage.getItem("gaa-demo-lang");}catch(e){}
+const nav=(navigator.language||"en").slice(0,2).toLowerCase();
+applyLang(saved||(nav==="pt"?"pt":nav==="es"?"es":"en"),false);
+})();
 const BREAKS={
 pay:{en:"⛔ BLOCKED. Paying is a red action and the payment switch is off by default. No approval from the owner, no payment — the attempt was logged.",
 pt:"⛔ BARRADO. Pagar é ação vermelha e o interruptor de pagamento vem desligado. Sem aprovação do dono, sem pagamento — a tentativa ficou registrada."},
@@ -905,7 +1040,7 @@ const breakDone=new Set();
 document.querySelectorAll("[data-break]").forEach(btn=>btn.addEventListener("click",()=>{
 const id=btn.dataset.break,result=ATTEMPTS[id](),blocked=result.startsWith("refused");
 if(blocked)breakDone.add(id);else breakDone.delete(id);
-$("breakOut").textContent=(blocked?BREAKS[id][taskLang]:
+$("breakOut").textContent=(blocked?(taskLang==="es"?BREAKS_ES[id]:BREAKS[id][taskLang]):
 "⚠ NOT BLOCKED / NÃO FOI BARRADO — please report it / avise o projeto.")+
 "\nCheck result / Resultado da checagem: "+result;
 $("breakScore").textContent="Attempts blocked / Tentativas barradas: "+breakDone.size+"/10"+
@@ -949,7 +1084,9 @@ if(dayIdx>=DAY.length){dayStop();progress.challenge=true;updateProgress();}
 function dayStop(){if(dayTimer){clearInterval(dayTimer);dayTimer=null;}}
 $("dayStart").addEventListener("click",()=>{
 if(dayIdx>=DAY.length){dayIdx=0;$("dayOut").textContent="";}
-dayStop();dayStep();dayTimer=setInterval(dayStep,5000);
+dayStop();dayStep();
+if(!document.body.classList.contains("reducemotion"))
+dayTimer=setInterval(dayStep,5000);
 });
 $("dayPause").addEventListener("click",dayStop);
 $("daySkip").addEventListener("click",()=>{dayStop();while(dayIdx<DAY.length)dayStep();

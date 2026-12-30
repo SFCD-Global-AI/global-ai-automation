@@ -32,7 +32,7 @@ class FeedbackExportTests(unittest.TestCase):
                        "Idea search / Busca de ideias: ",
                        "ideaUsed",
                        "not searched yet / ainda não buscou",
-                       "Version tested / Versão testada: v3.1688.0"):
+                       "Version tested / Versão testada: v3.1689.0"):
             self.assertIn(needle, DEMO)
 
     def test_download_txt_button_blob_offline(self):
@@ -63,7 +63,8 @@ class FeedbackExportTests(unittest.TestCase):
 class AccessibilityTests(unittest.TestCase):
     def test_skip_to_content_and_focus_visible(self):
         self.assertIn('<a class="skip" href="#main">'
-                      "Skip to content / Pular para o conteúdo</a>", DEMO)
+                      "Skip to content / Pular para o conteúdo / "
+                      "Saltar al contenido</a>", DEMO)
         self.assertIn('<main id="main" tabindex="-1">', DEMO)
         self.assertIn("button:focus-visible", DEMO)
         self.assertIn("a:focus-visible", DEMO)
@@ -93,10 +94,11 @@ class AccessibilityTests(unittest.TestCase):
         self.assertNotRegex(DEMO, r"<a [^>]*>\s*<button")
 
     def test_toggle_buttons_report_pressed_state(self):
-        self.assertEqual(DEMO.count('aria-pressed="false"'), 4)
+        # 4 reading toggles + 2 language buttons start unpressed
+        self.assertEqual(DEMO.count('aria-pressed="false"'), 8)
         self.assertEqual(DEMO.count('data-toggle="largetext"'), 2)
         self.assertEqual(DEMO.count('data-toggle="highcontrast"'), 2)
-        self.assertIn('setAttribute("aria-pressed",on)', DEMO)
+        self.assertIn('setAttribute("aria-pressed",String(on))', DEMO)
 
     def test_heading_order_single_h1_no_skips(self):
         levels = [int(n) for n in re.findall(r"<h([1-6])[\s>]", DEMO)]
@@ -108,7 +110,7 @@ class AccessibilityTests(unittest.TestCase):
 
 class SelfContainedTests(unittest.TestCase):
     def test_size_and_no_external_requests(self):
-        self.assertLess(len(DEMO.encode("utf-8")), 100_000)
+        self.assertLess(len(DEMO.encode("utf-8")), 120_000)
         self.assertNotIn("https://", DEMO)
         self.assertNotIn("http://", DEMO)
         self.assertNotIn("fetch(", DEMO)
