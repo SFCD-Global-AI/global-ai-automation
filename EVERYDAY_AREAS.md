@@ -81,13 +81,33 @@ Example: `examples/everyday_areas_demo.py`
   price-label and shelf checklist draft; expired red, label
   mismatch/missing flagged, owner checks before printing.
 
+## Increment 5 (v3.1694.0)
+
+- **Accessibility** — `accessible_form_support_checklist_plan`:
+  supported form-filling checklist with explicit consent; field
+  names only, answers never collected/stored/submitted, secret
+  fields entered by the person alone, person reviews and signs.
+- **Civil emergencies** —
+  `community_cooling_warming_point_checklist_plan`: community
+  cooling/warming point checklist; opening/hours/alerts only from
+  a named official source, nobody registered/tracked/located,
+  no medical advice; immediate danger = call local emergency.
+- **Family farming** — `rainwater_tank_level_log_draft_plan`:
+  tank level log draft from owner readings, low/over-capacity
+  flagged; no water-safety advice or treatment dosage.
+- **Small shops** — `delivery_receiving_checklist_draft_plan`:
+  delivery receiving checklist draft, expired red, shortage/
+  overage/damage flagged, owner approves before signing/paying.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: accessible form-filling support checklist, consent.
-- Civil emergencies: community cooling/warming point checklist,
-  official sources only.
-- Family farming: rainwater tank level log draft, owner readings.
-- Small shops: delivery receiving checklist draft, owner approves.
+- Accessibility: accessible appointment reminder checklist,
+  consent.
+- Civil emergencies: community supply point checklist, official
+  sources only.
+- Family farming: compost pile observation log draft, owner notes.
+- Small shops: returns/exchange counter checklist draft, owner
+  approves.
 
 ## Em português simples
 
@@ -104,6 +124,6 @@ só com fonte oficial, inventário de sementes/ferramentas e
 comparação de orçamentos de fornecedores. Incremento 4: documento/
 carta acessível com consentimento, checagem de vizinhos com
 consentimento e alerta oficial, lembrete de manutenção de
-ferramentas com datas do dono e checklist de etiquetas/prateleira.
+ferramentas com datas do dono e checklist de etiquetas/prateleira. Incremento 5: apoio acessível para preencher formulário com consentimento (senha só a pessoa digita), ponto comunitário de resfriamento/aquecimento só com fonte oficial, registro do nível da caixa de água de chuva com leituras do dono e checklist de recebimento de entrega com aprovação do dono.
 Tudo é plano, checklist
 e rascunho — nada executa, envia, compra ou gasta sozinho.

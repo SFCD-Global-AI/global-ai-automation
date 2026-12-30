@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1693.0"
+__version__ = "3.1694.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -35,6 +35,10 @@ __all__ = [
     "neighbour_checkin_plan",
     "tool_maintenance_reminder_draft_plan",
     "price_label_shelf_checklist_draft_plan",
+    "accessible_form_support_checklist_plan",
+    "community_cooling_warming_point_checklist_plan",
+    "rainwater_tank_level_log_draft_plan",
+    "delivery_receiving_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -49,14 +53,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_4_done",
-     "next": "accessible form-filling support checklist, consent"},
-    {"area": "civil_emergencies", "status": "increment_4_done",
-     "next": "community cooling/warming point checklist, official"},
-    {"area": "family_farming", "status": "increment_4_done",
-     "next": "rainwater tank level log draft, owner readings"},
-    {"area": "small_shops", "status": "increment_4_done",
-     "next": "delivery receiving checklist draft, owner approves"},
+    {"area": "accessibility", "status": "increment_5_done",
+     "next": "accessible appointment reminder checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_5_done",
+     "next": "community supply point checklist, official sources"},
+    {"area": "family_farming", "status": "increment_5_done",
+     "next": "compost pile observation log draft, owner notes"},
+    {"area": "small_shops", "status": "increment_5_done",
+     "next": "returns/exchange counter checklist draft, owner"},
 )
 
 
@@ -132,7 +136,11 @@ def everyday_areas_catalog():
                        "accessible_document_checklist_plan",
                        "neighbour_checkin_plan",
                        "tool_maintenance_reminder_draft_plan",
-                       "price_label_shelf_checklist_draft_plan"],
+                       "price_label_shelf_checklist_draft_plan",
+                       "accessible_form_support_checklist_plan",
+                       "community_cooling_warming_point_checklist_plan",
+                       "rainwater_tank_level_log_draft_plan",
+                       "delivery_receiving_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -1083,6 +1091,312 @@ def price_label_shelf_checklist_draft_plan(items,
                    plan_hash=_hash(rows))
 
 
+_SENSITIVE_FIELD_RE = re.compile(
+    r"(password|passwd|senha|pin\b|secret|token|"
+    r"document number|numero do documento)", re.I)
+
+
+def accessible_form_support_checklist_plan(
+        form_label, fields=None, needs=None, consent=False,
+        helper_role="", sign_language=False):
+    """Checklist for supported form filling. Consent first.
+
+    Field names only: answers are never collected, stored or
+    submitted here. The person decides, reviews and signs; a
+    helper only reads/writes what the person dictates. Secret
+    fields (password/PIN) are entered by the person alone.
+    Legal/medical content stays with a qualified professional.
+    """
+    refused = _guard(form_label, fields, needs, helper_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(form_label, str) or not form_label.strip() \
+            or _CONTACT_RE.search(form_label):
+        return _result("yellow", "verify_form_label",
+                       detail="use a short label only; no contact "
+                              "or document number")
+    fields = fields or []
+    needs = needs or []
+    for value, name in ((fields, "fields"), (needs, "needs")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if any(_CONTACT_RE.search(f) for f in fields):
+        return _result("yellow", "verify_field_labels",
+                       detail="field names only; never answers, "
+                              "contacts or document numbers")
+    if not isinstance(helper_role, str):
+        return _result("yellow", "verify",
+                       detail="helper_role is a role label")
+    sensitive = [f.strip()[:80] for f in fields
+                 if _SENSITIVE_FIELD_RE.search(f)]
+    steps = ["read each question aloud slowly, one at a time",
+             "write only what the person dictates, in their words",
+             "offer large print, extra time and breaks",
+             "secret fields: the person types alone, helper "
+             "looks away; never share passwords or PINs",
+             "person reviews every answer before signing/sending",
+             "submitting is the person's own decision and action"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if sensitive:
+        level, decision = "yellow", "verify_sensitive_fields"
+    elif not fields or not needs:
+        level, decision = "yellow", "verify_fields_and_needs"
+    elif not helper_role.strip():
+        level, decision = "yellow", "verify_helper_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision,
+                   form=form_label.strip()[:80],
+                   fields=[f.strip()[:80] for f in fields],
+                   needs=[n.strip()[:120] for n in needs],
+                   sensitive_fields=sensitive,
+                   helper_role=helper_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="checklist only; answers are never "
+                        "collected, stored or submitted; legal/"
+                        "medical content stays with a qualified "
+                        "professional",
+                   plan_hash=_hash([form_label, fields, needs,
+                                    helper_role, sign_language]))
+
+
+def community_cooling_warming_point_checklist_plan(
+        point_label, kind="cooling", official_sources=None,
+        features=None, capacity=None, immediate_danger=False):
+    """Community cooling/warming point checklist, official only.
+
+    Opening, hours and alerts come only from a named official
+    source. Nobody is registered, tracked or located here; no
+    medical advice. Someone unwell: local emergency/professional.
+    """
+    refused = _guard(point_label, official_sources, features)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if not isinstance(point_label, str) or not point_label.strip() \
+            or _CONTACT_RE.search(point_label):
+        return _result("yellow", "verify_point_label",
+                       detail="use a short label only; no contact "
+                              "or personal data")
+    if kind not in ("cooling", "warming", "both"):
+        return _result("yellow", "verify",
+                       detail="kind must be cooling, warming or both")
+    sources = official_sources or []
+    features = features or []
+    for value, name in ((sources, "official_sources"),
+                        (features, "features")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    cap = None
+    if capacity is not None:
+        cap = _num(capacity)
+        if cap is None or cap <= 0 or cap != int(cap):
+            return _result("yellow", "verify",
+                           detail="capacity must be a whole "
+                                  "number of people")
+        cap = int(cap)
+    steps = ["confirm opening and hours with the named official "
+             "source before telling anyone",
+             "step-free entry, seating, drinking water, toilets",
+             "shade/ventilation for cooling; safe heating checked "
+             "by a professional for warming",
+             "named volunteer roles; nobody is registered by name",
+             "someone unwell: call local emergency/professional; "
+             "no medical advice here",
+             "share only official alerts, named as such"]
+    if not official:
+        level, decision = "yellow", "verify_official_source"
+    elif not features:
+        level, decision = "yellow", "verify_features"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, point=point_label.strip()[:80],
+                   kind=kind, official_sources=official,
+                   unverified_source_count=len(sources) - len(official),
+                   features=[f.strip()[:80] for f in features],
+                   capacity=cap, checklist=steps,
+                   note="checklist only; opening/hours/alerts only "
+                        "from the named official source; nobody "
+                        "registered, tracked or located",
+                   plan_hash=_hash([point_label, kind, official,
+                                    features, cap]))
+
+
+def rainwater_tank_level_log_draft_plan(
+        readings, capacity_liters, owner_approved=False,
+        low_threshold_percent=20):
+    """Rainwater tank level log draft from owner readings.
+
+    Arithmetic on owner-entered readings only: no water-safety or
+    potability advice, no treatment dosage, nothing is pumped,
+    bought or sent. Over-capacity readings verify with the owner.
+    """
+    refused = _guard(readings)
+    if refused:
+        return refused
+    capacity = _num(capacity_liters)
+    if capacity is None or capacity <= 0:
+        return _result("yellow", "verify",
+                       detail="capacity_liters must be > 0")
+    threshold = _num(low_threshold_percent)
+    if threshold is None or threshold < 0 or threshold > 100:
+        return _result("yellow", "verify",
+                       detail="low_threshold_percent must be 0-100")
+    if not isinstance(readings, (list, tuple)) or not readings:
+        return _result("yellow", "verify",
+                       detail="list owner readings with date and "
+                              "level")
+    rows, seen_dates = [], set()
+    for reading in readings:
+        if not isinstance(reading, dict):
+            return _result("yellow", "verify",
+                           detail="each reading is an object")
+        try:
+            day = date.fromisoformat(reading.get("date"))
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="date must be YYYY-MM-DD")
+        if day in seen_dates:
+            return _result("yellow", "verify_duplicate_date",
+                           detail="two readings on one date; owner "
+                                  "confirms which one")
+        seen_dates.add(day)
+        liters = _num(reading.get("level_liters")) \
+            if reading.get("level_liters") is not None else None
+        percent = _num(reading.get("level_percent")) \
+            if reading.get("level_percent") is not None else None
+        if liters is None and percent is None:
+            return _result("yellow", "verify",
+                           detail="reading needs level_liters or "
+                                  "level_percent")
+        if liters is not None and liters < 0:
+            return _result("yellow", "verify",
+                           detail="level_liters must be >= 0")
+        if percent is not None and not 0 <= percent <= 100:
+            return _result("yellow", "verify",
+                           detail="level_percent must be 0-100")
+        if liters is None:
+            liters = round(capacity * percent / 100.0, 2)
+        if percent is None:
+            percent = round(liters / capacity * 100.0, 2)
+        rows.append({"date": day.isoformat(),
+                     "level_liters": round(liters, 2),
+                     "level_percent": round(percent, 2),
+                     "over_capacity": liters > capacity})
+    rows.sort(key=lambda r: r["date"])
+    latest = rows[-1]
+    change = round(latest["level_liters"] -
+                   rows[0]["level_liters"], 2) if len(rows) > 1 else 0.0
+    low = latest["level_percent"] <= threshold
+    if any(r["over_capacity"] for r in rows):
+        level, decision = "yellow", "verify_over_capacity"
+    elif low:
+        level, decision = "yellow", "verify_low_level"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, readings=rows,
+                   capacity_liters=capacity,
+                   latest=latest, change_liters=change,
+                   low_level=low,
+                   low_threshold_percent=threshold,
+                   note="log draft only; owner readings; no water-"
+                        "safety/potability advice or treatment "
+                        "dosage; nothing pumped, bought or sent",
+                   plan_hash=_hash([rows, capacity, threshold]))
+
+
+def delivery_receiving_checklist_draft_plan(
+        items, supplier_label="", owner_approved=False):
+    """Delivery receiving checklist draft. Owner approves.
+
+    Compares owner-entered expected vs received quantities.
+    Expired = red, never sell/promote. Shortage, overage or
+    damage verify before the owner signs or pays anything;
+    nothing is signed, paid, sent or ordered here.
+    """
+    refused = _guard(items, supplier_label)
+    if refused:
+        return refused
+    if not isinstance(supplier_label, str) or \
+            _CONTACT_RE.search(supplier_label):
+        return _result("yellow", "verify_supplier_label",
+                       detail="supplier is a label only; no "
+                              "contact or personal data")
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list delivered items")
+    rows, expired, shortage, overage, damaged = [], [], [], [], []
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        name = item.get("name")
+        expected = _num(item.get("expected_qty"))
+        received = _num(item.get("received_qty"))
+        if not isinstance(name, str) or not name.strip() or \
+                expected is None or expected < 0 or \
+                received is None or received < 0:
+            return _result("yellow", "verify",
+                           detail="name, expected_qty and "
+                                  "received_qty >= 0 required")
+        is_expired = item.get("expired") is True
+        is_damaged = item.get("damaged") is True
+        label = name.strip()[:80]
+        if is_expired:
+            expired.append(label)
+        if received < expected:
+            shortage.append(label)
+        elif received > expected:
+            overage.append(label)
+        if is_damaged:
+            damaged.append(label)
+        rows.append({"name": label, "expected_qty": expected,
+                     "received_qty": received,
+                     "difference": received - expected,
+                     "expired": is_expired, "damaged": is_damaged})
+    if expired:
+        level, decision = "red", "expired_refuse_delivery"
+    elif shortage or overage or damaged:
+        level, decision = "yellow", "verify_delivery_difference"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision, items=rows, expired=expired,
+                   shortage=shortage, overage=overage,
+                   damaged=damaged,
+                   supplier=supplier_label.strip()[:80],
+                   checklist=["count boxes against the order list",
+                              "check expiry dates and damage "
+                              "before accepting",
+                              "note differences in writing for "
+                              "the owner",
+                              "owner approves before signing or "
+                              "paying anything"],
+                   note="checklist draft only; nothing signed, "
+                        "paid, sent or ordered",
+                   plan_hash=_hash([rows, supplier_label]))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -1144,5 +1458,22 @@ def run_all_tests():
     checks.append(price_label_shelf_checklist_draft_plan(
         [{"name": "arroz", "price": 10, "label_price": 9,
           "qty": 3}])["decision"] == "verify_label_mismatch")
+    checks.append(accessible_form_support_checklist_plan(
+        "formulario do banco", ["nome", "endereco"],
+        ["letra grande"], consent=True,
+        helper_role="atendente")["level"] == "green")
+    checks.append(community_cooling_warming_point_checklist_plan(
+        "salao da comunidade", "cooling",
+        official_sources=["official: defesa civil"],
+        features=["agua", "cadeiras"], capacity=50)["level"]
+        == "green")
+    checks.append(rainwater_tank_level_log_draft_plan(
+        [{"date": "2026-12-28", "level_percent": 60},
+         {"date": "2026-12-30", "level_liters": 700}],
+        1000, owner_approved=True)["level"] == "green")
+    checks.append(delivery_receiving_checklist_draft_plan(
+        [{"name": "arroz", "expected_qty": 10,
+          "received_qty": 9}])["decision"]
+        == "verify_delivery_difference")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

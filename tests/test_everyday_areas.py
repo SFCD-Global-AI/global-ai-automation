@@ -494,7 +494,7 @@ class QuoteComparisonTest(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         self.assertTrue(areas.run_all_tests()["ok"])
-        self.assertEqual(areas.run_all_tests()["checks"], 18)
+        self.assertEqual(areas.run_all_tests()["checks"], 22)
 
 
 class Increment4Test(unittest.TestCase):
@@ -623,7 +623,175 @@ class Increment4Test(unittest.TestCase):
                          "moves_robot", "tracks_people",
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
-        self.assertEqual(areas.run_all_tests()["checks"], 18)
+        self.assertEqual(areas.run_all_tests()["checks"], 22)
+
+    # increment 5
+    def test_form_green(self):
+        r = areas.accessible_form_support_checklist_plan(
+            "formulario do banco", ["nome", "endereco"],
+            ["letra grande"], consent=True, helper_role="atendente")
+        self.assertEqual(r["level"], "green")
+    def test_form_consent_required(self):
+        r = areas.accessible_form_support_checklist_plan(
+            "formulario", ["nome"], ["letra grande"])
+        self.assertEqual(r["decision"], "needs_consent")
+    def test_form_sensitive_field_yellow(self):
+        r = areas.accessible_form_support_checklist_plan(
+            "formulario", ["nome", "senha"], ["letra grande"],
+            consent=True, helper_role="atendente")
+        self.assertEqual(r["decision"], "verify_sensitive_fields")
+        self.assertEqual(r["sensitive_fields"], ["senha"])
+    def test_form_answer_like_field_rejected(self):
+        r = areas.accessible_form_support_checklist_plan(
+            "formulario", ["joao@exemplo.com"], ["x"],
+            consent=True, helper_role="atendente")
+        self.assertEqual(r["decision"], "verify_field_labels")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_form_no_fields_yellow(self):
+        r = areas.accessible_form_support_checklist_plan(
+            "formulario", [], ["letra grande"], consent=True,
+            helper_role="atendente")
+        self.assertEqual(r["decision"], "verify_fields_and_needs")
+    def test_form_interpreter(self):
+        r = areas.accessible_form_support_checklist_plan(
+            "formulario", ["nome"], ["libras"], consent=True,
+            helper_role="atendente", sign_language=True)
+        self.assertTrue(r["interpreter_required"])
+    def test_cooling_green_official(self):
+        r = areas.community_cooling_warming_point_checklist_plan(
+            "salao da comunidade", "cooling",
+            official_sources=["official: defesa civil"],
+            features=["agua", "cadeiras"], capacity=50)
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["tracks_people"])
+    def test_cooling_unofficial_yellow(self):
+        r = areas.community_cooling_warming_point_checklist_plan(
+            "salao", "warming",
+            official_sources=["grupo de mensagens"],
+            features=["cobertores"])
+        self.assertEqual(r["decision"], "verify_official_source")
+        self.assertEqual(r["official_sources"], [])
+    def test_cooling_immediate_danger_red(self):
+        r = areas.community_cooling_warming_point_checklist_plan(
+            "salao", "cooling", immediate_danger=True)
+        self.assertEqual(r["decision"], "call_emergency")
+    def test_cooling_bad_kind_and_capacity(self):
+        self.assertEqual(
+            areas.community_cooling_warming_point_checklist_plan(
+                "salao", "freezer")["level"], "yellow")
+        self.assertEqual(
+            areas.community_cooling_warming_point_checklist_plan(
+                "salao", "cooling", capacity=0)["level"], "yellow")
+    def test_tank_green_sorted(self):
+        r = areas.rainwater_tank_level_log_draft_plan(
+            [{"date": "2026-12-30", "level_liters": 700},
+             {"date": "2026-12-28", "level_percent": 60}],
+            1000, owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["latest"]["level_percent"], 70.0)
+        self.assertEqual(r["change_liters"], 100.0)
+    def test_tank_low_yellow(self):
+        r = areas.rainwater_tank_level_log_draft_plan(
+            [{"date": "2026-12-30", "level_percent": 10}],
+            1000, owner_approved=True)
+        self.assertEqual(r["decision"], "verify_low_level")
+        self.assertTrue(r["low_level"])
+    def test_tank_over_capacity_yellow(self):
+        r = areas.rainwater_tank_level_log_draft_plan(
+            [{"date": "2026-12-30", "level_liters": 1200}],
+            1000, owner_approved=True)
+        self.assertEqual(r["decision"], "verify_over_capacity")
+    def test_tank_duplicate_date_yellow(self):
+        r = areas.rainwater_tank_level_log_draft_plan(
+            [{"date": "2026-12-30", "level_percent": 50},
+             {"date": "2026-12-30", "level_percent": 55}], 1000)
+        self.assertEqual(r["decision"], "verify_duplicate_date")
+    def test_tank_bad_inputs_yellow(self):
+        for readings, cap in (([], 1000),
+                              ([{"date": "x",
+                                 "level_percent": 50}], 1000),
+                              ([{"date": "2026-12-30"}], 1000),
+                              ([{"date": "2026-12-30",
+                                 "level_percent": 101}], 1000),
+                              ([{"date": "2026-12-30",
+                                 "level_percent": 50}], 0)):
+            self.assertEqual(
+                areas.rainwater_tank_level_log_draft_plan(
+                    readings, cap)["level"], "yellow")
+    def test_tank_needs_approval(self):
+        r = areas.rainwater_tank_level_log_draft_plan(
+            [{"date": "2026-12-30", "level_percent": 80}], 1000)
+        self.assertEqual(r["decision"], "needs_owner_approval")
+    def test_delivery_green(self):
+        r = areas.delivery_receiving_checklist_draft_plan(
+            [{"name": "arroz", "expected_qty": 10,
+              "received_qty": 10}], supplier_label="distribuidora a",
+            owner_approved=True)
+        self.assertEqual(r["level"], "green")
+    def test_delivery_shortage_yellow(self):
+        r = areas.delivery_receiving_checklist_draft_plan(
+            [{"name": "arroz", "expected_qty": 10,
+              "received_qty": 9}])
+        self.assertEqual(r["decision"],
+                         "verify_delivery_difference")
+        self.assertEqual(r["shortage"], ["arroz"])
+    def test_delivery_overage_and_damaged(self):
+        r = areas.delivery_receiving_checklist_draft_plan(
+            [{"name": "feijao", "expected_qty": 5,
+              "received_qty": 6},
+             {"name": "oleo", "expected_qty": 2,
+              "received_qty": 2, "damaged": True}])
+        self.assertEqual(r["overage"], ["feijao"])
+        self.assertEqual(r["damaged"], ["oleo"])
+    def test_delivery_expired_red(self):
+        r = areas.delivery_receiving_checklist_draft_plan(
+            [{"name": "leite", "expected_qty": 2,
+              "received_qty": 2, "expired": True}])
+        self.assertEqual(r["level"], "red")
+        self.assertEqual(r["decision"], "expired_refuse_delivery")
+    def test_delivery_supplier_contact_rejected(self):
+        r = areas.delivery_receiving_checklist_draft_plan(
+            [{"name": "arroz", "expected_qty": 1,
+              "received_qty": 1}],
+            supplier_label="loja@exemplo.com")
+        self.assertEqual(r["decision"], "verify_supplier_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_delivery_needs_approval(self):
+        r = areas.delivery_receiving_checklist_draft_plan(
+            [{"name": "arroz", "expected_qty": 1,
+              "received_qty": 1}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+    def test_increment5_secret_refused(self):
+        r = areas.delivery_receiving_checklist_draft_plan(
+            [{"name": "password: abc123", "expected_qty": 1,
+              "received_qty": 1}])
+        self.assertEqual(r["decision"], "refused")
+        self.assertNotIn("abc123", str(r))
+    def test_increment5_nothing_executes(self):
+        results = [
+            areas.accessible_form_support_checklist_plan(
+                "formulario", ["nome"], ["letra grande"],
+                consent=True, helper_role="atendente"),
+            areas.community_cooling_warming_point_checklist_plan(
+                "salao", "cooling",
+                official_sources=["official: defesa civil"],
+                features=["agua"]),
+            areas.rainwater_tank_level_log_draft_plan(
+                [{"date": "2026-12-30", "level_percent": 80}],
+                1000),
+            areas.delivery_receiving_checklist_draft_plan(
+                [{"name": "arroz", "expected_qty": 1,
+                  "received_qty": 1}]),
+        ]
+        for r in results:
+            for flag in ("executes", "sends", "spends", "deletes",
+                         "moves_robot", "tracks_people",
+                         "execution_allowed", "network_opened"):
+                self.assertFalse(r[flag])
+        catalog = areas.everyday_areas_catalog()
+        self.assertEqual(len(catalog["functions"]), 20)
+        self.assertTrue(all(q["status"] == "increment_5_done"
+                            for q in catalog["queue"]))
 
 
 if __name__ == "__main__":

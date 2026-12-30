@@ -64,5 +64,22 @@ print(json.dumps({
     "shelf_labels": areas.price_label_shelf_checklist_draft_plan(
         [{"name": "arroz", "price": 10, "label_price": 10,
           "qty": 3}], owner_approved=True),
+    "form_support": areas.accessible_form_support_checklist_plan(
+        "formulario do banco", ["nome", "endereco"],
+        ["letra grande"], consent=True, helper_role="atendente"),
+    "cooling_point":
+        areas.community_cooling_warming_point_checklist_plan(
+            "salao da comunidade", "cooling",
+            official_sources=["official: defesa civil"],
+            features=["agua", "cadeiras"], capacity=50),
+    "rainwater_tank": areas.rainwater_tank_level_log_draft_plan(
+        [{"date": "2026-12-28", "level_percent": 60},
+         {"date": "2026-12-30", "level_liters": 700}],
+        1000, owner_approved=True),
+    "delivery_receiving":
+        areas.delivery_receiving_checklist_draft_plan(
+            [{"name": "arroz", "expected_qty": 10,
+              "received_qty": 10}],
+            supplier_label="distribuidora a", owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
