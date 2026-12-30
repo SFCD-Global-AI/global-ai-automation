@@ -1,0 +1,39 @@
+name: fuzz
+# Continuous fuzzing: deterministic seeded campaigns against the
+# policy parser/simulator, audit chain and refusal check.
+# Weekly schedule + manual dispatch; different seed each week.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Fuzz seed (same seed reproduces a campaign)"
+        default: "20261230"
+      cases:
+        description: "Cases per campaign"
+        default: "2000"
+permissions:
+  contents: read
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seeded fuzz campaign
+        run: |
+          SEED="${{ github.event.inputs.seed }}"
+          CASES="${{ github.event.inputs.cases }}"
+          if [ -z "$SEED" ]; then SEED=$((20260000 + $(date +%V))); fi
+          if [ -z "$CASES" ]; then CASES=2000; fi
+          python -m automation_cli trust --seed "$SEED" --fuzz-cases "$CASES" > fuzz-report.json
+          python - <<'PY'
+          import json, sys
+          report = json.load(open("fuzz-report.json"))
+          print(json.dumps(report["fuzz"], indent=2))
+          sys.exit(0 if report["fuzz"]["ok"] and report["self_check"]["ok"] else 1)
+          PY

@@ -70,6 +70,12 @@ def build_parser() -> argparse.ArgumentParser:
                    "emergencies, family farming, small shops: "
                    "plan/checklist only, nothing executes")
 
+    p = sub.add_parser("trust", help="tamper-evident audit chain, "
+                       "readable owner policy simulator, seeded "
+                       "fuzz campaign (check only, nothing executes)")
+    p.add_argument("--fuzz-cases", type=int, default=500)
+    p.add_argument("--seed", type=int, default=20261230)
+
     p = sub.add_parser("reminder", help='parse "call mom in 2 hours" (EN/PT/ES/FR/DE/IT)')
     p.add_argument("text")
 
@@ -147,6 +153,12 @@ def main(argv: list[str] | None = None) -> int:
             import automation_everyday_areas as areas
             _print_json({"catalog": areas.everyday_areas_catalog(),
                          "self_check": areas.run_all_tests()})
+        elif args.command == "trust":
+            import automation_audit_policy_fuzz as trust
+            _print_json({"catalog": trust.trust_catalog(),
+                         "self_check": trust.run_all_tests(),
+                         "fuzz": trust.run_fuzz_campaign(
+                             seed=args.seed, cases=args.fuzz_cases)})
         elif args.command == "organize":
             _print_json(organize_files_plan(args.paths))
         elif args.command == "price":
