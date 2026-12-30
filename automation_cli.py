@@ -62,6 +62,10 @@ def build_parser() -> argparse.ArgumentParser:
                    "catalog + offline conformance (plan only, "
                    "nothing connects or moves)")
 
+    sub.add_parser("conformance-kit", help="manufacturer conformance "
+                   "kit: checklist report + fault-injection "
+                   "simulation (shadow only, certifies nothing)")
+
     p = sub.add_parser("reminder", help='parse "call mom in 2 hours" (EN/PT/ES/FR/DE/IT)')
     p.add_argument("text")
 
@@ -129,6 +133,12 @@ def main(argv: list[str] | None = None) -> int:
             import automation_ros2_mqtt_shadow as shadow
             _print_json({"catalog": shadow.ros2_mqtt_catalog(),
                          "conformance": shadow.ros2_mqtt_conformance()})
+        elif args.command == "conformance-kit":
+            import automation_conformance_kit as kit
+            _print_json({
+                "catalog": kit.conformance_catalog(),
+                "fault_simulation": kit.run_fault_simulation(),
+                "self_check": kit.run_all_tests()})
         elif args.command == "organize":
             _print_json(organize_files_plan(args.paths))
         elif args.command == "price":
