@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.1686.0] - 2026-12-29
+Fixes from an adversarial review of 3.1685.0 (each has a regression test).
+- Approvals: single use and revocation now hold through older references; omitting `now` no longer skips expiry; red decisions need the payload at consume time.
+- Refusals: stopped blocking ordinary text ("para tirar", "raw materials", "bomba de infusão", "segunda-feira", "kill switch"); physical harm to people is now refused (poison, push down stairs, lock a patient in, arson).
+- Robot control: bad input or lost telemetry gives red instead of a crash; unknown people sensor counts as people nearby; geofence checks waypoints and the path; software never resets a real e-stop; PT "para" meaning "to" no longer stops the order.
+- Voice counter: emergencies stop and point to emergency numbers; replies follow the session language (PT/EN/ES) with accents.
+- Privacy: secrets masked by dictionary key; Amex and US/international phones masked.
+- Local app: rejects foreign Host, non-JSON POST and invalid Content-Length.
+- Demo: "Try to break it" now runs real checks; price watch no longer reads empty fields as zero.
+- Reminders: "daqui a 2 horas"; huge values give an error, not a crash.
+- New `automation_autonomy`: a robot supervisor approves each command (bound, single use), robots recover on their own and hand work to each other; `automation-toolkit autonomy`; see AUTONOMY.md.
+
+## [3.1685.0] - 2026-12-29
+- Supervised voice counter attendant for robot/humanoid (automation_voice_counter.py + VOICE_COUNTER.md), shadow mode only.
+
 ## [3.1684.0] - 2026-12-29
 - Voice conversation deepening (automation_voice_conversation.py + VOICE_CONVERSATION.md): turn-taking state machine, wake/stop/emergency phrases PT/EN/ES, explicit consent to listen, no recording/voiceprint/face ID, transcript validation (confidence, ambiguity red, dangerous refused), draft-only responses, named supervisor for customer-facing, child-present guardian safeguard, language hint never certain, offline. 62 more everyday real-life situations (automation_everyday_more.py; 124 total with pack 1) plan/checklist only. Manufacturer shadow adapter examples (automation_manufacturer_adapters.py: Unitree, UBTECH, ROS 2 generic, MQTT generic conformance; not certified drivers). Tester results page template + evidence import validation (TESTER_RESULTS.md, automation_tester_results.py; never publishes). Brute fuzz of new code; bugs fixed: evidence import crashed on unhashable level/outcome, alternative transcript confidence outside [0,1] accepted. Suite: 3,256 tests. Experimental/simulated status unchanged; no real robot operated.
 

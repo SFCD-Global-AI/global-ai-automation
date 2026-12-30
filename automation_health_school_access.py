@@ -39,6 +39,7 @@ from __future__ import annotations
 import math
 import re
 import unicodedata
+from automation_decision import contains_term
 
 _CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,31}$")
 _PERSONAL_RE = re.compile(
@@ -153,7 +154,7 @@ def _check_code(item, code, label="code"):
 def _check_text(item, *texts):
     """Refused result for weapons/war or real personal data in text."""
     blob = _norm(_deobfuscate(" ".join(str(t or "") for t in texts)))
-    if any(w in blob for w in _FORBIDDEN):
+    if contains_term(blob, _FORBIDDEN):
         return _result(item, "refused", ok=False, problems=[
             "weapons/war/mass destruction are outside this project, "
             "always"])

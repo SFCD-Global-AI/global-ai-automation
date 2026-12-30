@@ -679,7 +679,19 @@ class Handler(BaseHTTPRequestHandler):
                           default=str).encode("utf-8")
         self._send(code, body, "application/json; charset=utf-8")
 
+    def _host_allowed(self) -> bool:
+        """Against DNS rebinding: on loopback, only loopback names."""
+        if self.server.server_address[0] not in ("127.0.0.1", "::1"):
+            return True  # the owner chose to expose the app
+        host = (self.headers.get("Host") or "").strip().lower()
+        name = (host[1:host.find("]")] if host.startswith("[")
+                else host.rsplit(":", 1)[0])
+        return name in ("127.0.0.1", "localhost", "::1")
+
     def do_GET(self) -> None:
+        if not self._host_allowed():
+            self._send_json(403, {"ok": False, "error": "host not allowed"})
+            return
         parsed = urlparse(self.path)
         if parsed.path in ("/", "/index.html"):
             self._send(200, APP_HTML.encode("utf-8"),
@@ -701,7 +713,23 @@ class Handler(BaseHTTPRequestHandler):
         if not self.path.startswith("/api/"):
             self._send_json(404, {"ok": False, "error": "not found"})
             return
-        length = int(self.headers.get("Content-Length") or 0)
+        if not self._host_allowed():
+            self._send_json(403, {"ok": False, "error": "host not allowed"})
+            return
+        # JSON only: another website cannot send it without a CORS
+        # preflight, which this server never grants.
+        kind = (self.headers.get("Content-Type") or "").split(";")[0]
+        if kind.strip().lower() != "application/json":
+            self._send_json(415, {"ok": False, "error": "send application/json"})
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = -1
+        if length < 0:
+            # read(-1) would block the thread until the client leaves.
+            self._send_json(400, {"ok": False, "error": "invalid Content-Length"})
+            return
         if length > MAX_BODY:
             self._send_json(413, {"ok": False, "error": "body too large"})
             return
@@ -711,6 +739,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send_json(200, {"ok": True, "result": result})
         except (ValueError, KeyError, TypeError) as error:
             self._send_json(400, {"ok": False, "error": str(error)})
+        except Exception:  # answer instead of dropping the connection
+            self._send_json(500, {"ok": False, "error": "internal error"})
 
 
 def serve(host: str = "127.0.0.1", port: int = 8765) -> None:

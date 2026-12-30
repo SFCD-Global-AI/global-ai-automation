@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,264 |
+| Automated tests | 3,300 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,264 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,300 tests (2026-12-29 audit; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -216,3 +216,10 @@ Voice conversation layer (consent, turn-taking, stop/emergency phrases PT/EN/ES,
 ## v3.1685.0 (2026-12-29, local)
 
 Voice counter pilot contributed by Meta AI, hardened: supervised counter/store voice conversation, shadow only, no recording/voiceprint/identification, named attendant/supervisor, professional handoff, evidence pack with SHA-256 audit. Module self-tests: 97 checks; regression tests added; suite: 3,264 tests.
+
+## v3.1686.0 (2026-12-29, local)
+
+Adversarial review of 3.1685.0: 19 new regression tests
+(tests/test_review_fixes_3_1686.py), each failing before the fix.
+Robot-supervised autonomy: 17 tests (tests/test_autonomy.py).
+Full suite: 3,300 tests passing.

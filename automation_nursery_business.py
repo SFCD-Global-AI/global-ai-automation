@@ -32,6 +32,7 @@ from __future__ import annotations
 import math
 import re
 import unicodedata
+from automation_decision import contains_term
 
 _FORBIDDEN = (
     "weapon", "arma", "gun", "bomb", "bomba", "warfare", "guerra",
@@ -47,7 +48,7 @@ def _norm(text):
 
 def _forbidden(*texts):
     joined = " " + " ".join(_norm(_deobfuscate(t)) for t in texts) + " "
-    return any(f in joined for f in _FORBIDDEN)
+    return contains_term(joined, _FORBIDDEN)
 
 
 def _num(value):

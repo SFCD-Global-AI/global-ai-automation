@@ -48,6 +48,7 @@ import re
 import unicodedata
 import time
 from dataclasses import dataclass
+from automation_decision import contains_term
 
 # Routes this simulation layer may plan a delivery for. Injectable routes
 # are deliberately absent: a professional administers those.
@@ -225,7 +226,7 @@ class MedicalRobotController:
     def register_prescription(self, rx: Prescription, now=None) -> dict:
         now = time.time() if now is None else now
         problems = []
-        if any(w in _norm(_deobfuscate(rx.medication)) for w in _FORBIDDEN):
+        if contains_term(_deobfuscate(rx.medication), _FORBIDDEN):
             problems.append("forbidden content refused")
         if not str(rx.prescriber_name or "").strip():
             problems.append("prescriber name missing")

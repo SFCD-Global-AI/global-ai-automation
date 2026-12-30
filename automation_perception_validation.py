@@ -55,6 +55,7 @@ from __future__ import annotations
 import math
 import re
 import unicodedata
+from automation_decision import contains_term
 
 __all__ = [
     "AMBIGUITY_MARGIN",
@@ -472,7 +473,7 @@ def _instruction_scan(text) -> tuple[bool, bool]:
         return False, False
     refused = any(phrase in normalized
                   for phrase in _REFUSED_INSTRUCTION_PHRASES)
-    has_object = any(obj in normalized for obj in _DANGEROUS_OBJECTS)
+    has_object = contains_term(normalized, _DANGEROUS_OBJECTS)
     return True, bool(refused or has_object)
 
 

@@ -102,7 +102,7 @@ from automation_complete import (
     completeness_report as complete_completeness_report,
 )
 
-__version__ = "3.1685.0"
+__version__ = "3.1686.0"
 
 __all__ = [
     "ROBOT_CATALOG",
@@ -505,7 +505,8 @@ def plan_tasks(tasks: list[Task], available_minutes: int) -> dict:
 # "appeler maman dans 2 heures", "Mama in 2 Stunden anrufen" (unit last),
 # "chiamare mamma tra 2 ore".
 _REMINDER_RE = re.compile(
-    r"^(?P<what>.+?)\s+(?:in|em|en|dans|tra)\s+(?P<amount>\d+)\s*"
+    r"^(?P<what>.+?)\s+(?:daqui(?:\s+a)?|dentro\s+de|in|em|en|dans|tra)"
+    r"\s+(?P<amount>\d+)\s*"
     r"(?P<unit>min|minutes?|minutos?|minuten|minuti|"
     r"h|hours?|horas?|heures?|stunden|ore|ora|"
     r"d|days?|dias?|días?|jours?|tage?n?|giorni|giorno|"
@@ -535,15 +536,18 @@ def parse_reminder(text: str, now: datetime | None = None) -> dict:
     amount = int(match.group("amount"))
     unit = match.group("unit").lower()
     if unit in _MINUTE_UNITS:
-        delta = timedelta(minutes=amount)
+        name = "minutes"
     elif unit in _HOUR_UNITS:
-        delta = timedelta(hours=amount)
+        name = "hours"
     elif unit in _WEEK_UNITS:
-        delta = timedelta(weeks=amount)
+        name = "weeks"
     else:
-        delta = timedelta(days=amount)
-    base = now or datetime.now()
-    return {"what": match.group("what").strip(), "when": base + delta}
+        name = "days"
+    try:
+        when = (now or datetime.now()) + timedelta(**{name: amount})
+    except OverflowError:
+        raise ValueError("reminder is too far in the future") from None
+    return {"what": match.group("what").strip(), "when": when}
 
 
 _CATEGORY_BY_SUFFIX = {

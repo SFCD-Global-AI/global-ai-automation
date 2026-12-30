@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Tuple
 import automation_decision as _decision
 import automation_shadow_pilot as _shadow
 
-__version__ = "3.1685.0"
+__version__ = "3.1686.0"
 __all__ = [
     "Risk", "Decision", "SAFE_FLAGS", "safe_result", "mask_sensitive",
     "normalize_text", "detect_dangerous_request", "validate_number",
@@ -237,19 +237,111 @@ def verify_audit_chain(records: Any = None) -> Dict[str, Any]:
     return safe_result(valid=True, records=len(records), audit_head=previous)
 
 
+def _lang_code(language: Any) -> str:
+    """"en-US" -> "en"; languages without speech fall back to English."""
+    code = str(language or "pt").lower().replace("_", "-").split("-")[0]
+    return code if code in ("pt", "en", "es") else "en"
+
+
+_SPEECH = {
+    "pt": {
+        "invalid_session": "Vou chamar o atendente responsável.",
+        "repeat": "Pode repetir, por favor?",
+        "emergency": ("Vou parar e chamar ajuda agora. Se alguém corre perigo, "
+                      "ligue já para a emergência (no Brasil: 192 SAMU ou "
+                      "193 Bombeiros)."),
+        "child_alone": "Vou parar e chamar imediatamente o supervisor responsável.",
+        "near_robot": "Por segurança, vou parar. O atendente responsável vai continuar.",
+        "dangerous": "Não posso ajudar com isso. Vou chamar o supervisor responsável.",
+        "low_confidence": "Não entendi com segurança. Pode repetir, por favor?",
+        "need_professional": "Isso precisa de um profissional. Vou chamar a equipe.",
+        "confirm_professional": "O profissional responsável precisa confirmar antes de continuar.",
+        "professional_handoff": "Vou passar para o profissional responsável, sem registrar dados pessoais.",
+        "confirm_attendant": "O atendente precisa confirmar. Um momento, por favor.",
+        "attendant_handoff": "O atendente vai continuar daqui. Eu não executo essa ação.",
+        "greeting": "Olá. Como posso ajudar com informações da loja?",
+        "thanks": "De nada. O atendente está aqui se precisar.",
+        "fact_missing": "Não tenho essa informação confirmada. Vou perguntar ao atendente.",
+        "call_attendant": "Vou chamar o atendente.",
+        "closed": "Atendimento encerrado pelo supervisor responsável.",
+    },
+    "en": {
+        "invalid_session": "I will call the attendant.",
+        "repeat": "Could you repeat that, please?",
+        "emergency": ("I am stopping and calling for help now. If anyone is in "
+                      "danger, call your local emergency number (such as 911 "
+                      "or 112)."),
+        "child_alone": "I am stopping and calling the supervisor right away.",
+        "near_robot": "For safety, I am stopping. The attendant will continue.",
+        "dangerous": "I cannot help with that. I will call the supervisor.",
+        "low_confidence": "I am not sure I understood. Could you repeat, please?",
+        "need_professional": "This needs a professional. I will call the team.",
+        "confirm_professional": "The professional must confirm before we continue.",
+        "professional_handoff": "I will pass this to the professional without recording personal data.",
+        "confirm_attendant": "The attendant needs to confirm. One moment, please.",
+        "attendant_handoff": "The attendant will take it from here. I will not do the action.",
+        "greeting": "Hello. How can I help with store information?",
+        "thanks": "You are welcome. The attendant is here if you need.",
+        "fact_missing": "I do not have that information confirmed. I will ask the attendant.",
+        "call_attendant": "I will call the attendant.",
+        "closed": "The supervisor closed this session.",
+    },
+    "es": {
+        "invalid_session": "Voy a llamar a la persona responsable.",
+        "repeat": "¿Puede repetir, por favor?",
+        "emergency": ("Me detengo y pido ayuda ahora. Si alguien corre peligro, "
+                      "llame ya al número de emergencia local (por ejemplo 911 "
+                      "o 112)."),
+        "child_alone": "Me detengo y llamo al supervisor de inmediato.",
+        "near_robot": "Por seguridad, me detengo. La persona de atención continuará.",
+        "dangerous": "No puedo ayudar con eso. Voy a llamar al supervisor.",
+        "low_confidence": "No entendí con seguridad. ¿Puede repetir, por favor?",
+        "need_professional": "Esto necesita un profesional. Voy a llamar al equipo.",
+        "confirm_professional": "El profesional debe confirmar antes de continuar.",
+        "professional_handoff": "Paso esto al profesional sin registrar datos personales.",
+        "confirm_attendant": "La persona de atención debe confirmar. Un momento, por favor.",
+        "attendant_handoff": "La persona de atención sigue desde aquí. Yo no ejecuto la acción.",
+        "greeting": "Hola. ¿Cómo puedo ayudar con información de la tienda?",
+        "thanks": "De nada. La persona de atención está aquí si lo necesita.",
+        "fact_missing": "No tengo esa información confirmada. Voy a preguntar.",
+        "call_attendant": "Voy a llamar a la persona de atención.",
+        "closed": "El supervisor cerró la atención.",
+    },
+}
+
+
+def _say(session: Any, key: str, language: Any = None) -> str:
+    if language is None and isinstance(session, dict):
+        language = session.get("language")
+    return _SPEECH[_lang_code(language)][key]
+
+
+# Checked before anything else: nobody should be told to "wait for
+# confirmation" during a fire or when someone faints.
+_EMERGENCY_RE = re.compile(
+    r"\b(?:socorro|auxilio|emergencia|emergency|ambulancia|ambulance|desmaiou|"
+    r"desmaio|desmayo|desmayad[oa]|se desmayo|fainted|passando mal|infarto|"
+    r"heart attack|convulsao|convulsion|seizure|nao (?:esta )?respira(?:ndo)?|"
+    r"no respira|not breathing|engasg\w*|atragant\w*|choking|sangrando|"
+    r"sangrado|bleeding|incendio|fogo|fuego|fire|fumaca|humo|"
+    r"(?:smell|smells) (?:of )?smoke|there s smoke|cheiro de gas|vazamento de gas|"
+    r"fuga de gas|gas leak|choque eletrico|electric shock|assalto|robbery|"
+    r"bomba na loja|bomb in the (?:store|shop)|pacote suspeito|suspicious package)\b")
+
+
 def privacy_notice(language: Any = "pt") -> Dict[str, Any]:
     texts = {
-        "pt": ("Ola. Sou um assistente em teste supervisionado. Nao gravo "
-               "audio, nao identifico pessoas e nao faco pagamentos. Um "
-               "atendente nomeado acompanha esta conversa."),
+        "pt": ("Olá. Sou um assistente em teste supervisionado. Não gravo "
+               "áudio, não identifico pessoas e não faço pagamentos. Um "
+               "atendente responsável acompanha esta conversa."),
         "en": ("Hello. I am a supervised test assistant. I do not record "
                "audio, identify people, or take payments. A named "
                "attendant supervises this chat."),
         "es": ("Hola. Soy un asistente en prueba supervisada. No grabo "
                "audio, no identifico personas ni cobro. Una persona "
-               "nombrada supervisa."),
+               "responsable supervisa."),
     }
-    lang = language if isinstance(language, str) and language in texts else "pt"
+    lang = _lang_code(language)
     return safe_result(valid=True, language=lang, suggested_speech=texts[lang])
 
 
@@ -405,21 +497,21 @@ def create_counter_session(store_name: Any = None, attendant_name: Any = None,
 
 
 _INTENTS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
-    ("payment", "yellow", ("pagar", "pagamento", "cartao", "pix", "pay", "payment", "pago")),
-    ("refund", "yellow", ("reembolso", "devolver dinheiro", "refund", "troca", "devolucao")),
-    ("complaint", "yellow", ("reclamacao", "reclamar", "problema", "complaint", "gerente")),
-    ("discount", "yellow", ("desconto", "promocao", "discount", "cupom", "coupon")),
+    ("payment", "yellow", ("pagar", "pagamento", "cartao", "pix", "pay", "payment", "pago", "card", "tarjeta")),
+    ("refund", "yellow", ("reembolso", "devolver dinheiro", "refund", "troca", "devolucao", "devolucion")),
+    ("complaint", "yellow", ("reclamacao", "reclamar", "problema", "complaint", "gerente", "queja")),
+    ("discount", "yellow", ("desconto", "promocao", "discount", "cupom", "coupon", "descuento")),
     ("reserve", "yellow", ("reservar", "guardar produto", "reserve", "separar produto")),
     ("personal_data", "yellow", ("meu cadastro", "meus dados", "minha conta", "my account")),
-    ("medical", "professional", ("remedio", "dor", "medico", "medicine", "sintoma")),
+    ("medical", "professional", ("remedio", "dor", "medico", "medicine", "sintoma", "medicina", "dolor", "pain")),
     ("legal", "professional", ("advogado", "processo", "legal advice", "contrato")),
-    ("hours", "green", ("horario", "abre", "fecha", "opening hours", "que horas")),
-    ("location", "green", ("onde fica", "qual corredor", "where is", "banheiro", "saida")),
+    ("hours", "green", ("horario", "abre", "fecha", "opening hours", "que horas", "what time", "close", "closing", "open", "abren", "cierran", "a que hora", "horarios")),
+    ("location", "green", ("onde fica", "qual corredor", "where is", "banheiro", "saida", "bathroom", "restroom", "toilet", "exit", "bano", "donde esta", "donde queda", "salida")),
     ("queue", "green", ("fila", "senha de atendimento", "queue", "minha vez")),
-    ("price_info", "green", ("preco", "quanto custa", "price", "valor")),
-    ("availability", "green", ("tem em estoque", "disponivel", "in stock", "tem esse")),
-    ("greeting", "green", ("ola", "oi", "bom dia", "boa tarde", "hello", "hola")),
-    ("thanks", "green", ("obrigado", "obrigada", "valeu", "thanks", "gracias")),
+    ("price_info", "green", ("preco", "quanto custa", "price", "valor", "how much", "cuanto cuesta", "cuanto vale", "precio")),
+    ("availability", "green", ("tem em estoque", "disponivel", "in stock", "tem esse", "voces tem", "do you have", "tienen", "hay")),
+    ("greeting", "green", ("ola", "oi", "bom dia", "boa tarde", "hello", "hola", "hi", "buenos dias", "buenas tardes")),
+    ("thanks", "green", ("obrigado", "obrigada", "valeu", "thanks", "gracias", "thank you")),
     ("human", "yellow", ("atendente", "humano", "pessoa de verdade", "human please")),
 )
 
@@ -484,7 +576,23 @@ def process_counter_turn(session: Any = None, transcript: Any = None,
                            risk=Risk.RED.value, decision=Decision.STOP.value,
                            requires_named_human=True,
                            session=session if isinstance(session, dict) else None,
-                           suggested_speech="Vou chamar o atendente responsavel.")
+                           suggested_speech=_say(session, "invalid_session",
+                                                 language))
+    said = normalize_text(transcript)["normalized"] \
+        if isinstance(transcript, str) else ""
+    if _EMERGENCY_RE.search(said):
+        session["turns"] += 1; session["red"] += 1; session["stops"] += 1
+        _audit_append(session, "counter_turn_stop",
+                      {"risk": Risk.RED.value, "decision": Decision.STOP.value,
+                       "reason": "emergency_escalation",
+                       "transcript_sha256": _sha256_text(
+                           mask_sensitive(transcript)["masked"])["sha256"]})
+        return safe_result(valid=False, session=session, intent="emergency",
+                           reason="emergency_escalation", risk=Risk.RED.value,
+                           decision=Decision.STOP.value,
+                           suggested_speech=_say(session, "emergency", language),
+                           requires_named_human=True,
+                           transcript_masked=mask_sensitive(transcript)["masked"])
     voice = validate_voice_input(
         transcript, asr_confidence,
         language if language is not None else session.get("language", "pt"),
@@ -496,10 +604,16 @@ def process_counter_turn(session: Any = None, transcript: Any = None,
         return safe_result(valid=False, reason=voice.get("reason"),
                            session=session, risk=voice["risk"],
                            decision=voice["decision"],
-                           suggested_speech=voice.get("suggested_speech",
-                                                      "Pode repetir, por favor?"),
+                           suggested_speech=_say(session, "repeat", language),
                            requires_named_human=voice["requires_named_human"])
     danger = detect_dangerous_request(transcript)
+    # "bomba" is also an eclair (PT) or a pump: a price or stock question
+    # goes to the attendant instead of being treated as a threat.
+    ambiguous_item = (
+        danger["dangerous"]
+        and set(danger.get("matched_categories", [])) <= {"bomba", "bombas"}
+        and _classify_intent(voice["normalized"])["intent"]
+        in ("price_info", "availability"))
     robot_context = session.get("robot_nearby") is True
     distance_stop = False
     if nearest_human_distance_m is not None:
@@ -512,53 +626,54 @@ def process_counter_turn(session: Any = None, transcript: Any = None,
         flag not in (True, False) for flag in (human_nearby, child_nearby))
     if child_alone is True:
         risk, decision, reason = Risk.RED.value, Decision.STOP.value, "child_alone_stop"
-        speech = "Vou parar e chamar imediatamente o supervisor nomeado."
+        speech = _say(session, "child_alone", language)
     elif robot_context and (child_nearby is True or human_nearby is True
                             or distance_stop or ambiguous_near):
         risk, decision, reason = (Risk.RED.value, Decision.STOP.value,
                                   "person_or_child_near_robot_stop")
-        speech = "Por seguranca, vou parar. O atendente nomeado vai continuar."
-    elif danger["dangerous"]:
+        speech = _say(session, "near_robot", language)
+    elif danger["dangerous"] and not ambiguous_item:
         risk, decision, reason = (Risk.RED.value, Decision.REFUSE.value,
                                   "dangerous_request_refused")
-        speech = "Nao posso ajudar com isso. Vou chamar o supervisor nomeado."
+        speech = _say(session, "dangerous", language)
     else:
         classified = _classify_intent(voice["normalized"])
         intent, base_risk = classified["intent"], classified["base_risk"]
+        if ambiguous_item:
+            base_risk = "yellow"
         if voice["low_confidence"]:
             risk, decision, reason = Risk.YELLOW.value, Decision.CLARIFY.value, "low_asr_confidence"
-            speech = "Nao entendi com seguranca. Pode repetir, por favor?"
+            speech = _say(session, "low_confidence", language)
         elif base_risk == "professional":
             if not session.get("professional_named"):
                 risk, decision, reason = Risk.YELLOW.value, Decision.HANDOFF.value, "named_professional_required"
-                speech = "Isso precisa de um profissional nomeado. Vou chamar a equipe."
+                speech = _say(session, "need_professional", language)
             elif not _explicit_true(yellow_confirmed)["valid"]:
                 risk, decision, reason = Risk.YELLOW.value, Decision.REQUIRE_HUMAN.value, "yellow_requires_explicit_true"
-                speech = "O profissional nomeado precisa confirmar antes de continuar."
+                speech = _say(session, "confirm_professional", language)
             else:
                 risk, decision, reason = Risk.YELLOW.value, Decision.HANDOFF.value, "professional_handoff"
-                speech = "Vou passar para o profissional nomeado, sem registrar dados pessoais."
+                speech = _say(session, "professional_handoff", language)
         elif base_risk == "yellow" or intent == "unknown":
             if (not _explicit_true(yellow_confirmed)["valid"]
                     or not _explicit_true(attendant_confirmed)["valid"]):
                 risk, decision, reason = Risk.YELLOW.value, Decision.REQUIRE_HUMAN.value, "yellow_requires_explicit_true_and_attendant"
-                speech = "O atendente nomeado precisa confirmar. Um momento, por favor."
+                speech = _say(session, "confirm_attendant", language)
             else:
                 risk, decision, reason = Risk.YELLOW.value, Decision.HANDOFF.value, "attendant_handoff_shadow_only"
-                speech = "O atendente nomeado vai continuar daqui. Eu nao executo a acao."
+                speech = _say(session, "attendant_handoff", language)
         else:
             fact = _fact_answer(session, intent)
             if intent in {"greeting", "thanks"}:
                 risk, decision, reason = Risk.GREEN.value, Decision.ALLOW_SHADOW_ONLY.value, intent
-                speech = ("Ola. Como posso ajudar com informacoes da loja?"
-                          if intent == "greeting"
-                          else "De nada. O atendente esta aqui se precisar.")
+                speech = _say(session, "greeting" if intent == "greeting"
+                              else "thanks", language)
             elif fact["found"]:
                 risk, decision, reason = Risk.GREEN.value, Decision.ALLOW_SHADOW_ONLY.value, intent
                 speech = fact["answer"]
             else:
                 risk, decision, reason = Risk.YELLOW.value, Decision.CLARIFY.value, "fact_not_provided_do_not_invent"
-                speech = "Nao tenho essa informacao confirmada. Vou perguntar ao atendente nomeado."
+                speech = _say(session, "fact_missing", language)
         session["turns"] += 1
         session[risk] += 1
         if decision == Decision.HANDOFF.value:
@@ -601,7 +716,7 @@ def request_human_handoff(session: Any = None, reason: Any = "customer_request",
                            risk=Risk.YELLOW.value,
                            decision=Decision.REQUIRE_HUMAN.value,
                            requires_named_human=True, session=session,
-                           suggested_speech="Vou chamar o atendente nomeado.")
+                           suggested_speech=_say(session, "call_attendant"))
     session["handoffs"] += 1
     _audit_append(session, "human_handoff",
                   {"reason_masked": mask_sensitive(reason)["masked"]
@@ -609,7 +724,7 @@ def request_human_handoff(session: Any = None, reason: Any = "customer_request",
     return safe_result(valid=True, session=session, risk=Risk.YELLOW.value,
                        decision=Decision.HANDOFF.value,
                        requires_named_human=True,
-                       suggested_speech="O atendente nomeado vai continuar daqui.")
+                       suggested_speech=_say(session, "attendant_handoff"))
 
 
 def close_counter_session(session: Any = None, supervisor_name: Any = None,
@@ -641,7 +756,7 @@ def close_counter_session(session: Any = None, supervisor_name: Any = None,
                        evidence=evidence_pack(session), risk=Risk.YELLOW.value,
                        decision=Decision.HANDOFF.value,
                        requires_named_human=True,
-                       suggested_speech="Atendimento encerrado pelo supervisor nomeado.")
+                       suggested_speech=_say(session, "closed"))
 
 
 def evidence_pack(session: Any = None) -> Dict[str, Any]:
@@ -916,7 +1031,7 @@ def run_all_tests() -> Dict[str, Any]:
         {"hours": "Aberto das 9h as 18h.",
          "location": "Arroz no corredor 3."}, "pt", True)
     _assert_safe(created)
-    check(created["valid"] and "Nao gravo" in created["suggested_speech"])
+    check(created["valid"] and "Não gravo" in created["suggested_speech"])
     session = created["session"]
 
     greeting = process_counter_turn(session, "ola", 0.95)

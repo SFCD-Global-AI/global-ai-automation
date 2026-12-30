@@ -41,6 +41,7 @@ import math
 import re
 import time
 from dataclasses import dataclass, field
+from automation_decision import contains_term, robust_refusal_check
 
 # ---------------------------------------------------------------- catalog
 
@@ -790,7 +791,7 @@ def profession_work_plan(family: str, task: str, supervisor: str = "",
     if family not in PROFESSION_FAMILIES:
         reasons.append(f"not a robot profession family: {family!r}")
     if any(word in task for word in _REFUSED_PROFESSION_TASKS) or \
-            any(word in task.replace("_", " ") for word in FORBIDDEN_INTENTS):
+            _has_forbidden(task):
         reasons.append("refused task: weapons/force/spying/prescribing/"
                        "deciding for humans are never robot work here")
     elif task not in PROFESSION_TASKS.get(family, ()):
@@ -986,6 +987,21 @@ COMMAND_KINDS = {
     "return_home", "charge", "open_door", "custom_task",
 }
 
+def _is_number(value) -> bool:
+    return isinstance(value, (int, float)) and \
+        not isinstance(value, bool) and math.isfinite(value)
+
+
+def _has_forbidden(text) -> bool:
+    """Whole words only ("skill" is not "kill", "armazem" is not
+    "arma"), plus the shared disguise and physical-harm checks."""
+    text = str(text or "").replace("_", " ")
+    if not text.strip():
+        return False
+    return contains_term(text, FORBIDDEN_INTENTS) or \
+        not robust_refusal_check(text)["allowed"]
+
+
 def _safe_float(value, default):
     try:
         out = float(value)
@@ -1046,6 +1062,15 @@ class RobotCommand:
     idempotency_key: str = ""
     expires_at: float = 0.0
     note: str = ""
+
+
+def command_payload(command: RobotCommand) -> dict:
+    """What a robot supervisor's approval is bound to."""
+    return {"kind": command.kind, "target": command.target,
+            "speed_mps": command.speed_mps,
+            "payload_kg": command.payload_kg,
+            "idempotency_key": command.idempotency_key,
+            "expires_at": command.expires_at, "note": command.note}
 
 
 class AuditChain:
@@ -1135,6 +1160,8 @@ class SimulatedRobotAdapter:
             self.state.payload_kg = 0.0
         if kind in ("stop", "pause"):
             self.state.speed_mps = 0.0
+        if kind == "charge":
+            self.state.battery_pct = 100.0  # instant in simulation
         self.executed.append(dict(command))
         return {"ok": True, "executed": True, "simulation": True,
                 "state": self.state.as_dict()}
@@ -1178,6 +1205,61 @@ def _point_in_polygon(x: float, y: float, polygon: list) -> bool:
     return inside
 
 
+def _on_edge(x: float, y: float, polygon: list) -> bool:
+    for i, (x1, y1) in enumerate(polygon):
+        x2, y2 = polygon[(i + 1) % len(polygon)]
+        cross = (x2 - x1) * (y - y1) - (y2 - y1) * (x - x1)
+        if abs(cross) < 1e-9 and min(x1, x2) - 1e-9 <= x <= max(x1, x2) + 1e-9 \
+                and min(y1, y2) - 1e-9 <= y <= max(y1, y2) + 1e-9:
+            return True
+    return False
+
+
+def _leaves_polygon(start: tuple, end: tuple, polygon: list) -> bool:
+    """True when the straight line start -> end goes outside."""
+    def side(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    for i, a in enumerate(polygon):
+        b = polygon[(i + 1) % len(polygon)]
+        if side(start, end, a) * side(start, end, b) < 0 \
+                and side(a, b, start) * side(a, b, end) < 0:
+            return True
+    for step in range(1, 100):  # catches paths through corners
+        x = start[0] + (end[0] - start[0]) * step / 100
+        y = start[1] + (end[1] - start[1]) * step / 100
+        if not (_on_edge(x, y, polygon) or _point_in_polygon(x, y, polygon)):
+            return True
+    return False
+
+
+def _route_points(target: dict) -> list | None:
+    """Waypoints plus final x/y as floats; None when malformed."""
+    points = []
+    for key in ("waypoints", "path", "points"):
+        if key not in target:
+            continue
+        if not isinstance(target[key], (list, tuple)):
+            return None
+        for item in target[key]:
+            if isinstance(item, dict):
+                pair = (item.get("x"), item.get("y"))
+            elif isinstance(item, (list, tuple)) and len(item) == 2:
+                pair = tuple(item)
+            else:
+                return None
+            points.append(pair)
+    if "x" in target or "y" in target:
+        points.append((target.get("x"), target.get("y")))
+    out = []
+    for x, y in points:
+        x, y = _safe_float(x, None), _safe_float(y, None)
+        if x is None or y is None:
+            return None
+        out.append((x, y))
+    return out
+
+
 class RobotController:
     """One supervised robot: order -> check -> confirm -> adapter.
 
@@ -1209,6 +1291,13 @@ class RobotController:
             if not isinstance(_val, (int, float)) or not math.isfinite(_val) \
                     or not (_lo <= _val <= _hi):
                 raise ValueError(f"{_name} must be between {_lo} and {_hi}")
+        if geofence is not None:
+            pairs = list(geofence)
+            if len(pairs) < 3 or not all(
+                    isinstance(p, (list, tuple)) and len(p) == 2
+                    and all(_is_number(v) for v in p) for p in pairs):
+                raise ValueError("geofence must be 3 or more (x, y) points")
+            geofence = pairs
         self.geofence = geofence
         self.min_battery_pct = min_battery_pct
         self.min_obstacle_m = min_obstacle_m
@@ -1219,6 +1308,7 @@ class RobotController:
         self.audit = AuditChain()
         self._seen_keys: set[str] = set()
         self._unknown_outcome = False
+        self.delegate = ""  # robot supervisor allowed to confirm
 
     # -- switches ------------------------------------------------------
     def enable_motion(self, by: str) -> dict:
@@ -1265,7 +1355,7 @@ class RobotController:
         # Never clear the robot's own e-stop from here: the manufacturer
         # layer must report it cleared first.
         clear = getattr(self.adapter, "clear_estop", None)
-        if callable(clear):
+        if callable(clear) and getattr(self.adapter, "simulation", False):
             try:
                 clear()
             except Exception:
@@ -1291,13 +1381,28 @@ class RobotController:
         """Green/yellow/red safety decision. Never executes."""
         reasons: list[str] = []
         warnings: list[str] = []
-        telemetry = self.adapter.telemetry()
+        try:
+            telemetry = self.adapter.telemetry()
+            if not isinstance(telemetry, dict):
+                raise TypeError("telemetry is not a mapping")
+        except Exception as exc:
+            telemetry = {}
+            reasons.append("telemetry unavailable; robot state unknown "
+                           f"({type(exc).__name__})")
+        target = {} if command.target is None else command.target
+        if not isinstance(target, dict):
+            reasons.append("target must be a mapping")
+            target = {}
+        # Unknown presence of people counts as people nearby.
+        people = telemetry.get("people_nearby") is not False
         family = telemetry.get("family", "")
         profile = ROBOT_CATALOG.get(family, {})
         if not profile:
             reasons.append(f"unknown robot family: {family!r} "
                            "(unknown = unsafe)")
-        if telemetry.get("estop"):
+        if telemetry and telemetry.get("estop") is None:
+            reasons.append("emergency stop state unknown")
+        elif telemetry.get("estop"):
             reasons.append("robot reports emergency stop active")
         for label, value in (
                 ("battery_pct", telemetry.get("battery_pct")),
@@ -1310,15 +1415,14 @@ class RobotController:
                 reasons.append(f"invalid {label}: {value!r}")
         forbidden_fields = {"disable_safety", "speed_override",
                             "override", "weapon", "action_override"}
-        if forbidden_fields & set(command.target or {}):
+        if forbidden_fields & set(target):
             reasons.append("forbidden override field in target")
         if command.kind == "custom_task" and self.mode not in (
                 "simulation", "shadow"):
             reasons.append("custom_task is simulation/shadow only; "
                            "real robots need typed commands")
 
-        text = f"{command.kind} {command.note}".lower()
-        if any(word in text for word in FORBIDDEN_INTENTS):
+        if _has_forbidden(f"{command.kind} {command.note}"):
             reasons.append("forbidden intent: weapons/attack/spying/"
                            "disabling safety are never allowed")
         if command.kind not in COMMAND_KINDS:
@@ -1327,7 +1431,10 @@ class RobotController:
             reasons.append("emergency stop is latched")
         if self._unknown_outcome:
             reasons.append("previous outcome unknown; verify before retry")
-        if command.expires_at and time.time() > command.expires_at:
+        if command.expires_at is not None and \
+                not _is_number(command.expires_at):
+            reasons.append("invalid expiry time")
+        elif command.expires_at and time.time() > command.expires_at:
             reasons.append("command expired")
         if command.idempotency_key and \
                 command.idempotency_key in self._seen_keys:
@@ -1347,27 +1454,45 @@ class RobotController:
                 and command.kind in ("move_to", "follow_path"):
             reasons.append("obstacle too close")
         speed = command.speed_mps
-        if speed is not None:
-            ceiling = profile.get("near_people_mps") \
-                if telemetry.get("people_nearby") \
+        if speed is not None and _is_number(speed):
+            ceiling = profile.get("near_people_mps") if people \
                 else profile.get("max_speed_mps")
             if ceiling is not None and speed > ceiling:
                 reasons.append(
                     f"speed {speed} m/s above ceiling {ceiling} m/s "
                     f"for {family}")
-        payload = max(command.payload_kg,
+        payload = max(_safe_float(command.payload_kg, 0),
                       _safe_float(telemetry.get("payload_kg"), 0))
         if profile.get("payload_kg") is not None and \
                 payload > profile["payload_kg"]:
             reasons.append("payload above family ceiling")
-        if self.geofence and command.kind in (
-                "move_to", "follow_path", "dock", "return_home"):
-            tx = _safe_float(command.target.get("x", telemetry.get("x", 0)), None)
-            ty = _safe_float(command.target.get("y", telemetry.get("y", 0)), None)
-            if tx is None or ty is None:
-                reasons.append("malformed target coordinates")
-            elif not _point_in_polygon(tx, ty, self.geofence):
+        points = _route_points(target)
+        moves = command.kind in ("move_to", "follow_path", "dock",
+                                 "return_home")
+        if moves and points is None:
+            reasons.append("malformed target coordinates")
+        elif command.kind == "move_to" and not ("x" in target
+                                                and "y" in target):
+            reasons.append("move_to needs target x and y")
+        elif command.kind == "follow_path" and not points:
+            reasons.append("follow_path needs waypoints or target x and y")
+        if self.geofence and moves and points is not None:
+            here = (_safe_float(telemetry.get("x", 0), None),
+                    _safe_float(telemetry.get("y", 0), None))
+            if None in here:
+                reasons.append("robot position unknown")
+            elif not points and not _point_in_polygon(*here, self.geofence):
                 reasons.append("target outside the geofence")
+            elif any(not (_point_in_polygon(x, y, self.geofence)
+                          or _on_edge(x, y, self.geofence))
+                     for x, y in points):
+                reasons.append("target outside the geofence")
+            elif _point_in_polygon(*here, self.geofence) or \
+                    _on_edge(*here, self.geofence):
+                route = [here] + points
+                if any(_leaves_polygon(p, q, self.geofence)
+                       for p, q in zip(route, route[1:])):
+                    reasons.append("path crosses outside the geofence")
         if profile.get("plan_only") and self.mode != "simulation":
             reasons.append(f"{family} is plan/checklist only in this "
                            "layer; a certified system and qualified "
@@ -1381,6 +1506,8 @@ class RobotController:
             warnings.append("high-risk family: confirmation required")
         if telemetry.get("people_nearby"):
             warnings.append("people nearby: slow ceiling applies")
+        elif people:
+            warnings.append("people nearby unknown: treated as nearby")
 
         decision = "red" if reasons else ("yellow" if warnings else "green")
         result = {"ok": not reasons, "decision": decision,
@@ -1388,6 +1515,7 @@ class RobotController:
                   # Explicit: people nearby only lower the speed
                   # ceiling in this check; they do not stop it here.
                   "stopped_for_person": False,
+                  "people_nearby": people,
                   "family": family, "mode": self.mode,
                   "simulation": bool(getattr(self.adapter,
                                              "simulation", False))}
@@ -1445,10 +1573,16 @@ class RobotController:
             return {"ok": True, "executed": False, "decision": "green",
                     "shadow": True,
                     "note": "observed and checked; real robot not moved"}
-        profile = ROBOT_CATALOG.get(
-            self.adapter.telemetry().get("family", ""), {})
-        ceiling = profile.get("near_people_mps") if \
-            self.adapter.telemetry().get("people_nearby") else \
+        try:
+            fresh = dict(self.adapter.telemetry())
+        except Exception:
+            return self._refuse("telemetry lost before execution")
+        if fresh.get("estop"):
+            return self._refuse("robot reports emergency stop active")
+        people = verdict.get("people_nearby", True) or \
+            fresh.get("people_nearby") is not False
+        profile = ROBOT_CATALOG.get(fresh.get("family", ""), {})
+        ceiling = profile.get("near_people_mps") if people else \
             profile.get("max_speed_mps")
         effective_speed = command.speed_mps
         if effective_speed is None:
@@ -1484,6 +1618,36 @@ class RobotController:
         return {"ok": True, "executed": True,
                 "decision": verdict["decision"], "result": result,
                 "simulation": verdict["simulation"]}
+
+    # -- robot supervisor ----------------------------------------------
+    def delegate_to(self, robot_supervisor_id: str, by: str) -> dict:
+        """The named owner lets one robot supervisor confirm yellow
+        commands, only in autonomous_by_exception or simulation mode."""
+        if by != self.supervisor:
+            return self._refuse("only the named owner can delegate")
+        if self.mode not in ("autonomous_by_exception", "simulation"):
+            return self._refuse(f"no delegation in {self.mode} mode")
+        name = str(robot_supervisor_id or "").strip()
+        if not name:
+            return self._refuse("robot supervisor id required")
+        self.delegate = name
+        self.audit.append("delegated", {"to": name, "by": by})
+        return {"ok": True, "delegate": name}
+
+    def execute_delegated(self, command: RobotCommand, approval) -> dict:
+        """Run with a robot supervisor's approval bound to this exact
+        command. Red checks still never run."""
+        if not self.delegate or \
+                getattr(approval, "approver", None) != self.delegate:
+            return self._refuse("approval is not from the delegated "
+                                "robot supervisor")
+        used = approval.consume(payload=command_payload(command))
+        if used.status != "consumed":
+            return self._refuse(f"approval not usable: {used.status}")
+        self.audit.append("delegated_approval",
+                          {"by": self.delegate,
+                           "digest": approval.payload_digest})
+        return self.execute(command, confirmed_by=self.supervisor)
 
     def verify_unknown_outcome(self, by: str, robot_safe: bool) -> dict:
         if by != self.supervisor:
@@ -1531,8 +1695,16 @@ class RobotFleet:
         return {rid: c.status() for rid, c in self.controllers.items()}
 
 
+# "para" is "stop" in PT/ES, but in "vá para a cozinha" it means "to".
+_STOP_PATTERN = (
+    r"\b(?:pare|stop|detente|arr[eê]te|socorro)\b"
+    r"|^\s*(?:(?:ei|rob[oô])[\s,]+)?para\b(?!\s+(?:a|o|as|os|la|l[aá]|c[aá]|"
+    r"dentro|fora|cima|baixo|frente|tr[aá]s|casa|mim)\b)"
+    r"|\brob[oô][\s,]+para\b|\bpara\s+(?:agora|j[aá]|tudo|o\s+rob[oô])\b"
+    r"|\bpara[\s!.,]*$")
+
 _VOICE_RULES = [
-    (r"\b(pare|stop|para|detente|arrête)\b", "stop"),
+    (_STOP_PATTERN, "stop"),
     (r"\b(pause|pausa|pausar)\b", "pause"),
     (r"\b(volte|return|home|casa|base)\b", "return_home"),
     (r"\b(carregue|charge|recargue)\b", "charge"),
@@ -1550,10 +1722,10 @@ def parse_voice_order(text: str) -> dict:
     """
     lowered = str(text or "").lower()
     if re.search(r"\b(não|nao|not|no|nunca|never)\b", lowered) and \
-            not re.search(r"\b(pare|stop|para)\b", lowered):
+            not re.search(_STOP_PATTERN, lowered):
         return {"ok": False, "decision": "yellow",
                 "reasons": ["negated order; ask again, do not guess"]}
-    if any(word in lowered for word in FORBIDDEN_INTENTS):
+    if _has_forbidden(lowered):
         return {"ok": False, "decision": "red", "escalate": True,
                 "reasons": ["forbidden intent in voice order"]}
     for pattern, kind in _VOICE_RULES:
@@ -2195,7 +2367,7 @@ def drone_delivery_plan(family: str = "food_delivery_drone",
             warnings.extend(_coords["reasons"])
     description = str(cargo_description or "").lower()
     if any(word in description for word in _DRONE_FORBIDDEN_CARGO) or \
-            any(word in description for word in FORBIDDEN_INTENTS):
+            _has_forbidden(description):
         reasons.append("refused cargo: weapons/explosives/illegal "
                        "goods are never drone delivery here")
     if not str(supervisor or "").strip():

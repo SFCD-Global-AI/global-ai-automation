@@ -30,6 +30,7 @@ import re
 import statistics
 import unicodedata
 from datetime import date, timedelta
+from automation_decision import contains_term
 
 ITEM_COVERAGE = {
     1: "emergency_card_qr", 2: "visit_mode_plan",
@@ -69,7 +70,7 @@ def _norm(text):
 
 def _forbidden(*texts):
     joined = " " + " ".join(_norm(_deobfuscate(t)) for t in texts) + " "
-    return any(f in joined for f in _FORBIDDEN)
+    return contains_term(joined, _FORBIDDEN)
 
 
 def _personal(*texts):

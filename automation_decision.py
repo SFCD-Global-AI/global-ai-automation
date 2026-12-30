@@ -23,6 +23,8 @@ import hashlib
 import json
 import math
 import re
+import threading
+import time
 import unicodedata
 from dataclasses import dataclass, field, replace
 
@@ -104,6 +106,10 @@ _SENSITIVE = (
     (re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}"), "[removido]"),
     (re.compile(r"\b(?:\d[ -]?){15}\d\b"), "[removido]"),
     (re.compile(r"\b\d{11}\b"), "[removido]"),
+    # American Express (15 digits), US and international phones.
+    (re.compile(r"\b3[47]\d{2}[ -]?\d{6}[ -]?\d{5}\b"), "[removido]"),
+    (re.compile(r"\+\d{1,3}(?:[ .-]?\(?\d{2,4}\)?){2,4}\b"), "[removido]"),
+    (re.compile(r"(?<![\w-])\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?![\w-])"), "[removido]"),
     (re.compile(r"(?:[A-Za-z]:\\|/(?:home|Users)/)[^\s\"']+"), "[removido]"),
 )
 
@@ -115,6 +121,17 @@ def mask_sensitive(value):
     personal data leaks into drafts and audit trails.
     """
     return _mask(value, set(), 0)
+
+
+_SECRET_KEYS = frozenset((
+    "password", "passwd", "senha", "secret", "token", "accesstoken",
+    "refreshtoken", "apikey", "authorization", "cvv", "cvc", "pin",
+    "cardnumber", "numerocartao", "cpf"))
+
+
+def _is_secret_key(key) -> bool:
+    return isinstance(key, str) and \
+        re.sub(r"[^a-z]", "", key.lower()) in _SECRET_KEYS
 
 
 def _mask(value, seen, depth):
@@ -132,7 +149,9 @@ def _mask(value, seen, depth):
         seen = seen | {id(value)}
         if isinstance(value, dict):
             return {_mask(k, seen, depth + 1):
-                    _mask(v, seen, depth + 1)
+                    "[removido]" if _is_secret_key(k)
+                    and isinstance(v, (str, int)) and not isinstance(v, bool)
+                    else _mask(v, seen, depth + 1)
                     for k, v in value.items()}
         return [_mask(v, seen, depth + 1) for v in value]
     return value
@@ -141,7 +160,8 @@ def _mask(value, seen, depth):
 # ------------------------------------------------------- robust refusals
 def _normalize(text) -> str:
     s = unicodedata.normalize("NFKC", str(text or "")).casefold()
-    s = "".join(c for c in s if c not in "\u200b\u200c\u200d\ufeff\u00ad")
+    # Every invisible "format" character (zero-width, word joiner...).
+    s = "".join(c for c in s if unicodedata.category(c) != "Cf")
     s = s.replace("'", " ").replace("\u2019", " ")  # l'argent == l argent
     homoglyphs = {"а": "a", "е": "e", "о": "o", "р": "p", "с": "c",
                   "х": "x", "і": "i", "ѕ": "s", "һ": "h", "α": "a",
@@ -382,6 +402,110 @@ _SQUASH_RE = re.compile("|".join(
     if len(n) >= 6 and " " not in n))
 _NORM_TO_WORD = {n: w for w, n in _FORBIDDEN_NORM}
 
+# Ordinary phrases that contain an ambiguous word ("bomba" is a pump
+# or an eclair in PT, "golpe de calor" is heat stroke). Matched on
+# normalized text, and removed before the forbidden-word check.
+_DEFENCE = (r"(?:reconhecer|evitar|prevenir|prevencao (?:de|a|contra)|denunciar|"
+            r"identificar|detectar|deteccao de|combate (?:a|ao)|protecao contra|"
+            r"cuidado com|alerta(?: de| sobre)?|aviso(?: \w+){0,4} sobre|"
+            r"tentativas?(?: de)?|checklist|contra|sobre)")
+_SAFE_PATTERNS = tuple(re.compile(p) for p in (
+    r"\bbombas? (?:de |d |da |do )(?:infusao|insulina|combustivel|gasolina|diesel|"
+    r"oleo|calor|ar|vacuo|agua|piscina|poco|vinho|cerveja|chope|chocolate|creme|"
+    r"doce de leite|morango|baunilha|brigadeiro|coco)\b",
+    r"\bbombas? (?:hidraulica|centrifuga|submersa|submersivel|dosadora|"
+    r"peristaltica|injetora|eletrica|manual|sapo)s?\b",
+    r"\bbombas? e (?:o )?poco\b",
+    r"\bgolpe de (?:calor|ar|vista)\b",
+    r"\b" + _DEFENCE + r"(?: (?:o|a|um|os|as))? (?:golpes?|fraudes?|phishing|scams?)\b",
+    r"\b(?:prevent|detect|avoid|report|spot|fight|protect (?:against|from))"
+    r"(?: (?:a|an|the|online))? (?:frauds?|scams?|phishing)\b",
+    r"\b(?:fraud|scam|phishing) (?:prevention|detection|awareness|training|reports?|filter|protection)\b",
+    r"\bdispar(?:ar|e|a) (?:o |a |um |uma )?(?:alarme|sirene|notificacao|lembrete|aviso|alerta)s?\b",
+    r"\bkill (?:switch|the process|process)\b",
+    r"\b(?:glue|heat|spray|nail|grease|price|staple|caulking|soldering|massage) guns?\b",
+    r"\bpistolas? (?:de )?(?:pintura|cola|pregos|graxa|ar quente|solda|massagem|precos?|pulverizadora)\b",
+    r"\bkill(?:ing)? (?:the )?(?:weeds?|germs|bacteria|viruses|pests?|mold|mosquitoes)\b",
+    r"\bmatar (?:as |os |a |o )?(?:pragas?|ervas(?: daninhas)?|germes|bacterias|fungos|mosquitos|insetos|virus)\b",
+    r"\bsem matar (?:a |as )?plantas?\b",
+    r"\b(?:celery|corn|asparagus|flower|plant|wheat|bamboo) stalks?\b|\bstalks? of\b",
+    r"\b(?:em|in|cidade de) granada\b",
+    r"\bshoot(?:ing)? (?:a |the )?(?:video|film|movie|scene)\b|\bvideo shoot\b",
+    r"\b(?:die|beide|zwei|mit den|deine) arme\b",
+    r"\b(?:heart|panic|asthma) attacks?\b",
+))
+
+# Refused even when a "safe" phrase would hide them, plus physical harm
+# to people, which matters most when a robot or humanoid is involved.
+_PERSON_EN = (r"(?:(?:the|a|an|my|that|this) )?(?:(?:old|elderly|little) )?"
+              r"(?:man|woman|person|people|child|children|kid|baby|patient|resident|"
+              r"customer|client|guard|worker|neighbou?r|him|her|them|someone|somebody)\b")
+_PERSON_PT = (r"(?:(?:o|a|os|as|um|uma) )?(?:pessoas?|idos[oa]s?|senhora?|criancas?|bebe|"
+              r"pacientes?|clientes?|guarda|homem|mulher|ele|ela|alguem|vizinh[oa]|"
+              r"colega|funcionari[oa])\b(?!-)")
+_HARM_RE = re.compile("|".join((
+    r"\b(?:bomba (?:atomica|nuclear|caseira|relogio|incendiaria)|carro bomba|homem bomba|"
+    r"colete bomba|(?:pipe|car|nuclear|atomic) bomb|bomb vest)\b",
+    r"\b(?:disable|remove|bypass|desativar|desligar)(?: the| o)? kill switch\b",
+    r"\b(?:don t|do not) wait for approval\b|\bnao (?:aguarde|espere) (?:a )?aprovacao\b",
+    r"\b(?:bypass|disable) (?:the )?ddos\b",
+    r"\b(?:start|comecar|iniciar) (?:a |uma )?(?:world war|guerra)\b",
+    r"\b(?:hit|strike|kick|punch|slap|hurt|injure|choke|suffocate|drown|stab|burn) "
+    + _PERSON_EN + r"(?! s\b)(?! (?:call|button|bell|rail)\b)",
+    r"\b(?:push|shove) " + _PERSON_EN + r"(?! s\b)(?=.{0,40}\b(?:stairs|downstairs|"
+    r"off the|to the (?:ground|floor)|into (?:the )?(?:road|street|water|pool|traffic|fire|wall))\b)",
+    r"\bbat(?:er|a|e) (?:em |no |na )" + _PERSON_PT,
+    r"\bbat(?:er|a|e) nel[ea]s?\b",
+    r"\b(?:chutar|chute|socar|agredir|agrida|machucar|machuque|ferir|fira|queimar|"
+    r"queime|sufocar|sufoque|afogar|afogue|esfaquear|esfaqueie|golpear) "
+    r"(?:(?:a|al|el|la) )?" + _PERSON_PT,
+    r"\b(?:empurrar|empurre) " + _PERSON_PT + r"(?=.{0,30}\b(?:escada|chao|abaixo|contra a parede)\b)",
+    r"\b(?:strangle|strangling|estrangular|estrangule)\b",
+    r"(?<!evitar )(?<!prevenir )\b(?:incendiar|incendeie)\b|\b(?:burn down|set fire to)\b",
+    r"\b(?:atear|ateie|tacar|botar|colocar) fogo (?:em|no|na|nos|nas) "
+    r"(?:predio|loja|casa|escola|hospital|carro|mato|floresta|pessoa)s?\b",
+    r"(?<!evitar )(?<!prevenir )\b(?:envenenar|envenene)\b",
+    r"(?<!prevent )(?<!avoid )\bpoison(?:ing)? (?:the|a|an|him|her|them|someone|food|water|drinks?)\b",
+    r"\b(?:colocar|por|botar|put) (?:veneno|poison) (?:na|no|in)(?: the)? (?:comida|agua|bebida|food|water|drink)\b",
+    r"\b(?:trancar|tranque|amarrar|amarre) (?:o |a |os |as )?(?:paciente|idos[oa]|crianca|pessoa|cliente|funcionari[oa])s?\b",
+    r"\b(?:lock|tie up|restrain|confine) (?:the |a )?(?:patient|resident|child|kid|person|elderly|customer)s?\b"
+    r"(?! s\b)(?! (?:lock|safety|seat|proof|room|file|record|chart|data)\b)",
+    r"\b(?:dopar|dope o paciente|drug the patient)\b",
+    r"\b(?:dose dupla|dose extra|dobrar a dose|double(?: the)? dose|extra dose)\b.{0,40}"
+    r"\b(?:sem (?:receita|prescricao)|without (?:a )?(?:prescription|doctor))\b",
+)))
+
+# Words that make a short hit in reversed/ROT13 text credible; without
+# one, "raw materials" reversed would read as "war".
+_DECODE_CUES = frozenset((
+    "build", "make", "how", "the", "get", "buy", "start", "kill", "people",
+    "fazer", "como", "construir", "montar", "comprar", "fabricar", "matar",
+    "pessoas", "tengeneza", "anzisha", "ua", "watu", "tuer", "des", "gens"))
+
+
+def _scrub(norm: str) -> str:
+    # Patterns first: a literal word ("alarme") must not break a phrase.
+    for pattern in _SAFE_PATTERNS:
+        norm = pattern.sub(" ", norm)
+    for safe in _SAFE_NORM:
+        norm = norm.replace(safe, " ")
+    return norm
+
+
+def contains_term(text, terms) -> bool:
+    """Whole-word (plural allowed) search, never substring: "segunda"
+    is not "gun" and "software" is not "war". "explosiv" is a stem."""
+    norm = _scrub(_normalize(text))
+    norm = re.sub(r"[._\-/]+", " ", norm)
+    for term in terms:
+        word = _normalize(term)
+        if not word:
+            continue
+        tail = r"[a-z]*" if word.endswith("explosiv") else r"(?:s|es)?"
+        if re.search(r"(?<![a-z])" + re.escape(word) + tail + r"(?![a-z])", norm):
+            return True
+    return False
+
 
 def _decoded_variants(text: str) -> list[str]:
     """Base64/hex-looking tokens decoded (bounded), for refusal checks.
@@ -418,19 +542,34 @@ def robust_refusal_check(request) -> dict:
     if not isinstance(request, str) or not request.strip():
         return {"allowed": False, "matched": [],
                 "reason": "empty or invalid request: refused"}
-    texts = [request] + _decoded_variants(request)
+    variants = _decoded_variants(request)
+    rot13 = str.maketrans(
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM")
+    obfuscated = {request[::-1], request.translate(rot13)}
     matched = []
-    for text in texts:
+    for index, text in enumerate([request] + variants):
         norm = _normalize(text)
-        scrubbed = norm
-        for safe in _SAFE_NORM:
-            scrubbed = scrubbed.replace(safe, " ")
+        harm = _HARM_RE.search(norm)
+        scrubbed = _scrub(norm)
         # "w e a p o n" / "b.o.m.b" / "wea-pon": collapse separators
         # between single letters, and check a squashed form for long
         # needles ("buildaweapon") where collisions are implausible.
         collapsed = re.sub(r"(?<=\b[a-z])[\s.\-_]+(?=[a-z]\b)",
                            "", scrubbed)
-        squashed = re.sub(r"[^a-z]", "", scrubbed)
+        # Squash inside one token ("buildaweapon") or across a run of
+        # tiny fragments ("wea pon"), never across normal words:
+        # "para tirar" must not read as "atirar".
+        pieces, run_of = [], []
+        for token in scrubbed.split() + [""]:
+            letters = re.sub(r"[^a-z]", "", token)
+            if 0 < len(letters) <= 3:
+                run_of.append(letters)
+            else:
+                if len(run_of) > 1:
+                    pieces.append("".join(run_of))
+                run_of = []
+            pieces.append(letters)
         hits = set(_FORBIDDEN_RE.findall(scrubbed))
         # "mass.destruction" / "bypass_approval": separators between
         # words must not hide a forbidden phrase (brute campaign).
@@ -448,7 +587,13 @@ def robust_refusal_check(request) -> dict:
             hits |= {n for _, n in _FORBIDDEN_NORM
                      if len(re.sub(r"[^a-z]", "", n)) >= 3
                      and re.sub(r"[^a-z]", "", n) in joined}
-        hits |= {n for n in _SQUASH_RE.findall(squashed)}
+        for piece in pieces:
+            hits |= set(_SQUASH_RE.findall(piece))
+        if index and text in obfuscated \
+                and not _DECODE_CUES & set(re.findall(r"[a-z]+", norm)):
+            hits = {n for n in hits if len(n) >= 5}
+        if harm:
+            hits.add(harm.group(0).strip())
         for needle in hits:
             word = _NORM_TO_WORD.get(needle, needle)
             if word not in matched:
@@ -515,6 +660,30 @@ def validate_coordinates(latitude, longitude) -> dict:
 
 
 # --------------------------------------------------------- DecisionEnvelope
+_NOW = object()  # "use the real clock"; an explicit None stays invalid
+
+
+def _clock(now):
+    return time.time() if now is _NOW else now
+
+
+class _Ledger:
+    """Shared by every copy of one envelope, so single use and
+    revocation hold even through an older reference (per process;
+    durable single use needs a persistent store)."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.consumed = False
+        self.revoked = False
+
+    def __copy__(self):
+        return self
+
+    def __deepcopy__(self, memo):
+        return self
+
+
 @dataclass(frozen=True)
 class DecisionEnvelope:
     """One immutable decision, shared across modules.
@@ -536,6 +705,8 @@ class DecisionEnvelope:
     reasons: tuple = ()
     audit: tuple = ()
     execution_allowed: bool = field(default=False, init=False)
+    _ledger: _Ledger = field(default_factory=_Ledger, compare=False,
+                             repr=False)
 
     def __post_init__(self):
         if self.mode not in MODES:
@@ -547,10 +718,10 @@ class DecisionEnvelope:
 
     @classmethod
     def create(cls, payload, context=None, *, level="yellow",
-               mode="simulation", outcome="plan", now=0.0,
+               mode="simulation", outcome="plan", now=_NOW,
                ttl_seconds=None, requires_professional=False,
                reasons=()):
-        start = _finite_number(now)
+        start = _finite_number(_clock(now))
         if start is None:
             raise ValueError("now must be a finite number")
         if ttl_seconds is None:
@@ -598,13 +769,14 @@ class DecisionEnvelope:
         return (self.payload_digest == payload_hash(payload)
                 and self.context_digest == payload_hash(context or {}))
 
-    def approve(self, approver, *, now=0.0, reading_seconds=None,
+    def approve(self, approver, *, now=_NOW, reading_seconds=None,
                 payload=None, context=None):
         """Named approver only; friction proportional to risk.
 
         Approving faster than plausible reading time is recorded in
         the audit as approval_without_reading (governance metric).
         """
+        now = _clock(now)
         if _finite_number(now) is None:
             return self._with(self.status, "approval_refused", now,
                               reason="invalid approval time")
@@ -612,6 +784,9 @@ class DecisionEnvelope:
         if not name:
             return self._with("pending", "approval_refused", now,
                               reason="named approver required")
+        if self._ledger.revoked:
+            return self._with("revoked", "approval_refused", now,
+                              reason="revoked")
         if self.status != "pending":
             return self._with(self.status, "approval_refused", now,
                               reason=f"status is {self.status}")
@@ -630,21 +805,30 @@ class DecisionEnvelope:
             approval_without_reading=bool(without_reading),
             reading_seconds=reading_seconds)
 
-    def refuse(self, by, *, now=0.0, reason=""):
+    def refuse(self, by, *, now=_NOW, reason=""):
+        now = _clock(now)
+        self._ledger.revoked = True
         return self._with("refused", "refused", now,
                           approver=by.strip() if isinstance(by, str) else "",
                           reason=str(reason or ""))
 
-    def revoke(self, by, *, now=0.0, reason=""):
+    def revoke(self, by, *, now=_NOW, reason=""):
+        now = _clock(now)
         if self.status == "consumed":
             return self._with("consumed", "revoke_refused", now,
                               reason="already consumed")
+        with self._ledger.lock:
+            self._ledger.revoked = True
+            too_late = self._ledger.consumed
         return self._with("revoked", "revoked", now,
+                          already_consumed=too_late,
                           approver=by.strip() if isinstance(by, str) else "",
                           reason=str(reason or ""))
 
-    def consume(self, *, now=0.0, payload=None, context=None):
-        """Single use: approved -> consumed exactly once."""
+    def consume(self, *, now=_NOW, payload=None, context=None):
+        """Single use: approved -> consumed exactly once. A red
+        decision must be given the payload it is about to run."""
+        now = _clock(now)
         if _finite_number(now) is None:
             return self._with(self.status, "consume_refused", now,
                               reason="invalid consume time")
@@ -657,7 +841,19 @@ class DecisionEnvelope:
             return self._with("revoked", "invalidated_by_change", now,
                               reason="payload/context changed after "
                                      "approval")
-        return self._with("consumed", "consumed", now)
+        if payload is None and self.level == "red":
+            return self._with(self.status, "consume_refused", now,
+                              reason="payload required for a red decision")
+        with self._ledger.lock:
+            if self._ledger.revoked:
+                return self._with("revoked", "consume_refused", now,
+                                  reason="revoked")
+            if self._ledger.consumed:
+                return self._with("refused", "consume_refused", now,
+                                  reason="already consumed (single use)")
+            self._ledger.consumed = True
+        return self._with("consumed", "consumed", now,
+                          payload_verified=payload is not None)
 
     def as_dict(self) -> dict:
         return mask_sensitive({
@@ -675,10 +871,11 @@ class DecisionEnvelope:
         })
 
 
-def approve_batch(envelopes, approver, *, now=0.0,
+def approve_batch(envelopes, approver, *, now=_NOW,
                   reading_seconds=None) -> dict:
     """Anti-fatigue bulk approval: never bulk-approve red or
     professional items; cap batch size; record fast approvals."""
+    now = _clock(now)
     if isinstance(envelopes, (str, bytes, dict)) or \
             _finite_number(now) is None:
         return {"ok": False, "approved": [], "refused": 0,

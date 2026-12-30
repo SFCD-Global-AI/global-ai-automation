@@ -12,7 +12,7 @@
 
 **Test in 10 minutes — choose your task:** open the demo (no install) and pick the task that looks like your life: small shop, home & family, school, health & caregiver, farm, accessibility or disaster plan. One task is your 10 minutes; each shows green/yellow/red and the approval stop. Then tell us in 3 answers on the testers issue. Step-by-step guide: [QUICK_TEST.md](QUICK_TEST.md) (PT/EN).
 
-**Public test scoreboard:** 3,264 automated tests · 3,944 recipes · 124 everyday
+**Public test scoreboard:** 3,300 automated tests · 3,944 recipes · 124 everyday
 scenarios (62 + 62 pack 2) · 62 real-world situations · 163 robot families (simulation) · 275
 languages · 18 Kaggle notebooks executed · 93% coverage on Kaggle. In the demo
 you can also try to break it, watch one whole simulated day, compare
@@ -27,7 +27,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1685.0; 3944 recipes, 3264 tests, 163 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1686.0; 3944 recipes, 3300 tests, 163 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
@@ -56,7 +56,7 @@ automation-toolkit doctor     # version, recipes, sectors
 automation-toolkit safety-lab # dedupe, rollback, audit, priority
 ```
 
-Supervised robot control: `automation_robot_control` covers 160 robot
+Supervised robot control: `automation_robot_control` covers 163 robot
 families that exist in the world (AMRs, industrial arms, cobots,
 humanoids, quadrupeds, drones, domestic/service/hospital/agricultural
 robots and more) with motion off by default, a named supervisor,
@@ -149,6 +149,13 @@ Big and ambitious: one open safety-and-automation layer for every person, every 
 | `hero_refinement_plan` / `recipe_refinement_queue` | Evidence required to deepen heroes and prioritize experimental recipes |
 | `release_readiness_report` / `dissemination_readiness_plan` | Evidence-based release and honest public-feedback readiness |
 | `recipe_depth_audit` | Maturity/risk counts so depth work goes to heroes first |
+
+## Robot-supervised autonomy
+
+A second robot can approve the work, so safe tasks run with no person per
+step: the robots wait, recharge, alert and take over for each other. See
+[AUTONOMY.md](AUTONOMY.md) or run `automation-toolkit autonomy`
+(simulation; red checks and the emergency stop stay).
 
 ## Add your own automation (open to everyone)
 

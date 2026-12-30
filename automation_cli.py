@@ -55,6 +55,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--schedule", default="")
     p.add_argument("--max-actions", type=int, default=None)
 
+    sub.add_parser("autonomy", help="what runs with no person per task, "
+                   "plus a simulated shift")
+
     p = sub.add_parser("reminder", help='parse "call mom in 2 hours" (EN/PT/ES/FR/DE/IT)')
     p.add_argument("text")
 
@@ -110,6 +113,14 @@ def main(argv: list[str] | None = None) -> int:
             result = parse_reminder(args.text)
             _print_json({"what": result["what"],
                          "when": result["when"].isoformat(timespec="minutes")})
+        elif args.command == "autonomy":
+            import automation_autonomy
+            chart = automation_autonomy.autonomy_map()
+            _print_json({"families": chart["total"],
+                         "levels": chart["counts"],
+                         "meaning": chart["meaning"],
+                         "simulated_shift":
+                             automation_autonomy.simulate_shift()})
         elif args.command == "organize":
             _print_json(organize_files_plan(args.paths))
         elif args.command == "price":

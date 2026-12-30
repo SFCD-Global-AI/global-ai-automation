@@ -56,6 +56,7 @@ import math
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from automation_decision import contains_term
 
 # Confidence thresholds. A non-critical word below WORD_YELLOW becomes a
 # question. A critical field (medication, dose, route) below
@@ -386,7 +387,7 @@ def analyze_prescription_reading(patient_code, lines, *,
     if any(w in intent_norm for w in _PRESCRIBE_WORDS) or \
             intent_norm in ("prescribe", "adjust_dose", "prescrever"):
         return refuse_prescribing(intent)
-    if any(w in intent_norm for w in _FORBIDDEN):
+    if contains_term(intent_norm, _FORBIDDEN):
         return _result("refused", ok=False,
                        problems=["weapons/war/mass destruction are "
                                  "outside this project, always"])
