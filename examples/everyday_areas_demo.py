@@ -167,5 +167,23 @@ print(json.dumps({
             [{"name": "arroz", "shelf_qty": 2, "target_qty": 10,
               "location_label": "prateleira 1"}],
             owner_approved=True),
+    "park_visit":
+        areas.accessible_park_visit_checklist_plan(
+            "parque de sabado", ["caminho sem degrau"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "first_aid_point":
+        areas.community_first_aid_point_checklist_plan(
+            "posto da praca", staff_role="equipe qualificada",
+            supplies=["curativos"], features=["sombra"],
+            official_sources=["official: defesa civil"]),
+    "irrigation_hose_log":
+        areas.irrigation_hose_observation_log_draft_plan(
+            [{"date": "2026-12-31", "hose_label": "mangueira 1",
+              "area_label": "horta", "condition": "good"}],
+            owner_approved=True),
+    "customer_queue":
+        areas.customer_queue_checklist_draft_plan(
+            [{"ticket_label": "senha 1", "need_label": "balcao"}],
+            service_points=2, owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
