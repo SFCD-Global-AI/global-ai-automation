@@ -1,0 +1,55 @@
+name: extract-snapshot
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract snapshot zip preserving badges
+        run: |
+          set -e
+          cp README.md /tmp/README.old.md
+          python3 - <<'PY'
+          import zipfile, pathlib
+          z=zipfile.ZipFile('global-ai-automation-v3.1719.zip')
+          for n in z.namelist():
+              if n.endswith('/') or '__pycache__' in n or n.startswith('.git/'):
+                  continue
+              p=pathlib.Path(n)
+              if len(p.parts)>1 and p.parts[0].startswith('global-ai-automation'):
+                  p=pathlib.Path(*p.parts[1:])
+              if str(p) in ('.', ''):
+                  continue
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_bytes(z.read(n))
+          PY
+          python3 - <<'PY'
+          import pathlib, re
+          old=pathlib.Path('/tmp/README.old.md').read_text(encoding='utf-8',errors='ignore')
+          newp=pathlib.Path('README.md')
+          new=newp.read_text(encoding='utf-8',errors='ignore')
+          def badges(t):
+              return [l for l in t.splitlines() if 'badge' in l.lower() or 'ToolIndex' in l or 'img.shields' in l]
+          ob, nb = badges(old), badges(new)
+          print('old badges', ob)
+          print('new badges', nb)
+          missing=[b for b in ob if b not in new]
+          if missing:
+              lines=new.splitlines()
+              idx=1 if lines and lines[0].startswith('#') else 0
+              lines[idx:idx]=['']+missing+['']
+              newp.write_text('\n'.join(lines)+'\n',encoding='utf-8')
+              print('restored',missing)
+          PY
+          rm -f .github/workflows/extract-snapshot.yml
+          ls global-ai-automation-*.zip | grep -v 'v3.1719' | xargs -r rm -f
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short | head -100
+          git commit -m 'Release v3.1719.0 snapshot (3982 tests)' || echo 'nothing to commit'
+          git push origin HEAD:main
