@@ -204,17 +204,17 @@ class BatchATests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 16)
+        self.assertEqual(len(catalog["functions"]), 20)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 90,
-                          "plan_template": 27})
+                         {"specific_function": 94,
+                          "plan_template": 23})
 
     def test_self_check(self):
         r = batches.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (16, 16))
+        self.assertEqual((r["checks"], r["passed"]), (20, 20))
 
 class BatchBTests(unittest.TestCase):
     def test_university_green_and_gates(self):
@@ -664,3 +664,200 @@ class BatchDTests(unittest.TestCase):
                          "tracks_people", "execution_allowed",
                          "network_opened"):
                 self.assertFalse(result[flag])
+
+
+class BatchETests(unittest.TestCase):
+    def test_food_green_stop_red_gates(self):
+        batch = {"batch_label": "lote 1",
+                 "ingredient_label": "ingrediente a",
+                 "chamber_temperature_c": 4,
+                 "declared_min_c": 2, "declared_max_c": 6,
+                 "hygiene_checked": True,
+                 "water_refrigeration_checked": True,
+                 "expiry_label": "2027-01-20"}
+        r = batches.food_industry_batch_quality_log_plan(
+            [batch], technician_approved=True,
+            technician_role="responsavel tecnico",
+            today_label="2026-12-31")
+        self.assertEqual(r["level"], "green")
+        self.assertIn("traceable", str(r["checklist"]))
+        for condition in ("expired_product", "no_hygiene",
+                          "no_water", "no_refrigeration"):
+            r = batches.food_industry_batch_quality_log_plan(
+                [dict(batch, condition=condition)],
+                technician_approved=True,
+                technician_role="tecnico",
+                today_label="2026-12-31")
+            self.assertEqual((r["level"], r["decision"]),
+                             ("red",
+                              "stop_line_call_technician"))
+        r = batches.food_industry_batch_quality_log_plan(
+            [dict(batch, expiry_label="2026-12-01")],
+            technician_approved=True, technician_role="tecnico",
+            today_label="2026-12-31")
+        self.assertEqual(r["level"], "red")
+        self.assertEqual(
+            batches.food_industry_batch_quality_log_plan(
+                [dict(batch, chamber_temperature_c=9)],
+                technician_approved=True,
+                technician_role="tecnico",
+                today_label="2026-12-31")["decision"],
+            "verify_temperature_range")
+        self.assertEqual(
+            batches.food_industry_batch_quality_log_plan(
+                [batch])["decision"], "needs_named_technician")
+        for batches_in in ([], [dict(batch, declared_min_c=7)],
+                           [dict(batch, condition="otimo")]):
+            self.assertEqual(
+                batches.food_industry_batch_quality_log_plan(
+                    batches_in,
+                    technician_role="tecnico")["level"],
+                "yellow")
+
+    def test_textile_green_stop_red_gates(self):
+        item = {"fabric_label": "tecido a",
+                "composition_label": "algodao",
+                "meters_available": 10, "pieces": 4,
+                "meters_per_piece": 2,
+                "leftover_reuse_label": "retalho para bolso",
+                "pattern_matches_fabric": True,
+                "sewing_checked": True}
+        r = batches.textile_garment_cutting_waste_plan(
+            [item], workshop_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(
+            r["items"][0]["declared_meters_needed"], 8.0)
+        self.assertEqual(
+            r["items"][0]["declared_meters_remaining"], 2.0)
+        for bad in (dict(item, condition="pattern_mismatch"),
+                    dict(item, pattern_matches_fabric=False)):
+            r = batches.textile_garment_cutting_waste_plan(
+                [bad], workshop_approved=True)
+            self.assertEqual((r["level"], r["decision"]),
+                             ("red",
+                              "stop_cutting_verify_pattern"))
+        self.assertEqual(
+            batches.textile_garment_cutting_waste_plan(
+                [dict(item, pieces=6)],
+                workshop_approved=True)["decision"],
+            "verify_fabric_shortage")
+        self.assertEqual(
+            batches.textile_garment_cutting_waste_plan(
+                [item])["decision"], "needs_workshop_approval")
+        for items in ([], [dict(item, meters_available=-1)],
+                      [dict(item, sewing_checked="sim")]):
+            self.assertEqual(
+                batches.textile_garment_cutting_waste_plan(
+                    items)["level"], "yellow")
+
+    def test_solar_green_stop_red_gates(self):
+        entry = {"system_label": "sistema 1",
+                 "monthly_consumption_kwh": 300,
+                 "monthly_generation_kwh": 240,
+                 "battery_percent": 80,
+                 "visual_inspection_checked": True}
+        r = batches.solar_battery_generation_observation_plan(
+            [entry], installer_approved=True,
+            installer_role="instalador")
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(
+            r["entries"][0]
+            ["declared_generation_share_percent"], 80.0)
+        self.assertIn("never a savings promise",
+                      str(r["checklist"]))
+        for condition in ("exposed_wire", "burning_smell",
+                          "swollen_battery"):
+            r = batches.solar_battery_generation_observation_plan(
+                [dict(entry, condition=condition)],
+                installer_approved=True,
+                installer_role="eletricista")
+            self.assertEqual((r["level"], r["decision"]),
+                             ("red", "stop_call_installer_now"))
+        self.assertEqual(
+            batches.solar_battery_generation_observation_plan(
+                [entry])["decision"], "needs_named_installer")
+        self.assertEqual(
+            batches.solar_battery_generation_observation_plan(
+                [dict(entry,
+                      visual_inspection_checked=False)],
+                installer_approved=True,
+                installer_role="instalador")["decision"],
+            "verify_visual_inspection")
+        for entries in ([], [dict(entry, battery_percent=101)],
+                        [dict(entry, condition="otimo")]):
+            self.assertEqual(
+                batches.solar_battery_generation_observation_plan(
+                    entries,
+                    installer_role="instalador")["level"],
+                "yellow")
+
+    def test_sanitation_green_urgent_red_gates(self):
+        report = {"report_label": "vazamento esquina",
+                  "category": "street_leak",
+                  "street_reference_label":
+                      "rua a esquina rua b",
+                  "agency_label": "orgao de saneamento",
+                  "protocol_label": "protocolo aberto"}
+        r = batches.municipal_sanitation_report_draft_plan(
+            [report], resident_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertIn("without exposing", str(r["checklist"]))
+        r = batches.municipal_sanitation_report_draft_plan(
+            [dict(report,
+                  condition="open_sewage_near_school")],
+            resident_approved=True)
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "notify_official_agency_now"))
+        self.assertEqual(
+            batches.municipal_sanitation_report_draft_plan(
+                [report])["decision"],
+            "needs_resident_approval")
+        self.assertEqual(
+            batches.municipal_sanitation_report_draft_plan(
+                [report, report],
+                resident_approved=True)["decision"],
+            "verify_duplicate_report")
+        for reports in ([], [dict(report, category="buraco")],
+                        [dict(report, agency_label="")]):
+            self.assertEqual(
+                batches.municipal_sanitation_report_draft_plan(
+                    reports)["level"], "yellow")
+
+    def test_batch_e_nothing_executes(self):
+        results = [
+            batches.food_industry_batch_quality_log_plan(
+                [{"batch_label": "lote",
+                  "ingredient_label": "ingrediente",
+                  "chamber_temperature_c": 4,
+                  "declared_min_c": 2, "declared_max_c": 6,
+                  "hygiene_checked": True,
+                  "water_refrigeration_checked": True}],
+                technician_role="tecnico"),
+            batches.textile_garment_cutting_waste_plan(
+                [{"fabric_label": "tecido",
+                  "composition_label": "algodao",
+                  "meters_available": 5, "pieces": 2,
+                  "meters_per_piece": 2,
+                  "pattern_matches_fabric": True,
+                  "sewing_checked": True}]),
+            batches.solar_battery_generation_observation_plan(
+                [{"system_label": "sistema",
+                  "monthly_consumption_kwh": 100,
+                  "monthly_generation_kwh": 50,
+                  "visual_inspection_checked": True}],
+                installer_role="instalador"),
+            batches.municipal_sanitation_report_draft_plan(
+                [{"report_label": "bueiro entupido",
+                  "category": "clogged_drain",
+                  "street_reference_label": "rua a",
+                  "agency_label": "orgao municipal"}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends",
+                         "deletes", "moves_robot",
+                         "tracks_people", "execution_allowed",
+                         "network_opened"):
+                self.assertFalse(result[flag])
+        catalog = batches.area_batches_catalog()
+        self.assertEqual(len(catalog["functions"]), 20)
+        self.assertEqual(len(catalog["batch_e"]), 4)

@@ -6,7 +6,8 @@ university/research, personal mobility, daily weather and
 privacy/data. Increment 28 / batch C: public services/citizenship,
 environment/nature, sport/leisure/tourism and culture/media.
 Increment 29 / batch D: world contexts, pregnancy/babies,
-rehabilitation and worker ergonomics.
+rehabilitation and worker ergonomics. Increment 30 / batch E:
+food industry, textile, solar/batteries and municipal sanitation.
 Plan/checklist/draft only:
 nothing executes, sends, spends, deletes, moves a robot or tracks a
 person. Children are never tracked and no child data leaves the plan;
@@ -22,10 +23,10 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1718.0"
+__version__ = "3.1719.0"
 
 __all__ = [
-    "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D",
+    "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D", "BATCH_E",
     "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
@@ -43,6 +44,10 @@ __all__ = [
     "pregnancy_baby_care_reminder_log_plan",
     "rehabilitation_prescribed_exercise_log_plan",
     "worker_ergonomics_workstation_check_plan",
+    "food_industry_batch_quality_log_plan",
+    "textile_garment_cutting_waste_plan",
+    "solar_battery_generation_observation_plan",
+    "municipal_sanitation_report_draft_plan",
     "run_all_tests",
 ]
 
@@ -122,6 +127,22 @@ BATCH_D = (
 )
 
 
+BATCH_E = (
+    {"area": "Indústria de alimentos e qualidade",
+     "status": "increment_30_done",
+     "function": "food_industry_batch_quality_log_plan"},
+    {"area": "Têxtil, confecção e moda sustentável",
+     "status": "increment_30_done",
+     "function": "textile_garment_cutting_waste_plan"},
+    {"area": "Energia solar, baterias e eficiência",
+     "status": "increment_30_done",
+     "function": "solar_battery_generation_observation_plan"},
+    {"area": "Saneamento, água e resíduos municipais",
+     "status": "increment_30_done",
+     "function": "municipal_sanitation_report_draft_plan"},
+)
+
+
 def _result(level, decision, **kw):
     out = dict(_BASE)
     out.update({"level": level, "decision": decision})
@@ -185,10 +206,11 @@ def area_batches_catalog():
                    batch_b=[dict(row) for row in BATCH_B],
                    batch_c=[dict(row) for row in BATCH_C],
                    batch_d=[dict(row) for row in BATCH_D],
+                   batch_e=[dict(row) for row in BATCH_E],
                    functions=[row["function"]
                               for row in BATCH_A + BATCH_B
-                              + BATCH_C + BATCH_D],
-                   note="batches A, B, C and D close sixteen "
+                              + BATCH_C + BATCH_D + BATCH_E],
+                   note="batches A, B, C, D and E close twenty "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
                         "only")
@@ -1542,6 +1564,409 @@ def worker_ergonomics_workstation_check_plan(
              "approve adjustments")
 
 
+def food_industry_batch_quality_log_plan(
+        batches, technician_approved=False, technician_role="",
+        today_label=""):
+    """Food-industry batch quality log from declared readings.
+
+    Expired product, missing hygiene, water or refrigeration
+    stops the planned line. Temperature outside the declared
+    range alerts the named food technician; no food-safety
+    certification or production command here.
+    """
+    refused = _guard(batches, technician_role, today_label)
+    if refused:
+        return refused
+    if not isinstance(batches, (list, tuple)) or not batches:
+        return _result("yellow", "verify",
+                       detail="list batch labels")
+    try:
+        today = date.fromisoformat(today_label) if today_label \
+            else None
+    except ValueError:
+        return _result("yellow", "verify_today",
+                       detail="today_label must be YYYY-MM-DD")
+    rows, duplicates, seen = [], [], set()
+    for batch in batches:
+        if not isinstance(batch, dict):
+            return _result("yellow", "verify",
+                           detail="each batch is an object")
+        label = batch.get("batch_label")
+        ingredient = batch.get("ingredient_label", "")
+        temperature = _num(batch.get("chamber_temperature_c"))
+        temp_min = _num(batch.get("declared_min_c"))
+        temp_max = _num(batch.get("declared_max_c"))
+        hygiene = batch.get("hygiene_checked", False)
+        water_fridge = batch.get(
+            "water_refrigeration_checked", False)
+        expiry = batch.get("expiry_label", "")
+        condition = batch.get("condition", "normal")
+        if not _label(label) or not _label(ingredient) or \
+                temperature is None or temp_min is None or \
+                temp_max is None or temp_min > temp_max or \
+                not isinstance(hygiene, bool) or \
+                not isinstance(water_fridge, bool) or \
+                condition not in ("normal", "expired_product",
+                                  "no_hygiene", "no_water",
+                                  "no_refrigeration", "unknown"):
+            return _result(
+                "yellow", "verify_batch",
+                detail="batch/ingredient labels, declared "
+                       "temperature range with min <= max, "
+                       "true/false checks and known condition")
+        try:
+            expiry_date = date.fromisoformat(expiry) \
+                if expiry else None
+        except ValueError:
+            return _result("yellow", "verify_expiry",
+                           detail="expiry_label must be "
+                                  "YYYY-MM-DD")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "batch_label": clean,
+            "ingredient_label": ingredient.strip()[:80],
+            "chamber_temperature_c": temperature,
+            "declared_min_c": temp_min,
+            "declared_max_c": temp_max,
+            "hygiene_checked": hygiene,
+            "water_refrigeration_checked": water_fridge,
+            "expiry_label": expiry, "condition": condition,
+            "_expiry": expiry_date})
+    stop = [r["batch_label"] for r in rows
+            if r["condition"] in ("expired_product", "no_hygiene",
+                                  "no_water", "no_refrigeration")
+            or (today and r["_expiry"] and r["_expiry"] < today)]
+    unknown = [r["batch_label"] for r in rows
+               if r["condition"] == "unknown"]
+    out_range = [r["batch_label"] for r in rows
+                 if not r["declared_min_c"]
+                 <= r["chamber_temperature_c"]
+                 <= r["declared_max_c"]]
+    unchecked = [r["batch_label"] for r in rows
+                 if not r["hygiene_checked"]
+                 or not r["water_refrigeration_checked"]]
+    for row in rows:
+        row.pop("_expiry")
+    if stop:
+        level, decision = "red", "stop_line_call_technician"
+    elif not _label(technician_role):
+        level, decision = "yellow", "needs_named_technician"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_batch"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif out_range:
+        level, decision = "yellow", "verify_temperature_range"
+    elif unchecked:
+        level, decision = "yellow", "verify_hygiene_water_fridge"
+    elif technician_approved is not True:
+        level, decision = "yellow", "needs_technician_approval"
+    else:
+        level, decision = "green", "log_ready"
+    return _result(
+        level, decision, batches=rows, duplicates=duplicates,
+        stop_now=stop, unknown=unknown,
+        temperature_out_of_range=out_range, unchecked=unchecked,
+        technician_role=technician_role.strip()[:80]
+        if isinstance(technician_role, str) else "",
+        checklist=[
+            "each batch stays traceable to its ingredient "
+            "label; named food technician confirms good "
+            "practices and chamber/freezer temperatures",
+            "temperature outside the declared range alerts the "
+            "responsible technician; expired product stays out "
+            "of production and sale",
+            "missing hygiene, water or refrigeration stops the "
+            "planned line now; no food-safety certification, "
+            "recipe or dosage is given here",
+            "nothing is produced, sold, bought, paid or sent "
+            "here; the named technician approves production"],
+        note="quality log only; named technician approves")
+
+
+def textile_garment_cutting_waste_plan(
+        items, workshop_approved=False):
+    """Textile cutting plan from declared fabric quantities.
+
+    Fabric needed/remaining is arithmetic on declared metres.
+    Pattern not matching the fabric stops the cut; leftovers are
+    recorded for reuse, never automatic waste.
+    """
+    refused = _guard(items)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list fabric/garment labels")
+    rows, duplicates, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        label = item.get("fabric_label")
+        composition = item.get("composition_label", "")
+        available = _num(item.get("meters_available"))
+        pieces = _num(item.get("pieces"))
+        per_piece = _num(item.get("meters_per_piece"))
+        reuse = item.get("leftover_reuse_label", "")
+        pattern = item.get("pattern_matches_fabric", False)
+        sewing = item.get("sewing_checked", False)
+        condition = item.get("condition", "normal")
+        if not _label(label) or not _label(composition) or \
+                available is None or available < 0 or \
+                pieces is None or pieces < 0 or \
+                per_piece is None or per_piece < 0 or \
+                (reuse and not _label(reuse)) or \
+                not isinstance(pattern, bool) or \
+                not isinstance(sewing, bool) or \
+                condition not in ("normal", "pattern_mismatch",
+                                  "unknown"):
+            return _result(
+                "yellow", "verify_item",
+                detail="fabric/composition labels, "
+                       "non-negative declared metres/pieces, "
+                       "true/false checks and known condition")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        needed = round(pieces * per_piece, 3)
+        rows.append({
+            "fabric_label": clean,
+            "composition_label": composition.strip()[:80],
+            "meters_available": available, "pieces": pieces,
+            "meters_per_piece": per_piece,
+            "declared_meters_needed": needed,
+            "declared_meters_remaining": round(
+                available - needed, 3),
+            "leftover_reuse_label": reuse.strip()[:80]
+            if isinstance(reuse, str) else "",
+            "pattern_matches_fabric": pattern,
+            "sewing_checked": sewing, "condition": condition})
+    stop = [r["fabric_label"] for r in rows
+            if r["condition"] == "pattern_mismatch"
+            or not r["pattern_matches_fabric"]]
+    unknown = [r["fabric_label"] for r in rows
+               if r["condition"] == "unknown"]
+    short = [r["fabric_label"] for r in rows
+             if r["declared_meters_remaining"] < 0]
+    unchecked = [r["fabric_label"] for r in rows
+                 if not r["sewing_checked"]]
+    if stop:
+        level, decision = "red", "stop_cutting_verify_pattern"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_fabric"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif short:
+        level, decision = "yellow", "verify_fabric_shortage"
+    elif unchecked:
+        level, decision = "yellow", "verify_sewing_before_delivery"
+    elif workshop_approved is not True:
+        level, decision = "yellow", "needs_workshop_approval"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(
+        level, decision, items=rows, duplicates=duplicates,
+        stop_now=stop, unknown=unknown, fabric_short=short,
+        sewing_unchecked=unchecked,
+        checklist=[
+            "seamstress or workshop confirms composition, "
+            "metres per piece and sizes before any cut; "
+            "arithmetic uses declared numbers only",
+            "pattern measure not matching the fabric stops the "
+            "cut now; sewing is checked before delivery",
+            "leftovers are recorded for reuse, never automatic "
+            "waste; no price, sale or savings promise here",
+            "nothing is cut, sewn, bought, sold, paid or sent "
+            "here; workshop approves cut and quality"],
+        note="cutting plan only; workshop approves")
+
+
+def solar_battery_generation_observation_plan(
+        entries, installer_approved=False, installer_role=""):
+    """Solar/battery observation log from declared readings.
+
+    Generation share is arithmetic on declared kWh only, with
+    no savings promise. Exposed wire, burning smell or swollen
+    battery stops for the named electrician/installer; visual
+    inspection only, never roof or electrical work here.
+    """
+    refused = _guard(entries, installer_role)
+    if refused:
+        return refused
+    if not isinstance(entries, (list, tuple)) or not entries:
+        return _result("yellow", "verify",
+                       detail="list solar system labels")
+    rows, duplicates, seen = [], [], set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return _result("yellow", "verify",
+                           detail="each entry is an object")
+        label = entry.get("system_label")
+        consumption = _num(
+            entry.get("monthly_consumption_kwh"))
+        generation = _num(entry.get("monthly_generation_kwh"))
+        battery = _num(entry.get("battery_percent", 0))
+        visual = entry.get("visual_inspection_checked", False)
+        condition = entry.get("condition", "normal")
+        if not _label(label) or consumption is None or \
+                consumption < 0 or generation is None or \
+                generation < 0 or battery is None or \
+                not 0 <= battery <= 100 or \
+                not isinstance(visual, bool) or \
+                condition not in ("normal", "exposed_wire",
+                                  "burning_smell",
+                                  "swollen_battery", "unknown"):
+            return _result(
+                "yellow", "verify_entry",
+                detail="system label, non-negative declared "
+                       "kWh, battery 0-100, visual check "
+                       "true/false and known condition")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "system_label": clean,
+            "monthly_consumption_kwh": consumption,
+            "monthly_generation_kwh": generation,
+            "declared_generation_share_percent": round(
+                100 * generation / consumption, 2)
+            if consumption else None,
+            "battery_percent": battery,
+            "visual_inspection_checked": visual,
+            "condition": condition})
+    stop = [r["system_label"] for r in rows
+            if r["condition"] in ("exposed_wire", "burning_smell",
+                                  "swollen_battery")]
+    unknown = [r["system_label"] for r in rows
+               if r["condition"] == "unknown"]
+    unchecked = [r["system_label"] for r in rows
+                 if not r["visual_inspection_checked"]]
+    if stop:
+        level, decision = "red", "stop_call_installer_now"
+    elif not _label(installer_role):
+        level, decision = "yellow", "needs_named_installer"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_system"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif unchecked:
+        level, decision = "yellow", "verify_visual_inspection"
+    elif installer_approved is not True:
+        level, decision = "yellow", "needs_installer_approval"
+    else:
+        level, decision = "green", "log_ready"
+    return _result(
+        level, decision, entries=rows, duplicates=duplicates,
+        stop_now=stop, unknown=unknown,
+        visual_unchecked=unchecked,
+        installer_role=installer_role.strip()[:80]
+        if isinstance(installer_role, str) else "",
+        checklist=[
+            "owner records monthly consumption and daily/"
+            "monthly solar generation; share is arithmetic on "
+            "declared numbers, never a savings promise",
+            "cleaning and inspection are visual only, without "
+            "climbing on the roof; any electrical work stays "
+            "with the named electrician or installer",
+            "exposed wire, burning smell or swollen battery "
+            "stops here: call the named installer now, touch "
+            "nothing electrical",
+            "nothing is installed, switched, bought, paid or "
+            "sent here; named installer approves any "
+            "electrical change"],
+        note="observation log only; named installer approves")
+
+
+def municipal_sanitation_report_draft_plan(
+        reports, resident_approved=False):
+    """Municipal sanitation report draft; resident approves.
+
+    Street/reference labels only, never exposing a resident.
+    Open sewage near a school stops for the official agency
+    now; nothing is reported or sent by this plan.
+    """
+    refused = _guard(reports)
+    if refused:
+        return refused
+    if not isinstance(reports, (list, tuple)) or not reports:
+        return _result("yellow", "verify",
+                       detail="list sanitation report labels")
+    rows, duplicates, seen = [], [], set()
+    for report in reports:
+        if not isinstance(report, dict):
+            return _result("yellow", "verify",
+                           detail="each report is an object")
+        label = report.get("report_label")
+        category = report.get("category", "street_leak")
+        reference = report.get("street_reference_label", "")
+        agency = report.get("agency_label", "")
+        protocol = report.get("protocol_label", "")
+        condition = report.get("condition", "normal")
+        if not _label(label) or category not in (
+                "street_leak", "clogged_drain", "grease_trap",
+                "waste_collection") or not _label(reference) or \
+                not _label(agency) or \
+                (protocol and not _label(protocol)) or \
+                condition not in (
+                    "normal", "open_sewage_near_school",
+                    "unknown"):
+            return _result(
+                "yellow", "verify_report",
+                detail="report/street-reference/agency labels "
+                       "only (no resident name or contact), "
+                       "known category and condition")
+        clean = label.strip()[:80]
+        key = (clean.lower(), category)
+        if key in seen:
+            duplicates.append(clean)
+        seen.add(key)
+        rows.append({
+            "report_label": clean, "category": category,
+            "street_reference_label": reference.strip()[:80],
+            "agency_label": agency.strip()[:80],
+            "protocol_label": protocol.strip()[:80]
+            if isinstance(protocol, str) else "",
+            "condition": condition})
+    urgent = [r["report_label"] for r in rows
+              if r["condition"] == "open_sewage_near_school"]
+    unknown = [r["report_label"] for r in rows
+               if r["condition"] == "unknown"]
+    if urgent:
+        level, decision = "red", "notify_official_agency_now"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_report"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif resident_approved is not True:
+        level, decision = "yellow", "needs_resident_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(
+        level, decision, reports=rows, duplicates=duplicates,
+        urgent=urgent, unknown=unknown,
+        checklist=[
+            "resident or association confirms leak, clogged "
+            "drain, grease trap or collection problem with "
+            "street and reference, without exposing any "
+            "resident",
+            "protocol is recorded as a label and followed "
+            "until the responsible agency answers; drain map "
+            "updates only from confirmed reports",
+            "open sewage near a school stops here: notify the "
+            "official agency now through its official channel",
+            "nothing is reported, sent, scheduled, bought or "
+            "paid here; resident or association approves the "
+            "report to the agency"],
+        note="report draft only; resident approves")
+
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -1635,5 +2060,38 @@ def run_all_tests():
         employer_approved=True,
         professional_role="saude do trabalho")["level"]
         == "green")
+    checks.append(food_industry_batch_quality_log_plan(
+        [{"batch_label": "lote 1",
+          "ingredient_label": "ingrediente a",
+          "chamber_temperature_c": 4, "declared_min_c": 2,
+          "declared_max_c": 6, "hygiene_checked": True,
+          "water_refrigeration_checked": True,
+          "expiry_label": "2027-01-20"}],
+        technician_approved=True,
+        technician_role="responsavel tecnico",
+        today_label="2026-12-31")["level"] == "green")
+    checks.append(textile_garment_cutting_waste_plan(
+        [{"fabric_label": "tecido a",
+          "composition_label": "algodao",
+          "meters_available": 10, "pieces": 4,
+          "meters_per_piece": 2,
+          "leftover_reuse_label": "retalho para bolso",
+          "pattern_matches_fabric": True,
+          "sewing_checked": True}],
+        workshop_approved=True)["level"] == "green")
+    checks.append(solar_battery_generation_observation_plan(
+        [{"system_label": "sistema 1",
+          "monthly_consumption_kwh": 300,
+          "monthly_generation_kwh": 240,
+          "battery_percent": 80,
+          "visual_inspection_checked": True}],
+        installer_approved=True,
+        installer_role="instalador")["level"] == "green")
+    checks.append(municipal_sanitation_report_draft_plan(
+        [{"report_label": "vazamento esquina",
+          "category": "street_leak",
+          "street_reference_label": "rua a esquina rua b",
+          "agency_label": "orgao de saneamento"}],
+        resident_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

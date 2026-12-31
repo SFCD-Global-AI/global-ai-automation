@@ -117,7 +117,41 @@ plan-template-only.
   health professional; no diagnosis, no worker monitored.
 
 After batch D: 90/117 areas with a specific function, 27 still
-plan-template-only (batches E–K next).
+plan-template-only.
+
+## Batch E — increment 30 (v3.1719.0)
+
+- **Indústria de alimentos e qualidade** —
+  `food_industry_batch_quality_log_plan`: batch traceable to its
+  ingredient label, declared chamber/freezer temperature range and
+  hygiene/water/refrigeration checks; temperature outside the
+  declared range alerts the named food technician; expired product
+  or missing hygiene, water or refrigeration is red — stop the
+  planned line, expired product stays out of production and sale;
+  no food-safety certification here.
+- **Têxtil, confecção e moda sustentável** —
+  `textile_garment_cutting_waste_plan`: fabric composition/metres
+  and pieces arithmetic from declared numbers (needed/remaining),
+  leftover recorded for reuse, never automatic waste; pattern
+  measure not matching the fabric is red — stop the cut; sewing
+  checked before delivery, workshop approves cut and quality.
+- **Energia solar, baterias e eficiência** —
+  `solar_battery_generation_observation_plan`: monthly consumption
+  and solar generation log from declared kWh (generation share is
+  arithmetic only, no savings promise), battery percent, visual
+  inspection only without climbing on the roof; exposed wire,
+  burning smell or swollen battery is red — call the named
+  electrician/installer now, touch nothing electrical.
+- **Saneamento, água e resíduos municipais** —
+  `municipal_sanitation_report_draft_plan`: street leak, clogged
+  drain, grease-trap and waste-collection report draft with street/
+  reference labels only, without exposing any resident, protocol
+  label followed until the agency answers; open sewage near a
+  school is red — notify the official agency now; nothing is
+  reported or sent here, resident/association approves.
+
+After batch E: 94/117 areas with a specific function, 23 still
+plan-template-only (batches F–K next).
 
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
@@ -157,6 +191,20 @@ antes/depois registrada, apoio conferido; dor aumentando, tontura ou queda =
 parar o exercício, nunca aumentar carga por conta própria) e saúde do
 trabalhador e ergonomia (cadeira, tela, teclado e apoio dos pés conferidos,
 pausas registradas sem punir o trabalhador; dor persistente ou formigamento
-= procurar avaliação com profissional nomeado, sem diagnóstico). Tudo é plano,
+= procurar avaliação com profissional nomeado, sem diagnóstico). Lote E fecha
+indústria de alimentos e qualidade (lote rastreável até o ingrediente,
+temperatura da câmara na faixa declarada, higiene/água/refrigeração
+conferidos; produto vencido ou falta de higiene, água ou refrigeração = parar
+a linha planejada e chamar o responsável técnico nomeado), têxtil, confecção
+e moda sustentável (tecido por peça calculado dos números declarados, sobra
+registrada para reaproveito; molde que não bate com o tecido = parar o corte,
+costura conferida antes da entrega), energia solar, baterias e eficiência
+(consumo e geração registrados dos kWh declarados, sem promessa de economia,
+inspeção só visual sem subir no telhado; fio exposto, cheiro de queimado ou
+bateria inchada = chamar o eletricista/instalador nomeado e não tocar em nada
+elétrico) e saneamento, água e resíduos municipais (relato de vazamento,
+bueiro entupido, caixa de gordura e coleta com rua e referência, sem expor
+morador, protocolo acompanhado até a resposta do órgão; esgoto a céu aberto
+perto de escola = avisar o órgão oficial agora, nada enviado aqui). Tudo é plano,
 checklist e rascunho — nada executa, envia, compra ou gasta
 sozinho.

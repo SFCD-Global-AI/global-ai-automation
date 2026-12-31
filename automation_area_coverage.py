@@ -1221,8 +1221,8 @@ AREA_TEMPLATES = {
     'Indústria de alimentos e qualidade':
         {'area': 'Indústria de alimentos e qualidade',
          'template_id': 'area-industria-de-alimentos-e-qualidade',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:food_industry_batch_quality_log_plan',
          'inputs': ['lotes produzidos e ingredientes usados',
                     'temperatura de câmaras e freezers',
                     'boas práticas da produção do dia'],
@@ -1243,8 +1243,8 @@ AREA_TEMPLATES = {
     'Têxtil, confecção e moda sustentável':
         {'area': 'Têxtil, confecção e moda sustentável',
          'template_id': 'area-textil-confeccao-e-moda-sustentavel',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:textile_garment_cutting_waste_plan',
          'inputs': ['tecidos por composição e metragem',
                     'peças e tamanhos a cortar',
                     'sobras de tecido para reaproveitar'],
@@ -1283,8 +1283,8 @@ AREA_TEMPLATES = {
     'Energia solar, baterias e eficiência':
         {'area': 'Energia solar, baterias e eficiência',
          'template_id': 'area-energia-solar-baterias-e-eficiencia',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:solar_battery_generation_observation_plan',
          'inputs': ['conta de luz e consumo mensal',
                     'geração solar diária e mensal registrada',
                     'painéis e bateria instalados'],
@@ -1304,8 +1304,8 @@ AREA_TEMPLATES = {
     'Saneamento, água e resíduos municipais':
         {'area': 'Saneamento, água e resíduos municipais',
          'template_id': 'area-saneamento-agua-e-residuos-municipais',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:municipal_sanitation_report_draft_plan',
          'inputs': ['vazamentos na rua e bueiros entupidos do bairro',
                     'caixa de gordura de restaurantes',
                     'protocolos abertos no órgão responsável'],

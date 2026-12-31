@@ -1,4 +1,4 @@
-"""Batches A+B+C+D demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture, world contexts, pregnancy/babies, rehabilitation, ergonomics (plan only).
+"""Batches A+B+C+D+E demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture, world contexts, pregnancy/babies, rehabilitation, ergonomics, food industry, textile, solar/batteries, municipal sanitation (plan only).
 
 Run: python3 examples/area_batches_demo.py
 """
@@ -117,6 +117,44 @@ def main():
                   "break_recorded": True}],
                 employer_approved=True,
                 professional_role="saude do trabalho"),
+        "food_industry":
+            batches.food_industry_batch_quality_log_plan(
+                [{"batch_label": "lote 1",
+                  "ingredient_label": "ingrediente a",
+                  "chamber_temperature_c": 4,
+                  "declared_min_c": 2, "declared_max_c": 6,
+                  "hygiene_checked": True,
+                  "water_refrigeration_checked": True,
+                  "expiry_label": "2027-01-20"}],
+                technician_approved=True,
+                technician_role="responsavel tecnico",
+                today_label="2026-12-31"),
+        "textile": batches.textile_garment_cutting_waste_plan(
+            [{"fabric_label": "tecido a",
+              "composition_label": "algodao",
+              "meters_available": 10, "pieces": 4,
+              "meters_per_piece": 2,
+              "leftover_reuse_label": "retalho para bolso",
+              "pattern_matches_fabric": True,
+              "sewing_checked": True}],
+            workshop_approved=True),
+        "solar":
+            batches.solar_battery_generation_observation_plan(
+                [{"system_label": "sistema 1",
+                  "monthly_consumption_kwh": 300,
+                  "monthly_generation_kwh": 240,
+                  "battery_percent": 80,
+                  "visual_inspection_checked": True}],
+                installer_approved=True,
+                installer_role="instalador"),
+        "sanitation":
+            batches.municipal_sanitation_report_draft_plan(
+                [{"report_label": "vazamento esquina",
+                  "category": "street_leak",
+                  "street_reference_label":
+                      "rua a esquina rua b",
+                  "agency_label": "orgao de saneamento"}],
+                resident_approved=True),
         "self_check": batches.run_all_tests(),
     }, ensure_ascii=False, indent=2))
 
