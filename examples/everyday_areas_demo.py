@@ -278,5 +278,24 @@ print(json.dumps({
         areas.shop_window_sign_checklist_draft_plan(
             [{"sign_label": "placa da vitrine", "condition": "good",
               "location_label": "vitrine"}], owner_approved=True),
+    "concert_visit":
+        areas.accessible_concert_visit_checklist_plan(
+            "concerto de sabado", ["assento acessivel"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "bicycle_repair_point":
+        areas.community_bicycle_repair_point_checklist_plan(
+            "reparo de bicicletas da praca", 4, 4,
+            official_sources=["official: defesa civil"],
+            features=["bancos"]),
+    "wheelbarrow_log":
+        areas.wheelbarrow_observation_log_draft_plan(
+            [{"date": "2026-12-31", "barrow_label": "carrinho 1",
+              "area_label": "horta", "condition": "good"}],
+            owner_approved=True),
+    "counter_bell":
+        areas.shop_counter_bell_checklist_draft_plan(
+            [{"bell_label": "campainha do balcao",
+              "condition": "good", "location_label": "balcao"}],
+            owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
