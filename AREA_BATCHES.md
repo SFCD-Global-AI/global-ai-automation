@@ -56,7 +56,37 @@ plan-template-only.
   nothing posted, shared, hidden or deleted here.
 
 After batch B: 82/117 areas with a specific function, 35 still
-plan-template-only (batches C–K next).
+plan-template-only.
+
+## Batch C — increment 28 (v3.1717.0)
+
+- **Serviços públicos e cidadania** —
+  `public_services_citizenship_deadline_plan`: document/tax/benefit/
+  appointment deadlines and required documents only from a named
+  official agency source, protocol recorded as a label with date and
+  agency; citizen approves and does the service at the agency, no
+  personal data sent, nothing submitted, scheduled or paid here.
+- **Meio ambiente e natureza** —
+  `environment_home_habits_observation_plan`: monthly energy/water,
+  recycling by type and plastic-reduction log from declared
+  quantities (arithmetic totals only); hazardous waste is red —
+  official special collection only; cleanup only with gloves, water
+  and a named supervisor; no planet-saving promise.
+- **Esporte, lazer e turismo** —
+  `sport_leisure_tourism_activity_checklist_plan`: gradual training,
+  hike backpack/water/route and match-time checklist; pain,
+  dizziness or extreme heat is red — stop and seek a named
+  professional; high intensity needs a named professional; no
+  training or medical prescription, nothing booked or paid here.
+- **Cultura, mídia e criação** —
+  `culture_media_creation_rights_draft_plan`: script/book-club/music/
+  image/video draft with rights and author-credit review; missing or
+  unknown permission stops use of another person's work, recorded
+  permission/public domain needs the credit label; creator approves,
+  nothing published here.
+
+After batch C: 86/117 areas with a specific function, 31 still
+plan-template-only (batches D–K next).
 
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
@@ -75,6 +105,15 @@ mobilidade pessoal (trajeto, rodízio e celular fora da mão, sem
 dirigir nem rastrear), clima no dia a dia (previsão oficial
 declarada; tempestade = seguir orientação oficial) e privacidade e
 dados (quem pode ver, consentimento de imagem, endereço/placa fora
-do público; dono decide, nada apagado aqui). Tudo é plano,
+do público; dono decide, nada apagado aqui). Lote C fecha serviços
+públicos e cidadania (prazos e documentos só da fonte oficial do
+órgão, protocolo como rótulo, cidadão faz o atendimento, nenhum
+dado pessoal enviado), meio ambiente e natureza (registro de
+energia/água/reciclável/plástico com quantidades declaradas; resíduo
+perigoso só na coleta especial oficial), esporte, lazer e turismo
+(treino gradual, água e rota conferidos; dor, tontura ou calor
+extremo = parar e procurar profissional nomeado) e cultura, mídia e
+criação (rascunho com direitos e crédito do autor; sem permissão
+registrada não usa obra de outra pessoa, nada publicado aqui). Tudo é plano,
 checklist e rascunho — nada executa, envia, compra ou gasta
 sozinho.

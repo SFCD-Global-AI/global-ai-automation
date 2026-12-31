@@ -1,4 +1,4 @@
-"""Batches A+B demo: family, office, fishing, wellbeing, university, mobility, weather, privacy (plan only).
+"""Batches A+B+C demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture (plan only).
 
 Run: python3 examples/area_batches_demo.py
 """
@@ -59,6 +59,33 @@ def main():
             [{"item_label": "foto familia",
               "audience": "friends", "image_consent": True}],
             owner_approved=True),
+        "public_services":
+            batches.public_services_citizenship_deadline_plan(
+                [{"item_label": "renovar documento",
+                  "agency_label": "orgao oficial",
+                  "official_source_label": "official:gov",
+                  "due_label": "2027-01-20"}],
+                citizen_approved=True,
+                today_label="2026-12-31"),
+        "environment":
+            batches.environment_home_habits_observation_plan(
+                [{"entry_label": "reciclavel",
+                  "category": "recycling",
+                  "declared_quantity": 2, "unit": "kg"}],
+                owner_approved=True),
+        "sport":
+            batches.sport_leisure_tourism_activity_checklist_plan(
+                [{"activity_label": "caminhada",
+                  "category": "hike", "duration_minutes": 60,
+                  "water_checked": True,
+                  "route_checked": True}],
+                participant_approved=True),
+        "culture":
+            batches.culture_media_creation_rights_draft_plan(
+                [{"project_label": "curta",
+                  "category": "script",
+                  "rights_status": "own_work"}],
+                creator_approved=True),
         "self_check": batches.run_all_tests(),
     }, ensure_ascii=False, indent=2))
 

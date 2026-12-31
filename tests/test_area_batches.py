@@ -204,17 +204,17 @@ class BatchATests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 8)
+        self.assertEqual(len(catalog["functions"]), 12)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 82,
-                          "plan_template": 35})
+                         {"specific_function": 86,
+                          "plan_template": 31})
 
     def test_self_check(self):
         r = batches.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (8, 8))
+        self.assertEqual((r["checks"], r["passed"]), (12, 12))
 
 class BatchBTests(unittest.TestCase):
     def test_university_green_and_gates(self):
@@ -347,6 +347,143 @@ class BatchBTests(unittest.TestCase):
                  "activity_label": "passeio"}),
             batches.privacy_data_sharing_review_plan(
                 [{"item_label": "foto"}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends",
+                         "deletes", "moves_robot",
+                         "tracks_people", "execution_allowed",
+                         "network_opened"):
+                self.assertFalse(result[flag])
+
+
+class BatchCTests(unittest.TestCase):
+    def test_public_services_green_and_gates(self):
+        item = {"item_label": "renovar documento",
+                "agency_label": "orgao oficial",
+                "official_source_label": "official:gov",
+                "due_label": "2027-01-20",
+                "documents_label": "documentos do edital"}
+        r = batches.public_services_citizenship_deadline_plan(
+            [item], citizen_approved=True,
+            today_label="2026-12-31")
+        self.assertEqual(r["level"], "green")
+        self.assertIn("official agency source",
+                      str(r["checklist"]))
+        self.assertEqual(
+            batches.public_services_citizenship_deadline_plan(
+                [dict(item, due_label="2026-12-01")],
+                citizen_approved=True,
+                today_label="2026-12-31")["decision"],
+            "verify_overdue_deadline")
+        self.assertEqual(
+            batches.public_services_citizenship_deadline_plan(
+                [item])["decision"], "needs_citizen_approval")
+        for items in ([], [dict(item,
+                                 official_source_label="site qualquer")],
+                      [dict(item, category="favor")],
+                      [dict(item, due_label="amanha")]):
+            self.assertEqual(
+                batches.public_services_citizenship_deadline_plan(
+                    items)["level"], "yellow")
+
+    def test_environment_green_totals_hazardous_red(self):
+        entry = {"entry_label": "reciclavel",
+                 "category": "recycling",
+                 "declared_quantity": 2, "unit": "kg"}
+        r = batches.environment_home_habits_observation_plan(
+            [entry, dict(entry, entry_label="papelao",
+                         declared_quantity=1.5)],
+            owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["declared_totals"]["recycling:kg"], 3.5)
+        r = batches.environment_home_habits_observation_plan(
+            [dict(entry, condition="hazardous_waste")],
+            owner_approved=True)
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "special_collection_only"))
+        self.assertEqual(
+            batches.environment_home_habits_observation_plan(
+                [entry])["decision"], "needs_owner_approval")
+        for entries in ([], [dict(entry, unit="sacos")],
+                        [dict(entry, declared_quantity=-1)]):
+            self.assertEqual(
+                batches.environment_home_habits_observation_plan(
+                    entries)["level"], "yellow")
+
+    def test_sport_green_stop_red_gates(self):
+        act = {"activity_label": "trilha", "category": "hike",
+               "intensity": "moderate", "duration_minutes": 90,
+               "water_checked": True, "route_checked": True}
+        r = batches.sport_leisure_tourism_activity_checklist_plan(
+            [act], participant_approved=True)
+        self.assertEqual(r["level"], "green")
+        for condition in ("pain", "dizziness", "extreme_heat"):
+            r = batches.sport_leisure_tourism_activity_checklist_plan(
+                [dict(act, condition=condition)],
+                participant_approved=True)
+            self.assertEqual((r["level"], r["decision"]),
+                             ("red", "stop_seek_professional"))
+        self.assertEqual(
+            batches.sport_leisure_tourism_activity_checklist_plan(
+                [dict(act, water_checked=False)],
+                participant_approved=True)["decision"],
+            "verify_water_route")
+        self.assertEqual(
+            batches.sport_leisure_tourism_activity_checklist_plan(
+                [dict(act, intensity="high")],
+                participant_approved=True)["decision"],
+            "needs_named_professional")
+        self.assertEqual(
+            batches.sport_leisure_tourism_activity_checklist_plan(
+                [act])["decision"], "needs_participant_approval")
+        for acts in ([], [dict(act, category="luta")],
+                     [dict(act, duration_minutes=-5)]):
+            self.assertEqual(
+                batches.sport_leisure_tourism_activity_checklist_plan(
+                    acts)["level"], "yellow")
+
+    def test_culture_green_permission_credit_gates(self):
+        proj = {"project_label": "curta", "category": "script",
+                "rights_status": "own_work"}
+        r = batches.culture_media_creation_rights_draft_plan(
+            [proj], creator_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertIn("author credit", str(r["checklist"]))
+        self.assertEqual(
+            batches.culture_media_creation_rights_draft_plan(
+                [dict(proj, category="music",
+                      rights_status="permission_missing")],
+                creator_approved=True)["decision"],
+            "verify_permission")
+        self.assertEqual(
+            batches.culture_media_creation_rights_draft_plan(
+                [dict(proj, category="image",
+                      rights_status="permission_recorded")],
+                creator_approved=True)["decision"],
+            "verify_author_credit")
+        self.assertEqual(
+            batches.culture_media_creation_rights_draft_plan(
+                [proj])["decision"], "needs_creator_approval")
+        for projects in ([], [dict(proj, category="copia")],
+                         [dict(proj, date_label="amanha")]):
+            self.assertEqual(
+                batches.culture_media_creation_rights_draft_plan(
+                    projects)["level"], "yellow")
+
+    def test_batch_c_nothing_executes(self):
+        results = [
+            batches.public_services_citizenship_deadline_plan(
+                [{"item_label": "documento",
+                  "agency_label": "orgao",
+                  "official_source_label": "official:gov"}]),
+            batches.environment_home_habits_observation_plan(
+                [{"entry_label": "reciclavel"}]),
+            batches.sport_leisure_tourism_activity_checklist_plan(
+                [{"activity_label": "caminhada",
+                  "water_checked": True}]),
+            batches.culture_media_creation_rights_draft_plan(
+                [{"project_label": "curta",
+                  "rights_status": "own_work"}]),
         ]
         for result in results:
             for flag in ("executes", "sends", "spends",

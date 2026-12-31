@@ -934,8 +934,8 @@ AREA_TEMPLATES = {
     'Serviços públicos e cidadania':
         {'area': 'Serviços públicos e cidadania',
          'template_id': 'area-servicos-publicos-e-cidadania',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:public_services_citizenship_deadline_plan',
          'inputs': ['documento a renovar e órgão responsável',
                     'protocolos de atendimentos anteriores',
                     'impostos e taxas com vencimento anual'],
@@ -954,8 +954,8 @@ AREA_TEMPLATES = {
     'Meio ambiente e natureza':
         {'area': 'Meio ambiente e natureza',
          'template_id': 'area-meio-ambiente-e-natureza',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:environment_home_habits_observation_plan',
          'inputs': ['consumo de energia e água do mês',
                     'lixo reciclável separado em casa',
                     'plástico das compras do mercado'],
@@ -974,8 +974,8 @@ AREA_TEMPLATES = {
     'Esporte, lazer e turismo':
         {'area': 'Esporte, lazer e turismo',
          'template_id': 'area-esporte-lazer-e-turismo',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:sport_leisure_tourism_activity_checklist_plan',
          'inputs': ['treino de corrida ou esporte da semana',
                     'mochila de trilha e destino',
                     'partidas e horários com amigos'],
@@ -995,8 +995,8 @@ AREA_TEMPLATES = {
     'Cultura, mídia e criação':
         {'area': 'Cultura, mídia e criação',
          'template_id': 'area-cultura-midia-e-criacao',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:culture_media_creation_rights_draft_plan',
          'inputs': ['roteiro de curta ou ideia de criação',
                     'livros lidos e clube de leitura',
                     'direitos de imagem e música declarados'],

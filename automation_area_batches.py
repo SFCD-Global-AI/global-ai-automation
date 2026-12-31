@@ -3,7 +3,9 @@
 Increment 26 / batch A: family and children, office/administration,
 fishing/aquaculture and mental wellbeing. Increment 27 / batch B:
 university/research, personal mobility, daily weather and
-privacy/data. Plan/checklist/draft only:
+privacy/data. Increment 28 / batch C: public services/citizenship,
+environment/nature, sport/leisure/tourism and culture/media.
+Plan/checklist/draft only:
 nothing executes, sends, spends, deletes, moves a robot or tracks a
 person. Children are never tracked and no child data leaves the plan;
 office confidential items stay out of shared summaries; fish-farm
@@ -18,10 +20,10 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1716.0"
+__version__ = "3.1717.0"
 
 __all__ = [
-    "BATCH_A", "BATCH_B", "area_batches_catalog",
+    "BATCH_A", "BATCH_B", "BATCH_C", "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
     "fish_aquaculture_tank_observation_log_plan",
@@ -30,6 +32,10 @@ __all__ = [
     "personal_mobility_trip_checklist_plan",
     "daily_weather_outfit_walk_plan",
     "privacy_data_sharing_review_plan",
+    "public_services_citizenship_deadline_plan",
+    "environment_home_habits_observation_plan",
+    "sport_leisure_tourism_activity_checklist_plan",
+    "culture_media_creation_rights_draft_plan",
     "run_all_tests",
 ]
 
@@ -75,6 +81,22 @@ BATCH_B = (
     {"area": "Privacidade e dados",
      "status": "increment_27_done",
      "function": "privacy_data_sharing_review_plan"},
+)
+
+
+BATCH_C = (
+    {"area": "Serviços públicos e cidadania",
+     "status": "increment_28_done",
+     "function": "public_services_citizenship_deadline_plan"},
+    {"area": "Meio ambiente e natureza",
+     "status": "increment_28_done",
+     "function": "environment_home_habits_observation_plan"},
+    {"area": "Esporte, lazer e turismo",
+     "status": "increment_28_done",
+     "function": "sport_leisure_tourism_activity_checklist_plan"},
+    {"area": "Cultura, mídia e criação",
+     "status": "increment_28_done",
+     "function": "culture_media_creation_rights_draft_plan"},
 )
 
 
@@ -139,9 +161,11 @@ def area_batches_catalog():
     return _result("green", "catalog",
                    batch_a=[dict(row) for row in BATCH_A],
                    batch_b=[dict(row) for row in BATCH_B],
+                   batch_c=[dict(row) for row in BATCH_C],
                    functions=[row["function"]
-                              for row in BATCH_A + BATCH_B],
-                   note="batches A and B close eight "
+                              for row in BATCH_A + BATCH_B
+                              + BATCH_C],
+                   note="batches A, B and C close twelve "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
                         "only")
@@ -767,6 +791,355 @@ def privacy_data_sharing_review_plan(
         note="review only; owner approves every change")
 
 
+def public_services_citizenship_deadline_plan(
+        items, citizen_approved=False, today_label=""):
+    """Public-service deadlines from named official sources only.
+
+    The citizen does the service at the agency; no personal data
+    is sent and nothing is submitted, scheduled or paid here.
+    """
+    refused = _guard(items, today_label)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list public-service labels")
+    try:
+        today = date.fromisoformat(today_label) if today_label \
+            else None
+    except ValueError:
+        return _result("yellow", "verify_today",
+                       detail="today_label must be YYYY-MM-DD")
+    rows, duplicates, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        label = item.get("item_label")
+        category = item.get("category", "document_renewal")
+        agency = item.get("agency_label", "")
+        source = item.get("official_source_label", "")
+        due = item.get("due_label", "")
+        documents = item.get("documents_label", "")
+        protocol = item.get("protocol_label", "")
+        if not _label(label) or category not in (
+                "document_renewal", "tax_fee", "benefit",
+                "appointment") or not _label(agency) or \
+                not isinstance(source, str) or \
+                not source.startswith("official:") or \
+                not _label(source[9:]) or \
+                (documents and not _label(documents)) or \
+                (protocol and not _label(protocol)):
+            return _result(
+                "yellow", "verify_item",
+                detail="item/agency/documents/protocol labels "
+                       "only (no personal data), known category "
+                       "and official:<source> label")
+        try:
+            due_date = date.fromisoformat(due) if due else None
+        except ValueError:
+            return _result("yellow", "verify_due",
+                           detail="due_label must be YYYY-MM-DD")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"item_label": clean, "category": category,
+                     "agency_label": agency.strip()[:80],
+                     "official_source_label": source.strip()[:100],
+                     "due_label": due,
+                     "documents_label": documents.strip()[:80]
+                     if isinstance(documents, str) else "",
+                     "protocol_label": protocol.strip()[:80]
+                     if isinstance(protocol, str) else "",
+                     "_due": due_date})
+    overdue = [r["item_label"] for r in rows
+               if today and r["_due"] and r["_due"] < today]
+    for row in rows:
+        row.pop("_due")
+    if duplicates:
+        level, decision = "yellow", "verify_duplicate_item"
+    elif overdue:
+        level, decision = "yellow", "verify_overdue_deadline"
+    elif citizen_approved is not True:
+        level, decision = "yellow", "needs_citizen_approval"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(
+        level, decision, items=rows, duplicates=duplicates,
+        overdue=overdue,
+        checklist=[
+            "citizen confirms documents, deadlines, taxes and "
+            "fees only on the named official agency source; "
+            "stop if the site is not the official one",
+            "record each protocol with date and agency as a "
+            "label; no personal data is sent by this plan",
+            "citizen approves and does the service at the "
+            "agency; qualified professional for legal or tax "
+            "questions",
+            "nothing is submitted, scheduled, sent, bought or "
+            "paid here"],
+        note="plan only; citizen approves and attends")
+
+
+def environment_home_habits_observation_plan(
+        entries, owner_approved=False):
+    """Home environment habits log from declared quantities.
+
+    Totals are arithmetic on declared values only. Hazardous
+    waste stops for special collection; no planet-saving promise.
+    """
+    refused = _guard(entries)
+    if refused:
+        return refused
+    if not isinstance(entries, (list, tuple)) or not entries:
+        return _result("yellow", "verify",
+                       detail="list environment entry labels")
+    rows, duplicates, seen = [], [], set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return _result("yellow", "verify",
+                           detail="each entry is an object")
+        label = entry.get("entry_label")
+        category = entry.get("category", "recycling")
+        quantity = _num(entry.get("declared_quantity", 0))
+        unit = entry.get("unit", "items")
+        condition = entry.get("condition", "normal")
+        if not _label(label) or category not in (
+                "energy", "water", "recycling", "plastic",
+                "cleanup") or quantity is None or quantity < 0 or \
+                unit not in ("kwh", "liters", "kg", "items") or \
+                condition not in ("normal", "hazardous_waste",
+                                  "unknown"):
+            return _result(
+                "yellow", "verify_entry",
+                detail="entry label, known category/unit/"
+                       "condition and non-negative declared "
+                       "quantity")
+        clean = label.strip()[:80]
+        key = (clean.lower(), category)
+        if key in seen:
+            duplicates.append(clean)
+        seen.add(key)
+        rows.append({"entry_label": clean, "category": category,
+                     "declared_quantity": quantity, "unit": unit,
+                     "condition": condition})
+    hazardous = [r["entry_label"] for r in rows
+                 if r["condition"] == "hazardous_waste"]
+    unknown = [r["entry_label"] for r in rows
+               if r["condition"] == "unknown"]
+    totals = {}
+    for row in rows:
+        key = row["category"] + ":" + row["unit"]
+        totals[key] = round(totals.get(key, 0)
+                            + row["declared_quantity"], 3)
+    if hazardous:
+        level, decision = "red", "special_collection_only"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_entry"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "log_ready"
+    return _result(
+        level, decision, entries=rows, duplicates=duplicates,
+        hazardous=hazardous, unknown=unknown,
+        declared_totals=totals,
+        checklist=[
+            "resident or group confirms monthly energy/water "
+            "use, recycling separated by type and plastic "
+            "reduction measured in shopping",
+            "hazardous waste stops here and goes only to the "
+            "official special collection; never mix it with "
+            "household recycling",
+            "cleanup mutirao only with gloves, water and a "
+            "named supervisor; stop in strong rain or site risk",
+            "no promise of saving the planet alone; nothing is "
+            "discarded, bought, paid or sent here"],
+        note="observation log only; owner approves habits")
+
+
+def sport_leisure_tourism_activity_checklist_plan(
+        activities, participant_approved=False,
+        professional_role=""):
+    """Sport/leisure/tourism activity checklist.
+
+    Pain, dizziness or extreme heat stops the activity for a
+    named professional. No training or medical prescription.
+    """
+    refused = _guard(activities, professional_role)
+    if refused:
+        return refused
+    if not isinstance(activities, (list, tuple)) or \
+            not activities:
+        return _result("yellow", "verify",
+                       detail="list activity labels")
+    rows, duplicates, seen = [], [], set()
+    for activity in activities:
+        if not isinstance(activity, dict):
+            return _result("yellow", "verify",
+                           detail="each activity is an object")
+        label = activity.get("activity_label")
+        category = activity.get("category", "training")
+        intensity = activity.get("intensity", "light")
+        duration = _num(activity.get("duration_minutes", 0))
+        water = activity.get("water_checked", False)
+        route = activity.get("route_checked", False)
+        condition = activity.get("condition", "normal")
+        if not _label(label) or category not in (
+                "training", "hike", "match", "trip") or \
+                intensity not in ("light", "moderate", "high") or \
+                duration is None or duration < 0 or \
+                not isinstance(water, bool) or \
+                not isinstance(route, bool) or \
+                condition not in ("normal", "pain", "dizziness",
+                                  "extreme_heat", "unknown"):
+            return _result(
+                "yellow", "verify_activity",
+                detail="activity label, known category/intensity/"
+                       "condition, non-negative duration and "
+                       "true/false checks")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"activity_label": clean,
+                     "category": category,
+                     "intensity": intensity,
+                     "duration_minutes": duration,
+                     "water_checked": water,
+                     "route_checked": route,
+                     "condition": condition})
+    stop = [r["activity_label"] for r in rows
+            if r["condition"] in ("pain", "dizziness",
+                                  "extreme_heat")]
+    unknown = [r["activity_label"] for r in rows
+               if r["condition"] == "unknown"]
+    unchecked = [r["activity_label"] for r in rows
+                 if not r["water_checked"]
+                 or (r["category"] in ("hike", "trip")
+                     and not r["route_checked"])]
+    high = [r["activity_label"] for r in rows
+            if r["intensity"] == "high"]
+    if stop:
+        level, decision = "red", "stop_seek_professional"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_activity"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif unchecked:
+        level, decision = "yellow", "verify_water_route"
+    elif high and not _label(professional_role):
+        level, decision = "yellow", "needs_named_professional"
+    elif participant_approved is not True:
+        level, decision = "yellow", "needs_participant_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(
+        level, decision, activities=rows,
+        duplicates=duplicates, stop_now=stop, unknown=unknown,
+        water_route_unchecked=unchecked,
+        professional_role=professional_role.strip()[:80]
+        if isinstance(professional_role, str) else "",
+        checklist=[
+            "participant confirms gradual training load, hike "
+            "backpack, water, sun protection and route before "
+            "leaving; match times agreed with friends",
+            "pain, dizziness or extreme heat stops the "
+            "activity now; a named qualified professional "
+            "decides injury or health questions",
+            "no training or medical prescription is given "
+            "here; participant approves before anything is "
+            "booked, bought or paid",
+            "nothing is booked, bought, paid, sent or tracked "
+            "here"],
+        note="checklist only; participant approves activity")
+
+
+def culture_media_creation_rights_draft_plan(
+        projects, creator_approved=False):
+    """Culture/media creation draft with rights/credit review.
+
+    Missing or unknown permission stops use of another person's
+    image/music/work. Nothing is published here.
+    """
+    refused = _guard(projects)
+    if refused:
+        return refused
+    if not isinstance(projects, (list, tuple)) or not projects:
+        return _result("yellow", "verify",
+                       detail="list project labels")
+    rows, duplicates, seen = [], [], set()
+    for project in projects:
+        if not isinstance(project, dict):
+            return _result("yellow", "verify",
+                           detail="each project is an object")
+        label = project.get("project_label")
+        category = project.get("category", "script")
+        rights = project.get("rights_status", "unknown")
+        credit = project.get("credit_label", "")
+        when = project.get("date_label", "")
+        if not _label(label) or category not in (
+                "script", "book_club", "music", "image",
+                "video") or rights not in (
+                "own_work", "permission_recorded",
+                "public_domain", "permission_missing",
+                "unknown") or (credit and not _label(credit)):
+            return _result(
+                "yellow", "verify_project",
+                detail="project/credit labels only, known "
+                       "category and rights status")
+        try:
+            date.fromisoformat(when) if when else None
+        except ValueError:
+            return _result("yellow", "verify_date",
+                           detail="date_label must be YYYY-MM-DD")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"project_label": clean,
+                     "category": category,
+                     "rights_status": rights,
+                     "credit_label": credit.strip()[:80]
+                     if isinstance(credit, str) else "",
+                     "date_label": when})
+    missing = [r["project_label"] for r in rows
+               if r["rights_status"] in ("permission_missing",
+                                         "unknown")]
+    uncredited = [r["project_label"] for r in rows
+                  if r["rights_status"] in (
+                      "permission_recorded", "public_domain")
+                  and not r["credit_label"]]
+    if duplicates:
+        level, decision = "yellow", "verify_duplicate_project"
+    elif missing:
+        level, decision = "yellow", "verify_permission"
+    elif uncredited:
+        level, decision = "yellow", "verify_author_credit"
+    elif creator_approved is not True:
+        level, decision = "yellow", "needs_creator_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(
+        level, decision, projects=rows, duplicates=duplicates,
+        permission_missing=missing, credit_missing=uncredited,
+        checklist=[
+            "creator confirms the script/creation draft does "
+            "not copy another person's work; book club date "
+            "and book agreed with the group",
+            "image, music or work by another person only with "
+            "recorded permission; author credit is registered "
+            "before any use",
+            "creator approves the draft and any publication "
+            "outside this plan; qualified professional for "
+            "legal rights questions",
+            "nothing is published, sent, bought or paid here"],
+        note="draft only; creator approves rights and credit")
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -811,5 +1184,26 @@ def run_all_tests():
         [{"item_label": "foto familia", "audience": "friends",
           "image_consent": True}],
         owner_approved=True)["level"] == "green")
+    checks.append(public_services_citizenship_deadline_plan(
+        [{"item_label": "renovar documento",
+          "agency_label": "orgao oficial",
+          "official_source_label": "official:gov",
+          "due_label": "2027-01-20"}],
+        citizen_approved=True,
+        today_label="2026-12-31")["level"] == "green")
+    checks.append(environment_home_habits_observation_plan(
+        [{"entry_label": "reciclavel", "category": "recycling",
+          "declared_quantity": 2, "unit": "kg"}],
+        owner_approved=True)["level"] == "green")
+    checks.append(
+        sport_leisure_tourism_activity_checklist_plan(
+            [{"activity_label": "caminhada",
+              "category": "hike", "duration_minutes": 60,
+              "water_checked": True, "route_checked": True}],
+            participant_approved=True)["level"] == "green")
+    checks.append(culture_media_creation_rights_draft_plan(
+        [{"project_label": "curta", "category": "script",
+          "rights_status": "own_work"}],
+        creator_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}
