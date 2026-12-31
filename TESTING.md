@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,145 |
+| Automated tests | 4,160 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -511,8 +511,12 @@ Increment 40 (owner queue item 6): delivery + logistics robots (8 scenarios/10 r
 
 ## v3.1731.0 (2026-12-31, local)
 
-Increment 41 (owner-approved): classroom teacher robots, separate from teaching + library (8 scenarios/10 roles; guided lesson, reading, language, math practice, sealed science observation, lesson/visual/practice preparation), delivery/preparation apart (tested), human teacher always responsible/present, never grades/disciplines/supervises alone/collects child data. 15 new tests. Full suite: 4,145 tests.
+Increment 41 (owner-approved): classroom teacher robots, separate from teaching + library (8 scenarios/10 roles; guided lesson, reading, language, math practice, sealed science observation, lesson/visual/practice preparation), delivery/preparation apart (tested), human teacher always responsible/present, never grades/disciplines/supervises alone/collects child data. 15 new tests. Full suite: 4,160 tests.
 
 ## v3.1731.0 (2026-12-31, local)
 
-Increment 42: infrastructure inspection robots (bridges/tunnels vs power plants apart, 8/10, survey labels only, licensed engineer/operator, never repair/enter/switch/operate). 15 new tests. Full suite: 4,145 tests.
+Increment 42: infrastructure inspection robots (bridges/tunnels vs power plants apart, 8/10, survey labels only, licensed engineer/operator, never repair/enter/switch/operate). 15 new tests. Full suite: 4,160 tests.
+
+## v3.1732.0 (2026-12-31, local)
+
+Increment 43: reforestation / planting robots (domains apart, 8 scenarios/10 roles, named responsible person, red tasks professional/owner-only). 15 new tests. Full suite: 4,160 tests.
