@@ -204,17 +204,17 @@ class BatchATests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 20)
+        self.assertEqual(len(catalog["functions"]), 24)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 94,
-                          "plan_template": 23})
+                         {"specific_function": 98,
+                          "plan_template": 19})
 
     def test_self_check(self):
         r = batches.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (20, 20))
+        self.assertEqual((r["checks"], r["passed"]), (24, 24))
 
 class BatchBTests(unittest.TestCase):
     def test_university_green_and_gates(self):
@@ -859,5 +859,178 @@ class BatchETests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 20)
+        self.assertEqual(len(catalog["functions"]), 24)
         self.assertEqual(len(catalog["batch_e"]), 4)
+
+
+class BatchFTests(unittest.TestCase):
+    def test_terminal_green_stop_red_gates(self):
+        trip = {"trip_label": "voo manha",
+                "terminal_type": "airport",
+                "document_label": "documento com foto",
+                "document_expiry_label": "2028-01-20",
+                "name_matches_ticket": True,
+                "accessibility_checked": True,
+                "arrival_time_label": "08:00"}
+        r = batches.ports_airports_terminal_trip_checklist_plan(
+            [trip], traveler_approved=True,
+            today_label="2026-12-31")
+        self.assertEqual(r["level"], "green")
+        self.assertIn("accessible route", str(r["checklist"]))
+        for bad in (dict(trip, condition="document_expired"),
+                    dict(trip, condition="name_mismatch"),
+                    dict(trip, name_matches_ticket=False),
+                    dict(trip,
+                         document_expiry_label="2026-01-01")):
+            r = batches.ports_airports_terminal_trip_checklist_plan(
+                [bad], traveler_approved=True,
+                today_label="2026-12-31")
+            self.assertEqual(
+                (r["level"], r["decision"]),
+                ("red", "stop_fix_document_or_name"))
+        self.assertEqual(
+            batches.ports_airports_terminal_trip_checklist_plan(
+                [dict(trip, accessibility_checked=False)],
+                traveler_approved=True,
+                today_label="2026-12-31")["decision"],
+            "verify_accessible_route")
+        self.assertEqual(
+            batches.ports_airports_terminal_trip_checklist_plan(
+                [trip], today_label="2026-12-31")["decision"],
+            "needs_traveler_approval")
+        for trips in ([], [dict(trip, terminal_type="foguete")],
+                      [dict(trip, arrival_time_label="25:99")]):
+            self.assertEqual(
+                batches.ports_airports_terminal_trip_checklist_plan(
+                    trips, today_label="2026-12-31")["level"],
+                "yellow")
+
+    def test_rail_green_closed_red_gates(self):
+        leg = {"leg_label": "metro centro", "mode": "metro",
+               "official_source_label": "official:metro",
+               "transfer_buffer_minutes": 10,
+               "crowding": "normal",
+               "alternative_label": "onibus avenida"}
+        r = batches.rail_metro_urban_route_plan(
+            [leg], passenger_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(
+            r["declared_total_transfer_minutes"], 10.0)
+        r = batches.rail_metro_urban_route_plan(
+            [dict(leg, condition="line_closed")],
+            passenger_approved=True)
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "stop_line_closed_official"))
+        self.assertEqual(
+            batches.rail_metro_urban_route_plan(
+                [dict(leg, transfer_buffer_minutes=2)],
+                passenger_approved=True)["decision"],
+            "verify_transfer_buffer")
+        self.assertEqual(
+            batches.rail_metro_urban_route_plan(
+                [leg])["decision"], "needs_passenger_approval")
+        for legs in ([], [dict(leg,
+                                official_source_label="blog")],
+                     [dict(leg, crowding="lotado")]):
+            self.assertEqual(
+                batches.rail_metro_urban_route_plan(
+                    legs)["level"], "yellow")
+
+    def test_telecom_green_unknown_device_red_gates(self):
+        entry = {"entry_label": "internet casa",
+                 "declared_plan_mbps": 300,
+                 "declared_measured_mbps": 270,
+                 "declared_devices": 6,
+                 "vault_checked": True}
+        r = batches.telecom_local_network_observation_plan(
+            [entry], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(
+            r["entries"][0]
+            ["declared_speed_share_percent"], 90.0)
+        r = batches.telecom_local_network_observation_plan(
+            [dict(entry, condition="unknown_device")],
+            owner_approved=True)
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "stop_unknown_device_owner"))
+        self.assertEqual(
+            batches.telecom_local_network_observation_plan(
+                [dict(entry, declared_drops=3)],
+                owner_approved=True)["decision"],
+            "verify_drops_protocol")
+        self.assertEqual(
+            batches.telecom_local_network_observation_plan(
+                [entry])["decision"], "needs_owner_approval")
+        for entries in ([], [dict(entry,
+                                   declared_plan_mbps=-1)],
+                        [dict(entry, condition="otimo")]):
+            self.assertEqual(
+                batches.telecom_local_network_observation_plan(
+                    entries)["level"], "yellow")
+
+    def test_cooperative_green_no_quorum_red_gates(self):
+        item = {"item_label": "rateio telhado",
+                "category": "cost_share",
+                "declared_total_cost": 1200,
+                "declared_members": 12}
+        r = batches.cooperative_assembly_minutes_cost_share_plan(
+            [item], assembly_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(
+            r["items"][0]["declared_share_per_member"], 100.0)
+        vote = {"item_label": "votacao obra",
+                "category": "vote", "declared_present": 8,
+                "declared_quorum": 10,
+                "declared_votes_for": 6,
+                "declared_votes_against": 1,
+                "declared_abstentions": 1}
+        r = batches.cooperative_assembly_minutes_cost_share_plan(
+            [vote], assembly_approved=True)
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "stop_vote_no_quorum"))
+        self.assertEqual(
+            batches.cooperative_assembly_minutes_cost_share_plan(
+                [dict(vote, declared_present=12,
+                      declared_votes_for=11)],
+                assembly_approved=True)["decision"],
+            "verify_vote_total")
+        self.assertEqual(
+            batches.cooperative_assembly_minutes_cost_share_plan(
+                [item])["decision"], "needs_assembly_approval")
+        for items in ([], [dict(item, category="festa")],
+                      [dict(item, declared_members=-1)]):
+            self.assertEqual(
+                batches.cooperative_assembly_minutes_cost_share_plan(
+                    items)["level"], "yellow")
+
+    def test_batch_f_nothing_executes(self):
+        results = [
+            batches.ports_airports_terminal_trip_checklist_plan(
+                [{"trip_label": "embarque",
+                  "terminal_type": "port",
+                  "document_label": "documento",
+                  "name_matches_ticket": True,
+                  "accessibility_checked": True}],
+                today_label="2026-12-31"),
+            batches.rail_metro_urban_route_plan(
+                [{"leg_label": "metro",
+                  "official_source_label": "official:metro",
+                  "transfer_buffer_minutes": 10}]),
+            batches.telecom_local_network_observation_plan(
+                [{"entry_label": "rede",
+                  "declared_plan_mbps": 100,
+                  "declared_measured_mbps": 90,
+                  "vault_checked": True}]),
+            batches.cooperative_assembly_minutes_cost_share_plan(
+                [{"item_label": "ata", "category": "minutes",
+                  "minutes_read_back": True}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends",
+                         "deletes", "moves_robot",
+                         "tracks_people", "execution_allowed",
+                         "network_opened"):
+                self.assertFalse(result[flag])
+        catalog = batches.area_batches_catalog()
+        self.assertEqual(len(catalog["functions"]), 24)
+        self.assertEqual(len(catalog["batch_f"]), 4)

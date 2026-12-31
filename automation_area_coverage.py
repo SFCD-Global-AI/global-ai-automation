@@ -1325,8 +1325,8 @@ AREA_TEMPLATES = {
     'Portos, aeroportos e terminais de transporte':
         {'area': 'Portos, aeroportos e terminais de transporte',
          'template_id': 'area-portos-aeroportos-e-terminais-de-transporte',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:ports_airports_terminal_trip_checklist_plan',
          'inputs': ['documentos para viagem aérea ou de ônibus',
                     'atrasos e conexões registrados',
                     'necessidade de acessibilidade no terminal'],
@@ -1345,8 +1345,8 @@ AREA_TEMPLATES = {
     'Ferrovias, metrô e mobilidade urbana':
         {'area': 'Ferrovias, metrô e mobilidade urbana',
          'template_id': 'area-ferrovias-metro-e-mobilidade-urbana',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:rail_metro_urban_route_plan',
          'inputs': ['trajeto combinando metrô e ônibus',
                     'lotação por horário da estação',
                     'obras e interdições de fonte oficial'],
@@ -1365,8 +1365,8 @@ AREA_TEMPLATES = {
     'Telecomunicações e redes locais':
         {'area': 'Telecomunicações e redes locais',
          'template_id': 'area-telecomunicacoes-e-redes-locais',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:telecom_local_network_observation_plan',
          'inputs': ['plano de internet e velocidade medida',
                     'quedas de conexão por horário',
                     'roteador e aparelhos conectados em casa'],
@@ -1406,8 +1406,8 @@ AREA_TEMPLATES = {
     'Cooperativas e associações':
         {'area': 'Cooperativas e associações',
          'template_id': 'area-cooperativas-e-associacoes',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:cooperative_assembly_minutes_cost_share_plan',
          'inputs': ['associados presentes e pauta da reunião',
                     'votações e decisões registradas',
                     'rateio de custos entre cooperados'],

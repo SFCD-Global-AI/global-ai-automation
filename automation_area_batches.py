@@ -8,6 +8,8 @@ environment/nature, sport/leisure/tourism and culture/media.
 Increment 29 / batch D: world contexts, pregnancy/babies,
 rehabilitation and worker ergonomics. Increment 30 / batch E:
 food industry, textile, solar/batteries and municipal sanitation.
+Increment 31 / batch F: ports/airports/terminals, rail/metro,
+telecom/local networks and cooperatives/associations.
 Plan/checklist/draft only:
 nothing executes, sends, spends, deletes, moves a robot or tracks a
 person. Children are never tracked and no child data leaves the plan;
@@ -23,10 +25,11 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1719.0"
+__version__ = "3.1720.0"
 
 __all__ = [
     "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D", "BATCH_E",
+    "BATCH_F",
     "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
@@ -48,6 +51,10 @@ __all__ = [
     "textile_garment_cutting_waste_plan",
     "solar_battery_generation_observation_plan",
     "municipal_sanitation_report_draft_plan",
+    "ports_airports_terminal_trip_checklist_plan",
+    "rail_metro_urban_route_plan",
+    "telecom_local_network_observation_plan",
+    "cooperative_assembly_minutes_cost_share_plan",
     "run_all_tests",
 ]
 
@@ -142,6 +149,21 @@ BATCH_E = (
      "function": "municipal_sanitation_report_draft_plan"},
 )
 
+BATCH_F = (
+    {"area": "Portos, aeroportos e terminais de transporte",
+     "status": "increment_31_done",
+     "function": "ports_airports_terminal_trip_checklist_plan"},
+    {"area": "Ferrovias, metrô e mobilidade urbana",
+     "status": "increment_31_done",
+     "function": "rail_metro_urban_route_plan"},
+    {"area": "Telecomunicações e redes locais",
+     "status": "increment_31_done",
+     "function": "telecom_local_network_observation_plan"},
+    {"area": "Cooperativas e associações",
+     "status": "increment_31_done",
+     "function": "cooperative_assembly_minutes_cost_share_plan"},
+)
+
 
 def _result(level, decision, **kw):
     out = dict(_BASE)
@@ -207,10 +229,12 @@ def area_batches_catalog():
                    batch_c=[dict(row) for row in BATCH_C],
                    batch_d=[dict(row) for row in BATCH_D],
                    batch_e=[dict(row) for row in BATCH_E],
+                   batch_f=[dict(row) for row in BATCH_F],
                    functions=[row["function"]
                               for row in BATCH_A + BATCH_B
-                              + BATCH_C + BATCH_D + BATCH_E],
-                   note="batches A, B, C, D and E close twenty "
+                              + BATCH_C + BATCH_D + BATCH_E
+                              + BATCH_F],
+                   note="batches A, B, C, D, E and F close twenty-four "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
                         "only")
@@ -1966,6 +1990,440 @@ def municipal_sanitation_report_draft_plan(
         note="report draft only; resident approves")
 
 
+def ports_airports_terminal_trip_checklist_plan(
+        trips, traveler_approved=False, today_label=""):
+    """Port/airport/terminal trip checklist; traveler approves.
+
+    Document labels and expiry dates only, never document numbers.
+    Expired document or name different from the ticket stops the
+    plan; nothing is booked, checked in, bought or paid here and
+    no ship, aircraft or vehicle is commanded.
+    """
+    refused = _guard(trips, today_label)
+    if refused:
+        return refused
+    if not isinstance(trips, (list, tuple)) or not trips:
+        return _result("yellow", "verify",
+                       detail="list terminal trip labels")
+    try:
+        today = date.fromisoformat(today_label) if today_label \
+            else None
+    except ValueError:
+        return _result("yellow", "verify_today",
+                       detail="today_label must be YYYY-MM-DD")
+    rows, duplicates, seen = [], [], set()
+    for trip in trips:
+        if not isinstance(trip, dict):
+            return _result("yellow", "verify",
+                           detail="each trip is an object")
+        label = trip.get("trip_label")
+        terminal = trip.get("terminal_type", "airport")
+        document = trip.get("document_label", "")
+        expiry = trip.get("document_expiry_label", "")
+        name_matches = trip.get("name_matches_ticket", False)
+        accessibility = trip.get("accessibility_checked", False)
+        arrival = trip.get("arrival_time_label", "")
+        delay = _num(trip.get("declared_delay_minutes", 0))
+        condition = trip.get("condition", "normal")
+        if not _label(label) or terminal not in (
+                "port", "airport", "bus_terminal",
+                "train_terminal") or not _label(document) or \
+                not isinstance(name_matches, bool) or \
+                not isinstance(accessibility, bool) or \
+                (arrival and not _time_ok(arrival)) or \
+                delay is None or delay < 0 or condition not in (
+                    "normal", "document_expired",
+                    "name_mismatch", "connection_at_risk",
+                    "unknown"):
+            return _result(
+                "yellow", "verify_trip",
+                detail="trip/document labels only (never a "
+                       "document number), known terminal and "
+                       "condition, true/false checks and HH:MM "
+                       "arrival when given")
+        try:
+            expiry_date = date.fromisoformat(expiry) \
+                if expiry else None
+        except ValueError:
+            return _result("yellow", "verify_expiry",
+                           detail="document_expiry_label must "
+                                  "be YYYY-MM-DD")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "trip_label": clean, "terminal_type": terminal,
+            "document_label": document.strip()[:80],
+            "document_expiry_label": expiry,
+            "name_matches_ticket": name_matches,
+            "accessibility_checked": accessibility,
+            "arrival_time_label": arrival,
+            "declared_delay_minutes": delay,
+            "condition": condition, "_expiry": expiry_date})
+    stop = [r["trip_label"] for r in rows
+            if r["condition"] in ("document_expired",
+                                  "name_mismatch")
+            or not r["name_matches_ticket"]
+            or (today and r["_expiry"] and r["_expiry"] < today)]
+    unknown = [r["trip_label"] for r in rows
+               if r["condition"] == "unknown"]
+    at_risk = [r["trip_label"] for r in rows
+               if r["condition"] == "connection_at_risk"]
+    unchecked = [r["trip_label"] for r in rows
+                 if not r["accessibility_checked"]]
+    for row in rows:
+        row.pop("_expiry")
+    if stop:
+        level, decision = "red", "stop_fix_document_or_name"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_trip"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif at_risk:
+        level, decision = "yellow", "verify_connection"
+    elif unchecked:
+        level, decision = "yellow", "verify_accessible_route"
+    elif traveler_approved is not True:
+        level, decision = "yellow", "needs_traveler_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(
+        level, decision, trips=rows, duplicates=duplicates,
+        stop_now=stop, unknown=unknown,
+        connection_at_risk=at_risk,
+        accessibility_unchecked=unchecked,
+        checklist=[
+            "traveler confirms documents and arrival time "
+            "before leaving home, with the accessible route "
+            "through the terminal planned with spare time",
+            "expired document or name different from the "
+            "ticket stops here: fix it with the issuing "
+            "agency or carrier before travelling",
+            "delays and connections are recorded as declared "
+            "labels for a later refund request decided by "
+            "the carrier; document numbers never enter "
+            "this plan",
+            "nothing is booked, checked in, bought, paid or "
+            "sent here; no ship, aircraft, train or vehicle "
+            "is commanded, and the licensed crew decides"],
+        note="checklist only; traveler approves documents "
+             "and arrival time")
+
+
+def rail_metro_urban_route_plan(
+        legs, passenger_approved=False):
+    """Rail/metro/urban route plan from official sources only.
+
+    Transfer buffer and declared crowding are arithmetic/labels.
+    An officially announced closure stops that line; nothing
+    navigates, tracks, books or pays here and no train or metro
+    is ever commanded.
+    """
+    refused = _guard(legs)
+    if refused:
+        return refused
+    if not isinstance(legs, (list, tuple)) or not legs:
+        return _result("yellow", "verify",
+                       detail="list route leg labels")
+    rows, duplicates, seen = [], [], set()
+    for leg in legs:
+        if not isinstance(leg, dict):
+            return _result("yellow", "verify",
+                           detail="each leg is an object")
+        label = leg.get("leg_label")
+        mode = leg.get("mode", "metro")
+        source = leg.get("official_source_label", "")
+        transfer = _num(leg.get("transfer_buffer_minutes", 0))
+        crowding = leg.get("crowding", "normal")
+        alternative = leg.get("alternative_label", "")
+        condition = leg.get("condition", "normal")
+        if not _label(label) or mode not in (
+                "metro", "train", "bus", "walk") or \
+                not isinstance(source, str) or \
+                not source.startswith("official:") or \
+                not _label(source[9:]) or transfer is None or \
+                transfer < 0 or crowding not in (
+                    "calm", "normal", "peak", "unknown") or \
+                (alternative and not _label(alternative)) or \
+                condition not in ("normal", "line_closed",
+                                  "works_announced", "unknown"):
+            return _result(
+                "yellow", "verify_leg",
+                detail="leg/alternative labels only, known "
+                       "mode/crowding/condition, official:"
+                       "<source> label and non-negative "
+                       "transfer buffer")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "leg_label": clean, "mode": mode,
+            "official_source_label": source.strip()[:100],
+            "transfer_buffer_minutes": transfer,
+            "crowding": crowding,
+            "alternative_label": alternative.strip()[:80]
+            if isinstance(alternative, str) else "",
+            "condition": condition})
+    closed = [r["leg_label"] for r in rows
+              if r["condition"] == "line_closed"]
+    unknown = [r["leg_label"] for r in rows
+               if r["condition"] == "unknown"
+               or r["crowding"] == "unknown"]
+    works = [r["leg_label"] for r in rows
+             if r["condition"] == "works_announced"]
+    tight = [r["leg_label"] for r in rows
+             if r["mode"] in ("metro", "train", "bus")
+             and r["transfer_buffer_minutes"] < 5]
+    if closed:
+        level, decision = "red", "stop_line_closed_official"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_leg"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif works:
+        level, decision = "yellow", "verify_official_works"
+    elif tight:
+        level, decision = "yellow", "verify_transfer_buffer"
+    elif passenger_approved is not True:
+        level, decision = "yellow", "needs_passenger_approval"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(
+        level, decision, legs=rows, duplicates=duplicates,
+        closed=closed, unknown=unknown, works=works,
+        tight_transfer=tight,
+        declared_total_transfer_minutes=round(
+            sum(r["transfer_buffer_minutes"] for r in rows), 2),
+        checklist=[
+            "passenger confirms the metro/bus route, "
+            "transfer with spare time and peak-hour "
+            "alternative only from the named official "
+            "source",
+            "officially announced closure stops that line "
+            "here: follow the operator guidance and use "
+            "the declared alternative route",
+            "crowding is a declared label for choosing the "
+            "hour, never live tracking of the passenger",
+            "nothing navigates, tracks, books, buys or pays "
+            "here; no train, metro or bus is commanded, "
+            "and the licensed operator decides"],
+        note="route plan only; passenger approves route "
+             "and hour")
+
+
+def telecom_local_network_observation_plan(
+        entries, owner_approved=False):
+    """Local network observation log from declared readings.
+
+    Plan versus measured speed is arithmetic on declared
+    numbers. An unknown connected device stops the plan for
+    the owner; passwords are labels in a vault, never values.
+    No network is accessed or changed here.
+    """
+    refused = _guard(entries)
+    if refused:
+        return refused
+    if not isinstance(entries, (list, tuple)) or not entries:
+        return _result("yellow", "verify",
+                       detail="list network entry labels")
+    rows, duplicates, seen = [], [], set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return _result("yellow", "verify",
+                           detail="each entry is an object")
+        label = entry.get("entry_label")
+        plan = _num(entry.get("declared_plan_mbps"))
+        measured = _num(entry.get("declared_measured_mbps"))
+        drops = _num(entry.get("declared_drops", 0))
+        devices = _num(entry.get("declared_devices", 0))
+        vault_checked = entry.get("vault_checked", False)
+        protocol = entry.get("protocol_label", "")
+        condition = entry.get("condition", "normal")
+        if not _label(label) or plan is None or plan < 0 or \
+                measured is None or measured < 0 or \
+                drops is None or drops < 0 or \
+                devices is None or devices < 0 or \
+                not isinstance(vault_checked, bool) or \
+                (protocol and not _label(protocol)) or \
+                condition not in ("normal", "unknown_device",
+                                  "repeated_drops", "unknown"):
+            return _result(
+                "yellow", "verify_entry",
+                detail="entry/protocol labels only (never a "
+                       "password value), non-negative declared "
+                       "readings and a known condition")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "entry_label": clean,
+            "declared_plan_mbps": plan,
+            "declared_measured_mbps": measured,
+            "declared_speed_share_percent":
+                round(100 * measured / plan, 2) if plan
+                else None,
+            "declared_drops": drops,
+            "declared_devices": devices,
+            "vault_checked": vault_checked,
+            "protocol_label": protocol.strip()[:80]
+            if isinstance(protocol, str) else "",
+            "condition": condition})
+    stop = [r["entry_label"] for r in rows
+            if r["condition"] == "unknown_device"]
+    unknown = [r["entry_label"] for r in rows
+               if r["condition"] == "unknown"]
+    drops = [r["entry_label"] for r in rows
+             if r["condition"] == "repeated_drops"
+             or r["declared_drops"] > 0]
+    no_vault = [r["entry_label"] for r in rows
+                if not r["vault_checked"]]
+    if stop:
+        level, decision = "red", "stop_unknown_device_owner"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_entry"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif drops:
+        level, decision = "yellow", "verify_drops_protocol"
+    elif no_vault:
+        level, decision = "yellow", "verify_vault_checked"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "log_ready"
+    return _result(
+        level, decision, entries=rows, duplicates=duplicates,
+        stop_now=stop, unknown=unknown, drops=drops,
+        vault_unchecked=no_vault,
+        checklist=[
+            "network owner compares declared measured speed "
+            "with the contracted plan and records drops by "
+            "hour for a complaint with protocol label",
+            "unknown device connected stops here: the owner "
+            "checks the router list and changes the strong "
+            "password kept in a vault, never written here",
+            "plan or password change is approved by the "
+            "network owner; provider technician decides "
+            "line faults",
+            "no network is accessed, scanned or changed "
+            "here; nothing is bought, paid or sent, and "
+            "nobody is tracked"],
+        note="observation log only; network owner approves")
+
+
+def cooperative_assembly_minutes_cost_share_plan(
+        items, assembly_approved=False):
+    """Cooperative assembly minutes and cost-share draft.
+
+    Quorum, vote totals and cost share are arithmetic on
+    declared numbers; who voted how is never recorded. No
+    quorum stops the vote; nothing is paid or sent here.
+    """
+    refused = _guard(items)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list assembly item labels")
+    rows, duplicates, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        label = item.get("item_label")
+        category = item.get("category", "agenda")
+        present = _num(item.get("declared_present", 0))
+        quorum = _num(item.get("declared_quorum", 0))
+        votes_for = _num(item.get("declared_votes_for", 0))
+        votes_against = _num(
+            item.get("declared_votes_against", 0))
+        abstentions = _num(item.get("declared_abstentions", 0))
+        total_cost = _num(item.get("declared_total_cost", 0))
+        members = _num(item.get("declared_members", 0))
+        minutes_read = item.get("minutes_read_back", False)
+        if not _label(label) or category not in (
+                "agenda", "vote", "cost_share",
+                "minutes") or any(
+                    value is None or value < 0 for value in (
+                        present, quorum, votes_for,
+                        votes_against, abstentions,
+                        total_cost, members)) or \
+                not isinstance(minutes_read, bool):
+            return _result(
+                "yellow", "verify_item",
+                detail="item label only (never who voted how), "
+                       "known category and non-negative "
+                       "declared numbers")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "item_label": clean, "category": category,
+            "declared_present": present,
+            "declared_quorum": quorum,
+            "declared_votes_for": votes_for,
+            "declared_votes_against": votes_against,
+            "declared_abstentions": abstentions,
+            "declared_votes_total": round(
+                votes_for + votes_against + abstentions, 2),
+            "declared_total_cost": total_cost,
+            "declared_members": members,
+            "declared_share_per_member":
+                round(total_cost / members, 2) if members
+                else None,
+            "minutes_read_back": minutes_read})
+    no_quorum = [r["item_label"] for r in rows
+                 if r["category"] == "vote"
+                 and r["declared_present"]
+                 < r["declared_quorum"]]
+    over_votes = [r["item_label"] for r in rows
+                  if r["category"] == "vote"
+                  and r["declared_votes_total"]
+                  > r["declared_present"]]
+    unread = [r["item_label"] for r in rows
+              if r["category"] == "minutes"
+              and not r["minutes_read_back"]]
+    no_members = [r["item_label"] for r in rows
+                  if r["category"] == "cost_share"
+                  and not r["declared_members"]]
+    if no_quorum:
+        level, decision = "red", "stop_vote_no_quorum"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_item"
+    elif over_votes:
+        level, decision = "yellow", "verify_vote_total"
+    elif unread:
+        level, decision = "yellow", "verify_minutes_read_back"
+    elif no_members:
+        level, decision = "yellow", "verify_member_count"
+    elif assembly_approved is not True:
+        level, decision = "yellow", "needs_assembly_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(
+        level, decision, items=rows, duplicates=duplicates,
+        no_quorum=no_quorum, votes_over_present=over_votes,
+        minutes_unread=unread, cost_share_no_members=no_members,
+        checklist=[
+            "assembly confirms agenda, present members and "
+            "statute quorum before any vote; simple minutes "
+            "are read back and approved by those present",
+            "no quorum stops the vote here; vote totals are "
+            "counted without exposing who voted against",
+            "cost share is arithmetic on declared numbers "
+            "and must add up to the declared total cost; "
+            "assembly approves minutes and cost share",
+            "nothing is paid, charged, sent or signed here; "
+            "qualified professional for statute or tax "
+            "questions"],
+        note="minutes/cost-share draft only; assembly "
+             "approves")
+
+
 
 def run_all_tests():
     checks = []
@@ -2093,5 +2551,37 @@ def run_all_tests():
           "street_reference_label": "rua a esquina rua b",
           "agency_label": "orgao de saneamento"}],
         resident_approved=True)["level"] == "green")
+
+    checks.append(ports_airports_terminal_trip_checklist_plan(
+        [{"trip_label": "voo manha",
+          "terminal_type": "airport",
+          "document_label": "documento com foto",
+          "document_expiry_label": "2028-01-20",
+          "name_matches_ticket": True,
+          "accessibility_checked": True,
+          "arrival_time_label": "08:00"}],
+        traveler_approved=True,
+        today_label="2026-12-31")["level"] == "green")
+    checks.append(rail_metro_urban_route_plan(
+        [{"leg_label": "metro centro", "mode": "metro",
+          "official_source_label": "official:metro",
+          "transfer_buffer_minutes": 10,
+          "crowding": "normal",
+          "alternative_label": "onibus avenida"}],
+        passenger_approved=True)["level"] == "green")
+    checks.append(telecom_local_network_observation_plan(
+        [{"entry_label": "internet casa",
+          "declared_plan_mbps": 300,
+          "declared_measured_mbps": 270,
+          "declared_devices": 6,
+          "vault_checked": True}],
+        owner_approved=True)["level"] == "green")
+    checks.append(
+        cooperative_assembly_minutes_cost_share_plan(
+            [{"item_label": "rateio telhado",
+              "category": "cost_share",
+              "declared_total_cost": 1200,
+              "declared_members": 12}],
+            assembly_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

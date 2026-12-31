@@ -1,4 +1,4 @@
-"""Batches A+B+C+D+E demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture, world contexts, pregnancy/babies, rehabilitation, ergonomics, food industry, textile, solar/batteries, municipal sanitation (plan only).
+"""Batches A+B+C+D+E+F demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture, world contexts, pregnancy/babies, rehabilitation, ergonomics, food industry, textile, solar/batteries, municipal sanitation, ports/airports, rail/metro, telecom, cooperatives (plan only).
 
 Run: python3 examples/area_batches_demo.py
 """
@@ -155,6 +155,39 @@ def main():
                       "rua a esquina rua b",
                   "agency_label": "orgao de saneamento"}],
                 resident_approved=True),
+        "terminal":
+            batches.ports_airports_terminal_trip_checklist_plan(
+                [{"trip_label": "voo manha",
+                  "terminal_type": "airport",
+                  "document_label": "documento com foto",
+                  "document_expiry_label": "2028-01-20",
+                  "name_matches_ticket": True,
+                  "accessibility_checked": True,
+                  "arrival_time_label": "08:00"}],
+                traveler_approved=True,
+                today_label="2026-12-31"),
+        "rail": batches.rail_metro_urban_route_plan(
+            [{"leg_label": "metro centro", "mode": "metro",
+              "official_source_label": "official:metro",
+              "transfer_buffer_minutes": 10,
+              "crowding": "normal",
+              "alternative_label": "onibus avenida"}],
+            passenger_approved=True),
+        "telecom":
+            batches.telecom_local_network_observation_plan(
+                [{"entry_label": "internet casa",
+                  "declared_plan_mbps": 300,
+                  "declared_measured_mbps": 270,
+                  "declared_devices": 6,
+                  "vault_checked": True}],
+                owner_approved=True),
+        "cooperative":
+            batches.cooperative_assembly_minutes_cost_share_plan(
+                [{"item_label": "rateio telhado",
+                  "category": "cost_share",
+                  "declared_total_cost": 1200,
+                  "declared_members": 12}],
+                assembly_approved=True),
         "self_check": batches.run_all_tests(),
     }, ensure_ascii=False, indent=2))
 

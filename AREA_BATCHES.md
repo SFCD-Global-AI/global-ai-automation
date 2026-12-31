@@ -151,7 +151,41 @@ plan-template-only.
   reported or sent here, resident/association approves.
 
 After batch E: 94/117 areas with a specific function, 23 still
-plan-template-only (batches F–K next).
+plan-template-only.
+
+## Batch F — increment 31 (v3.1720.0)
+
+- **Portos, aeroportos e terminais de transporte** —
+  `ports_airports_terminal_trip_checklist_plan`: document label and
+  expiry, name-matches-ticket and accessible terminal route checked
+  before leaving home, declared delay recorded for a later refund
+  request; expired document or name different from the ticket is
+  red — fix it with the issuing agency or carrier; document numbers
+  never enter the plan, nothing booked or checked in here, no ship,
+  aircraft, train or vehicle commanded.
+- **Ferrovias, metrô e mobilidade urbana** —
+  `rail_metro_urban_route_plan`: metro/train/bus legs only from a
+  named official source, transfer buffer and declared crowding for
+  choosing the hour, peak alternative declared; officially announced
+  line closure is red — follow the operator guidance; nothing
+  navigates, tracks, books or pays here, no train commanded.
+- **Telecomunicações e redes locais** —
+  `telecom_local_network_observation_plan`: declared plan versus
+  measured speed arithmetic, drops recorded by hour for a complaint
+  with protocol label, connected-device count declared; unknown
+  device is red — owner checks the router and changes the strong
+  password kept in a vault, never written here; no network accessed
+  or changed here.
+- **Cooperativas e associações** —
+  `cooperative_assembly_minutes_cost_share_plan`: agenda, present
+  members and statute quorum, vote totals counted without exposing
+  who voted against, minutes read back, cost share arithmetic that
+  must add up to the declared total; no quorum is red — stop the
+  vote; assembly approves minutes and cost share, nothing paid or
+  signed here.
+
+After batch F: 98/117 areas with a specific function, 19 still
+plan-template-only (batches G–K next).
 
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
@@ -205,6 +239,21 @@ bateria inchada = chamar o eletricista/instalador nomeado e não tocar em nada
 elétrico) e saneamento, água e resíduos municipais (relato de vazamento,
 bueiro entupido, caixa de gordura e coleta com rua e referência, sem expor
 morador, protocolo acompanhado até a resposta do órgão; esgoto a céu aberto
-perto de escola = avisar o órgão oficial agora, nada enviado aqui). Tudo é plano,
+perto de escola = avisar o órgão oficial agora, nada enviado aqui). Lote F fecha portos, aeroportos e
+terminais de transporte (documento e rota acessível conferidos antes de sair
+de casa, atraso registrado para pedido de reembolso; documento vencido ou
+nome diferente da passagem = parar e corrigir no órgão ou na empresa, número
+do documento nunca entra no plano, nada reservado aqui), ferrovias, metrô e
+mobilidade urbana (trajeto só de fonte oficial nomeada, baldeação com folga e
+lotação declarada para escolher o horário; linha interditada pela fonte
+oficial = parar e seguir a orientação da operadora, sem navegar nem
+rastrear), telecomunicações e redes locais (velocidade medida comparada com
+o plano contratado, quedas registradas para reclamar com protocolo; aparelho
+desconhecido conectado = parar, dono confere o roteador e troca a senha forte
+guardada em cofre, nunca escrita aqui, nenhuma rede acessada aqui) e
+cooperativas e associações (pauta, presentes e quórum do estatuto, voto
+contado sem expor quem votou contra, ata lida e aprovada, rateio somado
+conferindo com o custo total; sem quórum = parar a votação, assembleia aprova
+ata e rateio, nada pago aqui). Tudo é plano,
 checklist e rascunho — nada executa, envia, compra ou gasta
 sozinho.
