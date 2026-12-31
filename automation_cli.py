@@ -97,6 +97,11 @@ def build_parser() -> argparse.ArgumentParser:
                    "team plan + simulation, never sprays chemicals, "
                    "nothing commands a real robot")
 
+    sub.add_parser("ocean-cleanup-robots", help="ocean and beach "
+                   "cleanup robots (beach litter, floating debris, "
+                   "mangrove, sorting): team plan + simulation, "
+                   "never handles hazardous waste or wildlife")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -212,6 +217,11 @@ def main(argv: list[str] | None = None) -> int:
             import automation_farm_robots as farm
             _print_json({"catalog": farm.farm_robots_catalog(),
                          "self_check": farm.run_all_tests()})
+        elif args.command == "ocean-cleanup-robots":
+            import automation_ocean_cleanup_robots as ocean
+            _print_json({"catalog":
+                         ocean.ocean_cleanup_robots_catalog(),
+                         "self_check": ocean.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
