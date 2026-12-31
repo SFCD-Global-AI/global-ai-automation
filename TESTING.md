@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,022 |
+| Automated tests | 4,037 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -472,6 +472,10 @@ Increment 29: batch D closing plan-template-only areas (world contexts, pregnanc
 ## v3.1719.0 (2026-12-31, local)
 
 Increment 30: batch E closing plan-template-only areas (food industry, textile, solar/batteries, municipal sanitation; 94/117 specific, 23 left). 5 new tests. Full suite: 3,982 tests passing.
+
+## v3.1724.0 (2026-12-31, local)
+
+Increment 35 (owner queue item 2): farm / harvest robots (8 scenarios/10 roles; scouting, soil log, planting, mechanical weeding, ripe harvest, sorting/packing, crate transport, greenhouse), team plan + simulation + safety gate + harvest logistics draft, plan/shadow only, never spray chemicals/diagnose crop disease/treat animals/enter silo/operate heavy machinery. 15 new tests. Full suite: 4,037 tests passing.
 
 ## v3.1723.0 (2026-12-31, local)
 

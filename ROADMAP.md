@@ -39,7 +39,7 @@ queue is not implementation until each item ships tested.
 
 Robot systems:
 1. [x] Hospital + eldercare robots — increment 34, v3.1723.0
-2. [ ] Farm / harvest robots
+2. [x] Farm / harvest robots — increment 35, v3.1724.0
 3. [ ] Ocean and beach cleanup robots
 4. [ ] Space exploration + deep-sea robots
 5. [ ] Teaching + library robots
@@ -72,6 +72,6 @@ Real testing:
 23. [ ] 10-minute test kit for anyone + feedback loop
 24. [ ] Clickable visual simulation of each robot system
 
-Next increment after 34: farm / harvest robots (item 2),
+Next increment after 35: ocean and beach cleanup robots (item 3),
 unless an already-queued area batch (H-K) is taken first by the
 owner's standing order — record the choice in the ledger.

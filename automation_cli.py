@@ -92,6 +92,11 @@ def build_parser() -> argparse.ArgumentParser:
                    "(home/care home, with consent): team plan + "
                    "simulation, separate from hospital robots")
 
+    sub.add_parser("farm-robots", help="farm / harvest robots "
+                   "(scouting, planting, weeding, harvest, packing): "
+                   "team plan + simulation, never sprays chemicals, "
+                   "nothing commands a real robot")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -203,10 +208,10 @@ def main(argv: list[str] | None = None) -> int:
             import automation_care_robots as care
             _print_json({"catalog": care.eldercare_robots_catalog(),
                          "self_check": care.run_all_tests()})
-        elif args.command == "area-batches":
-            import automation_area_batches as batches
-            _print_json({"catalog": batches.area_batches_catalog(),
-                         "self_check": batches.run_all_tests()})
+        elif args.command == "farm-robots":
+            import automation_farm_robots as farm
+            _print_json({"catalog": farm.farm_robots_catalog(),
+                         "self_check": farm.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
