@@ -169,15 +169,41 @@ Example: `examples/everyday_areas_demo.py`
   and never displayed or sold; owner approves before the window
   changes.
 
+## Increment 9 (v3.1698.0)
+
+- **Accessibility** —
+  `accessible_library_visit_checklist_plan`: accessible library
+  visit checklist with explicit consent; labels only, never a
+  card/document number; step-free entry and formats confirmed
+  with the library's official channel; no book borrowed,
+  reserved or renewed, nobody tracked or located.
+- **Civil emergencies** —
+  `community_water_point_checklist_plan`: community water point
+  checklist; opening/hours/rules and water safety only from a
+  named official source, officially unsafe water red and never
+  distributed as drinking water, unknown safety verifies,
+  nobody registered/tracked/located; immediate danger = call
+  local emergency services.
+- **Family farming** —
+  `tool_storage_observation_log_draft_plan`: tool storage
+  observation log draft from owner notes, damaged/needs-repair/
+  unknown condition verifies; no repair, sharpening or storage
+  advice or instruction.
+- **Small shops** —
+  `cash_register_closing_checklist_draft_plan`: cash register
+  closing checklist draft, expected versus counted cash,
+  difference beyond the owner's tolerance verifies, owner
+  decides every adjustment and deposit; no account, card or
+  customer data, nothing deposited, paid or sent.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: accessible library visit checklist, consent.
-- Civil emergencies: community water point checklist, official
-  sources only.
-- Family farming: tool storage observation log draft, owner
+- Accessibility: accessible market visit checklist, consent.
+- Civil emergencies: community shade and rest point checklist,
+  official sources only.
+- Family farming: fence and gate observation log draft, owner
   notes.
-- Small shops: cash register closing checklist draft, owner
-  approves.
+- Small shops: shelf restock checklist draft, owner approves.
 
 ## Em português simples
 

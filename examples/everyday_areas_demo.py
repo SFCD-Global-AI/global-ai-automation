@@ -132,5 +132,21 @@ print(json.dumps({
     "window_display": areas.shop_window_display_checklist_draft_plan(
         [{"name": "arroz", "price": 10, "label_price": 10,
           "qty": 2}], owner_approved=True),
+    "library_visit":
+        areas.accessible_library_visit_checklist_plan(
+            "visita de sabado", ["letra grande"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "water_point": areas.community_water_point_checklist_plan(
+        "ponto da praca", 4, 4, water_status="official_safe",
+        official_sources=["official: defesa civil"],
+        features=["sombra", "fila acessivel"]),
+    "tool_storage": areas.tool_storage_observation_log_draft_plan(
+        [{"date": "2026-12-30", "tool_label": "enxada",
+          "storage_label": "galpao", "condition": "good"}],
+        owner_approved=True),
+    "cash_closing":
+        areas.cash_register_closing_checklist_draft_plan(
+            expected_cash=200, counted_cash=200, card_total=150,
+            other_total=50, owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1697.0"
+__version__ = "3.1698.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -51,6 +51,10 @@ __all__ = [
     "community_charging_point_checklist_plan",
     "seed_storage_observation_log_draft_plan",
     "shop_window_display_checklist_draft_plan",
+    "accessible_library_visit_checklist_plan",
+    "community_water_point_checklist_plan",
+    "tool_storage_observation_log_draft_plan",
+    "cash_register_closing_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -65,14 +69,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_8_done",
-     "next": "accessible library visit checklist, consent"},
-    {"area": "civil_emergencies", "status": "increment_8_done",
-     "next": "community water point checklist, official"},
-    {"area": "family_farming", "status": "increment_8_done",
-     "next": "tool storage observation log draft, owner"},
-    {"area": "small_shops", "status": "increment_8_done",
-     "next": "cash register closing checklist draft, owner"},
+    {"area": "accessibility", "status": "increment_9_done",
+     "next": "accessible market visit checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_9_done",
+     "next": "community shade and rest point checklist, official"},
+    {"area": "family_farming", "status": "increment_9_done",
+     "next": "fence and gate observation log draft, owner"},
+    {"area": "small_shops", "status": "increment_9_done",
+     "next": "shelf restock checklist draft, owner"},
 )
 
 
@@ -164,7 +168,11 @@ def everyday_areas_catalog():
                        "accessible_public_transport_trip_checklist_plan",
                        "community_charging_point_checklist_plan",
                        "seed_storage_observation_log_draft_plan",
-                       "shop_window_display_checklist_draft_plan"],
+                       "shop_window_display_checklist_draft_plan",
+                       "accessible_library_visit_checklist_plan",
+                       "community_water_point_checklist_plan",
+                       "tool_storage_observation_log_draft_plan",
+                       "cash_register_closing_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -2408,6 +2416,284 @@ def shop_window_display_checklist_draft_plan(
                    plan_hash=_hash(rows))
 
 
+def accessible_library_visit_checklist_plan(
+        visit_label, needs=None, supports=None, consent=False,
+        helper_role="", sign_language=False):
+    """Accessible library visit checklist. Consent first.
+
+    Checklist only: no book is borrowed, reserved or renewed, no
+    library card or document number is collected, nobody is
+    tracked or located. Labels only; the person chooses the visit
+    and confirms accessibility with the library's official
+    channel. Reading choices stay with the person.
+    """
+    refused = _guard(visit_label, needs, supports, helper_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(visit_label, str) or not visit_label.strip() \
+            or _CONTACT_RE.search(visit_label):
+        return _result("yellow", "verify_visit_label",
+                       detail="use a short label only; no card, "
+                              "document or contact data")
+    needs = needs or []
+    supports = supports or []
+    for value, name in ((needs, "needs"), (supports, "supports")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if not isinstance(helper_role, str):
+        return _result("yellow", "verify",
+                       detail="helper_role is a role label")
+    steps = ["person chooses day, time and who comes along",
+             "confirm step-free entry, lift, accessible toilet "
+             "and seating with the library's official channel",
+             "ask about large-print, audio and screen-reader "
+             "options the person wants",
+             "quiet corner and rest breaks planned; card and "
+             "documents stay with the person",
+             "nothing is borrowed, reserved or renewed here; "
+             "nobody is tracked or located"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if not needs or not supports:
+        level, decision = "yellow", "verify_needs_and_supports"
+    elif not helper_role.strip():
+        level, decision = "yellow", "verify_helper_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, visit=visit_label.strip()[:80],
+                   needs=[n.strip()[:120] for n in needs],
+                   supports=[x.strip()[:80] for x in supports],
+                   helper_role=helper_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="checklist only; no book borrowed, reserved "
+                        "or renewed; no card or document data; "
+                        "nobody tracked or located; labels only",
+                   plan_hash=_hash([visit_label, needs, supports,
+                                    helper_role, sign_language]))
+
+
+def community_water_point_checklist_plan(
+        point_label, taps_total=None, taps_working=None,
+        water_status="unknown", official_sources=None,
+        features=None, immediate_danger=False):
+    """Community water point checklist, official sources only.
+
+    Opening, hours, rules and water safety come only from a named
+    official source (official: ...). Water the official source
+    calls unsafe is red and never distributed as drinking water;
+    unknown safety verifies. Nobody is registered, tracked or
+    located; no water is tested, treated or handed out here.
+    """
+    refused = _guard(point_label, water_status, official_sources,
+                     features)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if not isinstance(point_label, str) or not point_label.strip() \
+            or _CONTACT_RE.search(point_label):
+        return _result("yellow", "verify_point_label",
+                       detail="use a short label only; no contact "
+                              "or personal data")
+    if water_status not in ("official_safe", "unknown",
+                            "official_unsafe"):
+        return _result("yellow", "verify",
+                       detail="water_status must be official_safe, "
+                              "unknown or official_unsafe")
+    total = _num(taps_total)
+    working = _num(taps_working)
+    if total is None or working is None or total <= 0 or \
+            working < 0 or working > total:
+        return _result("yellow", "verify_taps",
+                       detail="taps_total > 0 and working within "
+                              "the total required")
+    sources = official_sources or []
+    features = features or []
+    for value, name in ((sources, "official_sources"),
+                        (features, "features")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    steps = ["opening, hours, rules and water safety only from "
+             "the named official source",
+             "unsafe or unknown water is never presented as "
+             "drinking water",
+             "step-free access, shade, seating and clear queue "
+             "space; people bring their own containers",
+             "nobody is registered by name; named volunteer "
+             "reports faults through the official channel"]
+    if water_status == "official_unsafe":
+        level, decision = "red", "water_unsafe_never_distribute"
+    elif not official:
+        level, decision = "yellow", "verify_official_source"
+    elif water_status == "unknown":
+        level, decision = "yellow", "verify_water_safety"
+    elif working == 0:
+        level, decision = "yellow", "verify_no_working_taps"
+    elif not features:
+        level, decision = "yellow", "verify_features"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, point=point_label.strip()[:80],
+                   taps_total=total, taps_working=working,
+                   water_status=water_status,
+                   official_sources=official,
+                   features=[f.strip()[:80] for f in features
+                             if f.strip()],
+                   checklist=steps,
+                   note="checklist only; official sources only; "
+                        "nobody registered, tracked or located; "
+                        "no water tested, treated or handed "
+                        "out here",
+                   plan_hash=_hash([point_label, total, working,
+                                    water_status, official,
+                                    features]))
+
+
+def tool_storage_observation_log_draft_plan(
+        observations, owner_approved=False):
+    """Tool storage observation log draft from owner notes.
+
+    Records owner-entered observations only: no repair, sharpening
+    or storage advice, no instruction. Damaged, needs-repair or
+    unknown condition verifies with the owner; duplicate
+    date/label verifies; nothing is moved, repaired, bought or
+    sent.
+    """
+    refused = _guard(observations)
+    if refused:
+        return refused
+    if not isinstance(observations, (list, tuple)) or \
+            not observations:
+        return _result("yellow", "verify",
+                       detail="list owner observations with date "
+                              "and tool label")
+    rows, seen = [], set()
+    for obs in observations:
+        if not isinstance(obs, dict):
+            return _result("yellow", "verify",
+                           detail="each observation is an object")
+        try:
+            day = date.fromisoformat(obs.get("date"))
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="date must be YYYY-MM-DD")
+        label = obs.get("tool_label")
+        storage = obs.get("storage_label", "")
+        note = obs.get("note", "")
+        condition = obs.get("condition", "unknown")
+        if not isinstance(label, str) or not label.strip() or \
+                _CONTACT_RE.search(label) or \
+                not isinstance(storage, str) or \
+                _CONTACT_RE.search(storage) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_tool_label",
+                           detail="short labels/notes only; no "
+                                  "contact or personal data")
+        if condition not in ("good", "needs_repair", "damaged",
+                             "unknown"):
+            return _result("yellow", "verify",
+                           detail="condition must be good, "
+                                  "needs_repair, damaged or "
+                                  "unknown")
+        key = (day, label.strip().lower())
+        if key in seen:
+            return _result("yellow", "verify_duplicate_date",
+                           detail="two observations for one tool "
+                                  "label on one date; owner "
+                                  "confirms which one")
+        seen.add(key)
+        rows.append({"date": day.isoformat(),
+                     "tool_label": label.strip()[:80],
+                     "storage_label": storage.strip()[:80],
+                     "condition": condition,
+                     "note": note.strip()[:160]})
+    rows.sort(key=lambda r: (r["date"], r["tool_label"]))
+    attention = [r["tool_label"] for r in rows
+                 if r["condition"] != "good"]
+    if attention:
+        level, decision = "yellow", "verify_tool_condition"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, observations=rows,
+                   latest=rows[-1], count=len(rows),
+                   needs_attention=attention,
+                   note="log draft only; owner notes; no repair, "
+                        "sharpening or storage advice or "
+                        "instruction; nothing moved, repaired, "
+                        "bought or sent",
+                   plan_hash=_hash(rows))
+
+
+def cash_register_closing_checklist_draft_plan(
+        expected_cash=None, counted_cash=None, card_total=0,
+        other_total=0, tolerance=0, owner_approved=False):
+    """Cash register closing checklist draft. Owner approves.
+
+    Expected versus counted cash only: a difference beyond the
+    owner's tolerance verifies with the owner, who decides every
+    adjustment. No account, card or customer data; nothing is
+    deposited, paid, adjusted or sent here.
+    """
+    values = {}
+    for name, value in (("expected_cash", expected_cash),
+                        ("counted_cash", counted_cash),
+                        ("card_total", card_total),
+                        ("other_total", other_total),
+                        ("tolerance", tolerance)):
+        num = _num(value)
+        if num is None or num < 0:
+            return _result("yellow", "verify",
+                           detail=name + " must be a number >= 0")
+        values[name] = num
+    difference = values["counted_cash"] - values["expected_cash"]
+    steps = ["count cash twice, with a second person when "
+             "possible; note the counted total in writing",
+             "compare card and other totals with the machine "
+             "report; customer data never recorded here",
+             "owner reviews any difference and decides every "
+             "adjustment; nothing adjusted automatically",
+             "owner decides deposit and next opening cash; "
+             "nothing deposited or paid here"]
+    if abs(difference) > values["tolerance"]:
+        level, decision = "yellow", "verify_cash_difference"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision,
+                   expected_cash=values["expected_cash"],
+                   counted_cash=values["counted_cash"],
+                   card_total=values["card_total"],
+                   other_total=values["other_total"],
+                   tolerance=values["tolerance"],
+                   cash_difference=difference,
+                   day_total=values["counted_cash"]
+                   + values["card_total"] + values["other_total"],
+                   checklist=steps,
+                   note="checklist draft only; no account, card "
+                        "or customer data; nothing deposited, "
+                        "paid, adjusted or sent",
+                   plan_hash=_hash(values))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -2539,5 +2825,19 @@ def run_all_tests():
     checks.append(shop_window_display_checklist_draft_plan(
         [{"name": "arroz", "price": 10, "label_price": 9}])
         ["decision"] == "verify_window_labels")
+    checks.append(accessible_library_visit_checklist_plan(
+        "visita de sabado", ["letra grande"], ["rampa"],
+        consent=True, helper_role="filha")["level"] == "green")
+    checks.append(community_water_point_checklist_plan(
+        "ponto da praca", 4, 4, water_status="official_safe",
+        official_sources=["official: defesa civil"],
+        features=["sombra"])["level"] == "green")
+    checks.append(tool_storage_observation_log_draft_plan(
+        [{"date": "2026-12-30", "tool_label": "enxada",
+          "storage_label": "galpao", "condition": "good"}],
+        owner_approved=True)["level"] == "green")
+    checks.append(cash_register_closing_checklist_draft_plan(
+        expected_cash=200, counted_cash=190)
+        ["decision"] == "verify_cash_difference")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}
