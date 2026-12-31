@@ -17,6 +17,12 @@ about this project, they are wrong.
 - **It is not a weapon and refuses weapons, war and mass destruction**
   in every mode, along with attacks, fraud, phishing, harassment and
   spying without consent.
+- **Its rescue robots rescue nobody by themselves.** Beach
+  lifesaving robots (beach only) and firefighter robots (fire,
+  collapse, flood) are separate planning/simulation systems; they
+  never command a real robot, never locate a person outside an
+  official operation, and never replace lifeguards, firefighters
+  or calling the emergency number.
 - **It does not replace professionals** — doctors, judges, teachers,
   engineers, police. It helps with routine planning and paperwork;
   decisions stay with the qualified human.
@@ -24,7 +30,7 @@ about this project, they are wrong.
   public demo runs entirely in your browser; nothing you type leaves
   the page. The toolkit core has zero dependencies and works offline.
 - **It is not finished or proven in the real world yet.** It is
-  experimental: 3,944 recipes and 3,992 automated tests, still seeking
+  experimental: 3,944 recipes and 4,008 automated tests, still seeking
   real-world testers. "Included" is not "working in your shop" until
   someone tests it there and reports back.
 - **275 languages means essential phrases**, marked for native-speaker

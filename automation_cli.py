@@ -74,6 +74,15 @@ def build_parser() -> argparse.ArgumentParser:
                    "humanoids for general construction: team plan + "
                    "shift simulation, nothing commands a real robot")
 
+    sub.add_parser("lifesaving-robots", help="BEACH lifesaving "
+                   "robots only (salva-vidas, praia): mission plan "
+                   "+ simulation, nothing commands a real robot")
+
+    sub.add_parser("firefighter-robots", help="firefighter robots "
+                   "(bombeiros: fire, collapse, flood): mission "
+                   "plan + simulation, separate from beach "
+                   "lifesaving")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -167,6 +176,16 @@ def main(argv: list[str] | None = None) -> int:
             _print_json({"catalog":
                          builders.construction_robots_catalog(),
                          "self_check": builders.run_all_tests()})
+        elif args.command == "lifesaving-robots":
+            import automation_lifesaving_robots as rescue
+            _print_json({"catalog":
+                         rescue.beach_lifesaving_catalog(),
+                         "self_check": rescue.run_all_tests()})
+        elif args.command == "firefighter-robots":
+            import automation_lifesaving_robots as rescue
+            _print_json({"catalog":
+                         rescue.firefighter_robots_catalog(),
+                         "self_check": rescue.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

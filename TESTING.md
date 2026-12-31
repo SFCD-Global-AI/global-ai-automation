@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,992 |
+| Automated tests | 4,008 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -472,6 +472,10 @@ Increment 29: batch D closing plan-template-only areas (world contexts, pregnanc
 ## v3.1719.0 (2026-12-31, local)
 
 Increment 30: batch E closing plan-template-only areas (food industry, textile, solar/batteries, municipal sanitation; 94/117 specific, 23 left). 5 new tests. Full suite: 3,982 tests passing.
+
+## v3.1722.0 (2026-12-31, local)
+
+Increment 33: two separate rescue robot systems -- beach lifesaving robots (beach only, 8 scenarios/8 roles) and firefighter robots (fire/collapse/flood/landslide/hazmat, 8 scenarios/10 roles), each rejecting the other's roles/scenarios; mission plan + simulation + safety gate + supplies, plan/shadow only. 16 new tests. Full suite: 4,008 tests passing.
 
 ## v3.1721.0 (2026-12-31, local)
 
