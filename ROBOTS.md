@@ -50,6 +50,23 @@ supervisor; licensed engineers approve structural/demolition work,
 licensed pilots fly drones, and quality is inspected by humans before
 the next phase. One command stops the whole fleet.
 
+### Builder robot/humanoid team system (v3.1709.0)
+
+`automation_construction_robots.py` (see CONSTRUCTION_ROBOTS.md) plans
+a whole builder team for general construction: 11 roles (humanoid
+builder assistant, bricklaying, 3D concrete printing, rebar,
+earthworks, painting/plastering, material carrier, layout/survey,
+inspection drone, debris cleanup, remote demolition support), team
+assignment by role and mapped zone with dependency ordering and zone
+conflict checks, a simulated shift with safety-event rehearsal
+(person nearby, low battery, bad weather, obstacle, emergency stop,
+stale telemetry), a pre-pilot safety gate checklist and a materials
+logistics draft. Structural, electrical, height, crane, excavation,
+demolition, confined-space and gas/plumbing-pressure tasks are
+professional-only and are never assigned to the robot team. Planning
+and simulation only: it never commands a real robot or machine.
+CLI: `automation-toolkit construction-robots`.
+
 ## Humanoids
 
 Catalog: home assistant, elderly companion, hospital support,

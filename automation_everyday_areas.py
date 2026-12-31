@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1708.0"
+__version__ = "3.1709.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",

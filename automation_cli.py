@@ -70,6 +70,10 @@ def build_parser() -> argparse.ArgumentParser:
                    "emergencies, family farming, small shops: "
                    "plan/checklist only, nothing executes")
 
+    sub.add_parser("construction-robots", help="builder robots / "
+                   "humanoids for general construction: team plan + "
+                   "shift simulation, nothing commands a real robot")
+
     p = sub.add_parser("trust", help="tamper-evident audit chain, "
                        "readable owner policy simulator, seeded "
                        "fuzz campaign (check only, nothing executes)")
@@ -153,6 +157,11 @@ def main(argv: list[str] | None = None) -> int:
             import automation_everyday_areas as areas
             _print_json({"catalog": areas.everyday_areas_catalog(),
                          "self_check": areas.run_all_tests()})
+        elif args.command == "construction-robots":
+            import automation_construction_robots as builders
+            _print_json({"catalog":
+                         builders.construction_robots_catalog(),
+                         "self_check": builders.run_all_tests()})
         elif args.command == "trust":
             import automation_audit_policy_fuzz as trust
             _print_json({"catalog": trust.trust_catalog(),

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,852 |
+| Automated tests | 3,879 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,852 tests (2026-12-31; increment 19 local; the Kaggle rows
+- Current suite: 3,879 tests (2026-12-31; increment 20 local; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -417,3 +417,16 @@ seed library point, rake observation log, shop entrance handrail
 checklist. 24 new tests in tests/test_everyday_areas.py
 (455 in the file); module self-check 78/78.
 Full suite: 3,852 tests passing.
+
+## v3.1709.0 (2026-12-31, local)
+
+Increment 20 (owner request): builder robots/humanoids for
+general construction (automation_construction_robots.py +
+CONSTRUCTION_ROBOTS.md) -- 11-role team catalog, team plan with
+zone/dependency checks, professional-only red tasks (structural,
+electrical, height, crane, excavation, demolition, confined
+space, gas/plumbing pressure), shift simulation with safety
+events, safety gate checklist and materials logistics draft.
+27 new tests in tests/test_construction_robots.py; module
+self-check 6/6. Plan/simulation only; no real robot commanded.
+Full suite: 3,879 tests passing.
