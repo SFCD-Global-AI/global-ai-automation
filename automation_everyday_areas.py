@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1702.0"
+__version__ = "3.1703.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -71,6 +71,10 @@ __all__ = [
     "community_sanitation_point_checklist_plan",
     "crop_row_observation_log_draft_plan",
     "storefront_cleaning_checklist_draft_plan",
+    "accessible_theatre_visit_checklist_plan",
+    "community_laundry_point_checklist_plan",
+    "harvest_crate_observation_log_draft_plan",
+    "shop_entrance_mat_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -85,14 +89,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_13_done",
-     "next": "accessible theatre visit checklist, consent"},
-    {"area": "civil_emergencies", "status": "increment_13_done",
-     "next": "community laundry point checklist, official"},
-    {"area": "family_farming", "status": "increment_13_done",
-     "next": "harvest crate observation log draft, owner"},
-    {"area": "small_shops", "status": "increment_13_done",
-     "next": "shop entrance mat checklist draft, owner"},
+    {"area": "accessibility", "status": "increment_14_done",
+     "next": "accessible cinema visit checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_14_done",
+     "next": "community shower point checklist, official"},
+    {"area": "family_farming", "status": "increment_14_done",
+     "next": "storage bin observation log draft, owner"},
+    {"area": "small_shops", "status": "increment_14_done",
+     "next": "shop doorway lighting checklist draft, owner"},
 )
 
 
@@ -204,7 +208,11 @@ def everyday_areas_catalog():
                        "accessible_beach_visit_checklist_plan",
                        "community_sanitation_point_checklist_plan",
                        "crop_row_observation_log_draft_plan",
-                       "storefront_cleaning_checklist_draft_plan"],
+                       "storefront_cleaning_checklist_draft_plan",
+                       "accessible_theatre_visit_checklist_plan",
+                       "community_laundry_point_checklist_plan",
+                       "harvest_crate_observation_log_draft_plan",
+                       "shop_entrance_mat_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -3906,6 +3914,310 @@ def storefront_cleaning_checklist_draft_plan(
                    plan_hash=_hash(rows))
 
 
+def accessible_theatre_visit_checklist_plan(
+        visit_label, needs=None, supports=None, consent=False,
+        helper_role="", sign_language=False):
+    """Accessible theatre visit checklist. Consent first.
+
+    Labels only; no ticket/seat is booked or paid, no card,
+    document or contact data is collected, nobody tracked.
+    Access features are confirmed only with the theatre's
+    official channel; no medical advice.
+    """
+    refused = _guard(visit_label, needs, supports, helper_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(visit_label, str) or not visit_label.strip() \
+            or _CONTACT_RE.search(visit_label):
+        return _result("yellow", "verify_visit_label",
+                       detail="use a short label only; no card, "
+                              "document or contact data")
+    needs = needs or []
+    supports = supports or []
+    for value, name in ((needs, "needs"), (supports, "supports")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if not isinstance(helper_role, str):
+        return _result("yellow", "verify",
+                       detail="helper_role is a role label")
+    steps = ["person chooses show, day, time, seats and who "
+             "comes along",
+             "confirm step-free entry, accessible seating and "
+             "toilet, hearing loop, captions, audio description "
+             "and large print with the theatre's official "
+             "channel",
+             "plan arrival, interval breaks, a quieter space "
+             "when offered and a way to leave early when the "
+             "person wants one",
+             "tickets, documents and payment stay with the "
+             "person; nothing is booked or paid here",
+             "nobody is tracked or located"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if not needs or not supports:
+        level, decision = "yellow", "verify_needs_and_supports"
+    elif not helper_role.strip():
+        level, decision = "yellow", "verify_helper_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, visit=visit_label.strip()[:80],
+                   needs=[n.strip()[:120] for n in needs],
+                   supports=[x.strip()[:80] for x in supports],
+                   helper_role=helper_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="checklist only; nothing booked or paid; "
+                        "no card, document or contact data; "
+                        "access features only from the theatre's "
+                        "official channel; nobody tracked or "
+                        "located; labels only",
+                   plan_hash=_hash([visit_label, needs, supports,
+                                    helper_role, sign_language]))
+
+
+def community_laundry_point_checklist_plan(
+        point_label, machines_total=None, machines_working=None,
+        official_sources=None, features=None,
+        immediate_danger=False):
+    """Community laundry point checklist, official sources only.
+
+    Opening, hours, rules and detergent/chemical guidance only
+    from a named official source. Nobody is registered, tracked
+    or located; repair, plumbing and electrical work are never
+    done or instructed here.
+    """
+    refused = _guard(point_label, official_sources, features)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if not isinstance(point_label, str) or not point_label.strip() \
+            or _CONTACT_RE.search(point_label):
+        return _result("yellow", "verify_point_label",
+                       detail="use a short label only; no contact "
+                              "or personal data")
+    total, working = _num(machines_total), _num(machines_working)
+    if total is None or working is None or total < 0 or \
+            working < 0 or total != int(total) or \
+            working != int(working) or working > total:
+        return _result("yellow", "verify_machines",
+                       detail="machines_total/working must be "
+                              "whole numbers >= 0, working "
+                              "<= total")
+    sources = official_sources or []
+    features = features or []
+    for value, name in ((sources, "official_sources"),
+                        (features, "features")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    steps = ["opening, hours, rules and detergent/chemical "
+             "guidance only from the named official source",
+             "named responsible team decides cleaning, repair, "
+             "plumbing, electrical work and supplies; never "
+             "done or instructed here",
+             "keep step-free access, seating, water and "
+             "lighting as the official source states",
+             "broken machines stay out of use until the "
+             "responsible team clears them",
+             "nobody is registered by name here, tracked or "
+             "located; no personal data recorded",
+             "immediate danger means calling the local "
+             "emergency service now"]
+    if not official:
+        level, decision = "yellow", "verify_official_source"
+    elif total == 0 or working == 0:
+        level, decision = "yellow", "verify_no_working_machines"
+    elif working < total:
+        level, decision = "yellow", "verify_broken_machines"
+    elif not features:
+        level, decision = "yellow", "verify_features"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, point=point_label.strip()[:80],
+                   machines_total=int(total),
+                   machines_working=int(working),
+                   machines_out_of_use=int(total - working),
+                   official_sources=official,
+                   features=[f.strip()[:80] for f in features
+                             if f.strip()],
+                   checklist=steps,
+                   note="checklist only; official sources only; "
+                        "repair/plumbing/electrical work never "
+                        "done or instructed here; nobody "
+                        "registered, tracked or located",
+                   plan_hash=_hash([point_label, int(total),
+                                    int(working), official,
+                                    features]))
+
+
+def harvest_crate_observation_log_draft_plan(
+        observations, owner_approved=False):
+    """Harvest crate observation log draft from owner notes.
+
+    Owner notes only; no harvest, storage, transport, sale or
+    food-safety advice, instruction or dosage.
+    Damaged/needs-attention/unknown crates verify with owner.
+    """
+    refused = _guard(observations)
+    if refused:
+        return refused
+    if not isinstance(observations, (list, tuple)) or \
+            not observations:
+        return _result("yellow", "verify",
+                       detail="list owner observations with date, "
+                              "crate label, crop label, condition")
+    allowed = {"good", "needs_attention", "damaged", "unknown"}
+    rows, seen = [], set()
+    for obs in observations:
+        if not isinstance(obs, dict):
+            return _result("yellow", "verify",
+                           detail="each observation is an object")
+        try:
+            day = date.fromisoformat(obs.get("date"))
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="date must be YYYY-MM-DD")
+        crate_label = obs.get("crate_label")
+        crop_label = obs.get("crop_label", "")
+        condition = obs.get("condition", "unknown")
+        note = obs.get("note", "")
+        if not isinstance(crate_label, str) or \
+                not crate_label.strip() or \
+                _CONTACT_RE.search(crate_label) or \
+                not isinstance(crop_label, str) or \
+                _CONTACT_RE.search(crop_label) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_crate_label",
+                           detail="short labels/notes only; no "
+                                  "contact or personal data")
+        if condition not in allowed:
+            return _result("yellow", "verify_condition",
+                           detail="condition must be good, "
+                                  "needs_attention, damaged or "
+                                  "unknown")
+        key = (day, crate_label.strip().lower())
+        if key in seen:
+            return _result("yellow", "verify_duplicate_date",
+                           detail="two notes for one crate label "
+                                  "on one date; owner confirms "
+                                  "which one")
+        seen.add(key)
+        rows.append({"date": day.isoformat(),
+                     "crate_label": crate_label.strip()[:80],
+                     "crop_label": crop_label.strip()[:80],
+                     "condition": condition,
+                     "note": note.strip()[:160]})
+    rows.sort(key=lambda r: (r["date"], r["crate_label"]))
+    attention = [r["crate_label"] for r in rows
+                 if r["condition"] != "good"]
+    if attention:
+        level, decision = "yellow", "verify_crates_attention"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, observations=rows,
+                   latest=rows[-1], count=len(rows),
+                   needs_attention=attention,
+                   note="log draft only; owner notes; no harvest, "
+                        "storage, transport, sale or food-safety "
+                        "advice or dosage; nothing moved, "
+                        "bought or sent",
+                   plan_hash=_hash(rows))
+
+
+def shop_entrance_mat_checklist_draft_plan(
+        mats, owner_approved=False):
+    """Shop entrance mat checklist draft. Owner approves.
+
+    Draft only: nothing cleaned, replaced, bought, paid, moved
+    or sent. Damaged/slippery/unknown mats verify with owner.
+    """
+    refused = _guard(mats)
+    if refused:
+        return refused
+    if not isinstance(mats, (list, tuple)) or not mats:
+        return _result("yellow", "verify",
+                       detail="list entrance mat labels")
+    allowed = {"good", "needs_cleaning", "damaged", "slippery",
+               "unknown"}
+    rows, duplicates, seen = [], [], set()
+    for mat in mats:
+        if not isinstance(mat, dict):
+            return _result("yellow", "verify",
+                           detail="each mat is an object")
+        label = mat.get("mat_label")
+        condition = mat.get("condition", "needs_cleaning")
+        location = mat.get("location_label", "")
+        note = mat.get("note_label", "")
+        if not isinstance(label, str) or not label.strip() or \
+                _CONTACT_RE.search(label) or \
+                not isinstance(location, str) or \
+                _CONTACT_RE.search(location) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_mat_label",
+                           detail="mat/location/note labels only; "
+                                  "no contact or personal data")
+        if condition not in allowed:
+            return _result("yellow", "verify_condition",
+                           detail="condition must be good, "
+                                  "needs_cleaning, damaged, "
+                                  "slippery or unknown")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"mat_label": clean, "condition": condition,
+                     "location_label": location.strip()[:80],
+                     "note_label": note.strip()[:80]})
+    attention = [r["mat_label"] for r in rows
+                 if r["condition"] in ("damaged", "slippery",
+                                       "unknown")]
+    if duplicates:
+        level, decision = "yellow", "verify_duplicate_mat"
+    elif attention:
+        level, decision = "yellow", "verify_mat_condition"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision, mats=rows,
+                   duplicates=duplicates,
+                   needs_attention=attention,
+                   checklist=["owner confirms every mat, place "
+                              "and condition against the real "
+                              "entrance",
+                              "keep the entrance step-free and "
+                              "clear; damaged or slippery mats "
+                              "verify with the owner first",
+                              "owner approves before anything is "
+                              "cleaned, replaced, bought, paid, "
+                              "moved or sent",
+                              "nothing is cleaned, replaced, "
+                              "bought, paid, moved or sent here"],
+                   note="checklist draft only; owner approves "
+                        "before cleaning/replacing; nothing "
+                        "cleaned, replaced, bought, paid, "
+                        "moved or sent",
+                   plan_hash=_hash(rows))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -4114,5 +4426,20 @@ def run_all_tests():
         [{"area_label": "vitrine", "condition": "needs_cleaning",
           "access_label": "chao"}], owner_approved=True)["level"]
         == "green")
+    checks.append(accessible_theatre_visit_checklist_plan(
+        "teatro de sabado", ["legenda"], ["rampa"],
+        consent=True, helper_role="filha")["level"] == "green")
+    checks.append(community_laundry_point_checklist_plan(
+        "lavanderia da praca", 6, 6,
+        official_sources=["official: defesa civil"],
+        features=["bancos"])["level"] == "green")
+    checks.append(harvest_crate_observation_log_draft_plan(
+        [{"date": "2026-12-31", "crate_label": "caixa 1",
+          "crop_label": "milho", "condition": "good"}],
+        owner_approved=True)["level"] == "green")
+    checks.append(shop_entrance_mat_checklist_draft_plan(
+        [{"mat_label": "tapete da porta", "condition": "good",
+          "location_label": "entrada"}],
+        owner_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

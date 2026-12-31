@@ -224,5 +224,23 @@ print(json.dumps({
             [{"area_label": "vitrine",
               "condition": "needs_cleaning",
               "access_label": "chao"}], owner_approved=True),
+    "theatre_visit":
+        areas.accessible_theatre_visit_checklist_plan(
+            "teatro de sabado", ["legenda"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "laundry_point":
+        areas.community_laundry_point_checklist_plan(
+            "lavanderia da praca", 6, 6,
+            official_sources=["official: defesa civil"],
+            features=["bancos"]),
+    "harvest_crate_log":
+        areas.harvest_crate_observation_log_draft_plan(
+            [{"date": "2026-12-31", "crate_label": "caixa 1",
+              "crop_label": "milho", "condition": "good"}],
+            owner_approved=True),
+    "entrance_mat":
+        areas.shop_entrance_mat_checklist_draft_plan(
+            [{"mat_label": "tapete da porta", "condition": "good",
+              "location_label": "entrada"}], owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
