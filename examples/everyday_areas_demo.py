@@ -185,5 +185,25 @@ print(json.dumps({
         areas.customer_queue_checklist_draft_plan(
             [{"ticket_label": "senha 1", "need_label": "balcao"}],
             service_points=2, owner_approved=True),
+    "museum_visit":
+        areas.accessible_museum_visit_checklist_plan(
+            "museu de sabado", ["letra grande"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "shelter_point":
+        areas.community_shelter_point_checklist_plan(
+            "abrigo da escola", 50, 20,
+            official_sources=["official: defesa civil"],
+            features=["banheiro acessivel"]),
+    "soil_moisture_log":
+        areas.soil_moisture_observation_log_draft_plan(
+            [{"date": "2026-12-31", "plot_label": "canteiro 1",
+              "moisture_percent": 45}], owner_approved=True,
+            dry_alert_percent=25, wet_alert_percent=80),
+    "opening_hours_sign":
+        areas.opening_hours_sign_checklist_draft_plan(
+            [{"day_label": "segunda", "opens": "08:00",
+              "closes": "18:00"},
+             {"day_label": "domingo", "closed": True}],
+            owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1700.0"
+__version__ = "3.1701.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -63,6 +63,10 @@ __all__ = [
     "community_first_aid_point_checklist_plan",
     "irrigation_hose_observation_log_draft_plan",
     "customer_queue_checklist_draft_plan",
+    "accessible_museum_visit_checklist_plan",
+    "community_shelter_point_checklist_plan",
+    "soil_moisture_observation_log_draft_plan",
+    "opening_hours_sign_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -77,14 +81,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_11_done",
-     "next": "accessible museum visit checklist, consent"},
-    {"area": "civil_emergencies", "status": "increment_11_done",
-     "next": "community shelter point checklist, official"},
-    {"area": "family_farming", "status": "increment_11_done",
-     "next": "soil moisture observation log draft, owner"},
-    {"area": "small_shops", "status": "increment_11_done",
-     "next": "opening hours sign checklist draft, owner"},
+    {"area": "accessibility", "status": "increment_12_done",
+     "next": "accessible beach visit checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_12_done",
+     "next": "community sanitation point checklist, official"},
+    {"area": "family_farming", "status": "increment_12_done",
+     "next": "crop row observation log draft, owner"},
+    {"area": "small_shops", "status": "increment_12_done",
+     "next": "storefront cleaning checklist draft, owner"},
 )
 
 
@@ -188,7 +192,11 @@ def everyday_areas_catalog():
                        "accessible_park_visit_checklist_plan",
                        "community_first_aid_point_checklist_plan",
                        "irrigation_hose_observation_log_draft_plan",
-                       "customer_queue_checklist_draft_plan"],
+                       "customer_queue_checklist_draft_plan",
+                       "accessible_museum_visit_checklist_plan",
+                       "community_shelter_point_checklist_plan",
+                       "soil_moisture_observation_log_draft_plan",
+                       "opening_hours_sign_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -3290,6 +3298,302 @@ def customer_queue_checklist_draft_plan(
                    plan_hash=_hash([rows, int(points)]))
 
 
+def accessible_museum_visit_checklist_plan(
+        visit_label, needs=None, supports=None, consent=False,
+        helper_role="", sign_language=False):
+    """Accessible museum visit checklist. Consent first.
+
+    Labels only; no ticket, tour or activity is booked or paid,
+    no card/document/contact data is collected, nobody tracked.
+    Accessibility is confirmed with the museum official channel.
+    """
+    refused = _guard(visit_label, needs, supports, helper_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(visit_label, str) or not visit_label.strip() \
+            or _CONTACT_RE.search(visit_label):
+        return _result("yellow", "verify_visit_label",
+                       detail="use a short label only; no card, "
+                              "document or contact data")
+    needs = needs or []
+    supports = supports or []
+    for value, name in ((needs, "needs"), (supports, "supports")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if not isinstance(helper_role, str):
+        return _result("yellow", "verify",
+                       detail="helper_role is a role label")
+    steps = ["person chooses day, time, rooms and who comes along",
+             "confirm step-free entry, lifts, accessible toilet, "
+             "seating, large print/audio/tactile options with "
+             "the museum's official channel",
+             "plan quiet breaks, seating and a way to leave "
+             "early when the person wants one",
+             "documents and payment stay with the person; "
+             "nothing is booked or paid here",
+             "nobody is tracked or located"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if not needs or not supports:
+        level, decision = "yellow", "verify_needs_and_supports"
+    elif not helper_role.strip():
+        level, decision = "yellow", "verify_helper_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, visit=visit_label.strip()[:80],
+                   needs=[n.strip()[:120] for n in needs],
+                   supports=[x.strip()[:80] for x in supports],
+                   helper_role=helper_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="checklist only; nothing booked or paid; "
+                        "no card, document or contact data; "
+                        "nobody tracked or located; labels only",
+                   plan_hash=_hash([visit_label, needs, supports,
+                                    helper_role, sign_language]))
+
+
+def community_shelter_point_checklist_plan(
+        point_label, capacity=None, occupied=None,
+        official_sources=None, features=None,
+        immediate_danger=False):
+    """Community shelter point checklist, official sources only.
+
+    Opening, hours, rules and eligibility only from a named
+    official source. Nobody is registered, tracked or located;
+    eligibility and admission are never decided here.
+    """
+    refused = _guard(point_label, official_sources, features)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if not isinstance(point_label, str) or not point_label.strip() \
+            or _CONTACT_RE.search(point_label):
+        return _result("yellow", "verify_point_label",
+                       detail="use a short label only; no contact "
+                              "or personal data")
+    cap, occ = _num(capacity), _num(occupied)
+    if cap is None or occ is None or cap < 0 or occ < 0 or \
+            cap != int(cap) or occ != int(occ):
+        return _result("yellow", "verify_capacity",
+                       detail="capacity and occupied must be "
+                              "whole numbers >= 0")
+    sources = official_sources or []
+    features = features or []
+    for value, name in ((sources, "official_sources"),
+                        (features, "features")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    steps = ["opening, hours, rules and eligibility only from "
+             "the named official source",
+             "named responsible team decides admission and care; "
+             "never decided here",
+             "keep accessible entry, toilets, water and rest "
+             "areas as the official source states",
+             "nobody is registered by name here, tracked or "
+             "located; no personal data recorded",
+             "immediate danger means calling the local "
+             "emergency service now"]
+    if occ > cap:
+        level, decision = "red", "over_capacity_never_admit_here"
+    elif not official:
+        level, decision = "yellow", "verify_official_source"
+    elif cap == 0 or occ == cap:
+        level, decision = "yellow", "verify_no_places"
+    elif not features:
+        level, decision = "yellow", "verify_features"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, point=point_label.strip()[:80],
+                   capacity=int(cap), occupied=int(occ),
+                   places_free=max(0, int(cap - occ)),
+                   official_sources=official,
+                   features=[f.strip()[:80] for f in features
+                             if f.strip()],
+                   checklist=steps,
+                   note="checklist only; official sources only; "
+                        "eligibility/admission never decided "
+                        "here; nobody registered, tracked or "
+                        "located",
+                   plan_hash=_hash([point_label, int(cap), int(occ),
+                                    official, features]))
+
+
+def soil_moisture_observation_log_draft_plan(
+        observations, owner_approved=False,
+        dry_alert_percent=None, wet_alert_percent=None):
+    """Soil moisture observation log draft from owner notes.
+
+    Owner readings only; no irrigation, planting, fertilizer
+    or chemical advice, instruction or dosage. Readings outside
+    owner-set alert limits verify; nothing moved/bought/sent.
+    """
+    refused = _guard(observations)
+    if refused:
+        return refused
+    dry, wet = _num(dry_alert_percent), _num(wet_alert_percent)
+    if (dry_alert_percent is not None and
+            (dry is None or not 0 <= dry <= 100)) or \
+            (wet_alert_percent is not None and
+             (wet is None or not 0 <= wet <= 100)) or \
+            (dry is not None and wet is not None and dry > wet):
+        return _result("yellow", "verify_alert_limits",
+                       detail="alert limits are owner percentages "
+                              "0-100, dry <= wet")
+    if not isinstance(observations, (list, tuple)) or \
+            not observations:
+        return _result("yellow", "verify",
+                       detail="list owner observations with date, "
+                              "plot label and moisture percent")
+    rows, seen = [], set()
+    for obs in observations:
+        if not isinstance(obs, dict):
+            return _result("yellow", "verify",
+                           detail="each observation is an object")
+        try:
+            day = date.fromisoformat(obs.get("date"))
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="date must be YYYY-MM-DD")
+        label = obs.get("plot_label")
+        method = obs.get("method_label", "")
+        note = obs.get("note", "")
+        moisture = _num(obs.get("moisture_percent"))
+        if not isinstance(label, str) or not label.strip() or \
+                _CONTACT_RE.search(label) or \
+                not isinstance(method, str) or \
+                _CONTACT_RE.search(method) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_plot_label",
+                           detail="short labels/notes only; no "
+                                  "contact or personal data")
+        if moisture is None or not 0 <= moisture <= 100:
+            return _result("yellow", "verify_moisture",
+                           detail="moisture_percent must be 0-100")
+        key = (day, label.strip().lower())
+        if key in seen:
+            return _result("yellow", "verify_duplicate_date",
+                           detail="two readings for one plot "
+                                  "label on one date; owner "
+                                  "confirms which one")
+        seen.add(key)
+        rows.append({"date": day.isoformat(),
+                     "plot_label": label.strip()[:80],
+                     "moisture_percent": moisture,
+                     "method_label": method.strip()[:80],
+                     "note": note.strip()[:160]})
+    rows.sort(key=lambda r: (r["date"], r["plot_label"]))
+    attention = [r["plot_label"] for r in rows
+                 if (dry is not None and
+                     r["moisture_percent"] < dry) or
+                 (wet is not None and
+                  r["moisture_percent"] > wet)]
+    if attention:
+        level, decision = "yellow", "verify_moisture_alert"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, observations=rows,
+                   latest=rows[-1], count=len(rows),
+                   needs_attention=attention,
+                   dry_alert_percent=dry, wet_alert_percent=wet,
+                   note="log draft only; owner readings; no "
+                        "irrigation, planting, fertilizer or "
+                        "chemical advice or dosage; nothing "
+                        "moved, bought or sent",
+                   plan_hash=_hash([rows, dry, wet]))
+
+
+def opening_hours_sign_checklist_draft_plan(
+        entries, owner_approved=False):
+    """Opening-hours sign checklist draft. Owner approves.
+
+    Draft only: nothing printed, posted, sent or changed.
+    Times are owner-entered labels; duplicates and closing at
+    or before opening verify with the owner.
+    """
+    refused = _guard(entries)
+    if refused:
+        return refused
+    if not isinstance(entries, (list, tuple)) or not entries:
+        return _result("yellow", "verify",
+                       detail="list day entries for the sign")
+    rows, duplicates, seen = [], [], set()
+    time_re = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return _result("yellow", "verify",
+                           detail="each entry is an object")
+        day = entry.get("day_label")
+        opens = entry.get("opens", "")
+        closes = entry.get("closes", "")
+        closed = entry.get("closed") is True
+        note = entry.get("note_label", "")
+        if not isinstance(day, str) or not day.strip() or \
+                _CONTACT_RE.search(day) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_day_label",
+                           detail="day/note labels only; no "
+                                  "contact or personal data")
+        if not closed and (not isinstance(opens, str) or
+                           not isinstance(closes, str) or
+                           not time_re.match(opens) or
+                           not time_re.match(closes)):
+            return _result("yellow", "verify_hours",
+                           detail="opens/closes must be HH:MM, "
+                                  "or closed=true")
+        clean = day.strip()[:40]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"day_label": clean, "closed": closed,
+                     "opens": "" if closed else opens,
+                     "closes": "" if closed else closes,
+                     "note_label": note.strip()[:80]})
+    invalid = [r["day_label"] for r in rows if not r["closed"]
+               and r["closes"] <= r["opens"]]
+    if duplicates:
+        level, decision = "yellow", "verify_duplicate_day"
+    elif invalid:
+        level, decision = "yellow", "verify_closing_time"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision, entries=rows,
+                   duplicates=duplicates, invalid_days=invalid,
+                   checklist=["owner confirms every day and hour "
+                              "against the real schedule",
+                              "large print, plain words, dates for "
+                              "holiday changes named by owner",
+                              "owner approves before anything is "
+                              "printed, posted or sent",
+                              "nothing is printed, posted, sent "
+                              "or changed here"],
+                   note="checklist draft only; owner approves "
+                        "before printing/posting; nothing "
+                        "printed, posted, sent or changed",
+                   plan_hash=_hash(rows))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -3465,6 +3769,22 @@ def run_all_tests():
     checks.append(customer_queue_checklist_draft_plan(
         [{"ticket_label": "senha 1", "need_label": "balcao"}],
         service_points=2, owner_approved=True)["level"]
+        == "green")
+    checks.append(accessible_museum_visit_checklist_plan(
+        "museu de sabado", ["letra grande"], ["rampa"],
+        consent=True, helper_role="filha")["level"] == "green")
+    checks.append(community_shelter_point_checklist_plan(
+        "abrigo da escola", 50, 20,
+        official_sources=["official: defesa civil"],
+        features=["banheiro acessivel"])["level"] == "green")
+    checks.append(soil_moisture_observation_log_draft_plan(
+        [{"date": "2026-12-31", "plot_label": "canteiro 1",
+          "moisture_percent": 45}], owner_approved=True,
+        dry_alert_percent=25, wet_alert_percent=80)["level"]
+        == "green")
+    checks.append(opening_hours_sign_checklist_draft_plan(
+        [{"day_label": "segunda", "opens": "08:00",
+          "closes": "18:00"}], owner_approved=True)["level"]
         == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

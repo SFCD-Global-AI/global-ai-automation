@@ -24,7 +24,7 @@ about this project, they are wrong.
   public demo runs entirely in your browser; nothing you type leaves
   the page. The toolkit core has zero dependencies and works offline.
 - **It is not finished or proven in the real world yet.** It is
-  experimental: 3,944 recipes and 3,660 automated tests, still seeking
+  experimental: 3,944 recipes and 3,684 automated tests, still seeking
   real-world testers. "Included" is not "working in your shop" until
   someone tests it there and reports back.
 - **275 languages means essential phrases**, marked for native-speaker
