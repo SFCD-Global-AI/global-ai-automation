@@ -130,7 +130,7 @@ only — it has not controlled a real robot.
 
 Simulation/planning only, like the rest of this layer. The catalog now
 names the agricultural families that exist in the world as parameter
-profiles (193 robot families in total today): autonomous tractor, autonomous
+profiles (207 robot families in total today): autonomous tractor, autonomous
 combine harvester, robotic planter/seeder, mechanical weeding robot,
 fruit/vegetable picking robot, farm humanoid worker, automatic
 milking robot, livestock feeding robot, greenhouse robot, plus the
@@ -159,7 +159,7 @@ responsible professional and a supervised pilot
 ## Seedling nursery and fruit/vegetable robots (viveiro/hortifruti)
 
 Simulation/planning only, like the rest of this layer. Eight more
-agricultural families (19 agricultural, 193 robot families in total today):
+agricultural families (19 agricultural, 207 robot families in total today):
 seedling nursery robot (tray seeding, transplanting/repicagem,
 precision irrigation), grafting robot (enxertia), pruning robot
 (poda), crop scouting robot (pest/disease imaging), selective
@@ -193,7 +193,7 @@ responsible professional and a supervised pilot
 ## Robots working in varied professions (profissões)
 
 Simulation/planning only, like the rest of this layer. The catalog
-covers **193 robot families**; **159 of them are profession families
+covers **207 robot families**; **173 of them are profession families
 across 38 professions** (`profession_catalog()` groups them,
 `profession_work_plan(...)` plans and checks one supervised workday):
 construction (bricklayer, house 3D printer, demolition plan-only,
@@ -277,7 +277,7 @@ useful, supervised flight-planning layer (`drone_delivery_plan`,
 `drone_delivery_estimate`, `drone_delivery_queue` in
 `automation_robot_control.py`), simulation only.
 
-Six new families (193 robot families in total today): food delivery
+Six new families (207 robot families in total today): food delivery
 drone, pharmacy delivery drone, document courier drone, rural/remote
 delivery drone, building delivery drone (window/balcony point only
 with resident/building authorization and a safe point) and drone
@@ -350,4 +350,9 @@ a named responsible professional and a supervised pilot
 
 Added 18 profession families (159 profession families, 193 robot families): accountant/lawyer/social-worker/psychologist admin, optician, nursing/paramedic support, pilot, ship captain/harbor pilot (robôs piloto de navio — plan/simulation/shadow only, licensed captain responsible, never commands a real ship), train driver support, journalist, musician, sports coach, tailor, shoemaker, watchmaker, IT/data-center technician and elevator technician assistants. Regulated roles are plan-only with responsible professional, consent and license where required.
 
-Next audit queue (not yet implemented): physician admin, dentist admin, physiotherapist support, radiographer support, midwife support, pharmacist admin, air-traffic-controller support (plan/shadow), dispatcher, customs officer admin, judge/court admin, translator/interpreter, architect assistant, civil-engineer assistant, surveyor assistant, real-estate admin, insurance admin, bank admin, HR admin, marketer, graphic designer, photographer, actor/dancer support, beekeeper, fisher support, crane-operator support (plan/shadow), truck/bus/taxi driver support (plan/shadow), butcher, florist, jeweler, blacksmith, glassblower, potter and weaver assistants. Each must be checked against existing families before adding, to avoid duplicates.
+Next audit queue (not yet implemented): real-estate admin, insurance admin, bank admin, HR admin, marketer, graphic designer, photographer, actor/dancer support, beekeeper, fisher support, crane-operator support (plan/shadow), truck/bus/taxi driver support (plan/shadow), butcher, florist, jeweler, blacksmith, glassblower, potter and weaver assistants. Each must be checked against existing families before adding, to avoid duplicates.
+
+
+## Increment 24 — queued professions, duplicate-checked (2026-12-31)
+
+Added 14 plan-only profession families (173 profession families across 38 groups, 207 robot families): physician, dentist and pharmacist admin; physiotherapist, radiology and midwife support; air-traffic-controller shadow; dispatcher, customs and court admin; translator/interpreter draft with qualified human review; architect, civil-engineer and land-surveyor assistants. Duplicate check: no exact family existed; related dental-assistant, pharmacy-dispensing, rehabilitation and hospital families remain distinct. All require a named responsible professional, consent and license where required. Never diagnose/treat/prescribe, operate X-ray or interpret exams, deliver a baby, dispense medicine, control air traffic, submit official filings, clear customs, decide court cases, certify translations, sign architectural/structural projects or certify land boundaries.

@@ -20,18 +20,18 @@ JUNK = [None, True, False, 0, 1, -1, 3.14, float("nan"), float("inf"),
 
 
 class GroupCatalogTests(unittest.TestCase):
-    def test_all_193_families_grouped_exactly_once(self):
+    def test_all_207_families_grouped_exactly_once(self):
         catalog = adapter_group_catalog()
-        self.assertEqual(catalog["total_families"], 193)
-        self.assertEqual(len(ROBOT_CATALOG), 193)
+        self.assertEqual(catalog["total_families"], 207)
+        self.assertEqual(len(ROBOT_CATALOG), 207)
         self.assertTrue(catalog["every_family_exactly_once"])
         grouped = [family for group in catalog["groups"].values()
                    for family in group["families"]]
-        self.assertEqual(len(grouped), 193)
-        self.assertEqual(len(set(grouped)), 193)
+        self.assertEqual(len(grouped), 207)
+        self.assertEqual(len(set(grouped)), 207)
         self.assertEqual(set(grouped), set(ROBOT_CATALOG))
         self.assertEqual(
-            sum(g["count"] for g in catalog["groups"].values()), 193)
+            sum(g["count"] for g in catalog["groups"].values()), 207)
 
     def test_groups_documented_and_nonempty(self):
         catalog = adapter_group_catalog()
