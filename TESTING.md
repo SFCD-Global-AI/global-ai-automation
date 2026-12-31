@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,067 |
+| Automated tests | 4,083 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -496,3 +496,7 @@ Increment 31: batch F closing plan-template-only areas (ports/airports/terminals
 ## v3.1726.0 (2026-12-31, local)
 
 Increment 36 (owner queue item 3): ocean and beach cleanup robots (8 scenarios/10 roles; beach litter, floating harbour debris, river mouth, mangrove paths, ghost-gear report-only, coastal survey, sorting, post-storm), team plan + simulation + safety gate + disposal logistics draft, plan/shadow only, never handle oil/hazardous waste/sharps, touch wildlife/nests, enter surf, dive or burn waste. 15 new tests. Full suite: 4,067 tests passing.
+
+## v3.1727.0 (2026-12-31, local)
+
+Increment 38 (owner queue item 4): space exploration + deep-sea robots (8 scenarios/10 roles; lunar survey, Mars-analog, orbital inspection support, asteroid sample-site survey, vent survey, wreck documentation no-touch, abyssal mapping, subsea cable inspection), space and deep-sea domains strictly apart (tested), team plan + simulation + safety gate + sealed sample custody draft, plan/shadow only, never launch/land/EVA, repair life support, collect protected samples, touch marine life/wrecks or recover from seabed. 16 new tests. Full suite: 4,083 tests passing.

@@ -108,6 +108,12 @@ def build_parser() -> argparse.ArgumentParser:
                    "team plan + simulation, never confined-space "
                    "entry or raw sewage")
 
+    sub.add_parser("exploration-robots", help="space exploration "
+                   "+ deep-sea robots (rover, orbital inspection, "
+                   "ROV/AUV survey, wreck documentation): team "
+                   "plan + simulation, domains strictly apart, "
+                   "never commands a real vehicle")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -233,6 +239,11 @@ def main(argv: list[str] | None = None) -> int:
             _print_json({"catalog":
                          sewer.sewer_drain_robots_catalog(),
                          "self_check": sewer.run_all_tests()})
+        elif args.command == "exploration-robots":
+            import automation_exploration_robots as exploration
+            _print_json({"catalog":
+                         exploration.exploration_robots_catalog(),
+                         "self_check": exploration.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
