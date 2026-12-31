@@ -50,7 +50,7 @@ Robot systems:
 8. [x] Reforestation / planting robots — increment 43, v3.1732.0
 
 Everyday areas (after/with the area batches H-K already queued):
-9. [ ] Smart home
+9. [x] Smart home — increment 44, v3.1733.0
 10. [ ] Pets
 11. [ ] Personal finance
 12. [ ] Housing
