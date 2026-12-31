@@ -1,3 +1,6 @@
+## [3.1734.0] - 2026-12-31
+- Increment 45 (owner queue item 10): Pets care assistant -- daily care and vet preparation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + supplies-label draft. Owner/veterinarian decide health. Diagnosis, medication, food/dose decisions, treatment, punishment/restraint and breeding/selling are red owner/veterinarian-only. Injury, not eating/vomiting, aggression/fear or heat stress stops plan for veterinarian. Module automation_pets_care.py, PETS_CARE.md, CLI pets-care, example. Plan/simulation only. 15 new tests, suite: 4,190 tests.
+
 ## [3.1733.0] - 2026-12-31
 - Increment 44 (owner queue item 9): Smart home assistant -- comfort/energy and security-awareness strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + device-label draft. Owner approves routines. Unlocking doors/gates, disabling alarms/cameras, sharing codes, recording/tracking people and gas/heating/electrical repair are red owner/professional-only. Smoke/CO alarm, intrusion or gas smell stops plan for emergency services. Module automation_smart_home.py, SMART_HOME.md, CLI smart-home, example. Plan/simulation only. 15 new tests, suite: 4,175 tests.
 

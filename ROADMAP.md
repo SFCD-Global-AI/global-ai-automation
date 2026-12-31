@@ -51,7 +51,7 @@ Robot systems:
 
 Everyday areas (after/with the area batches H-K already queued):
 9. [x] Smart home — increment 44, v3.1733.0
-10. [ ] Pets
+10. [x] Pets — increment 45, v3.1734.0
 11. [ ] Personal finance
 12. [ ] Housing
 13. [ ] Restaurants
