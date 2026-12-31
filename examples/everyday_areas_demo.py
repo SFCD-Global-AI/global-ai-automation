@@ -99,5 +99,23 @@ print(json.dumps({
             [{"name": "camiseta", "qty": 1, "condition": "sealed",
               "requested_action": "exchange",
               "receipt_label": "nota-azul"}], owner_approved=True),
+    "accessible_call": areas.accessible_call_checklist_plan(
+        "ligacao com a familia", "video", ["legendas"],
+        ["camera fixa"], consent=True, helper_role="filha"),
+    "information_board":
+        areas.community_information_board_checklist_plan(
+            "quadro da praca",
+            [{"title": "ponto de agua aberto",
+              "source": "official: defesa civil",
+              "valid_until": "2027-01-10"}],
+            official_sources=["official: defesa civil"],
+            features=["letra grande"], today="2026-12-30"),
+    "germination_log":
+        areas.seed_germination_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho",
+              "sown": 20, "sprouted": 15}], owner_approved=True),
+    "inventory_count": areas.inventory_count_checklist_draft_plan(
+        [{"name": "arroz", "expected_qty": 10, "counted_qty": 10,
+          "location_label": "prateleira 1"}], owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

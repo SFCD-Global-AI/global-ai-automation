@@ -494,7 +494,7 @@ class QuoteComparisonTest(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         self.assertTrue(areas.run_all_tests()["ok"])
-        self.assertEqual(areas.run_all_tests()["checks"], 26)
+        self.assertEqual(areas.run_all_tests()["checks"], 30)
 
 
 class Increment4Test(unittest.TestCase):
@@ -623,7 +623,7 @@ class Increment4Test(unittest.TestCase):
                          "moves_robot", "tracks_people",
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
-        self.assertEqual(areas.run_all_tests()["checks"], 26)
+        self.assertEqual(areas.run_all_tests()["checks"], 30)
 
     # increment 5
     def test_form_green(self):
@@ -789,8 +789,8 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 24)
-        self.assertTrue(all(q["status"] == "increment_6_done"
+        self.assertEqual(len(catalog["functions"]), 28)
+        self.assertTrue(all(q["status"] == "increment_7_done"
                             for q in catalog["queue"]))
 
     # increment 6
@@ -976,6 +976,207 @@ class Increment4Test(unittest.TestCase):
                          "moves_robot", "tracks_people",
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
+
+
+    # increment 7
+    def test_call_green(self):
+        r = areas.accessible_call_checklist_plan(
+            "ligacao com a familia", "video", ["legendas"],
+            ["camera fixa"], consent=True, helper_role="filha")
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["sends"])
+    def test_call_consent_required(self):
+        r = areas.accessible_call_checklist_plan(
+            "ligacao", "phone", ["x"], ["y"])
+        self.assertEqual(r["decision"], "needs_consent")
+    def test_call_number_label_rejected(self):
+        r = areas.accessible_call_checklist_plan(
+            "ligar 11987654321", "phone", ["x"], ["y"],
+            consent=True, helper_role="filha")
+        self.assertEqual(r["decision"], "verify_call_label")
+        self.assertNotIn("11987654321", str(r))
+    def test_call_recording_yellow(self):
+        r = areas.accessible_call_checklist_plan(
+            "ligacao", "video", ["x"], ["y"], consent=True,
+            helper_role="filha", recording_requested=True)
+        self.assertEqual(r["decision"],
+                         "verify_recording_consent_all")
+    def test_call_bad_mode_and_no_needs_yellow(self):
+        self.assertEqual(areas.accessible_call_checklist_plan(
+            "ligacao", "radio", ["x"], ["y"], consent=True)
+            ["level"], "yellow")
+        r = areas.accessible_call_checklist_plan(
+            "ligacao", "video", [], ["y"], consent=True,
+            helper_role="filha", sign_language=True)
+        self.assertEqual(r["decision"],
+                         "verify_needs_and_supports")
+        self.assertTrue(r["interpreter_required"])
+    def test_call_no_helper_yellow(self):
+        r = areas.accessible_call_checklist_plan(
+            "ligacao", "phone", ["x"], ["y"], consent=True)
+        self.assertEqual(r["decision"], "verify_helper_role")
+    def test_board_green_official(self):
+        r = areas.community_information_board_checklist_plan(
+            "quadro da praca",
+            [{"title": "ponto de agua aberto",
+              "source": "official: defesa civil",
+              "valid_until": "2027-01-10"}],
+            official_sources=["official: defesa civil"],
+            features=["letra grande"], today="2026-12-30")
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["tracks_people"])
+    def test_board_unverified_yellow(self):
+        r = areas.community_information_board_checklist_plan(
+            "quadro", [{"title": "boato", "source": "grupo"}],
+            official_sources=["official: defesa civil"],
+            features=["letra grande"], today="2026-12-30")
+        self.assertEqual(r["decision"], "verify_official_source")
+        self.assertEqual(r["unverified"], ["boato"])
+        self.assertEqual(r["notices"][0]["official_source"], "")
+    def test_board_expired_yellow(self):
+        r = areas.community_information_board_checklist_plan(
+            "quadro",
+            [{"title": "aviso antigo",
+              "source": "official: prefeitura",
+              "valid_until": "2026-12-01"}],
+            official_sources=["official: prefeitura"],
+            features=["letra grande"], today="2026-12-30")
+        self.assertEqual(r["decision"], "verify_expired_notices")
+    def test_board_no_official_source_yellow(self):
+        r = areas.community_information_board_checklist_plan(
+            "quadro",
+            [{"title": "aviso", "source": "official: prefeitura"}],
+            features=["letra grande"], today="2026-12-30")
+        self.assertEqual(r["decision"], "verify_official_source")
+    def test_board_immediate_danger_red(self):
+        r = areas.community_information_board_checklist_plan(
+            "quadro", immediate_danger=True)
+        self.assertEqual(r["decision"], "call_emergency")
+    def test_board_bad_inputs_yellow(self):
+        for kwargs in ({"notices": [{"title": ""}]},
+                       {"notices": [{"title": "x",
+                                     "valid_until": "amanha"}]},
+                       {"today": "amanha"}):
+            self.assertEqual(
+                areas.community_information_board_checklist_plan(
+                    "quadro", **kwargs)["level"], "yellow")
+    def test_germination_green_rate(self):
+        r = areas.seed_germination_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho",
+              "sown": 20, "sprouted": 15},
+             {"date": "2026-12-28", "seed_label": "feijao",
+              "sown": 10, "sprouted": 10}], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["latest"]["seed_label"], "milho")
+        self.assertEqual(r["overall_rate_percent"], 83.3)
+    def test_germination_over_yellow(self):
+        r = areas.seed_germination_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho",
+              "sown": 10, "sprouted": 12}], owner_approved=True)
+        self.assertEqual(r["decision"], "verify_counts")
+        self.assertIsNone(r["overall_rate_percent"])
+    def test_germination_duplicate_yellow(self):
+        r = areas.seed_germination_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho",
+              "sown": 10, "sprouted": 5},
+             {"date": "2026-12-30", "seed_label": "Milho",
+              "sown": 10, "sprouted": 6}])
+        self.assertEqual(r["decision"], "verify_duplicate_date")
+    def test_germination_contact_label_rejected(self):
+        r = areas.seed_germination_observation_log_draft_plan(
+            [{"date": "2026-12-30",
+              "seed_label": "joao@exemplo.com",
+              "sown": 10, "sprouted": 5}])
+        self.assertEqual(r["decision"], "verify_seed_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_germination_needs_approval_and_bad(self):
+        r = areas.seed_germination_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho",
+              "sown": 10, "sprouted": 5}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+        for obs in ([], [{"date": "x", "seed_label": "a",
+                          "sown": 1, "sprouted": 0}],
+                    [{"date": "2026-12-30", "seed_label": "a",
+                      "sown": 0, "sprouted": 0}]):
+            self.assertEqual(
+                areas.seed_germination_observation_log_draft_plan(
+                    obs)["level"], "yellow")
+    def test_inventory_green(self):
+        r = areas.inventory_count_checklist_draft_plan(
+            [{"name": "arroz", "expected_qty": 10,
+              "counted_qty": 10, "location_label": "prateleira 1"}],
+            owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["total_counted"], 10)
+    def test_inventory_expired_red(self):
+        r = areas.inventory_count_checklist_draft_plan(
+            [{"name": "leite", "expected_qty": 5,
+              "counted_qty": 5, "expired": True}])
+        self.assertEqual(r["level"], "red")
+        self.assertEqual(r["decision"], "expired_never_sell")
+    def test_inventory_difference_yellow(self):
+        r = areas.inventory_count_checklist_draft_plan(
+            [{"name": "arroz", "expected_qty": 10,
+              "counted_qty": 9},
+             {"name": "feijao", "expected_qty": 5,
+              "counted_qty": 7}])
+        self.assertEqual(r["decision"],
+                         "verify_count_difference")
+        self.assertEqual(r["shortage"], ["arroz"])
+        self.assertEqual(r["overage"], ["feijao"])
+    def test_inventory_duplicate_yellow(self):
+        item = {"name": "arroz", "expected_qty": 1,
+                "counted_qty": 1, "location_label": "p1"}
+        r = areas.inventory_count_checklist_draft_plan(
+            [item, dict(item)])
+        self.assertEqual(r["duplicates"], ["arroz"])
+    def test_inventory_needs_approval_and_bad(self):
+        r = areas.inventory_count_checklist_draft_plan(
+            [{"name": "arroz", "expected_qty": 1,
+              "counted_qty": 1}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+        for item in ({"name": "x", "expected_qty": -1,
+                      "counted_qty": 0},
+                     {"name": "x", "expected_qty": 1},
+                     {"name": "", "expected_qty": 1,
+                      "counted_qty": 1}):
+            self.assertEqual(
+                areas.inventory_count_checklist_draft_plan(
+                    [item])["level"], "yellow")
+    def test_increment7_secret_refused(self):
+        r = areas.inventory_count_checklist_draft_plan(
+            [{"name": "password: abc123", "expected_qty": 1,
+              "counted_qty": 1}])
+        self.assertEqual(r["decision"], "refused")
+        self.assertNotIn("abc123", str(r))
+    def test_increment7_nothing_executes(self):
+        results = [
+            areas.accessible_call_checklist_plan(
+                "ligacao", "video", ["x"], ["y"], consent=True,
+                helper_role="filha"),
+            areas.community_information_board_checklist_plan(
+                "quadro",
+                [{"title": "aviso",
+                  "source": "official: prefeitura"}],
+                official_sources=["official: prefeitura"],
+                features=["letra grande"], today="2026-12-30"),
+            areas.seed_germination_observation_log_draft_plan(
+                [{"date": "2026-12-30", "seed_label": "milho",
+                  "sown": 10, "sprouted": 5}]),
+            areas.inventory_count_checklist_draft_plan(
+                [{"name": "arroz", "expected_qty": 1,
+                  "counted_qty": 1}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends", "deletes",
+                         "moves_robot", "tracks_people",
+                         "execution_allowed", "network_opened"):
+                self.assertFalse(result[flag])
+        catalog = areas.everyday_areas_catalog()
+        self.assertEqual(len(catalog["functions"]), 28)
+        self.assertTrue(all(q["status"] == "increment_7_done"
+                            for q in catalog["queue"]))
+
 
 
 if __name__ == "__main__":
