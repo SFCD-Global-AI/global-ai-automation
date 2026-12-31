@@ -1,3 +1,6 @@
+## [3.1735.0] - 2026-12-31
+- Increment 46 (owner queue item 11): Personal finance assistant -- budget and debt/goals strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + bills-label draft. Owner decides everything. Investing/trading, paying, borrowing, signing contracts, sharing bank credentials, promising returns and tax decisions are red owner/licensed-professional-only. Possible fraud stops plan for bank official channel. No account numbers/codes in plans. Module automation_personal_finance.py, PERSONAL_FINANCE.md, CLI personal-finance, example. Plan/simulation only. 15 new tests, suite: 4,205 tests.
+
 ## [3.1734.0] - 2026-12-31
 - Increment 45 (owner queue item 10): Pets care assistant -- daily care and vet preparation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + supplies-label draft. Owner/veterinarian decide health. Diagnosis, medication, food/dose decisions, treatment, punishment/restraint and breeding/selling are red owner/veterinarian-only. Injury, not eating/vomiting, aggression/fear or heat stress stops plan for veterinarian. Module automation_pets_care.py, PETS_CARE.md, CLI pets-care, example. Plan/simulation only. 15 new tests, suite: 4,190 tests.
 

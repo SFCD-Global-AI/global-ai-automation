@@ -138,6 +138,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("pets-care", help="pets care assistant: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("personal-finance", help="personal finance assistant: plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -292,6 +294,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "pets-care":
             import automation_pets_care as _m
             _print_json({"catalog": _m.pets_care_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "personal-finance":
+            import automation_personal_finance as _m
+            _print_json({"catalog": _m.personal_finance_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

@@ -600,7 +600,7 @@ class Campaign10000Tests(unittest.TestCase):
     # 10. Selftest / doctor / CSV ------------------------------------------
     def test_10_selftest_csv(self):
         area = "selftest_csv"
-        for rows in [0, 1, 100, 541909, -1, float("nan"), float("inf"),
+        for rows in [0, 1, 100, 542059, -1, float("nan"), float("inf"),
                      None, "many", True]:
             for chunk in [1, 100, 10000, 0, -5, float("nan")]:
                 result = selftest.large_csv_streaming_plan(rows, chunk)
@@ -669,7 +669,7 @@ class Campaign10000Tests(unittest.TestCase):
             "https://" not in html,
             "http://" not in html,
             "sabotage" in html.lower() or "sabotagem" in html.lower(),
-            "4,190" in html or "3879" in html,
+            "4,205" in html or "3879" in html,
         ]
         for i, ok in enumerate(checks):
             case(area, ok, f"demo check {i}")
