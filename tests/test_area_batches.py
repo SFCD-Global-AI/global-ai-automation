@@ -204,17 +204,156 @@ class BatchATests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 4)
+        self.assertEqual(len(catalog["functions"]), 8)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 78,
-                          "plan_template": 39})
+                         {"specific_function": 82,
+                          "plan_template": 35})
 
     def test_self_check(self):
         r = batches.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (4, 4))
+        self.assertEqual((r["checks"], r["passed"]), (8, 8))
+
+class BatchBTests(unittest.TestCase):
+    def test_university_green_and_gates(self):
+        item = {"item_label": "bolsa", "category": "scholarship",
+                "due_label": "2027-01-20",
+                "documents_label": "edital e historico"}
+        r = batches.university_research_deadline_reading_plan(
+            [item], advisor_approved=True,
+            advisor_role="orientador", today_label="2026-12-31")
+        self.assertEqual(r["level"], "green")
+        self.assertIn("never invented", str(r["checklist"]))
+        self.assertEqual(
+            batches.university_research_deadline_reading_plan(
+                [item])["decision"], "needs_named_advisor")
+        self.assertEqual(
+            batches.university_research_deadline_reading_plan(
+                [dict(item, due_label="2026-12-01")],
+                advisor_approved=True, advisor_role="orientador",
+                today_label="2026-12-31")["decision"],
+            "verify_overdue_deadline")
+        self.assertEqual(
+            batches.university_research_deadline_reading_plan(
+                [{"item_label": "artigo",
+                  "category": "article_reading"}],
+                advisor_approved=True,
+                advisor_role="orientador")["decision"],
+            "verify_original_source")
+        for items in ([], [{"item_label": "x",
+                             "category": "tese pronta"}],
+                      [{"item_label": "x",
+                        "due_label": "amanha"}]):
+            self.assertEqual(
+                batches.university_research_deadline_reading_plan(
+                    items, advisor_role="orientador")["level"],
+                "yellow")
+
+    def test_mobility_green_cost_and_gates(self):
+        trip = {"trip_label": "trabalho", "mode": "car",
+                "distance_km": 10, "declared_cost": 25.5,
+                "restriction_checked": True,
+                "phone_hands_free": True}
+        r = batches.personal_mobility_trip_checklist_plan(
+            [trip], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["declared_total_cost"], 25.5)
+        self.assertEqual(
+            batches.personal_mobility_trip_checklist_plan(
+                [dict(trip, restriction_checked=False)],
+                owner_approved=True)["decision"],
+            "verify_city_restriction")
+        self.assertEqual(
+            batches.personal_mobility_trip_checklist_plan(
+                [dict(trip, phone_hands_free=False)],
+                owner_approved=True)["decision"],
+            "verify_phone_hands_free")
+        self.assertEqual(
+            batches.personal_mobility_trip_checklist_plan(
+                [trip])["decision"], "needs_owner_approval")
+        for trips in ([], [dict(trip, mode="aviao")],
+                      [dict(trip, declared_cost=-1)]):
+            self.assertEqual(
+                batches.personal_mobility_trip_checklist_plan(
+                    trips)["level"], "yellow")
+
+    def test_weather_green_storm_red_bad(self):
+        forecast = {"official_source_label": "official:inmet",
+                    "condition": "rain", "temperature_c": 22,
+                    "rain_chance_percent": 80,
+                    "activity_label": "caminhada"}
+        r = batches.daily_weather_outfit_walk_plan(
+            forecast, owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertIn("umbrella_or_raincoat", r["reminders"])
+        r = batches.daily_weather_outfit_walk_plan(
+            dict(forecast, condition="storm"),
+            owner_approved=True)
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "follow_official_guidance_now"))
+        self.assertEqual(
+            batches.daily_weather_outfit_walk_plan(
+                forecast)["decision"], "needs_owner_approval")
+        for bad in ({}, dict(forecast,
+                             official_source_label="app qualquer"),
+                    dict(forecast, rain_chance_percent=101),
+                    dict(forecast, condition="neve forte")):
+            self.assertEqual(
+                batches.daily_weather_outfit_walk_plan(
+                    bad)["level"], "yellow")
+
+    def test_privacy_green_risky_gates(self):
+        item = {"item_label": "foto familia",
+                "audience": "friends", "image_consent": True}
+        r = batches.privacy_data_sharing_review_plan(
+            [item], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertIn("owner's own decision",
+                      str(r["checklist"]))
+        self.assertEqual(
+            batches.privacy_data_sharing_review_plan(
+                [dict(item, audience="public",
+                      sensitive_flags=["plate"])],
+                owner_approved=True)["decision"],
+            "verify_public_sensitive")
+        self.assertEqual(
+            batches.privacy_data_sharing_review_plan(
+                [dict(item, audience="public",
+                      image_consent=False)],
+                owner_approved=True)["decision"],
+            "verify_public_sensitive")
+        self.assertEqual(
+            batches.privacy_data_sharing_review_plan(
+                [item])["decision"], "needs_owner_approval")
+        for items in ([], [dict(item, audience="todos")],
+                      [dict(item,
+                            sensitive_flags=["senha"])]):
+            self.assertEqual(
+                batches.privacy_data_sharing_review_plan(
+                    items)["level"], "yellow")
+
+    def test_batch_b_nothing_executes(self):
+        results = [
+            batches.university_research_deadline_reading_plan(
+                [{"item_label": "bolsa"}],
+                advisor_role="orientador"),
+            batches.personal_mobility_trip_checklist_plan(
+                [{"trip_label": "mercado"}]),
+            batches.daily_weather_outfit_walk_plan(
+                {"official_source_label": "official:inmet",
+                 "condition": "sunny", "temperature_c": 30,
+                 "activity_label": "passeio"}),
+            batches.privacy_data_sharing_review_plan(
+                [{"item_label": "foto"}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends",
+                         "deletes", "moves_robot",
+                         "tracks_people", "execution_allowed",
+                         "network_opened"):
+                self.assertFalse(result[flag])
 
 
 if __name__ == "__main__":

@@ -1,7 +1,9 @@
 """Specific functions closing plan-template-only areas, batch by batch.
 
 Increment 26 / batch A: family and children, office/administration,
-fishing/aquaculture and mental wellbeing. Plan/checklist/draft only:
+fishing/aquaculture and mental wellbeing. Increment 27 / batch B:
+university/research, personal mobility, daily weather and
+privacy/data. Plan/checklist/draft only:
 nothing executes, sends, spends, deletes, moves a robot or tracks a
 person. Children are never tracked and no child data leaves the plan;
 office confidential items stay out of shared summaries; fish-farm
@@ -16,14 +18,18 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1715.0"
+__version__ = "3.1716.0"
 
 __all__ = [
-    "BATCH_A", "area_batches_catalog",
+    "BATCH_A", "BATCH_B", "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
     "fish_aquaculture_tank_observation_log_plan",
     "mental_wellbeing_daily_routine_checklist_plan",
+    "university_research_deadline_reading_plan",
+    "personal_mobility_trip_checklist_plan",
+    "daily_weather_outfit_walk_plan",
+    "privacy_data_sharing_review_plan",
     "run_all_tests",
 ]
 
@@ -54,6 +60,21 @@ BATCH_A = (
     {"area": "Bem-estar e saúde mental",
      "status": "increment_26_done",
      "function": "mental_wellbeing_daily_routine_checklist_plan"},
+)
+
+
+BATCH_B = (
+    {"area": "Universidade e pesquisa",
+     "status": "increment_27_done",
+     "function": "university_research_deadline_reading_plan"},
+    {"area": "Mobilidade pessoal e trânsito",
+     "status": "increment_27_done",
+     "function": "personal_mobility_trip_checklist_plan"},
+    {"area": "Clima no dia a dia", "status": "increment_27_done",
+     "function": "daily_weather_outfit_walk_plan"},
+    {"area": "Privacidade e dados",
+     "status": "increment_27_done",
+     "function": "privacy_data_sharing_review_plan"},
 )
 
 
@@ -117,10 +138,13 @@ def _time_ok(value):
 def area_batches_catalog():
     return _result("green", "catalog",
                    batch_a=[dict(row) for row in BATCH_A],
-                   functions=[row["function"] for row in BATCH_A],
-                   note="batch A closes four plan-template-only "
-                        "areas with specific tested functions; "
-                        "plan/checklist/draft only")
+                   batch_b=[dict(row) for row in BATCH_B],
+                   functions=[row["function"]
+                              for row in BATCH_A + BATCH_B],
+                   note="batches A and B close eight "
+                        "plan-template-only areas with specific "
+                        "tested functions; plan/checklist/draft "
+                        "only")
 
 
 def family_children_daily_routine_checklist_plan(
@@ -434,6 +458,315 @@ def mental_wellbeing_daily_routine_checklist_plan(
         note="checklist only; person consents and approves")
 
 
+def university_research_deadline_reading_plan(
+        items, advisor_approved=False, advisor_role="",
+        today_label=""):
+    """University/research deadlines and initial-reading plan.
+
+    Citations are checked against originals by the researcher;
+    nothing is submitted, written as the student's work or cited
+    from an invented source here.
+    """
+    refused = _guard(items, advisor_role, today_label)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list deadline/reading labels")
+    try:
+        today = date.fromisoformat(today_label) if today_label \
+            else None
+    except ValueError:
+        return _result("yellow", "verify_today",
+                       detail="today_label must be YYYY-MM-DD")
+    rows, duplicates, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        label = item.get("item_label")
+        category = item.get("category", "course")
+        due = item.get("due_label", "")
+        source_checked = item.get("source_checked", False)
+        documents = item.get("documents_label", "")
+        if not _label(label) or category not in (
+                "scholarship", "course", "article_reading",
+                "research_group") or \
+                not isinstance(source_checked, bool) or \
+                (documents and not _label(documents)):
+            return _result(
+                "yellow", "verify_item",
+                detail="item/documents labels only, known "
+                       "category and source_checked true/false")
+        try:
+            due_date = date.fromisoformat(due) if due else None
+        except ValueError:
+            return _result("yellow", "verify_due",
+                           detail="due_label must be YYYY-MM-DD")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"item_label": clean, "category": category,
+                     "due_label": due,
+                     "source_checked": source_checked,
+                     "documents_label": documents.strip()[:80]
+                     if isinstance(documents, str) else "",
+                     "_due": due_date})
+    overdue = [r["item_label"] for r in rows
+               if today and r["_due"] and r["_due"] < today]
+    unchecked = [r["item_label"] for r in rows
+                 if r["category"] == "article_reading"
+                 and not r["source_checked"]]
+    for row in rows:
+        row.pop("_due")
+    if not _label(advisor_role):
+        level, decision = "yellow", "needs_named_advisor"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_item"
+    elif overdue:
+        level, decision = "yellow", "verify_overdue_deadline"
+    elif unchecked:
+        level, decision = "yellow", "verify_original_source"
+    elif advisor_approved is not True:
+        level, decision = "yellow", "needs_advisor_approval"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(
+        level, decision, items=rows, duplicates=duplicates,
+        overdue=overdue, unchecked_sources=unchecked,
+        advisor_role=advisor_role.strip()[:80]
+        if isinstance(advisor_role, str) else "",
+        checklist=[
+            "researcher and named advisor confirm scholarship "
+            "and course deadlines and required documents "
+            "against the official university notice",
+            "article summaries are initial reading only, never "
+            "a conclusion; every citation is checked in the "
+            "original source, never invented",
+            "advisor approves before anything is submitted, "
+            "sent, bought or paid; academic work stays the "
+            "student's own",
+            "nothing is submitted, sent, bought or paid here"],
+        note="plan only; advisor approves deadlines and reading")
+
+
+def personal_mobility_trip_checklist_plan(
+        trips, owner_approved=False):
+    """Personal mobility trip checklist from declared numbers.
+
+    Cost is arithmetic on owner-declared values only. No driving,
+    navigation, tracking, toll/fuel payment or booking here.
+    """
+    refused = _guard(trips)
+    if refused:
+        return refused
+    if not isinstance(trips, (list, tuple)) or not trips:
+        return _result("yellow", "verify",
+                       detail="list trip labels")
+    rows, duplicates, seen = [], [], set()
+    for trip in trips:
+        if not isinstance(trip, dict):
+            return _result("yellow", "verify",
+                           detail="each trip is an object")
+        label = trip.get("trip_label")
+        mode = trip.get("mode", "walk")
+        distance = _num(trip.get("distance_km", 0))
+        cost = _num(trip.get("declared_cost", 0))
+        restriction_checked = trip.get(
+            "restriction_checked", False)
+        hands_free = trip.get("phone_hands_free", False)
+        if not _label(label) or mode not in (
+                "car", "bicycle", "walk", "transit") or \
+                distance is None or distance < 0 or \
+                cost is None or cost < 0 or \
+                not isinstance(restriction_checked, bool) or \
+                not isinstance(hands_free, bool):
+            return _result(
+                "yellow", "verify_trip",
+                detail="trip label, known mode, non-negative "
+                       "declared distance/cost and true/false "
+                       "checks")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"trip_label": clean, "mode": mode,
+                     "distance_km": distance,
+                     "declared_cost": cost,
+                     "restriction_checked": restriction_checked,
+                     "phone_hands_free": hands_free})
+    unchecked = [r["trip_label"] for r in rows
+                 if r["mode"] == "car"
+                 and not r["restriction_checked"]]
+    phone = [r["trip_label"] for r in rows
+             if r["mode"] in ("car", "bicycle")
+             and not r["phone_hands_free"]]
+    if duplicates:
+        level, decision = "yellow", "verify_duplicate_trip"
+    elif unchecked:
+        level, decision = "yellow", "verify_city_restriction"
+    elif phone:
+        level, decision = "yellow", "verify_phone_hands_free"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(
+        level, decision, trips=rows, duplicates=duplicates,
+        restriction_unchecked=unchecked,
+        phone_not_hands_free=phone,
+        declared_total_cost=round(
+            sum(r["declared_cost"] for r in rows), 2),
+        checklist=[
+            "owner confirms route, city plate restriction and "
+            "traffic rules from official sources before leaving",
+            "bicycle routes prefer calm streets; phone stays "
+            "out of the hand while driving or cycling",
+            "cost is only the sum of declared numbers; owner "
+            "approves before fuel, toll, ticket or anything is "
+            "bought or paid",
+            "nothing drives, navigates, tracks, books, buys or "
+            "pays here; the licensed driver/rider decides"],
+        note="checklist only; owner approves the trip")
+
+
+def daily_weather_outfit_walk_plan(
+        forecast, owner_approved=False):
+    """Daily weather outfit/walk checklist from a named source.
+
+    Forecast must be declared from an official source label; this
+    never fetches weather or gives medical advice. Severe weather
+    stops outdoor plans for official guidance.
+    """
+    refused = _guard(forecast)
+    if refused:
+        return refused
+    if not isinstance(forecast, dict) or not forecast:
+        return _result("yellow", "verify",
+                       detail="give the declared forecast")
+    source = forecast.get("official_source_label", "")
+    condition = forecast.get("condition", "unknown")
+    temperature = _num(forecast.get("temperature_c"))
+    rain_chance = _num(forecast.get("rain_chance_percent", 0))
+    activity = forecast.get("activity_label", "")
+    if not isinstance(source, str) or \
+            not source.startswith("official:") or \
+            not _label(source[9:]) or condition not in (
+                "sunny", "cloudy", "rain", "heat", "cold",
+                "storm", "unknown") or temperature is None or \
+            rain_chance is None or not 0 <= rain_chance <= 100 or \
+            not _label(activity):
+        return _result(
+            "yellow", "verify_forecast",
+            detail="official:<source> label, known condition, "
+                   "temperature, rain chance 0-100 and "
+                   "activity label")
+    reminders = []
+    if condition == "rain" or rain_chance >= 50:
+        reminders.append("umbrella_or_raincoat")
+    if condition in ("sunny", "heat"):
+        reminders.append("shade_water_and_sun_protection")
+    if condition == "cold":
+        reminders.append("warm_layers")
+    if condition == "storm":
+        level, decision = "red", "follow_official_guidance_now"
+    elif condition == "unknown":
+        level, decision = "yellow", "verify_condition"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(
+        level, decision,
+        forecast={"official_source_label": source.strip()[:100],
+                  "condition": condition,
+                  "temperature_c": temperature,
+                  "rain_chance_percent": rain_chance,
+                  "activity_label": activity.strip()[:80]},
+        reminders=reminders,
+        checklist=[
+            "owner confirms the forecast in the named official "
+            "source before choosing clothes or the walk time",
+            "umbrella only when rain is forecast; strong sun "
+            "means shade, water and avoiding the hottest walk "
+            "time when possible",
+            "storm or official alert stops the outdoor plan: "
+            "follow local official guidance now",
+            "no weather is fetched and no medical advice is "
+            "given here; nothing is bought, booked or sent"],
+        note="checklist only; official forecast decides")
+
+
+def privacy_data_sharing_review_plan(
+        items, owner_approved=False):
+    """Privacy/data sharing review; owner decides every change.
+
+    Flags public items with sensitive content or missing consent.
+    Nothing is posted, shared, hidden or deleted here.
+    """
+    refused = _guard(items)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list item labels to review")
+    rows, duplicates, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        label = item.get("item_label")
+        audience = item.get("audience", "private")
+        consent = item.get("image_consent", False)
+        sensitive = item.get("sensitive_flags", [])
+        if not _label(label) or audience not in (
+                "private", "friends", "public") or \
+                not isinstance(consent, bool) or \
+                not isinstance(sensitive, (list, tuple)) or \
+                any(flag not in ("address", "plate", "document",
+                                 "live_location", "child_image")
+                    for flag in sensitive):
+            return _result(
+                "yellow", "verify_item",
+                detail="item label, known audience, consent "
+                       "true/false and known sensitive flags")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"item_label": clean, "audience": audience,
+                     "image_consent": consent,
+                     "sensitive_flags": list(sensitive)})
+    risky = [r["item_label"] for r in rows
+             if r["audience"] == "public"
+             and (r["sensitive_flags"]
+                  or not r["image_consent"])]
+    if duplicates:
+        level, decision = "yellow", "verify_duplicate_item"
+    elif risky:
+        level, decision = "yellow", "verify_public_sensitive"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "review_ready"
+    return _result(
+        level, decision, items=rows, duplicates=duplicates,
+        public_needs_review=risky,
+        checklist=[
+            "owner reviews who can see each photo/post; address, "
+            "plate, document and live location stay out of "
+            "public posts",
+            "image use only with recorded consent of the people "
+            "shown; old posts are reviewed with the person",
+            "personal data is hidden or deleted only by the "
+            "owner's own decision; qualified professional for "
+            "legal questions",
+            "nothing is posted, shared, hidden, deleted, sent "
+            "or paid here; nobody is tracked"],
+        note="review only; owner approves every change")
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -459,5 +792,24 @@ def run_all_tests():
               "category": "screen_break", "time_label": "21:00"}],
             consent=True,
             support_role="rede de apoio")["level"] == "green")
+    checks.append(university_research_deadline_reading_plan(
+        [{"item_label": "bolsa", "category": "scholarship",
+          "due_label": "2027-01-20"}],
+        advisor_approved=True, advisor_role="orientador",
+        today_label="2026-12-31")["level"] == "green")
+    checks.append(personal_mobility_trip_checklist_plan(
+        [{"trip_label": "mercado", "mode": "bicycle",
+          "distance_km": 3, "phone_hands_free": True}],
+        owner_approved=True)["level"] == "green")
+    checks.append(daily_weather_outfit_walk_plan(
+        {"official_source_label": "official:met office",
+         "condition": "rain", "temperature_c": 22,
+         "rain_chance_percent": 80,
+         "activity_label": "caminhada"},
+        owner_approved=True)["level"] == "green")
+    checks.append(privacy_data_sharing_review_plan(
+        [{"item_label": "foto familia", "audience": "friends",
+          "image_consent": True}],
+        owner_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

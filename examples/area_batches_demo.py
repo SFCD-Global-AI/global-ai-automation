@@ -1,4 +1,4 @@
-"""Batch A demo: family, office, fishing, wellbeing (plan only).
+"""Batches A+B demo: family, office, fishing, wellbeing, university, mobility, weather, privacy (plan only).
 
 Run: python3 examples/area_batches_demo.py
 """
@@ -37,6 +37,28 @@ def main():
                   "category": "screen_break",
                   "time_label": "21:00"}],
                 consent=True, support_role="rede de apoio"),
+        "university":
+            batches.university_research_deadline_reading_plan(
+                [{"item_label": "bolsa",
+                  "category": "scholarship",
+                  "due_label": "2027-01-20"}],
+                advisor_approved=True,
+                advisor_role="orientador",
+                today_label="2026-12-31"),
+        "mobility": batches.personal_mobility_trip_checklist_plan(
+            [{"trip_label": "mercado", "mode": "bicycle",
+              "distance_km": 3, "phone_hands_free": True}],
+            owner_approved=True),
+        "weather": batches.daily_weather_outfit_walk_plan(
+            {"official_source_label": "official:inmet",
+             "condition": "rain", "temperature_c": 22,
+             "rain_chance_percent": 80,
+             "activity_label": "caminhada"},
+            owner_approved=True),
+        "privacy": batches.privacy_data_sharing_review_plan(
+            [{"item_label": "foto familia",
+              "audience": "friends", "image_consent": True}],
+            owner_approved=True),
         "self_check": batches.run_all_tests(),
     }, ensure_ascii=False, indent=2))
 

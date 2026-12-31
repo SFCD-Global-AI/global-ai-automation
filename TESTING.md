@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,962 |
+| Automated tests | 3,967 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,962 tests (2026-12-31; increment 23 local; the Kaggle rows
+- Current suite: 3,967 tests (2026-12-31; increment 23 local; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -456,3 +456,7 @@ Increment 24: queued professions duplicate-checked (14 families, 173 profession 
 Increment 25: remaining professions duplicate-checked (19 families, 192 profession / 226 robot families). 8 new tests. Full suite: 3,945 tests passing.
 
 Increment 26: batch A closing plan-template-only areas (family/children, office, fishing/aquaculture, mental wellbeing; 78/117 specific, 39 left). 17 new tests. Full suite: 3,962 tests passing.
+
+## v3.1716.0 (2026-12-31, local)
+
+Increment 27: batch B closing plan-template-only areas (university/research, personal mobility, daily weather, privacy/data; 82/117 specific, 35 left). 5 new tests. Full suite: 3,967 tests passing.

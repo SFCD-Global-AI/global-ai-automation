@@ -464,8 +464,8 @@ AREA_TEMPLATES = {
     'Universidade e pesquisa':
         {'area': 'Universidade e pesquisa',
          'template_id': 'area-universidade-e-pesquisa',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:university_research_deadline_reading_plan',
          'inputs': ['prazos de bolsas e disciplinas do semestre',
                     'artigos para leitura e resumo inicial',
                     'orientador e grupo de pesquisa'],
@@ -650,8 +650,8 @@ AREA_TEMPLATES = {
     'Mobilidade pessoal e trânsito':
         {'area': 'Mobilidade pessoal e trânsito',
          'template_id': 'area-mobilidade-pessoal-e-transito',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:personal_mobility_trip_checklist_plan',
          'inputs': ['trajeto de carro, bicicleta ou a pé',
                     'combustível e custo estimado da viagem',
                     'rodízio de placas e regras da cidade'],
@@ -690,8 +690,8 @@ AREA_TEMPLATES = {
     'Clima no dia a dia':
         {'area': 'Clima no dia a dia',
          'template_id': 'area-clima-no-dia-a-dia',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:daily_weather_outfit_walk_plan',
          'inputs': ['previsão do tempo de fonte declarada',
                     'roupa e compromisso do dia',
                     'caminhada ou trajeto planejado'],
@@ -812,8 +812,8 @@ AREA_TEMPLATES = {
     'Privacidade e dados':
         {'area': 'Privacidade e dados',
          'template_id': 'area-privacidade-e-dados',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:privacy_data_sharing_review_plan',
          'inputs': ['fotos e publicações para revisar',
                     'quem pode ver cada publicação',
                     'consentimentos de uso de imagem registrados'],

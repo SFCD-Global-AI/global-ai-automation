@@ -49,8 +49,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(out["level"], "green")
         self.assertEqual(out["count"], 117)
         self.assertEqual(sum(out["counts_by_kind"].values()), 117)
-        self.assertEqual(out["counts_by_kind"]["specific_function"], 78)
-        self.assertEqual(out["counts_by_kind"]["plan_template"], 39)
+        self.assertEqual(out["counts_by_kind"]["specific_function"], 82)
+        self.assertEqual(out["counts_by_kind"]["plan_template"], 35)
         self.assertEqual(len(out["templates"]), 117)
         self.assertEqual(out["areas"], live_areas())
 
@@ -133,8 +133,8 @@ class PlanTests(unittest.TestCase):
 
     def test_plan_template_area_ready_path(self):
         out = m.area_plan_template(
-            "Pesca e aquicultura",
-            facts={"professional": "tecnico_1", "tanques": 2},
+            "Serviços públicos e cidadania",
+            facts={"professional": "atendente_1"},
             supervisor="supervisor_1", supervisor_confirmed=True)
         self.assertEqual(out["template"]["kind"], "plan_template")
         self.assertEqual(out["level"], "green")
