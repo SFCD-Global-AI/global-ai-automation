@@ -276,13 +276,44 @@ Example: `examples/everyday_areas_demo.py`
   closing at/before opening verify, owner approves before
   anything is printed, posted or sent.
 
+## Increment 13 (v3.1702.0)
+
+- **Accessibility** —
+  `accessible_beach_visit_checklist_plan`: accessible beach
+  visit checklist with explicit consent; labels only, never a
+  card, document or contact data; step-free access, beach
+  wheelchair, accessible toilet/shower, shade and seating
+  confirmed with the beach's official channel; bathing only
+  where/when the official lifeguard service allows, never
+  decided here; nothing booked or paid, nobody tracked.
+- **Civil emergencies** —
+  `community_sanitation_point_checklist_plan`: community
+  sanitation point checklist; opening/hours/rules/hygiene
+  guidance only from a named official source, broken toilets
+  verify and stay out of use until the responsible team clears
+  them, cleaning/repair never done or instructed here, nobody
+  registered/tracked/located; immediate danger = call local
+  emergency services.
+- **Family farming** —
+  `crop_row_observation_log_draft_plan`: crop row observation
+  log draft from owner notes, damaged/needs-attention/unknown
+  rows verify, duplicate date/label verifies; no planting,
+  irrigation, fertilizer, pesticide or harvest advice or dosage.
+- **Small shops** — `storefront_cleaning_checklist_draft_plan`:
+  storefront cleaning checklist draft, duplicate area verifies,
+  height/roof/electrical access verifies for a qualified
+  professional, damaged/unknown areas verify; owner approves
+  before anyone is hired or anything is bought, cleaned, paid
+  or sent.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: accessible beach visit checklist, consent.
-- Civil emergencies: community sanitation point checklist,
+- Accessibility: accessible theatre visit checklist, consent.
+- Civil emergencies: community laundry point checklist,
   official sources only.
-- Family farming: crop row observation log draft, owner notes.
-- Small shops: storefront cleaning checklist draft, owner
+- Family farming: harvest crate observation log draft, owner
+  notes.
+- Small shops: shop entrance mat checklist draft, owner
   approves.
 
 ## Em português simples
@@ -300,6 +331,6 @@ só com fonte oficial, inventário de sementes/ferramentas e
 comparação de orçamentos de fornecedores. Incremento 4: documento/
 carta acessível com consentimento, checagem de vizinhos com
 consentimento e alerta oficial, lembrete de manutenção de
-ferramentas com datas do dono e checklist de etiquetas/prateleira. Incremento 5: apoio acessível para preencher formulário com consentimento (senha só a pessoa digita), ponto comunitário de resfriamento/aquecimento só com fonte oficial, registro do nível da caixa de água de chuva com leituras do dono e checklist de recebimento de entrega com aprovação do dono. Incremento 6: lembrete acessível de compromisso com consentimento (nada agendado ou enviado sozinho), ponto comunitário de suprimentos só com fonte oficial (vencido nunca distribuir), registro de observação de compostagem com notas do dono e checklist de balcão de trocas/devoluções com decisão do dono. Incremento 7: checklist de ligação telefônica/vídeo acessível com consentimento (gravação só com acordo de todos, nunca gravado aqui), quadro comunitário de informações só com fonte oficial (aviso vencido sai), registro de observação de germinação de sementes com contagens do dono e checklist de contagem de inventário com aprovação do dono (vencido nunca voltar à venda). Incremento 8: viagem acessível em transporte público com consentimento (nenhuma passagem comprada, ninguém rastreado), ponto comunitário de carregamento só com fonte oficial (tomada danificada fora de uso até profissional conferir), registro de observação de armazenamento de sementes com notas do dono e checklist de vitrine com aprovação do dono (vencido nunca exibir ou vender). Incremento 9: visita acessível à biblioteca com consentimento (nenhum livro emprestado ou reservado), ponto comunitário de água só com fonte oficial (água insegura nunca distribuir como potável), registro de observação de armazenamento de ferramentas com notas do dono e checklist de fechamento de caixa com decisão do dono. Incremento 10: visita acessível ao mercado com consentimento (nada comprado ou pago, cartão e senha só com a pessoa), ponto comunitário de sombra e descanso só com fonte oficial (sem conselho médico), registro de observação de cerca e portão com notas do dono e checklist de reposição de prateleira com aprovação do dono (vencido nunca repor ou vender). Incremento 11: visita acessível ao parque com consentimento (nada reservado ou pago, ninguém rastreado), ponto comunitário de primeiros socorros só com fonte oficial e equipe qualificada no local (nunca diagnostica ou trata aqui, vencido nunca usar), registro de observação de mangueira de irrigação com notas do dono e checklist de fila de clientes só com senhas/rótulos e aprovação do dono. Incremento 12: visita acessível ao museu com consentimento (nada reservado ou pago, ninguém rastreado), ponto comunitário de abrigo só com fonte oficial (elegibilidade/admissão nunca decidida aqui, ninguém registrado), registro de observação de umidade do solo com leituras do dono e checklist de placa de horários com aprovação do dono (nada impresso ou postado aqui).
+ferramentas com datas do dono e checklist de etiquetas/prateleira. Incremento 5: apoio acessível para preencher formulário com consentimento (senha só a pessoa digita), ponto comunitário de resfriamento/aquecimento só com fonte oficial, registro do nível da caixa de água de chuva com leituras do dono e checklist de recebimento de entrega com aprovação do dono. Incremento 6: lembrete acessível de compromisso com consentimento (nada agendado ou enviado sozinho), ponto comunitário de suprimentos só com fonte oficial (vencido nunca distribuir), registro de observação de compostagem com notas do dono e checklist de balcão de trocas/devoluções com decisão do dono. Incremento 7: checklist de ligação telefônica/vídeo acessível com consentimento (gravação só com acordo de todos, nunca gravado aqui), quadro comunitário de informações só com fonte oficial (aviso vencido sai), registro de observação de germinação de sementes com contagens do dono e checklist de contagem de inventário com aprovação do dono (vencido nunca voltar à venda). Incremento 8: viagem acessível em transporte público com consentimento (nenhuma passagem comprada, ninguém rastreado), ponto comunitário de carregamento só com fonte oficial (tomada danificada fora de uso até profissional conferir), registro de observação de armazenamento de sementes com notas do dono e checklist de vitrine com aprovação do dono (vencido nunca exibir ou vender). Incremento 9: visita acessível à biblioteca com consentimento (nenhum livro emprestado ou reservado), ponto comunitário de água só com fonte oficial (água insegura nunca distribuir como potável), registro de observação de armazenamento de ferramentas com notas do dono e checklist de fechamento de caixa com decisão do dono. Incremento 10: visita acessível ao mercado com consentimento (nada comprado ou pago, cartão e senha só com a pessoa), ponto comunitário de sombra e descanso só com fonte oficial (sem conselho médico), registro de observação de cerca e portão com notas do dono e checklist de reposição de prateleira com aprovação do dono (vencido nunca repor ou vender). Incremento 11: visita acessível ao parque com consentimento (nada reservado ou pago, ninguém rastreado), ponto comunitário de primeiros socorros só com fonte oficial e equipe qualificada no local (nunca diagnostica ou trata aqui, vencido nunca usar), registro de observação de mangueira de irrigação com notas do dono e checklist de fila de clientes só com senhas/rótulos e aprovação do dono. Incremento 12: visita acessível ao museu com consentimento (nada reservado ou pago, ninguém rastreado), ponto comunitário de abrigo só com fonte oficial (elegibilidade/admissão nunca decidida aqui, ninguém registrado), registro de observação de umidade do solo com leituras do dono e checklist de placa de horários com aprovação do dono (nada impresso ou postado aqui). Incremento 13: visita acessível à praia com consentimento (banho só onde/quando o salva-vidas oficial permitir, nada reservado ou pago, ninguém rastreado), ponto comunitário de saneamento só com fonte oficial (banheiro quebrado fora de uso até a equipe responsável liberar, ninguém registrado), registro de observação de fileira de cultivo com notas do dono e checklist de limpeza da fachada com aprovação do dono (altura/telhado/elétrica só profissional qualificado, nada contratado ou limpo aqui).
 Tudo é plano, checklist
 e rascunho — nada executa, envia, compra ou gasta sozinho.

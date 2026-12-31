@@ -205,5 +205,24 @@ print(json.dumps({
               "closes": "18:00"},
              {"day_label": "domingo", "closed": True}],
             owner_approved=True),
+    "beach_visit":
+        areas.accessible_beach_visit_checklist_plan(
+            "praia de sabado", ["cadeira acessivel"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "sanitation_point":
+        areas.community_sanitation_point_checklist_plan(
+            "banheiro da praca", 4, 4,
+            official_sources=["official: defesa civil"],
+            features=["lavatorio acessivel"]),
+    "crop_row_log":
+        areas.crop_row_observation_log_draft_plan(
+            [{"date": "2026-12-31", "row_label": "fileira 1",
+              "crop_label": "milho", "condition": "good"}],
+            owner_approved=True),
+    "storefront_cleaning":
+        areas.storefront_cleaning_checklist_draft_plan(
+            [{"area_label": "vitrine",
+              "condition": "needs_cleaning",
+              "access_label": "chao"}], owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
