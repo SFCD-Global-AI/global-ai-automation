@@ -297,5 +297,24 @@ print(json.dumps({
             [{"bell_label": "campainha do balcao",
               "condition": "good", "location_label": "balcao"}],
             owner_approved=True),
+    "zoo_visit":
+        areas.accessible_zoo_visit_checklist_plan(
+            "zoologico de sabado", ["caminho sem degrau"],
+            ["rampa"], consent=True, helper_role="filha"),
+    "tool_lending_point":
+        areas.community_tool_lending_point_checklist_plan(
+            "emprestimo de ferramentas da praca", 20, 20,
+            official_sources=["official: defesa civil"],
+            features=["bancos"]),
+    "hoe_log":
+        areas.hoe_observation_log_draft_plan(
+            [{"date": "2026-12-31", "hoe_label": "enxada 1",
+              "area_label": "horta", "condition": "good"}],
+            owner_approved=True),
+    "entrance_ramp":
+        areas.shop_entrance_ramp_checklist_draft_plan(
+            [{"ramp_label": "rampa da entrada",
+              "condition": "good", "location_label": "entrada"}],
+            owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
