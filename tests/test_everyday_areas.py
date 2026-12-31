@@ -494,7 +494,7 @@ class QuoteComparisonTest(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         self.assertTrue(areas.run_all_tests()["ok"])
-        self.assertEqual(areas.run_all_tests()["checks"], 22)
+        self.assertEqual(areas.run_all_tests()["checks"], 26)
 
 
 class Increment4Test(unittest.TestCase):
@@ -623,7 +623,7 @@ class Increment4Test(unittest.TestCase):
                          "moves_robot", "tracks_people",
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
-        self.assertEqual(areas.run_all_tests()["checks"], 22)
+        self.assertEqual(areas.run_all_tests()["checks"], 26)
 
     # increment 5
     def test_form_green(self):
@@ -789,9 +789,193 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 20)
-        self.assertTrue(all(q["status"] == "increment_5_done"
+        self.assertEqual(len(catalog["functions"]), 24)
+        self.assertTrue(all(q["status"] == "increment_6_done"
                             for q in catalog["queue"]))
+
+    # increment 6
+    def test_reminder_green(self):
+        r = areas.accessible_appointment_reminder_checklist_plan(
+            "consulta de rotina", "2027-01-10", ["letra grande"],
+            ["papel grande"], consent=True, helper_role="filha",
+            today="2026-12-30")
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["days_until"], 11)
+        self.assertFalse(r["sends"])
+    def test_reminder_consent_required(self):
+        r = areas.accessible_appointment_reminder_checklist_plan(
+            "consulta", "2027-01-10", ["x"], ["papel"],
+            today="2026-12-30")
+        self.assertEqual(r["decision"], "needs_consent")
+    def test_reminder_past_date_yellow(self):
+        r = areas.accessible_appointment_reminder_checklist_plan(
+            "consulta", "2026-12-01", ["x"], ["papel"],
+            consent=True, helper_role="filha",
+            today="2026-12-30")
+        self.assertEqual(r["decision"], "verify_past_date")
+    def test_reminder_contact_label_rejected(self):
+        r = areas.accessible_appointment_reminder_checklist_plan(
+            "joao@exemplo.com", "2027-01-10", ["x"], ["papel"],
+            consent=True, helper_role="filha",
+            today="2026-12-30")
+        self.assertEqual(r["decision"],
+                         "verify_appointment_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_reminder_no_needs_yellow_and_interpreter(self):
+        r = areas.accessible_appointment_reminder_checklist_plan(
+            "consulta", "2027-01-10", [], ["papel"], consent=True,
+            helper_role="filha", sign_language=True,
+            today="2026-12-30")
+        self.assertEqual(r["decision"],
+                         "verify_needs_and_formats")
+        self.assertTrue(r["interpreter_required"])
+    def test_reminder_bad_date_yellow(self):
+        r = areas.accessible_appointment_reminder_checklist_plan(
+            "consulta", "amanha", ["x"], ["papel"], consent=True,
+            today="2026-12-30")
+        self.assertEqual(r["level"], "yellow")
+    def test_supply_green_official(self):
+        r = areas.community_supply_point_checklist_plan(
+            "galpao da comunidade", [{"name": "agua", "qty": 20}],
+            official_sources=["official: defesa civil"],
+            features=["fila acessivel"])
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["tracks_people"])
+    def test_supply_unofficial_yellow(self):
+        r = areas.community_supply_point_checklist_plan(
+            "galpao", [{"name": "agua", "qty": 20}],
+            official_sources=["grupo de mensagens"],
+            features=["fila"])
+        self.assertEqual(r["decision"], "verify_official_source")
+        self.assertEqual(r["official_sources"], [])
+    def test_supply_expired_red(self):
+        r = areas.community_supply_point_checklist_plan(
+            "galpao", [{"name": "leite", "qty": 5,
+                        "expired": True}],
+            official_sources=["official: defesa civil"],
+            features=["fila"])
+        self.assertEqual(r["level"], "red")
+        self.assertEqual(r["decision"],
+                         "expired_never_distribute")
+    def test_supply_empty_yellow(self):
+        r = areas.community_supply_point_checklist_plan(
+            "galpao", [{"name": "agua", "qty": 0}],
+            official_sources=["official: defesa civil"],
+            features=["fila"])
+        self.assertEqual(r["decision"], "verify_empty_supplies")
+    def test_supply_immediate_danger_red(self):
+        r = areas.community_supply_point_checklist_plan(
+            "galpao", immediate_danger=True)
+        self.assertEqual(r["decision"], "call_emergency")
+    def test_supply_bad_qty_yellow(self):
+        r = areas.community_supply_point_checklist_plan(
+            "galpao", [{"name": "agua", "qty": -1}])
+        self.assertEqual(r["level"], "yellow")
+    def test_compost_green_sorted(self):
+        r = areas.compost_pile_observation_log_draft_plan(
+            [{"date": "2026-12-30", "note": "umido",
+              "temperature_c": 45},
+             {"date": "2026-12-28", "note": "seco",
+              "temperature_c": 40}],
+            owner_approved=True, temperature_alert_c=70)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["latest"]["date"], "2026-12-30")
+        self.assertEqual(r["temperature_max"], 45)
+    def test_compost_above_threshold_yellow(self):
+        r = areas.compost_pile_observation_log_draft_plan(
+            [{"date": "2026-12-30", "note": "quente",
+              "temperature_c": 80}],
+            owner_approved=True, temperature_alert_c=70)
+        self.assertEqual(r["decision"], "verify_temperature")
+    def test_compost_duplicate_date_yellow(self):
+        r = areas.compost_pile_observation_log_draft_plan(
+            [{"date": "2026-12-30", "note": "a"},
+             {"date": "2026-12-30", "note": "b"}])
+        self.assertEqual(r["decision"], "verify_duplicate_date")
+    def test_compost_contact_note_rejected(self):
+        r = areas.compost_pile_observation_log_draft_plan(
+            [{"date": "2026-12-30",
+              "note": "joao@exemplo.com"}])
+        self.assertEqual(r["decision"], "verify_note")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_compost_needs_approval(self):
+        r = areas.compost_pile_observation_log_draft_plan(
+            [{"date": "2026-12-30", "note": "umido"}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+    def test_compost_bad_inputs_yellow(self):
+        for obs in ([], [{"date": "x", "note": "a"}],
+                    [{"date": "2026-12-30", "note": ""}],
+                    [{"date": "2026-12-30", "note": "a",
+                      "temperature_c": "quente"}]):
+            self.assertEqual(
+                areas.compost_pile_observation_log_draft_plan(
+                    obs)["level"], "yellow")
+    def test_returns_green(self):
+        r = areas.returns_exchange_counter_checklist_draft_plan(
+            [{"name": "camiseta", "qty": 1, "condition": "sealed",
+              "requested_action": "exchange",
+              "receipt_label": "nota-azul"}], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["qty_by_requested_action"],
+                         {"exchange": 1.0})
+    def test_returns_expired_red(self):
+        r = areas.returns_exchange_counter_checklist_draft_plan(
+            [{"name": "leite", "qty": 1, "condition": "expired",
+              "requested_action": "refund",
+              "receipt_label": "nota-azul"}])
+        self.assertEqual(r["level"], "red")
+        self.assertEqual(r["decision"], "expired_never_resell")
+    def test_returns_damaged_unknown_no_receipt_yellow(self):
+        r = areas.returns_exchange_counter_checklist_draft_plan(
+            [{"name": "copo", "qty": 1, "condition": "damaged",
+              "requested_action": "refund"},
+             {"name": "prato", "qty": 1,
+              "receipt_label": "nota-verde"}])
+        self.assertEqual(r["decision"],
+                         "verify_return_condition")
+        self.assertEqual(r["damaged"], ["copo"])
+        self.assertEqual(r["unknown_condition"], ["prato"])
+        self.assertEqual(r["missing_receipt_label"], ["copo"])
+    def test_returns_receipt_contact_rejected(self):
+        r = areas.returns_exchange_counter_checklist_draft_plan(
+            [{"name": "camiseta", "qty": 1, "condition": "sealed",
+              "receipt_label": "joao@exemplo.com"}])
+        self.assertEqual(r["decision"], "verify_receipt_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_returns_bad_values_yellow(self):
+        for item in ({"name": "x", "qty": 0},
+                     {"name": "x", "condition": "novo"},
+                     {"name": "x",
+                      "requested_action": "trocar tudo"}):
+            self.assertEqual(
+                areas.returns_exchange_counter_checklist_draft_plan(
+                    [item])["level"], "yellow")
+    def test_increment6_secret_and_nothing_executes(self):
+        r = areas.returns_exchange_counter_checklist_draft_plan(
+            [{"name": "password: abc123", "qty": 1}])
+        self.assertEqual(r["decision"], "refused")
+        self.assertNotIn("abc123", str(r))
+        results = [
+            areas.accessible_appointment_reminder_checklist_plan(
+                "consulta", "2027-01-10", ["x"], ["papel"],
+                consent=True, helper_role="filha",
+                today="2026-12-30"),
+            areas.community_supply_point_checklist_plan(
+                "galpao", [{"name": "agua", "qty": 1}],
+                official_sources=["official: defesa civil"],
+                features=["fila"]),
+            areas.compost_pile_observation_log_draft_plan(
+                [{"date": "2026-12-30", "note": "umido"}]),
+            areas.returns_exchange_counter_checklist_draft_plan(
+                [{"name": "camiseta", "qty": 1,
+                  "condition": "sealed",
+                  "receipt_label": "nota-azul"}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends", "deletes",
+                         "moves_robot", "tracks_people",
+                         "execution_allowed", "network_opened"):
+                self.assertFalse(result[flag])
 
 
 if __name__ == "__main__":

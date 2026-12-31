@@ -81,5 +81,23 @@ print(json.dumps({
             [{"name": "arroz", "expected_qty": 10,
               "received_qty": 10}],
             supplier_label="distribuidora a", owner_approved=True),
+    "appointment_reminder":
+        areas.accessible_appointment_reminder_checklist_plan(
+            "consulta de rotina", "2027-01-10", ["letra grande"],
+            ["papel grande"], consent=True, helper_role="filha",
+            today="2026-12-30"),
+    "supply_point": areas.community_supply_point_checklist_plan(
+        "galpao da comunidade", [{"name": "agua", "qty": 20}],
+        official_sources=["official: defesa civil"],
+        features=["fila acessivel"]),
+    "compost_log": areas.compost_pile_observation_log_draft_plan(
+        [{"date": "2026-12-30", "note": "umido",
+          "temperature_c": 45}], owner_approved=True,
+        temperature_alert_c=70),
+    "returns_counter":
+        areas.returns_exchange_counter_checklist_draft_plan(
+            [{"name": "camiseta", "qty": 1, "condition": "sealed",
+              "requested_action": "exchange",
+              "receipt_label": "nota-azul"}], owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

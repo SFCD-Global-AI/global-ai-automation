@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1694.0"
+__version__ = "3.1695.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -39,6 +39,10 @@ __all__ = [
     "community_cooling_warming_point_checklist_plan",
     "rainwater_tank_level_log_draft_plan",
     "delivery_receiving_checklist_draft_plan",
+    "accessible_appointment_reminder_checklist_plan",
+    "community_supply_point_checklist_plan",
+    "compost_pile_observation_log_draft_plan",
+    "returns_exchange_counter_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -53,14 +57,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_5_done",
-     "next": "accessible appointment reminder checklist, consent"},
-    {"area": "civil_emergencies", "status": "increment_5_done",
-     "next": "community supply point checklist, official sources"},
-    {"area": "family_farming", "status": "increment_5_done",
-     "next": "compost pile observation log draft, owner notes"},
-    {"area": "small_shops", "status": "increment_5_done",
-     "next": "returns/exchange counter checklist draft, owner"},
+    {"area": "accessibility", "status": "increment_6_done",
+     "next": "accessible phone/video call checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_6_done",
+     "next": "community information board checklist, official"},
+    {"area": "family_farming", "status": "increment_6_done",
+     "next": "seed germination observation log draft, owner"},
+    {"area": "small_shops", "status": "increment_6_done",
+     "next": "inventory count checklist draft, owner approves"},
 )
 
 
@@ -140,7 +144,11 @@ def everyday_areas_catalog():
                        "accessible_form_support_checklist_plan",
                        "community_cooling_warming_point_checklist_plan",
                        "rainwater_tank_level_log_draft_plan",
-                       "delivery_receiving_checklist_draft_plan"],
+                       "delivery_receiving_checklist_draft_plan",
+                       "accessible_appointment_reminder_checklist_plan",
+                       "community_supply_point_checklist_plan",
+                       "compost_pile_observation_log_draft_plan",
+                       "returns_exchange_counter_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -1397,6 +1405,341 @@ def delivery_receiving_checklist_draft_plan(
                    plan_hash=_hash([rows, supplier_label]))
 
 
+def accessible_appointment_reminder_checklist_plan(
+        appointment_label, appointment_date, needs=None,
+        formats=None, consent=False, helper_role="",
+        sign_language=False, today=None):
+    """Accessible appointment reminder checklist. Consent first.
+
+    Reminder draft only: nothing is scheduled, sent or recorded
+    here, and no medical/legal advice is given. Labels only; the
+    person confirms date, place and what to bring themselves.
+    """
+    refused = _guard(appointment_label, appointment_date, needs,
+                     formats, helper_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(appointment_label, str) or \
+            not appointment_label.strip() or \
+            _CONTACT_RE.search(appointment_label):
+        return _result("yellow", "verify_appointment_label",
+                       detail="use a short label only; no contact "
+                              "or document number")
+    try:
+        day = date.fromisoformat(appointment_date)
+        today_d = date.fromisoformat(today) if today \
+            else date.today()
+    except (TypeError, ValueError):
+        return _result("yellow", "verify",
+                       detail="dates must be YYYY-MM-DD")
+    needs = needs or []
+    formats = formats or []
+    for value, name in ((needs, "needs"), (formats, "formats")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if not isinstance(helper_role, str):
+        return _result("yellow", "verify",
+                       detail="helper_role is a role label")
+    steps = ["person confirms date, time and place in their "
+             "own words",
+             "reminder in the format the person chose (large "
+             "print, audio note, plain text)",
+             "list what to bring, checked by the person",
+             "plan accessible route, rest points and arrival "
+             "with spare time",
+             "person decides whether any reminder is sent, "
+             "and to whom"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if day < today_d:
+        level, decision = "yellow", "verify_past_date"
+    elif not needs or not formats:
+        level, decision = "yellow", "verify_needs_and_formats"
+    elif not helper_role.strip():
+        level, decision = "yellow", "verify_helper_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision,
+                   appointment=appointment_label.strip()[:80],
+                   appointment_date=day.isoformat(),
+                   days_until=(day - today_d).days,
+                   needs=[n.strip()[:120] for n in needs],
+                   formats=[f.strip()[:80] for f in formats],
+                   helper_role=helper_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="checklist draft only; nothing scheduled, "
+                        "sent or recorded; no medical/legal "
+                        "advice",
+                   plan_hash=_hash([appointment_label,
+                                    day.isoformat(), needs,
+                                    formats, helper_role,
+                                    sign_language]))
+
+
+def community_supply_point_checklist_plan(
+        point_label, supplies=None, official_sources=None,
+        features=None, immediate_danger=False):
+    """Community supply point checklist, official sources only.
+
+    Opening, hours and distribution rules come only from a named
+    official source; eligibility is never decided here. Nobody is
+    registered, tracked or located. Expired supplies are red and
+    must never be distributed.
+    """
+    refused = _guard(point_label, supplies, official_sources,
+                     features)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if not isinstance(point_label, str) or not point_label.strip() \
+            or _CONTACT_RE.search(point_label):
+        return _result("yellow", "verify_point_label",
+                       detail="use a short label only; no contact "
+                              "or personal data")
+    supplies = supplies or []
+    sources = official_sources or []
+    features = features or []
+    for value, name in ((sources, "official_sources"),
+                        (features, "features")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if not isinstance(supplies, (list, tuple)):
+        return _result("yellow", "verify",
+                       detail="supplies must be a list")
+    rows, expired, empty = [], [], []
+    for item in supplies:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each supply is an object")
+        name = item.get("name")
+        qty = _num(item.get("qty"))
+        if not isinstance(name, str) or not name.strip() or \
+                qty is None or qty < 0:
+            return _result("yellow", "verify",
+                           detail="name and qty >= 0 required")
+        label = name.strip()[:80]
+        is_expired = item.get("expired") is True
+        if is_expired:
+            expired.append(label)
+        if qty == 0:
+            empty.append(label)
+        rows.append({"name": label, "qty": qty,
+                     "expired": is_expired})
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    steps = ["confirm opening, hours and distribution rules "
+             "with the named official source before telling "
+             "anyone",
+             "step-free entry, clear queue, seating and water",
+             "expired supplies separated, never distributed",
+             "named volunteer roles; nobody is registered by "
+             "name here",
+             "share only official alerts, named as such"]
+    if expired:
+        level, decision = "red", "expired_never_distribute"
+    elif not official:
+        level, decision = "yellow", "verify_official_source"
+    elif not rows or not features:
+        level, decision = "yellow", "verify_supplies_and_features"
+    elif empty:
+        level, decision = "yellow", "verify_empty_supplies"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, point=point_label.strip()[:80],
+                   supplies=rows, expired=expired, empty=empty,
+                   official_sources=official,
+                   unverified_source_count=len(sources) - len(official),
+                   features=[f.strip()[:80] for f in features],
+                   checklist=steps,
+                   note="checklist only; opening/hours/rules only "
+                        "from the named official source; "
+                        "eligibility never decided here; nobody "
+                        "registered, tracked or located",
+                   plan_hash=_hash([point_label, rows, official,
+                                    features]))
+
+
+def compost_pile_observation_log_draft_plan(
+        observations, owner_approved=False,
+        temperature_alert_c=None):
+    """Compost pile observation log draft from owner notes.
+
+    Records owner-entered observations only: no agronomic advice,
+    no turning/watering instruction, no dosage. A temperature
+    above the owner's own alert threshold only flags verify with
+    the owner; nothing is moved, bought or sent.
+    """
+    refused = _guard(observations)
+    if refused:
+        return refused
+    threshold = None
+    if temperature_alert_c is not None:
+        threshold = _num(temperature_alert_c)
+        if threshold is None:
+            return _result("yellow", "verify",
+                           detail="temperature_alert_c must be "
+                                  "a number set by the owner")
+    if not isinstance(observations, (list, tuple)) or \
+            not observations:
+        return _result("yellow", "verify",
+                       detail="list owner observations with date "
+                              "and note")
+    rows, seen_dates = [], set()
+    for obs in observations:
+        if not isinstance(obs, dict):
+            return _result("yellow", "verify",
+                           detail="each observation is an object")
+        try:
+            day = date.fromisoformat(obs.get("date"))
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="date must be YYYY-MM-DD")
+        if day in seen_dates:
+            return _result("yellow", "verify_duplicate_date",
+                           detail="two observations on one date; "
+                                  "owner confirms which one")
+        seen_dates.add(day)
+        note = obs.get("note")
+        if not isinstance(note, str) or not note.strip() or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_note",
+                           detail="short owner note only; no "
+                                  "contact or personal data")
+        temp = _num(obs.get("temperature_c")) \
+            if obs.get("temperature_c") is not None else None
+        if obs.get("temperature_c") is not None and temp is None:
+            return _result("yellow", "verify",
+                           detail="temperature_c must be a number")
+        rows.append({"date": day.isoformat(),
+                     "note": note.strip()[:160],
+                     "temperature_c": temp,
+                     "above_owner_threshold": bool(
+                         threshold is not None and temp is not None
+                         and temp > threshold)})
+    rows.sort(key=lambda r: r["date"])
+    temps = [r["temperature_c"] for r in rows
+             if r["temperature_c"] is not None]
+    above = [r["date"] for r in rows
+             if r["above_owner_threshold"]]
+    if above:
+        level, decision = "yellow", "verify_temperature"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, observations=rows,
+                   latest=rows[-1], count=len(rows),
+                   temperature_min=min(temps) if temps else None,
+                   temperature_max=max(temps) if temps else None,
+                   above_threshold_dates=above,
+                   temperature_alert_c=threshold,
+                   note="log draft only; owner observations; no "
+                        "agronomic advice, instruction or dosage; "
+                        "nothing moved, bought or sent",
+                   plan_hash=_hash([rows, threshold]))
+
+
+def returns_exchange_counter_checklist_draft_plan(
+        items, owner_approved=False):
+    """Returns/exchange counter checklist draft. Owner approves.
+
+    Labels only: no customer contact or document data. Expired
+    items are red and never go back on sale; damaged, unknown
+    condition or missing receipt label verify with the owner
+    before any refund, exchange or repair decision. Nothing is
+    refunded, exchanged, paid or sent here.
+    """
+    refused = _guard(items)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list returned items")
+    rows, expired, damaged, unknown, no_receipt = [], [], [], [], []
+    by_action = {}
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        name = item.get("name")
+        qty = _num(item.get("qty", 1))
+        condition = item.get("condition", "unknown")
+        action = item.get("requested_action", "unknown")
+        receipt = item.get("receipt_label", "")
+        if not isinstance(name, str) or not name.strip() or \
+                qty is None or qty <= 0:
+            return _result("yellow", "verify",
+                           detail="name and qty > 0 required")
+        if condition not in ("sealed", "opened", "damaged",
+                             "expired", "unknown"):
+            return _result("yellow", "verify",
+                           detail="condition must be sealed, "
+                                  "opened, damaged, expired or "
+                                  "unknown")
+        if action not in ("refund", "exchange", "repair",
+                          "unknown"):
+            return _result("yellow", "verify",
+                           detail="requested_action must be "
+                                  "refund, exchange, repair or "
+                                  "unknown")
+        if not isinstance(receipt, str) or \
+                _CONTACT_RE.search(receipt):
+            return _result("yellow", "verify_receipt_label",
+                           detail="receipt is a short label only; "
+                                  "no contact or document number")
+        label = name.strip()[:80]
+        if condition == "expired":
+            expired.append(label)
+        elif condition == "damaged":
+            damaged.append(label)
+        elif condition == "unknown":
+            unknown.append(label)
+        if not receipt.strip():
+            no_receipt.append(label)
+        by_action[action] = by_action.get(action, 0) + qty
+        rows.append({"name": label, "qty": qty,
+                     "condition": condition,
+                     "requested_action": action,
+                     "receipt_label": receipt.strip()[:80]})
+    if expired:
+        level, decision = "red", "expired_never_resell"
+    elif damaged or unknown or no_receipt:
+        level, decision = "yellow", "verify_return_condition"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision, items=rows, expired=expired,
+                   damaged=damaged, unknown_condition=unknown,
+                   missing_receipt_label=no_receipt,
+                   qty_by_requested_action=by_action,
+                   checklist=["check item, quantity and receipt "
+                              "label with the customer",
+                              "expired/damaged items separated, "
+                              "never back on sale",
+                              "owner decides refund, exchange or "
+                              "repair; counter never promises",
+                              "note the decision in writing for "
+                              "the owner"],
+                   note="checklist draft only; nothing refunded, "
+                        "exchanged, paid or sent; labels only",
+                   plan_hash=_hash(rows))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -1475,5 +1818,23 @@ def run_all_tests():
         [{"name": "arroz", "expected_qty": 10,
           "received_qty": 9}])["decision"]
         == "verify_delivery_difference")
+    checks.append(accessible_appointment_reminder_checklist_plan(
+        "consulta de rotina", "2027-01-10", ["letra grande"],
+        ["papel grande"], consent=True, helper_role="filha",
+        today="2026-12-30")["level"] == "green")
+    checks.append(community_supply_point_checklist_plan(
+        "galpao da comunidade",
+        [{"name": "agua", "qty": 20}],
+        official_sources=["official: defesa civil"],
+        features=["fila acessivel"])["level"] == "green")
+    checks.append(compost_pile_observation_log_draft_plan(
+        [{"date": "2026-12-30", "note": "umido",
+          "temperature_c": 45}], owner_approved=True,
+        temperature_alert_c=70)["level"] == "green")
+    checks.append(returns_exchange_counter_checklist_draft_plan(
+        [{"name": "camiseta", "qty": 1, "condition": "sealed",
+          "requested_action": "exchange",
+          "receipt_label": "nota-azul"}],
+        owner_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

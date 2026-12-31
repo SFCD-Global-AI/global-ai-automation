@@ -99,15 +99,36 @@ Example: `examples/everyday_areas_demo.py`
   delivery receiving checklist draft, expired red, shortage/
   overage/damage flagged, owner approves before signing/paying.
 
+## Increment 6 (v3.1695.0)
+
+- **Accessibility** — `accessible_appointment_reminder_checklist_plan`:
+  accessible appointment reminder checklist with explicit consent;
+  labels only, past date verifies, person confirms and decides
+  whether any reminder is sent; nothing scheduled/sent/recorded,
+  no medical/legal advice.
+- **Civil emergencies** — `community_supply_point_checklist_plan`:
+  community supply point checklist; opening/hours/distribution
+  rules only from a named official source, eligibility never
+  decided here, expired supplies red and never distributed, empty
+  supplies flagged, nobody registered/tracked/located; immediate
+  danger = call local emergency services.
+- **Family farming** — `compost_pile_observation_log_draft_plan`:
+  compost observation log draft from owner notes, duplicate dates
+  verify, temperature above the owner's own threshold flags verify;
+  no agronomic advice, instruction or dosage.
+- **Small shops** — `returns_exchange_counter_checklist_draft_plan`:
+  returns/exchange counter checklist draft; labels only, expired
+  red and never resold, damaged/unknown condition/missing receipt
+  label flagged, owner decides refund/exchange/repair.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: accessible appointment reminder checklist,
-  consent.
-- Civil emergencies: community supply point checklist, official
-  sources only.
-- Family farming: compost pile observation log draft, owner notes.
-- Small shops: returns/exchange counter checklist draft, owner
-  approves.
+- Accessibility: accessible phone/video call checklist, consent.
+- Civil emergencies: community information board checklist,
+  official sources only.
+- Family farming: seed germination observation log draft, owner
+  notes.
+- Small shops: inventory count checklist draft, owner approves.
 
 ## Em português simples
 
@@ -124,6 +145,6 @@ só com fonte oficial, inventário de sementes/ferramentas e
 comparação de orçamentos de fornecedores. Incremento 4: documento/
 carta acessível com consentimento, checagem de vizinhos com
 consentimento e alerta oficial, lembrete de manutenção de
-ferramentas com datas do dono e checklist de etiquetas/prateleira. Incremento 5: apoio acessível para preencher formulário com consentimento (senha só a pessoa digita), ponto comunitário de resfriamento/aquecimento só com fonte oficial, registro do nível da caixa de água de chuva com leituras do dono e checklist de recebimento de entrega com aprovação do dono.
+ferramentas com datas do dono e checklist de etiquetas/prateleira. Incremento 5: apoio acessível para preencher formulário com consentimento (senha só a pessoa digita), ponto comunitário de resfriamento/aquecimento só com fonte oficial, registro do nível da caixa de água de chuva com leituras do dono e checklist de recebimento de entrega com aprovação do dono. Incremento 6: lembrete acessível de compromisso com consentimento (nada agendado ou enviado sozinho), ponto comunitário de suprimentos só com fonte oficial (vencido nunca distribuir), registro de observação de compostagem com notas do dono e checklist de balcão de trocas/devoluções com decisão do dono.
 Tudo é plano, checklist
 e rascunho — nada executa, envia, compra ou gasta sozinho.
