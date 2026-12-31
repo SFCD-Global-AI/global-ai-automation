@@ -204,17 +204,17 @@ class BatchATests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 24)
+        self.assertEqual(len(catalog["functions"]), 28)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 98,
-                          "plan_template": 19})
+                         {"specific_function": 102,
+                          "plan_template": 15})
 
     def test_self_check(self):
         r = batches.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (24, 24))
+        self.assertEqual((r["checks"], r["passed"]), (28, 28))
 
 class BatchBTests(unittest.TestCase):
     def test_university_green_and_gates(self):
@@ -859,7 +859,7 @@ class BatchETests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 24)
+        self.assertEqual(len(catalog["functions"]), 28)
         self.assertEqual(len(catalog["batch_e"]), 4)
 
 
@@ -1032,5 +1032,194 @@ class BatchFTests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 24)
+        self.assertEqual(len(catalog["functions"]), 28)
         self.assertEqual(len(catalog["batch_f"]), 4)
+
+
+class BatchGTests(unittest.TestCase):
+    def test_insurance_green_unwritten_red_gates(self):
+        policy = {"policy_label": "seguro casa",
+                  "category": "home",
+                  "coverage_label": "incendio e roubo",
+                  "exclusions_read": True,
+                  "inventory_photo_checked": True,
+                  "inventory_offsite_checked": True,
+                  "declared_premium": 120,
+                  "renewal_label": "2027-01-20"}
+        r = batches.insurance_family_protection_policy_review_plan(
+            [policy], family_approved=True,
+            broker_role="corretor", today_label="2026-12-31")
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["declared_premium_total"], 120.0)
+        r = batches.insurance_family_protection_policy_review_plan(
+            [dict(policy, promised_coverage_written=False)],
+            family_approved=True, broker_role="corretor")
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "stop_coverage_not_written"))
+        self.assertEqual(
+            batches.insurance_family_protection_policy_review_plan(
+                [dict(policy, exclusions_read=False)],
+                family_approved=True,
+                broker_role="corretor")["decision"],
+            "verify_exclusions_read")
+        self.assertEqual(
+            batches.insurance_family_protection_policy_review_plan(
+                [policy], family_approved=True)["decision"],
+            "needs_named_broker")
+        for policies in ([], [dict(policy, category="aposta")],
+                         [dict(policy, declared_premium=-1)]):
+            self.assertEqual(
+                batches.insurance_family_protection_policy_review_plan(
+                    policies, broker_role="corretor")["level"],
+                "yellow")
+
+    def test_real_estate_green_debt_red_gates(self):
+        prop = {"property_label": "casa bairro a",
+                "category": "buy", "declared_price": 300000,
+                "declared_taxes_fees": 15000,
+                "documents_checked": True,
+                "visit_notes_label": "visita registrada"}
+        r = batches.real_estate_purchase_sale_checklist_plan(
+            [prop], buyer_approved=True,
+            professional_role="advogado")
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(
+            r["properties"][0]["declared_total_cost"], 315000.0)
+        for bad in (dict(prop, declared_debt_amount=5000),
+                    dict(prop, document_missing=True)):
+            r = batches.real_estate_purchase_sale_checklist_plan(
+                [bad], buyer_approved=True,
+                professional_role="advogado")
+            self.assertEqual(
+                (r["level"], r["decision"]),
+                ("red", "stop_debt_or_missing_document"))
+        self.assertEqual(
+            batches.real_estate_purchase_sale_checklist_plan(
+                [dict(prop, documents_checked=False)],
+                buyer_approved=True,
+                professional_role="advogado")["decision"],
+            "verify_documents")
+        self.assertEqual(
+            batches.real_estate_purchase_sale_checklist_plan(
+                [prop], buyer_approved=True)["decision"],
+            "needs_named_professional")
+        for props in ([], [dict(prop, category="leilao")],
+                      [dict(prop, declared_price=-1)]):
+            self.assertEqual(
+                batches.real_estate_purchase_sale_checklist_plan(
+                    props,
+                    professional_role="advogado")["level"],
+                "yellow")
+
+    def test_hr_green_hours_mismatch_red_gates(self):
+        record = {"record_label": "equipe vendas",
+                  "category": "vacation",
+                  "coverage_checked": True}
+        r = batches.small_team_hr_schedule_records_plan(
+            [record], manager_approved=True,
+            accountant_role="contador")
+        self.assertEqual(r["level"], "green")
+        hours = {"record_label": "turno manha",
+                 "category": "overtime", "declared_hours": 10,
+                 "agreed_hours": 8,
+                 "shown_to_employee": True}
+        r = batches.small_team_hr_schedule_records_plan(
+            [hours], manager_approved=True,
+            accountant_role="contador")
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "stop_hours_mismatch"))
+        self.assertEqual(
+            r["records"][0]["declared_hours_difference"], 2.0)
+        self.assertEqual(
+            batches.small_team_hr_schedule_records_plan(
+                [dict(record, coverage_checked=False)],
+                manager_approved=True,
+                accountant_role="contador")["decision"],
+            "verify_team_coverage")
+        self.assertEqual(
+            batches.small_team_hr_schedule_records_plan(
+                [record], manager_approved=True)["decision"],
+            "needs_named_accountant")
+        for records in ([], [dict(record, category="vigilancia")],
+                        [dict(record, declared_hours=-1)]):
+            self.assertEqual(
+                batches.small_team_hr_schedule_records_plan(
+                    records,
+                    accountant_role="contador")["level"],
+                "yellow")
+
+    def test_photo_green_consent_red_gates(self):
+        job = {"job_label": "ensaio familia",
+               "category": "photo", "equipment_checked": True,
+               "image_consent_recorded": True,
+               "contract_label": "contrato assinado",
+               "declared_backup_places": 2}
+        r = batches.photography_video_design_job_checklist_plan(
+            [job], creator_approved=True, client_approved=True)
+        self.assertEqual(r["level"], "green")
+        r = batches.photography_video_design_job_checklist_plan(
+            [dict(job, image_consent_recorded=False)],
+            creator_approved=True, client_approved=True)
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "stop_no_image_consent"))
+        r = batches.photography_video_design_job_checklist_plan(
+            [dict(job, declared_backup_places=1,
+                  card_cleared=True)],
+            creator_approved=True, client_approved=True)
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "stop_card_cleared_early"))
+        self.assertEqual(
+            batches.photography_video_design_job_checklist_plan(
+                [dict(job, declared_backup_places=1)],
+                creator_approved=True,
+                client_approved=True)["decision"],
+            "verify_two_place_backup")
+        self.assertEqual(
+            batches.photography_video_design_job_checklist_plan(
+                [job], creator_approved=True)["decision"],
+            "needs_client_approval")
+        for jobs in ([], [dict(job, category="vigilancia")],
+                     [dict(job, declared_backup_places=-1)]):
+            self.assertEqual(
+                batches.photography_video_design_job_checklist_plan(
+                    jobs)["level"], "yellow")
+
+    def test_batch_g_nothing_executes(self):
+        results = [
+            batches.insurance_family_protection_policy_review_plan(
+                [{"policy_label": "seguro casa",
+                  "exclusions_read": True,
+                  "inventory_photo_checked": True,
+                  "inventory_offsite_checked": True}],
+                broker_role="corretor"),
+            batches.real_estate_purchase_sale_checklist_plan(
+                [{"property_label": "casa bairro a",
+                  "documents_checked": True}],
+                professional_role="advogado"),
+            batches.small_team_hr_schedule_records_plan(
+                [{"record_label": "equipe vendas",
+                  "category": "vacation",
+                  "coverage_checked": True}],
+                accountant_role="contador"),
+            batches.photography_video_design_job_checklist_plan(
+                [{"job_label": "ensaio familia",
+                  "equipment_checked": True,
+                  "image_consent_recorded": True,
+                  "contract_label": "contrato assinado",
+                  "declared_backup_places": 2}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends",
+                         "deletes", "moves_robot",
+                         "tracks_people", "execution_allowed",
+                         "network_opened"):
+                self.assertFalse(result[flag])
+        catalog = batches.area_batches_catalog()
+        self.assertEqual(len(catalog["functions"]), 28)
+        self.assertEqual(len(catalog["batch_g"]), 4)
+        report = coverage.coverage_report()
+        self.assertTrue(report["ok"], report)
+        self.assertEqual(report["counts_by_kind"],
+                         {"specific_function": 102,
+                          "plan_template": 15})
+

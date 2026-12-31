@@ -32,7 +32,7 @@ class FeedbackExportTests(unittest.TestCase):
                        "Idea search / Busca de ideias: ",
                        "ideaUsed",
                        "not searched yet / ainda não buscou",
-                       "Version tested / Versão testada: v3.1720.0"):
+                       "Version tested / Versão testada: v3.1721.0"):
             self.assertIn(needle, DEMO)
 
     def test_download_txt_button_blob_offline(self):

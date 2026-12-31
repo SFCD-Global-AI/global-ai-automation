@@ -1426,8 +1426,8 @@ AREA_TEMPLATES = {
     'Seguros e proteção familiar planejada':
         {'area': 'Seguros e proteção familiar planejada',
          'template_id': 'area-seguros-e-protecao-familiar-planejada',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:insurance_family_protection_policy_review_plan',
          'inputs': ['bens da casa inventariados com fotos',
                     'coberturas e exclusões das apólices comparadas',
                     'documentos para acionar sinistro'],
@@ -1447,8 +1447,8 @@ AREA_TEMPLATES = {
     'Imóveis, compra e venda planejada':
         {'area': 'Imóveis, compra e venda planejada',
          'template_id': 'area-imoveis-compra-e-venda-planejada',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:real_estate_purchase_sale_checklist_plan',
          'inputs': ['preço, impostos e taxas do imóvel',
                     'documentos do imóvel usado',
                     'visitas com critérios iguais de comparação'],
@@ -1468,8 +1468,8 @@ AREA_TEMPLATES = {
     'Recursos humanos de pequenas equipes':
         {'area': 'Recursos humanos de pequenas equipes',
          'template_id': 'area-recursos-humanos-de-pequenas-equipes',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:small_team_hr_schedule_records_plan',
          'inputs': ['funcionário novo e documentos de admissão',
                     'férias, folgas e banco de horas da equipe',
                     'horas trabalhadas registradas'],
@@ -1509,8 +1509,8 @@ AREA_TEMPLATES = {
     'Fotografia, vídeo e design autônomos':
         {'area': 'Fotografia, vídeo e design autônomos',
          'template_id': 'area-fotografia-video-e-design-autonomos',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:photography_video_design_job_checklist_plan',
          'inputs': ['equipamento do ensaio fotográfico',
                     'contratos e direitos de imagem consentidos',
                     'arquivos de clientes para backup'],

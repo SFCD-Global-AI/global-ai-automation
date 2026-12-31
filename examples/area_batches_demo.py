@@ -1,4 +1,4 @@
-"""Batches A+B+C+D+E+F demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture, world contexts, pregnancy/babies, rehabilitation, ergonomics, food industry, textile, solar/batteries, municipal sanitation, ports/airports, rail/metro, telecom, cooperatives (plan only).
+"""Batches A+B+C+D+E+F+G demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture, world contexts, pregnancy/babies, rehabilitation, ergonomics, food industry, textile, solar/batteries, municipal sanitation, ports/airports, rail/metro, telecom, cooperatives, insurance, real estate, small-team HR, photography/video/design (plan only).
 
 Run: python3 examples/area_batches_demo.py
 """
@@ -188,6 +188,42 @@ def main():
                   "declared_total_cost": 1200,
                   "declared_members": 12}],
                 assembly_approved=True),
+        "insurance":
+            batches.insurance_family_protection_policy_review_plan(
+                [{"policy_label": "seguro casa",
+                  "category": "home",
+                  "coverage_label": "incendio e roubo",
+                  "exclusions_read": True,
+                  "inventory_photo_checked": True,
+                  "inventory_offsite_checked": True,
+                  "declared_premium": 120,
+                  "renewal_label": "2027-01-20"}],
+                family_approved=True, broker_role="corretor",
+                today_label="2026-12-31"),
+        "real_estate":
+            batches.real_estate_purchase_sale_checklist_plan(
+                [{"property_label": "casa bairro a",
+                  "category": "buy", "declared_price": 300000,
+                  "declared_taxes_fees": 15000,
+                  "documents_checked": True,
+                  "visit_notes_label": "visita registrada"}],
+                buyer_approved=True,
+                professional_role="advogado"),
+        "hr": batches.small_team_hr_schedule_records_plan(
+            [{"record_label": "equipe vendas",
+              "category": "vacation",
+              "coverage_checked": True}],
+            manager_approved=True,
+            accountant_role="contador"),
+        "photo":
+            batches.photography_video_design_job_checklist_plan(
+                [{"job_label": "ensaio familia",
+                  "category": "photo",
+                  "equipment_checked": True,
+                  "image_consent_recorded": True,
+                  "contract_label": "contrato assinado",
+                  "declared_backup_places": 2}],
+                creator_approved=True, client_approved=True),
         "self_check": batches.run_all_tests(),
     }, ensure_ascii=False, indent=2))
 

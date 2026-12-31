@@ -10,6 +10,8 @@ rehabilitation and worker ergonomics. Increment 30 / batch E:
 food industry, textile, solar/batteries and municipal sanitation.
 Increment 31 / batch F: ports/airports/terminals, rail/metro,
 telecom/local networks and cooperatives/associations.
+Increment 32 / batch G: insurance/family protection, real estate,
+small-team human resources and freelance photography/video/design.
 Plan/checklist/draft only:
 nothing executes, sends, spends, deletes, moves a robot or tracks a
 person. Children are never tracked and no child data leaves the plan;
@@ -25,11 +27,11 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1720.0"
+__version__ = "3.1721.0"
 
 __all__ = [
     "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D", "BATCH_E",
-    "BATCH_F",
+    "BATCH_F", "BATCH_G",
     "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
@@ -55,6 +57,10 @@ __all__ = [
     "rail_metro_urban_route_plan",
     "telecom_local_network_observation_plan",
     "cooperative_assembly_minutes_cost_share_plan",
+    "insurance_family_protection_policy_review_plan",
+    "real_estate_purchase_sale_checklist_plan",
+    "small_team_hr_schedule_records_plan",
+    "photography_video_design_job_checklist_plan",
     "run_all_tests",
 ]
 
@@ -165,6 +171,22 @@ BATCH_F = (
 )
 
 
+BATCH_G = (
+    {"area": "Seguros e proteção familiar planejada",
+     "status": "increment_32_done",
+     "function": "insurance_family_protection_policy_review_plan"},
+    {"area": "Imóveis, compra e venda planejada",
+     "status": "increment_32_done",
+     "function": "real_estate_purchase_sale_checklist_plan"},
+    {"area": "Recursos humanos de pequenas equipes",
+     "status": "increment_32_done",
+     "function": "small_team_hr_schedule_records_plan"},
+    {"area": "Fotografia, vídeo e design autônomos",
+     "status": "increment_32_done",
+     "function": "photography_video_design_job_checklist_plan"},
+)
+
+
 def _result(level, decision, **kw):
     out = dict(_BASE)
     out.update({"level": level, "decision": decision})
@@ -230,11 +252,12 @@ def area_batches_catalog():
                    batch_d=[dict(row) for row in BATCH_D],
                    batch_e=[dict(row) for row in BATCH_E],
                    batch_f=[dict(row) for row in BATCH_F],
+                   batch_g=[dict(row) for row in BATCH_G],
                    functions=[row["function"]
                               for row in BATCH_A + BATCH_B
                               + BATCH_C + BATCH_D + BATCH_E
-                              + BATCH_F],
-                   note="batches A, B, C, D, E and F close twenty-four "
+                              + BATCH_F + BATCH_G],
+                   note="batches A, B, C, D, E, F and G close twenty-eight "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
                         "only")
@@ -2425,6 +2448,438 @@ def cooperative_assembly_minutes_cost_share_plan(
 
 
 
+def insurance_family_protection_policy_review_plan(
+        policies, family_approved=False, broker_role="",
+        today_label=""):
+    """Insurance/family-protection policy review checklist.
+
+    Coverage and exclusions are labels read before signing; a
+    promised coverage that is not written in the policy stops
+    the plan. The named broker/insurer explains the policy;
+    nothing is contracted, claimed or paid here.
+    """
+    refused = _guard(policies, broker_role, today_label)
+    if refused:
+        return refused
+    if not isinstance(policies, (list, tuple)) or not policies:
+        return _result("yellow", "verify",
+                       detail="list policy labels")
+    try:
+        today = date.fromisoformat(today_label) if today_label \
+            else None
+    except ValueError:
+        return _result("yellow", "verify_today",
+                       detail="today_label must be YYYY-MM-DD")
+    rows, duplicates, seen = [], [], set()
+    for policy in policies:
+        if not isinstance(policy, dict):
+            return _result("yellow", "verify",
+                           detail="each policy is an object")
+        label = policy.get("policy_label")
+        category = policy.get("category", "home")
+        coverage = policy.get("coverage_label", "")
+        exclusions_read = policy.get("exclusions_read", False)
+        inventory = policy.get(
+            "inventory_photo_checked", False)
+        offsite = policy.get("inventory_offsite_checked", False)
+        written = policy.get(
+            "promised_coverage_written", True)
+        premium = _num(policy.get("declared_premium", 0))
+        renewal = policy.get("renewal_label", "")
+        if not _label(label) or category not in (
+                "home", "auto", "health", "life", "travel",
+                "other") or (coverage
+                             and not _label(coverage)) or \
+                not isinstance(exclusions_read, bool) or \
+                not isinstance(inventory, bool) or \
+                not isinstance(offsite, bool) or \
+                not isinstance(written, bool) or \
+                premium is None or premium < 0:
+            return _result(
+                "yellow", "verify_policy",
+                detail="policy/coverage labels only (never a "
+                       "policy number), known category, "
+                       "true/false checks and non-negative "
+                       "declared premium")
+        try:
+            renewal_date = date.fromisoformat(renewal) \
+                if renewal else None
+        except ValueError:
+            return _result("yellow", "verify_renewal",
+                           detail="renewal_label must be "
+                                  "YYYY-MM-DD")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "policy_label": clean, "category": category,
+            "coverage_label": coverage.strip()[:80]
+            if coverage else "",
+            "exclusions_read": exclusions_read,
+            "inventory_photo_checked": inventory,
+            "inventory_offsite_checked": offsite,
+            "promised_coverage_written": written,
+            "declared_premium": premium,
+            "renewal_label": renewal,
+            "_renewal": renewal_date})
+    stop = [r["policy_label"] for r in rows
+            if not r["promised_coverage_written"]]
+    expired = [r["policy_label"] for r in rows
+               if today and r["_renewal"]
+               and r["_renewal"] < today]
+    unread = [r["policy_label"] for r in rows
+              if not r["exclusions_read"]]
+    no_inventory = [r["policy_label"] for r in rows
+                    if not r["inventory_photo_checked"]
+                    or not r["inventory_offsite_checked"]]
+    for row in rows:
+        row.pop("_renewal")
+    if stop:
+        level, decision = "red", "stop_coverage_not_written"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_policy"
+    elif expired:
+        level, decision = "yellow", "verify_renewal_date"
+    elif unread:
+        level, decision = "yellow", "verify_exclusions_read"
+    elif no_inventory:
+        level, decision = "yellow", "verify_inventory_backup"
+    elif not _label(broker_role):
+        level, decision = "yellow", "needs_named_broker"
+    elif family_approved is not True:
+        level, decision = "yellow", "needs_family_approval"
+    else:
+        level, decision = "green", "review_ready"
+    return _result(
+        level, decision, policies=rows, duplicates=duplicates,
+        stop_now=stop, renewal_expired=expired,
+        exclusions_unread=unread,
+        inventory_unchecked=no_inventory,
+        declared_premium_total=round(
+            sum(r["declared_premium"] for r in rows), 2),
+        checklist=[
+            "family reads coverage and exclusions before "
+            "signing, with no hidden fine print; the named "
+            "broker or insurer explains the policy",
+            "promised coverage that is not written in the "
+            "policy stops here: do not sign on a verbal "
+            "promise",
+            "home inventory with photos is also kept outside "
+            "the home, and claim documents are labels ready "
+            "before they are needed",
+            "nothing is contracted, claimed, bought, paid or "
+            "sent here; policy numbers never enter this plan"],
+        note="review checklist only; family approves and the "
+             "named broker explains the policy")
+
+
+def real_estate_purchase_sale_checklist_plan(
+        properties, buyer_approved=False, professional_role="",
+        today_label=""):
+    """Real-estate purchase/sale checklist; buyer approves.
+
+    Total cost is arithmetic on declared price plus taxes and
+    fees. Debt or a missing document stops the purchase; the
+    named lawyer/broker checks documents at the registry.
+    Nothing is bought, sold, signed or paid here.
+    """
+    refused = _guard(properties, professional_role,
+                     today_label)
+    if refused:
+        return refused
+    if not isinstance(properties, (list, tuple)) \
+            or not properties:
+        return _result("yellow", "verify",
+                       detail="list property labels")
+    rows, duplicates, seen = [], [], set()
+    for prop in properties:
+        if not isinstance(prop, dict):
+            return _result("yellow", "verify",
+                           detail="each property is an object")
+        label = prop.get("property_label")
+        category = prop.get("category", "buy")
+        price = _num(prop.get("declared_price", 0))
+        fees = _num(prop.get("declared_taxes_fees", 0))
+        debt = _num(prop.get("declared_debt_amount", 0))
+        documents = prop.get("documents_checked", False)
+        missing = prop.get("document_missing", False)
+        visit = prop.get("visit_notes_label", "")
+        if not _label(label) or category not in (
+                "buy", "sell", "rent") or any(
+                    value is None or value < 0 for value in (
+                        price, fees, debt)) or \
+                not isinstance(documents, bool) or \
+                not isinstance(missing, bool) or \
+                (visit and not _label(visit)):
+            return _result(
+                "yellow", "verify_property",
+                detail="property/visit labels only (never a "
+                       "full address or document number), "
+                       "known category, true/false checks and "
+                       "non-negative declared numbers")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "property_label": clean, "category": category,
+            "declared_price": price,
+            "declared_taxes_fees": fees,
+            "declared_total_cost": round(price + fees, 2),
+            "declared_debt_amount": debt,
+            "documents_checked": documents,
+            "document_missing": missing,
+            "visit_notes_label": visit.strip()[:80]
+            if visit else ""})
+    stop = [r["property_label"] for r in rows
+            if r["declared_debt_amount"] > 0
+            or r["document_missing"]]
+    unchecked = [r["property_label"] for r in rows
+                 if not r["documents_checked"]]
+    if stop:
+        level, decision = "red", "stop_debt_or_missing_document"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_property"
+    elif unchecked:
+        level, decision = "yellow", "verify_documents"
+    elif not _label(professional_role):
+        level, decision = "yellow", "needs_named_professional"
+    elif buyer_approved is not True:
+        level, decision = "yellow", "needs_buyer_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(
+        level, decision, properties=rows,
+        duplicates=duplicates, stop_now=stop,
+        documents_unchecked=unchecked,
+        checklist=[
+            "total cost adds declared price, taxes and fees "
+            "beyond the advertised price; visits are recorded "
+            "with the same comparison criteria and no hurry "
+            "to close",
+            "debt or a missing document stops the purchase "
+            "here until the named lawyer or broker checks it "
+            "at the registry",
+            "documents are checked item by item before any "
+            "signature, and the buyer decides with the "
+            "professional's explanation",
+            "nothing is bought, sold, rented, signed, paid or "
+            "sent here; full addresses and document numbers "
+            "never enter this plan"],
+        note="checklist only; buyer approves and the named "
+             "professional checks documents")
+
+
+def small_team_hr_schedule_records_plan(
+        records, manager_approved=False, accountant_role=""):
+    """Small-team HR schedule/records checklist (labels only).
+
+    Admission, vacation coverage and declared hours are checked
+    against what was agreed; an hours record that does not
+    match stops the plan. The named accountant checks
+    obligations; nobody is monitored, hired, fired or paid here.
+    """
+    refused = _guard(records, accountant_role)
+    if refused:
+        return refused
+    if not isinstance(records, (list, tuple)) or not records:
+        return _result("yellow", "verify",
+                       detail="list record labels")
+    rows, duplicates, seen = [], [], set()
+    for record in records:
+        if not isinstance(record, dict):
+            return _result("yellow", "verify",
+                           detail="each record is an object")
+        label = record.get("record_label")
+        category = record.get("category", "hours")
+        declared = _num(record.get("declared_hours", 0))
+        agreed = _num(record.get("agreed_hours", 0))
+        admission = record.get(
+            "admission_checklist_checked", False)
+        coverage = record.get("coverage_checked", False)
+        shown = record.get("shown_to_employee", False)
+        if not _label(label) or category not in (
+                "admission", "vacation", "day_off",
+                "overtime", "hours") or any(
+                    value is None or value < 0 for value in (
+                        declared, agreed)) or \
+                not isinstance(admission, bool) or \
+                not isinstance(coverage, bool) or \
+                not isinstance(shown, bool):
+            return _result(
+                "yellow", "verify_record",
+                detail="record label only (role, never an "
+                       "employee name or document), known "
+                       "category, true/false checks and "
+                       "non-negative declared hours")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "record_label": clean, "category": category,
+            "declared_hours": declared,
+            "agreed_hours": agreed,
+            "declared_hours_difference": round(
+                declared - agreed, 2),
+            "admission_checklist_checked": admission,
+            "coverage_checked": coverage,
+            "shown_to_employee": shown})
+    stop = [r["record_label"] for r in rows
+            if r["category"] in ("hours", "overtime")
+            and r["agreed_hours"]
+            and r["declared_hours"] != r["agreed_hours"]]
+    admission_open = [r["record_label"] for r in rows
+                      if r["category"] == "admission"
+                      and not r["admission_checklist_checked"]]
+    uncovered = [r["record_label"] for r in rows
+                 if r["category"] in ("vacation", "day_off")
+                 and not r["coverage_checked"]]
+    unshown = [r["record_label"] for r in rows
+               if r["category"] == "overtime"
+               and not r["shown_to_employee"]]
+    if stop:
+        level, decision = "red", "stop_hours_mismatch"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_record"
+    elif admission_open:
+        level, decision = "yellow", "verify_admission_checklist"
+    elif uncovered:
+        level, decision = "yellow", "verify_team_coverage"
+    elif unshown:
+        level, decision = "yellow", "verify_shown_to_employee"
+    elif not _label(accountant_role):
+        level, decision = "yellow", "needs_named_accountant"
+    elif manager_approved is not True:
+        level, decision = "yellow", "needs_manager_approval"
+    else:
+        level, decision = "green", "records_ready"
+    return _result(
+        level, decision, records=rows, duplicates=duplicates,
+        stop_now=stop, admission_unchecked=admission_open,
+        coverage_unchecked=uncovered, overtime_unshown=unshown,
+        checklist=[
+            "admission is checked item by item and vacations "
+            "are planned without leaving the team uncovered",
+            "an hours record that does not match what was "
+            "agreed stops here until manager and employee "
+            "review it together; overtime is recorded and "
+            "shown to the employee",
+            "the named accountant checks obligations; labels "
+            "are roles only, never employee names, documents "
+            "or monitoring",
+            "nobody is hired, fired, scheduled, paid or "
+            "messaged here; the manager approves the roster"],
+        note="records checklist only; manager approves and "
+             "the named accountant checks obligations")
+
+
+def photography_video_design_job_checklist_plan(
+        jobs, creator_approved=False, client_approved=False):
+    """Freelance photography/video/design job checklist.
+
+    Equipment, recorded image consent and two-place backup are
+    checked before delivery. Missing consent stops the shoot;
+    clearing a card before two backups stops here. Nothing is
+    published, deleted or sent here.
+    """
+    refused = _guard(jobs)
+    if refused:
+        return refused
+    if not isinstance(jobs, (list, tuple)) or not jobs:
+        return _result("yellow", "verify",
+                       detail="list job labels")
+    rows, duplicates, seen = [], [], set()
+    for job in jobs:
+        if not isinstance(job, dict):
+            return _result("yellow", "verify",
+                           detail="each job is an object")
+        label = job.get("job_label")
+        category = job.get("category", "photo")
+        equipment = job.get("equipment_checked", False)
+        consent = job.get("image_consent_recorded", False)
+        contract = job.get("contract_label", "")
+        backups = _num(job.get("declared_backup_places", 0))
+        cleared = job.get("card_cleared", False)
+        if not _label(label) or category not in (
+                "photo", "video", "design") or \
+                not isinstance(equipment, bool) or \
+                not isinstance(consent, bool) or \
+                (contract and not _label(contract)) or \
+                backups is None or backups < 0 or \
+                not isinstance(cleared, bool):
+            return _result(
+                "yellow", "verify_job",
+                detail="job/contract labels only (never a "
+                       "client name or contact), known "
+                       "category, true/false checks and "
+                       "non-negative declared backup places")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({
+            "job_label": clean, "category": category,
+            "equipment_checked": equipment,
+            "image_consent_recorded": consent,
+            "contract_label": contract.strip()[:80]
+            if contract else "",
+            "declared_backup_places": backups,
+            "card_cleared": cleared})
+    no_consent = [r["job_label"] for r in rows
+                  if r["category"] in ("photo", "video")
+                  and not r["image_consent_recorded"]]
+    cleared_early = [r["job_label"] for r in rows
+                     if r["card_cleared"]
+                     and r["declared_backup_places"] < 2]
+    unchecked = [r["job_label"] for r in rows
+                 if not r["equipment_checked"]]
+    backup_open = [r["job_label"] for r in rows
+                   if r["declared_backup_places"] < 2]
+    no_contract = [r["job_label"] for r in rows
+                   if not r["contract_label"]]
+    if no_consent:
+        level, decision = "red", "stop_no_image_consent"
+    elif cleared_early:
+        level, decision = "red", "stop_card_cleared_early"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_job"
+    elif unchecked:
+        level, decision = "yellow", "verify_equipment"
+    elif backup_open:
+        level, decision = "yellow", "verify_two_place_backup"
+    elif no_contract:
+        level, decision = "yellow", "verify_contract_label"
+    elif creator_approved is not True:
+        level, decision = "yellow", "needs_creator_approval"
+    elif client_approved is not True:
+        level, decision = "yellow", "needs_client_approval"
+    else:
+        level, decision = "green", "job_ready"
+    return _result(
+        level, decision, jobs=rows, duplicates=duplicates,
+        stop_now=no_consent + cleared_early,
+        equipment_unchecked=unchecked,
+        backup_unchecked=backup_open,
+        contract_missing=no_contract,
+        checklist=[
+            "equipment is checked before leaving and the "
+            "contract and delivery are approved by creator "
+            "and client",
+            "missing image consent stops the shoot here: an "
+            "image is only used with recorded consent from "
+            "who will be photographed or filmed",
+            "client files are backed up in two places before "
+            "any card is cleared; clearing early stops here",
+            "nothing is published, delivered, deleted or sent "
+            "here; client names and contacts never enter "
+            "this plan"],
+        note="job checklist only; creator and client approve "
+             "contract and delivery")
+
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -2583,5 +3038,36 @@ def run_all_tests():
               "declared_total_cost": 1200,
               "declared_members": 12}],
             assembly_approved=True)["level"] == "green")
+    checks.append(insurance_family_protection_policy_review_plan(
+        [{"policy_label": "seguro casa", "category": "home",
+          "coverage_label": "incendio e roubo",
+          "exclusions_read": True,
+          "inventory_photo_checked": True,
+          "inventory_offsite_checked": True,
+          "declared_premium": 120,
+          "renewal_label": "2027-01-20"}],
+        family_approved=True, broker_role="corretor",
+        today_label="2026-12-31")["level"] == "green")
+    checks.append(real_estate_purchase_sale_checklist_plan(
+        [{"property_label": "casa bairro a",
+          "category": "buy", "declared_price": 300000,
+          "declared_taxes_fees": 15000,
+          "documents_checked": True,
+          "visit_notes_label": "visita registrada"}],
+        buyer_approved=True,
+        professional_role="advogado")["level"] == "green")
+    checks.append(small_team_hr_schedule_records_plan(
+        [{"record_label": "equipe vendas",
+          "category": "vacation", "coverage_checked": True}],
+        manager_approved=True,
+        accountant_role="contador")["level"] == "green")
+    checks.append(photography_video_design_job_checklist_plan(
+        [{"job_label": "ensaio familia", "category": "photo",
+          "equipment_checked": True,
+          "image_consent_recorded": True,
+          "contract_label": "contrato assinado",
+          "declared_backup_places": 2}],
+        creator_approved=True,
+        client_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

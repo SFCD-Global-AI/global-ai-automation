@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,987 |
+| Automated tests | 3,992 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -472,6 +472,10 @@ Increment 29: batch D closing plan-template-only areas (world contexts, pregnanc
 ## v3.1719.0 (2026-12-31, local)
 
 Increment 30: batch E closing plan-template-only areas (food industry, textile, solar/batteries, municipal sanitation; 94/117 specific, 23 left). 5 new tests. Full suite: 3,982 tests passing.
+
+## v3.1721.0 (2026-12-31, local)
+
+Increment 32: batch G closing plan-template-only areas (insurance/family protection, real estate, small-team human resources, freelance photography/video/design; 102/117 specific, 15 left). 5 new tests. Full suite: 3,992 tests passing.
 
 ## v3.1720.0 (2026-12-31, local)
 

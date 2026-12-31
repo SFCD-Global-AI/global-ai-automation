@@ -5,8 +5,8 @@ As 2.340 ideias catalogadas vivem em 117 áreas (50 + 27 + 40). Este mapa garant
 ## Números (conferidos contra os catálogos vivos)
 
 - Áreas mapeadas: **117** de 117 (2340 ideias catalogadas)
-- Com função específica existente: **90** áreas
-- Com modelo de plano próprio: **27** áreas
+- Com função específica existente: **102** áreas
+- Com modelo de plano próprio: **15** áreas
 - Áreas que exigem profissional responsável nomeado: **48**
 - Das 47 funções de aprofundamento (`automation_deepening*`), 44 estão mapeadas aqui; as outras 3 (`debt_inventory_plan`, `nursery_price_list_draft`, `blood_donation_campaign_logistics_plan`) não foram forçadas para uma área que já tinha função mais direta.
 
@@ -44,25 +44,25 @@ plano = cobertura.area_plan_template(
 |---|---|---|---|---|
 | 1 | Casa e cozinha | função específica | `automation_deepening:weekly_meal_shopping_plan` | não |
 | 2 | Limpeza e manutenção doméstica | função específica | `automation_home_shop_field_money:home_maintenance_diary` | não |
-| 3 | Família e crianças | modelo de plano | `area-familia-e-criancas` | sim |
+| 3 | Família e crianças | função específica | `automation_area_batches:family_children_daily_routine_checklist_plan` | sim |
 | 4 | Idosos e cuidadores | função específica | `automation_deepening:fall_risk_home_checklist` | sim |
 | 5 | Animais de estimação | função específica | `automation_deepening_next:pet_care_preventive_schedule_plan` | não |
 | 6 | Jardim e horta urbana | função específica | `automation_deepening:irrigation_schedule_by_moisture_plan` | não |
 | 7 | Lojinha e varejo | função específica | `automation_deepening:stock_expiry_markdown_plan` | não |
 | 8 | Restaurante e comida | função específica | `automation_home_shop_field_money:end_of_day_leftovers` | não |
 | 9 | Serviços de autônomos | função específica | `automation_home_shop_field_money:freelancer_receipt_draft` | não |
-| 10 | Escritório e administração | modelo de plano | `area-escritorio-e-administracao` | não |
+| 10 | Escritório e administração | função específica | `automation_area_batches:office_meeting_actions_draft_plan` | não |
 | 11 | Campo e grãos | função específica | `automation_home_shop_field_money:harvest_window_plan` | não |
 | 12 | Pecuária e animais de fazenda | função específica | `automation_deepening_more:rural_water_feed_stock_plan` | sim |
 | 13 | Viveiro e hortifruti | função específica | `automation_deepening:seedling_batch_traceability_plan` | não |
-| 14 | Pesca e aquicultura | modelo de plano | `area-pesca-e-aquicultura` | sim |
+| 14 | Pesca e aquicultura | função específica | `automation_area_batches:fish_aquaculture_tank_observation_log_plan` | sim |
 | 15 | Saúde preventiva | função específica | `automation_deepening:appointment_prep_checklist_plan` | sim |
 | 16 | Farmácia e medicamentos | função específica | `automation_deepening:medication_reminder_schedule_plan` | sim |
 | 17 | Hospital e clínica | função específica | `automation_deepening_next:clinic_appointment_queue_checklist_plan` | sim |
-| 18 | Bem-estar e saúde mental | modelo de plano | `area-bem-estar-e-saude-mental` | sim |
+| 18 | Bem-estar e saúde mental | função específica | `automation_area_batches:mental_wellbeing_daily_routine_checklist_plan` | sim |
 | 19 | Escola fundamental | função específica | `automation_deepening_next:school_attendance_followup_draft` | sim |
 | 20 | Ensino médio e vestibular | função específica | `automation_classroom:student_progress_plan` | não |
-| 21 | Universidade e pesquisa | modelo de plano | `area-universidade-e-pesquisa` | não |
+| 21 | Universidade e pesquisa | função específica | `automation_area_batches:university_research_deadline_reading_plan` | não |
 | 22 | Idiomas e aprendizagem | função específica | `automation_robots_transport_safety:real_life_language_lesson` | não |
 | 23 | Acessibilidade: visão | função específica | `automation_deepening:screen_reader_friendly_summary` | não |
 | 24 | Acessibilidade: audição, mobilidade e cognição | função específica | `automation_deepening:plain_language_rewrite_check` | sim |
@@ -71,24 +71,24 @@ plano = cobertura.area_plan_template(
 | 27 | Robôs na cidade e serviços públicos | função específica | `automation_robots_transport_safety:beach_cleanup_robot_record` | não |
 | 28 | Drones civis | função específica | `automation_robot_control:drone_delivery_plan` | sim |
 | 29 | Transporte público | função específica | `automation_robots_transport_safety:talking_bus_stop_plan` | não |
-| 30 | Mobilidade pessoal e trânsito | modelo de plano | `area-mobilidade-pessoal-e-transito` | não |
+| 30 | Mobilidade pessoal e trânsito | função específica | `automation_area_batches:personal_mobility_trip_checklist_plan` | não |
 | 31 | Logística e entregas | função específica | `automation_deepening:delivery_route_batching_plan` | não |
-| 32 | Clima no dia a dia | modelo de plano | `area-clima-no-dia-a-dia` | não |
+| 32 | Clima no dia a dia | função específica | `automation_area_batches:daily_weather_outfit_walk_plan` | não |
 | 33 | Desastres e emergência | função específica | `automation_robots_transport_safety:evacuation_drill_plan` | sim |
 | 34 | Água e energia em casa e no bairro | função específica | `automation_deepening_next:home_water_energy_audit_plan` | não |
 | 35 | Dinheiro pessoal e família | função específica | `automation_deepening:bill_due_date_calendar_plan` | não |
 | 36 | Finanças do pequeno negócio | função específica | `automation_deepening:cash_close_reconciliation_plan` | não |
 | 37 | Internet e segurança digital | função específica | `automation_robots_transport_safety:strong_password_vault_guide` | não |
-| 38 | Privacidade e dados | modelo de plano | `area-privacidade-e-dados` | sim |
+| 38 | Privacidade e dados | função específica | `automation_area_batches:privacy_data_sharing_review_plan` | sim |
 | 39 | Línguas, cultura e migrantes | função específica | `automation_robots_transport_safety:emergency_phrases_local` | sim |
 | 40 | Contextos do mundo (países e regiões) | função específica | `automation_area_batches:world_contexts_local_adaptation_plan` | sim |
 | 41 | Profissões: construção, limpeza e manutenção | função específica | `automation_deepening_next:tool_library_repair_workshop_plan` | sim |
 | 42 | Profissões: comércio, beleza, hotelaria e serviços | função específica | `automation_deepening:supplier_restock_order_draft` | não |
 | 43 | Comunidade, bairro e voluntariado | função específica | `automation_robots_transport_safety:community_support_map` | não |
-| 44 | Serviços públicos e cidadania | modelo de plano | `area-servicos-publicos-e-cidadania` | não |
-| 45 | Meio ambiente e natureza | modelo de plano | `area-meio-ambiente-e-natureza` | não |
-| 46 | Esporte, lazer e turismo | modelo de plano | `area-esporte-lazer-e-turismo` | sim |
-| 47 | Cultura, mídia e criação | modelo de plano | `area-cultura-midia-e-criacao` | não |
+| 44 | Serviços públicos e cidadania | função específica | `automation_area_batches:public_services_citizenship_deadline_plan` | não |
+| 45 | Meio ambiente e natureza | função específica | `automation_area_batches:environment_home_habits_observation_plan` | não |
+| 46 | Esporte, lazer e turismo | função específica | `automation_area_batches:sport_leisure_tourism_activity_checklist_plan` | sim |
+| 47 | Cultura, mídia e criação | função específica | `automation_area_batches:culture_media_creation_rights_draft_plan` | não |
 | 48 | Demo, testes e qualidade do projeto | função específica | `automation_pilot_kits:shadow_pilot_checklist` | não |
 | 49 | Divulgação e comunidade do projeto | função específica | `automation_community:outreach_calendar` | não |
 | 50 | Segurança, limites e recusas protetivas | função específica | `automation_decision:robust_refusal_check` | não |
@@ -99,21 +99,21 @@ plano = cobertura.area_plan_template(
 | 55 | Doenças crônicas e acompanhamento supervisionado | função específica | `automation_health_school_access:followup_exam_reminder_plan` | sim |
 | 56 | Reabilitação e fisioterapia supervisionada | função específica | `automation_area_batches:rehabilitation_prescribed_exercise_log_plan` | sim |
 | 57 | Saúde do trabalhador e ergonomia | função específica | `automation_area_batches:worker_ergonomics_workstation_check_plan` | sim |
-| 58 | Indústria de alimentos e qualidade | modelo de plano | `area-industria-de-alimentos-e-qualidade` | sim |
-| 59 | Têxtil, confecção e moda sustentável | modelo de plano | `area-textil-confeccao-e-moda-sustentavel` | não |
+| 58 | Indústria de alimentos e qualidade | função específica | `automation_area_batches:food_industry_batch_quality_log_plan` | sim |
+| 59 | Têxtil, confecção e moda sustentável | função específica | `automation_area_batches:textile_garment_cutting_waste_plan` | não |
 | 60 | Reciclagem e economia circular | função específica | `automation_deepening_next:recycling_collection_schedule_plan` | não |
-| 61 | Energia solar, baterias e eficiência | modelo de plano | `area-energia-solar-baterias-e-eficiencia` | sim |
-| 62 | Saneamento, água e resíduos municipais | modelo de plano | `area-saneamento-agua-e-residuos-municipais` | não |
-| 63 | Portos, aeroportos e terminais de transporte | modelo de plano | `area-portos-aeroportos-e-terminais-de-transporte` | não |
-| 64 | Ferrovias, metrô e mobilidade urbana | modelo de plano | `area-ferrovias-metro-e-mobilidade-urbana` | não |
-| 65 | Telecomunicações e redes locais | modelo de plano | `area-telecomunicacoes-e-redes-locais` | não |
+| 61 | Energia solar, baterias e eficiência | função específica | `automation_area_batches:solar_battery_generation_observation_plan` | sim |
+| 62 | Saneamento, água e resíduos municipais | função específica | `automation_area_batches:municipal_sanitation_report_draft_plan` | não |
+| 63 | Portos, aeroportos e terminais de transporte | função específica | `automation_area_batches:ports_airports_terminal_trip_checklist_plan` | não |
+| 64 | Ferrovias, metrô e mobilidade urbana | função específica | `automation_area_batches:rail_metro_urban_route_plan` | não |
+| 65 | Telecomunicações e redes locais | função específica | `automation_area_batches:telecom_local_network_observation_plan` | não |
 | 66 | Bibliotecas, museus e arquivos | função específica | `automation_deepening_next:library_lending_overdue_plan` | não |
-| 67 | Cooperativas e associações | modelo de plano | `area-cooperativas-e-associacoes` | não |
-| 68 | Seguros e proteção familiar planejada | modelo de plano | `area-seguros-e-protecao-familiar-planejada` | sim |
-| 69 | Imóveis, compra e venda planejada | modelo de plano | `area-imoveis-compra-e-venda-planejada` | sim |
-| 70 | Recursos humanos de pequenas equipes | modelo de plano | `area-recursos-humanos-de-pequenas-equipes` | sim |
+| 67 | Cooperativas e associações | função específica | `automation_area_batches:cooperative_assembly_minutes_cost_share_plan` | não |
+| 68 | Seguros e proteção familiar planejada | função específica | `automation_area_batches:insurance_family_protection_policy_review_plan` | sim |
+| 69 | Imóveis, compra e venda planejada | função específica | `automation_area_batches:real_estate_purchase_sale_checklist_plan` | sim |
+| 70 | Recursos humanos de pequenas equipes | função específica | `automation_area_batches:small_team_hr_schedule_records_plan` | sim |
 | 71 | Vendas online e marketplaces | função específica | `automation_home_shop_field_money:shop_showcase` | não |
-| 72 | Fotografia, vídeo e design autônomos | modelo de plano | `area-fotografia-video-e-design-autonomos` | não |
+| 72 | Fotografia, vídeo e design autônomos | função específica | `automation_area_batches:photography_video_design_job_checklist_plan` | não |
 | 73 | Música, artes cênicas e produção cultural | função específica | `automation_deepening_next:music_art_class_schedule_plan` | não |
 | 74 | Apicultura, polinizadores e agrofloresta | modelo de plano | `area-apicultura-polinizadores-e-agrofloresta` | sim |
 | 75 | Veterinária preventiva e bem-estar animal | modelo de plano | `area-veterinaria-preventiva-e-bem-estar-animal` | sim |

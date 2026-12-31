@@ -187,6 +187,39 @@ plan-template-only.
 After batch F: 98/117 areas with a specific function, 19 still
 plan-template-only (batches G–K next).
 
+## Batch G — increment 32 (v3.1721.0)
+
+- **Seguros e proteção familiar planejada** —
+  `insurance_family_protection_policy_review_plan`: coverage and
+  exclusions read before signing, home inventory with photos also
+  kept outside the home, declared premium total; promised coverage
+  not written in the policy is red — do not sign; named broker or
+  insurer explains, nothing contracted, claimed or paid here,
+  policy numbers never enter the plan.
+- **Imóveis, compra e venda planejada** —
+  `real_estate_purchase_sale_checklist_plan`: total cost arithmetic
+  of declared price plus taxes and fees beyond the advertised
+  price, same-criteria visit notes; debt or a missing document is
+  red — stop the purchase; named lawyer or broker checks documents
+  at the registry, nothing bought, sold, signed or paid here.
+- **Recursos humanos de pequenas equipes** —
+  `small_team_hr_schedule_records_plan`: admission checklist,
+  vacation coverage without leaving the team uncovered, overtime
+  recorded and shown to the employee; an hours record that does
+  not match what was agreed is red — stop and review together;
+  named accountant checks obligations, role labels only, nobody
+  monitored, hired, fired or paid here.
+- **Fotografia, vídeo e design autônomos** —
+  `photography_video_design_job_checklist_plan`: equipment checked
+  before leaving, contract and delivery approved by creator and
+  client, two-place backup before clearing a card; missing image
+  consent is red — stop the shoot, and a card cleared before two
+  backups is red; nothing published, delivered, deleted or sent
+  here, no client name or contact.
+
+After batch G: 102/117 areas with a specific function, 15 still
+plan-template-only (batches H–K next).
+
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
 
@@ -254,6 +287,19 @@ guardada em cofre, nunca escrita aqui, nenhuma rede acessada aqui) e
 cooperativas e associações (pauta, presentes e quórum do estatuto, voto
 contado sem expor quem votou contra, ata lida e aprovada, rateio somado
 conferindo com o custo total; sem quórum = parar a votação, assembleia aprova
-ata e rateio, nada pago aqui). Tudo é plano,
+ata e rateio, nada pago aqui). Lote G fecha seguros e proteção familiar
+(coberturas e exclusões lidas antes de assinar, inventário com fotos também
+guardado fora de casa; cobertura prometida fora da apólice = não assinar,
+corretor nomeado explica, nada contratado aqui), imóveis (custo total além do
+preço anunciado somando impostos e taxas; dívida ou documento faltando =
+parar a compra, advogado ou corretor nomeado confere no cartório, nada
+comprado ou assinado aqui), recursos humanos de pequenas equipes (admissão
+conferida item a item, férias sem deixar a equipe descoberta, hora extra
+mostrada ao funcionário; registro de horas diferente do combinado = parar e
+revisar juntos, contador nomeado confere obrigações, ninguém monitorado) e
+fotografia, vídeo e design autônomos (equipamento conferido antes de sair,
+contrato e entrega aprovados por criador e cliente, backup em dois lugares
+antes de apagar o cartão; sem consentimento de imagem = parar o ensaio, nada
+publicado ou apagado aqui). Tudo é plano,
 checklist e rascunho — nada executa, envia, compra ou gasta
 sozinho.
