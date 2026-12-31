@@ -494,7 +494,7 @@ class QuoteComparisonTest(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         self.assertTrue(areas.run_all_tests()["ok"])
-        self.assertEqual(areas.run_all_tests()["checks"], 30)
+        self.assertEqual(areas.run_all_tests()["checks"], 34)
 
 
 class Increment4Test(unittest.TestCase):
@@ -623,7 +623,7 @@ class Increment4Test(unittest.TestCase):
                          "moves_robot", "tracks_people",
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
-        self.assertEqual(areas.run_all_tests()["checks"], 30)
+        self.assertEqual(areas.run_all_tests()["checks"], 34)
 
     # increment 5
     def test_form_green(self):
@@ -789,8 +789,8 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 28)
-        self.assertTrue(all(q["status"] == "increment_7_done"
+        self.assertEqual(len(catalog["functions"]), 32)
+        self.assertTrue(all(q["status"] == "increment_8_done"
                             for q in catalog["queue"]))
 
     # increment 6
@@ -1173,8 +1173,185 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 28)
-        self.assertTrue(all(q["status"] == "increment_7_done"
+        self.assertEqual(len(catalog["functions"]), 32)
+        self.assertTrue(all(q["status"] == "increment_8_done"
+                            for q in catalog["queue"]))
+
+    def test_trip_green(self):
+        r = areas.accessible_public_transport_trip_checklist_plan(
+            "ida ao mercado", "bus", ["embarque sem degrau"],
+            ["rampa"], consent=True, helper_role="filha")
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["tracks_people"])
+        self.assertFalse(r["spends"])
+    def test_trip_needs_consent(self):
+        r = areas.accessible_public_transport_trip_checklist_plan(
+            "ida ao mercado", "bus", ["x"], ["y"])
+        self.assertEqual(r["decision"], "needs_consent")
+    def test_trip_contact_label_rejected(self):
+        r = areas.accessible_public_transport_trip_checklist_plan(
+            "joao@exemplo.com", "bus", ["x"], ["y"], consent=True)
+        self.assertEqual(r["decision"], "verify_trip_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_trip_bad_mode_and_no_needs_yellow(self):
+        self.assertEqual(
+            areas.accessible_public_transport_trip_checklist_plan(
+                "ida", "aviao", ["x"], ["y"], consent=True)
+            ["level"], "yellow")
+        r = areas.accessible_public_transport_trip_checklist_plan(
+            "ida", "metro", [], ["y"], consent=True,
+            helper_role="filha", sign_language=True)
+        self.assertEqual(r["decision"],
+                         "verify_needs_and_supports")
+        self.assertTrue(r["interpreter_required"])
+    def test_trip_no_helper_yellow(self):
+        r = areas.accessible_public_transport_trip_checklist_plan(
+            "ida", "train", ["x"], ["y"], consent=True)
+        self.assertEqual(r["decision"], "verify_helper_role")
+    def test_charging_green_official(self):
+        r = areas.community_charging_point_checklist_plan(
+            "salao da comunidade", 10, 9,
+            official_sources=["official: defesa civil"],
+            features=["cadeiras", "fila acessivel"])
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["tracks_people"])
+    def test_charging_damaged_yellow(self):
+        r = areas.community_charging_point_checklist_plan(
+            "salao", 10, 8, damaged_outlets=2,
+            official_sources=["official: defesa civil"],
+            features=["cadeiras"])
+        self.assertEqual(r["decision"], "verify_damaged_outlets")
+    def test_charging_no_official_source_yellow(self):
+        r = areas.community_charging_point_checklist_plan(
+            "salao", 10, 10, features=["cadeiras"])
+        self.assertEqual(r["decision"], "verify_official_source")
+        self.assertEqual(r["official_sources"], [])
+    def test_charging_none_working_yellow(self):
+        r = areas.community_charging_point_checklist_plan(
+            "salao", 10, 0,
+            official_sources=["official: defesa civil"],
+            features=["cadeiras"])
+        self.assertEqual(r["decision"],
+                         "verify_no_working_outlets")
+    def test_charging_immediate_danger_red(self):
+        r = areas.community_charging_point_checklist_plan(
+            "salao", 10, 10, immediate_danger=True)
+        self.assertEqual(r["decision"], "call_emergency")
+    def test_charging_bad_outlets_yellow(self):
+        for total, working in ((0, 0), (5, 6), (5, -1),
+                               (None, 1)):
+            self.assertEqual(
+                areas.community_charging_point_checklist_plan(
+                    "salao", total, working)["level"], "yellow")
+    def test_seed_storage_green(self):
+        r = areas.seed_storage_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho",
+              "container_label": "pote 1",
+              "humidity_percent": 40},
+             {"date": "2026-12-28", "seed_label": "feijao",
+              "humidity_percent": 45}],
+            owner_approved=True, humidity_alert_percent=60)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["latest"]["seed_label"], "milho")
+    def test_seed_storage_humidity_yellow(self):
+        r = areas.seed_storage_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho",
+              "humidity_percent": 80}],
+            owner_approved=True, humidity_alert_percent=60)
+        self.assertEqual(r["decision"], "verify_humidity")
+        self.assertEqual(r["above_owner_humidity"], ["milho"])
+    def test_seed_storage_duplicate_yellow(self):
+        r = areas.seed_storage_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho"},
+             {"date": "2026-12-30", "seed_label": "Milho"}])
+        self.assertEqual(r["decision"], "verify_duplicate_date")
+    def test_seed_storage_contact_label_rejected(self):
+        r = areas.seed_storage_observation_log_draft_plan(
+            [{"date": "2026-12-30",
+              "seed_label": "joao@exemplo.com"}])
+        self.assertEqual(r["decision"], "verify_seed_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_seed_storage_needs_approval_and_bad(self):
+        r = areas.seed_storage_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho"}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+        for obs in ([], [{"date": "x", "seed_label": "a"}],
+                    [{"date": "2026-12-30", "seed_label": "a",
+                      "humidity_percent": 101}]):
+            self.assertEqual(
+                areas.seed_storage_observation_log_draft_plan(
+                    obs)["level"], "yellow")
+    def test_window_green(self):
+        r = areas.shop_window_display_checklist_draft_plan(
+            [{"name": "arroz", "price": 10, "label_price": 10,
+              "qty": 2}], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["total_display_value"], 20)
+    def test_window_expired_red(self):
+        r = areas.shop_window_display_checklist_draft_plan(
+            [{"name": "leite", "price": 5, "label_price": 5,
+              "expired": True}])
+        self.assertEqual(r["level"], "red")
+        self.assertEqual(r["decision"], "expired_never_display")
+    def test_window_mismatch_missing_duplicate_yellow(self):
+        r = areas.shop_window_display_checklist_draft_plan(
+            [{"name": "arroz", "price": 10, "label_price": 9},
+             {"name": "feijao", "price": 8},
+             {"name": "arroz", "price": 10, "label_price": 10}])
+        self.assertEqual(r["decision"], "verify_window_labels")
+        self.assertEqual(r["label_mismatch"], ["arroz"])
+        self.assertEqual(r["missing_label"], ["feijao"])
+        self.assertEqual(r["duplicates"], ["arroz"])
+    def test_window_needs_approval_and_bad(self):
+        r = areas.shop_window_display_checklist_draft_plan(
+            [{"name": "arroz", "price": 10, "label_price": 10}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+        for item in ({"name": "x", "price": -1},
+                     {"name": "", "price": 1},
+                     {"name": "x", "price": 1,
+                      "label_price": "caro"}):
+            self.assertEqual(
+                areas.shop_window_display_checklist_draft_plan(
+                    [item])["level"], "yellow")
+    def test_charging_no_features_yellow(self):
+        r = areas.community_charging_point_checklist_plan(
+            "salao", 10, 10,
+            official_sources=["official: defesa civil"])
+        self.assertEqual(r["decision"], "verify_features")
+    def test_seed_storage_bad_threshold_yellow(self):
+        r = areas.seed_storage_observation_log_draft_plan(
+            [{"date": "2026-12-30", "seed_label": "milho"}],
+            humidity_alert_percent=101)
+        self.assertEqual(r["level"], "yellow")
+    def test_increment8_secret_refused(self):
+        r = areas.shop_window_display_checklist_draft_plan(
+            [{"name": "password: abc123", "price": 1,
+              "label_price": 1}])
+        self.assertEqual(r["decision"], "refused")
+        self.assertNotIn("abc123", str(r))
+    def test_increment8_nothing_executes(self):
+        results = [
+            areas.accessible_public_transport_trip_checklist_plan(
+                "ida", "bus", ["x"], ["y"], consent=True,
+                helper_role="filha"),
+            areas.community_charging_point_checklist_plan(
+                "salao", 10, 9,
+                official_sources=["official: defesa civil"],
+                features=["cadeiras"]),
+            areas.seed_storage_observation_log_draft_plan(
+                [{"date": "2026-12-30", "seed_label": "milho"}]),
+            areas.shop_window_display_checklist_draft_plan(
+                [{"name": "arroz", "price": 10,
+                  "label_price": 10}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends", "deletes",
+                         "moves_robot", "tracks_people",
+                         "execution_allowed", "network_opened"):
+                self.assertFalse(result[flag])
+        catalog = areas.everyday_areas_catalog()
+        self.assertEqual(len(catalog["functions"]), 32)
+        self.assertTrue(all(q["status"] == "increment_8_done"
                             for q in catalog["queue"]))
 
 

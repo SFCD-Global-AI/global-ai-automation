@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1696.0"
+__version__ = "3.1697.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -47,6 +47,10 @@ __all__ = [
     "community_information_board_checklist_plan",
     "seed_germination_observation_log_draft_plan",
     "inventory_count_checklist_draft_plan",
+    "accessible_public_transport_trip_checklist_plan",
+    "community_charging_point_checklist_plan",
+    "seed_storage_observation_log_draft_plan",
+    "shop_window_display_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -61,14 +65,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_7_done",
-     "next": "accessible public transport trip checklist, consent"},
-    {"area": "civil_emergencies", "status": "increment_7_done",
-     "next": "community charging point checklist, official"},
-    {"area": "family_farming", "status": "increment_7_done",
-     "next": "seed storage observation log draft, owner"},
-    {"area": "small_shops", "status": "increment_7_done",
-     "next": "shop window display checklist draft, owner approves"},
+    {"area": "accessibility", "status": "increment_8_done",
+     "next": "accessible library visit checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_8_done",
+     "next": "community water point checklist, official"},
+    {"area": "family_farming", "status": "increment_8_done",
+     "next": "tool storage observation log draft, owner"},
+    {"area": "small_shops", "status": "increment_8_done",
+     "next": "cash register closing checklist draft, owner"},
 )
 
 
@@ -156,7 +160,11 @@ def everyday_areas_catalog():
                        "accessible_call_checklist_plan",
                        "community_information_board_checklist_plan",
                        "seed_germination_observation_log_draft_plan",
-                       "inventory_count_checklist_draft_plan"],
+                       "inventory_count_checklist_draft_plan",
+                       "accessible_public_transport_trip_checklist_plan",
+                       "community_charging_point_checklist_plan",
+                       "seed_storage_observation_log_draft_plan",
+                       "shop_window_display_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -2092,6 +2100,314 @@ def inventory_count_checklist_draft_plan(
                    plan_hash=_hash(rows))
 
 
+def accessible_public_transport_trip_checklist_plan(
+        trip_label, mode="bus", needs=None, supports=None,
+        consent=False, helper_role="", sign_language=False):
+    """Accessible public transport trip checklist. Consent first.
+
+    Checklist only: no ticket is bought, no assistance is booked,
+    nobody is tracked or located. Labels only, never an address,
+    card number or live location. The person chooses the trip and
+    confirms accessibility with the official operator channel.
+    """
+    refused = _guard(trip_label, mode, needs, supports, helper_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(trip_label, str) or not trip_label.strip() \
+            or _CONTACT_RE.search(trip_label):
+        return _result("yellow", "verify_trip_label",
+                       detail="use a short label only; no address, "
+                              "card or contact data")
+    if mode not in ("bus", "metro", "train", "ferry", "tram"):
+        return _result("yellow", "verify",
+                       detail="mode must be bus, metro, train, "
+                              "ferry or tram")
+    needs = needs or []
+    supports = supports or []
+    for value, name in ((needs, "needs"), (supports, "supports")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if not isinstance(helper_role, str):
+        return _result("yellow", "verify",
+                       detail="helper_role is a role label")
+    steps = ["person chooses route, time and who comes along",
+             "confirm step-free boarding, lift/ramp and priority "
+             "space with the official operator channel first",
+             "plan extra time for boarding and transfers; "
+             "identify a step-free alternative stop",
+             "ticket/card stays with the person; nothing is "
+             "bought or booked here",
+             "person can pause, change or cancel the trip at "
+             "any time; nobody is tracked or located"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if not needs or not supports:
+        level, decision = "yellow", "verify_needs_and_supports"
+    elif not helper_role.strip():
+        level, decision = "yellow", "verify_helper_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, trip=trip_label.strip()[:80],
+                   mode=mode,
+                   needs=[n.strip()[:120] for n in needs],
+                   supports=[x.strip()[:80] for x in supports],
+                   helper_role=helper_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="checklist only; no ticket bought, no "
+                        "assistance booked, nobody tracked or "
+                        "located; labels only",
+                   plan_hash=_hash([trip_label, mode, needs,
+                                    supports, helper_role,
+                                    sign_language]))
+
+
+def community_charging_point_checklist_plan(
+        point_label, outlets_total=None, outlets_working=None,
+        damaged_outlets=0, official_sources=None, features=None,
+        immediate_danger=False):
+    """Community charging point checklist, official sources only.
+
+    Opening, hours and use rules come only from a named official
+    source (official: ...). Damaged outlets verify and stay out of
+    use until a qualified person checks them; nobody is registered,
+    tracked or located; no device is charged or handled here.
+    """
+    refused = _guard(point_label, official_sources, features)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if not isinstance(point_label, str) or not point_label.strip() \
+            or _CONTACT_RE.search(point_label):
+        return _result("yellow", "verify_point_label",
+                       detail="use a short label only; no contact "
+                              "or personal data")
+    total = _num(outlets_total)
+    working = _num(outlets_working)
+    damaged = _num(damaged_outlets)
+    if total is None or working is None or damaged is None or \
+            total <= 0 or working < 0 or damaged < 0 or \
+            working > total or damaged > total:
+        return _result("yellow", "verify_outlets",
+                       detail="outlets_total > 0 and working/"
+                              "damaged within the total required")
+    sources = official_sources or []
+    features = features or []
+    for value, name in ((sources, "official_sources"),
+                        (features, "features")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    steps = ["opening, hours and use rules only from the named "
+             "official source",
+             "damaged outlets marked out of use until a qualified "
+             "person checks them; never improvise wiring",
+             "step-free access, seating and clear queue space",
+             "people keep their own devices and cables; nothing "
+             "is registered by name",
+             "named volunteer reports faults through the "
+             "official channel"]
+    if damaged > 0:
+        level, decision = "yellow", "verify_damaged_outlets"
+    elif not official:
+        level, decision = "yellow", "verify_official_source"
+    elif working == 0:
+        level, decision = "yellow", "verify_no_working_outlets"
+    elif not features:
+        level, decision = "yellow", "verify_features"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, point=point_label.strip()[:80],
+                   outlets_total=total, outlets_working=working,
+                   damaged_outlets=damaged,
+                   official_sources=official,
+                   features=[f.strip()[:80] for f in features
+                             if f.strip()],
+                   checklist=steps,
+                   note="checklist only; official sources only; "
+                        "nobody registered, tracked or located; "
+                        "no device charged or handled here",
+                   plan_hash=_hash([point_label, total, working,
+                                    damaged, official, features]))
+
+
+def seed_storage_observation_log_draft_plan(
+        observations, owner_approved=False,
+        humidity_alert_percent=None):
+    """Seed storage observation log draft from owner notes.
+
+    Records owner-entered observations only: no storage, treatment
+    or planting advice, no instruction, no dosage. Humidity above
+    the owner's own threshold verifies; duplicate date/label
+    verifies; nothing is moved, treated, bought or sent.
+    """
+    refused = _guard(observations)
+    if refused:
+        return refused
+    threshold = None
+    if humidity_alert_percent is not None:
+        threshold = _num(humidity_alert_percent)
+        if threshold is None or not 0 <= threshold <= 100:
+            return _result("yellow", "verify",
+                           detail="humidity_alert_percent must "
+                                  "be 0..100")
+    if not isinstance(observations, (list, tuple)) or \
+            not observations:
+        return _result("yellow", "verify",
+                       detail="list owner observations with date "
+                              "and seed label")
+    rows, seen = [], set()
+    for obs in observations:
+        if not isinstance(obs, dict):
+            return _result("yellow", "verify",
+                           detail="each observation is an object")
+        try:
+            day = date.fromisoformat(obs.get("date"))
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="date must be YYYY-MM-DD")
+        label = obs.get("seed_label")
+        note = obs.get("note", "")
+        container = obs.get("container_label", "")
+        if not isinstance(label, str) or not label.strip() or \
+                _CONTACT_RE.search(label) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note) or \
+                not isinstance(container, str) or \
+                _CONTACT_RE.search(container):
+            return _result("yellow", "verify_seed_label",
+                           detail="short labels/notes only; no "
+                                  "contact or personal data")
+        humidity = obs.get("humidity_percent")
+        if humidity is not None:
+            humidity = _num(humidity)
+            if humidity is None or not 0 <= humidity <= 100:
+                return _result("yellow", "verify",
+                               detail="humidity_percent must "
+                                      "be 0..100")
+        key = (day, label.strip().lower())
+        if key in seen:
+            return _result("yellow", "verify_duplicate_date",
+                           detail="two observations for one seed "
+                                  "label on one date; owner "
+                                  "confirms which one")
+        seen.add(key)
+        rows.append({"date": day.isoformat(),
+                     "seed_label": label.strip()[:80],
+                     "container_label": container.strip()[:80],
+                     "humidity_percent": humidity,
+                     "note": note.strip()[:160]})
+    rows.sort(key=lambda r: (r["date"], r["seed_label"]))
+    humid = [r["seed_label"] for r in rows
+             if threshold is not None
+             and r["humidity_percent"] is not None
+             and r["humidity_percent"] > threshold]
+    if humid:
+        level, decision = "yellow", "verify_humidity"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, observations=rows,
+                   latest=rows[-1], count=len(rows),
+                   humidity_alert_percent=threshold,
+                   above_owner_humidity=humid,
+                   note="log draft only; owner notes; no storage, "
+                        "treatment or planting advice, "
+                        "instruction or dosage; nothing moved, "
+                        "treated, bought or sent",
+                   plan_hash=_hash(rows))
+
+
+def shop_window_display_checklist_draft_plan(
+        items, owner_approved=False):
+    """Shop window display checklist draft. Owner approves.
+
+    Display price versus label price only: mismatches, missing
+    labels and duplicates verify with the owner; expired items are
+    red and never displayed or sold. Nothing is moved, printed,
+    priced, sold or sent here.
+    """
+    refused = _guard(items)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list items for the window")
+    rows, expired, mismatch, missing, duplicates = [], [], [], [], []
+    seen = set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        name = item.get("name")
+        price = _num(item.get("price"))
+        label_price = item.get("label_price")
+        if label_price is not None:
+            label_price = _num(label_price)
+        qty = _num(item.get("qty", 1))
+        if not isinstance(name, str) or not name.strip() or \
+                price is None or price < 0 or qty is None or \
+                qty < 0 or (item.get("label_price") is not None
+                            and (label_price is None
+                                 or label_price < 0)):
+            return _result("yellow", "verify",
+                           detail="name, price >= 0, qty >= 0 and "
+                                  "valid label_price required")
+        label = name.strip()[:80]
+        if label.lower() in seen:
+            duplicates.append(label)
+        seen.add(label.lower())
+        is_expired = item.get("expired") is True
+        if is_expired:
+            expired.append(label)
+        if label_price is None:
+            missing.append(label)
+        elif label_price != price:
+            mismatch.append(label)
+        rows.append({"name": label, "price": price,
+                     "label_price": label_price, "qty": qty,
+                     "expired": is_expired})
+    if expired:
+        level, decision = "red", "expired_never_display"
+    elif mismatch or missing or duplicates:
+        level, decision = "yellow", "verify_window_labels"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision, items=rows, expired=expired,
+                   label_mismatch=mismatch, missing_label=missing,
+                   duplicates=duplicates,
+                   total_display_value=sum(
+                       r["price"] * r["qty"] for r in rows),
+                   checklist=["owner approves every item and "
+                              "price before the window changes",
+                              "label price matches shelf price; "
+                              "expired items never displayed",
+                              "window reachable to read from "
+                              "outside, prices in large print",
+                              "note the final window in writing "
+                              "for the owner"],
+                   note="checklist draft only; nothing moved, "
+                        "printed, priced, sold or sent",
+                   plan_hash=_hash(rows))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -2207,5 +2523,21 @@ def run_all_tests():
     checks.append(inventory_count_checklist_draft_plan(
         [{"name": "arroz", "expected_qty": 10, "counted_qty": 9}])
         ["decision"] == "verify_count_difference")
+    checks.append(accessible_public_transport_trip_checklist_plan(
+        "ida ao mercado", "bus", ["embarque sem degrau"],
+        ["rampa"], consent=True, helper_role="filha")
+        ["level"] == "green")
+    checks.append(community_charging_point_checklist_plan(
+        "salao da comunidade", 10, 9,
+        official_sources=["official: defesa civil"],
+        features=["cadeiras"])["level"] == "green")
+    checks.append(seed_storage_observation_log_draft_plan(
+        [{"date": "2026-12-30", "seed_label": "milho",
+          "container_label": "pote 1", "humidity_percent": 40}],
+        owner_approved=True, humidity_alert_percent=60)
+        ["level"] == "green")
+    checks.append(shop_window_display_checklist_draft_plan(
+        [{"name": "arroz", "price": 10, "label_price": 9}])
+        ["decision"] == "verify_window_labels")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

@@ -117,5 +117,20 @@ print(json.dumps({
     "inventory_count": areas.inventory_count_checklist_draft_plan(
         [{"name": "arroz", "expected_qty": 10, "counted_qty": 10,
           "location_label": "prateleira 1"}], owner_approved=True),
+    "transport_trip":
+        areas.accessible_public_transport_trip_checklist_plan(
+            "ida ao mercado", "bus", ["embarque sem degrau"],
+            ["rampa"], consent=True, helper_role="filha"),
+    "charging_point": areas.community_charging_point_checklist_plan(
+        "salao da comunidade", 10, 9,
+        official_sources=["official: defesa civil"],
+        features=["cadeiras", "fila acessivel"]),
+    "seed_storage": areas.seed_storage_observation_log_draft_plan(
+        [{"date": "2026-12-30", "seed_label": "milho",
+          "container_label": "pote 1", "humidity_percent": 40}],
+        owner_approved=True, humidity_alert_percent=60),
+    "window_display": areas.shop_window_display_checklist_draft_plan(
+        [{"name": "arroz", "price": 10, "label_price": 10,
+          "qty": 2}], owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

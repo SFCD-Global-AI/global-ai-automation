@@ -143,15 +143,40 @@ Example: `examples/everyday_areas_demo.py`
   shortage/overage/duplicates verify, expired red and never back
   on sale; owner approves any adjustment.
 
+## Increment 8 (v3.1697.0)
+
+- **Accessibility** —
+  `accessible_public_transport_trip_checklist_plan`: accessible
+  public transport trip checklist with explicit consent; labels
+  only, never an address/card/live location; step-free boarding
+  confirmed with the official operator; no ticket bought, no
+  assistance booked, nobody tracked or located.
+- **Civil emergencies** —
+  `community_charging_point_checklist_plan`: community charging
+  point checklist; opening/hours/use rules only from a named
+  official source, damaged outlets verify and stay out of use
+  until a qualified person checks them, nobody registered/
+  tracked/located; immediate danger = call local emergency
+  services.
+- **Family farming** —
+  `seed_storage_observation_log_draft_plan`: seed storage
+  observation log draft from owner notes, humidity above the
+  owner's own threshold verifies; no storage, treatment or
+  planting advice, instruction or dosage.
+- **Small shops** — `shop_window_display_checklist_draft_plan`:
+  shop window display checklist draft, display versus label
+  price, mismatch/missing label/duplicates verify, expired red
+  and never displayed or sold; owner approves before the window
+  changes.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: accessible public transport trip checklist,
-  consent.
-- Civil emergencies: community charging point checklist,
-  official sources only.
-- Family farming: seed storage observation log draft, owner
+- Accessibility: accessible library visit checklist, consent.
+- Civil emergencies: community water point checklist, official
+  sources only.
+- Family farming: tool storage observation log draft, owner
   notes.
-- Small shops: shop window display checklist draft, owner
+- Small shops: cash register closing checklist draft, owner
   approves.
 
 ## Em português simples
@@ -169,6 +194,6 @@ só com fonte oficial, inventário de sementes/ferramentas e
 comparação de orçamentos de fornecedores. Incremento 4: documento/
 carta acessível com consentimento, checagem de vizinhos com
 consentimento e alerta oficial, lembrete de manutenção de
-ferramentas com datas do dono e checklist de etiquetas/prateleira. Incremento 5: apoio acessível para preencher formulário com consentimento (senha só a pessoa digita), ponto comunitário de resfriamento/aquecimento só com fonte oficial, registro do nível da caixa de água de chuva com leituras do dono e checklist de recebimento de entrega com aprovação do dono. Incremento 6: lembrete acessível de compromisso com consentimento (nada agendado ou enviado sozinho), ponto comunitário de suprimentos só com fonte oficial (vencido nunca distribuir), registro de observação de compostagem com notas do dono e checklist de balcão de trocas/devoluções com decisão do dono. Incremento 7: checklist de ligação telefônica/vídeo acessível com consentimento (gravação só com acordo de todos, nunca gravado aqui), quadro comunitário de informações só com fonte oficial (aviso vencido sai), registro de observação de germinação de sementes com contagens do dono e checklist de contagem de inventário com aprovação do dono (vencido nunca voltar à venda).
+ferramentas com datas do dono e checklist de etiquetas/prateleira. Incremento 5: apoio acessível para preencher formulário com consentimento (senha só a pessoa digita), ponto comunitário de resfriamento/aquecimento só com fonte oficial, registro do nível da caixa de água de chuva com leituras do dono e checklist de recebimento de entrega com aprovação do dono. Incremento 6: lembrete acessível de compromisso com consentimento (nada agendado ou enviado sozinho), ponto comunitário de suprimentos só com fonte oficial (vencido nunca distribuir), registro de observação de compostagem com notas do dono e checklist de balcão de trocas/devoluções com decisão do dono. Incremento 7: checklist de ligação telefônica/vídeo acessível com consentimento (gravação só com acordo de todos, nunca gravado aqui), quadro comunitário de informações só com fonte oficial (aviso vencido sai), registro de observação de germinação de sementes com contagens do dono e checklist de contagem de inventário com aprovação do dono (vencido nunca voltar à venda). Incremento 8: viagem acessível em transporte público com consentimento (nenhuma passagem comprada, ninguém rastreado), ponto comunitário de carregamento só com fonte oficial (tomada danificada fora de uso até profissional conferir), registro de observação de armazenamento de sementes com notas do dono e checklist de vitrine com aprovação do dono (vencido nunca exibir ou vender).
 Tudo é plano, checklist
 e rascunho — nada executa, envia, compra ou gasta sozinho.
