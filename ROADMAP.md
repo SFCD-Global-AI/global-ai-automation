@@ -46,7 +46,7 @@ Robot systems:
 5. [x] Teaching + library robots — increment 39, v3.1728.0
 6. [x] Delivery + logistics robots — increment 40, v3.1729.0
 6b. [x] Classroom teacher robots (owner-approved addition; separate from teaching + library) — increment 41, v3.1730.0
-7. [ ] Inspection robots (bridges, tunnels, power plants)
+7. [x] Inspection robots (bridges, tunnels, power plants) — increment 42, v3.1731.0
 8. [ ] Reforestation / planting robots
 
 Everyday areas (after/with the area batches H-K already queued):

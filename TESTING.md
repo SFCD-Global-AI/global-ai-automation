@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,130 |
+| Automated tests | 4,145 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -509,6 +509,10 @@ Increment 39 (owner queue item 5): teaching + library robots (8 scenarios/10 rol
 
 Increment 40 (owner queue item 6): delivery + logistics robots (8 scenarios/10 roles; warehouse picking, returns sorting, cold-chain packing, locker loading, sidewalk delivery, rural drone support, grocery handover, sealed pharmacy delivery), warehouse/last-mile domains strictly apart (tested), team plan + simulation + safety gate + sealed parcel logistics draft, plan/shadow only, never drive public roads, fly drones, open parcels, enter homes, operate forklifts or carry hazardous goods. 16 new tests. Full suite: 4,115 tests passing.
 
-## v3.1730.0 (2026-12-31, local)
+## v3.1731.0 (2026-12-31, local)
 
-Increment 41 (owner-approved): classroom teacher robots, separate from teaching + library (8 scenarios/10 roles; guided lesson, reading, language, math practice, sealed science observation, lesson/visual/practice preparation), delivery/preparation apart (tested), human teacher always responsible/present, never grades/disciplines/supervises alone/collects child data. 15 new tests. Full suite: 4,130 tests.
+Increment 41 (owner-approved): classroom teacher robots, separate from teaching + library (8 scenarios/10 roles; guided lesson, reading, language, math practice, sealed science observation, lesson/visual/practice preparation), delivery/preparation apart (tested), human teacher always responsible/present, never grades/disciplines/supervises alone/collects child data. 15 new tests. Full suite: 4,145 tests.
+
+## v3.1731.0 (2026-12-31, local)
+
+Increment 42: infrastructure inspection robots (bridges/tunnels vs power plants apart, 8/10, survey labels only, licensed engineer/operator, never repair/enter/switch/operate). 15 new tests. Full suite: 4,145 tests.
