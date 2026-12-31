@@ -204,17 +204,17 @@ class BatchATests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 12)
+        self.assertEqual(len(catalog["functions"]), 16)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 86,
-                          "plan_template": 31})
+                         {"specific_function": 90,
+                          "plan_template": 27})
 
     def test_self_check(self):
         r = batches.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (12, 12))
+        self.assertEqual((r["checks"], r["passed"]), (16, 16))
 
 class BatchBTests(unittest.TestCase):
     def test_university_green_and_gates(self):
@@ -495,3 +495,172 @@ class BatchCTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BatchDTests(unittest.TestCase):
+    def test_world_green_stop_red_gates(self):
+        item = {"place_label": "rota seca",
+                "season": "dry_season",
+                "local_risk": "desert_heat",
+                "official_source_label": "official:local",
+                "water_shade_rest_checked": True}
+        r = batches.world_contexts_local_adaptation_plan(
+            [item], guide_approved=True, guide_role="guia local")
+        self.assertEqual(r["level"], "green")
+        self.assertIn("never copied", str(r["checklist"]))
+        for condition in ("official_alert", "no_water_on_route"):
+            r = batches.world_contexts_local_adaptation_plan(
+                [dict(item, condition=condition)],
+                guide_approved=True, guide_role="guia local")
+            self.assertEqual((r["level"], r["decision"]),
+                             ("red",
+                              "follow_local_official_alert"))
+        self.assertEqual(
+            batches.world_contexts_local_adaptation_plan(
+                [item])["decision"], "needs_named_local_guide")
+        self.assertEqual(
+            batches.world_contexts_local_adaptation_plan(
+                [dict(item, water_shade_rest_checked=False)],
+                guide_approved=True,
+                guide_role="guia")["decision"],
+            "verify_water_shade_rest")
+        for items in ([], [dict(item, season="verao")],
+                      [dict(item,
+                            official_source_label="blog")]):
+            self.assertEqual(
+                batches.world_contexts_local_adaptation_plan(
+                    items, guide_role="guia")["level"], "yellow")
+
+    def test_pregnancy_green_urgent_red_gates(self):
+        entry = {"entry_label": "consulta pre-natal",
+                 "category": "prenatal_appointment",
+                 "date_label": "2027-01-20"}
+        r = batches.pregnancy_baby_care_reminder_log_plan(
+            [entry], family_approved=True,
+            professional_role="obstetra")
+        self.assertEqual(r["level"], "green")
+        self.assertIn("seek care now", str(r["checklist"]))
+        for condition in ("bleeding", "strong_pain",
+                          "baby_fever"):
+            r = batches.pregnancy_baby_care_reminder_log_plan(
+                [dict(entry, condition=condition)],
+                family_approved=True,
+                professional_role="pediatra")
+            self.assertEqual((r["level"], r["decision"]),
+                             ("red", "seek_care_now"))
+        self.assertEqual(
+            batches.pregnancy_baby_care_reminder_log_plan(
+                [entry])["decision"], "needs_named_professional")
+        self.assertEqual(
+            batches.pregnancy_baby_care_reminder_log_plan(
+                [entry], professional_role="obstetra")["decision"],
+            "needs_family_approval")
+        for entries in ([], [dict(entry, category="remedio")],
+                        [dict(entry, date_label="amanha")]):
+            self.assertEqual(
+                batches.pregnancy_baby_care_reminder_log_plan(
+                    entries,
+                    professional_role="obstetra")["level"],
+                "yellow")
+
+    def test_rehab_green_stop_red_gates(self):
+        sess = {"exercise_label": "exercicio prescrito",
+                "prescribed_by_professional": True,
+                "pain_before": 3, "pain_after": 2,
+                "support_checked": True}
+        r = batches.rehabilitation_prescribed_exercise_log_plan(
+            [sess], therapist_approved=True,
+            therapist_role="fisioterapeuta")
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["sessions"][0]["pain_delta"], -1.0)
+        for condition in ("pain_increased", "dizziness", "fall"):
+            r = batches.rehabilitation_prescribed_exercise_log_plan(
+                [dict(sess, condition=condition)],
+                therapist_approved=True,
+                therapist_role="fisioterapeuta")
+            self.assertEqual((r["level"], r["decision"]),
+                             ("red",
+                              "stop_exercise_seek_therapist"))
+        self.assertEqual(
+            batches.rehabilitation_prescribed_exercise_log_plan(
+                [dict(sess, prescribed_by_professional=False)],
+                therapist_approved=True,
+                therapist_role="fisio")["decision"],
+            "verify_prescription")
+        self.assertEqual(
+            batches.rehabilitation_prescribed_exercise_log_plan(
+                [dict(sess, pain_after=5)],
+                therapist_approved=True,
+                therapist_role="fisio")["decision"],
+            "verify_pain_increase")
+        for sessions in ([], [dict(sess, pain_before=11)],
+                         [dict(sess, condition="otimo")]):
+            self.assertEqual(
+                batches.rehabilitation_prescribed_exercise_log_plan(
+                    sessions, therapist_role="fisio")["level"],
+                "yellow")
+
+    def test_ergonomics_green_stop_red_gates(self):
+        station = {"station_label": "posto 1",
+                   "chair_screen_keyboard_checked": True,
+                   "feet_support_checked": True,
+                   "break_recorded": True}
+        r = batches.worker_ergonomics_workstation_check_plan(
+            [station], employer_approved=True,
+            professional_role="saude do trabalho")
+        self.assertEqual(r["level"], "green")
+        self.assertIn("without punishing", str(r["checklist"]))
+        for symptom in ("persistent_pain", "tingling"):
+            r = batches.worker_ergonomics_workstation_check_plan(
+                [dict(station, symptom=symptom)],
+                employer_approved=True,
+                professional_role="saude do trabalho")
+            self.assertEqual((r["level"], r["decision"]),
+                             ("red", "stop_seek_evaluation"))
+        self.assertEqual(
+            batches.worker_ergonomics_workstation_check_plan(
+                [dict(station, break_recorded=False)],
+                employer_approved=True,
+                professional_role="saude")["decision"],
+            "verify_workstation_breaks")
+        self.assertEqual(
+            batches.worker_ergonomics_workstation_check_plan(
+                [station])["decision"],
+                "needs_named_professional")
+        for stations in ([], [dict(station, symptom="dor")],
+                         [dict(station,
+                               break_recorded="sim")]):
+            self.assertEqual(
+                batches.worker_ergonomics_workstation_check_plan(
+                    stations, professional_role="saude")["level"],
+                "yellow")
+
+    def test_batch_d_nothing_executes(self):
+        results = [
+            batches.world_contexts_local_adaptation_plan(
+                [{"place_label": "rota", "season": "summer",
+                  "local_risk": "normal",
+                  "official_source_label": "official:local"}],
+                guide_role="guia"),
+            batches.pregnancy_baby_care_reminder_log_plan(
+                [{"entry_label": "mala maternidade",
+                  "category": "maternity_bag"}],
+                professional_role="obstetra"),
+            batches.rehabilitation_prescribed_exercise_log_plan(
+                [{"exercise_label": "exercicio",
+                  "prescribed_by_professional": True,
+                  "support_checked": True}],
+                therapist_role="fisio"),
+            batches.worker_ergonomics_workstation_check_plan(
+                [{"station_label": "posto",
+                  "chair_screen_keyboard_checked": True,
+                  "feet_support_checked": True,
+                  "break_recorded": True}],
+                professional_role="saude"),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends",
+                         "deletes", "moves_robot",
+                         "tracks_people", "execution_allowed",
+                         "network_opened"):
+                self.assertFalse(result[flag])

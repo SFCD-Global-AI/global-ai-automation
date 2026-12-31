@@ -1,4 +1,4 @@
-"""Batches A+B+C demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture (plan only).
+"""Batches A+B+C+D demo: family, office, fishing, wellbeing, university, mobility, weather, privacy, public services, environment, sport, culture, world contexts, pregnancy/babies, rehabilitation, ergonomics (plan only).
 
 Run: python3 examples/area_batches_demo.py
 """
@@ -86,6 +86,37 @@ def main():
                   "category": "script",
                   "rights_status": "own_work"}],
                 creator_approved=True),
+        "world_contexts":
+            batches.world_contexts_local_adaptation_plan(
+                [{"place_label": "rota seca",
+                  "season": "dry_season",
+                  "local_risk": "desert_heat",
+                  "official_source_label": "official:local",
+                  "water_shade_rest_checked": True}],
+                guide_approved=True, guide_role="guia local"),
+        "pregnancy_baby":
+            batches.pregnancy_baby_care_reminder_log_plan(
+                [{"entry_label": "consulta pre-natal",
+                  "category": "prenatal_appointment",
+                  "date_label": "2027-01-20"}],
+                family_approved=True,
+                professional_role="obstetra"),
+        "rehabilitation":
+            batches.rehabilitation_prescribed_exercise_log_plan(
+                [{"exercise_label": "exercicio prescrito",
+                  "prescribed_by_professional": True,
+                  "pain_before": 3, "pain_after": 3,
+                  "support_checked": True}],
+                therapist_approved=True,
+                therapist_role="fisioterapeuta"),
+        "ergonomics":
+            batches.worker_ergonomics_workstation_check_plan(
+                [{"station_label": "posto 1",
+                  "chair_screen_keyboard_checked": True,
+                  "feet_support_checked": True,
+                  "break_recorded": True}],
+                employer_approved=True,
+                professional_role="saude do trabalho"),
         "self_check": batches.run_all_tests(),
     }, ensure_ascii=False, indent=2))
 

@@ -5,8 +5,8 @@ As 2.340 ideias catalogadas vivem em 117 áreas (50 + 27 + 40). Este mapa garant
 ## Números (conferidos contra os catálogos vivos)
 
 - Áreas mapeadas: **117** de 117 (2340 ideias catalogadas)
-- Com função específica existente: **74** áreas
-- Com modelo de plano próprio: **43** áreas
+- Com função específica existente: **90** áreas
+- Com modelo de plano próprio: **27** áreas
 - Áreas que exigem profissional responsável nomeado: **48**
 - Das 47 funções de aprofundamento (`automation_deepening*`), 44 estão mapeadas aqui; as outras 3 (`debt_inventory_plan`, `nursery_price_list_draft`, `blood_donation_campaign_logistics_plan`) não foram forçadas para uma área que já tinha função mais direta.
 
@@ -81,7 +81,7 @@ plano = cobertura.area_plan_template(
 | 37 | Internet e segurança digital | função específica | `automation_robots_transport_safety:strong_password_vault_guide` | não |
 | 38 | Privacidade e dados | modelo de plano | `area-privacidade-e-dados` | sim |
 | 39 | Línguas, cultura e migrantes | função específica | `automation_robots_transport_safety:emergency_phrases_local` | sim |
-| 40 | Contextos do mundo (países e regiões) | modelo de plano | `area-contextos-do-mundo-paises-e-regioes` | sim |
+| 40 | Contextos do mundo (países e regiões) | função específica | `automation_area_batches:world_contexts_local_adaptation_plan` | sim |
 | 41 | Profissões: construção, limpeza e manutenção | função específica | `automation_deepening_next:tool_library_repair_workshop_plan` | sim |
 | 42 | Profissões: comércio, beleza, hotelaria e serviços | função específica | `automation_deepening:supplier_restock_order_draft` | não |
 | 43 | Comunidade, bairro e voluntariado | função específica | `automation_robots_transport_safety:community_support_map` | não |
@@ -95,10 +95,10 @@ plano = cobertura.area_plan_template(
 | 51 | Moradia, aluguel e condomínio | função específica | `automation_deepening_more:condo_maintenance_reserve_plan` | não |
 | 52 | Veículos próprios e manutenção | função específica | `automation_robots_transport_safety:vehicle_service_plan` | sim |
 | 53 | Festas, casamentos e eventos familiares | função específica | `automation_deepening_next:community_event_logistics_plan` | não |
-| 54 | Gestação, bebês e primeira infância | modelo de plano | `area-gestacao-bebes-e-primeira-infancia` | sim |
+| 54 | Gestação, bebês e primeira infância | função específica | `automation_area_batches:pregnancy_baby_care_reminder_log_plan` | sim |
 | 55 | Doenças crônicas e acompanhamento supervisionado | função específica | `automation_health_school_access:followup_exam_reminder_plan` | sim |
-| 56 | Reabilitação e fisioterapia supervisionada | modelo de plano | `area-reabilitacao-e-fisioterapia-supervisionada` | sim |
-| 57 | Saúde do trabalhador e ergonomia | modelo de plano | `area-saude-do-trabalhador-e-ergonomia` | sim |
+| 56 | Reabilitação e fisioterapia supervisionada | função específica | `automation_area_batches:rehabilitation_prescribed_exercise_log_plan` | sim |
+| 57 | Saúde do trabalhador e ergonomia | função específica | `automation_area_batches:worker_ergonomics_workstation_check_plan` | sim |
 | 58 | Indústria de alimentos e qualidade | modelo de plano | `area-industria-de-alimentos-e-qualidade` | sim |
 | 59 | Têxtil, confecção e moda sustentável | modelo de plano | `area-textil-confeccao-e-moda-sustentavel` | não |
 | 60 | Reciclagem e economia circular | função específica | `automation_deepening_next:recycling_collection_schedule_plan` | não |

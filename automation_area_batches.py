@@ -5,6 +5,8 @@ fishing/aquaculture and mental wellbeing. Increment 27 / batch B:
 university/research, personal mobility, daily weather and
 privacy/data. Increment 28 / batch C: public services/citizenship,
 environment/nature, sport/leisure/tourism and culture/media.
+Increment 29 / batch D: world contexts, pregnancy/babies,
+rehabilitation and worker ergonomics.
 Plan/checklist/draft only:
 nothing executes, sends, spends, deletes, moves a robot or tracks a
 person. Children are never tracked and no child data leaves the plan;
@@ -20,10 +22,11 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1717.0"
+__version__ = "3.1718.0"
 
 __all__ = [
-    "BATCH_A", "BATCH_B", "BATCH_C", "area_batches_catalog",
+    "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D",
+    "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
     "fish_aquaculture_tank_observation_log_plan",
@@ -36,6 +39,10 @@ __all__ = [
     "environment_home_habits_observation_plan",
     "sport_leisure_tourism_activity_checklist_plan",
     "culture_media_creation_rights_draft_plan",
+    "world_contexts_local_adaptation_plan",
+    "pregnancy_baby_care_reminder_log_plan",
+    "rehabilitation_prescribed_exercise_log_plan",
+    "worker_ergonomics_workstation_check_plan",
     "run_all_tests",
 ]
 
@@ -97,6 +104,21 @@ BATCH_C = (
     {"area": "Cultura, mídia e criação",
      "status": "increment_28_done",
      "function": "culture_media_creation_rights_draft_plan"},
+)
+
+BATCH_D = (
+    {"area": "Contextos do mundo (países e regiões)",
+     "status": "increment_29_done",
+     "function": "world_contexts_local_adaptation_plan"},
+    {"area": "Gestação, bebês e primeira infância",
+     "status": "increment_29_done",
+     "function": "pregnancy_baby_care_reminder_log_plan"},
+    {"area": "Reabilitação e fisioterapia supervisionada",
+     "status": "increment_29_done",
+     "function": "rehabilitation_prescribed_exercise_log_plan"},
+    {"area": "Saúde do trabalhador e ergonomia",
+     "status": "increment_29_done",
+     "function": "worker_ergonomics_workstation_check_plan"},
 )
 
 
@@ -162,10 +184,11 @@ def area_batches_catalog():
                    batch_a=[dict(row) for row in BATCH_A],
                    batch_b=[dict(row) for row in BATCH_B],
                    batch_c=[dict(row) for row in BATCH_C],
+                   batch_d=[dict(row) for row in BATCH_D],
                    functions=[row["function"]
                               for row in BATCH_A + BATCH_B
-                              + BATCH_C],
-                   note="batches A, B and C close twelve "
+                              + BATCH_C + BATCH_D],
+                   note="batches A, B, C and D close sixteen "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
                         "only")
@@ -1140,6 +1163,385 @@ def culture_media_creation_rights_draft_plan(
         note="draft only; creator approves rights and credit")
 
 
+def world_contexts_local_adaptation_plan(
+        items, guide_approved=False, guide_role=""):
+    """World-context local adaptation checklist.
+
+    Plan is adapted to the declared place/season/local risk and a
+    named official local source; never copies another country.
+    Official alert or no water on route stops the plan.
+    """
+    refused = _guard(items, guide_role)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list place adaptation labels")
+    rows, duplicates, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        label = item.get("place_label")
+        season = item.get("season", "unknown")
+        risk = item.get("local_risk", "unknown")
+        source = item.get("official_source_label", "")
+        supplies = item.get("supplies_label", "")
+        water_rest = item.get("water_shade_rest_checked", False)
+        condition = item.get("condition", "normal")
+        if not _label(label) or season not in (
+                "spring", "summer", "autumn", "winter",
+                "dry_season", "rainy_season", "unknown") or \
+                risk not in ("monsoon", "severe_winter",
+                             "desert_heat", "flood",
+                             "wildfire_smoke", "altitude",
+                             "normal", "unknown") or \
+                not isinstance(source, str) or \
+                not source.startswith("official:") or \
+                not _label(source[9:]) or \
+                (supplies and not _label(supplies)) or \
+                not isinstance(water_rest, bool) or \
+                condition not in ("normal", "official_alert",
+                                  "no_water_on_route",
+                                  "unknown"):
+            return _result(
+                "yellow", "verify_item",
+                detail="place/supplies labels only, known "
+                       "season/risk/condition, official:<source> "
+                       "label and water/shade/rest true/false")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"place_label": clean, "season": season,
+                     "local_risk": risk,
+                     "official_source_label": source.strip()[:100],
+                     "supplies_label": supplies.strip()[:80]
+                     if isinstance(supplies, str) else "",
+                     "water_shade_rest_checked": water_rest,
+                     "condition": condition})
+    stop = [r["place_label"] for r in rows
+            if r["condition"] in ("official_alert",
+                                  "no_water_on_route")]
+    unknown = [r["place_label"] for r in rows
+               if r["season"] == "unknown"
+               or r["local_risk"] == "unknown"
+               or r["condition"] == "unknown"]
+    unchecked = [r["place_label"] for r in rows
+                 if r["local_risk"] in ("desert_heat", "monsoon",
+                                        "severe_winter")
+                 and not r["water_shade_rest_checked"]]
+    if stop:
+        level, decision = "red", "follow_local_official_alert"
+    elif not _label(guide_role):
+        level, decision = "yellow", "needs_named_local_guide"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_place"
+    elif unknown:
+        level, decision = "yellow", "verify_local_context"
+    elif unchecked:
+        level, decision = "yellow", "verify_water_shade_rest"
+    elif guide_approved is not True:
+        level, decision = "yellow", "needs_guide_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(
+        level, decision, items=rows, duplicates=duplicates,
+        stop_now=stop, unknown=unknown,
+        water_shade_rest_unchecked=unchecked,
+        guide_role=guide_role.strip()[:80]
+        if isinstance(guide_role, str) else "",
+        checklist=[
+            "named local guide or responsible person confirms "
+            "place, season and local risk; plan is adapted to "
+            "the declared climate, never copied from another "
+            "country",
+            "documents and supplies kept dry or warm as the "
+            "place requires; water, shade and rest breaks "
+            "planned on dry or hot routes",
+            "official local alert or no water on the route "
+            "stops the plan now: follow named local official "
+            "guidance",
+            "nothing is booked, bought, paid, sent or tracked "
+            "here; local law and official guidance decide"],
+        note="checklist only; named local guide approves")
+
+
+def pregnancy_baby_care_reminder_log_plan(
+        entries, family_approved=False, professional_role=""):
+    """Pregnancy/baby reminder and log labels only.
+
+    No symptom, medicine, feeding or treatment advice. Bleeding,
+    strong pain or baby fever stops for care now.
+    """
+    refused = _guard(entries, professional_role)
+    if refused:
+        return refused
+    if not isinstance(entries, (list, tuple)) or not entries:
+        return _result("yellow", "verify",
+                       detail="list reminder/log labels")
+    rows, duplicates, seen = [], [], set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return _result("yellow", "verify",
+                           detail="each entry is an object")
+        label = entry.get("entry_label")
+        category = entry.get("category", "prenatal_appointment")
+        when = entry.get("date_label", "")
+        condition = entry.get("condition", "normal")
+        if not _label(label) or category not in (
+                "prenatal_appointment", "maternity_bag",
+                "feeding_diaper_log", "safe_sleep",
+                "vaccine_official", "postpartum_support") or \
+                condition not in ("normal", "bleeding",
+                                  "strong_pain", "baby_fever",
+                                  "unknown"):
+            return _result(
+                "yellow", "verify_entry",
+                detail="entry label only (no child name, "
+                       "contact or document), known category "
+                       "and condition")
+        try:
+            date.fromisoformat(when) if when else None
+        except ValueError:
+            return _result("yellow", "verify_date",
+                           detail="date_label must be YYYY-MM-DD")
+        clean = label.strip()[:80]
+        key = (clean.lower(), category)
+        if key in seen:
+            duplicates.append(clean)
+        seen.add(key)
+        rows.append({"entry_label": clean, "category": category,
+                     "date_label": when, "condition": condition})
+    urgent = [r["entry_label"] for r in rows
+              if r["condition"] in ("bleeding", "strong_pain",
+                                    "baby_fever")]
+    unknown = [r["entry_label"] for r in rows
+               if r["condition"] == "unknown"]
+    if urgent:
+        level, decision = "red", "seek_care_now"
+    elif not _label(professional_role):
+        level, decision = "yellow", "needs_named_professional"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_entry"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif family_approved is not True:
+        level, decision = "yellow", "needs_family_approval"
+    else:
+        level, decision = "green", "log_ready"
+    return _result(
+        level, decision, entries=rows, duplicates=duplicates,
+        urgent=urgent, unknown=unknown,
+        professional_role=professional_role.strip()[:80]
+        if isinstance(professional_role, str) else "",
+        checklist=[
+            "family and named obstetrician or pediatrician "
+            "confirm prenatal appointments, maternity bag, "
+            "companion and transport; reminders never advise "
+            "on symptoms or medicine",
+            "feeding/diaper and safe-sleep records stay labels "
+            "to show the pediatrician; vaccine dates only from "
+            "a named official source",
+            "bleeding, strong pain or baby fever stops here: "
+            "seek care now; no diagnosis, dosage or treatment "
+            "is given here",
+            "no baby data leaves this plan; nothing is sent, "
+            "scheduled, bought or paid here, nobody tracked"],
+        note="reminder/log only; named professional guides, "
+             "family approves")
+
+
+def rehabilitation_prescribed_exercise_log_plan(
+        sessions, therapist_approved=False, therapist_role=""):
+    """Rehabilitation log of prescribed exercises only.
+
+    Pain before/after is recorded for the therapist; load is
+    never increased here. Pain increase, dizziness or a fall
+    stops the exercise.
+    """
+    refused = _guard(sessions, therapist_role)
+    if refused:
+        return refused
+    if not isinstance(sessions, (list, tuple)) or not sessions:
+        return _result("yellow", "verify",
+                       detail="list prescribed exercise labels")
+    rows, duplicates, seen = [], [], set()
+    for session in sessions:
+        if not isinstance(session, dict):
+            return _result("yellow", "verify",
+                           detail="each session is an object")
+        label = session.get("exercise_label")
+        prescribed = session.get("prescribed_by_professional",
+                                 False)
+        before = _num(session.get("pain_before", 0))
+        after = _num(session.get("pain_after", 0))
+        support = session.get("support_checked", False)
+        condition = session.get("condition", "normal")
+        if not _label(label) or \
+                not isinstance(prescribed, bool) or \
+                before is None or not 0 <= before <= 10 or \
+                after is None or not 0 <= after <= 10 or \
+                not isinstance(support, bool) or \
+                condition not in ("normal", "pain_increased",
+                                  "dizziness", "fall",
+                                  "unknown"):
+            return _result(
+                "yellow", "verify_session",
+                detail="exercise label, prescribed/support "
+                       "true/false, pain 0-10 and known "
+                       "condition")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"exercise_label": clean,
+                     "prescribed_by_professional": prescribed,
+                     "pain_before": before, "pain_after": after,
+                     "pain_delta": round(after - before, 2),
+                     "support_checked": support,
+                     "condition": condition})
+    stop = [r["exercise_label"] for r in rows
+            if r["condition"] in ("pain_increased", "dizziness",
+                                  "fall")]
+    unknown = [r["exercise_label"] for r in rows
+               if r["condition"] == "unknown"]
+    unprescribed = [r["exercise_label"] for r in rows
+                    if not r["prescribed_by_professional"]]
+    unsupported = [r["exercise_label"] for r in rows
+                   if not r["support_checked"]]
+    pain_up = [r["exercise_label"] for r in rows
+               if r["pain_delta"] > 0]
+    if stop:
+        level, decision = "red", "stop_exercise_seek_therapist"
+    elif not _label(therapist_role):
+        level, decision = "yellow", "needs_named_therapist"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_exercise"
+    elif unprescribed:
+        level, decision = "yellow", "verify_prescription"
+    elif unknown:
+        level, decision = "yellow", "verify_condition"
+    elif unsupported:
+        level, decision = "yellow", "verify_support_handrail"
+    elif pain_up:
+        level, decision = "yellow", "verify_pain_increase"
+    elif therapist_approved is not True:
+        level, decision = "yellow", "needs_therapist_approval"
+    else:
+        level, decision = "green", "log_ready"
+    return _result(
+        level, decision, sessions=rows, duplicates=duplicates,
+        stop_now=stop, unknown=unknown,
+        unprescribed=unprescribed, support_unchecked=unsupported,
+        pain_increased=pain_up,
+        therapist_role=therapist_role.strip()[:80]
+        if isinstance(therapist_role, str) else "",
+        checklist=[
+            "only the exercise prescribed by the named "
+            "physiotherapist, never increasing load on your "
+            "own; support and handrail checked on the route",
+            "pain before and after recorded as declared numbers "
+            "to show the physiotherapist; home accessibility "
+            "barriers listed for the professional",
+            "pain increase, dizziness or a fall stops the "
+            "exercise now; no diagnosis, prescription or "
+            "treatment is given here",
+            "nothing is scheduled, sent, bought or paid here; "
+            "nobody is tracked"],
+        note="log only; named physiotherapist approves "
+             "exercises and progress")
+
+
+def worker_ergonomics_workstation_check_plan(
+        stations, employer_approved=False, professional_role=""):
+    """Worker ergonomics workstation check; breaks never punish.
+
+    Persistent pain or tingling stops for evaluation by a named
+    occupational-health professional. No diagnosis here.
+    """
+    refused = _guard(stations, professional_role)
+    if refused:
+        return refused
+    if not isinstance(stations, (list, tuple)) or not stations:
+        return _result("yellow", "verify",
+                       detail="list workstation labels")
+    rows, duplicates, seen = [], [], set()
+    for station in stations:
+        if not isinstance(station, dict):
+            return _result("yellow", "verify",
+                           detail="each station is an object")
+        label = station.get("station_label")
+        setup = station.get("chair_screen_keyboard_checked",
+                            False)
+        feet = station.get("feet_support_checked", False)
+        breaks = station.get("break_recorded", False)
+        symptom = station.get("symptom", "none")
+        if not _label(label) or \
+                not isinstance(setup, bool) or \
+                not isinstance(feet, bool) or \
+                not isinstance(breaks, bool) or \
+                symptom not in ("none", "mild_discomfort",
+                                "persistent_pain", "tingling",
+                                "unknown"):
+            return _result(
+                "yellow", "verify_station",
+                detail="station label only (no worker name or "
+                       "contact), true/false checks and known "
+                       "symptom")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"station_label": clean,
+                     "chair_screen_keyboard_checked": setup,
+                     "feet_support_checked": feet,
+                     "break_recorded": breaks,
+                     "symptom": symptom})
+    stop = [r["station_label"] for r in rows
+            if r["symptom"] in ("persistent_pain", "tingling")]
+    unknown = [r["station_label"] for r in rows
+               if r["symptom"] == "unknown"]
+    unchecked = [r["station_label"] for r in rows
+                 if not r["chair_screen_keyboard_checked"]
+                 or not r["feet_support_checked"]
+                 or not r["break_recorded"]]
+    if stop:
+        level, decision = "red", "stop_seek_evaluation"
+    elif not _label(professional_role):
+        level, decision = "yellow", "needs_named_professional"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_station"
+    elif unknown:
+        level, decision = "yellow", "verify_symptom"
+    elif unchecked:
+        level, decision = "yellow", "verify_workstation_breaks"
+    elif employer_approved is not True:
+        level, decision = "yellow", "needs_employer_approval"
+    else:
+        level, decision = "green", "check_ready"
+    return _result(
+        level, decision, stations=rows, duplicates=duplicates,
+        stop_now=stop, unknown=unknown, unchecked=unchecked,
+        professional_role=professional_role.strip()[:80]
+        if isinstance(professional_role, str) else "",
+        checklist=[
+            "chair, screen height, keyboard and feet support "
+            "checked at the workstation; workplace exercise "
+            "only with a qualified professional",
+            "breaks and repetitive-strain symptoms recorded "
+            "without punishing the worker; adjustments decided "
+            "by employer and named occupational-health "
+            "professional",
+            "persistent pain or tingling stops here: seek "
+            "evaluation; no diagnosis or treatment is given "
+            "here",
+            "nothing is bought, paid, sent or scheduled here; "
+            "no worker is tracked or monitored"],
+        note="check only; employer and named professional "
+             "approve adjustments")
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -1205,5 +1607,33 @@ def run_all_tests():
         [{"project_label": "curta", "category": "script",
           "rights_status": "own_work"}],
         creator_approved=True)["level"] == "green")
+    checks.append(world_contexts_local_adaptation_plan(
+        [{"place_label": "rota seca", "season": "dry_season",
+          "local_risk": "desert_heat",
+          "official_source_label": "official:local",
+          "water_shade_rest_checked": True}],
+        guide_approved=True,
+        guide_role="guia local")["level"] == "green")
+    checks.append(pregnancy_baby_care_reminder_log_plan(
+        [{"entry_label": "consulta pre-natal",
+          "category": "prenatal_appointment",
+          "date_label": "2027-01-20"}],
+        family_approved=True,
+        professional_role="obstetra")["level"] == "green")
+    checks.append(rehabilitation_prescribed_exercise_log_plan(
+        [{"exercise_label": "exercicio prescrito",
+          "prescribed_by_professional": True,
+          "pain_before": 3, "pain_after": 3,
+          "support_checked": True}],
+        therapist_approved=True,
+        therapist_role="fisioterapeuta")["level"] == "green")
+    checks.append(worker_ergonomics_workstation_check_plan(
+        [{"station_label": "posto 1",
+          "chair_screen_keyboard_checked": True,
+          "feet_support_checked": True,
+          "break_recorded": True}],
+        employer_approved=True,
+        professional_role="saude do trabalho")["level"]
+        == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

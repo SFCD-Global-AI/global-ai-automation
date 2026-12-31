@@ -853,8 +853,8 @@ AREA_TEMPLATES = {
     'Contextos do mundo (países e regiões)':
         {'area': 'Contextos do mundo (países e regiões)',
          'template_id': 'area-contextos-do-mundo-paises-e-regioes',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:world_contexts_local_adaptation_plan',
          'inputs': ['país ou região e estação do ano',
                     'risco local: monção, inverno rigoroso ou deserto',
                     'documentos e suprimentos para guardar secos ou aquecidos'],
@@ -1136,8 +1136,8 @@ AREA_TEMPLATES = {
     'Gestação, bebês e primeira infância':
         {'area': 'Gestação, bebês e primeira infância',
          'template_id': 'area-gestacao-bebes-e-primeira-infancia',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:pregnancy_baby_care_reminder_log_plan',
          'inputs': ['consultas de pré-natal marcadas',
                     'mala da maternidade por itens essenciais',
                     'mamadas e fraldas registradas para o pediatra'],
@@ -1178,8 +1178,8 @@ AREA_TEMPLATES = {
     'Reabilitação e fisioterapia supervisionada':
         {'area': 'Reabilitação e fisioterapia supervisionada',
          'template_id': 'area-reabilitacao-e-fisioterapia-supervisionada',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:rehabilitation_prescribed_exercise_log_plan',
          'inputs': ['exercícios prescritos pelo fisioterapeuta',
                     'dor antes e depois da sessão registrada',
                     'barreiras de acessibilidade da casa'],
@@ -1200,8 +1200,8 @@ AREA_TEMPLATES = {
     'Saúde do trabalhador e ergonomia':
         {'area': 'Saúde do trabalhador e ergonomia',
          'template_id': 'area-saude-do-trabalhador-e-ergonomia',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:worker_ergonomics_workstation_check_plan',
          'inputs': ['estação de trabalho: cadeira, tela e teclado',
                     'pausas e sintomas de esforço repetitivo',
                     'ginástica laboral oferecida pela empresa'],

@@ -86,7 +86,38 @@ plan-template-only.
   nothing published here.
 
 After batch C: 86/117 areas with a specific function, 31 still
-plan-template-only (batches D–K next).
+plan-template-only.
+
+## Batch D — increment 29 (v3.1718.0)
+
+- **Contextos do mundo (países e regiões)** —
+  `world_contexts_local_adaptation_plan`: place/season/local-risk
+  adaptation checklist from a named official local source, supplies
+  kept dry or warm, water/shade/rest checks; official alert or no
+  water on the route is red — follow local official guidance; never
+  copy another country's plan, nothing booked or tracked here.
+- **Gestação, bebês e primeira infância** —
+  `pregnancy_baby_care_reminder_log_plan`: prenatal appointment,
+  maternity bag, feeding/diaper and safe-sleep reminder/log labels
+  to show the pediatrician, vaccine dates only from a named
+  official source; bleeding, strong pain or baby fever is red —
+  seek care now; no symptom, medicine or treatment advice, no baby
+  data leaves the plan.
+- **Reabilitação e fisioterapia supervisionada** —
+  `rehabilitation_prescribed_exercise_log_plan`: log of only the
+  exercise prescribed by the named physiotherapist, pain before/
+  after as declared numbers, support/handrail check; pain
+  increase, dizziness or a fall is red — stop the exercise; load
+  is never increased here.
+- **Saúde do trabalhador e ergonomia** —
+  `worker_ergonomics_workstation_check_plan`: chair/screen/
+  keyboard/feet-support check, breaks and repetitive-strain
+  symptoms recorded without punishing the worker; persistent pain
+  or tingling is red — seek evaluation by the named occupational-
+  health professional; no diagnosis, no worker monitored.
+
+After batch D: 90/117 areas with a specific function, 27 still
+plan-template-only (batches E–K next).
 
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
@@ -114,6 +145,18 @@ perigoso só na coleta especial oficial), esporte, lazer e turismo
 (treino gradual, água e rota conferidos; dor, tontura ou calor
 extremo = parar e procurar profissional nomeado) e cultura, mídia e
 criação (rascunho com direitos e crédito do autor; sem permissão
-registrada não usa obra de outra pessoa, nada publicado aqui). Tudo é plano,
+registrada não usa obra de outra pessoa, nada publicado aqui). Lote D fecha
+contextos do mundo (plano adaptado ao lugar, estação e risco local com fonte
+oficial local nomeada; alerta oficial ou falta de água na rota = seguir a
+orientação oficial local, sem copiar outro país), gestação, bebês e primeira
+infância (lembretes de pré-natal, mala da maternidade e registros de mamada/
+fralda e sono seguro para mostrar ao pediatra; sangramento, dor forte ou
+febre do bebê = procurar atendimento agora, sem orientar sintoma ou remédio),
+reabilitação e fisioterapia supervisionada (só o exercício prescrito, dor
+antes/depois registrada, apoio conferido; dor aumentando, tontura ou queda =
+parar o exercício, nunca aumentar carga por conta própria) e saúde do
+trabalhador e ergonomia (cadeira, tela, teclado e apoio dos pés conferidos,
+pausas registradas sem punir o trabalhador; dor persistente ou formigamento
+= procurar avaliação com profissional nomeado, sem diagnóstico). Tudo é plano,
 checklist e rascunho — nada executa, envia, compra ou gasta
 sozinho.
