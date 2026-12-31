@@ -45,6 +45,7 @@ Robot systems:
 4. [x] Space exploration + deep-sea robots — increment 38, v3.1727.0
 5. [x] Teaching + library robots — increment 39, v3.1728.0
 6. [x] Delivery + logistics robots — increment 40, v3.1729.0
+6b. [x] Classroom teacher robots (owner-approved addition; separate from teaching + library) — increment 41, v3.1730.0
 7. [ ] Inspection robots (bridges, tunnels, power plants)
 8. [ ] Reforestation / planting robots
 
