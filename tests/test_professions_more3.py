@@ -7,7 +7,7 @@ def plan(f,t,**kw):
  kw.setdefault("supervisor","Ana");kw.setdefault("confirmed_by","Ana");kw.setdefault("supervisor_present",True);kw.setdefault("consent",True);kw.setdefault("license_or_authorization",True);kw.setdefault("responsible_professional","Pro")
  return profession_work_plan(f,t,**kw)
 class QueuedProfessionsTests(unittest.TestCase):
- def test_counts(self): self.assertEqual(robot_catalog()["count"],207);self.assertEqual(len(PROFESSION_FAMILIES),173)
+ def test_counts(self): self.assertEqual(robot_catalog()["count"],226);self.assertEqual(len(PROFESSION_FAMILIES),192)
  def test_new_present_once(self):
   fam=[e["family"] for v in profession_catalog()["professions"].values() for e in v]
   for f in NEW: self.assertEqual(fam.count(f),1,f)

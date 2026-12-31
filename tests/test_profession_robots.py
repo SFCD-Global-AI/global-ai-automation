@@ -29,8 +29,8 @@ def plan(family, task, **kw):
 class CatalogTests(unittest.TestCase):
     def test_catalog_count(self):
         # 60 + 84 profession families + 6 garis/correios (2026-12-29).
-        self.assertEqual(robot_catalog()["count"], 207)
-        self.assertEqual(len(PROFESSION_FAMILIES), 173)
+        self.assertEqual(robot_catalog()["count"], 226)
+        self.assertEqual(len(PROFESSION_FAMILIES), 192)
 
     def test_many_professions_grouped(self):
         grouped = profession_catalog()["professions"]
