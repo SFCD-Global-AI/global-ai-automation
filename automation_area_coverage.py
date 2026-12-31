@@ -98,8 +98,8 @@ AREA_TEMPLATES = {
     'Família e crianças':
         {'area': 'Família e crianças',
          'template_id': 'area-familia-e-criancas',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:family_children_daily_routine_checklist_plan',
          'inputs': ['rotina da manhã e da noite das crianças',
                     'material escolar do dia seguinte',
                     'consultas e vacinas registradas pela família'],
@@ -241,8 +241,8 @@ AREA_TEMPLATES = {
     'Escritório e administração':
         {'area': 'Escritório e administração',
          'template_id': 'area-escritorio-e-administracao',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:office_meeting_actions_draft_plan',
          'inputs': ['e-mails e tarefas por urgência',
                     'pauta e participantes da reunião',
                     'decisões anteriores registradas'],
@@ -321,8 +321,8 @@ AREA_TEMPLATES = {
     'Pesca e aquicultura':
         {'area': 'Pesca e aquicultura',
          'template_id': 'area-pesca-e-aquicultura',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:fish_aquaculture_tank_observation_log_plan',
          'inputs': ['tanques, espécie e peso médio dos peixes',
                     'temperatura e oxigênio da água medidos',
                     'ração oferecida por dia'],
@@ -404,8 +404,8 @@ AREA_TEMPLATES = {
     'Bem-estar e saúde mental':
         {'area': 'Bem-estar e saúde mental',
          'template_id': 'area-bem-estar-e-saude-mental',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:mental_wellbeing_daily_routine_checklist_plan',
          'inputs': ['humor do dia nas palavras da pessoa',
                     'pausas de tela e horário de dormir',
                     'rede de apoio e contatos de confiança'],

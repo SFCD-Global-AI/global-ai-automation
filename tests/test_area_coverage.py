@@ -49,8 +49,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(out["level"], "green")
         self.assertEqual(out["count"], 117)
         self.assertEqual(sum(out["counts_by_kind"].values()), 117)
-        self.assertEqual(out["counts_by_kind"]["specific_function"], 74)
-        self.assertEqual(out["counts_by_kind"]["plan_template"], 43)
+        self.assertEqual(out["counts_by_kind"]["specific_function"], 78)
+        self.assertEqual(out["counts_by_kind"]["plan_template"], 39)
         self.assertEqual(len(out["templates"]), 117)
         self.assertEqual(out["areas"], live_areas())
 
