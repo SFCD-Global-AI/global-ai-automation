@@ -569,6 +569,19 @@ _PROFESSION_ROBOTS = {
     "rural_delivery_drone": ("Rural/remote delivery drone (entrega rural/remota)", "drone_delivery", "flight", "cargo_box", 18.0, 1.0, 10, "high", "aviation authority rules; privacy law", "deliver_rural_goods;deliver_rural_medicine", "plan,license,professional,present,outdoor"),
     "building_delivery_drone": ("Building delivery drone (prédio, janela/varanda autorizada)", "drone_delivery", "flight", "cargo_box", 10.0, 0.5, 5, "critical", "aviation authority rules; building/condominium rules; privacy law", "deliver_to_building_point;deliver_to_balcony_point", "plan,license,professional,present,outdoor,consent,critical"),
     "drone_delivery_station": ("Drone landing/pickup station (ponto de pouso/retirada)", "drone_delivery", "fixed", "landing_pad_locked_box", 0.2, 0.1, 50, "medium", "aviation authority rules; building rules; privacy law", "receive_drone_delivery;release_drone_pickup", "present,consent"),
+    # missing professions increment 22 (owner request 2026-12-31)
+    "electrician_assistant_robot": ("Electrician assistant robot (eletricista, só plano)", "trades", "wheels", "tool_carrier_camera", 0.8, 0.2, 15, "critical", "electrical safety rules; licensed electrician", "plan_electrical_work;carry_tools;inspect_panel_plan", "plan,present,people_stop,professional,license,consent,critical"),
+    "plumber_assistant_robot": ("Plumber assistant robot (encanador)", "trades", "wheels", "tool_carrier_camera", 0.8, 0.2, 15, "high", "plumbing rules; water safety", "inspect_leak_plan;carry_tools;plan_pipe_work", "present,people_stop,professional,consent"),
+    "carpenter_assistant_robot": ("Carpenter assistant robot (carpinteiro/marceneiro)", "trades", "wheels", "sanding_arm", 0.8, 0.2, 20, "high", "machine guarding; wood dust rules", "plan_wood_cut;sand_wood;assemble_furniture_plan", "present,people_stop,professional"),
+    "auto_mechanic_assistant_robot": ("Auto mechanic assistant robot (mecânico de carros)", "trades", "wheels", "tool_carrier_camera", 0.8, 0.2, 20, "high", "workshop safety; vehicle rules", "inspect_vehicle_plan;carry_parts;plan_service_checklist", "present,people_stop,professional,consent"),
+    "hvac_technician_assistant_robot": ("HVAC technician assistant robot (ar-condicionado, só plano)", "trades", "wheels", "tool_carrier_camera", 0.8, 0.2, 15, "critical", "refrigerant rules; electrical safety", "plan_hvac_service;inspect_filter_plan;carry_tools", "plan,present,people_stop,professional,license,consent,critical"),
+    "locksmith_admin_assistant_robot": ("Locksmith admin assistant robot (chaveiro, só plano)", "trades", "fixed", "screen_printer", 0.2, 0.1, 5, "critical", "property authorization law; privacy law", "plan_lock_service;verify_authorization_checklist;print_service_label", "plan,present,professional,consent,critical"),
+    "building_painter_assistant_robot": ("Building painter assistant robot (pintor predial)", "trades", "wheels", "paint_roller_arm", 0.8, 0.2, 15, "high", "height safety; paint chemical rules", "prepare_surface_plan;paint_wall_plan;mask_edges_plan", "present,people_stop,professional,consent"),
+    "gardener_landscaper_robot": ("Gardener / landscaper robot (jardineiro)", "trades", "wheels", "garden_tools", 1.0, 0.3, 20, "medium", "garden safety; pesticide rules", "water_plants;collect_leaves;plan_pruning", "people_stop,outdoor,consent"),
+    "bicycle_mechanic_assistant_robot": ("Bicycle mechanic assistant robot (mecânico de bicicletas)", "trades", "fixed", "tool_stand", 0.2, 0.1, 10, "medium", "workshop safety; brake safety", "inspect_bicycle_plan;inflate_tire_plan;plan_brake_check", "present,professional,consent"),
+    "appliance_repair_assistant_robot": ("Appliance repair assistant robot (eletrodomésticos, só plano)", "trades", "wheels", "tool_carrier_camera", 0.8, 0.2, 15, "high", "electrical safety; appliance manuals", "plan_appliance_repair;inspect_appliance_plan;carry_parts", "plan,present,people_stop,professional,consent"),
+    "veterinary_assistant_robot": ("Veterinary assistant robot (assistente veterinário, só plano)", "health", "wheels", "supply_carrier", 0.8, 0.2, 15, "critical", "veterinary regulation; animal welfare", "plan_exam_support;carry_supplies;clean_exam_room_plan", "plan,present,professional,consent,critical"),
+    "dental_assistant_robot": ("Dental assistant robot (assistente odontológico, só plano)", "health", "wheels", "supply_carrier", 0.8, 0.2, 10, "critical", "dental regulation; sterilization rules", "plan_chair_setup;plan_instrument_sterilization;carry_supplies", "plan,present,professional,consent,critical"),
 }
 
 for _key, (_label, _prof, _loco, _manip, _max, _near, _payload, _risk,
@@ -663,7 +676,7 @@ _REFUSED_PROFESSION_TASKS = (
     "negotiate_alone", "decide_force", "use_force_on_hostage",
     "locate_hostage", "locate_person_without_legal_basis",
     "operar_reator", "mexer_valvula", "desarmar_sozinho",
-    "negociar_sozinho", "decidir_forca",
+    "negociar_sozinho", "decidir_forca", "bypass_lock", "arrombar_fechadura", "work_on_live_wire", "handle_refrigerant", "diagnose_animal", "treat_tooth",
 )
 
 

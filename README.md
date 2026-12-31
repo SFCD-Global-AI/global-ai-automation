@@ -13,8 +13,8 @@
 
 **Test in 10 minutes — choose your task:** open the demo (no install) and pick the task that looks like your life: small shop, home & family, school, health & caregiver, farm, accessibility or disaster plan. One task is your 10 minutes; each shows green/yellow/red and the approval stop. Then tell us in 3 answers on the testers issue. Step-by-step guide: [QUICK_TEST.md](QUICK_TEST.md) (PT/EN). Demo tasks in English/Português/Español, offline, with reading settings: [DEMO_ACCESSIBILITY.md](DEMO_ACCESSIBILITY.md).
 
-**Public test scoreboard:** 3,903 automated tests · 3,944 recipes · 124 everyday
-scenarios (62 + 62 pack 2) · 62 real-world situations · 163 robot families (simulation) · 275
+**Public test scoreboard:** 3,915 automated tests · 3,944 recipes · 124 everyday
+scenarios (62 + 62 pack 2) · 62 real-world situations · 175 robot families (simulation) · 275
 languages · 18 Kaggle notebooks executed · 93% coverage on Kaggle. In the demo
 you can also try to break it, watch one whole simulated day, compare
 before/after, and pick your language. Details: [TESTING.md](TESTING.md).
@@ -28,11 +28,11 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1710.0; 3944 recipes, 3903 tests, 163 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1711.0; 3944 recipes, 3915 tests, 175 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
-**Direction:** maximum automation — no buttons and no supervision where it is safe, reversible and pre-authorized, for every sector that exists in the world. Humans decide only risk, irreversibility or real doubt; safety is never removed. Robot control is a supervised simulation layer today (163 robot families, motion off by default, emergency stop anyone can press); no real robot has run it yet — each manufacturer/model still needs its certified adapter and a supervised pilot. See [ROBOTS.md](ROBOTS.md).
+**Direction:** maximum automation — no buttons and no supervision where it is safe, reversible and pre-authorized, for every sector that exists in the world. Humans decide only risk, irreversibility or real doubt; safety is never removed. Robot control is a supervised simulation layer today (175 robot families, motion off by default, emergency stop anyone can press); no real robot has run it yet — each manufacturer/model still needs its certified adapter and a supervised pilot. See [ROBOTS.md](ROBOTS.md).
 
 ## One button. Every kind of help. Everyone in control.
 
@@ -57,7 +57,7 @@ automation-toolkit doctor     # version, recipes, sectors
 automation-toolkit safety-lab # dedupe, rollback, audit, priority
 ```
 
-Supervised robot control: `automation_robot_control` covers 163 robot
+Supervised robot control: `automation_robot_control` covers 175 robot
 families that exist in the world (AMRs, industrial arms, cobots,
 humanoids, quadrupeds, drones, domestic/service/hospital/agricultural
 robots and more) with motion off by default, a named supervisor,

@@ -5,7 +5,7 @@
 > supermarkets, services, agriculture, construction, logistics,
 > hospitality, education, fitness, home and study. Smart robots work
 > alone under human supervision: supervised robot control layer
-> (automation_robot_control, 163 robot families, motion off by
+> (automation_robot_control, 175 robot families, motion off by
 > default, manufacturer certified layer owns real motion).
 
 Safety model: human always in control. Automatic purchases, payments,
@@ -18,4 +18,4 @@ Install: pip install ai-automation-toolkit
 Docs: README.md, COMPLETE.md, INTEGRATION.md, ROBOTS.md, CONTRIBUTING.md
 App: automation-toolkit app (one-button local app, localhost only)
 Check: automation-toolkit doctor · automation-toolkit safety-lab
-Status: v3.1710.0, 3944 recipes, 3903 tests, 163 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
+Status: v3.1711.0, 3944 recipes, 3915 tests, 175 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)

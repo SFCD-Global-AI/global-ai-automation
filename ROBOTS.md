@@ -130,7 +130,7 @@ only — it has not controlled a real robot.
 
 Simulation/planning only, like the rest of this layer. The catalog now
 names the agricultural families that exist in the world as parameter
-profiles (163 robot families in total today): autonomous tractor, autonomous
+profiles (175 robot families in total today): autonomous tractor, autonomous
 combine harvester, robotic planter/seeder, mechanical weeding robot,
 fruit/vegetable picking robot, farm humanoid worker, automatic
 milking robot, livestock feeding robot, greenhouse robot, plus the
@@ -159,7 +159,7 @@ responsible professional and a supervised pilot
 ## Seedling nursery and fruit/vegetable robots (viveiro/hortifruti)
 
 Simulation/planning only, like the rest of this layer. Eight more
-agricultural families (19 agricultural, 163 robot families in total today):
+agricultural families (19 agricultural, 175 robot families in total today):
 seedling nursery robot (tray seeding, transplanting/repicagem,
 precision irrigation), grafting robot (enxertia), pruning robot
 (poda), crop scouting robot (pest/disease imaging), selective
@@ -193,8 +193,8 @@ responsible professional and a supervised pilot
 ## Robots working in varied professions (profissões)
 
 Simulation/planning only, like the rest of this layer. The catalog
-covers **163 robot families**; **129 of them are profession families
-across 37 professions** (`profession_catalog()` groups them,
+covers **175 robot families**; **141 of them are profession families
+across 38 professions** (`profession_catalog()` groups them,
 `profession_work_plan(...)` plans and checks one supervised workday):
 construction (bricklayer, house 3D printer, demolition plan-only,
 rebar), cleaning (window/facade, sewer inspection, beach), kitchen
@@ -221,7 +221,7 @@ retrieval/gandula, line marking), media camera robot, funeral admin
 assistant (documents only), pet grooming/care assistant, city work
 (recycling sorting, waste collection, road repair, snow removal,
 bridge/railway inspection, parking valet plan-only, laundry) and
-home/office companions.
+home/office companions, trades (electrician/HVAC/locksmith/appliance-repair assistants plan-only with licensed responsible professional, plumber, carpenter, auto mechanic, building painter, gardener/landscaper, bicycle mechanic) and health assistants (veterinary and dental, plan-only, never diagnose/treat).
 
 ### Sanitation workers (garis) and postal workers (correios)
 
@@ -277,7 +277,7 @@ useful, supervised flight-planning layer (`drone_delivery_plan`,
 `drone_delivery_estimate`, `drone_delivery_queue` in
 `automation_robot_control.py`), simulation only.
 
-Six new families (163 robot families in total today): food delivery
+Six new families (175 robot families in total today): food delivery
 drone, pharmacy delivery drone, document courier drone, rural/remote
 delivery drone, building delivery drone (window/balcony point only
 with resident/building authorization and a safe point) and drone

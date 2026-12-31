@@ -63,7 +63,7 @@ class CampaignRound3(unittest.TestCase):
                 self.assertIs(plan["execution_allowed"], False)
 
         # --- adapters: every family, shadow + refusals
-        self.assertEqual(len(ROBOT_CATALOG), 163)
+        self.assertEqual(len(ROBOT_CATALOG), 175)
         for family in ROBOT_CATALOG:
             adapter = ad.adapter_example_for_family(
                 family, supervisor="Ana")
