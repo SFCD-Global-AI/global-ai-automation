@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,083 |
+| Automated tests | 4,099 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -500,3 +500,7 @@ Increment 36 (owner queue item 3): ocean and beach cleanup robots (8 scenarios/1
 ## v3.1727.0 (2026-12-31, local)
 
 Increment 38 (owner queue item 4): space exploration + deep-sea robots (8 scenarios/10 roles; lunar survey, Mars-analog, orbital inspection support, asteroid sample-site survey, vent survey, wreck documentation no-touch, abyssal mapping, subsea cable inspection), space and deep-sea domains strictly apart (tested), team plan + simulation + safety gate + sealed sample custody draft, plan/shadow only, never launch/land/EVA, repair life support, collect protected samples, touch marine life/wrecks or recover from seabed. 16 new tests. Full suite: 4,083 tests passing.
+
+## v3.1728.0 (2026-12-31, local)
+
+Increment 39 (owner queue item 5): teaching + library robots (8 scenarios/10 roles; classroom assistant, homework club, language practice, lab prep sealed materials, shelving, reading room, returns sorting, storytime), teaching/library domains strictly apart (tested), team plan + simulation + safety gate + materials logistics draft, plan/shadow only, never teach/supervise alone, grade/discipline, record children, censor books or handle rare archives. 16 new tests. Full suite: 4,099 tests passing.

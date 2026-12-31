@@ -43,7 +43,7 @@ Robot systems:
 3. [x] Ocean and beach cleanup robots — increment 36, v3.1725.0
 3b. [x] Sewer/drain inspection/cleaning robots (owner-approved addition) — increment 37, v3.1726.0
 4. [x] Space exploration + deep-sea robots — increment 38, v3.1727.0
-5. [ ] Teaching + library robots
+5. [x] Teaching + library robots — increment 39, v3.1728.0
 6. [ ] Delivery + logistics robots
 7. [ ] Inspection robots (bridges, tunnels, power plants)
 8. [ ] Reforestation / planting robots

@@ -114,6 +114,12 @@ def build_parser() -> argparse.ArgumentParser:
                    "plan + simulation, domains strictly apart, "
                    "never commands a real vehicle")
 
+    sub.add_parser("teaching-library-robots", help="teaching + "
+                   "library robots (classroom assistant, tutoring "
+                   "practice, shelving, returns): team plan + "
+                   "simulation, teacher/librarian in charge, "
+                   "never records children")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -244,6 +250,10 @@ def main(argv: list[str] | None = None) -> int:
             _print_json({"catalog":
                          exploration.exploration_robots_catalog(),
                          "self_check": exploration.run_all_tests()})
+        elif args.command == "teaching-library-robots":
+            import automation_teaching_library_robots as tl
+            _print_json({"catalog": tl.teaching_library_robots_catalog(),
+                         "self_check": tl.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
