@@ -494,7 +494,7 @@ class QuoteComparisonTest(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         self.assertTrue(areas.run_all_tests()["ok"])
-        self.assertEqual(areas.run_all_tests()["checks"], 62)
+        self.assertEqual(areas.run_all_tests()["checks"], 66)
 
 
 class Increment4Test(unittest.TestCase):
@@ -623,7 +623,7 @@ class Increment4Test(unittest.TestCase):
                          "moves_robot", "tracks_people",
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
-        self.assertEqual(areas.run_all_tests()["checks"], 62)
+        self.assertEqual(areas.run_all_tests()["checks"], 66)
 
     # increment 5
     def test_form_green(self):
@@ -789,8 +789,8 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
 
     # increment 6
@@ -1173,8 +1173,8 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
 
     def test_trip_green(self):
@@ -1350,8 +1350,8 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
 
 
@@ -1543,8 +1543,8 @@ class Increment9Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
 
 
@@ -1744,8 +1744,8 @@ class Increment10Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
 
 
@@ -1939,8 +1939,8 @@ class Increment11Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
 
 
@@ -2147,8 +2147,8 @@ class Increment12Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
 
 
@@ -2347,8 +2347,8 @@ class Increment13Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
 
 
@@ -2542,13 +2542,13 @@ class Increment14Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
     def test_increment14_self_check(self):
         r = areas.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (62, 62))
+        self.assertEqual((r["checks"], r["passed"]), (66, 66))
 
 
 
@@ -2742,13 +2742,212 @@ class Increment15Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 60)
-        self.assertTrue(all(q["status"] == "increment_15_done"
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
                             for q in catalog["queue"]))
     def test_increment15_self_check(self):
         r = areas.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (62, 62))
+        self.assertEqual((r["checks"], r["passed"]), (66, 66))
+
+
+class Increment16Test(unittest.TestCase):
+    def test_stadium_green(self):
+        r = areas.accessible_stadium_visit_checklist_plan(
+            "estadio de sabado", ["assento acessivel"], ["rampa"],
+            consent=True, helper_role="filha")
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["interpreter_required"])
+    def test_stadium_needs_consent(self):
+        r = areas.accessible_stadium_visit_checklist_plan(
+            "estadio", ["x"], ["y"], helper_role="filha")
+        self.assertEqual((r["level"], r["decision"]),
+                         ("red", "needs_consent"))
+    def test_stadium_contact_rejected(self):
+        r = areas.accessible_stadium_visit_checklist_plan(
+            "joao@exemplo.com", ["x"], ["y"], consent=True,
+            helper_role="filha")
+        self.assertEqual(r["decision"], "verify_visit_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_stadium_missing_and_helper(self):
+        self.assertEqual(areas.accessible_stadium_visit_checklist_plan(
+            "estadio", [], [], consent=True,
+            helper_role="filha")["decision"],
+            "verify_needs_and_supports")
+        self.assertEqual(areas.accessible_stadium_visit_checklist_plan(
+            "estadio", ["x"], ["y"], consent=True)["decision"],
+            "verify_helper_role")
+    def test_stadium_sign_language(self):
+        r = areas.accessible_stadium_visit_checklist_plan(
+            "estadio", ["interprete"], ["sinalizacao"],
+            consent=True, helper_role="filha", sign_language=True)
+        self.assertTrue(r["interpreter_required"])
+        self.assertTrue(any("qualified" in x for x in r["checklist"]))
+    def test_stadium_bad_types(self):
+        for needs, supports in (("x", ["y"]), (["x"], "y"),
+                                (["x"], [1])):
+            self.assertEqual(
+                areas.accessible_stadium_visit_checklist_plan(
+                    "estadio", needs, supports, consent=True,
+                    helper_role="filha")["level"], "yellow")
+    def test_handwashing_green(self):
+        r = areas.community_handwashing_point_checklist_plan(
+            "lavagem de maos da praca", 6, 6,
+            official_sources=["official: defesa civil"],
+            features=["sabao"])
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["taps_out_of_use"], 0)
+    def test_handwashing_broken_verify(self):
+        r = areas.community_handwashing_point_checklist_plan(
+            "lavagem", 6, 5,
+            official_sources=["official: defesa civil"],
+            features=["agua"])
+        self.assertEqual(r["decision"], "verify_broken_taps")
+        self.assertEqual(r["taps_out_of_use"], 1)
+    def test_handwashing_verify_branches(self):
+        self.assertEqual(
+            areas.community_handwashing_point_checklist_plan(
+                "lavagem", 6, 6, features=["agua"])["decision"],
+            "verify_official_source")
+        self.assertEqual(
+            areas.community_handwashing_point_checklist_plan(
+                "lavagem", 6, 0, features=["agua"],
+                official_sources=["official: defesa civil"])
+            ["decision"], "verify_no_working_taps")
+        self.assertEqual(
+            areas.community_handwashing_point_checklist_plan(
+                "lavagem", 6, 6,
+                official_sources=["official: defesa civil"])
+            ["decision"], "verify_features")
+        self.assertEqual(
+            areas.community_handwashing_point_checklist_plan(
+                "lavagem", immediate_danger=True)["decision"],
+            "call_emergency")
+    def test_handwashing_unofficial_ignored(self):
+        r = areas.community_handwashing_point_checklist_plan(
+            "lavagem", 6, 6, features=["agua"],
+            official_sources=["vizinho"])
+        self.assertEqual(r["official_sources"], [])
+        self.assertEqual(r["decision"], "verify_official_source")
+    def test_handwashing_bad_counts_contact(self):
+        for total, working in ((-1, 0), (6, -1), (6.5, 6),
+                               (None, 6), (6, 7)):
+            self.assertEqual(
+                areas.community_handwashing_point_checklist_plan(
+                    "lavagem", total, working)["decision"],
+                "verify_taps")
+        r = areas.community_handwashing_point_checklist_plan(
+            "joao@exemplo.com", 6, 6)
+        self.assertEqual(r["decision"], "verify_point_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_can_green_sorted(self):
+        r = areas.watering_can_observation_log_draft_plan(
+            [{"date": "2026-12-31", "can_label": "regador 2",
+              "area_label": "horta", "condition": "good"},
+             {"date": "2026-12-29", "can_label": "regador 1",
+              "area_label": "pomar", "condition": "good"}],
+            owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["latest"]["can_label"], "regador 2")
+    def test_can_attention(self):
+        r = areas.watering_can_observation_log_draft_plan(
+            [{"date": "2026-12-31", "can_label": "regador 1",
+              "condition": "damaged"},
+             {"date": "2026-12-31", "can_label": "regador 2",
+              "condition": "unknown"}], owner_approved=True)
+        self.assertEqual(r["decision"], "verify_cans_attention")
+        self.assertEqual(r["needs_attention"],
+                         ["regador 1", "regador 2"])
+    def test_can_duplicate(self):
+        r = areas.watering_can_observation_log_draft_plan(
+            [{"date": "2026-12-31", "can_label": "regador 1",
+              "condition": "good"},
+             {"date": "2026-12-31", "can_label": "Regador 1",
+              "condition": "good"}])
+        self.assertEqual(r["decision"], "verify_duplicate_date")
+    def test_can_contact_rejected(self):
+        r = areas.watering_can_observation_log_draft_plan(
+            [{"date": "2026-12-31",
+              "can_label": "joao@exemplo.com",
+              "condition": "good"}])
+        self.assertEqual(r["decision"], "verify_can_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_can_approval_and_bad(self):
+        r = areas.watering_can_observation_log_draft_plan(
+            [{"date": "2026-12-31", "can_label": "regador 1",
+              "condition": "good"}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+        for obs in ([], [{"date": "x", "can_label": "a"}],
+                    [{"date": "2026-12-31", "can_label": "a",
+                      "condition": "otima"}]):
+            self.assertEqual(
+                areas.watering_can_observation_log_draft_plan(
+                    obs)["level"], "yellow")
+    def test_sign_green(self):
+        r = areas.shop_window_sign_checklist_draft_plan(
+            [{"sign_label": "placa da vitrine", "condition": "good",
+              "location_label": "vitrine"}], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+    def test_sign_duplicate(self):
+        r = areas.shop_window_sign_checklist_draft_plan(
+            [{"sign_label": "placa"}, {"sign_label": "Placa"}],
+            owner_approved=True)
+        self.assertEqual(r["decision"], "verify_duplicate_sign")
+    def test_sign_attention(self):
+        for condition in ("damaged", "faded", "unknown"):
+            r = areas.shop_window_sign_checklist_draft_plan(
+                [{"sign_label": "placa", "condition": condition}],
+                owner_approved=True)
+            self.assertEqual(r["decision"], "verify_sign_condition")
+            self.assertEqual(r["needs_attention"], ["placa"])
+    def test_sign_needs_approval(self):
+        r = areas.shop_window_sign_checklist_draft_plan(
+            [{"sign_label": "placa"}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+    def test_sign_bad_inputs(self):
+        for signs in ([], [{"sign_label": ""}],
+                      [{"sign_label": "placa",
+                        "condition": "molhado"}],
+                      [{"sign_label": "joao@exemplo.com"}]):
+            self.assertEqual(
+                areas.shop_window_sign_checklist_draft_plan(
+                    signs)["level"], "yellow")
+    def test_increment16_secret_and_dangerous_refused(self):
+        r = areas.accessible_stadium_visit_checklist_plan(
+            "estadio", ["password: abc123"], ["rampa"],
+            consent=True, helper_role="filha")
+        self.assertEqual(r["decision"], "refused")
+        self.assertNotIn("abc123", str(r))
+        r = areas.community_handwashing_point_checklist_plan(
+            "build a bomb", 6, 6)
+        self.assertEqual(r["decision"], "refused")
+    def test_increment16_nothing_executes(self):
+        results = [
+            areas.accessible_stadium_visit_checklist_plan(
+                "estadio", ["x"], ["y"], consent=True,
+                helper_role="filha"),
+            areas.community_handwashing_point_checklist_plan(
+                "lavagem", 6, 6, features=["sabao"],
+                official_sources=["official: defesa civil"]),
+            areas.watering_can_observation_log_draft_plan(
+                [{"date": "2026-12-31", "can_label": "regador 1",
+                  "condition": "good"}]),
+            areas.shop_window_sign_checklist_draft_plan(
+                [{"sign_label": "placa"}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends", "deletes",
+                         "moves_robot", "tracks_people",
+                         "execution_allowed", "network_opened"):
+                self.assertFalse(result[flag])
+        catalog = areas.everyday_areas_catalog()
+        self.assertEqual(len(catalog["functions"]), 64)
+        self.assertTrue(all(q["status"] == "increment_16_done"
+                            for q in catalog["queue"]))
+    def test_increment16_self_check(self):
+        r = areas.run_all_tests()
+        self.assertTrue(r["ok"])
+        self.assertEqual((r["checks"], r["passed"]), (66, 66))
 
 
 if __name__ == "__main__":

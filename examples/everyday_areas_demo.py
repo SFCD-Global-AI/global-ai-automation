@@ -260,5 +260,23 @@ print(json.dumps({
         areas.shop_doorway_lighting_checklist_draft_plan(
             [{"light_label": "luz da porta", "condition": "good",
               "location_label": "entrada"}], owner_approved=True),
+    "stadium_visit":
+        areas.accessible_stadium_visit_checklist_plan(
+            "estadio de sabado", ["assento acessivel"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "handwashing_point":
+        areas.community_handwashing_point_checklist_plan(
+            "lavagem de maos da praca", 6, 6,
+            official_sources=["official: defesa civil"],
+            features=["sabao"]),
+    "watering_can_log":
+        areas.watering_can_observation_log_draft_plan(
+            [{"date": "2026-12-31", "can_label": "regador 1",
+              "area_label": "horta", "condition": "good"}],
+            owner_approved=True),
+    "window_sign":
+        areas.shop_window_sign_checklist_draft_plan(
+            [{"sign_label": "placa da vitrine", "condition": "good",
+              "location_label": "vitrine"}], owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

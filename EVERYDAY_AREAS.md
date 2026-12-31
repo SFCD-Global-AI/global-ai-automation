@@ -368,14 +368,46 @@ Example: `examples/everyday_areas_demo.py`
   instructed here; owner approves before anything is cleaned,
   repaired, replaced, bought, paid, moved or sent.
 
+## Increment 16 (v3.1705.0)
+
+- **Accessibility** —
+  `accessible_stadium_visit_checklist_plan`: accessible stadium
+  visit checklist with explicit consent; labels only, never a
+  card, document or contact data; step-free entry/routes,
+  accessible seating/toilet, hearing loop, captions, audio
+  description, large print, quieter space and accessible
+  parking/drop-off when offered confirmed with the stadium's
+  official channel; crowd safety stays with venue staff;
+  qualified sign-language interpreter when requested, never
+  invented signs; nothing booked or paid, nobody tracked.
+- **Civil emergencies** —
+  `community_handwashing_point_checklist_plan`: community
+  handwashing point checklist; opening/hours/rules and water/
+  hygiene guidance only from a named official source, broken
+  taps verify and stay out of use until the responsible team
+  clears them, repair/plumbing/electrical work never done or
+  instructed here, nobody registered/tracked/located;
+  immediate danger = call local emergency services.
+- **Family farming** —
+  `watering_can_observation_log_draft_plan`: watering can
+  observation log draft from owner notes, damaged/
+  needs-attention/unknown cans verify, duplicate date/label
+  verifies; no watering, irrigation, planting, fertilizer,
+  chemical or harvest advice or dosage.
+- **Small shops** — `shop_window_sign_checklist_draft_plan`:
+  shop window sign checklist draft, duplicate sign verifies,
+  damaged/faded/unknown signs verify; owner approves before
+  anything is printed, posted, cleaned, repaired, replaced,
+  bought, paid, moved or sent.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: accessible stadium visit checklist, consent.
-- Civil emergencies: community handwashing point checklist,
+- Accessibility: accessible concert visit checklist, consent.
+- Civil emergencies: community bicycle repair point checklist,
   official sources only.
-- Family farming: watering can observation log draft, owner
+- Family farming: wheelbarrow observation log draft, owner
   notes.
-- Small shops: shop window sign checklist draft, owner
+- Small shops: shop counter bell checklist draft, owner
   approves.
 
 ## Em português simples
