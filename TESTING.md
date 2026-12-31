@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,008 |
+| Automated tests | 4,022 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -472,6 +472,10 @@ Increment 29: batch D closing plan-template-only areas (world contexts, pregnanc
 ## v3.1719.0 (2026-12-31, local)
 
 Increment 30: batch E closing plan-template-only areas (food industry, textile, solar/batteries, municipal sanitation; 94/117 specific, 23 left). 5 new tests. Full suite: 3,982 tests passing.
+
+## v3.1723.0 (2026-12-31, local)
+
+Increment 34 (owner queue): hospital robots (8 scenarios/8 roles, logistics/support only) + eldercare robots (8 scenarios/7 roles, home with consent), separate systems rejecting each other's roles; team plan + simulation + safety gate + supplies, plan/shadow only, never diagnose/treat/administer medication/lift a person/record anyone. 14 new tests. Full suite: 4,022 tests passing.
 
 ## v3.1722.0 (2026-12-31, local)
 

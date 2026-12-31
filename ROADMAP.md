@@ -29,3 +29,49 @@ More community recipes for both worlds (internet: messages, prices,
 pages, content; real life: home, study, work, small business,
 routines), optional AI adapters with bring-your-own-key, and templates
 people can copy without programming. Publish the demo with GitHub Pages.
+
+## Owner queue 2026-12-31 — include everything, in sequence
+
+Owner order (2026-12-31): add to the queue and include
+everything in sequence, one increment at a time, development
+until 2027-01-11. Queue position marked as increments land;
+queue is not implementation until each item ships tested.
+
+Robot systems:
+1. [x] Hospital + eldercare robots — increment 34, v3.1723.0
+2. [ ] Farm / harvest robots
+3. [ ] Ocean and beach cleanup robots
+4. [ ] Space exploration + deep-sea robots
+5. [ ] Teaching + library robots
+6. [ ] Delivery + logistics robots
+7. [ ] Inspection robots (bridges, tunnels, power plants)
+8. [ ] Reforestation / planting robots
+
+Everyday areas (after/with the area batches H-K already queued):
+9. [ ] Smart home
+10. [ ] Pets
+11. [ ] Personal finance
+12. [ ] Housing
+13. [ ] Restaurants
+14. [ ] Bakeries
+15. [ ] Hotels
+16. [ ] Gyms
+17. [ ] Workshops / repair shops
+(Preventive health, education, elderly and children categories
+were already first in the testable-categories queue.)
+
+Technical base:
+18. [ ] OPC UA / Modbus shadow adapters (observe/simulate only,
+    never command industrial machines)
+19. [ ] Signable conformance report + SBOM / release verification
+20. [ ] Visual builder (drag blocks, no programming)
+21. [ ] Optional encrypted memory (opt-in)
+22. [ ] Plugin sandbox
+
+Real testing:
+23. [ ] 10-minute test kit for anyone + feedback loop
+24. [ ] Clickable visual simulation of each robot system
+
+Next increment after 34: farm / harvest robots (item 2),
+unless an already-queued area batch (H-K) is taken first by the
+owner's standing order — record the choice in the ledger.
