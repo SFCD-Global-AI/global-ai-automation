@@ -3,6 +3,7 @@
 [![Tests](https://github.com/SFCD-Global-AI/global-ai-automation-project/actions/workflows/tests.yml/badge.svg)](https://github.com/SFCD-Global-AI/global-ai-automation-project/actions/workflows/tests.yml)
 [![PyPI](https://img.shields.io/pypi/v/ai-automation-toolkit)](https://pypi.org/project/ai-automation-toolkit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Listed in ToolIndex](https://toolindex.org/badges/global-ai-automation.svg)](https://toolindex.org/tools/global-ai-automation/)
 
 **Pick your door:** [🏠 regular person](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
 [🏪 business owner](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
