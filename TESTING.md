@@ -9,11 +9,11 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,915 |
+| Automated tests | 3,929 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
-| Robot families (simulation) | 175 |
+| Robot families (simulation) | 193 |
 | Ideas implemented (100 + 1,000 + 540 + 800) | 2,440 |
 | Languages (essential phrases) | 275 |
 | Kaggle notebooks executed | 14 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,915 tests (2026-12-31; increment 22 local; the Kaggle rows
+- Current suite: 3,929 tests (2026-12-31; increment 23 local; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -431,11 +431,19 @@ events, safety gate checklist and materials logistics draft.
 self-check 6/6. Plan/simulation only; no real robot commanded.
 Full suite: 3,879 tests passing.
 
-## v3.1711.0 (2026-12-31, local)
+## v3.1710.0 (2026-12-31, local)
 
 Everyday areas increment 21: accessible botanical garden visit,
 community book exchange point, shovel observation log, shop
 entrance door handle checklist. 24 new tests in
 tests/test_everyday_areas.py (479 in the file); module
 self-check 82/82.
-Full suite: 3,915 tests passing.
+Full suite: 3,903 tests passing.
+
+## v3.1711.0 (2026-12-31, local)
+
+Increment 22: missing professions (12 families). Full suite: 3,915 tests passing.
+
+## v3.1712.0 (2026-12-31, local)
+
+Increment 23: remaining professions + ship captain/harbor pilot (18 families, 159 profession / 193 robot families). 14 new tests. Full suite: 3,929 tests passing.

@@ -27,8 +27,8 @@ def plan(family, task, **kw):
 
 class MissingProfessionsTests(unittest.TestCase):
     def test_counts(self):
-        self.assertEqual(robot_catalog()["count"], 175)
-        self.assertEqual(len(PROFESSION_FAMILIES), 141)
+        self.assertEqual(robot_catalog()["count"], 193)
+        self.assertEqual(len(PROFESSION_FAMILIES), 159)
     def test_new_families_present_grouped(self):
         grouped = profession_catalog()["professions"]
         self.assertIn("trades", grouped)

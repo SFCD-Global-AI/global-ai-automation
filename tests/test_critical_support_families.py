@@ -22,7 +22,7 @@ REFUSED = ["operate_reactor", "open_valve", "handle_nuclear_material",
 
 class CriticalSupportFamilies(unittest.TestCase):
     def test_catalog_163_plan_only_professional(self):
-        self.assertEqual(len(ROBOT_CATALOG), 175)
+        self.assertEqual(len(ROBOT_CATALOG), 193)
         for family in FAMILIES:
             profile = ROBOT_CATALOG[family]
             self.assertTrue(profile["plan_only"], family)
