@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,052 |
+| Automated tests | 4,067 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -493,6 +493,6 @@ Increment 32: batch G closing plan-template-only areas (insurance/family protect
 
 Increment 31: batch F closing plan-template-only areas (ports/airports/terminals, rail/metro, telecom/local networks, cooperatives/associations; 98/117 specific, 19 left). 5 new tests. Full suite: 3,987 tests passing.
 
-## v3.1725.0 (2026-12-31, local)
+## v3.1726.0 (2026-12-31, local)
 
-Increment 36 (owner queue item 3): ocean and beach cleanup robots (8 scenarios/10 roles; beach litter, floating harbour debris, river mouth, mangrove paths, ghost-gear report-only, coastal survey, sorting, post-storm), team plan + simulation + safety gate + disposal logistics draft, plan/shadow only, never handle oil/hazardous waste/sharps, touch wildlife/nests, enter surf, dive or burn waste. 15 new tests. Full suite: 4,052 tests passing.
+Increment 36 (owner queue item 3): ocean and beach cleanup robots (8 scenarios/10 roles; beach litter, floating harbour debris, river mouth, mangrove paths, ghost-gear report-only, coastal survey, sorting, post-storm), team plan + simulation + safety gate + disposal logistics draft, plan/shadow only, never handle oil/hazardous waste/sharps, touch wildlife/nests, enter surf, dive or burn waste. 15 new tests. Full suite: 4,067 tests passing.

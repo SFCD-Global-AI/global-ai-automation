@@ -41,6 +41,7 @@ Robot systems:
 1. [x] Hospital + eldercare robots — increment 34, v3.1723.0
 2. [x] Farm / harvest robots — increment 35, v3.1724.0
 3. [x] Ocean and beach cleanup robots — increment 36, v3.1725.0
+3b. [x] Sewer/drain inspection/cleaning robots (owner-approved addition) — increment 37, v3.1726.0
 4. [ ] Space exploration + deep-sea robots
 5. [ ] Teaching + library robots
 6. [ ] Delivery + logistics robots
