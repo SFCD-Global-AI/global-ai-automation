@@ -148,5 +148,24 @@ print(json.dumps({
         areas.cash_register_closing_checklist_draft_plan(
             expected_cash=200, counted_cash=200, card_total=150,
             other_total=50, owner_approved=True),
+    "market_visit":
+        areas.accessible_market_visit_checklist_plan(
+            "mercado de sabado", ["corredor largo"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "shade_rest_point":
+        areas.community_shade_rest_point_checklist_plan(
+            "sombra da praca", 20, 15,
+            official_sources=["official: defesa civil"],
+            features=["bancos", "rampa"]),
+    "fence_gate_log":
+        areas.fence_gate_observation_log_draft_plan(
+            [{"date": "2026-12-31", "fence_label": "cerca fundo",
+              "gate_label": "portao 1", "condition": "good"}],
+            owner_approved=True),
+    "shelf_restock":
+        areas.shelf_restock_checklist_draft_plan(
+            [{"name": "arroz", "shelf_qty": 2, "target_qty": 10,
+              "location_label": "prateleira 1"}],
+            owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

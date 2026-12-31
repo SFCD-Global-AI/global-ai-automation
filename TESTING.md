@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 3,612 |
+| Automated tests | 3,636 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -101,7 +101,7 @@ Package 3.1669.0 from PyPI, executed in Kaggle: 30 real-world situation cases pa
   calls in 0.25s; determinism verified. Found and fixed: missing
   `import time` broke ~15 supervised functions in valid use; forbidden
   synonyms expanded to ES/FR/DE. Shipped in v3.1666.0.
-- Current suite: 3,612 tests (2026-12-29 audit; the Kaggle rows
+- Current suite: 3,636 tests (2026-12-31; increment 10 local; the Kaggle rows
   above keep their dated historical numbers).
 
 ## How to test in 10 minutes — choose your task
@@ -336,3 +336,11 @@ water point, tool storage observation log, cash register closing.
 24 new tests in tests/test_everyday_areas.py (215 in the file);
 module self-check 38/38.
 Full suite: 3,612 tests passing.
+
+## v3.1699.0 (2026-12-31, local)
+
+Everyday areas increment 10: accessible market visit, community
+shade and rest point, fence and gate observation log, shelf
+restock checklist. 24 new tests in tests/test_everyday_areas.py
+(239 in the file); module self-check 42/42.
+Full suite: 3,636 tests passing.

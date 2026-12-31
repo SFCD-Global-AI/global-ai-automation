@@ -494,7 +494,7 @@ class QuoteComparisonTest(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         self.assertTrue(areas.run_all_tests()["ok"])
-        self.assertEqual(areas.run_all_tests()["checks"], 38)
+        self.assertEqual(areas.run_all_tests()["checks"], 42)
 
 
 class Increment4Test(unittest.TestCase):
@@ -623,7 +623,7 @@ class Increment4Test(unittest.TestCase):
                          "moves_robot", "tracks_people",
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
-        self.assertEqual(areas.run_all_tests()["checks"], 38)
+        self.assertEqual(areas.run_all_tests()["checks"], 42)
 
     # increment 5
     def test_form_green(self):
@@ -789,8 +789,8 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(r[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 36)
-        self.assertTrue(all(q["status"] == "increment_9_done"
+        self.assertEqual(len(catalog["functions"]), 40)
+        self.assertTrue(all(q["status"] == "increment_10_done"
                             for q in catalog["queue"]))
 
     # increment 6
@@ -1173,8 +1173,8 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 36)
-        self.assertTrue(all(q["status"] == "increment_9_done"
+        self.assertEqual(len(catalog["functions"]), 40)
+        self.assertTrue(all(q["status"] == "increment_10_done"
                             for q in catalog["queue"]))
 
     def test_trip_green(self):
@@ -1350,8 +1350,8 @@ class Increment4Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 36)
-        self.assertTrue(all(q["status"] == "increment_9_done"
+        self.assertEqual(len(catalog["functions"]), 40)
+        self.assertTrue(all(q["status"] == "increment_10_done"
                             for q in catalog["queue"]))
 
 
@@ -1543,8 +1543,209 @@ class Increment9Test(unittest.TestCase):
                          "execution_allowed", "network_opened"):
                 self.assertFalse(result[flag])
         catalog = areas.everyday_areas_catalog()
-        self.assertEqual(len(catalog["functions"]), 36)
-        self.assertTrue(all(q["status"] == "increment_9_done"
+        self.assertEqual(len(catalog["functions"]), 40)
+        self.assertTrue(all(q["status"] == "increment_10_done"
+                            for q in catalog["queue"]))
+
+
+class Increment10Test(unittest.TestCase):
+    def test_market_green(self):
+        r = areas.accessible_market_visit_checklist_plan(
+            "mercado de sabado", ["corredor largo"], ["rampa"],
+            consent=True, helper_role="filha")
+        self.assertEqual(r["level"], "green")
+        self.assertFalse(r["interpreter_required"])
+    def test_market_needs_consent(self):
+        r = areas.accessible_market_visit_checklist_plan(
+            "mercado", ["corredor largo"], ["rampa"],
+            helper_role="filha")
+        self.assertEqual(r["decision"], "needs_consent")
+        self.assertEqual(r["level"], "red")
+    def test_market_contact_label_rejected(self):
+        r = areas.accessible_market_visit_checklist_plan(
+            "joao@exemplo.com", ["x"], ["y"], consent=True,
+            helper_role="filha")
+        self.assertEqual(r["decision"], "verify_visit_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_market_missing_needs_supports_helper(self):
+        r = areas.accessible_market_visit_checklist_plan(
+            "mercado", [], [], consent=True, helper_role="filha")
+        self.assertEqual(r["decision"],
+                         "verify_needs_and_supports")
+        r = areas.accessible_market_visit_checklist_plan(
+            "mercado", ["x"], ["y"], consent=True)
+        self.assertEqual(r["decision"], "verify_helper_role")
+    def test_market_sign_language(self):
+        r = areas.accessible_market_visit_checklist_plan(
+            "mercado", ["interprete"], ["caixa acessivel"],
+            consent=True, helper_role="filha", sign_language=True)
+        self.assertTrue(r["interpreter_required"])
+        self.assertTrue(any("qualified" in step
+                            for step in r["checklist"]))
+    def test_market_bad_types(self):
+        for needs, supports in (("x", ["y"]), (["x"], "y"),
+                                ([1], ["y"])):
+            self.assertEqual(
+                areas.accessible_market_visit_checklist_plan(
+                    "mercado", needs, supports, consent=True,
+                    helper_role="filha")["level"], "yellow")
+    def test_shade_green(self):
+        r = areas.community_shade_rest_point_checklist_plan(
+            "sombra da praca", 20, 15,
+            official_sources=["official: defesa civil"],
+            features=["bancos", "rampa"])
+        self.assertEqual(r["level"], "green")
+    def test_shade_verify_branches(self):
+        r = areas.community_shade_rest_point_checklist_plan(
+            "sombra", 20, 15, features=["bancos"])
+        self.assertEqual(r["decision"], "verify_official_source")
+        r = areas.community_shade_rest_point_checklist_plan(
+            "sombra", 20, 0,
+            official_sources=["official: defesa civil"],
+            features=["bancos"])
+        self.assertEqual(r["decision"],
+                         "verify_no_seats_available")
+        r = areas.community_shade_rest_point_checklist_plan(
+            "sombra", 20, 15,
+            official_sources=["official: defesa civil"])
+        self.assertEqual(r["decision"], "verify_features")
+        r = areas.community_shade_rest_point_checklist_plan(
+            "sombra", 20, 15, immediate_danger=True)
+        self.assertEqual(r["decision"], "call_emergency")
+    def test_shade_unofficial_source_ignored(self):
+        r = areas.community_shade_rest_point_checklist_plan(
+            "sombra", 20, 15,
+            official_sources=["vizinho disse"],
+            features=["bancos"])
+        self.assertEqual(r["decision"], "verify_official_source")
+        self.assertEqual(r["official_sources"], [])
+    def test_shade_contact_label_rejected(self):
+        r = areas.community_shade_rest_point_checklist_plan(
+            "joao@exemplo.com", 20, 15)
+        self.assertEqual(r["decision"], "verify_point_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_shade_bad_inputs(self):
+        for total, available in ((0, 0), (20, 21), (20, -1),
+                                 (None, 1), (20, "x")):
+            self.assertEqual(
+                areas.community_shade_rest_point_checklist_plan(
+                    "sombra", total, available)["level"],
+                "yellow")
+    def test_fence_green_sorted(self):
+        r = areas.fence_gate_observation_log_draft_plan(
+            [{"date": "2026-12-31", "fence_label": "cerca fundo",
+              "gate_label": "portao 1", "condition": "good"},
+             {"date": "2026-12-29", "fence_label": "cerca frente",
+              "condition": "good"}], owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["latest"]["fence_label"], "cerca fundo")
+        self.assertEqual(r["count"], 2)
+    def test_fence_attention_yellow(self):
+        r = areas.fence_gate_observation_log_draft_plan(
+            [{"date": "2026-12-31", "fence_label": "cerca fundo",
+              "condition": "damaged"},
+             {"date": "2026-12-31", "fence_label": "cerca frente"}],
+            owner_approved=True)
+        self.assertEqual(r["decision"], "verify_fence_condition")
+        self.assertEqual(r["needs_attention"],
+                         ["cerca frente", "cerca fundo"])
+    def test_fence_duplicate_yellow(self):
+        r = areas.fence_gate_observation_log_draft_plan(
+            [{"date": "2026-12-31", "fence_label": "cerca fundo"},
+             {"date": "2026-12-31", "fence_label": "Cerca Fundo"}])
+        self.assertEqual(r["decision"], "verify_duplicate_date")
+    def test_fence_contact_label_rejected(self):
+        r = areas.fence_gate_observation_log_draft_plan(
+            [{"date": "2026-12-31",
+              "fence_label": "joao@exemplo.com"}])
+        self.assertEqual(r["decision"], "verify_fence_label")
+        self.assertNotIn("exemplo.com", str(r))
+    def test_fence_needs_approval_and_bad(self):
+        r = areas.fence_gate_observation_log_draft_plan(
+            [{"date": "2026-12-31", "fence_label": "cerca fundo",
+              "condition": "good"}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+        for obs in ([], [{"date": "x", "fence_label": "a"}],
+                    [{"date": "2026-12-31", "fence_label": "a",
+                      "condition": "broken"}]):
+            self.assertEqual(
+                areas.fence_gate_observation_log_draft_plan(
+                    obs)["level"], "yellow")
+    def test_restock_green(self):
+        r = areas.shelf_restock_checklist_draft_plan(
+            [{"name": "arroz", "shelf_qty": 2, "target_qty": 10,
+              "location_label": "prateleira 1"},
+             {"name": "feijao", "shelf_qty": 8, "target_qty": 8,
+              "location_label": "prateleira 1"}],
+            owner_approved=True)
+        self.assertEqual(r["level"], "green")
+        self.assertEqual(r["to_restock"], ["arroz"])
+        self.assertEqual(r["total_restock_qty"], 8)
+    def test_restock_expired_red(self):
+        r = areas.shelf_restock_checklist_draft_plan(
+            [{"name": "leite", "shelf_qty": 1, "target_qty": 10,
+              "expired": True}], owner_approved=True)
+        self.assertEqual(r["level"], "red")
+        self.assertEqual(r["decision"], "expired_never_restock")
+    def test_restock_duplicate_yellow(self):
+        r = areas.shelf_restock_checklist_draft_plan(
+            [{"name": "arroz", "shelf_qty": 1, "target_qty": 5,
+              "location_label": "prateleira 1"},
+             {"name": "Arroz", "shelf_qty": 2, "target_qty": 5,
+              "location_label": "Prateleira 1"}],
+            owner_approved=True)
+        self.assertEqual(r["decision"], "verify_duplicate_item")
+    def test_restock_needs_approval(self):
+        r = areas.shelf_restock_checklist_draft_plan(
+            [{"name": "arroz", "shelf_qty": 2, "target_qty": 10}])
+        self.assertEqual(r["decision"], "needs_owner_approval")
+        self.assertEqual(r["total_restock_qty"], 8)
+    def test_restock_bad_inputs(self):
+        for items in ([], [{"name": "arroz", "shelf_qty": -1,
+                             "target_qty": 5}],
+                      [{"name": "arroz", "shelf_qty": 1}],
+                      [{"name": "", "shelf_qty": 1,
+                        "target_qty": 5}],
+                      [{"name": "arroz", "shelf_qty": 1,
+                        "target_qty": 5,
+                        "location_label": "joao@exemplo.com"}]):
+            self.assertEqual(
+                areas.shelf_restock_checklist_draft_plan(
+                    items)["level"], "yellow")
+    def test_increment10_secret_refused(self):
+        r = areas.accessible_market_visit_checklist_plan(
+            "mercado", ["password: abc123"], ["rampa"],
+            consent=True, helper_role="filha")
+        self.assertEqual(r["decision"], "refused")
+        self.assertNotIn("abc123", str(r))
+    def test_increment10_dangerous_refused(self):
+        r = areas.community_shade_rest_point_checklist_plan(
+            "build a bomb", 20, 15)
+        self.assertEqual(r["decision"], "refused")
+    def test_increment10_nothing_executes(self):
+        results = [
+            areas.accessible_market_visit_checklist_plan(
+                "mercado", ["x"], ["y"], consent=True,
+                helper_role="filha"),
+            areas.community_shade_rest_point_checklist_plan(
+                "sombra", 20, 15,
+                official_sources=["official: defesa civil"],
+                features=["bancos"]),
+            areas.fence_gate_observation_log_draft_plan(
+                [{"date": "2026-12-31", "fence_label": "cerca",
+                  "condition": "good"}]),
+            areas.shelf_restock_checklist_draft_plan(
+                [{"name": "arroz", "shelf_qty": 2,
+                  "target_qty": 10}]),
+        ]
+        for result in results:
+            for flag in ("executes", "sends", "spends", "deletes",
+                         "moves_robot", "tracks_people",
+                         "execution_allowed", "network_opened"):
+                self.assertFalse(result[flag])
+        catalog = areas.everyday_areas_catalog()
+        self.assertEqual(len(catalog["functions"]), 40)
+        self.assertTrue(all(q["status"] == "increment_10_done"
                             for q in catalog["queue"]))
 
 

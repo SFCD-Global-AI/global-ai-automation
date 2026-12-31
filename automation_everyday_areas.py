@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1698.0"
+__version__ = "3.1699.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -55,6 +55,10 @@ __all__ = [
     "community_water_point_checklist_plan",
     "tool_storage_observation_log_draft_plan",
     "cash_register_closing_checklist_draft_plan",
+    "accessible_market_visit_checklist_plan",
+    "community_shade_rest_point_checklist_plan",
+    "fence_gate_observation_log_draft_plan",
+    "shelf_restock_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -69,14 +73,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_9_done",
-     "next": "accessible market visit checklist, consent"},
-    {"area": "civil_emergencies", "status": "increment_9_done",
-     "next": "community shade and rest point checklist, official"},
-    {"area": "family_farming", "status": "increment_9_done",
-     "next": "fence and gate observation log draft, owner"},
-    {"area": "small_shops", "status": "increment_9_done",
-     "next": "shelf restock checklist draft, owner"},
+    {"area": "accessibility", "status": "increment_10_done",
+     "next": "accessible park visit checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_10_done",
+     "next": "community first-aid point checklist, official"},
+    {"area": "family_farming", "status": "increment_10_done",
+     "next": "irrigation hose observation log draft, owner"},
+    {"area": "small_shops", "status": "increment_10_done",
+     "next": "customer queue checklist draft, owner"},
 )
 
 
@@ -172,7 +176,11 @@ def everyday_areas_catalog():
                        "accessible_library_visit_checklist_plan",
                        "community_water_point_checklist_plan",
                        "tool_storage_observation_log_draft_plan",
-                       "cash_register_closing_checklist_draft_plan"],
+                       "cash_register_closing_checklist_draft_plan",
+                       "accessible_market_visit_checklist_plan",
+                       "community_shade_rest_point_checklist_plan",
+                       "fence_gate_observation_log_draft_plan",
+                       "shelf_restock_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -2694,6 +2702,297 @@ def cash_register_closing_checklist_draft_plan(
                    plan_hash=_hash(values))
 
 
+def accessible_market_visit_checklist_plan(
+        visit_label, needs=None, supports=None, consent=False,
+        helper_role="", sign_language=False):
+    """Accessible market visit checklist. Consent first.
+
+    Checklist only: nothing is bought, paid or ordered, no card,
+    PIN or document number is collected, nobody is tracked or
+    located. Labels only; the person chooses the visit and
+    confirms accessibility with the market's official channel.
+    """
+    refused = _guard(visit_label, needs, supports, helper_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(visit_label, str) or not visit_label.strip() \
+            or _CONTACT_RE.search(visit_label):
+        return _result("yellow", "verify_visit_label",
+                       detail="use a short label only; no card, "
+                              "document or contact data")
+    needs = needs or []
+    supports = supports or []
+    for value, name in ((needs, "needs"), (supports, "supports")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if not isinstance(helper_role, str):
+        return _result("yellow", "verify",
+                       detail="helper_role is a role label")
+    steps = ["person chooses day, time, list and who comes along",
+             "confirm step-free entry, wide aisles, accessible "
+             "checkout and toilet with the market's official "
+             "channel",
+             "plan rest breaks and a quieter time when the "
+             "person wants one",
+             "card, PIN and documents stay with the person; "
+             "the person pays, or asks for help, themselves",
+             "nothing is bought, paid or ordered here; "
+             "nobody is tracked or located"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if not needs or not supports:
+        level, decision = "yellow", "verify_needs_and_supports"
+    elif not helper_role.strip():
+        level, decision = "yellow", "verify_helper_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, visit=visit_label.strip()[:80],
+                   needs=[n.strip()[:120] for n in needs],
+                   supports=[x.strip()[:80] for x in supports],
+                   helper_role=helper_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="checklist only; nothing bought, paid or "
+                        "ordered; no card, PIN or document data; "
+                        "nobody tracked or located; labels only",
+                   plan_hash=_hash([visit_label, needs, supports,
+                                    helper_role, sign_language]))
+
+
+def community_shade_rest_point_checklist_plan(
+        point_label, seats_total=None, seats_available=None,
+        official_sources=None, features=None,
+        immediate_danger=False):
+    """Community shade and rest point checklist, official only.
+
+    Opening, hours and rules come only from a named official
+    source (official: ...). Nobody is registered, tracked or
+    located; no medical advice or treatment is given here; a
+    person who feels unwell is directed to a qualified
+    professional or the local emergency service.
+    """
+    refused = _guard(point_label, official_sources, features)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if not isinstance(point_label, str) or not point_label.strip() \
+            or _CONTACT_RE.search(point_label):
+        return _result("yellow", "verify_point_label",
+                       detail="use a short label only; no contact "
+                              "or personal data")
+    total = _num(seats_total)
+    available = _num(seats_available)
+    if total is None or available is None or total <= 0 or \
+            available < 0 or available > total:
+        return _result("yellow", "verify_seats",
+                       detail="seats_total > 0 and available "
+                              "within the total required")
+    sources = official_sources or []
+    features = features or []
+    for value, name in ((sources, "official_sources"),
+                        (features, "features")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    steps = ["opening, hours and rules only from the named "
+             "official source",
+             "real shade, seating, step-free access and clear "
+             "space to arrive and leave",
+             "drinking water only when an official source "
+             "confirms it; never promise water here",
+             "nobody is registered by name; named volunteer "
+             "reports faults through the official channel",
+             "a person who feels unwell is directed to a "
+             "qualified professional or emergency service; "
+             "no medical advice or treatment here"]
+    if not official:
+        level, decision = "yellow", "verify_official_source"
+    elif available == 0:
+        level, decision = "yellow", "verify_no_seats_available"
+    elif not features:
+        level, decision = "yellow", "verify_features"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, point=point_label.strip()[:80],
+                   seats_total=total, seats_available=available,
+                   official_sources=official,
+                   features=[f.strip()[:80] for f in features
+                             if f.strip()],
+                   checklist=steps,
+                   note="checklist only; official sources only; "
+                        "nobody registered, tracked or located; "
+                        "no medical advice or treatment here",
+                   plan_hash=_hash([point_label, total, available,
+                                    official, features]))
+
+
+def fence_gate_observation_log_draft_plan(
+        observations, owner_approved=False):
+    """Fence and gate observation log draft from owner notes.
+
+    Records owner-entered observations only: no repair,
+    construction or electrical advice or instruction. Damaged,
+    needs-repair or unknown condition verifies with the owner;
+    duplicate date/label verifies; nothing is moved, repaired,
+    bought or sent.
+    """
+    refused = _guard(observations)
+    if refused:
+        return refused
+    if not isinstance(observations, (list, tuple)) or \
+            not observations:
+        return _result("yellow", "verify",
+                       detail="list owner observations with date "
+                              "and fence or gate label")
+    rows, seen = [], set()
+    for obs in observations:
+        if not isinstance(obs, dict):
+            return _result("yellow", "verify",
+                           detail="each observation is an object")
+        try:
+            day = date.fromisoformat(obs.get("date"))
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="date must be YYYY-MM-DD")
+        label = obs.get("fence_label")
+        gate = obs.get("gate_label", "")
+        note = obs.get("note", "")
+        condition = obs.get("condition", "unknown")
+        if not isinstance(label, str) or not label.strip() or \
+                _CONTACT_RE.search(label) or \
+                not isinstance(gate, str) or \
+                _CONTACT_RE.search(gate) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_fence_label",
+                           detail="short labels/notes only; no "
+                                  "contact or personal data")
+        if condition not in ("good", "needs_repair", "damaged",
+                             "unknown"):
+            return _result("yellow", "verify",
+                           detail="condition must be good, "
+                                  "needs_repair, damaged or "
+                                  "unknown")
+        key = (day, label.strip().lower())
+        if key in seen:
+            return _result("yellow", "verify_duplicate_date",
+                           detail="two observations for one fence "
+                                  "label on one date; owner "
+                                  "confirms which one")
+        seen.add(key)
+        rows.append({"date": day.isoformat(),
+                     "fence_label": label.strip()[:80],
+                     "gate_label": gate.strip()[:80],
+                     "condition": condition,
+                     "note": note.strip()[:160]})
+    rows.sort(key=lambda r: (r["date"], r["fence_label"]))
+    attention = [r["fence_label"] for r in rows
+                 if r["condition"] != "good"]
+    if attention:
+        level, decision = "yellow", "verify_fence_condition"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, observations=rows,
+                   latest=rows[-1], count=len(rows),
+                   needs_attention=attention,
+                   note="log draft only; owner notes; no repair, "
+                        "construction or electrical advice or "
+                        "instruction; nothing moved, repaired, "
+                        "bought or sent",
+                   plan_hash=_hash(rows))
+
+
+def shelf_restock_checklist_draft_plan(
+        items, owner_approved=False):
+    """Shelf restock checklist draft. Owner approves.
+
+    Shelf quantity versus owner target only: the draft lists how
+    much would bring each shelf to target; duplicates verify;
+    expired items are red and never restocked or sold. Nothing
+    is moved, ordered, paid or sent here.
+    """
+    refused = _guard(items)
+    if refused:
+        return refused
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify",
+                       detail="list items for the shelf")
+    rows, expired, duplicates = [], [], []
+    seen = set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify",
+                           detail="each item is an object")
+        name = item.get("name")
+        shelf = _num(item.get("shelf_qty"))
+        target = _num(item.get("target_qty"))
+        location = item.get("location_label", "")
+        if not isinstance(name, str) or not name.strip() or \
+                shelf is None or target is None or \
+                shelf < 0 or target < 0:
+            return _result("yellow", "verify",
+                           detail="name, shelf_qty >= 0 and "
+                                  "target_qty >= 0 required")
+        if not isinstance(location, str) or \
+                _CONTACT_RE.search(location):
+            return _result("yellow", "verify_location_label",
+                           detail="location is a short label only")
+        label = name.strip()[:80]
+        key = (label.lower(), location.strip().lower())
+        if key in seen:
+            duplicates.append(label)
+        seen.add(key)
+        is_expired = item.get("expired") is True
+        if is_expired:
+            expired.append(label)
+        rows.append({"name": label, "shelf_qty": shelf,
+                     "target_qty": target,
+                     "restock_qty": max(target - shelf, 0),
+                     "location_label": location.strip()[:80],
+                     "expired": is_expired})
+    if expired:
+        level, decision = "red", "expired_never_restock"
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_item"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision, items=rows, expired=expired,
+                   duplicates=duplicates,
+                   to_restock=[r["name"] for r in rows
+                               if r["restock_qty"] > 0],
+                   total_restock_qty=sum(r["restock_qty"]
+                                         for r in rows),
+                   checklist=["count the shelf before restocking; "
+                              "expired items never back on sale",
+                              "oldest valid stock in front, new "
+                              "stock behind, labels facing out",
+                              "owner approves before anything is "
+                              "moved, ordered or paid",
+                              "note the final shelf in writing "
+                              "for the owner"],
+                   note="checklist draft only; nothing moved, "
+                        "ordered, paid or sent",
+                   plan_hash=_hash(rows))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -2839,5 +3138,20 @@ def run_all_tests():
     checks.append(cash_register_closing_checklist_draft_plan(
         expected_cash=200, counted_cash=190)
         ["decision"] == "verify_cash_difference")
+    checks.append(accessible_market_visit_checklist_plan(
+        "mercado de sabado", ["corredor largo"], ["rampa"],
+        consent=True, helper_role="filha")["level"] == "green")
+    checks.append(community_shade_rest_point_checklist_plan(
+        "sombra da praca", 20, 15,
+        official_sources=["official: defesa civil"],
+        features=["bancos"])["level"] == "green")
+    checks.append(fence_gate_observation_log_draft_plan(
+        [{"date": "2026-12-31", "fence_label": "cerca do fundo",
+          "gate_label": "portao 1", "condition": "good"}],
+        owner_approved=True)["level"] == "green")
+    checks.append(shelf_restock_checklist_draft_plan(
+        [{"name": "arroz", "shelf_qty": 2, "target_qty": 10,
+          "location_label": "prateleira 1"}],
+        owner_approved=True)["total_restock_qty"] == 8)
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}
