@@ -335,14 +335,47 @@ Example: `examples/everyday_areas_demo.py`
   damaged/slippery/unknown mats verify; owner approves before
   anything is cleaned, replaced, bought, paid, moved or sent.
 
+## Increment 15 (v3.1704.0)
+
+- **Accessibility** —
+  `accessible_cinema_visit_checklist_plan`: accessible cinema
+  visit checklist with explicit consent; labels only, never a
+  card, document or contact data; step-free entry, accessible
+  seating/toilet, hearing loop, captions/subtitles, audio
+  description, large print and relaxed screening when offered
+  confirmed with the cinema's official channel; qualified
+  sign-language interpreter when requested, never invented
+  signs; nothing booked or paid, nobody tracked.
+- **Civil emergencies** —
+  `community_shower_point_checklist_plan`: community shower
+  point checklist; opening/hours/rules and water/hygiene
+  guidance only from a named official source, broken showers
+  verify and stay out of use until the responsible team clears
+  them, repair/plumbing/electrical work never done or instructed
+  here, nobody registered/tracked/located; immediate danger =
+  call local emergency services.
+- **Family farming** —
+  `storage_bin_observation_log_draft_plan`: storage bin
+  observation log draft from owner notes, damaged/
+  needs-attention/unknown bins verify, duplicate date/label
+  verifies; no storage, food-safety, chemical, transport or
+  sale advice or dosage.
+- **Small shops** —
+  `shop_doorway_lighting_checklist_draft_plan`: shop doorway
+  lighting checklist draft, duplicate light verifies,
+  damaged/flickering/unknown lights verify with the owner and a
+  qualified professional; electrical work never done or
+  instructed here; owner approves before anything is cleaned,
+  repaired, replaced, bought, paid, moved or sent.
+
 ## Next increments (one at a time, with tests)
 
-- Accessibility: accessible cinema visit checklist, consent.
-- Civil emergencies: community shower point checklist,
+- Accessibility: accessible stadium visit checklist, consent.
+- Civil emergencies: community handwashing point checklist,
   official sources only.
-- Family farming: storage bin observation log draft, owner
+- Family farming: watering can observation log draft, owner
   notes.
-- Small shops: shop doorway lighting checklist draft, owner
+- Small shops: shop window sign checklist draft, owner
   approves.
 
 ## Em português simples

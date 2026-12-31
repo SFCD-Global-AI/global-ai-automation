@@ -242,5 +242,23 @@ print(json.dumps({
         areas.shop_entrance_mat_checklist_draft_plan(
             [{"mat_label": "tapete da porta", "condition": "good",
               "location_label": "entrada"}], owner_approved=True),
+    "cinema_visit":
+        areas.accessible_cinema_visit_checklist_plan(
+            "cinema de sabado", ["legenda"], ["rampa"],
+            consent=True, helper_role="filha"),
+    "shower_point":
+        areas.community_shower_point_checklist_plan(
+            "chuveiro da praca", 6, 6,
+            official_sources=["official: defesa civil"],
+            features=["bancos"]),
+    "storage_bin_log":
+        areas.storage_bin_observation_log_draft_plan(
+            [{"date": "2026-12-31", "bin_label": "recipiente 1",
+              "contents_label": "milho", "condition": "good"}],
+            owner_approved=True),
+    "doorway_lighting":
+        areas.shop_doorway_lighting_checklist_draft_plan(
+            [{"light_label": "luz da porta", "condition": "good",
+              "location_label": "entrada"}], owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

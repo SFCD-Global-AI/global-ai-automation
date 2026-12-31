@@ -3,7 +3,7 @@
 [![Tests](https://github.com/SFCD-Global-AI/global-ai-automation-project/actions/workflows/tests.yml/badge.svg)](https://github.com/SFCD-Global-AI/global-ai-automation-project/actions/workflows/tests.yml)
 [![PyPI](https://img.shields.io/pypi/v/ai-automation-toolkit)](https://pypi.org/project/ai-automation-toolkit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Listed in ToolIndex](https://toolindex.org/badges/global-ai-automation.svg)](https://toolindex.org/tools/global-ai-automation/)
+[![Listed in ToolIndex](https://img.shields.io/badge/ToolIndex-listed-0e7c86)](https://sfcd-global-ai.github.io/toolindex/)
 
 **Pick your door:** [🏠 regular person](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
 [🏪 business owner](https://sfcd-global-ai.github.io/global-ai-automation-project/) ·
@@ -13,7 +13,7 @@
 
 **Test in 10 minutes — choose your task:** open the demo (no install) and pick the task that looks like your life: small shop, home & family, school, health & caregiver, farm, accessibility or disaster plan. One task is your 10 minutes; each shows green/yellow/red and the approval stop. Then tell us in 3 answers on the testers issue. Step-by-step guide: [QUICK_TEST.md](QUICK_TEST.md) (PT/EN). Demo tasks in English/Português/Español, offline, with reading settings: [DEMO_ACCESSIBILITY.md](DEMO_ACCESSIBILITY.md).
 
-**Public test scoreboard:** 3,732 automated tests · 3,944 recipes · 124 everyday
+**Public test scoreboard:** 3,756 automated tests · 3,944 recipes · 124 everyday
 scenarios (62 + 62 pack 2) · 62 real-world situations · 163 robot families (simulation) · 275
 languages · 18 Kaggle notebooks executed · 93% coverage on Kaggle. In the demo
 you can also try to break it, watch one whole simulated day, compare
@@ -28,7 +28,7 @@ prices, pages, content, files online) and in everyday real life (home,
 study, work, small business, routines, errands) — safely, with a human
 always in control.
 
-**Status:** early (3.1703.0; 3944 recipes, 3732 tests, 163 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
+**Status:** early (3.1704.0; 3944 recipes, 3756 tests, 163 robot families, 2,440 ideas, 275 languages; essential phrases, not full UI translation), built in the open. Anyone can add a
 new automation as a *recipe* (see below) — contributions welcome from
 programmers everywhere: new recipes, translations, tests and ideas.
 
