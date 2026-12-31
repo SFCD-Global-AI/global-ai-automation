@@ -1,0 +1,94 @@
+name: Extract Snapshot v3.1720
+
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-snapshot.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preserve README badges from current repo
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          readme = pathlib.Path('README.md').read_text(encoding='utf-8', errors='ignore')
+          badges = []
+          for line in readme.splitlines():
+              low = line.lower()
+              if 'badge' in low or 'shields.io' in low or 'toolindex' in low or 'actions/workflows' in low:
+                  if line.strip() and line.strip() not in badges:
+                      badges.append(line.strip())
+          pathlib.Path('/tmp/badges.txt').write_text('\n'.join(badges), encoding='utf-8')
+          print('Preserved badge lines:', len(badges))
+          for b in badges:
+              print(b)
+          PY
+
+      - name: Extract snapshot zip
+        run: |
+          ls -la *.zip
+          unzip -o global-ai-automation-v3.1720.zip -d /tmp/snapshot
+          echo "--- snapshot top level ---"
+          ls -la /tmp/snapshot | head -n 100
+          if [ -d /tmp/snapshot/global-ai-automation-project ]; then
+            SRC=/tmp/snapshot/global-ai-automation-project
+          elif [ $(find /tmp/snapshot -maxdepth 1 -mindepth 1 -type d | wc -l) -eq 1 ] && [ ! -f /tmp/snapshot/README.md ]; then
+            SRC=$(find /tmp/snapshot -maxdepth 1 -mindepth 1 -type d | head -n1)
+          else
+            SRC=/tmp/snapshot
+          fi
+          echo "SRC=$SRC"
+          rsync -a --delete --exclude '.git/' --exclude '.github/workflows/extract-snapshot.yml' --exclude 'global-ai-automation-v3.1720.zip' "$SRC"/ ./
+
+      - name: Restore badges into README if missing
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          badges_path = pathlib.Path('/tmp/badges.txt')
+          readme_path = pathlib.Path('README.md')
+          if badges_path.exists() and readme_path.exists():
+              badges = [l for l in badges_path.read_text(encoding='utf-8').splitlines() if l.strip()]
+              text = readme_path.read_text(encoding='utf-8', errors='ignore')
+              missing = [b for b in badges if b not in text]
+              if missing:
+                  lines = text.splitlines()
+                  insert_at = 1 if lines and lines[0].startswith('#') else 0
+                  block = ['', *missing, '']
+                  lines[insert_at:insert_at] = block
+                  readme_path.write_text('\n'.join(lines) + ('\n' if not text.endswith('\n') else ''), encoding='utf-8')
+                  print('Restored', len(missing), 'badge lines')
+              else:
+                  print('All preserved badges already present')
+          PY
+          grep -n -i -E 'badge|shields|toolindex|3987|3.1720' README.md | head -n 80 || true
+
+      - name: Remove old snapshot zips and this workflow
+        run: |
+          ls *.zip 2>/dev/null || true
+          for z in *.zip; do
+            [ "$z" = "global-ai-automation-v3.1720.zip" ] || rm -f "$z"
+          done
+          rm -f .github/workflows/extract-snapshot.yml
+          ls -la | head -n 80
+
+      - name: Commit extracted snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -n 200
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 1
+          fi
+          git commit -m "Release v3.1720.0 (3987 tests)"
+          git push
