@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,099 |
+| Automated tests | 4,115 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -504,3 +504,7 @@ Increment 38 (owner queue item 4): space exploration + deep-sea robots (8 scenar
 ## v3.1728.0 (2026-12-31, local)
 
 Increment 39 (owner queue item 5): teaching + library robots (8 scenarios/10 roles; classroom assistant, homework club, language practice, lab prep sealed materials, shelving, reading room, returns sorting, storytime), teaching/library domains strictly apart (tested), team plan + simulation + safety gate + materials logistics draft, plan/shadow only, never teach/supervise alone, grade/discipline, record children, censor books or handle rare archives. 16 new tests. Full suite: 4,099 tests passing.
+
+## v3.1729.0 (2026-12-31, local)
+
+Increment 40 (owner queue item 6): delivery + logistics robots (8 scenarios/10 roles; warehouse picking, returns sorting, cold-chain packing, locker loading, sidewalk delivery, rural drone support, grocery handover, sealed pharmacy delivery), warehouse/last-mile domains strictly apart (tested), team plan + simulation + safety gate + sealed parcel logistics draft, plan/shadow only, never drive public roads, fly drones, open parcels, enter homes, operate forklifts or carry hazardous goods. 16 new tests. Full suite: 4,115 tests passing.

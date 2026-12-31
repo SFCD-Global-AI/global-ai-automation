@@ -44,7 +44,7 @@ Robot systems:
 3b. [x] Sewer/drain inspection/cleaning robots (owner-approved addition) — increment 37, v3.1726.0
 4. [x] Space exploration + deep-sea robots — increment 38, v3.1727.0
 5. [x] Teaching + library robots — increment 39, v3.1728.0
-6. [ ] Delivery + logistics robots
+6. [x] Delivery + logistics robots — increment 40, v3.1729.0
 7. [ ] Inspection robots (bridges, tunnels, power plants)
 8. [ ] Reforestation / planting robots
 
