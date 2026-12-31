@@ -335,5 +335,24 @@ print(json.dumps({
             [{"handrail_label": "corrimao da entrada",
               "condition": "good", "location_label": "entrada"}],
             owner_approved=True),
+    "botanical_garden_visit":
+        areas.accessible_botanical_garden_visit_checklist_plan(
+            "jardim botanico de sabado", ["caminho sem degrau"],
+            ["rampa"], consent=True, helper_role="filha"),
+    "book_exchange_point":
+        areas.community_book_exchange_point_checklist_plan(
+            "troca de livros da praca", 40, 40,
+            official_sources=["official: defesa civil"],
+            features=["bancos"]),
+    "shovel_log":
+        areas.shovel_observation_log_draft_plan(
+            [{"date": "2026-12-31", "shovel_label": "pa 1",
+              "area_label": "horta", "condition": "good"}],
+            owner_approved=True),
+    "entrance_door_handle":
+        areas.shop_entrance_door_handle_checklist_draft_plan(
+            [{"handle_label": "macaneta da porta",
+              "condition": "good", "location_label": "entrada"}],
+            owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))

@@ -17,7 +17,7 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1709.0"
+__version__ = "3.1710.0"
 
 __all__ = [
     "QUEUE", "everyday_areas_catalog",
@@ -95,6 +95,10 @@ __all__ = [
     "community_seed_library_point_checklist_plan",
     "rake_observation_log_draft_plan",
     "shop_entrance_handrail_checklist_draft_plan",
+    "accessible_botanical_garden_visit_checklist_plan",
+    "community_book_exchange_point_checklist_plan",
+    "shovel_observation_log_draft_plan",
+    "shop_entrance_door_handle_checklist_draft_plan",
     "run_all_tests",
 ]
 
@@ -109,14 +113,14 @@ _SECRET_RE = re.compile(
     r"private[_-]?key|bearer\s+\S+|sk-[A-Za-z0-9]{8,})", re.I)
 
 QUEUE = (
-    {"area": "accessibility", "status": "increment_19_done",
-     "next": "accessible botanical garden visit checklist, consent"},
-    {"area": "civil_emergencies", "status": "increment_19_done",
-     "next": "community book exchange point checklist, official"},
-    {"area": "family_farming", "status": "increment_19_done",
-     "next": "shovel observation log draft, owner"},
-    {"area": "small_shops", "status": "increment_19_done",
-     "next": "shop entrance door handle checklist draft, owner"},
+    {"area": "accessibility", "status": "increment_21_done",
+     "next": "accessible planetarium visit checklist, consent"},
+    {"area": "civil_emergencies", "status": "increment_21_done",
+     "next": "community clothing exchange point checklist, official"},
+    {"area": "family_farming", "status": "increment_21_done",
+     "next": "garden fork observation log draft, owner"},
+    {"area": "small_shops", "status": "increment_21_done",
+     "next": "shop entrance step checklist draft, owner"},
 )
 
 
@@ -252,7 +256,11 @@ def everyday_areas_catalog():
                        "accessible_aquarium_visit_checklist_plan",
                        "community_seed_library_point_checklist_plan",
                        "rake_observation_log_draft_plan",
-                       "shop_entrance_handrail_checklist_draft_plan"],
+                       "shop_entrance_handrail_checklist_draft_plan",
+                       "accessible_botanical_garden_visit_checklist_plan",
+                       "community_book_exchange_point_checklist_plan",
+                       "shovel_observation_log_draft_plan",
+                       "shop_entrance_door_handle_checklist_draft_plan"],
                    note="plan/checklist only; added little by little")
 
 
@@ -5873,6 +5881,345 @@ def shop_entrance_handrail_checklist_draft_plan(
 
 
 
+def accessible_botanical_garden_visit_checklist_plan(
+        visit_label, needs=None, supports=None, consent=False,
+        helper_role="", sign_language=False):
+    """Accessible botanical garden visit. Consent first.
+
+    Labels only; no ticket booked or paid, no card, document
+    or contact data, nobody tracked. Access features only from
+    the garden's official channel; plant care, barriers,
+    weather closures and evacuation stay with named staff.
+    """
+    refused = _guard(visit_label, needs, supports, helper_role)
+    if refused:
+        return refused
+    if consent is not True:
+        return _result("red", "needs_consent",
+                       detail="explicit consent of the person is "
+                              "required; nothing is recorded")
+    if not isinstance(visit_label, str) or not visit_label.strip() \
+            or _CONTACT_RE.search(visit_label):
+        return _result("yellow", "verify_visit_label",
+                       detail="use a short label only; no card, "
+                              "document or contact data")
+    needs = needs or []
+    supports = supports or []
+    for value, name in ((needs, "needs"), (supports, "supports")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) and v.strip() for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    if not isinstance(helper_role, str):
+        return _result("yellow", "verify",
+                       detail="helper_role is a role label")
+    steps = ["person chooses garden, day, time, route and who "
+             "comes along",
+             "confirm step-free entry and paths, accessible "
+             "toilet, seating and shade, large print, audio "
+             "description, tactile or quieter options, "
+             "scent/pollen or allergy warnings, service animal "
+             "rules and accessible parking or drop-off when "
+             "offered with the garden's official channel",
+             "plan arrival, breaks, water, shade and a way to "
+             "leave early; plant care, protected plants, "
+             "barriers, ponds, weather closures, crowd safety "
+             "and evacuation stay with the garden's named staff "
+             "and official instructions; never pick, eat or "
+             "touch a plant or cross a barrier unless garden "
+             "staff explicitly allow it",
+             "tickets, documents and payment stay with the "
+             "person; nothing is booked or paid here",
+             "nobody is tracked or located"]
+    if sign_language is True:
+        steps.append("book a qualified sign-language interpreter; "
+                     "never invent signs")
+    if not needs or not supports:
+        level, decision = "yellow", "verify_needs_and_supports"
+    elif not helper_role.strip():
+        level, decision = "yellow", "verify_helper_role"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, visit=visit_label.strip()[:80],
+                   needs=[n.strip()[:120] for n in needs],
+                   supports=[x.strip()[:80] for x in supports],
+                   helper_role=helper_role.strip()[:80],
+                   checklist=steps,
+                   interpreter_required=bool(sign_language is True),
+                   note="checklist only; nothing booked or paid; "
+                        "no card, document or contact data; "
+                        "access features only from the garden's "
+                        "official channel; plant care and "
+                        "barriers stay with garden staff; nobody "
+                        "tracked or located; labels only",
+                   plan_hash=_hash([visit_label, needs, supports,
+                                    helper_role, sign_language]))
+
+
+def community_book_exchange_point_checklist_plan(
+        point_label, books_total=None, books_available=None,
+        official_sources=None, features=None,
+        immediate_danger=False):
+    """Community book exchange point, official sources only.
+
+    Opening, hours and exchange rules only from a named
+    official source. Nobody registered, tracked or located;
+    eligibility and exchange decisions stay with the named
+    responsible team; nothing is exchanged here.
+    """
+    refused = _guard(point_label, official_sources, features)
+    if refused:
+        return refused
+    if immediate_danger is True:
+        return _result("red", "call_emergency",
+                       detail="immediate danger: call the local "
+                              "emergency service now; this plan "
+                              "never commands a rescue")
+    if not isinstance(point_label, str) or not point_label.strip() \
+            or _CONTACT_RE.search(point_label):
+        return _result("yellow", "verify_point_label",
+                       detail="use a short label only; no contact "
+                              "or personal data")
+    total, available = _num(books_total), _num(books_available)
+    if total is None or available is None or total < 0 or \
+            available < 0 or total != int(total) or \
+            available != int(available) or available > total:
+        return _result("yellow", "verify_books",
+                       detail="books_total/available must be "
+                              "whole numbers >= 0, available "
+                              "<= total")
+    sources = official_sources or []
+    features = features or []
+    for value, name in ((sources, "official_sources"),
+                        (features, "features")):
+        if not isinstance(value, (list, tuple)) or not all(
+                isinstance(v, str) for v in value):
+            return _result("yellow", "verify",
+                           detail=name + " must be a list of texts")
+    official = [x.strip()[:120] for x in sources
+                if x.strip().lower().startswith("official:")]
+    steps = ["opening, hours and exchange rules only from the "
+             "named official source",
+             "named responsible team decides eligibility, "
+             "exchange, returns and which books may be shared; "
+             "never decided, instructed or approved here",
+             "keep step-free access, clear counter space, "
+             "seating, water and lighting as the official "
+             "source states",
+             "mouldy, damaged, wet or unknown books stay out "
+             "of exchange until the responsible team clears "
+             "them; never share unknown books",
+             "nothing is exchanged, reserved, bought, paid or "
+             "sent here; no reader name, document or contact "
+             "is recorded here",
+             "nobody is registered by name here, tracked or "
+             "located; no personal data recorded",
+             "immediate danger means calling the local "
+             "emergency service now"]
+    if not official:
+        level, decision = "yellow", "verify_official_source"
+    elif total == 0 or available == 0:
+        level, decision = "yellow", "verify_no_available_books"
+    elif available < total:
+        level, decision = "yellow", "verify_unavailable_books"
+    elif not features:
+        level, decision = "yellow", "verify_features"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(level, decision, point=point_label.strip()[:80],
+                   books_total=int(total),
+                   books_available=int(available),
+                   books_unavailable=int(total - available),
+                   official_sources=official,
+                   features=[f.strip()[:80] for f in features
+                             if f.strip()],
+                   checklist=steps,
+                   note="checklist only; official sources only; "
+                        "eligibility and exchange decisions stay "
+                        "with the responsible team; nothing "
+                        "exchanged here; nobody registered, "
+                        "tracked or located",
+                   plan_hash=_hash([point_label, int(total),
+                                    int(available), official,
+                                    features]))
+
+
+def shovel_observation_log_draft_plan(
+        observations, owner_approved=False):
+    """Shovel observation log draft from owner notes.
+
+    Owner notes only; no digging, planting, soil, fertilizer,
+    chemical, sharpening, repair or harvest advice or dosage.
+    Damaged/needs-attention/unknown shovels verify with owner.
+    """
+    refused = _guard(observations)
+    if refused:
+        return refused
+    if not isinstance(observations, (list, tuple)) or \
+            not observations:
+        return _result("yellow", "verify",
+                       detail="list owner observations with date, "
+                              "shovel label, area label, condition")
+    allowed = {"good", "needs_attention", "damaged", "unknown"}
+    rows, seen = [], set()
+    for obs in observations:
+        if not isinstance(obs, dict):
+            return _result("yellow", "verify",
+                           detail="each observation is an object")
+        try:
+            day = date.fromisoformat(obs.get("date"))
+        except (TypeError, ValueError):
+            return _result("yellow", "verify",
+                           detail="date must be YYYY-MM-DD")
+        shovel_label = obs.get("shovel_label")
+        area_label = obs.get("area_label", "")
+        condition = obs.get("condition", "unknown")
+        note = obs.get("note", "")
+        if not isinstance(shovel_label, str) or \
+                not shovel_label.strip() or \
+                _CONTACT_RE.search(shovel_label) or \
+                not isinstance(area_label, str) or \
+                _CONTACT_RE.search(area_label) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_shovel_label",
+                           detail="short labels/notes only; no "
+                                  "contact or personal data")
+        if condition not in allowed:
+            return _result("yellow", "verify_condition",
+                           detail="condition must be good, "
+                                  "needs_attention, damaged or "
+                                  "unknown")
+        key = (day, shovel_label.strip().lower())
+        if key in seen:
+            return _result("yellow", "verify_duplicate_date",
+                           detail="two notes for one shovel label "
+                                  "on one date; owner confirms "
+                                  "which one")
+        seen.add(key)
+        rows.append({"date": day.isoformat(),
+                     "shovel_label": shovel_label.strip()[:80],
+                     "area_label": area_label.strip()[:80],
+                     "condition": condition,
+                     "note": note.strip()[:160]})
+    rows.sort(key=lambda r: (r["date"], r["shovel_label"]))
+    attention = [r["shovel_label"] for r in rows
+                 if r["condition"] != "good"]
+    if attention:
+        level, decision = "yellow", "verify_shovels_attention"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "draft_ready"
+    return _result(level, decision, observations=rows,
+                   latest=rows[-1], count=len(rows),
+                   needs_attention=attention,
+                   note="log draft only; owner notes; no digging, "
+                        "planting, soil, fertilizer, chemical, "
+                        "sharpening, repair or harvest advice "
+                        "or dosage; nothing moved, bought or "
+                        "sent",
+                   plan_hash=_hash(rows))
+
+
+def shop_entrance_door_handle_checklist_draft_plan(
+        handles, owner_approved=False):
+    """Shop entrance door handle checklist draft.
+
+    Draft only: nothing cleaned, repaired, replaced, bought,
+    paid, moved or sent here. Damaged, loose, stuck, blocked
+    or unknown handles verify with the owner first; locks,
+    security and building rules stay with a qualified
+    professional and the local official rules. Never
+    instructs bypassing a lock or security device.
+    """
+    refused = _guard(handles)
+    if refused:
+        return refused
+    if not isinstance(handles, (list, tuple)) or not handles:
+        return _result("yellow", "verify",
+                       detail="list entrance door handle labels")
+    allowed = {"good", "needs_cleaning", "damaged", "loose",
+               "stuck", "blocked", "unknown"}
+    rows, duplicates, seen = [], [], set()
+    for handle in handles:
+        if not isinstance(handle, dict):
+            return _result("yellow", "verify",
+                           detail="each handle is an object")
+        label = handle.get("handle_label")
+        condition = handle.get("condition", "needs_cleaning")
+        location = handle.get("location_label", "")
+        note = handle.get("note_label", "")
+        if not isinstance(label, str) or not label.strip() or \
+                _CONTACT_RE.search(label) or \
+                not isinstance(location, str) or \
+                _CONTACT_RE.search(location) or \
+                not isinstance(note, str) or \
+                _CONTACT_RE.search(note):
+            return _result("yellow", "verify_handle_label",
+                           detail="handle/location/note labels "
+                                  "only; no contact or "
+                                  "personal data")
+        if condition not in allowed:
+            return _result("yellow", "verify_condition",
+                           detail="condition must be good, "
+                                  "needs_cleaning, damaged, "
+                                  "loose, stuck, blocked or "
+                                  "unknown")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"handle_label": clean, "condition": condition,
+                     "location_label": location.strip()[:80],
+                     "note_label": note.strip()[:80]})
+    attention = [r["handle_label"] for r in rows
+                 if r["condition"] in ("damaged", "loose",
+                                       "stuck", "blocked",
+                                       "unknown")]
+    if duplicates:
+        level, decision = "yellow", "verify_duplicate_handle"
+    elif attention:
+        level, decision = "yellow", "verify_handle_condition"
+    elif owner_approved is not True:
+        level, decision = "yellow", "needs_owner_approval"
+    else:
+        level, decision = "green", "checklist_ready"
+    return _result(level, decision, handles=rows,
+                   duplicates=duplicates,
+                   needs_attention=attention,
+                   checklist=["owner confirms every handle, place "
+                              "and condition against the real "
+                              "entrance",
+                              "keep the handle and doorway clear, "
+                              "step-free and well lit; damaged, "
+                              "loose, stuck, blocked or unknown "
+                              "handles verify with the owner "
+                              "first, and another accessible "
+                              "way in stays signposted when one "
+                              "exists",
+                              "locks, security, fire-exit rules and "
+                              "building or accessibility rules "
+                              "stay with a qualified professional "
+                              "and the local official rules; "
+                              "never bypass a lock or security "
+                              "device, and never designed, "
+                              "repaired or instructed here",
+                              "owner approves before anything is "
+                              "cleaned, repaired, replaced, "
+                              "bought, paid, moved or sent",
+                              "nothing is cleaned, repaired, "
+                              "replaced, bought, paid, moved "
+                              "or sent here"],
+                   note="checklist draft only; owner approves "
+                        "before cleaning/repairing/replacing; "
+                        "locks and security stay with a "
+                        "qualified professional; nothing "
+                        "cleaned, repaired, replaced, bought, "
+                        "paid, moved or sent",
+                   plan_hash=_hash(rows))
+
+
 def run_all_tests():
     checks = []
     checks.append(accessibility_route_checklist_plan(
@@ -6169,6 +6516,22 @@ def run_all_tests():
         owner_approved=True)["level"] == "green")
     checks.append(shop_entrance_handrail_checklist_draft_plan(
         [{"handrail_label": "corrimao da entrada",
+          "condition": "good", "location_label": "entrada"}],
+        owner_approved=True)["level"] == "green")
+    checks.append(accessible_botanical_garden_visit_checklist_plan(
+        "jardim botanico de sabado", ["caminho sem degrau"],
+        ["rampa"], consent=True, helper_role="filha")["level"]
+        == "green")
+    checks.append(community_book_exchange_point_checklist_plan(
+        "troca de livros da praca", 40, 40,
+        official_sources=["official: defesa civil"],
+        features=["bancos"])["level"] == "green")
+    checks.append(shovel_observation_log_draft_plan(
+        [{"date": "2026-12-31", "shovel_label": "pa 1",
+          "area_label": "horta", "condition": "good"}],
+        owner_approved=True)["level"] == "green")
+    checks.append(shop_entrance_door_handle_checklist_draft_plan(
+        [{"handle_label": "macaneta da porta",
           "condition": "good", "location_label": "entrada"}],
         owner_approved=True)["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
