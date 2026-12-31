@@ -316,5 +316,24 @@ print(json.dumps({
             [{"ramp_label": "rampa da entrada",
               "condition": "good", "location_label": "entrada"}],
             owner_approved=True),
+    "aquarium_visit":
+        areas.accessible_aquarium_visit_checklist_plan(
+            "aquario de sabado", ["rota sem degrau"], ["corrimao"],
+            consent=True, helper_role="filha"),
+    "seed_library_point":
+        areas.community_seed_library_point_checklist_plan(
+            "biblioteca de sementes da praca", 30, 30,
+            official_sources=["official: defesa civil"],
+            features=["bancos"]),
+    "rake_log":
+        areas.rake_observation_log_draft_plan(
+            [{"date": "2026-12-31", "rake_label": "ancinho 1",
+              "area_label": "horta", "condition": "good"}],
+            owner_approved=True),
+    "entrance_handrail":
+        areas.shop_entrance_handrail_checklist_draft_plan(
+            [{"handrail_label": "corrimao da entrada",
+              "condition": "good", "location_label": "entrada"}],
+            owner_approved=True),
     "self_check": areas.run_all_tests(),
 }, ensure_ascii=False, indent=2))
