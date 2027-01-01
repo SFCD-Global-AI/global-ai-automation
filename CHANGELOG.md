@@ -1,3 +1,6 @@
+## [3.1749.0] - 2026-12-31
+- Increment 60 (owner queue item 21): Optional encrypted memory (opt-in) -- vault and consent strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Opt-in only: scrypt + ChaCha20 + HMAC-SHA256 note envelope returned to owner, nothing stored/uploaded by the toolkit, passphrase never stored, tamper/wrong passphrase refused. Module automation_encrypted_memory.py, ENCRYPTED_MEMORY.md, CLI encrypted-memory, example. Plan/simulation only. 15 new tests, suite: 4,375 tests.
+
 ## [3.1748.0] - 2026-12-31
 - Increment 59 (owner queue item 20): Visual builder (drag blocks) -- canvas and validation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Drag-block flow drafts are graph-validated (allowlisted blocks, approval stop required, cycles refused) and rendered as standalone offline HTML; nothing executes. Module automation_visual_builder.py, VISUAL_BUILDER.md, CLI visual-builder, example. Plan/simulation only. 15 new tests, suite: 4,360 tests.
 

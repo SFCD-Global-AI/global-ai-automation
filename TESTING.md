@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,360 |
+| Automated tests | 4,375 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -584,3 +584,7 @@ Increment 58: Signable conformance report + SBOM -- report and sbom strictly apa
 ## v3.1748.0 (2026-12-31, local)
 
 Increment 59: Visual builder (drag blocks) -- canvas and validation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Drag-block flow drafts are graph-validated (allowlisted blocks, approval stop required, cycles refused) and rendered as standalone offline HTML; nothing executes. 15 new tests. Full suite count: 4,360 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1749.0 (2026-12-31, local)
+
+Increment 60: Optional encrypted memory (opt-in) -- vault and consent strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Opt-in only: scrypt + ChaCha20 + HMAC-SHA256 note envelope returned to owner, nothing stored/uploaded by the toolkit, passphrase never stored, tamper/wrong passphrase refused. 15 new tests. Full suite count: 4,375 tests (targeted tests run for this increment; clean full suite at batch close).
