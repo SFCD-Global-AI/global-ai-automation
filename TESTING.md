@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,913 |
+| Automated tests | 4,930 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -712,3 +712,7 @@ Increment 91: Childcare routines with guardian testable categories. 17 new tests
 ## v3.1781.0 (2027-01-01, local)
 
 Increment 92: Youth mentoring labels testable categories. 17 new tests. Suite: 4,913 tests.
+
+## v3.1782.0 (2027-01-01, local)
+
+Increment 93: Disability-led services testable categories. 17 new tests. Suite: 4,930 tests.
