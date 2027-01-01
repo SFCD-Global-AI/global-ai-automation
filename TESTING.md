@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,390 |
+| Automated tests | 4,405 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -592,3 +592,7 @@ Increment 60: Optional encrypted memory (opt-in) -- vault and consent strictly a
 ## v3.1750.0 (2026-12-31, local)
 
 Increment 61: Plugin sandbox -- manifest and runtime_simulation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Declarative manifests only: allowlisted count/sum/label/flag operations simulated with quarantined output; plugin code is never imported/executed and no network/file/process permission is granted. 15 new tests. Full suite count: 4,390 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1751.0 (2026-12-31, local)
+
+Increment 62: 10-minute test kit + feedback -- guided_test and feedback strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Guided 10-minute kit per audience with 3 anonymous feedback questions; no account, payment or personal data, nothing published/contacted without consent. 15 new tests. Full suite count: 4,405 tests (targeted tests run for this increment; clean full suite at batch close).

@@ -1,3 +1,6 @@
+## [3.1751.0] - 2026-12-31
+- Increment 62 (owner queue item 23): 10-minute test kit + feedback -- guided_test and feedback strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Guided 10-minute kit per audience with 3 anonymous feedback questions; no account, payment or personal data, nothing published/contacted without consent. Module automation_ten_minute_test_kit.py, TEN_MINUTE_TEST_KIT.md, CLI ten-minute-test-kit, example. Plan/simulation only. 15 new tests, suite: 4,405 tests.
+
 ## [3.1750.0] - 2026-12-31
 - Increment 61 (owner queue item 22): Plugin sandbox -- manifest and runtime_simulation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Declarative manifests only: allowlisted count/sum/label/flag operations simulated with quarantined output; plugin code is never imported/executed and no network/file/process permission is granted. Module automation_plugin_sandbox.py, PLUGIN_SANDBOX.md, CLI plugin-sandbox, example. Plan/simulation only. 15 new tests, suite: 4,390 tests.
 

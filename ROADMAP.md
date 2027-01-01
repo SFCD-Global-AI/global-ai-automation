@@ -71,7 +71,7 @@ Technical base:
 22. [x] Plugin sandbox — increment 61, v3.1750.0
 
 Real testing:
-23. [ ] 10-minute test kit for anyone + feedback loop
+23. [x] 10-minute test kit for anyone + feedback loop — increment 62, v3.1751.0
 24. [ ] Clickable visual simulation of each robot system
 
 Next increment after 35: ocean and beach cleanup robots (item 3),
