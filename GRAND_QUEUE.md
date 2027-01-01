@@ -437,3 +437,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 159. [x] Increment 159: Community radio (plan/simulation) — v3.1848.0, 25 new tests, snapshot.
 
 160. [x] Increment 160: Community newspapers (plan/simulation) — v3.1849.0, 25 new tests, snapshot.
+
+161. [x] Increment 161: Local history archives (plan/simulation) — v3.1850.0, 25 new tests, snapshot.
