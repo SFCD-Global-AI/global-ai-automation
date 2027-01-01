@@ -144,3 +144,4 @@ Grand queue increment 104: Community transport testable categories — v3.1793.0
 Grand queue increment 105: Park maintenance robots (simulation/shadow) — v3.1794.0 (local snapshot, awaiting publication).
 Grand queue increment 105: Park maintenance robots (simulation/shadow) — v3.1794.0 (local snapshot, awaiting publication).
 Grand queue increment 106: Selective collection robots (simulation/shadow) — v3.1795.0 (local snapshot, awaiting publication).
+Grand queue increment 107: Mobile library support (plan/simulation) — v3.1796.0 (local snapshot, awaiting publication).

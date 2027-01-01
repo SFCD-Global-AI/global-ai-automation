@@ -1,3 +1,6 @@
+## [3.1796.0] - 2027-01-01
+- Increment 107 (grand queue): Mobile library support (plan/simulation) -- library_service and library_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Reader-service labels apart from stock/admin labels, consent first; never drives the vehicle, censors books, tracks readers or supervises children alone. Module automation_mobile_library_support.py, MOBILE_LIBRARY_SUPPORT.md, CLI mobile-library-support, example. Plan/simulation only. 17 new tests, suite: 5,168 tests.
+
 ## [3.1795.0] - 2027-01-01
 - Increment 106 (grand queue): Selective collection robots (simulation/shadow) -- collection_sorting and collection_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Sorting and bin labels apart from route/admin labels; never handles hazardous or medical waste, drives a collection truck or enters a compactor. Module automation_selective_collection_robots.py, SELECTIVE_COLLECTION_ROBOTS.md, CLI selective-collection-robots, example. Plan/simulation only. 17 new tests, suite: 5,151 tests.
 
