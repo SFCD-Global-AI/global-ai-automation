@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,280 |
+| Automated tests | 4,295 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -552,3 +552,7 @@ Increment 50: Hotels assistant -- guest_services and housekeeping strictly apart
 ## v3.1740.0 (2026-12-31, local)
 
 Increment 51: Gyms assistant -- member_support and facility strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Qualified instructor/manager decides training and safety; medical advice, child supervision, equipment repair, charges, tracking and damaged equipment stay human/professional. Chest pain/collapse stops plan for emergency services. 15 new tests. Full suite count: 4,280 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1741.0 (2026-12-31, local)
+
+Increment 52: Workshops / repair shops assistant -- customer_jobs and workshop_floor strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Qualified technician/manager decides repair safety; brakes/steering/airbags, high voltage, test drives, chemical disposal, charges and unsafe release stay human/professional. Leak, injury or fire risk stops plan for emergency/manager. 15 new tests. Full suite count: 4,295 tests (targeted tests run for this increment; clean full suite at batch close).

@@ -1,3 +1,6 @@
+## [3.1741.0] - 2026-12-31
+- Increment 52 (owner queue item 17): Workshops / repair shops assistant -- customer_jobs and workshop_floor strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Qualified technician/manager decides repair safety; brakes/steering/airbags, high voltage, test drives, chemical disposal, charges and unsafe release stay human/professional. Leak, injury or fire risk stops plan for emergency/manager. Module automation_workshops.py, WORKSHOPS.md, CLI workshops, example. Plan/simulation only. 15 new tests, suite: 4,295 tests.
+
 ## [3.1740.0] - 2026-12-31
 - Increment 51 (owner queue item 16): Gyms assistant -- member_support and facility strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Qualified instructor/manager decides training and safety; medical advice, child supervision, equipment repair, charges, tracking and damaged equipment stay human/professional. Chest pain/collapse stops plan for emergency services. Module automation_gyms.py, GYMS.md, CLI gyms, example. Plan/simulation only. 15 new tests, suite: 4,280 tests.
 
