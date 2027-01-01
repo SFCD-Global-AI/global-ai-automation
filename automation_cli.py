@@ -200,6 +200,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("deep-recipe-pack", help="deep recipe pack builder: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("food-security-testable", help="food security testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -447,6 +449,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "deep-recipe-pack":
             import automation_deep_recipe_pack as _m
             _print_json({"catalog": _m.deep_recipe_pack_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "food-security-testable":
+            import automation_food_security_testable as _m
+            _print_json({"catalog": _m.food_security_testable_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

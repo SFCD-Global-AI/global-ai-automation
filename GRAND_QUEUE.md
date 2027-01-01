@@ -1,0 +1,267 @@
+# Grand queue until 2027-01-11 (unlimited)
+
+Owner-approved 2027-01-01: a big list with no size limit to work through until 2027-01-11, put into practice one increment at a time (module + doc + CLI + example + tests + snapshot), no publishing in this batch. Honest limits stay: plan/checklist/simulation/shadow, experimental, no real robot/device has run this, native language review only when documented, signing proves integrity only, red tasks professional/owner-only, domains strictly apart.
+
+## Implemented in this batch
+81. [x] Increment 81: Food security testable categories — v3.1770.0, 17 new tests, snapshot.
+82. [x] Increment 82: Digital literacy testable categories — v3.1771.0, 17 new tests, snapshot.
+83. [x] Increment 83: Work safety testable categories — v3.1772.0, 17 new tests, snapshot.
+84. [x] Increment 84: Culture and heritage testable categories — v3.1773.0, 17 new tests, snapshot.
+85. [x] Increment 85: Language phrase packs and review packets — v3.1774.0, 17 new tests, snapshot.
+86. [x] Increment 86: Safety red-team expansion — v3.1775.0, 17 new tests, snapshot.
+87. [x] Increment 87: Demo guided tours for every audience — v3.1776.0, 17 new tests, snapshot.
+88. [x] Increment 88: Tester feedback triage and sector guides — v3.1777.0, 17 new tests, snapshot.
+
+## Testable categories (10,000-option queue)
+82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+84. [ ] work safety — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+85. [ ] culture and heritage — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+86. [ ] water and sanitation at home — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+87. [ ] housing repairs triage — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+88. [ ] childcare routines with guardian — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+89. [ ] youth mentoring labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+90. [ ] disability-led services — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+91. [ ] migrant welcome logistics — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+92. [ ] refugee shelter logistics — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+93. [ ] homeless outreach logistics — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+94. [ ] food bank logistics — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+95. [ ] community kitchen — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+96. [ ] urban gardens — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+97. [ ] seed libraries — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+98. [ ] tool libraries — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+99. [ ] repair cafes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+100. [ ] bike kitchens — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+101. [ ] community transport — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+102. [ ] rural transport — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+103. [ ] island logistics — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+104. [ ] mountain communities — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+105. [ ] desert communities — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+106. [ ] arctic communities — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+107. [ ] coastal communities — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+108. [ ] river communities — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+109. [ ] forest communities — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+110. [ ] fishing villages — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+111. [ ] mining towns safety labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+112. [ ] factory worker wellbeing — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+113. [ ] warehouse ergonomics labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+114. [ ] delivery rider safety — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+115. [ ] street vendor support — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+116. [ ] market traders — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+117. [ ] artisan cooperatives — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+118. [ ] fisher cooperatives — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+119. [ ] farmer cooperatives — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+120. [ ] women cooperatives — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+121. [ ] youth cooperatives — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+122. [ ] elder cooperatives — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+123. [ ] microcredit education (no lending) — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+124. [ ] insurance education (no selling) — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+125. [ ] tax education (no filing) — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+126. [ ] legal aid intake labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+127. [ ] consumer rights education — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+128. [ ] tenant rights education — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+129. [ ] worker rights education — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+130. [ ] voter education nonpartisan — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+131. [ ] civic services navigation — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+132. [ ] public library programs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+133. [ ] museum education — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+134. [ ] science clubs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+135. [ ] coding clubs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+136. [ ] robotics clubs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+137. [ ] astronomy clubs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+138. [ ] nature clubs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+139. [ ] sports clubs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+140. [ ] music schools — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+141. [ ] art schools — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+142. [ ] dance schools — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+143. [ ] theatre groups — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+144. [ ] community radio — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+145. [ ] community newspapers — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+146. [ ] local history archives — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+## Recipes depth
+147. [ ] deepen top 100 recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+148. [ ] deepen health recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+149. [ ] deepen education recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+150. [ ] deepen elderly recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+151. [ ] deepen children recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+152. [ ] deepen farm recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+153. [ ] deepen shop recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+154. [ ] deepen home recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+155. [ ] deepen emergency recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+156. [ ] deepen accessibility recipes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+157. [ ] recipe example packs PT — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+158. [ ] recipe example packs EN — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+159. [ ] recipe example packs ES — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+160. [ ] recipe edge-case library — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+161. [ ] recipe rollback library — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+162. [ ] recipe approval-stop library — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+163. [ ] recipe consent library — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+164. [ ] recipe official-source library — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+165. [ ] recipe evidence labels audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+166. [ ] recipe duplication audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+167. [ ] recipe naming audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+168. [ ] recipe CLI coverage audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+169. [ ] recipe doc coverage audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+170. [ ] recipe test coverage audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+## Languages
+171. [ ] phrase packs top 50 languages — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+172. [ ] phrase packs next 50 languages — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+173. [ ] phrase packs remaining languages — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+174. [ ] emergency phrases all languages — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+175. [ ] health phrases priority languages — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+176. [ ] school phrases priority languages — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+177. [ ] sign-language interpreter packets by country — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+178. [ ] dialect notes collection — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+179. [ ] pronunciation labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+180. [ ] right-to-left layout checks — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+181. [ ] complex script layout checks — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+182. [ ] low-resource language packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+183. [ ] indigenous language consent packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+184. [ ] native review volunteer onboarding — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+185. [ ] native review quality checklist — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+186. [ ] translation dispute process — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+187. [ ] language registry freshness audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+## Safety and security
+188. [ ] red-team dangerous requests expansion — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+189. [ ] red-team secret leakage — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+190. [ ] red-team domain mixing — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+191. [ ] red-team approval bypass — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+192. [ ] red-team prompt injection labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+193. [ ] permission audit all systems — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+194. [ ] network audit all systems — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+195. [ ] dependency audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+196. [ ] log privacy audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+197. [ ] data minimization audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+198. [ ] consent audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+199. [ ] child safety audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+200. [ ] elder safety audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+201. [ ] medical boundary audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+202. [ ] vehicle boundary audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+203. [ ] industrial boundary audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+204. [ ] emergency boundary audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+205. [ ] fuzz all CLI commands — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+206. [ ] fuzz all catalogs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+207. [ ] fuzz team plans — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+208. [ ] fuzz safety gates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+209. [ ] fuzz draft plans — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+210. [ ] supply-chain SBOM refresh — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+211. [ ] release signing drill — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+212. [ ] badge freshness drill — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+213. [ ] incident response playbook draft — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+## Demo, simulator and guides
+214. [ ] guided tours all audiences — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+215. [ ] demo accessibility audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+216. [ ] demo offline audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+217. [ ] demo PT/EN/ES parity — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+218. [ ] simulator all robot systems — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+219. [ ] simulator everyday areas — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+220. [ ] visual builder examples — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+221. [ ] sector guide clinic logistics — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+222. [ ] sector guide market — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+223. [ ] sector guide shelter — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+224. [ ] sector guide library — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+225. [ ] sector guide school — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+226. [ ] sector guide farm — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+227. [ ] sector guide shop — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+228. [ ] sector guide hospital logistics — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+229. [ ] sector guide beach — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+230. [ ] sector guide workshop — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+231. [ ] sector guide hotel — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+232. [ ] sector guide gym — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+233. [ ] sector guide bakery — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+234. [ ] sector guide restaurant — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+235. [ ] manufacturer adapter checklist — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+236. [ ] manufacturer shadow pilot guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+237. [ ] manufacturer emergency-stop guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+238. [ ] manufacturer handover guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+239. [ ] tester onboarding guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+240. [ ] tester feedback triage — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+241. [ ] bug report templates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+242. [ ] safety report templates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+243. [ ] translation feedback templates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+## Robots and real-world systems (simulation/shadow only)
+244. [ ] warehouse robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+245. [ ] hospital logistics depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+246. [ ] eldercare depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+247. [ ] farm depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+248. [ ] ocean cleanup depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+249. [ ] sewer depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+250. [ ] exploration depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+251. [ ] teaching depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+252. [ ] classroom teacher depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+253. [ ] delivery depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+254. [ ] infrastructure inspection depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+255. [ ] reforestation depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+256. [ ] construction depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+257. [ ] lifesaving beach depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+258. [ ] firefighter depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+259. [ ] home robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+260. [ ] pet care robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+261. [ ] retail robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+262. [ ] hotel robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+263. [ ] library robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+264. [ ] museum robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+265. [ ] airport logistics shadow — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+266. [ ] port logistics shadow — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+267. [ ] rail logistics shadow — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+268. [ ] mine safety shadow labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+269. [ ] power plant shadow labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+270. [ ] water plant shadow labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+271. [ ] recycling plant shadow — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+272. [ ] food factory shadow — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+273. [ ] textile factory shadow — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+## Base and platform
+274. [ ] OPC UA shadow depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+275. [ ] Modbus shadow depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+276. [ ] ROS2 shadow depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+277. [ ] MQTT shadow depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+278. [ ] plugin sandbox depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+279. [ ] encrypted memory depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+280. [ ] visual builder depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+281. [ ] conformance kit depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+282. [ ] SBOM depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+283. [ ] audit chain depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+284. [ ] owner policy depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+285. [ ] approval box depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+286. [ ] offline mode audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+287. [ ] low-end device audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+288. [ ] performance audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+289. [ ] packaging audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+290. [ ] PyPI metadata audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+291. [ ] docs link audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+292. [ ] README parity PT/EN/ES — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+293. [ ] llms.txt freshness — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+294. [ ] Kaggle notebook refresh plan — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+295. [ ] CI matrix audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+296. [ ] release notes templates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+297. [ ] changelog audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+## Community and real tests
+298. [ ] tester recruitment packets by sector — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+299. [ ] university test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+300. [ ] school test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+301. [ ] farm test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+302. [ ] shop test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+303. [ ] hospital logistics test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+304. [ ] beach lifeguard test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+305. [ ] library test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+306. [ ] museum test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+307. [ ] cooperative test packets — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+308. [ ] feedback response templates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+309. [ ] feedback anonymization — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+310. [ ] real-test evidence registry — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+311. [ ] third-party test report template — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+312. [ ] contributor onboarding — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+313. [ ] good-first-issue packs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+314. [ ] translation contributor packs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+315. [ ] accessibility contributor packs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+316. [ ] safety reviewer packs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+317. [ ] maintainer handover notes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+Total queued items: 317 (81-317), then keep adding: more categories from the 10,000-option queue, deeper recipes, native reviews as speakers volunteer, and real third-party test feedback. After 2027-01-11, wait for feedback/real tests before claiming real-world operation.

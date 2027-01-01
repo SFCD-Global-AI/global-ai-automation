@@ -1,3 +1,5 @@
+## [3.1770.0] - 2027-01-01
+- Increment 81 (grand queue): Food security testable categories -- food_access and food_records strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Pantry/community-fridge/meal/donation plans and stock/expiry/supplier/waste records; food access and food records strictly apart, never serve expired food or decide food safety. Module automation_food_security_testable.py, FOOD_SECURITY_TESTABLE.md, CLI food-security-testable, example. Plan/simulation only. 17 new tests, suite: 4,726 tests.
 ## [3.1769.0] - 2027-01-01
 - Increment 80 (refinement queue): Deep recipe pack builder -- deep_draft and deep_validation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Deep recipe drafts with preconditions/steps/approval stops/edge cases/rollback plus test/accessibility/language/evidence validation; draft and validation strictly apart, never auto-publish/remove safety/claim proof. Module automation_deep_recipe_pack.py, DEEP_RECIPE_PACK.md, CLI deep-recipe-pack, example. Plan/simulation only. 17 new tests, suite: 4,709 tests.
 ## [3.1768.0] - 2027-01-01
