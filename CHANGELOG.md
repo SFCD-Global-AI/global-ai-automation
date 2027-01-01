@@ -1,3 +1,5 @@
+## [3.1765.0] - 2027-01-01
+- Increment 76 (refinement queue): Small shops testable categories -- shop_front and shop_back strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Shelf/queue/sign/accessible-counter front-of-shop and stock/order-draft/cash-close/expiry back-of-shop; front and back strictly apart, never buying/paying/tax/charging. Module automation_small_shops_testable.py, SMALL_SHOPS_TESTABLE.md, CLI small-shops-testable, example. Plan/simulation only. 17 new tests, suite: 4,641 tests.
 ## [3.1764.0] - 2027-01-01
 - Increment 75 (refinement queue): Family farming testable categories -- crop_planning and farm_records strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Water rotation/harvest/seedling/shade-compost planning and soil/crop/tool/crate records; planning and records strictly apart, never chemicals/doses/diagnosis/animal treatment. Module automation_family_farming_testable.py, FAMILY_FARMING_TESTABLE.md, CLI family-farming-testable, example. Plan/simulation only. 17 new tests, suite: 4,624 tests.
 ## [3.1763.0] - 2027-01-01
