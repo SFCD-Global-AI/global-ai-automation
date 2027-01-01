@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,315 |
+| Automated tests | 4,330 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -572,3 +572,7 @@ Increment 55: closing plan-template-only areas, batch J of 4 (114/117 specific, 
 ## v3.1745.0 (2026-12-31, local)
 
 Increment 56: closing plan-template-only areas, batch K of 3 (117/117 specific, 0 template-only left): Cidades: zeladoria, praças e iluminação, Universidades: laboratórios e bibliotecas, Luto, inventário e organização familiar planejada. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. 5 new tests. Full suite count: 4,315 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1746.0 (2026-12-31, local)
+
+Increment 57: OPC UA / Modbus shadow adapters -- opcua_shadow and modbus_shadow strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Read-only shadow only: declared OPC UA labels and Modbus read frames are checked offline; writes, network connection, interlock bypass, setpoints and machine operation are red/refused. 15 new tests. Full suite count: 4,330 tests (targeted tests run for this increment; clean full suite at batch close).

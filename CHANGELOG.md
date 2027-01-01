@@ -1,3 +1,6 @@
+## [3.1746.0] - 2026-12-31
+- Increment 57 (owner queue item 18): OPC UA / Modbus shadow adapters -- opcua_shadow and modbus_shadow strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Read-only shadow only: declared OPC UA labels and Modbus read frames are checked offline; writes, network connection, interlock bypass, setpoints and machine operation are red/refused. Module automation_industrial_shadow.py, INDUSTRIAL_SHADOW.md, CLI industrial-shadow, example. Plan/simulation only. 15 new tests, suite: 4,330 tests.
+
 ## [3.1745.0] - 2026-12-31
 - Increment 56: closing plan-template-only areas, batch K of 3 (117/117 specific, 0 template-only left): Cidades: zeladoria, praças e iluminação, Universidades: laboratórios e bibliotecas, Luto, inventário e organização familiar planejada. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. Module automation_area_batches.py, AREA_BATCHES.md, CLI area-batches, example. Plan/checklist/draft only. 5 new tests, suite: 4,315 tests.
 

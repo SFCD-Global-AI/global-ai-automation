@@ -63,7 +63,7 @@ Everyday areas (after/with the area batches H-K already queued):
 were already first in the testable-categories queue.)
 
 Technical base:
-18. [ ] OPC UA / Modbus shadow adapters (observe/simulate only,
+18. [x] OPC UA / Modbus shadow adapters — increment 57, v3.1746.0 (observe/simulate only,
     never command industrial machines)
 19. [ ] Signable conformance report + SBOM / release verification
 20. [ ] Visual builder (drag blocks, no programming)
