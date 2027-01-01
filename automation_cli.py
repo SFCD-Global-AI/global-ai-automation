@@ -232,6 +232,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("homeless-outreach", help="homeless outreach logistics testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("food-bank-logistics", help="food bank logistics testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -527,6 +529,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "homeless-outreach":
             import automation_homeless_outreach as _m
             _print_json({"catalog": _m.homeless_outreach_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "food-bank-logistics":
+            import automation_food_bank_logistics as _m
+            _print_json({"catalog": _m.food_bank_logistics_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

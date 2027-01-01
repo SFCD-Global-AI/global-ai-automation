@@ -1,3 +1,6 @@
+## [3.1786.0] - 2027-01-01
+- Increment 97 (grand queue): Food bank logistics testable categories -- food_bank_intake and food_bank_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Donation intake, expiry-label sorting, parcel counts and cold-chain labels apart from admin labels; never serves expired food, decides food safety or eligibility, or sells donated food. Module automation_food_bank_logistics.py, FOOD_BANK_LOGISTICS.md, CLI food-bank-logistics, example. Plan/simulation only. 17 new tests, suite: 4,998 tests.
+
 ## [3.1785.0] - 2027-01-01
 - Increment 96 (grand queue): Homeless outreach logistics testable categories -- outreach_logistics and outreach_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Outreach supply, meal, hygiene and referral label logistics apart from admin labels, consent and dignity first; never moves people on, decides housing eligibility, holds documents or tracks people. Module automation_homeless_outreach.py, HOMELESS_OUTREACH.md, CLI homeless-outreach, example. Plan/simulation only. 17 new tests, suite: 4,981 tests.
 ## [3.1784.0] - 2027-01-01
