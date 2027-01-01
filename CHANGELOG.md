@@ -1,3 +1,6 @@
+## [3.1795.0] - 2027-01-01
+- Increment 106 (grand queue): Selective collection robots (simulation/shadow) -- collection_sorting and collection_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Sorting and bin labels apart from route/admin labels; never handles hazardous or medical waste, drives a collection truck or enters a compactor. Module automation_selective_collection_robots.py, SELECTIVE_COLLECTION_ROBOTS.md, CLI selective-collection-robots, example. Plan/simulation only. 17 new tests, suite: 5,151 tests.
+
 ## [3.1794.0] - 2027-01-01
 - Increment 105 (grand queue): Park maintenance robots (simulation/shadow) -- park_care and park_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Park-care survey and watering labels apart from admin labels; never cuts trees, sprays pesticide, repairs playground equipment or handles wildlife. Module automation_park_maintenance_robots.py, PARK_MAINTENANCE_ROBOTS.md, CLI park-maintenance-robots, example. Plan/simulation only. 17 new tests, suite: 5,134 tests.
 

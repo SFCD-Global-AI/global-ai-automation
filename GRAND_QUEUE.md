@@ -46,6 +46,8 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 
 105. [x] Increment 105: Park maintenance robots (simulation/shadow) — v3.1794.0, 17 new tests, snapshot.
 
+106. [x] Increment 106: Selective collection robots (simulation/shadow) — v3.1795.0, 17 new tests, snapshot.
+
 ## Testable categories (10,000-option queue)
 82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.

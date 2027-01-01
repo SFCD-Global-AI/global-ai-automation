@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,134 |
+| Automated tests | 5,151 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -757,14 +757,18 @@ Increment 102: Repair cafes testable categories. 17 new tests. Suite: 5,083 test
 
 Increment 103: Bike kitchens testable categories. 17 new tests. Suite: 5,100 tests.
 
-## v3.1794.0 (2027-01-01, local)
+## v3.1795.0 (2027-01-01, local)
 
-Increment 104: Community transport testable categories. 17 new tests. Suite: 5,134 tests.
+Increment 104: Community transport testable categories. 17 new tests. Suite: 5,151 tests.
 
-## v3.1794.0 (2027-01-01, local)
+## v3.1795.0 (2027-01-01, local)
 
-Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,134 tests.
+Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,151 tests.
 
-## v3.1794.0 (2027-01-01, local)
+## v3.1795.0 (2027-01-01, local)
 
-Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,134 tests.
+Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,151 tests.
+
+## v3.1795.0 (2027-01-01, local)
+
+Increment 106: Selective collection robots (simulation/shadow). 17 new tests. Suite: 5,151 tests.
