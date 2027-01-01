@@ -1,3 +1,6 @@
+## [3.1747.0] - 2026-12-31
+- Increment 58 (owner queue item 19): Signable conformance report + SBOM -- report and sbom strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Canonical report can be HMAC-signed/verified with a transient key (integrity only, certifies nothing); CycloneDX-like SBOM is built from declared components/hashes. Module automation_conformance_sbom.py, CONFORMANCE_SBOM.md, CLI conformance-sbom, example. Plan/simulation only. 15 new tests, suite: 4,345 tests.
+
 ## [3.1746.0] - 2026-12-31
 - Increment 57 (owner queue item 18): OPC UA / Modbus shadow adapters -- opcua_shadow and modbus_shadow strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Read-only shadow only: declared OPC UA labels and Modbus read frames are checked offline; writes, network connection, interlock bypass, setpoints and machine operation are red/refused. Module automation_industrial_shadow.py, INDUSTRIAL_SHADOW.md, CLI industrial-shadow, example. Plan/simulation only. 15 new tests, suite: 4,330 tests.
 

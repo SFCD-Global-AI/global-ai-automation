@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,330 |
+| Automated tests | 4,345 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -576,3 +576,7 @@ Increment 56: closing plan-template-only areas, batch K of 3 (117/117 specific, 
 ## v3.1746.0 (2026-12-31, local)
 
 Increment 57: OPC UA / Modbus shadow adapters -- opcua_shadow and modbus_shadow strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Read-only shadow only: declared OPC UA labels and Modbus read frames are checked offline; writes, network connection, interlock bypass, setpoints and machine operation are red/refused. 15 new tests. Full suite count: 4,330 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1747.0 (2026-12-31, local)
+
+Increment 58: Signable conformance report + SBOM -- report and sbom strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Canonical report can be HMAC-signed/verified with a transient key (integrity only, certifies nothing); CycloneDX-like SBOM is built from declared components/hashes. 15 new tests. Full suite count: 4,345 tests (targeted tests run for this increment; clean full suite at batch close).

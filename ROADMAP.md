@@ -65,7 +65,7 @@ were already first in the testable-categories queue.)
 Technical base:
 18. [x] OPC UA / Modbus shadow adapters — increment 57, v3.1746.0 (observe/simulate only,
     never command industrial machines)
-19. [ ] Signable conformance report + SBOM / release verification
+19. [x] Signable conformance report + SBOM / release verification — increment 58, v3.1747.0
 20. [ ] Visual builder (drag blocks, no programming)
 21. [ ] Optional encrypted memory (opt-in)
 22. [ ] Plugin sandbox
