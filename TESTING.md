@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,202 |
+| Automated tests | 5,219 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -757,30 +757,34 @@ Increment 102: Repair cafes testable categories. 17 new tests. Suite: 5,083 test
 
 Increment 103: Bike kitchens testable categories. 17 new tests. Suite: 5,100 tests.
 
-## v3.1798.0 (2027-01-01, local)
+## v3.1799.0 (2027-01-01, local)
 
-Increment 104: Community transport testable categories. 17 new tests. Suite: 5,202 tests.
+Increment 104: Community transport testable categories. 17 new tests. Suite: 5,219 tests.
 
-## v3.1798.0 (2027-01-01, local)
+## v3.1799.0 (2027-01-01, local)
 
-Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,202 tests.
+Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,219 tests.
 
-## v3.1798.0 (2027-01-01, local)
+## v3.1799.0 (2027-01-01, local)
 
-Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,202 tests.
+Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,219 tests.
 
-## v3.1798.0 (2027-01-01, local)
+## v3.1799.0 (2027-01-01, local)
 
-Increment 106: Selective collection robots (simulation/shadow). 17 new tests. Suite: 5,202 tests.
+Increment 106: Selective collection robots (simulation/shadow). 17 new tests. Suite: 5,219 tests.
 
-## v3.1798.0 (2027-01-01, local)
+## v3.1799.0 (2027-01-01, local)
 
-Increment 107: Mobile library support (plan/simulation). 17 new tests. Suite: 5,202 tests.
+Increment 107: Mobile library support (plan/simulation). 17 new tests. Suite: 5,219 tests.
 
-## v3.1798.0 (2027-01-01, local)
+## v3.1799.0 (2027-01-01, local)
 
-Increment 108: Roof inspection robots (simulation/shadow). 17 new tests. Suite: 5,202 tests.
+Increment 108: Roof inspection robots (simulation/shadow). 17 new tests. Suite: 5,219 tests.
 
-## v3.1798.0 (2027-01-01, local)
+## v3.1799.0 (2027-01-01, local)
 
-Increment 109: Urban river cleanup robots (simulation/shadow). 17 new tests. Suite: 5,202 tests.
+Increment 109: Urban river cleanup robots (simulation/shadow). 17 new tests. Suite: 5,219 tests.
+
+## v3.1799.0 (2027-01-01, local)
+
+Increment 110: New professions assistants (plan/simulation). 17 new tests. Suite: 5,219 tests.

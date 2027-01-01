@@ -1,3 +1,6 @@
+## [3.1799.0] - 2027-01-01
+- Increment 110 (grand queue): New professions assistants (plan/simulation) -- profession_service and profession_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Animal caretaker, tour guide, sports instructor, sound/light and archivist service labels apart from admin labels; never diagnoses animals, prescribes training, repairs electrics or destroys records. Module automation_new_professions_assistants.py, NEW_PROFESSIONS_ASSISTANTS.md, CLI new-professions-assistants, example. Plan/simulation only. 17 new tests, suite: 5,219 tests.
+
 ## [3.1798.0] - 2027-01-01
 - Increment 109 (grand queue): Urban river cleanup robots (simulation/shadow) -- river_survey and river_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Bank survey labels apart from cleanup-event/admin labels; never enters river current, handles chemical waste or dead wildlife, or dredges. Module automation_urban_river_cleanup_robots.py, URBAN_RIVER_CLEANUP_ROBOTS.md, CLI urban-river-cleanup-robots, example. Plan/simulation only. 17 new tests, suite: 5,202 tests.
 
