@@ -448,6 +448,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("examples-100-plans-pack-c", help="examples 100 plans pack c (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("examples-100-plans-pack-d", help="examples 100 plans pack d (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1067,6 +1069,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "examples-100-plans-pack-c":
             import automation_examples_100_plans_pack_c as _m
             _print_json({"catalog": _m.examples_100_plans_pack_c_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "examples-100-plans-pack-d":
+            import automation_examples_100_plans_pack_d as _m
+            _print_json({"catalog": _m.examples_100_plans_pack_d_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
