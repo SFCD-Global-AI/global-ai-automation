@@ -1,3 +1,6 @@
+## [3.1754.0] - 2027-01-01
+- Increment 65 (refinement queue): Education testable categories -- study and classroom_support strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Testable education categories: study/reading/math/language practice, homework and revision checklists; study and classroom support strictly apart, teacher always responsible, never grading/discipline/child data. Module automation_education_testable.py, EDUCATION_TESTABLE.md, CLI education-testable, example. Plan/simulation only. 17 new tests, suite: 4,454 tests.
+
 ## [3.1753.0] - 2027-01-01
 - Increment 64 (refinement queue): Preventive health testable categories -- prevention and follow_up strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Testable preventive-health categories first: vaccination/screening reminders, activity/sleep routines, appointment prep and label read-back; prevention and follow-up strictly apart, never diagnosis/prescription/dose/triage. Module automation_preventive_health.py, PREVENTIVE_HEALTH.md, CLI preventive-health, example. Plan/simulation only. 17 new tests, suite: 4,437 tests.
 
