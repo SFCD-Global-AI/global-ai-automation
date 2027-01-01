@@ -397,3 +397,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 139. [x] Increment 139: Insurance education (no selling) (plan/simulation) — v3.1828.0, 25 new tests, snapshot.
 
 140. [x] Increment 140: Tax education (no filing) (plan/simulation) — v3.1829.0, 25 new tests, snapshot.
+
+141. [x] Increment 141: Legal aid intake labels (plan/simulation) — v3.1830.0, 25 new tests, snapshot.
