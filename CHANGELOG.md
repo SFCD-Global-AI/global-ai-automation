@@ -1,3 +1,6 @@
+## [3.1800.0] - 2027-01-01
+- Increment 111 (grand queue): Condominiums and street markets (plan/simulation) -- condo_service and market_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Condominium service labels apart from street-market admin labels; never evicts, cuts utilities, decides licences or repairs gas/electrics. Module automation_condominiums_street_markets.py, CONDOMINIUMS_STREET_MARKETS.md, CLI condominiums-street-markets, example. Plan/simulation only. 17 new tests, suite: 5,236 tests.
+
 ## [3.1799.0] - 2027-01-01
 - Increment 110 (grand queue): New professions assistants (plan/simulation) -- profession_service and profession_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Animal caretaker, tour guide, sports instructor, sound/light and archivist service labels apart from admin labels; never diagnoses animals, prescribes training, repairs electrics or destroys records. Module automation_new_professions_assistants.py, NEW_PROFESSIONS_ASSISTANTS.md, CLI new-professions-assistants, example. Plan/simulation only. 17 new tests, suite: 5,219 tests.
 

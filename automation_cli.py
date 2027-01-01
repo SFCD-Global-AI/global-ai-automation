@@ -260,6 +260,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("new-professions-assistants", help="new professions assistants (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("condominiums-street-markets", help="condominiums and street markets (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -597,6 +599,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "new-professions-assistants":
             import automation_new_professions_assistants as _m
             _print_json({"catalog": _m.new_professions_assistants_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "condominiums-street-markets":
+            import automation_condominiums_street_markets as _m
+            _print_json({"catalog": _m.condominiums_street_markets_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
