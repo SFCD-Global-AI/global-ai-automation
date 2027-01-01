@@ -280,3 +280,4 @@ Grand queue increment 239: Complex script layout checks (plan/simulation) — v3
 Grand queue increment 240: Low-resource language packets (plan/simulation) — v3.1929.0 (local snapshot, awaiting publication).
 Grand queue increment 241: Indigenous language consent packets (plan/simulation) — v3.1930.0 (local snapshot, awaiting publication).
 Grand queue increment 242: Native review volunteer onboarding (plan/simulation) — v3.1931.0 (local snapshot, awaiting publication).
+Grand queue increment 243: Native review quality checklist (plan/simulation) — v3.1932.0 (local snapshot, awaiting publication).
