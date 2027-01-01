@@ -36,6 +36,8 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 
 100. [x] Increment 100: Seed libraries testable categories — v3.1789.0, 17 new tests, snapshot.
 
+101. [x] Increment 101: Tool libraries testable categories — v3.1790.0, 17 new tests, snapshot.
+
 ## Testable categories (10,000-option queue)
 82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
