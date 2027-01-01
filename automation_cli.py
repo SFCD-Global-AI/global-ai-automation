@@ -302,6 +302,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("market-traders", help="market traders (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("artisan-cooperatives", help="artisan cooperatives (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -702,6 +704,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "market-traders":
             import automation_market_traders as _m
             _print_json({"catalog": _m.market_traders_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "artisan-cooperatives":
+            import automation_artisan_cooperatives as _m
+            _print_json({"catalog": _m.artisan_cooperatives_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
