@@ -410,6 +410,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("recipe-test-coverage-audit", help="recipe test coverage audit (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("phrase-packs-top-50-languages", help="phrase packs top 50 languages (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -972,6 +974,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "recipe-test-coverage-audit":
             import automation_recipe_test_coverage_audit as _m
             _print_json({"catalog": _m.recipe_test_coverage_audit_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "phrase-packs-top-50-languages":
+            import automation_phrase_packs_top_50_languages as _m
+            _print_json({"catalog": _m.phrase_packs_top_50_languages_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
