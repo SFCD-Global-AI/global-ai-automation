@@ -32,6 +32,8 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 
 98. [x] Increment 98: Community kitchen testable categories — v3.1787.0, 17 new tests, snapshot.
 
+99. [x] Increment 99: Urban gardens testable categories — v3.1788.0, 17 new tests, snapshot.
+
 ## Testable categories (10,000-option queue)
 82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.

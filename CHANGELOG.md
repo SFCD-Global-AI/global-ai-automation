@@ -1,3 +1,6 @@
+## [3.1788.0] - 2027-01-01
+- Increment 99 (grand queue): Urban gardens testable categories -- garden_growing and garden_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Plot, watering-rota, seedling and harvest labels apart from admin labels; never sprays pesticide, doses fertilizer, diagnoses plant disease or cuts trees. Module automation_urban_gardens.py, URBAN_GARDENS.md, CLI urban-gardens, example. Plan/simulation only. 17 new tests, suite: 5,032 tests.
+
 ## [3.1787.0] - 2027-01-01
 - Increment 98 (grand queue): Community kitchen testable categories -- kitchen_service and kitchen_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Meal counts, allergen-label drafts, ingredient stock and serving rosters apart from admin labels; never decides allergen safety, serves expired food or operates cooking equipment. Module automation_community_kitchen.py, COMMUNITY_KITCHEN.md, CLI community-kitchen, example. Plan/simulation only. 17 new tests, suite: 5,015 tests.
 
