@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,728 |
+| Automated tests | 6,753 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1032,3 +1032,7 @@ Increment 170: Deepen emergency recipes (plan/simulation). 25 new tests. Suite: 
 ## v3.1860.0 (2027-01-01, local)
 
 Increment 171: Deepen accessibility recipes (plan/simulation). 25 new tests. Suite: 6,728 tests.
+
+## v3.1861.0 (2027-01-01, local)
+
+Increment 172: Recipe example packs PT (plan/simulation). 25 new tests. Suite: 6,753 tests.
