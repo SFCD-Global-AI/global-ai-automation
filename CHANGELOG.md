@@ -1,3 +1,5 @@
+## [3.1784.0] - 2027-01-01
+- Increment 95 (grand queue): Refugee shelter logistics testable categories -- shelter_logistics and shelter_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Bed, meal, hygiene and family-space label logistics apart from shelter admin labels, consent and dignity first; never decides asylum, separates families, holds documents or tracks people. Module automation_refugee_shelter.py, REFUGEE_SHELTER.md, CLI refugee-shelter, example. Plan/simulation only. 17 new tests, suite: 4,964 tests.
 ## [3.1783.0] - 2027-01-01
 - Increment 94 (grand queue): Migrant welcome logistics testable categories -- welcome_logistics and welcome_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Welcome pack, language, transport and appointment-label logistics apart from admin labels, consent first; never decides immigration status, gives legal advice, holds documents or tracks people. Module automation_migrant_welcome.py, MIGRANT_WELCOME.md, CLI migrant-welcome, example. Plan/simulation only. 17 new tests, suite: 4,947 tests.
 ## [3.1782.0] - 2027-01-01

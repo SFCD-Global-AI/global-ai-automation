@@ -131,3 +131,4 @@ Grand queue increment 91: Childcare routines with guardian testable categories �
 Grand queue increment 92: Youth mentoring labels testable categories — v3.1781.0 (local snapshot, awaiting publication).
 Grand queue increment 93: Disability-led services testable categories — v3.1782.0 (local snapshot, awaiting publication).
 Grand queue increment 94: Migrant welcome logistics testable categories — v3.1783.0 (local snapshot, awaiting publication).
+Grand queue increment 95: Refugee shelter logistics testable categories — v3.1784.0 (local snapshot, awaiting publication).
