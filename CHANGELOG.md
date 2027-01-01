@@ -1,3 +1,6 @@
+## [3.1805.0] - 2027-01-01
+- Increment 116 (grand queue, larger quantity/quality batch): Plan version history (plan/simulation) -- history_record and history_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: silently rewrite history, delete audit trail, self-approve changes, restore without owner, buy/sell/pay/send/delete. Module automation_plan_version_history.py, PLAN_VERSION_HISTORY.md, CLI plan-version-history, example. Plan/simulation only. 25 new tests, suite: 5,353 tests.
+
 ## [3.1804.0] - 2027-01-01
 - Increment 115 (grand queue, larger quantity/quality batch): Export plan as PDF/print draft (plan/simulation) -- export_draft and print_admin strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: export personal data without consent, remove safety warnings, forge signatures, auto-send exports, buy/sell/pay/send/delete. Module automation_plan_export_print.py, PLAN_EXPORT_PRINT.md, CLI plan-export-print, example. Plan/simulation only. 25 new tests, suite: 5,328 tests.
 

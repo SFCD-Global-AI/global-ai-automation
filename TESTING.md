@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,328 |
+| Automated tests | 5,353 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -808,3 +808,7 @@ Increment 114: Voice accessibility base (plan/simulation). 25 new tests. Suite: 
 ## v3.1804.0 (2027-01-01, local)
 
 Increment 115: Export plan as PDF/print draft (plan/simulation). 25 new tests. Suite: 5,328 tests.
+
+## v3.1805.0 (2027-01-01, local)
+
+Increment 116: Plan version history (plan/simulation). 25 new tests. Suite: 5,353 tests.

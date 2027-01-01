@@ -329,7 +329,7 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 326. [x] base: full offline mode on phone — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 327. [x] base: voice accessibility — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 328. [x] base: export plan as PDF/print draft — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-329. [ ] base: plan version history — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+329. [x] base: plan version history — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 330. [ ] security: power/communication failure simulation — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 331. [ ] security: plan-B fallback test — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 332. [ ] security: consent audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -347,3 +347,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 114. [x] Increment 114: Voice accessibility base (plan/simulation) — v3.1803.0, 25 new tests, snapshot.
 
 115. [x] Increment 115: Export plan as PDF/print draft (plan/simulation) — v3.1804.0, 25 new tests, snapshot.
+
+116. [x] Increment 116: Plan version history (plan/simulation) — v3.1805.0, 25 new tests, snapshot.
