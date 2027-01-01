@@ -460,6 +460,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("accessibility-demo-audit-labels", help="accessibility demo audit labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("accessibility-voice-labels", help="accessibility voice labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1097,6 +1099,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "accessibility-demo-audit-labels":
             import automation_accessibility_demo_audit_labels as _m
             _print_json({"catalog": _m.accessibility_demo_audit_labels_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "accessibility-voice-labels":
+            import automation_accessibility_voice_labels as _m
+            _print_json({"catalog": _m.accessibility_voice_labels_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
