@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,978 |
+| Automated tests | 6,003 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -912,3 +912,7 @@ Increment 140: Tax education (no filing) (plan/simulation). 25 new tests. Suite:
 ## v3.1830.0 (2027-01-01, local)
 
 Increment 141: Legal aid intake labels (plan/simulation). 25 new tests. Suite: 5,978 tests.
+
+## v3.1831.0 (2027-01-01, local)
+
+Increment 142: Consumer rights education (plan/simulation). 25 new tests. Suite: 6,003 tests.
