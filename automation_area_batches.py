@@ -27,11 +27,11 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1721.0"
+__version__ = "3.1742.0"
 
 __all__ = [
     "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D", "BATCH_E",
-    "BATCH_F", "BATCH_G",
+    "BATCH_F", "BATCH_G", "BATCH_H",
     "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
@@ -61,6 +61,10 @@ __all__ = [
     "real_estate_purchase_sale_checklist_plan",
     "small_team_hr_schedule_records_plan",
     "photography_video_design_job_checklist_plan",
+    "beekeeping_pollinators_agroforestry_plan",
+    "preventive_veterinary_wellbeing_plan",
+    "extreme_environment_robots_simulation_plan",
+    "smart_cities_open_data_plan",
     "run_all_tests",
 ]
 
@@ -187,6 +191,13 @@ BATCH_G = (
 )
 
 
+BATCH_H = (
+    {"area": 'Apicultura, polinizadores e agrofloresta', "status": "increment_53_done", "function": 'beekeeping_pollinators_agroforestry_plan'},
+    {"area": 'Veterinária preventiva e bem-estar animal', "status": "increment_53_done", "function": 'preventive_veterinary_wellbeing_plan'},
+    {"area": 'Robôs subaquáticos, espaciais e ambientes extremos', "status": "increment_53_done", "function": 'extreme_environment_robots_simulation_plan'},
+    {"area": 'Cidades inteligentes e dados abertos', "status": "increment_53_done", "function": 'smart_cities_open_data_plan'},
+)
+
 def _result(level, decision, **kw):
     out = dict(_BASE)
     out.update({"level": level, "decision": decision})
@@ -253,11 +264,12 @@ def area_batches_catalog():
                    batch_e=[dict(row) for row in BATCH_E],
                    batch_f=[dict(row) for row in BATCH_F],
                    batch_g=[dict(row) for row in BATCH_G],
+                   batch_h=[dict(row) for row in BATCH_H],
                    functions=[row["function"]
                               for row in BATCH_A + BATCH_B
                               + BATCH_C + BATCH_D + BATCH_E
-                              + BATCH_F + BATCH_G],
-                   note="batches A, B, C, D, E, F and G close twenty-eight "
+                              + BATCH_F + BATCH_G + BATCH_H],
+                   note="batches A-K close forty-three "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
                         "only")
@@ -2880,6 +2892,99 @@ def photography_video_design_job_checklist_plan(
 
 
 
+
+def _specific_area_plan(area_label, items, categories, checklist,
+                        red_decision, approved=False,
+                        responsible_role=""):
+    """Shared safe core for batch H-K specific area functions."""
+    refused = _guard(items, responsible_role)
+    if refused:
+        return refused
+    # Risk language (mental-health area) stops without echoing it.
+    texts = []
+    _strings(items, texts)
+    if any(_RISK_RE.search(t) for t in texts):
+        return _result(
+            "red", "stop_seek_help_now", area=area_label,
+            detail="risk language: stop and seek professional or "
+                   "emergency help now; text is never echoed",
+            checklist=list(checklist))
+    if not isinstance(items, (list, tuple)) or not items:
+        return _result("yellow", "verify", area=area_label,
+                       detail="list item labels")
+    rows, duplicates, seen = [], [], set()
+    for item in items:
+        if not isinstance(item, dict):
+            return _result("yellow", "verify", area=area_label,
+                           detail="each item is an object")
+        label = item.get("item_label")
+        category = item.get("category", categories[0])
+        checked = item.get("checked", False)
+        red_flag = item.get("red_flag", False)
+        quantity = _num(item.get("declared_quantity", 1))
+        if not _label(label) or category not in categories or \
+                not isinstance(checked, bool) or \
+                not isinstance(red_flag, bool) or \
+                quantity is None or quantity < 0:
+            return _result(
+                "yellow", "verify_item", area=area_label,
+                detail="item label only (no contact/document), "
+                       "known category, true/false checks and "
+                       "non-negative declared quantity")
+        clean = label.strip()[:80]
+        if clean.lower() in seen:
+            duplicates.append(clean)
+        seen.add(clean.lower())
+        rows.append({"item_label": clean, "category": category,
+                     "checked": checked, "red_flag": red_flag,
+                     "declared_quantity": quantity})
+    stop = [r["item_label"] for r in rows if r["red_flag"]]
+    unchecked = [r["item_label"] for r in rows if not r["checked"]]
+    if stop:
+        level, decision = "red", red_decision
+    elif duplicates:
+        level, decision = "yellow", "verify_duplicate_item"
+    elif unchecked:
+        level, decision = "yellow", "verify_checks"
+    elif not _label(responsible_role):
+        level, decision = "yellow", "needs_named_responsible"
+    elif approved is not True:
+        level, decision = "yellow", "needs_approval"
+    else:
+        level, decision = "green", "plan_ready"
+    return _result(
+        level, decision, area=area_label, items=rows,
+        duplicates=duplicates, stop_now=stop,
+        unchecked=unchecked,
+        declared_quantity_total=round(
+            sum(r["declared_quantity"] for r in rows), 2),
+        checklist=list(checklist),
+        note="plan/checklist only; named responsible person "
+             "decides and nothing executes, sends, spends, "
+             "deletes, moves a robot or tracks a person")
+
+
+
+def beekeeping_pollinators_agroforestry_plan(items, approved=False, responsible_role=""):
+    """Apicultura, polinizadores e agrofloresta: specific tested plan/checklist function."""
+    return _specific_area_plan('Apicultura, polinizadores e agrofloresta', items, ['hive_observation', 'flowering', 'protection', 'agroforestry'], ['visit only with complete protective clothing and named beekeeper', 'flowering recorded without harvesting excess honey', 'neighbours warned before opening a hive; allergic person nearby stops the visit', 'nothing sprayed, harvested, bought or sold here'], 'stop_agitated_swarm_or_allergy', approved=approved, responsible_role=responsible_role)
+
+
+def preventive_veterinary_wellbeing_plan(items, approved=False, responsible_role=""):
+    """Veterinária preventiva e bem-estar animal: specific tested plan/checklist function."""
+    return _specific_area_plan('Veterinária preventiva e bem-estar animal', items, ['vaccine_calendar', 'weight_feed_log', 'transport', 'wellbeing'], ['calendar only what the named veterinarian directed', 'weight recorded without changing food or dose here', 'ventilated secure transport planned; sick/injured animal stops for veterinarian', 'no diagnosis, medicine, dose or treatment here'], 'stop_sick_or_injured_animal', approved=approved, responsible_role=responsible_role)
+
+
+def extreme_environment_robots_simulation_plan(items, approved=False, responsible_role=""):
+    """Robôs subaquáticos, espaciais e ambientes extremos: specific tested plan/checklist function."""
+    return _specific_area_plan('Robôs subaquáticos, espaciais e ambientes extremos', items, ['underwater_simulation', 'space_simulation', 'confined_simulation', 'communications'], ['mission simulated only; no real robot, rover, ROV or spacecraft commanded', 'loss of communication means stop in the plan', 'named environment specialist and rescue/communication plan required', 'no launch, entry, recovery or real vehicle operation here'], 'stop_no_rescue_or_communications', approved=approved, responsible_role=responsible_role)
+
+
+def smart_cities_open_data_plan(items, approved=False, responsible_role=""):
+    """Cidades inteligentes e dados abertos: specific tested plan/checklist function."""
+    return _specific_area_plan('Cidades inteligentes e dados abertos', items, ['urban_report', 'protocol', 'open_data_indicator', 'neighbourhood_comparison'], ['report without exposing resident personal data', 'municipal protocol label followed until agency answers', 'open-data comparison cites source and date', 'nothing sent, published or used to identify a person here'], 'stop_data_could_identify_person', approved=approved, responsible_role=responsible_role)
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -3069,5 +3174,9 @@ def run_all_tests():
           "declared_backup_places": 2}],
         creator_approved=True,
         client_approved=True)["level"] == "green")
+    checks.append(beekeeping_pollinators_agroforestry_plan([{"item_label": "item exemplo", "category": 'hive_observation', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(preventive_veterinary_wellbeing_plan([{"item_label": "item exemplo", "category": 'vaccine_calendar', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(extreme_environment_robots_simulation_plan([{"item_label": "item exemplo", "category": 'underwater_simulation', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(smart_cities_open_data_plan([{"item_label": "item exemplo", "category": 'urban_report', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

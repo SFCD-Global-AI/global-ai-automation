@@ -220,6 +220,15 @@ plan-template-only (batches G–K next).
 After batch G: 102/117 areas with a specific function, 15 still
 plan-template-only (batches H–K next).
 
+## Batch H — increment 53 (v3.1742.0)
+
+- **Apicultura, polinizadores e agrofloresta** — `beekeeping_pollinators_agroforestry_plan`: visit only with complete protective clothing and named beekeeper; red stop: stop agitated swarm or allergy.
+- **Veterinária preventiva e bem-estar animal** — `preventive_veterinary_wellbeing_plan`: calendar only what the named veterinarian directed; red stop: stop sick or injured animal.
+- **Robôs subaquáticos, espaciais e ambientes extremos** — `extreme_environment_robots_simulation_plan`: mission simulated only; no real robot, rover, ROV or spacecraft commanded; red stop: stop no rescue or communications.
+- **Cidades inteligentes e dados abertos** — `smart_cities_open_data_plan`: report without exposing resident personal data; red stop: stop data could identify person.
+
+After batch H: 106/117 areas with a specific function, 11 still plan-template-only.
+
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
 

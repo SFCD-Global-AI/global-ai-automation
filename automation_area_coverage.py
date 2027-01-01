@@ -1550,8 +1550,8 @@ AREA_TEMPLATES = {
     'Apicultura, polinizadores e agrofloresta':
         {'area': 'Apicultura, polinizadores e agrofloresta',
          'template_id': 'area-apicultura-polinizadores-e-agrofloresta',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:beekeeping_pollinators_agroforestry_plan',
          'inputs': ['colmeias, rainha e postura observada',
                     'floradas da região por época',
                     'proteção para visita ao apiário'],
@@ -1571,8 +1571,8 @@ AREA_TEMPLATES = {
     'Veterinária preventiva e bem-estar animal':
         {'area': 'Veterinária preventiva e bem-estar animal',
          'template_id': 'area-veterinaria-preventiva-e-bem-estar-animal',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:preventive_veterinary_wellbeing_plan',
          'inputs': ['vacinas e vermífugos orientados pelo veterinário',
                     'peso e alimentação dos animais',
                     'transporte seguro planejado'],
@@ -1591,8 +1591,8 @@ AREA_TEMPLATES = {
     'Robôs subaquáticos, espaciais e ambientes extremos':
         {'area': 'Robôs subaquáticos, espaciais e ambientes extremos',
          'template_id': 'area-robos-subaquaticos-espaciais-e-ambientes-extremos',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:extreme_environment_robots_simulation_plan',
          'inputs': ['missão simulada: represa, tubulação ou espaço confinado',
                     'mapa e obstáculos do ambiente extremo',
                     'equipe e janela de comunicação simuladas'],
@@ -1611,8 +1611,8 @@ AREA_TEMPLATES = {
     'Cidades inteligentes e dados abertos':
         {'area': 'Cidades inteligentes e dados abertos',
          'template_id': 'area-cidades-inteligentes-e-dados-abertos',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:smart_cities_open_data_plan',
          'inputs': ['problemas urbanos relatados por moradores',
                     'protocolos de zeladoria municipal',
                     'indicadores de bairro de dados abertos'],

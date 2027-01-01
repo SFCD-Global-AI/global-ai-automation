@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,295 |
+| Automated tests | 4,300 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -556,3 +556,7 @@ Increment 51: Gyms assistant -- member_support and facility strictly apart; 8 sc
 ## v3.1741.0 (2026-12-31, local)
 
 Increment 52: Workshops / repair shops assistant -- customer_jobs and workshop_floor strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Qualified technician/manager decides repair safety; brakes/steering/airbags, high voltage, test drives, chemical disposal, charges and unsafe release stay human/professional. Leak, injury or fire risk stops plan for emergency/manager. 15 new tests. Full suite count: 4,295 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1742.0 (2026-12-31, local)
+
+Increment 53: closing plan-template-only areas, batch H of 4 (106/117 specific, 11 template-only left): Apicultura, polinizadores e agrofloresta, Veterinária preventiva e bem-estar animal, Robôs subaquáticos, espaciais e ambientes extremos, Cidades inteligentes e dados abertos. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. 5 new tests. Full suite count: 4,300 tests (targeted tests run for this increment; clean full suite at batch close).
