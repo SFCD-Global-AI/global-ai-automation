@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,878 |
+| Automated tests | 6,903 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1056,3 +1056,7 @@ Increment 176: Recipe rollback library (plan/simulation). 25 new tests. Suite: 6
 ## v3.1866.0 (2027-01-01, local)
 
 Increment 177: Recipe approval-stop library (plan/simulation). 25 new tests. Suite: 6,878 tests.
+
+## v3.1867.0 (2027-01-01, local)
+
+Increment 178: Recipe consent library (plan/simulation). 25 new tests. Suite: 6,903 tests.
