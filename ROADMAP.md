@@ -201,3 +201,4 @@ Grand queue increment 160: Community newspapers (plan/simulation) — v3.1849.0 
 Grand queue increment 161: Local history archives (plan/simulation) — v3.1850.0 (local snapshot, awaiting publication).
 Grand queue increment 162: Deepen top 100 recipes (plan/simulation) — v3.1851.0 (local snapshot, awaiting publication).
 Grand queue increment 163: Deepen health recipes (plan/simulation) — v3.1852.0 (local snapshot, awaiting publication).
+Grand queue increment 164: Deepen education recipes (plan/simulation) — v3.1853.0 (local snapshot, awaiting publication).

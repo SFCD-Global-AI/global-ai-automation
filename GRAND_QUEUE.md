@@ -443,3 +443,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 162. [x] Increment 162: Deepen top 100 recipes (plan/simulation) — v3.1851.0, 25 new tests, snapshot.
 
 163. [x] Increment 163: Deepen health recipes (plan/simulation) — v3.1852.0, 25 new tests, snapshot.
+
+164. [x] Increment 164: Deepen education recipes (plan/simulation) — v3.1853.0, 25 new tests, snapshot.
