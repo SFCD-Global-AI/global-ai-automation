@@ -139,3 +139,4 @@ Grand queue increment 99: Urban gardens testable categories — v3.1788.0 (local
 Grand queue increment 100: Seed libraries testable categories — v3.1789.0 (local snapshot, awaiting publication).
 Grand queue increment 101: Tool libraries testable categories — v3.1790.0 (local snapshot, awaiting publication).
 Grand queue increment 102: Repair cafes testable categories — v3.1791.0 (local snapshot, awaiting publication).
+Grand queue increment 103: Bike kitchens testable categories — v3.1792.0 (local snapshot, awaiting publication).
