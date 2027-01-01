@@ -266,6 +266,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("offline-phone-base", help="full offline mode on phone (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("voice-accessibility-base", help="voice accessibility base (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -612,6 +614,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "offline-phone-base":
             import automation_offline_phone_base as _m
             _print_json({"catalog": _m.offline_phone_base_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "voice-accessibility-base":
+            import automation_voice_accessibility_base as _m
+            _print_json({"catalog": _m.voice_accessibility_base_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

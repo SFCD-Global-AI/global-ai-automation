@@ -1,3 +1,6 @@
+## [3.1803.0] - 2027-01-01
+- Increment 114 (grand queue, larger quantity/quality batch): Voice accessibility base (plan/simulation) -- voice_input and voice_output strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: record without consent, biometric speaker identification, voice payments, voice impersonation, buy/sell/pay/send/delete. Module automation_voice_accessibility_base.py, VOICE_ACCESSIBILITY_BASE.md, CLI voice-accessibility-base, example. Plan/simulation only. 25 new tests, suite: 5,303 tests.
+
 ## [3.1802.0] - 2027-01-01
 - Increment 113 (grand queue, larger quantity/quality batch): Full offline mode on phone (plan/simulation) -- offline_use and offline_admin strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: track people, delete local data, auto-send queued items, share credentials, buy/sell/pay/send/delete. Module automation_offline_phone_base.py, OFFLINE_PHONE_BASE.md, CLI offline-phone-base, example. Plan/simulation only. 25 new tests, suite: 5,278 tests.
 

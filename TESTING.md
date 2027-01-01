@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,278 |
+| Automated tests | 5,303 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -800,3 +800,7 @@ Increment 112: Community venues and municipal markets (plan/simulation). 17 new 
 ## v3.1802.0 (2027-01-01, local)
 
 Increment 113: Full offline mode on phone (plan/simulation). 25 new tests. Suite: 5,278 tests.
+
+## v3.1803.0 (2027-01-01, local)
+
+Increment 114: Voice accessibility base (plan/simulation). 25 new tests. Suite: 5,303 tests.

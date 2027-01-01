@@ -327,7 +327,7 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 324. [ ] condominiums and street markets — increment 111.
 325. [ ] faith communities, clubs, memorials/cemeteries, municipal markets — increment 112.
 326. [x] base: full offline mode on phone — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-327. [ ] base: voice accessibility — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+327. [x] base: voice accessibility — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 328. [ ] base: export plan as PDF/print draft — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 329. [ ] base: plan version history — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 330. [ ] security: power/communication failure simulation — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -343,3 +343,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 340. [ ] real test: return/feedback form pack — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 
 113. [x] Increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0, 25 new tests, snapshot.
+
+114. [x] Increment 114: Voice accessibility base (plan/simulation) — v3.1803.0, 25 new tests, snapshot.
