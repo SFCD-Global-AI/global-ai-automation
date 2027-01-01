@@ -393,3 +393,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 137. [x] Increment 137: Elder cooperatives (plan/simulation) — v3.1826.0, 25 new tests, snapshot.
 
 138. [x] Increment 138: Microcredit education (no lending) (plan/simulation) — v3.1827.0, 25 new tests, snapshot.
+
+139. [x] Increment 139: Insurance education (no selling) (plan/simulation) — v3.1828.0, 25 new tests, snapshot.
