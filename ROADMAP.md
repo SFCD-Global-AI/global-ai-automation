@@ -195,3 +195,4 @@ Grand queue increment 154: Sports clubs (plan/simulation) — v3.1843.0 (local s
 Grand queue increment 155: Music schools (plan/simulation) — v3.1844.0 (local snapshot, awaiting publication).
 Grand queue increment 156: Art schools (plan/simulation) — v3.1845.0 (local snapshot, awaiting publication).
 Grand queue increment 157: Dance schools (plan/simulation) — v3.1846.0 (local snapshot, awaiting publication).
+Grand queue increment 158: Theatre groups (plan/simulation) — v3.1847.0 (local snapshot, awaiting publication).
