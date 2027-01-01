@@ -358,6 +358,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("community-radio", help="community radio (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("community-newspapers", help="community newspapers (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -842,6 +844,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "community-radio":
             import automation_community_radio as _m
             _print_json({"catalog": _m.community_radio_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "community-newspapers":
+            import automation_community_newspapers as _m
+            _print_json({"catalog": _m.community_newspapers_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

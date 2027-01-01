@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,428 |
+| Automated tests | 6,453 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -984,3 +984,7 @@ Increment 158: Theatre groups (plan/simulation). 25 new tests. Suite: 6,403 test
 ## v3.1848.0 (2027-01-01, local)
 
 Increment 159: Community radio (plan/simulation). 25 new tests. Suite: 6,428 tests.
+
+## v3.1849.0 (2027-01-01, local)
+
+Increment 160: Community newspapers (plan/simulation). 25 new tests. Suite: 6,453 tests.

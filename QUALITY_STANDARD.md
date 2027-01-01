@@ -1,7 +1,7 @@
 # Increment quality and quantity standard
 
 Owner-approved 2027-01-01: larger quantity per batch while keeping quality.
-Batch target: 16 increments at a time (double the previous 8), one increment
+Batch target: 32 increments at a time (doubled again by owner 2027-01-01; previously 16, before that 8), one increment
 at a time, each with its own version, tests and snapshot. No publishing or
 promotion in the development batch unless the owner separately orders it.
 

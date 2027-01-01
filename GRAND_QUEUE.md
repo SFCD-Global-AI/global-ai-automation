@@ -435,3 +435,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 158. [x] Increment 158: Theatre groups (plan/simulation) — v3.1847.0, 25 new tests, snapshot.
 
 159. [x] Increment 159: Community radio (plan/simulation) — v3.1848.0, 25 new tests, snapshot.
+
+160. [x] Increment 160: Community newspapers (plan/simulation) — v3.1849.0, 25 new tests, snapshot.
