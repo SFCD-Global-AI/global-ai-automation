@@ -93,3 +93,5 @@ Refinement increment 66: Elderly and children testable categories — v3.1755.0 
 Refinement increment 67: Recipe depth audit and deepening — v3.1756.0 (local snapshot, awaiting publication).
 
 Refinement increment 68: Native language review queue — v3.1757.0 (local snapshot, awaiting publication).
+
+Refinement increment 69: Release signing and badge freshness — v3.1758.0 (local snapshot, awaiting publication).

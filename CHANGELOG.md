@@ -1,3 +1,6 @@
+## [3.1758.0] - 2027-01-01
+- Increment 69 (refinement queue): Release signing and badge freshness -- release_signing and badge_freshness strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Release signing (HMAC integrity with transient key, never stored, certifies nothing) and offline badge/PyPI freshness checklists; signing and badge freshness strictly apart, live status only when actually checked. Module automation_release_signing_badges.py, RELEASE_SIGNING_BADGES.md, CLI release-signing-badges, example. Plan/simulation only. 17 new tests, suite: 4,522 tests.
+
 ## [3.1757.0] - 2027-01-01
 - Increment 68 (refinement queue): Native language review queue -- review_queue and review_packet strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Native language review queue with honest counts (reviewed only when documented), priority by declared speakers, phrase/sign-language packets; queue and packet strictly apart, never claim native-reviewed without review. Module automation_language_review.py, LANGUAGE_REVIEW.md, CLI language-review, example. Plan/simulation only. 17 new tests, suite: 4,505 tests.
 

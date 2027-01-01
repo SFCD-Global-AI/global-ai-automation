@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,505 |
+| Automated tests | 4,522 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -616,3 +616,7 @@ Increment 67: Recipe depth audit and deepening. 17 new tests. Suite count: 4,488
 ## v3.1757.0 (2027-01-01, local)
 
 Increment 68: Native language review queue. 17 new tests. Suite count: 4,505 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1758.0 (2027-01-01, local)
+
+Increment 69: Release signing and badge freshness. 17 new tests. Suite count: 4,522 tests (targeted tests run for this increment; clean full suite at batch close).
