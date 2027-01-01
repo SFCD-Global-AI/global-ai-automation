@@ -409,3 +409,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 145. [x] Increment 145: Voter education (nonpartisan) (plan/simulation) — v3.1834.0, 25 new tests, snapshot.
 
 146. [x] Increment 146: Civic services navigation (plan/simulation) — v3.1835.0, 25 new tests, snapshot.
+
+147. [x] Increment 147: Public library programs (plan/simulation) — v3.1836.0, 25 new tests, snapshot.
