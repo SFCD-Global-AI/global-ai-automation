@@ -1,3 +1,6 @@
+## [3.1807.0] - 2027-01-01
+- Increment 118 (grand queue, larger quantity/quality batch): Plan-B fallback test (plan/simulation) -- fallback_plan and fallback_test strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: disable safety fallback, test on a real emergency, skip approval stop, hide fallback failure, buy/sell/pay/send/delete. Module automation_plan_b_fallback.py, PLAN_B_FALLBACK.md, CLI plan-b-fallback, example. Plan/simulation only. 25 new tests, suite: 5,403 tests.
+
 ## [3.1806.0] - 2027-01-01
 - Increment 117 (grand queue, larger quantity/quality batch): Power and communication failure simulation (plan/simulation) -- power_failure and comms_failure strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: operate generators indoors, repair live electrics, command medical devices, enter flooded electrical areas, buy/sell/pay/send/delete. Module automation_power_comms_failure.py, POWER_COMMS_FAILURE.md, CLI power-comms-failure, example. Plan/simulation only. 25 new tests, suite: 5,378 tests.
 

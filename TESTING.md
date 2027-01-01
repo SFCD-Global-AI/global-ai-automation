@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,378 |
+| Automated tests | 5,403 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -816,3 +816,7 @@ Increment 116: Plan version history (plan/simulation). 25 new tests. Suite: 5,35
 ## v3.1806.0 (2027-01-01, local)
 
 Increment 117: Power and communication failure simulation (plan/simulation). 25 new tests. Suite: 5,378 tests.
+
+## v3.1807.0 (2027-01-01, local)
+
+Increment 118: Plan-B fallback test (plan/simulation). 25 new tests. Suite: 5,403 tests.

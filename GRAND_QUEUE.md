@@ -331,7 +331,7 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 328. [x] base: export plan as PDF/print draft — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 329. [x] base: plan version history — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 330. [x] security: power/communication failure simulation — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-331. [ ] security: plan-B fallback test — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+331. [x] security: plan-B fallback test — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 332. [ ] security: consent audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 333. [ ] languages: emergency phrases by country — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 334. [ ] languages: bilingual signs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -351,3 +351,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 116. [x] Increment 116: Plan version history (plan/simulation) — v3.1805.0, 25 new tests, snapshot.
 
 117. [x] Increment 117: Power and communication failure simulation (plan/simulation) — v3.1806.0, 25 new tests, snapshot.
+
+118. [x] Increment 118: Plan-B fallback test (plan/simulation) — v3.1807.0, 25 new tests, snapshot.

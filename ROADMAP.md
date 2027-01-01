@@ -155,3 +155,4 @@ Grand queue increment 114: Voice accessibility base (plan/simulation) — v3.180
 Grand queue increment 115: Export plan as PDF/print draft (plan/simulation) — v3.1804.0 (local snapshot, awaiting publication).
 Grand queue increment 116: Plan version history (plan/simulation) — v3.1805.0 (local snapshot, awaiting publication).
 Grand queue increment 117: Power and communication failure simulation (plan/simulation) — v3.1806.0 (local snapshot, awaiting publication).
+Grand queue increment 118: Plan-B fallback test (plan/simulation) — v3.1807.0 (local snapshot, awaiting publication).
