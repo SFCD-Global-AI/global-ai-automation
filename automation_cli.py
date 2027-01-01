@@ -352,6 +352,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("art-schools", help="art schools (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("dance-schools", help="dance schools (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -827,6 +829,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "art-schools":
             import automation_art_schools as _m
             _print_json({"catalog": _m.art_schools_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "dance-schools":
+            import automation_dance_schools as _m
+            _print_json({"catalog": _m.dance_schools_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

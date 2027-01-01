@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,353 |
+| Automated tests | 6,378 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -972,3 +972,7 @@ Increment 155: Music schools (plan/simulation). 25 new tests. Suite: 6,328 tests
 ## v3.1845.0 (2027-01-01, local)
 
 Increment 156: Art schools (plan/simulation). 25 new tests. Suite: 6,353 tests.
+
+## v3.1846.0 (2027-01-01, local)
+
+Increment 157: Dance schools (plan/simulation). 25 new tests. Suite: 6,378 tests.

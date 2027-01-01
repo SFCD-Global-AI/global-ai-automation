@@ -429,3 +429,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 155. [x] Increment 155: Music schools (plan/simulation) — v3.1844.0, 25 new tests, snapshot.
 
 156. [x] Increment 156: Art schools (plan/simulation) — v3.1845.0, 25 new tests, snapshot.
+
+157. [x] Increment 157: Dance schools (plan/simulation) — v3.1846.0, 25 new tests, snapshot.
