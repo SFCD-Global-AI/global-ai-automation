@@ -627,3 +627,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 237. [x] Increment 237: Pronunciation labels (plan/simulation) — v3.1926.0, 25 new tests, snapshot.
 
 238. [x] Increment 238: Right-to-left layout checks (plan/simulation) — v3.1927.0, 25 new tests, snapshot.
+
+239. [x] Increment 239: Complex script layout checks (plan/simulation) — v3.1928.0, 25 new tests, snapshot.
