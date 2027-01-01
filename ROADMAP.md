@@ -101,3 +101,5 @@ Refinement increment 70: Fuzzing and security audit for all robot systems — v3
 Refinement increment 71: Demo and simulator for all systems — v3.1760.0 (local snapshot, awaiting publication).
 
 Refinement increment 72: Sector test guides and manufacturer connection guide — v3.1761.0 (local snapshot, awaiting publication).
+
+Refinement increment 73: Accessibility testable categories — v3.1762.0 (local snapshot, awaiting publication).

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,573 |
+| Automated tests | 4,590 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -632,3 +632,7 @@ Increment 71: Demo and simulator for all systems. 17 new tests. Suite count: 4,5
 ## v3.1761.0 (2027-01-01, local)
 
 Increment 72: Sector test guides and manufacturer connection guide. 17 new tests. Clean full suite from extracted snapshot: 4,573 tests OK.
+
+## v3.1762.0 (2027-01-01, local)
+
+Increment 73: Accessibility testable categories. 17 new tests. Suite count: 4,590 tests (targeted tests run for this increment; clean full suite at batch close).
