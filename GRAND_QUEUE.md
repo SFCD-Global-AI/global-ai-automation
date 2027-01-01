@@ -643,3 +643,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 245. [x] Increment 245: Language registry freshness audit (plan/simulation) — v3.1934.0, 25 new tests, snapshot.
 
 246. [x] Increment 246: Red-team dangerous requests expansion (plan/simulation) — v3.1935.0, 25 new tests, snapshot.
+
+247. [x] Increment 247: Red-team credential leakage (plan/simulation) — v3.1936.0, 25 new tests, snapshot.
