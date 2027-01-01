@@ -439,3 +439,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 160. [x] Increment 160: Community newspapers (plan/simulation) — v3.1849.0, 25 new tests, snapshot.
 
 161. [x] Increment 161: Local history archives (plan/simulation) — v3.1850.0, 25 new tests, snapshot.
+
+162. [x] Increment 162: Deepen top 100 recipes (plan/simulation) — v3.1851.0, 25 new tests, snapshot.
