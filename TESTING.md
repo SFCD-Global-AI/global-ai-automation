@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,998 |
+| Automated tests | 5,015 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -732,3 +732,7 @@ Increment 96: Homeless outreach logistics testable categories. 17 new tests. Sui
 ## v3.1786.0 (2027-01-01, local)
 
 Increment 97: Food bank logistics testable categories. 17 new tests. Suite: 4,998 tests.
+
+## v3.1787.0 (2027-01-01, local)
+
+Increment 98: Community kitchen testable categories. 17 new tests. Suite: 5,015 tests.

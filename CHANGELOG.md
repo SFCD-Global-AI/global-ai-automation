@@ -1,3 +1,6 @@
+## [3.1787.0] - 2027-01-01
+- Increment 98 (grand queue): Community kitchen testable categories -- kitchen_service and kitchen_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Meal counts, allergen-label drafts, ingredient stock and serving rosters apart from admin labels; never decides allergen safety, serves expired food or operates cooking equipment. Module automation_community_kitchen.py, COMMUNITY_KITCHEN.md, CLI community-kitchen, example. Plan/simulation only. 17 new tests, suite: 5,015 tests.
+
 ## [3.1786.0] - 2027-01-01
 - Increment 97 (grand queue): Food bank logistics testable categories -- food_bank_intake and food_bank_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Donation intake, expiry-label sorting, parcel counts and cold-chain labels apart from admin labels; never serves expired food, decides food safety or eligibility, or sells donated food. Module automation_food_bank_logistics.py, FOOD_BANK_LOGISTICS.md, CLI food-bank-logistics, example. Plan/simulation only. 17 new tests, suite: 4,998 tests.
 
