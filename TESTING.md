@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,828 |
+| Automated tests | 5,853 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -888,3 +888,7 @@ Increment 134: Farmer cooperatives (plan/simulation). 25 new tests. Suite: 5,803
 ## v3.1824.0 (2027-01-01, local)
 
 Increment 135: Women cooperatives (plan/simulation). 25 new tests. Suite: 5,828 tests.
+
+## v3.1825.0 (2027-01-01, local)
+
+Increment 136: Youth cooperatives (plan/simulation). 25 new tests. Suite: 5,853 tests.

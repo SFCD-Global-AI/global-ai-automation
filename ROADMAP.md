@@ -173,3 +173,4 @@ Grand queue increment 132: Artisan cooperatives (plan/simulation) — v3.1821.0 
 Grand queue increment 133: Fisher cooperatives (plan/simulation) — v3.1822.0 (local snapshot, awaiting publication).
 Grand queue increment 134: Farmer cooperatives (plan/simulation) — v3.1823.0 (local snapshot, awaiting publication).
 Grand queue increment 135: Women cooperatives (plan/simulation) — v3.1824.0 (local snapshot, awaiting publication).
+Grand queue increment 136: Youth cooperatives (plan/simulation) — v3.1825.0 (local snapshot, awaiting publication).
