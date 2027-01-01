@@ -461,3 +461,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 171. [x] Increment 171: Deepen accessibility recipes (plan/simulation) — v3.1860.0, 25 new tests, snapshot.
 
 172. [x] Increment 172: Recipe example packs PT (plan/simulation) — v3.1861.0, 25 new tests, snapshot.
+
+173. [x] Increment 173: Recipe example packs EN (plan/simulation) — v3.1862.0, 25 new tests, snapshot.
