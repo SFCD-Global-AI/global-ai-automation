@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,928 |
+| Automated tests | 6,953 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1064,3 +1064,7 @@ Increment 178: Recipe consent library (plan/simulation). 25 new tests. Suite: 6,
 ## v3.1868.0 (2027-01-01, local)
 
 Increment 179: Recipe official-source library (plan/simulation). 25 new tests. Suite: 6,928 tests.
+
+## v3.1869.0 (2027-01-01, local)
+
+Increment 180: Recipe evidence labels audit (plan/simulation). 25 new tests. Suite: 6,953 tests.
