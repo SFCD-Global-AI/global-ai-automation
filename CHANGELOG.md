@@ -1,3 +1,6 @@
+## [3.1801.0] - 2027-01-01
+- Increment 112 (grand queue): Community venues and municipal markets (plan/simulation) -- venue_service and venue_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Neutral venue-service labels apart from admin labels, consent first; never decides religious matters, disturbs memorials, decides licences or tracks attendees. Module automation_community_venues_markets.py, COMMUNITY_VENUES_MARKETS.md, CLI community-venues-markets, example. Plan/simulation only. 17 new tests, suite: 5,253 tests.
+
 ## [3.1800.0] - 2027-01-01
 - Increment 111 (grand queue): Condominiums and street markets (plan/simulation) -- condo_service and market_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Condominium service labels apart from street-market admin labels; never evicts, cuts utilities, decides licences or repairs gas/electrics. Module automation_condominiums_street_markets.py, CONDOMINIUMS_STREET_MARKETS.md, CLI condominiums-street-markets, example. Plan/simulation only. 17 new tests, suite: 5,236 tests.
 
