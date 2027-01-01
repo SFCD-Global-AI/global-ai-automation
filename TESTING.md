@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 8,103 |
+| Automated tests | 8,128 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1241,14 +1241,18 @@ Increment 222: Security consent audit labels (plan/simulation). 25 new tests. Su
 
 Increment 223: Accessibility plain language labels (plan/simulation). 25 new tests. Suite: 8,028 tests.
 
-## v3.1915.0 (2027-01-01, local)
+## v3.1916.0 (2027-01-01, local)
 
-Increment 224: Performance memory labels (plan/simulation). 25 new tests. Suite: 8,103 tests.
+Increment 224: Performance memory labels (plan/simulation). 25 new tests. Suite: 8,128 tests.
 
-## v3.1915.0 (2027-01-01, local)
+## v3.1916.0 (2027-01-01, local)
 
-Increment 225: Rural transport (plan/simulation). 25 new tests. Suite: 8,103 tests.
+Increment 225: Rural transport (plan/simulation). 25 new tests. Suite: 8,128 tests.
 
-## v3.1915.0 (2027-01-01, local)
+## v3.1916.0 (2027-01-01, local)
 
-Increment 226: Island logistics (plan/simulation). 25 new tests. Suite: 8,103 tests.
+Increment 226: Island logistics (plan/simulation). 25 new tests. Suite: 8,128 tests.
+
+## v3.1916.0 (2027-01-01, local)
+
+Increment 227: Mountain communities (plan/simulation). 25 new tests. Suite: 8,128 tests.
