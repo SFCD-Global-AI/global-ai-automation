@@ -285,3 +285,4 @@ Grand queue increment 244: Translation dispute process (plan/simulation) — v3.
 Grand queue increment 245: Language registry freshness audit (plan/simulation) — v3.1934.0 (local snapshot, awaiting publication).
 Grand queue increment 246: Red-team dangerous requests expansion (plan/simulation) — v3.1935.0 (local snapshot, awaiting publication).
 Grand queue increment 247: Red-team credential leakage (plan/simulation) — v3.1936.0 (local snapshot, awaiting publication).
+Grand queue increment 248: Red-team domain mixing (plan/simulation) — v3.1937.0 (local snapshot, awaiting publication).
