@@ -339,7 +339,7 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 336. [x] real test: school script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 337. [x] real test: farm script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 338. [x] real test: shop script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-339. [ ] real test: beach script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+339. [x] real test: beach script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 340. [ ] real test: return/feedback form pack — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 
 113. [x] Increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0, 25 new tests, snapshot.
@@ -367,3 +367,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 124. [x] Increment 124: Farm real-test script with evidence form (plan/simulation) — v3.1813.0, 25 new tests, snapshot.
 
 125. [x] Increment 125: Shop real-test script with evidence form (plan/simulation) — v3.1814.0, 25 new tests, snapshot.
+
+126. [x] Increment 126: Beach real-test script with evidence form (plan/simulation) — v3.1815.0, 25 new tests, snapshot.
