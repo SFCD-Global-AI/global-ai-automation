@@ -623,3 +623,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 235. [x] Increment 235: Factory worker wellbeing (plan/simulation) — v3.1924.0, 25 new tests, snapshot.
 
 236. [x] Increment 236: Dialect notes collection (plan/simulation) — v3.1925.0, 25 new tests, snapshot.
+
+237. [x] Increment 237: Pronunciation labels (plan/simulation) — v3.1926.0, 25 new tests, snapshot.
