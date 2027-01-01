@@ -178,6 +178,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("release-signing-badges", help="release signing and badge freshness: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("fuzz-security-audit", help="fuzzing and security audit for all robot systems: plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -392,6 +394,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "release-signing-badges":
             import automation_release_signing_badges as _m
             _print_json({"catalog": _m.release_signing_badges_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "fuzz-security-audit":
+            import automation_fuzz_security_audit as _m
+            _print_json({"catalog": _m.fuzz_security_audit_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
