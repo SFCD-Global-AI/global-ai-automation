@@ -27,11 +27,11 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1743.0"
+__version__ = "3.1744.0"
 
 __all__ = [
     "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D", "BATCH_E",
-    "BATCH_F", "BATCH_G", "BATCH_H", "BATCH_I",
+    "BATCH_F", "BATCH_G", "BATCH_H", "BATCH_I", "BATCH_J",
     "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
@@ -69,6 +69,10 @@ __all__ = [
     "bus_van_charter_transport_plan",
     "mental_health_routine_support_plan",
     "animal_shelter_adoption_care_plan",
+    "home_gardening_compost_plan",
+    "home_water_tank_leak_plan",
+    "exam_language_study_plan",
+    "civil_drone_inspection_mapping_plan",
     "run_all_tests",
 ]
 
@@ -209,6 +213,13 @@ BATCH_I = (
     {"area": 'Animais: abrigo, adoção e cuidados', "status": "increment_54_done", "function": 'animal_shelter_adoption_care_plan'},
 )
 
+BATCH_J = (
+    {"area": 'Jardinagem, hortas e compostagem doméstica', "status": "increment_55_done", "function": 'home_gardening_compost_plan'},
+    {"area": 'Água em casa: caixa, vazamentos e economia', "status": "increment_55_done", "function": 'home_water_tank_leak_plan'},
+    {"area": 'Estudos: concursos, idiomas e reforço', "status": "increment_55_done", "function": 'exam_language_study_plan'},
+    {"area": 'Drones civis: inspeção e mapeamento autorizado', "status": "increment_55_done", "function": 'civil_drone_inspection_mapping_plan'},
+)
+
 def _result(level, decision, **kw):
     out = dict(_BASE)
     out.update({"level": level, "decision": decision})
@@ -277,10 +288,11 @@ def area_batches_catalog():
                    batch_g=[dict(row) for row in BATCH_G],
                    batch_h=[dict(row) for row in BATCH_H],
                    batch_i=[dict(row) for row in BATCH_I],
+                   batch_j=[dict(row) for row in BATCH_J],
                    functions=[row["function"]
                               for row in BATCH_A + BATCH_B
                               + BATCH_C + BATCH_D + BATCH_E
-                              + BATCH_F + BATCH_G + BATCH_H + BATCH_I],
+                              + BATCH_F + BATCH_G + BATCH_H + BATCH_I + BATCH_J],
                    note="batches A-K close forty-three "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
@@ -3018,6 +3030,27 @@ def animal_shelter_adoption_care_plan(items, approved=False, responsible_role=""
     return _specific_area_plan('Animais: abrigo, adoção e cuidados', items, ['feeding_routine', 'vaccine_due', 'adoption_check', 'kennel_care'], ['responsible adoption with visit and term recorded as labels', 'vaccines only with named veterinarian', 'food and water checked per kennel; unsafe home stops adoption', 'no animal sold, medicated, treated or transported here'], 'stop_unsafe_adoption_home', approved=approved, responsible_role=responsible_role)
 
 
+
+def home_gardening_compost_plan(items, approved=False, responsible_role=""):
+    """Jardinagem, hortas e compostagem doméstica: specific tested plan/checklist function."""
+    return _specific_area_plan('Jardinagem, hortas e compostagem doméstica', items, ['balcony_garden', 'compost', 'watering', 'harvest_log'], ['compost balanced with dry material and no persistent odour', 'watering by declared soil moisture without flooding', 'harvest recorded by date label', 'no pesticide, fertilizer dose or plant-disease diagnosis here'], 'stop_pests_or_strong_odour', approved=approved, responsible_role=responsible_role)
+
+
+def home_water_tank_leak_plan(items, approved=False, responsible_role=""):
+    """Água em casa: caixa, vazamentos e economia: specific tested plan/checklist function."""
+    return _specific_area_plan('Água em casa: caixa, vazamentos e economia', items, ['tank_cleaning', 'visible_leak', 'bill_log', 'saving_plan'], ['bill increase only flags a possible leak; plumber confirms', 'tank cleaning only with named responsible person and safety', 'contaminated water or missing tank lid stops the plan', 'no plumbing, tank entry, chemical or repair work here'], 'stop_contaminated_water_or_no_lid', approved=approved, responsible_role=responsible_role)
+
+
+def exam_language_study_plan(items, approved=False, responsible_role=""):
+    """Estudos: concursos, idiomas e reforço: specific tested plan/checklist function."""
+    return _specific_area_plan('Estudos: concursos, idiomas e reforço', items, ['exam_plan', 'language_practice', 'review', 'registration_deadline'], ['study plan divided by subject from the official notice', 'errors reviewed before new material', 'registration deadline remembered before it closes', 'nothing submitted, paid, cheated or guaranteed here'], 'stop_official_notice_changed', approved=approved, responsible_role=responsible_role)
+
+
+def civil_drone_inspection_mapping_plan(items, approved=False, responsible_role=""):
+    """Drones civis: inspeção e mapeamento autorizado: specific tested plan/checklist function."""
+    return _specific_area_plan('Drones civis: inspeção e mapeamento autorizado', items, ['inspection_simulation', 'authorization', 'operator', 'image_privacy'], ['inspection planned/simulated only; licensed operator owns any real flight', 'people below, strong wind or missing authorization cancels the plan', 'images never expose home/person without permission', 'no drone flown, tracked, recorded or commanded here'], 'stop_no_authorization_or_people_below', approved=approved, responsible_role=responsible_role)
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -3215,5 +3248,9 @@ def run_all_tests():
     checks.append(bus_van_charter_transport_plan([{"item_label": "item exemplo", "category": 'route', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     checks.append(mental_health_routine_support_plan([{"item_label": "item exemplo", "category": 'sleep_routine', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     checks.append(animal_shelter_adoption_care_plan([{"item_label": "item exemplo", "category": 'feeding_routine', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(home_gardening_compost_plan([{"item_label": "item exemplo", "category": 'balcony_garden', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(home_water_tank_leak_plan([{"item_label": "item exemplo", "category": 'tank_cleaning', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(exam_language_study_plan([{"item_label": "item exemplo", "category": 'exam_plan', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(civil_drone_inspection_mapping_plan([{"item_label": "item exemplo", "category": 'inspection_simulation', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

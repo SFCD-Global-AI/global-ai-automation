@@ -238,6 +238,15 @@ After batch H: 106/117 areas with a specific function, 11 still plan-template-on
 
 After batch I: 110/117 areas with a specific function, 7 still plan-template-only.
 
+## Batch J — increment 55 (v3.1744.0)
+
+- **Jardinagem, hortas e compostagem doméstica** — `home_gardening_compost_plan`: compost balanced with dry material and no persistent odour; red stop: stop pests or strong odour.
+- **Água em casa: caixa, vazamentos e economia** — `home_water_tank_leak_plan`: bill increase only flags a possible leak; plumber confirms; red stop: stop contaminated water or no lid.
+- **Estudos: concursos, idiomas e reforço** — `exam_language_study_plan`: study plan divided by subject from the official notice; red stop: stop official notice changed.
+- **Drones civis: inspeção e mapeamento autorizado** — `civil_drone_inspection_mapping_plan`: inspection planned/simulated only; licensed operator owns any real flight; red stop: stop no authorization or people below.
+
+After batch J: 114/117 areas with a specific function, 3 still plan-template-only.
+
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
 

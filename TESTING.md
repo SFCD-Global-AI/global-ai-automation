@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,305 |
+| Automated tests | 4,310 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -564,3 +564,7 @@ Increment 53: closing plan-template-only areas, batch H of 4 (106/117 specific, 
 ## v3.1743.0 (2026-12-31, local)
 
 Increment 54: closing plan-template-only areas, batch I of 4 (110/117 specific, 7 template-only left): Comunidades de fé: logística neutra, Transporte: ônibus, van e fretamento, Saúde mental: rotina e rede de apoio, Animais: abrigo, adoção e cuidados. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. 5 new tests. Full suite count: 4,305 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1744.0 (2026-12-31, local)
+
+Increment 55: closing plan-template-only areas, batch J of 4 (114/117 specific, 3 template-only left): Jardinagem, hortas e compostagem doméstica, Água em casa: caixa, vazamentos e economia, Estudos: concursos, idiomas e reforço, Drones civis: inspeção e mapeamento autorizado. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. 5 new tests. Full suite count: 4,310 tests (targeted tests run for this increment; clean full suite at batch close).

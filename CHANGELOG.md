@@ -1,3 +1,6 @@
+## [3.1744.0] - 2026-12-31
+- Increment 55: closing plan-template-only areas, batch J of 4 (114/117 specific, 3 template-only left): Jardinagem, hortas e compostagem doméstica, Água em casa: caixa, vazamentos e economia, Estudos: concursos, idiomas e reforço, Drones civis: inspeção e mapeamento autorizado. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. Module automation_area_batches.py, AREA_BATCHES.md, CLI area-batches, example. Plan/checklist/draft only. 5 new tests, suite: 4,310 tests.
+
 ## [3.1743.0] - 2026-12-31
 - Increment 54: closing plan-template-only areas, batch I of 4 (110/117 specific, 7 template-only left): Comunidades de fé: logística neutra, Transporte: ônibus, van e fretamento, Saúde mental: rotina e rede de apoio, Animais: abrigo, adoção e cuidados. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. Module automation_area_batches.py, AREA_BATCHES.md, CLI area-batches, example. Plan/checklist/draft only. 5 new tests, suite: 4,305 tests.
 

@@ -2142,8 +2142,8 @@ AREA_TEMPLATES = {
     'Jardinagem, hortas e compostagem doméstica':
         {'area': 'Jardinagem, hortas e compostagem doméstica',
          'template_id': 'area-jardinagem-hortas-e-compostagem-domestica',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:home_gardening_compost_plan',
          'inputs': ['horta da varanda e sol da manhã',
                     'restos orgânicos para compostagem',
                     'rega das plantas nos dias secos'],
@@ -2184,8 +2184,8 @@ AREA_TEMPLATES = {
     'Água em casa: caixa, vazamentos e economia':
         {'area': 'Água em casa: caixa, vazamentos e economia',
          'template_id': 'area-agua-em-casa-caixa-vazamentos-e-economia',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:home_water_tank_leak_plan',
          'inputs': ['caixa de água e última limpeza',
                     'torneiras, descargas e vazamentos visíveis',
                     'conta de água dos últimos meses'],
@@ -2227,8 +2227,8 @@ AREA_TEMPLATES = {
     'Estudos: concursos, idiomas e reforço':
         {'area': 'Estudos: concursos, idiomas e reforço',
          'template_id': 'area-estudos-concursos-idiomas-e-reforco',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:exam_language_study_plan',
          'inputs': ['concurso ou prova e data marcada',
                     'matérias e materiais de revisão',
                     'prazo de inscrição do concurso'],
@@ -2288,8 +2288,8 @@ AREA_TEMPLATES = {
     'Drones civis: inspeção e mapeamento autorizado':
         {'area': 'Drones civis: inspeção e mapeamento autorizado',
          'template_id': 'area-drones-civis-inspecao-e-mapeamento-autorizado',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:civil_drone_inspection_mapping_plan',
          'inputs': ['telhado, ponte ou terreno a inspecionar em simulação',
                     'autorização de voo e área liberada declaradas',
                     'operador responsável nomeado'],

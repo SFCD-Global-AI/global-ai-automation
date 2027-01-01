@@ -204,17 +204,17 @@ class BatchATests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 36)
+        self.assertEqual(len(catalog["functions"]), 40)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 110,
-                          "plan_template": 7})
+                         {"specific_function": 114,
+                          "plan_template": 3})
 
     def test_self_check(self):
         r = batches.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (36, 36))
+        self.assertEqual((r["checks"], r["passed"]), (40, 40))
 
 class BatchBTests(unittest.TestCase):
     def test_university_green_and_gates(self):
@@ -859,7 +859,7 @@ class BatchETests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 36)
+        self.assertEqual(len(catalog["functions"]), 40)
         self.assertEqual(len(catalog["batch_e"]), 4)
 
 
@@ -1032,7 +1032,7 @@ class BatchFTests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 36)
+        self.assertEqual(len(catalog["functions"]), 40)
         self.assertEqual(len(catalog["batch_f"]), 4)
 
 
@@ -1215,13 +1215,13 @@ class BatchGTests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 36)
+        self.assertEqual(len(catalog["functions"]), 40)
         self.assertEqual(len(catalog["batch_g"]), 4)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 110,
-                          "plan_template": 7})
+                         {"specific_function": 114,
+                          "plan_template": 3})
 
 
 
@@ -1297,5 +1297,43 @@ class BatchITests(unittest.TestCase):
         r=batches.mental_health_routine_support_plan([{"item_label":"item exemplo","category":'sleep_routine',"checked":True}],approved=True,responsible_role="responsavel")
         self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
         r=batches.animal_shelter_adoption_care_plan([{"item_label":"item exemplo","category":'feeding_routine',"checked":True}],approved=True,responsible_role="responsavel")
+        self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
+    def test_batch_self_check(self):self.assertTrue(batches.run_all_tests()["ok"])
+
+
+class BatchJTests(unittest.TestCase):
+    def test_batch_green_red_gates(self):
+        item={"item_label":"item exemplo","category":'balcony_garden',"checked":True}
+        self.assertEqual(batches.home_gardening_compost_plan([item],approved=True,responsible_role="responsavel")["level"],"green")
+        self.assertEqual(batches.home_gardening_compost_plan([dict(item,red_flag=True)],approved=True,responsible_role="responsavel")["decision"],'stop_pests_or_strong_odour')
+        self.assertEqual(batches.home_gardening_compost_plan([item])["level"],"yellow")
+        item={"item_label":"item exemplo","category":'tank_cleaning',"checked":True}
+        self.assertEqual(batches.home_water_tank_leak_plan([item],approved=True,responsible_role="responsavel")["level"],"green")
+        self.assertEqual(batches.home_water_tank_leak_plan([dict(item,red_flag=True)],approved=True,responsible_role="responsavel")["decision"],'stop_contaminated_water_or_no_lid')
+        self.assertEqual(batches.home_water_tank_leak_plan([item])["level"],"yellow")
+        item={"item_label":"item exemplo","category":'exam_plan',"checked":True}
+        self.assertEqual(batches.exam_language_study_plan([item],approved=True,responsible_role="responsavel")["level"],"green")
+        self.assertEqual(batches.exam_language_study_plan([dict(item,red_flag=True)],approved=True,responsible_role="responsavel")["decision"],'stop_official_notice_changed')
+        self.assertEqual(batches.exam_language_study_plan([item])["level"],"yellow")
+        item={"item_label":"item exemplo","category":'inspection_simulation',"checked":True}
+        self.assertEqual(batches.civil_drone_inspection_mapping_plan([item],approved=True,responsible_role="responsavel")["level"],"green")
+        self.assertEqual(batches.civil_drone_inspection_mapping_plan([dict(item,red_flag=True)],approved=True,responsible_role="responsavel")["decision"],'stop_no_authorization_or_people_below')
+        self.assertEqual(batches.civil_drone_inspection_mapping_plan([item])["level"],"yellow")
+    def test_batch_catalog_coverage(self):
+        catalog=batches.area_batches_catalog();self.assertEqual(len(catalog["batch_j"]),4);self.assertEqual(len(catalog["functions"]),40)
+        report=coverage.coverage_report();self.assertTrue(report["ok"],report);self.assertEqual(report["counts_by_kind"],{"specific_function":114,"plan_template":3})
+    def test_batch_bad_duplicate_secret(self):
+        item={"item_label":"item exemplo","category":'balcony_garden',"checked":True}
+        self.assertEqual(batches.home_gardening_compost_plan([item,dict(item)],approved=True,responsible_role="responsavel")["decision"],"verify_duplicate_item")
+        self.assertEqual(batches.home_gardening_compost_plan([dict(item,category="outra")],approved=True,responsible_role="responsavel")["level"],"yellow")
+        r=batches.home_gardening_compost_plan([dict(item,item_label="password: abc123")]);self.assertEqual(r["decision"],"refused");self.assertNotIn("abc123",str(r))
+    def test_batch_nothing_executes(self):
+        r=batches.home_gardening_compost_plan([{"item_label":"item exemplo","category":'balcony_garden',"checked":True}],approved=True,responsible_role="responsavel")
+        self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
+        r=batches.home_water_tank_leak_plan([{"item_label":"item exemplo","category":'tank_cleaning',"checked":True}],approved=True,responsible_role="responsavel")
+        self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
+        r=batches.exam_language_study_plan([{"item_label":"item exemplo","category":'exam_plan',"checked":True}],approved=True,responsible_role="responsavel")
+        self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
+        r=batches.civil_drone_inspection_mapping_plan([{"item_label":"item exemplo","category":'inspection_simulation',"checked":True}],approved=True,responsible_role="responsavel")
         self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
     def test_batch_self_check(self):self.assertTrue(batches.run_all_tests()["ok"])
