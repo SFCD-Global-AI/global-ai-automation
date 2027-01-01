@@ -518,6 +518,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("complex-script-layout-checks", help="complex script layout checks (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("low-resource-language-packets", help="low-resource language packets (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1242,6 +1244,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "complex-script-layout-checks":
             import automation_complex_script_layout_checks as _m
             _print_json({"catalog": _m.complex_script_layout_checks_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "low-resource-language-packets":
+            import automation_low_resource_language_packets as _m
+            _print_json({"catalog": _m.low_resource_language_packets_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
