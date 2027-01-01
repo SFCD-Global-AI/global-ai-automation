@@ -113,3 +113,5 @@ Refinement increment 76: Small shops testable categories — v3.1765.0 (local sn
 Refinement increment 77: Local transport testable categories — v3.1766.0 (local snapshot, awaiting publication).
 
 Refinement increment 78: Home energy testable categories — v3.1767.0 (local snapshot, awaiting publication).
+
+Refinement increment 79: Environment testable categories — v3.1768.0 (local snapshot, awaiting publication).

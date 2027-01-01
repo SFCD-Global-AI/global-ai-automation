@@ -1,3 +1,5 @@
+## [3.1768.0] - 2027-01-01
+- Increment 79 (refinement queue): Environment testable categories -- waste_water and nature_observation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Waste/recycling/water/leak plans and tree/bird/rain/cleanup observation; waste-water and nature observation strictly apart, never hazardous waste/burning/wildlife/polluted water. Module automation_environment_testable.py, ENVIRONMENT_TESTABLE.md, CLI environment-testable, example. Plan/simulation only. 17 new tests, suite: 4,692 tests.
 ## [3.1767.0] - 2027-01-01
 - Increment 78 (refinement queue): Home energy testable categories -- energy_saving and energy_records strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Appliance schedule/shade/standby/solar-question saving plans and meter/bill/outage/battery records; saving and records strictly apart, never electrical/gas repair/install/disconnect/contract. Module automation_home_energy_testable.py, HOME_ENERGY_TESTABLE.md, CLI home-energy-testable, example. Plan/simulation only. 17 new tests, suite: 4,675 tests.
 ## [3.1766.0] - 2027-01-01
