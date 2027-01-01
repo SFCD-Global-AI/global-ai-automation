@@ -56,7 +56,7 @@ Everyday areas (after/with the area batches H-K already queued):
 12. [x] Housing — increment 47, v3.1736.0
 13. [x] Restaurants — increment 48, v3.1737.0
 14. [x] Bakeries — increment 49, v3.1738.0
-15. [ ] Hotels
+15. [x] Hotels — increment 50, v3.1739.0
 16. [ ] Gyms
 17. [ ] Workshops / repair shops
 (Preventive health, education, elderly and children categories

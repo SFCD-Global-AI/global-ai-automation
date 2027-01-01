@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,250 |
+| Automated tests | 4,265 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -544,3 +544,7 @@ Increment 48: Restaurants assistant -- front_of_house and kitchen strictly apart
 ## v3.1738.0 (2026-12-31, local)
 
 Increment 49: Bakeries assistant -- production and counter strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Baker/manager decides allergens and food safety; expired ingredients, oven/gas repair, unattended oven, payments and customer data stay human/professional. Smoke or allergic reaction stops plan for emergency services. 15 new tests. Full suite count: 4,250 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1739.0 (2026-12-31, local)
+
+Increment 50: Hotels assistant -- guest_services and housekeeping strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Manager decides guest, privacy and safety matters; occupied-room entry, guest data/keys, card charges, eviction, repairs and biohazards stay human/professional. Fire, medical emergency or lost child stops plan for official protocol. 15 new tests. Full suite count: 4,265 tests (targeted tests run for this increment; clean full suite at batch close).
