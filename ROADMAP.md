@@ -270,3 +270,4 @@ Grand queue increment 229: Arctic communities (plan/simulation) — v3.1918.0 (l
 Grand queue increment 230: Coastal communities (plan/simulation) — v3.1919.0 (local snapshot, awaiting publication).
 Grand queue increment 231: River communities (plan/simulation) — v3.1920.0 (local snapshot, awaiting publication).
 Grand queue increment 232: Forest communities (plan/simulation) — v3.1921.0 (local snapshot, awaiting publication).
+Grand queue increment 233: Fishing villages (plan/simulation) — v3.1922.0 (local snapshot, awaiting publication).
