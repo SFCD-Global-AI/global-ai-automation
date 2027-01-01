@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,653 |
+| Automated tests | 5,678 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -661,35 +661,35 @@ Increment 78: Home energy testable categories. 17 new tests. Suite count: 4,675 
 
 Increment 79: Environment testable categories. 17 new tests. Suite count: 4,692 tests (targeted tests run for this increment; clean full suite at batch close).
 
-## v3.1777.0 (2027-01-01, local)
+## v3.1769.0 (2027-01-01, local)
 
 Increment 80: Deep recipe pack builder. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
 
-## v3.1777.0 (2027-01-01, local)
+## v3.1770.0 (2027-01-01, local)
 
 Increment 81: Food security testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
 
-## v3.1777.0 (2027-01-01, local)
+## v3.1771.0 (2027-01-01, local)
 
 Increment 82: Digital literacy testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
 
-## v3.1777.0 (2027-01-01, local)
+## v3.1772.0 (2027-01-01, local)
 
 Increment 83: Work safety testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
 
-## v3.1777.0 (2027-01-01, local)
+## v3.1773.0 (2027-01-01, local)
 
 Increment 84: Culture and heritage testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
 
-## v3.1777.0 (2027-01-01, local)
+## v3.1774.0 (2027-01-01, local)
 
 Increment 85: Language phrase packs and review packets. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
 
-## v3.1777.0 (2027-01-01, local)
+## v3.1775.0 (2027-01-01, local)
 
 Increment 86: Safety red-team expansion. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
 
-## v3.1777.0 (2027-01-01, local)
+## v3.1776.0 (2027-01-01, local)
 
 Increment 87: Demo guided tours for every audience. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
 
@@ -757,39 +757,39 @@ Increment 102: Repair cafes testable categories. 17 new tests. Suite: 5,083 test
 
 Increment 103: Bike kitchens testable categories. 17 new tests. Suite: 5,100 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1793.0 (2027-01-01, local)
 
 Increment 104: Community transport testable categories. 17 new tests. Suite: 5,253 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1794.0 (2027-01-01, local)
 
 Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,253 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1794.0 (2027-01-01, local)
 
 Increment 105: Park maintenance robots (simulation/shadow). 17 new tests. Suite: 5,253 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1795.0 (2027-01-01, local)
 
 Increment 106: Selective collection robots (simulation/shadow). 17 new tests. Suite: 5,253 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1796.0 (2027-01-01, local)
 
 Increment 107: Mobile library support (plan/simulation). 17 new tests. Suite: 5,253 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1797.0 (2027-01-01, local)
 
 Increment 108: Roof inspection robots (simulation/shadow). 17 new tests. Suite: 5,253 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1798.0 (2027-01-01, local)
 
 Increment 109: Urban river cleanup robots (simulation/shadow). 17 new tests. Suite: 5,253 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1799.0 (2027-01-01, local)
 
 Increment 110: New professions assistants (plan/simulation). 17 new tests. Suite: 5,253 tests.
 
-## v3.1801.0 (2027-01-01, local)
+## v3.1800.0 (2027-01-01, local)
 
 Increment 111: Condominiums and street markets (plan/simulation). 17 new tests. Suite: 5,253 tests.
 
@@ -860,3 +860,7 @@ Increment 127: Real-test return and feedback form pack (plan/simulation). 25 new
 ## v3.1817.0 (2027-01-01, local)
 
 Increment 128: Warehouse ergonomics labels (plan/simulation). 25 new tests. Suite: 5,653 tests.
+
+## v3.1818.0 (2027-01-01, local)
+
+Increment 129: Delivery rider safety (plan/simulation). 25 new tests. Suite: 5,678 tests.

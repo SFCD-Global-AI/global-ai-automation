@@ -296,6 +296,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("warehouse-ergonomics-labels", help="warehouse ergonomics labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("delivery-rider-safety", help="delivery rider safety (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -687,6 +689,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "warehouse-ergonomics-labels":
             import automation_warehouse_ergonomics_labels as _m
             _print_json({"catalog": _m.warehouse_ergonomics_labels_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "delivery-rider-safety":
+            import automation_delivery_rider_safety as _m
+            _print_json({"catalog": _m.delivery_rider_safety_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
