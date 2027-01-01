@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,066 |
+| Automated tests | 5,083 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -748,3 +748,7 @@ Increment 100: Seed libraries testable categories. 17 new tests. Suite: 5,049 te
 ## v3.1790.0 (2027-01-01, local)
 
 Increment 101: Tool libraries testable categories. 17 new tests. Suite: 5,066 tests.
+
+## v3.1791.0 (2027-01-01, local)
+
+Increment 102: Repair cafes testable categories. 17 new tests. Suite: 5,083 tests.

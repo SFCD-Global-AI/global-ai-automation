@@ -1,3 +1,6 @@
+## [3.1791.0] - 2027-01-01
+- Increment 102 (grand queue): Repair cafes testable categories -- repair_intake and repair_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Item intake, fault-note, queue and parts labels apart from admin labels; never repairs mains-electrical or gas items, certifies safety or opens sealed batteries. Module automation_repair_cafes.py, REPAIR_CAFES.md, CLI repair-cafes, example. Plan/simulation only. 17 new tests, suite: 5,083 tests.
+
 ## [3.1790.0] - 2027-01-01
 - Increment 101 (grand queue): Tool libraries testable categories -- tool_lending and tool_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Tool, loan, return-condition and reservation labels apart from admin labels; never repairs power tools, certifies safety or lends dangerous tools unsupervised. Module automation_tool_libraries.py, TOOL_LIBRARIES.md, CLI tool-libraries, example. Plan/simulation only. 17 new tests, suite: 5,066 tests.
 
