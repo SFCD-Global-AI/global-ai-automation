@@ -1,3 +1,6 @@
+## [3.1794.0] - 2027-01-01
+- Increment 105 (grand queue): Park maintenance robots (simulation/shadow) -- park_care and park_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Park-care survey and watering labels apart from admin labels; never cuts trees, sprays pesticide, repairs playground equipment or handles wildlife. Module automation_park_maintenance_robots.py, PARK_MAINTENANCE_ROBOTS.md, CLI park-maintenance-robots, example. Plan/simulation only. 17 new tests, suite: 5,134 tests.
+
 ## [3.1793.0] - 2027-01-01
 - Increment 104 (grand queue): Community transport testable categories -- transport_booking and transport_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Trip-request, pickup-area, accessibility-need and reminder labels apart from admin labels, consent first; never drives passengers, decides route safety or tracks people. Module automation_community_transport.py, COMMUNITY_TRANSPORT.md, CLI community-transport, example. Plan/simulation only. 17 new tests, suite: 5,117 tests.
 

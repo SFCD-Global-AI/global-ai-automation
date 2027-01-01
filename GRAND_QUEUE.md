@@ -44,6 +44,8 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 
 104. [x] Increment 104: Community transport testable categories — v3.1793.0, 17 new tests, snapshot.
 
+105. [x] Increment 105: Park maintenance robots (simulation/shadow) — v3.1794.0, 17 new tests, snapshot.
+
 ## Testable categories (10,000-option queue)
 82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -297,3 +299,29 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 317. [ ] maintainer handover notes — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 
 Total queued items: 317 (81-317), then keep adding: more categories from the 10,000-option queue, deeper recipes, native reviews as speakers volunteer, and real third-party test feedback. After 2027-01-11, wait for feedback/real tests before claiming real-world operation.
+
+## Added 2027-01-01 (owner approved: add everything suggested)
+
+318. [ ] park maintenance robots — increment 105.
+319. [ ] selective collection robots — increment 106.
+320. [ ] mobile library support — increment 107.
+321. [ ] roof inspection robots — increment 108.
+322. [ ] urban river cleanup robots — increment 109.
+323. [ ] new professions: animal caretaker, tour guide, sports instructor, sound/light technician, archivist — increment 110.
+324. [ ] condominiums and street markets — increment 111.
+325. [ ] faith communities, clubs, memorials/cemeteries, municipal markets — increment 112.
+326. [ ] base: full offline mode on phone — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+327. [ ] base: voice accessibility — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+328. [ ] base: export plan as PDF/print draft — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+329. [ ] base: plan version history — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+330. [ ] security: power/communication failure simulation — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+331. [ ] security: plan-B fallback test — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+332. [ ] security: consent audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+333. [ ] languages: emergency phrases by country — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+334. [ ] languages: bilingual signs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+335. [ ] languages: simple technical glossary — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+336. [ ] real test: school script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+337. [ ] real test: farm script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+338. [ ] real test: shop script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+339. [ ] real test: beach script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+340. [ ] real test: return/feedback form pack — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
