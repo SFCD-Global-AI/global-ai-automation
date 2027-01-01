@@ -1,3 +1,5 @@
+## [3.1785.0] - 2027-01-01
+- Increment 96 (grand queue): Homeless outreach logistics testable categories -- outreach_logistics and outreach_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Outreach supply, meal, hygiene and referral label logistics apart from admin labels, consent and dignity first; never moves people on, decides housing eligibility, holds documents or tracks people. Module automation_homeless_outreach.py, HOMELESS_OUTREACH.md, CLI homeless-outreach, example. Plan/simulation only. 17 new tests, suite: 4,981 tests.
 ## [3.1784.0] - 2027-01-01
 - Increment 95 (grand queue): Refugee shelter logistics testable categories -- shelter_logistics and shelter_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Bed, meal, hygiene and family-space label logistics apart from shelter admin labels, consent and dignity first; never decides asylum, separates families, holds documents or tracks people. Module automation_refugee_shelter.py, REFUGEE_SHELTER.md, CLI refugee-shelter, example. Plan/simulation only. 17 new tests, suite: 4,964 tests.
 ## [3.1783.0] - 2027-01-01

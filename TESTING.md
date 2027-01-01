@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,964 |
+| Automated tests | 4,981 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -724,3 +724,7 @@ Increment 94: Migrant welcome logistics testable categories. 17 new tests. Suite
 ## v3.1784.0 (2027-01-01, local)
 
 Increment 95: Refugee shelter logistics testable categories. 17 new tests. Suite: 4,964 tests.
+
+## v3.1785.0 (2027-01-01, local)
+
+Increment 96: Homeless outreach logistics testable categories. 17 new tests. Suite: 4,981 tests.
