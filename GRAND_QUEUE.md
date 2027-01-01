@@ -455,3 +455,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 168. [x] Increment 168: Deepen shop recipes (plan/simulation) — v3.1857.0, 25 new tests, snapshot.
 
 169. [x] Increment 169: Deepen home recipes (plan/simulation) — v3.1858.0, 25 new tests, snapshot.
+
+170. [x] Increment 170: Deepen emergency recipes (plan/simulation) — v3.1859.0, 25 new tests, snapshot.
