@@ -220,3 +220,4 @@ Grand queue increment 179: Recipe official-source library (plan/simulation) — 
 Grand queue increment 180: Recipe evidence labels audit (plan/simulation) — v3.1869.0 (local snapshot, awaiting publication).
 Grand queue increment 181: Recipe duplication audit (plan/simulation) — v3.1870.0 (local snapshot, awaiting publication).
 Grand queue increment 182: Recipe naming audit (plan/simulation) — v3.1871.0 (local snapshot, awaiting publication).
+Grand queue increment 183: Recipe CLI coverage audit (plan/simulation) — v3.1872.0 (local snapshot, awaiting publication).
