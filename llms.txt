@@ -18,7 +18,7 @@ Install: pip install ai-automation-toolkit
 Docs: README.md, COMPLETE.md, INTEGRATION.md, ROBOTS.md, CONTRIBUTING.md
 App: automation-toolkit app (one-button local app, localhost only)
 Check: automation-toolkit doctor · automation-toolkit safety-lab
-Status: v3.1902.0, 3944 recipes, 7778 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
+Status: v3.1903.0, 3944 recipes, 7803 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
 Grand queue increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0 (local snapshot, awaiting publication).
 Grand queue increment 114: Voice accessibility base (plan/simulation) — v3.1803.0 (local snapshot, awaiting publication).
 Grand queue increment 115: Export plan as PDF/print draft (plan/simulation) — v3.1804.0 (local snapshot, awaiting publication).
@@ -120,3 +120,4 @@ Grand queue increment 210: Accessibility demo audit labels (plan/simulation) —
 Grand queue increment 211: Accessibility voice labels (plan/simulation) — v3.1900.0 (local snapshot, awaiting publication).
 Grand queue increment 212: Performance load labels (plan/simulation) — v3.1901.0 (local snapshot, awaiting publication).
 Grand queue increment 213: Performance offline labels (plan/simulation) — v3.1902.0 (local snapshot, awaiting publication).
+Grand queue increment 214: Feedback triage labels (plan/simulation) — v3.1903.0 (local snapshot, awaiting publication).
