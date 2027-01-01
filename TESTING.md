@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,353 |
+| Automated tests | 7,378 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1132,3 +1132,7 @@ Increment 195: Break tests fuzz labels (plan/simulation). 25 new tests. Suite: 7
 ## v3.1885.0 (2027-01-01, local)
 
 Increment 196: Break tests red-team labels (plan/simulation). 25 new tests. Suite: 7,353 tests.
+
+## v3.1886.0 (2027-01-01, local)
+
+Increment 197: Demo search filters (plan/simulation). 25 new tests. Suite: 7,378 tests.

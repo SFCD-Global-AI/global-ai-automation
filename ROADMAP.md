@@ -234,3 +234,4 @@ Grand queue increment 193: Code audit static labels (plan/simulation) — v3.188
 Grand queue increment 194: Code audit dependency labels (plan/simulation) — v3.1883.0 (local snapshot, awaiting publication).
 Grand queue increment 195: Break tests fuzz labels (plan/simulation) — v3.1884.0 (local snapshot, awaiting publication).
 Grand queue increment 196: Break tests red-team labels (plan/simulation) — v3.1885.0 (local snapshot, awaiting publication).
+Grand queue increment 197: Demo search filters (plan/simulation) — v3.1886.0 (local snapshot, awaiting publication).

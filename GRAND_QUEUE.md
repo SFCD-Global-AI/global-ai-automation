@@ -543,3 +543,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 195. [x] Increment 195: Break tests fuzz labels (plan/simulation) — v3.1884.0, 25 new tests, snapshot.
 
 196. [x] Increment 196: Break tests red-team labels (plan/simulation) — v3.1885.0, 25 new tests, snapshot.
+
+197. [x] Increment 197: Demo search filters (plan/simulation) — v3.1886.0, 25 new tests, snapshot.
