@@ -1,3 +1,6 @@
+## [3.1808.0] - 2027-01-01
+- Increment 119 (grand queue, larger quantity/quality batch): Consent audit (plan/simulation) -- consent_record and consent_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: consent on behalf without authority, ignore withdrawal, share after expiry, pressure for consent, buy/sell/pay/send/delete. Module automation_consent_audit.py, CONSENT_AUDIT.md, CLI consent-audit, example. Plan/simulation only. 25 new tests, suite: 5,428 tests.
+
 ## [3.1807.0] - 2027-01-01
 - Increment 118 (grand queue, larger quantity/quality batch): Plan-B fallback test (plan/simulation) -- fallback_plan and fallback_test strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: disable safety fallback, test on a real emergency, skip approval stop, hide fallback failure, buy/sell/pay/send/delete. Module automation_plan_b_fallback.py, PLAN_B_FALLBACK.md, CLI plan-b-fallback, example. Plan/simulation only. 25 new tests, suite: 5,403 tests.
 
