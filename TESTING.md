@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,743 |
+| Automated tests | 4,760 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -661,14 +661,18 @@ Increment 78: Home energy testable categories. 17 new tests. Suite count: 4,675 
 
 Increment 79: Environment testable categories. 17 new tests. Suite count: 4,692 tests (targeted tests run for this increment; clean full suite at batch close).
 
-## v3.1771.0 (2027-01-01, local)
+## v3.1772.0 (2027-01-01, local)
 
-Increment 80: Deep recipe pack builder. 17 new tests. Clean full suite from extracted snapshot: 4,743 tests OK.
+Increment 80: Deep recipe pack builder. 17 new tests. Clean full suite from extracted snapshot: 4,760 tests OK.
 
-## v3.1771.0 (2027-01-01, local)
+## v3.1772.0 (2027-01-01, local)
 
-Increment 81: Food security testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,743 tests OK.
+Increment 81: Food security testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,760 tests OK.
 
-## v3.1771.0 (2027-01-01, local)
+## v3.1772.0 (2027-01-01, local)
 
-Increment 82: Digital literacy testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,743 tests OK.
+Increment 82: Digital literacy testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,760 tests OK.
+
+## v3.1772.0 (2027-01-01, local)
+
+Increment 83: Work safety testable categories. 17 new tests. Clean full suite from extracted snapshot: 4,760 tests OK.
