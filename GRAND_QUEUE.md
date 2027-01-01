@@ -549,3 +549,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 198. [x] Increment 198: Demo filter accessibility labels (plan/simulation) — v3.1887.0, 25 new tests, snapshot.
 
 199. [x] Increment 199: Guides plain language labels (plan/simulation) — v3.1888.0, 25 new tests, snapshot.
+
+200. [x] Increment 200: Guides video script labels (plan/simulation) — v3.1889.0, 25 new tests, snapshot.
