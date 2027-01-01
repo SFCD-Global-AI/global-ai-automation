@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,153 |
+| Automated tests | 6,178 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -940,3 +940,7 @@ Increment 147: Public library programs (plan/simulation). 25 new tests. Suite: 6
 ## v3.1837.0 (2027-01-01, local)
 
 Increment 148: Museum education (plan/simulation). 25 new tests. Suite: 6,153 tests.
+
+## v3.1838.0 (2027-01-01, local)
+
+Increment 149: Science clubs (plan/simulation). 25 new tests. Suite: 6,178 tests.
