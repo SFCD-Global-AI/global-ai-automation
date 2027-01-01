@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,103 |
+| Automated tests | 7,128 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1092,3 +1092,7 @@ Increment 185: Recipe test coverage audit (plan/simulation). 25 new tests. Suite
 ## v3.1875.0 (2027-01-01, local)
 
 Increment 186: Phrase packs top 50 languages (plan/simulation). 25 new tests. Suite: 7,103 tests.
+
+## v3.1876.0 (2027-01-01, local)
+
+Increment 187: Phrase packs next 50 languages (plan/simulation). 25 new tests. Suite: 7,128 tests.
