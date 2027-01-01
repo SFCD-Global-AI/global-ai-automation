@@ -1,3 +1,6 @@
+## [3.1798.0] - 2027-01-01
+- Increment 109 (grand queue): Urban river cleanup robots (simulation/shadow) -- river_survey and river_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Bank survey labels apart from cleanup-event/admin labels; never enters river current, handles chemical waste or dead wildlife, or dredges. Module automation_urban_river_cleanup_robots.py, URBAN_RIVER_CLEANUP_ROBOTS.md, CLI urban-river-cleanup-robots, example. Plan/simulation only. 17 new tests, suite: 5,202 tests.
+
 ## [3.1797.0] - 2027-01-01
 - Increment 108 (grand queue): Roof inspection robots (simulation/shadow) -- roof_survey and roof_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Visual survey labels apart from access/admin labels; never climbs a roof, repairs structure or wiring, or certifies roof safety. Module automation_roof_inspection_robots.py, ROOF_INSPECTION_ROBOTS.md, CLI roof-inspection-robots, example. Plan/simulation only. 17 new tests, suite: 5,185 tests.
 
