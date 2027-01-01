@@ -182,3 +182,4 @@ Grand queue increment 141: Legal aid intake labels (plan/simulation) — v3.1830
 Grand queue increment 142: Consumer rights education (plan/simulation) — v3.1831.0 (local snapshot, awaiting publication).
 Grand queue increment 143: Tenant rights education (plan/simulation) — v3.1832.0 (local snapshot, awaiting publication).
 Grand queue increment 144: Worker rights education (plan/simulation) — v3.1833.0 (local snapshot, awaiting publication).
+Grand queue increment 145: Voter education (nonpartisan) (plan/simulation) — v3.1834.0 (local snapshot, awaiting publication).
