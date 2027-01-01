@@ -105,3 +105,5 @@ Refinement increment 72: Sector test guides and manufacturer connection guide �
 Refinement increment 73: Accessibility testable categories — v3.1762.0 (local snapshot, awaiting publication).
 
 Refinement increment 74: Civil emergencies testable categories — v3.1763.0 (local snapshot, awaiting publication).
+
+Refinement increment 75: Family farming testable categories — v3.1764.0 (local snapshot, awaiting publication).

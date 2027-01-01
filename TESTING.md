@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,607 |
+| Automated tests | 4,624 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -640,3 +640,7 @@ Increment 73: Accessibility testable categories. 17 new tests. Suite count: 4,59
 ## v3.1763.0 (2027-01-01, local)
 
 Increment 74: Civil emergencies testable categories. 17 new tests. Suite count: 4,607 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1764.0 (2027-01-01, local)
+
+Increment 75: Family farming testable categories. 17 new tests. Suite count: 4,624 tests (targeted tests run for this increment; clean full suite at batch close).
