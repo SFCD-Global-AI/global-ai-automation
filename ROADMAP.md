@@ -212,3 +212,4 @@ Grand queue increment 171: Deepen accessibility recipes (plan/simulation) — v3
 Grand queue increment 172: Recipe example packs PT (plan/simulation) — v3.1861.0 (local snapshot, awaiting publication).
 Grand queue increment 173: Recipe example packs EN (plan/simulation) — v3.1862.0 (local snapshot, awaiting publication).
 Grand queue increment 174: Recipe example packs ES (plan/simulation) — v3.1863.0 (local snapshot, awaiting publication).
+Grand queue increment 175: Recipe edge-case library (plan/simulation) — v3.1864.0 (local snapshot, awaiting publication).

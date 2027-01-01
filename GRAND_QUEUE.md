@@ -465,3 +465,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 173. [x] Increment 173: Recipe example packs EN (plan/simulation) — v3.1862.0, 25 new tests, snapshot.
 
 174. [x] Increment 174: Recipe example packs ES (plan/simulation) — v3.1863.0, 25 new tests, snapshot.
+
+175. [x] Increment 175: Recipe edge-case library (plan/simulation) — v3.1864.0, 25 new tests, snapshot.
