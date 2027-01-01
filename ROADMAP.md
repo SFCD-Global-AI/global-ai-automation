@@ -183,3 +183,4 @@ Grand queue increment 142: Consumer rights education (plan/simulation) — v3.18
 Grand queue increment 143: Tenant rights education (plan/simulation) — v3.1832.0 (local snapshot, awaiting publication).
 Grand queue increment 144: Worker rights education (plan/simulation) — v3.1833.0 (local snapshot, awaiting publication).
 Grand queue increment 145: Voter education (nonpartisan) (plan/simulation) — v3.1834.0 (local snapshot, awaiting publication).
+Grand queue increment 146: Civic services navigation (plan/simulation) — v3.1835.0 (local snapshot, awaiting publication).

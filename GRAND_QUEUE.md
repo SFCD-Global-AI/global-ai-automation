@@ -407,3 +407,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 144. [x] Increment 144: Worker rights education (plan/simulation) — v3.1833.0, 25 new tests, snapshot.
 
 145. [x] Increment 145: Voter education (nonpartisan) (plan/simulation) — v3.1834.0, 25 new tests, snapshot.
+
+146. [x] Increment 146: Civic services navigation (plan/simulation) — v3.1835.0, 25 new tests, snapshot.

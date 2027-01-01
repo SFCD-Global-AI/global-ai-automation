@@ -330,6 +330,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("voter-education-nonpartisan", help="voter education (nonpartisan) (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("civic-services-navigation", help="civic services navigation (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -772,6 +774,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "voter-education-nonpartisan":
             import automation_voter_education_nonpartisan as _m
             _print_json({"catalog": _m.voter_education_nonpartisan_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "civic-services-navigation":
+            import automation_civic_services_navigation as _m
+            _print_json({"catalog": _m.civic_services_navigation_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
