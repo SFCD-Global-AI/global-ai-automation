@@ -288,6 +288,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("farm-real-test-script", help="farm real-test script with evidence form (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("shop-real-test-script", help="shop real-test script with evidence form (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -667,6 +669,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "farm-real-test-script":
             import automation_farm_real_test_script as _m
             _print_json({"catalog": _m.farm_real_test_script_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "shop-real-test-script":
+            import automation_shop_real_test_script as _m
+            _print_json({"catalog": _m.shop_real_test_script_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

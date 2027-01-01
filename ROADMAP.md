@@ -162,3 +162,4 @@ Grand queue increment 121: Bilingual signs (plan/simulation) — v3.1810.0 (loca
 Grand queue increment 122: Simple technical glossary (plan/simulation) — v3.1811.0 (local snapshot, awaiting publication).
 Grand queue increment 123: School real-test script with evidence form (plan/simulation) — v3.1812.0 (local snapshot, awaiting publication).
 Grand queue increment 124: Farm real-test script with evidence form (plan/simulation) — v3.1813.0 (local snapshot, awaiting publication).
+Grand queue increment 125: Shop real-test script with evidence form (plan/simulation) — v3.1814.0 (local snapshot, awaiting publication).

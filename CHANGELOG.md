@@ -1,3 +1,6 @@
+## [3.1814.0] - 2027-01-01
+- Increment 125 (grand queue, larger quantity/quality batch): Shop real-test script with evidence form (plan/simulation) -- shop_script and shop_evidence strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: buy stock automatically, pay suppliers, decide tax/accounts, track customers, buy/sell/pay/send/delete. Module automation_shop_real_test_script.py, SHOP_REAL_TEST_SCRIPT.md, CLI shop-real-test-script, example. Plan/simulation only. 25 new tests, suite: 5,578 tests.
+
 ## [3.1813.0] - 2027-01-01
 - Increment 124 (grand queue, larger quantity/quality batch): Farm real-test script with evidence form (plan/simulation) -- farm_script and farm_evidence strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: spray chemicals, dose fertilizer, diagnose plant disease, treat animals, buy/sell/pay/send/delete. Module automation_farm_real_test_script.py, FARM_REAL_TEST_SCRIPT.md, CLI farm-real-test-script, example. Plan/simulation only. 25 new tests, suite: 5,553 tests.
 
