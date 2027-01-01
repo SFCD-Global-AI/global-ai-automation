@@ -334,7 +334,7 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 331. [x] security: plan-B fallback test — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 332. [x] security: consent audit — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 333. [x] languages: emergency phrases by country — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-334. [ ] languages: bilingual signs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+334. [x] languages: bilingual signs — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 335. [ ] languages: simple technical glossary — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 336. [ ] real test: school script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 337. [ ] real test: farm script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -357,3 +357,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 119. [x] Increment 119: Consent audit (plan/simulation) — v3.1808.0, 25 new tests, snapshot.
 
 120. [x] Increment 120: Emergency phrases by country (plan/simulation) — v3.1809.0, 25 new tests, snapshot.
+
+121. [x] Increment 121: Bilingual signs (plan/simulation) — v3.1810.0, 25 new tests, snapshot.
