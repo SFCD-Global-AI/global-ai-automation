@@ -506,6 +506,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("fishing-villages", help="fishing villages (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("mining-towns-safety-labels", help="mining towns safety labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1212,6 +1214,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "fishing-villages":
             import automation_fishing_villages as _m
             _print_json({"catalog": _m.fishing_villages_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "mining-towns-safety-labels":
+            import automation_mining_towns_safety_labels as _m
+            _print_json({"catalog": _m.mining_towns_safety_labels_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

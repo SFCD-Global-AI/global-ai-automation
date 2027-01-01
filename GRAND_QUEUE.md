@@ -617,3 +617,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 232. [x] Increment 232: Forest communities (plan/simulation) — v3.1921.0, 25 new tests, snapshot.
 
 233. [x] Increment 233: Fishing villages (plan/simulation) — v3.1922.0, 25 new tests, snapshot.
+
+234. [x] Increment 234: Mining towns safety labels (plan/simulation) — v3.1923.0, 25 new tests, snapshot.
