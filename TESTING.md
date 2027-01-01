@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,345 |
+| Automated tests | 4,360 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -580,3 +580,7 @@ Increment 57: OPC UA / Modbus shadow adapters -- opcua_shadow and modbus_shadow 
 ## v3.1747.0 (2026-12-31, local)
 
 Increment 58: Signable conformance report + SBOM -- report and sbom strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Canonical report can be HMAC-signed/verified with a transient key (integrity only, certifies nothing); CycloneDX-like SBOM is built from declared components/hashes. 15 new tests. Full suite count: 4,345 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1748.0 (2026-12-31, local)
+
+Increment 59: Visual builder (drag blocks) -- canvas and validation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Drag-block flow drafts are graph-validated (allowlisted blocks, approval stop required, cycles refused) and rendered as standalone offline HTML; nothing executes. 15 new tests. Full suite count: 4,360 tests (targeted tests run for this increment; clean full suite at batch close).

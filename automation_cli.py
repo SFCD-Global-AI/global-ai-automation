@@ -156,6 +156,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("conformance-sbom", help="signable conformance report + sbom: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("visual-builder", help="visual builder (drag blocks): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -337,6 +339,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "conformance-sbom":
             import automation_conformance_sbom as _m
             _print_json({"catalog": _m.conformance_sbom_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "visual-builder":
+            import automation_visual_builder as _m
+            _print_json({"catalog": _m.visual_builder_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

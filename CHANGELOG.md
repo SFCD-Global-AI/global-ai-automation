@@ -1,3 +1,6 @@
+## [3.1748.0] - 2026-12-31
+- Increment 59 (owner queue item 20): Visual builder (drag blocks) -- canvas and validation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Drag-block flow drafts are graph-validated (allowlisted blocks, approval stop required, cycles refused) and rendered as standalone offline HTML; nothing executes. Module automation_visual_builder.py, VISUAL_BUILDER.md, CLI visual-builder, example. Plan/simulation only. 15 new tests, suite: 4,360 tests.
+
 ## [3.1747.0] - 2026-12-31
 - Increment 58 (owner queue item 19): Signable conformance report + SBOM -- report and sbom strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Canonical report can be HMAC-signed/verified with a transient key (integrity only, certifies nothing); CycloneDX-like SBOM is built from declared components/hashes. Module automation_conformance_sbom.py, CONFORMANCE_SBOM.md, CLI conformance-sbom, example. Plan/simulation only. 15 new tests, suite: 4,345 tests.
 
