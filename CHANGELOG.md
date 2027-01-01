@@ -1,3 +1,6 @@
+## [3.1812.0] - 2027-01-01
+- Increment 123 (grand queue, larger quantity/quality batch): School real-test script with evidence form (plan/simulation) -- school_script and school_evidence strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: supervise children alone, grade/discipline, record children without consent, collect child data, buy/sell/pay/send/delete. Module automation_school_real_test_script.py, SCHOOL_REAL_TEST_SCRIPT.md, CLI school-real-test-script, example. Plan/simulation only. 25 new tests, suite: 5,528 tests.
+
 ## [3.1811.0] - 2027-01-01
 - Increment 122 (grand queue, larger quantity/quality batch): Simple technical glossary (plan/simulation) -- glossary_draft and glossary_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: hide safety meaning, claim native review without review, replace professional advice, remove limitations, buy/sell/pay/send/delete. Module automation_simple_technical_glossary.py, SIMPLE_TECHNICAL_GLOSSARY.md, CLI simple-technical-glossary, example. Plan/simulation only. 25 new tests, suite: 5,503 tests.
 

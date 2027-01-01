@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,503 |
+| Automated tests | 5,528 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -836,3 +836,7 @@ Increment 121: Bilingual signs (plan/simulation). 25 new tests. Suite: 5,478 tes
 ## v3.1811.0 (2027-01-01, local)
 
 Increment 122: Simple technical glossary (plan/simulation). 25 new tests. Suite: 5,503 tests.
+
+## v3.1812.0 (2027-01-01, local)
+
+Increment 123: School real-test script with evidence form (plan/simulation). 25 new tests. Suite: 5,528 tests.
