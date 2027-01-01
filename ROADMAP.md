@@ -54,7 +54,7 @@ Everyday areas (after/with the area batches H-K already queued):
 10. [x] Pets — increment 45, v3.1734.0
 11. [x] Personal finance — increment 46, v3.1735.0
 12. [x] Housing — increment 47, v3.1736.0
-13. [ ] Restaurants
+13. [x] Restaurants — increment 48, v3.1737.0
 14. [ ] Bakeries
 15. [ ] Hotels
 16. [ ] Gyms

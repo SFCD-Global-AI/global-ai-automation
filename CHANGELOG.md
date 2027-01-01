@@ -1,3 +1,6 @@
+## [3.1737.0] - 2026-12-31
+- Increment 48 (owner queue item 13): Restaurants assistant -- front_of_house and kitchen strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Chef/manager decides food safety and allergens; expired food, gas/electrical repair, hiring, payments and customer data stay human/professional. Allergic reaction stops plan for emergency services. Module automation_restaurants.py, RESTAURANTS.md, CLI restaurants, example. Plan/simulation only. 15 new tests, suite: 4,235 tests.
+
 ## [3.1736.0] - 2026-12-31
 - Increment 47 (owner queue item 12): Housing assistant -- renting and owning_maintenance strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Tenant/owner decides; signing, paying, eviction, repairs and structural work stay human/professional. Gas smell or major leak stops plan for emergency/utility. Module automation_housing.py, HOUSING.md, CLI housing, example. Plan/simulation only. 15 new tests, suite: 4,220 tests.
 
