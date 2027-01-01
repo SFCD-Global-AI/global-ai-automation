@@ -127,3 +127,4 @@ Grand queue increment 87: Demo guided tours for every audience — v3.1776.0 (lo
 Grand queue increment 88: Tester feedback triage and sector guides — v3.1777.0 (local snapshot, awaiting publication).
 Grand queue increment 89: Water and sanitation at home testable categories — v3.1778.0 (local snapshot, awaiting publication).
 Grand queue increment 90: Housing repairs triage testable categories — v3.1779.0 (local snapshot, awaiting publication).
+Grand queue increment 91: Childcare routines with guardian testable categories — v3.1780.0 (local snapshot, awaiting publication).

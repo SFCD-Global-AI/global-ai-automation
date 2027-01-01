@@ -16,6 +16,8 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 
 90. [x] Increment 90: Housing repairs triage testable categories — v3.1779.0, 17 new tests, snapshot.
 
+91. [x] Increment 91: Childcare routines with guardian testable categories — v3.1780.0, 17 new tests, snapshot.
+
 ## Testable categories (10,000-option queue)
 82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
