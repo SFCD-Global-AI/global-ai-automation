@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,658 |
+| Automated tests | 4,675 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -652,3 +652,7 @@ Increment 76: Small shops testable categories. 17 new tests. Suite count: 4,641 
 ## v3.1766.0 (2027-01-01, local)
 
 Increment 77: Local transport testable categories. 17 new tests. Suite count: 4,658 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1767.0 (2027-01-01, local)
+
+Increment 78: Home energy testable categories. 17 new tests. Suite count: 4,675 tests (targeted tests run for this increment; clean full suite at batch close).

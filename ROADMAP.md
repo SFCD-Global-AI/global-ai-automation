@@ -111,3 +111,5 @@ Refinement increment 75: Family farming testable categories — v3.1764.0 (local
 Refinement increment 76: Small shops testable categories — v3.1765.0 (local snapshot, awaiting publication).
 
 Refinement increment 77: Local transport testable categories — v3.1766.0 (local snapshot, awaiting publication).
+
+Refinement increment 78: Home energy testable categories — v3.1767.0 (local snapshot, awaiting publication).
