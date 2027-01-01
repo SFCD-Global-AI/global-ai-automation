@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,703 |
+| Automated tests | 5,728 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -868,3 +868,7 @@ Increment 129: Delivery rider safety (plan/simulation). 25 new tests. Suite: 5,6
 ## v3.1819.0 (2027-01-01, local)
 
 Increment 130: Street vendor support (plan/simulation). 25 new tests. Suite: 5,703 tests.
+
+## v3.1820.0 (2027-01-01, local)
+
+Increment 131: Market traders (plan/simulation). 25 new tests. Suite: 5,728 tests.

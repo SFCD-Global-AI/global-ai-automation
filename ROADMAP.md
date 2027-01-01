@@ -168,3 +168,4 @@ Grand queue increment 127: Real-test return and feedback form pack (plan/simulat
 Grand queue increment 128: Warehouse ergonomics labels (plan/simulation) — v3.1817.0 (local snapshot, awaiting publication).
 Grand queue increment 129: Delivery rider safety (plan/simulation) — v3.1818.0 (local snapshot, awaiting publication).
 Grand queue increment 130: Street vendor support (plan/simulation) — v3.1819.0 (local snapshot, awaiting publication).
+Grand queue increment 131: Market traders (plan/simulation) — v3.1820.0 (local snapshot, awaiting publication).
