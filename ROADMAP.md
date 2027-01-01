@@ -268,3 +268,4 @@ Grand queue increment 227: Mountain communities (plan/simulation) — v3.1916.0 
 Grand queue increment 228: Desert communities (plan/simulation) — v3.1917.0 (local snapshot, awaiting publication).
 Grand queue increment 229: Arctic communities (plan/simulation) — v3.1918.0 (local snapshot, awaiting publication).
 Grand queue increment 230: Coastal communities (plan/simulation) — v3.1919.0 (local snapshot, awaiting publication).
+Grand queue increment 231: River communities (plan/simulation) — v3.1920.0 (local snapshot, awaiting publication).

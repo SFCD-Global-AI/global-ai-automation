@@ -611,3 +611,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 229. [x] Increment 229: Arctic communities (plan/simulation) — v3.1918.0, 25 new tests, snapshot.
 
 230. [x] Increment 230: Coastal communities (plan/simulation) — v3.1919.0, 25 new tests, snapshot.
+
+231. [x] Increment 231: River communities (plan/simulation) — v3.1920.0, 25 new tests, snapshot.
