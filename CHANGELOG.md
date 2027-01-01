@@ -1,3 +1,6 @@
+## [3.1802.0] - 2027-01-01
+- Increment 113 (grand queue, larger quantity/quality batch): Full offline mode on phone (plan/simulation) -- offline_use and offline_admin strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: track people, delete local data, auto-send queued items, share credentials, buy/sell/pay/send/delete. Module automation_offline_phone_base.py, OFFLINE_PHONE_BASE.md, CLI offline-phone-base, example. Plan/simulation only. 25 new tests, suite: 5,278 tests.
+
 ## [3.1801.0] - 2027-01-01
 - Increment 112 (grand queue): Community venues and municipal markets (plan/simulation) -- venue_service and venue_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Neutral venue-service labels apart from admin labels, consent first; never decides religious matters, disturbs memorials, decides licences or tracks attendees. Module automation_community_venues_markets.py, COMMUNITY_VENUES_MARKETS.md, CLI community-venues-markets, example. Plan/simulation only. 17 new tests, suite: 5,253 tests.
 

@@ -2,6 +2,8 @@
 
 Owner-approved 2027-01-01: a big list with no size limit to work through until 2027-01-11, put into practice one increment at a time (module + doc + CLI + example + tests + snapshot), no publishing in this batch. Honest limits stay: plan/checklist/simulation/shadow, experimental, no real robot/device has run this, native language review only when documented, signing proves integrity only, red tasks professional/owner-only, domains strictly apart.
 
+Owner correction 2027-01-01: larger quantity per batch (target 16 increments) while keeping higher quality per increment — see QUALITY_STANDARD.md.
+
 ## Implemented in this batch
 81. [x] Increment 81: Food security testable categories — v3.1770.0, 17 new tests, snapshot.
 82. [x] Increment 82: Digital literacy testable categories — v3.1771.0, 17 new tests, snapshot.
@@ -324,7 +326,7 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 323. [ ] new professions: animal caretaker, tour guide, sports instructor, sound/light technician, archivist — increment 110.
 324. [ ] condominiums and street markets — increment 111.
 325. [ ] faith communities, clubs, memorials/cemeteries, municipal markets — increment 112.
-326. [ ] base: full offline mode on phone — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+326. [x] base: full offline mode on phone — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 327. [ ] base: voice accessibility — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 328. [ ] base: export plan as PDF/print draft — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 329. [ ] base: plan version history — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -339,3 +341,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 338. [ ] real test: shop script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 339. [ ] real test: beach script with photo/video evidence form — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 340. [ ] real test: return/feedback form pack — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+113. [x] Increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0, 25 new tests, snapshot.

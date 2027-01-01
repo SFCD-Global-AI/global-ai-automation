@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,253 |
+| Automated tests | 5,278 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -796,3 +796,7 @@ Increment 111: Condominiums and street markets (plan/simulation). 17 new tests. 
 ## v3.1801.0 (2027-01-01, local)
 
 Increment 112: Community venues and municipal markets (plan/simulation). 17 new tests. Suite: 5,253 tests.
+
+## v3.1802.0 (2027-01-01, local)
+
+Increment 113: Full offline mode on phone (plan/simulation). 25 new tests. Suite: 5,278 tests.

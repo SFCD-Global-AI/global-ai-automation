@@ -150,3 +150,4 @@ Grand queue increment 109: Urban river cleanup robots (simulation/shadow) — v3
 Grand queue increment 110: New professions assistants (plan/simulation) — v3.1799.0 (local snapshot, awaiting publication).
 Grand queue increment 111: Condominiums and street markets (plan/simulation) — v3.1800.0 (local snapshot, awaiting publication).
 Grand queue increment 112: Community venues and municipal markets (plan/simulation) — v3.1801.0 (local snapshot, awaiting publication).
+Grand queue increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0 (local snapshot, awaiting publication).
