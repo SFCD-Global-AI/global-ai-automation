@@ -72,8 +72,14 @@ Technical base:
 
 Real testing:
 23. [x] 10-minute test kit for anyone + feedback loop — increment 62, v3.1751.0
-24. [ ] Clickable visual simulation of each robot system
+24. [x] Clickable visual simulation of each robot system — increment 63, v3.1752.0
 
-Next increment after 35: ocean and beach cleanup robots (item 3),
-unless an already-queued area batch (H-K) is taken first by the
-owner's standing order — record the choice in the ledger.
+Area batches H-K also completed in sequence: batch H increment 53
+v3.1742.0 (106/117), batch I increment 54 v3.1743.0 (110/117),
+batch J increment 55 v3.1744.0 (114/117), batch K increment 56
+v3.1745.0 (117/117 specific, 0 plan-template-only).
+
+Queue items 1-24 and batches H-K are implemented locally with
+snapshots awaiting publication. Next development should deepen
+real-world testing/feedback and any new owner queue items; do not
+claim real-world operation until third-party tests document it.

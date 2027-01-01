@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,405 |
+| Automated tests | 4,420 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -596,3 +596,7 @@ Increment 61: Plugin sandbox -- manifest and runtime_simulation strictly apart; 
 ## v3.1751.0 (2026-12-31, local)
 
 Increment 62: 10-minute test kit + feedback -- guided_test and feedback strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Guided 10-minute kit per audience with 3 anonymous feedback questions; no account, payment or personal data, nothing published/contacted without consent. 15 new tests. Full suite count: 4,405 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1752.0 (2026-12-31, local)
+
+Increment 63: Clickable visual simulation of robot systems -- robot_catalog and simulation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Clickable offline simulation cards for every robot system (construction, beach lifesaving, firefighter, hospital, eldercare, farm, ocean cleanup, sewer/drain, exploration, teaching/library, classroom teacher, delivery/logistics, infrastructure inspection, reforestation) with green/yellow/red explanations; no real robot commanded. 15 new tests. Clean full suite from extracted snapshot: 4,420 tests OK.
