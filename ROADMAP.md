@@ -265,3 +265,4 @@ Grand queue increment 224: Performance memory labels (plan/simulation) — v3.19
 Grand queue increment 225: Rural transport (plan/simulation) — v3.1914.0 (local snapshot, awaiting publication).
 Grand queue increment 226: Island logistics (plan/simulation) — v3.1915.0 (local snapshot, awaiting publication).
 Grand queue increment 227: Mountain communities (plan/simulation) — v3.1916.0 (local snapshot, awaiting publication).
+Grand queue increment 228: Desert communities (plan/simulation) — v3.1917.0 (local snapshot, awaiting publication).
