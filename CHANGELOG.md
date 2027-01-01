@@ -1,3 +1,6 @@
+## [3.1756.0] - 2027-01-01
+- Increment 67 (refinement queue): Recipe depth audit and deepening -- depth_audit and deepening_draft strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Recipe depth: audit field completeness/safety/tests/language labels and draft deeper steps/examples/edge cases/checklists; audit and deepening strictly apart, never auto-publish or claim real-world proven. Module automation_recipe_depth.py, RECIPE_DEPTH.md, CLI recipe-depth, example. Plan/simulation only. 17 new tests, suite: 4,488 tests.
+
 ## [3.1755.0] - 2027-01-01
 - Increment 66 (refinement queue): Elderly and children testable categories -- elderly_support and children_support strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Testable elderly and children categories with consent: routines, check-ins, walk/video-call and reading/play-learning drafts; elderly support and children support strictly apart, never lifting/medicating/supervising alone/tracking. Module automation_elderly_children_testable.py, ELDERLY_CHILDREN_TESTABLE.md, CLI elderly-children-testable, example. Plan/simulation only. 17 new tests, suite: 4,471 tests.
 
