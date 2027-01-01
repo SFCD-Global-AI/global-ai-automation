@@ -1,3 +1,6 @@
+## [3.1817.0] - 2027-01-01
+- Increment 128 (grand queue, larger quantity/quality batch): Warehouse ergonomics labels (plan/simulation) -- ergonomics_labels and warehouse_admin strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: certify workplace safety, operate forklift, lift heavy load alone, ignore injury report, buy/sell/pay/send/delete. Module automation_warehouse_ergonomics_labels.py, WAREHOUSE_ERGONOMICS_LABELS.md, CLI warehouse-ergonomics-labels, example. Plan/simulation only. 25 new tests, suite: 5,653 tests.
+
 ## [3.1816.0] - 2027-01-01
 - Increment 127 (grand queue, larger quantity/quality batch): Real-test return and feedback form pack (plan/simulation) -- feedback_form and feedback_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: publish feedback without consent, identify anonymous testers, pressure positive reviews, delete negative feedback, buy/sell/pay/send/delete. Module automation_feedback_return_pack.py, FEEDBACK_RETURN_PACK.md, CLI feedback-return-pack, example. Plan/simulation only. 25 new tests, suite: 5,628 tests.
 

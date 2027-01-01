@@ -371,3 +371,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 126. [x] Increment 126: Beach real-test script with evidence form (plan/simulation) — v3.1815.0, 25 new tests, snapshot.
 
 127. [x] Increment 127: Real-test return and feedback form pack (plan/simulation) — v3.1816.0, 25 new tests, snapshot.
+
+128. [x] Increment 128: Warehouse ergonomics labels (plan/simulation) — v3.1817.0, 25 new tests, snapshot.
