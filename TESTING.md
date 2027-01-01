@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,928 |
+| Automated tests | 7,953 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1224,3 +1224,7 @@ Increment 218: Demo search ranking labels (plan/simulation). 25 new tests. Suite
 ## v3.1908.0 (2027-01-01, local)
 
 Increment 219: Guides sector video labels (plan/simulation). 25 new tests. Suite: 7,928 tests.
+
+## v3.1909.0 (2027-01-01, local)
+
+Increment 220: Examples plan gallery labels (plan/simulation). 25 new tests. Suite: 7,953 tests.
