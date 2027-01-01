@@ -245,3 +245,4 @@ Grand queue increment 204: Examples 100 plans pack C (plan/simulation) — v3.18
 Grand queue increment 205: Examples 100 plans pack D (plan/simulation) — v3.1894.0 (local snapshot, awaiting publication).
 Grand queue increment 206: Languages phrase audit labels (plan/simulation) — v3.1895.0 (local snapshot, awaiting publication).
 Grand queue increment 207: Languages native review queue labels (plan/simulation) — v3.1896.0 (local snapshot, awaiting publication).
+Grand queue increment 208: Security permission audit labels (plan/simulation) — v3.1897.0 (local snapshot, awaiting publication).
