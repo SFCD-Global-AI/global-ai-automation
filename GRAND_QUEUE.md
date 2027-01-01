@@ -479,3 +479,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 180. [x] Increment 180: Recipe evidence labels audit (plan/simulation) — v3.1869.0, 25 new tests, snapshot.
 
 181. [x] Increment 181: Recipe duplication audit (plan/simulation) — v3.1870.0, 25 new tests, snapshot.
+
+182. [x] Increment 182: Recipe naming audit (plan/simulation) — v3.1871.0, 25 new tests, snapshot.

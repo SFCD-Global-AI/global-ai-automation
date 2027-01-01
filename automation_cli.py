@@ -402,6 +402,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("recipe-duplication-audit", help="recipe duplication audit (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("recipe-naming-audit", help="recipe naming audit (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -952,6 +954,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "recipe-duplication-audit":
             import automation_recipe_duplication_audit as _m
             _print_json({"catalog": _m.recipe_duplication_audit_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "recipe-naming-audit":
+            import automation_recipe_naming_audit as _m
+            _print_json({"catalog": _m.recipe_naming_audit_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
