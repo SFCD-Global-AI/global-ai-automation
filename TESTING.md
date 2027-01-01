@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,028 |
+| Automated tests | 6,053 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -920,3 +920,7 @@ Increment 142: Consumer rights education (plan/simulation). 25 new tests. Suite:
 ## v3.1832.0 (2027-01-01, local)
 
 Increment 143: Tenant rights education (plan/simulation). 25 new tests. Suite: 6,028 tests.
+
+## v3.1833.0 (2027-01-01, local)
+
+Increment 144: Worker rights education (plan/simulation). 25 new tests. Suite: 6,053 tests.

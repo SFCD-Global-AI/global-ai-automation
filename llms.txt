@@ -18,7 +18,7 @@ Install: pip install ai-automation-toolkit
 Docs: README.md, COMPLETE.md, INTEGRATION.md, ROBOTS.md, CONTRIBUTING.md
 App: automation-toolkit app (one-button local app, localhost only)
 Check: automation-toolkit doctor · automation-toolkit safety-lab
-Status: v3.1832.0, 3944 recipes, 6028 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
+Status: v3.1833.0, 3944 recipes, 6053 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
 Grand queue increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0 (local snapshot, awaiting publication).
 Grand queue increment 114: Voice accessibility base (plan/simulation) — v3.1803.0 (local snapshot, awaiting publication).
 Grand queue increment 115: Export plan as PDF/print draft (plan/simulation) — v3.1804.0 (local snapshot, awaiting publication).
@@ -50,3 +50,4 @@ Grand queue increment 140: Tax education (no filing) (plan/simulation) — v3.18
 Grand queue increment 141: Legal aid intake labels (plan/simulation) — v3.1830.0 (local snapshot, awaiting publication).
 Grand queue increment 142: Consumer rights education (plan/simulation) — v3.1831.0 (local snapshot, awaiting publication).
 Grand queue increment 143: Tenant rights education (plan/simulation) — v3.1832.0 (local snapshot, awaiting publication).
+Grand queue increment 144: Worker rights education (plan/simulation) — v3.1833.0 (local snapshot, awaiting publication).
