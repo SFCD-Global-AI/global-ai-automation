@@ -278,3 +278,4 @@ Grand queue increment 237: Pronunciation labels (plan/simulation) — v3.1926.0 
 Grand queue increment 238: Right-to-left layout checks (plan/simulation) — v3.1927.0 (local snapshot, awaiting publication).
 Grand queue increment 239: Complex script layout checks (plan/simulation) — v3.1928.0 (local snapshot, awaiting publication).
 Grand queue increment 240: Low-resource language packets (plan/simulation) — v3.1929.0 (local snapshot, awaiting publication).
+Grand queue increment 241: Indigenous language consent packets (plan/simulation) — v3.1930.0 (local snapshot, awaiting publication).

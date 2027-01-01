@@ -631,3 +631,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 239. [x] Increment 239: Complex script layout checks (plan/simulation) — v3.1928.0, 25 new tests, snapshot.
 
 240. [x] Increment 240: Low-resource language packets (plan/simulation) — v3.1929.0, 25 new tests, snapshot.
+
+241. [x] Increment 241: Indigenous language consent packets (plan/simulation) — v3.1930.0, 25 new tests, snapshot.
