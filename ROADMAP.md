@@ -68,7 +68,7 @@ Technical base:
 19. [x] Signable conformance report + SBOM / release verification — increment 58, v3.1747.0
 20. [x] Visual builder (drag blocks, no programming) — increment 59, v3.1748.0
 21. [x] Optional encrypted memory (opt-in) — increment 60, v3.1749.0
-22. [ ] Plugin sandbox
+22. [x] Plugin sandbox — increment 61, v3.1750.0
 
 Real testing:
 23. [ ] 10-minute test kit for anyone + feedback loop

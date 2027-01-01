@@ -1,3 +1,6 @@
+## [3.1750.0] - 2026-12-31
+- Increment 61 (owner queue item 22): Plugin sandbox -- manifest and runtime_simulation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Declarative manifests only: allowlisted count/sum/label/flag operations simulated with quarantined output; plugin code is never imported/executed and no network/file/process permission is granted. Module automation_plugin_sandbox.py, PLUGIN_SANDBOX.md, CLI plugin-sandbox, example. Plan/simulation only. 15 new tests, suite: 4,390 tests.
+
 ## [3.1749.0] - 2026-12-31
 - Increment 60 (owner queue item 21): Optional encrypted memory (opt-in) -- vault and consent strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Opt-in only: scrypt + ChaCha20 + HMAC-SHA256 note envelope returned to owner, nothing stored/uploaded by the toolkit, passphrase never stored, tamper/wrong passphrase refused. Module automation_encrypted_memory.py, ENCRYPTED_MEMORY.md, CLI encrypted-memory, example. Plan/simulation only. 15 new tests, suite: 4,375 tests.
 
