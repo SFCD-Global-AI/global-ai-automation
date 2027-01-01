@@ -180,3 +180,4 @@ Grand queue increment 139: Insurance education (no selling) (plan/simulation) �
 Grand queue increment 140: Tax education (no filing) (plan/simulation) — v3.1829.0 (local snapshot, awaiting publication).
 Grand queue increment 141: Legal aid intake labels (plan/simulation) — v3.1830.0 (local snapshot, awaiting publication).
 Grand queue increment 142: Consumer rights education (plan/simulation) — v3.1831.0 (local snapshot, awaiting publication).
+Grand queue increment 143: Tenant rights education (plan/simulation) — v3.1832.0 (local snapshot, awaiting publication).

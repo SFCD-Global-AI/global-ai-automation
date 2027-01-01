@@ -324,6 +324,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("consumer-rights-education", help="consumer rights education (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("tenant-rights-education", help="tenant rights education (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -757,6 +759,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "consumer-rights-education":
             import automation_consumer_rights_education as _m
             _print_json({"catalog": _m.consumer_rights_education_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "tenant-rights-education":
+            import automation_tenant_rights_education as _m
+            _print_json({"catalog": _m.tenant_rights_education_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
