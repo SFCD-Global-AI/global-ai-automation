@@ -229,3 +229,4 @@ Grand queue increment 188: Phrase packs remaining languages (plan/simulation) �
 Grand queue increment 189: Emergency phrases all languages (plan/simulation) — v3.1878.0 (local snapshot, awaiting publication).
 Grand queue increment 190: Health phrases priority languages (plan/simulation) — v3.1879.0 (local snapshot, awaiting publication).
 Grand queue increment 191: School phrases priority languages (plan/simulation) — v3.1880.0 (local snapshot, awaiting publication).
+Grand queue increment 192: Sign-language interpreter packets by country (plan/simulation) — v3.1881.0 (local snapshot, awaiting publication).

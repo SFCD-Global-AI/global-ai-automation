@@ -499,3 +499,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 190. [x] Increment 190: Health phrases priority languages (plan/simulation) — v3.1879.0, 25 new tests, snapshot.
 
 191. [x] Increment 191: School phrases priority languages (plan/simulation) — v3.1880.0, 25 new tests, snapshot.
+
+192. [x] Increment 192: Sign-language interpreter packets by country (plan/simulation) — v3.1881.0, 25 new tests, snapshot.

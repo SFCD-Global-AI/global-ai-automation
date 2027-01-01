@@ -422,6 +422,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("school-phrases-priority-languages", help="school phrases priority languages (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("sign-language-interpreter-packets-country", help="sign-language interpreter packets by country (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1002,6 +1004,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "school-phrases-priority-languages":
             import automation_school_phrases_priority_languages as _m
             _print_json({"catalog": _m.school_phrases_priority_languages_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "sign-language-interpreter-packets-country":
+            import automation_sign_language_interpreter_packets_country as _m
+            _print_json({"catalog": _m.sign_language_interpreter_packets_country_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,228 |
+| Automated tests | 7,253 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1112,3 +1112,7 @@ Increment 190: Health phrases priority languages (plan/simulation). 25 new tests
 ## v3.1880.0 (2027-01-01, local)
 
 Increment 191: School phrases priority languages (plan/simulation). 25 new tests. Suite: 7,228 tests.
+
+## v3.1881.0 (2027-01-01, local)
+
+Increment 192: Sign-language interpreter packets by country (plan/simulation). 25 new tests. Suite: 7,253 tests.
