@@ -40,7 +40,7 @@ jobs:
             lines=text.splitlines(); at=1 if lines and lines[0].startswith('#') else 0; lines[at:at]=['',*missing,'']; rp.write_text('\n'.join(lines)+'\n',encoding='utf-8'); print('Restored',len(missing))
            else: print('All preserved badges already present')
           PY
-          TESTS=$(grep -oE '[0-9]+ tests passing' README.md | head -n1 | grep -oE '^[0-9]+')
+          TESTS=$(grep -oE '[0-9]+ tests' README.md | head -n1 | grep -oE '^[0-9]+' || true)
           echo "TESTS=$TESTS"; grep -n -i -E 'badge|shields|toolindex' README.md | head -n 20 || true
           for z in *.zip; do [ "$z" = "$ZIP" ] || rm -f "$z"; done
           if [ "$VER" = "v3.1752.0" ]; then rm -f .github/workflows/extract-snapshot.yml; fi
