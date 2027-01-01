@@ -1,3 +1,6 @@
+## [3.1789.0] - 2027-01-01
+- Increment 100 (grand queue): Seed libraries testable categories -- seed_lending and seed_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Seed packet, loan, return and germination-note labels apart from admin labels; never certifies viability, introduces invasive species or sells restricted seeds. Module automation_seed_libraries.py, SEED_LIBRARIES.md, CLI seed-libraries, example. Plan/simulation only. 17 new tests, suite: 5,049 tests.
+
 ## [3.1788.0] - 2027-01-01
 - Increment 99 (grand queue): Urban gardens testable categories -- garden_growing and garden_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Plot, watering-rota, seedling and harvest labels apart from admin labels; never sprays pesticide, doses fertilizer, diagnoses plant disease or cuts trees. Module automation_urban_gardens.py, URBAN_GARDENS.md, CLI urban-gardens, example. Plan/simulation only. 17 new tests, suite: 5,032 tests.
 
