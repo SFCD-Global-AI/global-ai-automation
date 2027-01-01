@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,653 |
+| Automated tests | 7,678 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1180,3 +1180,8 @@ Increment 207: Languages native review queue labels (plan/simulation). 25 new te
 ## v3.1897.0 (2027-01-01, local)
 
 Increment 208: Security permission audit labels (plan/simulation). 25 new tests. Suite: 7,653 tests.
+
+## v3.1898.0 (2027-01-01, local)
+
+Increment 209: Security secret leakage labels (plan/simulation). 25 new tests. Suite: 7,678 tests.
+
