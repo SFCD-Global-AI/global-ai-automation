@@ -1,3 +1,6 @@
+## [3.1738.0] - 2026-12-31
+- Increment 49 (owner queue item 14): Bakeries assistant -- production and counter strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Baker/manager decides allergens and food safety; expired ingredients, oven/gas repair, unattended oven, payments and customer data stay human/professional. Smoke or allergic reaction stops plan for emergency services. Module automation_bakeries.py, BAKERIES.md, CLI bakeries, example. Plan/simulation only. 15 new tests, suite: 4,250 tests.
+
 ## [3.1737.0] - 2026-12-31
 - Increment 48 (owner queue item 13): Restaurants assistant -- front_of_house and kitchen strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Chef/manager decides food safety and allergens; expired food, gas/electrical repair, hiring, payments and customer data stay human/professional. Allergic reaction stops plan for emergency services. Module automation_restaurants.py, RESTAURANTS.md, CLI restaurants, example. Plan/simulation only. 15 new tests, suite: 4,235 tests.
 

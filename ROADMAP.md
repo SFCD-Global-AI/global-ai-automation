@@ -55,7 +55,7 @@ Everyday areas (after/with the area batches H-K already queued):
 11. [x] Personal finance — increment 46, v3.1735.0
 12. [x] Housing — increment 47, v3.1736.0
 13. [x] Restaurants — increment 48, v3.1737.0
-14. [ ] Bakeries
+14. [x] Bakeries — increment 49, v3.1738.0
 15. [ ] Hotels
 16. [ ] Gyms
 17. [ ] Workshops / repair shops
