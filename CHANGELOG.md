@@ -1,3 +1,6 @@
+## [3.1736.0] - 2026-12-31
+- Increment 47 (owner queue item 12): Housing assistant -- renting and owning_maintenance strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Tenant/owner decides; signing, paying, eviction, repairs and structural work stay human/professional. Gas smell or major leak stops plan for emergency/utility. Module automation_housing.py, HOUSING.md, CLI housing, example. Plan/simulation only. 15 new tests, suite: 4,220 tests.
+
 ## [3.1735.0] - 2026-12-31
 - Increment 46 (owner queue item 11): Personal finance assistant -- budget and debt/goals strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + bills-label draft. Owner decides everything. Investing/trading, paying, borrowing, signing contracts, sharing bank credentials, promising returns and tax decisions are red owner/licensed-professional-only. Possible fraud stops plan for bank official channel. No account numbers/codes in plans. Module automation_personal_finance.py, PERSONAL_FINANCE.md, CLI personal-finance, example. Plan/simulation only. 15 new tests, suite: 4,205 tests.
 
