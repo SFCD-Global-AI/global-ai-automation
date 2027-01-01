@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,328 |
+| Automated tests | 7,353 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1128,3 +1128,7 @@ Increment 194: Code audit dependency labels (plan/simulation). 25 new tests. Sui
 ## v3.1884.0 (2027-01-01, local)
 
 Increment 195: Break tests fuzz labels (plan/simulation). 25 new tests. Suite: 7,328 tests.
+
+## v3.1885.0 (2027-01-01, local)
+
+Increment 196: Break tests red-team labels (plan/simulation). 25 new tests. Suite: 7,353 tests.
