@@ -1,3 +1,6 @@
+## [3.1797.0] - 2027-01-01
+- Increment 108 (grand queue): Roof inspection robots (simulation/shadow) -- roof_survey and roof_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Visual survey labels apart from access/admin labels; never climbs a roof, repairs structure or wiring, or certifies roof safety. Module automation_roof_inspection_robots.py, ROOF_INSPECTION_ROBOTS.md, CLI roof-inspection-robots, example. Plan/simulation only. 17 new tests, suite: 5,185 tests.
+
 ## [3.1796.0] - 2027-01-01
 - Increment 107 (grand queue): Mobile library support (plan/simulation) -- library_service and library_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Reader-service labels apart from stock/admin labels, consent first; never drives the vehicle, censors books, tracks readers or supervises children alone. Module automation_mobile_library_support.py, MOBILE_LIBRARY_SUPPORT.md, CLI mobile-library-support, example. Plan/simulation only. 17 new tests, suite: 5,168 tests.
 

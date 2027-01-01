@@ -254,6 +254,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("mobile-library-support", help="mobile library support (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("roof-inspection-robots", help="roof inspection robots (simulation/shadow): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -582,6 +584,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "mobile-library-support":
             import automation_mobile_library_support as _m
             _print_json({"catalog": _m.mobile_library_support_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "roof-inspection-robots":
+            import automation_roof_inspection_robots as _m
+            _print_json({"catalog": _m.roof_inspection_robots_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
