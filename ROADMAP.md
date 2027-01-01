@@ -83,3 +83,5 @@ Queue items 1-24 and batches H-K are implemented locally with
 snapshots awaiting publication. Next development should deepen
 real-world testing/feedback and any new owner queue items; do not
 claim real-world operation until third-party tests document it.
+
+Refinement increment 64: Preventive health testable categories — v3.1753.0 (local snapshot, awaiting publication).

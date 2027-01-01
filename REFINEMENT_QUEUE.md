@@ -1,0 +1,15 @@
+# Refinement queue until 2027-01-11
+
+Owner-approved 2027-01-01. One increment at a time, tests + snapshot each, no publishing in this batch. Honest limits stay: plan/checklist/simulation/shadow, experimental, no real robot/device has run this, native language review only when documented, signing proves integrity only.
+
+64. [x] Increment 64: Preventive health testable categories — Testable preventive-health categories first: vaccination/screening reminders, activity/sleep routines, appointment prep and label read-back; prevention and follow-up strictly apart, never diagnosis/prescription/dose/triage.
+65. [ ] Increment 65: Education testable categories — Testable education categories: study/reading/math/language practice, homework and revision checklists; study and classroom support strictly apart, teacher always responsible, never grading/discipline/child data.
+66. [ ] Increment 66: Elderly and children testable categories — Testable elderly and children categories with consent: routines, check-ins, walk/video-call and reading/play-learning drafts; elderly support and children support strictly apart, never lifting/medicating/supervising alone/tracking.
+67. [ ] Increment 67: Recipe depth audit and deepening — Recipe depth: audit field completeness/safety/tests/language labels and draft deeper steps/examples/edge cases/checklists; audit and deepening strictly apart, never auto-publish or claim real-world proven.
+68. [ ] Increment 68: Native language review queue — Native language review queue with honest counts (reviewed only when documented), priority by declared speakers, phrase/sign-language packets; queue and packet strictly apart, never claim native-reviewed without review.
+69. [ ] Increment 69: Release signing and badge freshness — Release signing (HMAC integrity with transient key, never stored, certifies nothing) and offline badge/PyPI freshness checklists; signing and badge freshness strictly apart, live status only when actually checked.
+70. [ ] Increment 70: Fuzzing and security audit for all robot systems — Deterministic seeded fuzzing (label mutation, dangerous-request and secret refusal, domain mixing) plus permission/network/dependency audit checklists for every robot system; fuzz and audit strictly apart, simulation only.
+71. [ ] Increment 71: Demo and simulator for all systems — Demo/simulator covering all systems (robots, everyday areas, base tools) with green/yellow/red and approval-stop cards, accessibility and offline checklists; catalog and simulator cards strictly apart.
+72. [ ] Increment 72: Sector test guides and manufacturer connection guide — Step-by-step sector test guides (school, farm, shop, hospital logistics, beach) and manufacturer connection guide (certified adapter, shadow pilot first, emergency stop, handover); sector guides and manufacturer guide strictly apart.
+
+After this batch: keep refining until 2027-01-11 (more testable categories from the 10,000-option queue, deeper recipes, native reviews as speakers volunteer, real third-party test feedback), then wait for feedback/real tests. Do not claim real-world operation without documented third-party tests.

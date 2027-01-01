@@ -1,3 +1,6 @@
+## [3.1753.0] - 2027-01-01
+- Increment 64 (refinement queue): Preventive health testable categories -- prevention and follow_up strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Testable preventive-health categories first: vaccination/screening reminders, activity/sleep routines, appointment prep and label read-back; prevention and follow-up strictly apart, never diagnosis/prescription/dose/triage. Module automation_preventive_health.py, PREVENTIVE_HEALTH.md, CLI preventive-health, example. Plan/simulation only. 17 new tests, suite: 4,437 tests.
+
 ## [3.1752.0] - 2026-12-31
 - Increment 63 (owner queue item 24): Clickable visual simulation of robot systems -- robot_catalog and simulation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Clickable offline simulation cards for every robot system (construction, beach lifesaving, firefighter, hospital, eldercare, farm, ocean cleanup, sewer/drain, exploration, teaching/library, classroom teacher, delivery/logistics, infrastructure inspection, reforestation) with green/yellow/red explanations; no real robot commanded. Module automation_robot_visual_simulation.py, ROBOT_VISUAL_SIMULATION.md, CLI robot-visual-simulation, example. Plan/simulation only. 15 new tests, suite: 4,420 tests.
 
