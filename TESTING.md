@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,228 |
+| Automated tests | 6,253 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -952,3 +952,7 @@ Increment 150: Coding clubs (plan/simulation). 25 new tests. Suite: 6,203 tests.
 ## v3.1840.0 (2027-01-01, local)
 
 Increment 151: Robotics clubs (plan/simulation). 25 new tests. Suite: 6,228 tests.
+
+## v3.1841.0 (2027-01-01, local)
+
+Increment 152: Astronomy clubs (plan/simulation). 25 new tests. Suite: 6,253 tests.

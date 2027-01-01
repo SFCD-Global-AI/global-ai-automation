@@ -189,3 +189,4 @@ Grand queue increment 148: Museum education (plan/simulation) — v3.1837.0 (loc
 Grand queue increment 149: Science clubs (plan/simulation) — v3.1838.0 (local snapshot, awaiting publication).
 Grand queue increment 150: Coding clubs (plan/simulation) — v3.1839.0 (local snapshot, awaiting publication).
 Grand queue increment 151: Robotics clubs (plan/simulation) — v3.1840.0 (local snapshot, awaiting publication).
+Grand queue increment 152: Astronomy clubs (plan/simulation) — v3.1841.0 (local snapshot, awaiting publication).
