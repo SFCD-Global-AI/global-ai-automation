@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,678 |
+| Automated tests | 5,703 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -864,3 +864,7 @@ Increment 128: Warehouse ergonomics labels (plan/simulation). 25 new tests. Suit
 ## v3.1818.0 (2027-01-01, local)
 
 Increment 129: Delivery rider safety (plan/simulation). 25 new tests. Suite: 5,678 tests.
+
+## v3.1819.0 (2027-01-01, local)
+
+Increment 130: Street vendor support (plan/simulation). 25 new tests. Suite: 5,703 tests.
