@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,845 |
+| Automated tests | 4,862 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -696,3 +696,7 @@ Increment 87: Demo guided tours for every audience. 17 new tests. Clean full sui
 ## v3.1777.0 (2027-01-01, local)
 
 Increment 88: Tester feedback triage and sector guides. 17 new tests. Clean full suite from extracted snapshot: 4,845 tests OK.
+
+## v3.1778.0 (2027-01-01, local)
+
+Increment 89: Water and sanitation at home testable categories. 17 new tests. Suite: 4,862 tests.

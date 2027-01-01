@@ -1,3 +1,5 @@
+## [3.1778.0] - 2027-01-01
+- Increment 89 (grand queue): Water and sanitation at home testable categories -- safe_water and sanitation strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Safe-water storage, handwashing, filter-change reminders and leak labels apart from sanitation/septic labels; never declares water safe, doses chemicals or enters septic/confined spaces. Module automation_water_sanitation_home.py, WATER_SANITATION_HOME.md, CLI water-sanitation-home, example. Plan/simulation only. 17 new tests, suite: 4,862 tests.
 ## [3.1777.0] - 2027-01-01
 - Increment 88 (grand queue): Tester feedback triage and sector guides -- feedback_triage and sector_guides strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Bug/safety/usability/translation feedback triage and clinic/market/shelter/library sector test guides; triage and guides strictly apart, consent and anonymization first. Module automation_tester_feedback_triage.py, TESTER_FEEDBACK_TRIAGE.md, CLI tester-feedback-triage, example. Plan/simulation only. 17 new tests, suite: 4,845 tests.
 ## [3.1776.0] - 2027-01-01

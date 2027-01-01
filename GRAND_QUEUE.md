@@ -12,6 +12,8 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 87. [x] Increment 87: Demo guided tours for every audience — v3.1776.0, 17 new tests, snapshot.
 88. [x] Increment 88: Tester feedback triage and sector guides — v3.1777.0, 17 new tests, snapshot.
 
+89. [x] Increment 89: Water and sanitation at home testable categories — v3.1778.0, 17 new tests, snapshot.
+
 ## Testable categories (10,000-option queue)
 82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
