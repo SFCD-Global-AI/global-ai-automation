@@ -275,3 +275,4 @@ Grand queue increment 234: Mining towns safety labels (plan/simulation) — v3.1
 Grand queue increment 235: Factory worker wellbeing (plan/simulation) — v3.1924.0 (local snapshot, awaiting publication).
 Grand queue increment 236: Dialect notes collection (plan/simulation) — v3.1925.0 (local snapshot, awaiting publication).
 Grand queue increment 237: Pronunciation labels (plan/simulation) — v3.1926.0 (local snapshot, awaiting publication).
+Grand queue increment 238: Right-to-left layout checks (plan/simulation) — v3.1927.0 (local snapshot, awaiting publication).

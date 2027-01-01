@@ -625,3 +625,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 236. [x] Increment 236: Dialect notes collection (plan/simulation) — v3.1925.0, 25 new tests, snapshot.
 
 237. [x] Increment 237: Pronunciation labels (plan/simulation) — v3.1926.0, 25 new tests, snapshot.
+
+238. [x] Increment 238: Right-to-left layout checks (plan/simulation) — v3.1927.0, 25 new tests, snapshot.
