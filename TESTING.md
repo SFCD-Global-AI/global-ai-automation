@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,028 |
+| Automated tests | 7,053 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1080,3 +1080,7 @@ Increment 182: Recipe naming audit (plan/simulation). 25 new tests. Suite: 7,003
 ## v3.1872.0 (2027-01-01, local)
 
 Increment 183: Recipe CLI coverage audit (plan/simulation). 25 new tests. Suite: 7,028 tests.
+
+## v3.1873.0 (2027-01-01, local)
+
+Increment 184: Recipe doc coverage audit (plan/simulation). 25 new tests. Suite: 7,053 tests.
