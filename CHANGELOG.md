@@ -1,3 +1,6 @@
+## [3.1757.0] - 2027-01-01
+- Increment 68 (refinement queue): Native language review queue -- review_queue and review_packet strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Native language review queue with honest counts (reviewed only when documented), priority by declared speakers, phrase/sign-language packets; queue and packet strictly apart, never claim native-reviewed without review. Module automation_language_review.py, LANGUAGE_REVIEW.md, CLI language-review, example. Plan/simulation only. 17 new tests, suite: 4,505 tests.
+
 ## [3.1756.0] - 2027-01-01
 - Increment 67 (refinement queue): Recipe depth audit and deepening -- depth_audit and deepening_draft strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Recipe depth: audit field completeness/safety/tests/language labels and draft deeper steps/examples/edge cases/checklists; audit and deepening strictly apart, never auto-publish or claim real-world proven. Module automation_recipe_depth.py, RECIPE_DEPTH.md, CLI recipe-depth, example. Plan/simulation only. 17 new tests, suite: 4,488 tests.
 

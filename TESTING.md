@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,488 |
+| Automated tests | 4,505 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -612,3 +612,7 @@ Increment 66: Elderly and children testable categories. 17 new tests. Suite coun
 ## v3.1756.0 (2027-01-01, local)
 
 Increment 67: Recipe depth audit and deepening. 17 new tests. Suite count: 4,488 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1757.0 (2027-01-01, local)
+
+Increment 68: Native language review queue. 17 new tests. Suite count: 4,505 tests (targeted tests run for this increment; clean full suite at batch close).
