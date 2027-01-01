@@ -157,3 +157,4 @@ Grand queue increment 116: Plan version history (plan/simulation) — v3.1805.0 
 Grand queue increment 117: Power and communication failure simulation (plan/simulation) — v3.1806.0 (local snapshot, awaiting publication).
 Grand queue increment 118: Plan-B fallback test (plan/simulation) — v3.1807.0 (local snapshot, awaiting publication).
 Grand queue increment 119: Consent audit (plan/simulation) — v3.1808.0 (local snapshot, awaiting publication).
+Grand queue increment 120: Emergency phrases by country (plan/simulation) — v3.1809.0 (local snapshot, awaiting publication).

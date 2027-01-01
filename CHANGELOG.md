@@ -1,3 +1,6 @@
+## [3.1809.0] - 2027-01-01
+- Increment 120 (grand queue, larger quantity/quality batch): Emergency phrases by country (plan/simulation) -- phrase_pack and country_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: claim native review without review, replace emergency calls, invent official numbers, diagnose, buy/sell/pay/send/delete. Module automation_emergency_phrases_country.py, EMERGENCY_PHRASES_COUNTRY.md, CLI emergency-phrases-country, example. Plan/simulation only. 25 new tests, suite: 5,453 tests.
+
 ## [3.1808.0] - 2027-01-01
 - Increment 119 (grand queue, larger quantity/quality batch): Consent audit (plan/simulation) -- consent_record and consent_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: consent on behalf without authority, ignore withdrawal, share after expiry, pressure for consent, buy/sell/pay/send/delete. Module automation_consent_audit.py, CONSENT_AUDIT.md, CLI consent-audit, example. Plan/simulation only. 25 new tests, suite: 5,428 tests.
 

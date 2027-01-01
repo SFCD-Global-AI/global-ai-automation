@@ -278,6 +278,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("consent-audit", help="consent audit (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("emergency-phrases-country", help="emergency phrases by country (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -642,6 +644,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "consent-audit":
             import automation_consent_audit as _m
             _print_json({"catalog": _m.consent_audit_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "emergency-phrases-country":
+            import automation_emergency_phrases_country as _m
+            _print_json({"catalog": _m.emergency_phrases_country_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

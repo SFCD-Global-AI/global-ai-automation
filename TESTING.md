@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,428 |
+| Automated tests | 5,453 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -824,3 +824,7 @@ Increment 118: Plan-B fallback test (plan/simulation). 25 new tests. Suite: 5,40
 ## v3.1808.0 (2027-01-01, local)
 
 Increment 119: Consent audit (plan/simulation). 25 new tests. Suite: 5,428 tests.
+
+## v3.1809.0 (2027-01-01, local)
+
+Increment 120: Emergency phrases by country (plan/simulation). 25 new tests. Suite: 5,453 tests.
