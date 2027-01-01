@@ -222,6 +222,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("childcare-routines-guardian", help="childcare routines with guardian testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("youth-mentoring", help="youth mentoring labels testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -502,6 +504,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "childcare-routines-guardian":
             import automation_childcare_routines_guardian as _m
             _print_json({"catalog": _m.childcare_routines_guardian_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "youth-mentoring":
+            import automation_youth_mentoring as _m
+            _print_json({"catalog": _m.youth_mentoring_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
