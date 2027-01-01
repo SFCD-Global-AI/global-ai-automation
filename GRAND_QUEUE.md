@@ -501,3 +501,39 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 191. [x] Increment 191: School phrases priority languages (plan/simulation) — v3.1880.0, 25 new tests, snapshot.
 
 192. [x] Increment 192: Sign-language interpreter packets by country (plan/simulation) — v3.1881.0, 25 new tests, snapshot.
+
+## Owner-approved additions 2027-01-01: code audit, break tests, demo search/filters, guides/video, examples/100 plans, languages, security, accessibility, performance, feedback
+341. [ ] code audit static labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+342. [ ] code audit dependency labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+343. [ ] break tests fuzz labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+344. [ ] break tests red-team labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+345. [ ] demo search filters — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+346. [ ] demo filter accessibility labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+347. [ ] guides plain language labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+348. [ ] guides video script labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+349. [ ] video caption labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+350. [ ] examples 100 plans pack A — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+351. [ ] examples 100 plans pack B — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+352. [ ] examples 100 plans pack C — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+353. [ ] examples 100 plans pack D — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+354. [ ] languages phrase audit labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+355. [ ] languages native review queue labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+356. [ ] security permission audit labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+357. [ ] security secret leakage labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+358. [ ] accessibility demo audit labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+359. [ ] accessibility voice labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+360. [ ] performance load labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+361. [ ] performance offline labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+362. [ ] feedback triage labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+363. [ ] feedback return form labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+364. [ ] code audit test coverage labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+365. [ ] break tests edge-case labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+366. [ ] demo search ranking labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+367. [ ] guides sector video labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+368. [ ] examples plan gallery labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+369. [ ] languages dialect labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+370. [ ] security consent audit labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+371. [ ] accessibility plain language labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+372. [ ] performance memory labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+
+193. [x] Increment 193: Code audit static labels (plan/simulation) — v3.1882.0, 25 new tests, snapshot.
