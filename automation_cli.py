@@ -292,6 +292,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("beach-real-test-script", help="beach real-test script with evidence form (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("feedback-return-pack", help="real-test return and feedback form pack (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -677,6 +679,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "beach-real-test-script":
             import automation_beach_real_test_script as _m
             _print_json({"catalog": _m.beach_real_test_script_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "feedback-return-pack":
+            import automation_feedback_return_pack as _m
+            _print_json({"catalog": _m.feedback_return_pack_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

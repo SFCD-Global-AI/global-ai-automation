@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,603 |
+| Automated tests | 5,628 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -852,3 +852,7 @@ Increment 125: Shop real-test script with evidence form (plan/simulation). 25 ne
 ## v3.1815.0 (2027-01-01, local)
 
 Increment 126: Beach real-test script with evidence form (plan/simulation). 25 new tests. Suite: 5,603 tests.
+
+## v3.1816.0 (2027-01-01, local)
+
+Increment 127: Real-test return and feedback form pack (plan/simulation). 25 new tests. Suite: 5,628 tests.
