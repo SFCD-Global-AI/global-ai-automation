@@ -1,3 +1,6 @@
+## [3.1740.0] - 2026-12-31
+- Increment 51 (owner queue item 16): Gyms assistant -- member_support and facility strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Qualified instructor/manager decides training and safety; medical advice, child supervision, equipment repair, charges, tracking and damaged equipment stay human/professional. Chest pain/collapse stops plan for emergency services. Module automation_gyms.py, GYMS.md, CLI gyms, example. Plan/simulation only. 15 new tests, suite: 4,280 tests.
+
 ## [3.1739.0] - 2026-12-31
 - Increment 50 (owner queue item 15): Hotels assistant -- guest_services and housekeeping strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Manager decides guest, privacy and safety matters; occupied-room entry, guest data/keys, card charges, eviction, repairs and biohazards stay human/professional. Fire, medical emergency or lost child stops plan for official protocol. Module automation_hotels.py, HOTELS.md, CLI hotels, example. Plan/simulation only. 15 new tests, suite: 4,265 tests.
 
