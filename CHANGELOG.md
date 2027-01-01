@@ -1,3 +1,6 @@
+## [3.1811.0] - 2027-01-01
+- Increment 122 (grand queue, larger quantity/quality batch): Simple technical glossary (plan/simulation) -- glossary_draft and glossary_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: hide safety meaning, claim native review without review, replace professional advice, remove limitations, buy/sell/pay/send/delete. Module automation_simple_technical_glossary.py, SIMPLE_TECHNICAL_GLOSSARY.md, CLI simple-technical-glossary, example. Plan/simulation only. 25 new tests, suite: 5,503 tests.
+
 ## [3.1810.0] - 2027-01-01
 - Increment 121 (grand queue, larger quantity/quality batch): Bilingual signs (plan/simulation) -- sign_draft and sign_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: claim native review without review, block exit signage, remove safety signs, install without permission, buy/sell/pay/send/delete. Module automation_bilingual_signs.py, BILINGUAL_SIGNS.md, CLI bilingual-signs, example. Plan/simulation only. 25 new tests, suite: 5,478 tests.
 
