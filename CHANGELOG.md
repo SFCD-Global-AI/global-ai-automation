@@ -1,3 +1,6 @@
+## [3.1793.0] - 2027-01-01
+- Increment 104 (grand queue): Community transport testable categories -- transport_booking and transport_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Trip-request, pickup-area, accessibility-need and reminder labels apart from admin labels, consent first; never drives passengers, decides route safety or tracks people. Module automation_community_transport.py, COMMUNITY_TRANSPORT.md, CLI community-transport, example. Plan/simulation only. 17 new tests, suite: 5,117 tests.
+
 ## [3.1792.0] - 2027-01-01
 - Increment 103 (grand queue): Bike kitchens testable categories -- bike_workshop and bike_admin strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Bike intake, fault-note, parts and workstand-queue labels apart from admin labels; never certifies brake safety, repairs e-bike batteries or welds frames. Module automation_bike_kitchens.py, BIKE_KITCHENS.md, CLI bike-kitchens, example. Plan/simulation only. 17 new tests, suite: 5,100 tests.
 

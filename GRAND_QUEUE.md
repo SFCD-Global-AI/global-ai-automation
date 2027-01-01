@@ -42,6 +42,8 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 
 103. [x] Increment 103: Bike kitchens testable categories — v3.1792.0, 17 new tests, snapshot.
 
+104. [x] Increment 104: Community transport testable categories — v3.1793.0, 17 new tests, snapshot.
+
 ## Testable categories (10,000-option queue)
 82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
