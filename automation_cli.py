@@ -538,6 +538,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("redteam-approval-bypass", help="red-team approval bypass (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("redteam-prompt-injection-labels", help="red-team prompt injection labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1292,6 +1294,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "redteam-approval-bypass":
             import automation_redteam_approval_bypass as _m
             _print_json({"catalog": _m.redteam_approval_bypass_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "redteam-prompt-injection-labels":
+            import automation_redteam_prompt_injection_labels as _m
+            _print_json({"catalog": _m.redteam_prompt_injection_labels_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

@@ -649,3 +649,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 248. [x] Increment 248: Red-team domain mixing (plan/simulation) — v3.1937.0, 25 new tests, snapshot.
 
 249. [x] Increment 249: Red-team approval bypass (plan/simulation) — v3.1938.0, 25 new tests, snapshot.
+
+250. [x] Increment 250: Red-team prompt injection labels (plan/simulation) — v3.1939.0, 25 new tests, snapshot.
