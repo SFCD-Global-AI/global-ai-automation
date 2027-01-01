@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,878 |
+| Automated tests | 5,903 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -896,3 +896,7 @@ Increment 136: Youth cooperatives (plan/simulation). 25 new tests. Suite: 5,853 
 ## v3.1826.0 (2027-01-01, local)
 
 Increment 137: Elder cooperatives (plan/simulation). 25 new tests. Suite: 5,878 tests.
+
+## v3.1827.0 (2027-01-01, local)
+
+Increment 138: Microcredit education (no lending) (plan/simulation). 25 new tests. Suite: 5,903 tests.

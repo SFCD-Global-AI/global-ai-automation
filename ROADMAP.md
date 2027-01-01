@@ -175,3 +175,4 @@ Grand queue increment 134: Farmer cooperatives (plan/simulation) — v3.1823.0 (
 Grand queue increment 135: Women cooperatives (plan/simulation) — v3.1824.0 (local snapshot, awaiting publication).
 Grand queue increment 136: Youth cooperatives (plan/simulation) — v3.1825.0 (local snapshot, awaiting publication).
 Grand queue increment 137: Elder cooperatives (plan/simulation) — v3.1826.0 (local snapshot, awaiting publication).
+Grand queue increment 138: Microcredit education (no lending) (plan/simulation) — v3.1827.0 (local snapshot, awaiting publication).
