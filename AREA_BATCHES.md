@@ -247,6 +247,14 @@ After batch I: 110/117 areas with a specific function, 7 still plan-template-onl
 
 After batch J: 114/117 areas with a specific function, 3 still plan-template-only.
 
+## Batch K — increment 56 (v3.1745.0)
+
+- **Cidades: zeladoria, praças e iluminação** — `city_upkeep_parks_lighting_plan`: pruning recorded with place label and responsible team; red stop: stop fallen wire or tree.
+- **Universidades: laboratórios e bibliotecas** — `university_lab_library_plan`: expired reagent separated for technical disposal by named lab lead; red stop: stop leaking or unlabelled reagent.
+- **Luto, inventário e organização familiar planejada** — `bereavement_inventory_family_plan`: documents organized calmly without exposing the family; red stop: stop no legal guidance for signature.
+
+After batch K: 117/117 areas with a specific function, 0 still plan-template-only.
+
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
 

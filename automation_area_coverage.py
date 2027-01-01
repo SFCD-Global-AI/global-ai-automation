@@ -2309,8 +2309,8 @@ AREA_TEMPLATES = {
     'Cidades: zeladoria, praças e iluminação':
         {'area': 'Cidades: zeladoria, praças e iluminação',
          'template_id': 'area-cidades-zeladoria-pracas-e-iluminacao',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:city_upkeep_parks_lighting_plan',
          'inputs': ['praças, poda de árvores e lâmpadas queimadas',
                     'protocolos de zeladoria abertos',
                     'custo estimado de troca de lâmpadas'],
@@ -2350,8 +2350,8 @@ AREA_TEMPLATES = {
     'Universidades: laboratórios e bibliotecas':
         {'area': 'Universidades: laboratórios e bibliotecas',
          'template_id': 'area-universidades-laboratorios-e-bibliotecas',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:university_lab_library_plan',
          'inputs': ['reagentes e inventário do laboratório',
                     'microscópios e calibração agendada',
                     'periódicos e acervo da biblioteca'],
@@ -2433,8 +2433,8 @@ AREA_TEMPLATES = {
     'Luto, inventário e organização familiar planejada':
         {'area': 'Luto, inventário e organização familiar planejada',
          'template_id': 'area-luto-inventario-e-organizacao-familiar-planejada',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:bereavement_inventory_family_plan',
          'inputs': ['documentos da família reunidos com calma',
                     'bens e despesas do funeral registrados',
                     'inventário e herdeiros declarados'],

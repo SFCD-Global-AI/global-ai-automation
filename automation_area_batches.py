@@ -27,11 +27,11 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1744.0"
+__version__ = "3.1745.0"
 
 __all__ = [
     "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D", "BATCH_E",
-    "BATCH_F", "BATCH_G", "BATCH_H", "BATCH_I", "BATCH_J",
+    "BATCH_F", "BATCH_G", "BATCH_H", "BATCH_I", "BATCH_J", "BATCH_K",
     "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
@@ -73,6 +73,9 @@ __all__ = [
     "home_water_tank_leak_plan",
     "exam_language_study_plan",
     "civil_drone_inspection_mapping_plan",
+    "city_upkeep_parks_lighting_plan",
+    "university_lab_library_plan",
+    "bereavement_inventory_family_plan",
     "run_all_tests",
 ]
 
@@ -220,6 +223,12 @@ BATCH_J = (
     {"area": 'Drones civis: inspeção e mapeamento autorizado', "status": "increment_55_done", "function": 'civil_drone_inspection_mapping_plan'},
 )
 
+BATCH_K = (
+    {"area": 'Cidades: zeladoria, praças e iluminação', "status": "increment_56_done", "function": 'city_upkeep_parks_lighting_plan'},
+    {"area": 'Universidades: laboratórios e bibliotecas', "status": "increment_56_done", "function": 'university_lab_library_plan'},
+    {"area": 'Luto, inventário e organização familiar planejada', "status": "increment_56_done", "function": 'bereavement_inventory_family_plan'},
+)
+
 def _result(level, decision, **kw):
     out = dict(_BASE)
     out.update({"level": level, "decision": decision})
@@ -289,10 +298,11 @@ def area_batches_catalog():
                    batch_h=[dict(row) for row in BATCH_H],
                    batch_i=[dict(row) for row in BATCH_I],
                    batch_j=[dict(row) for row in BATCH_J],
+                   batch_k=[dict(row) for row in BATCH_K],
                    functions=[row["function"]
                               for row in BATCH_A + BATCH_B
                               + BATCH_C + BATCH_D + BATCH_E
-                              + BATCH_F + BATCH_G + BATCH_H + BATCH_I + BATCH_J],
+                              + BATCH_F + BATCH_G + BATCH_H + BATCH_I + BATCH_J + BATCH_K],
                    note="batches A-K close forty-three "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
@@ -3051,6 +3061,22 @@ def civil_drone_inspection_mapping_plan(items, approved=False, responsible_role=
     return _specific_area_plan('Drones civis: inspeção e mapeamento autorizado', items, ['inspection_simulation', 'authorization', 'operator', 'image_privacy'], ['inspection planned/simulated only; licensed operator owns any real flight', 'people below, strong wind or missing authorization cancels the plan', 'images never expose home/person without permission', 'no drone flown, tracked, recorded or commanded here'], 'stop_no_authorization_or_people_below', approved=approved, responsible_role=responsible_role)
 
 
+
+def city_upkeep_parks_lighting_plan(items, approved=False, responsible_role=""):
+    """Cidades: zeladoria, praças e iluminação: specific tested plan/checklist function."""
+    return _specific_area_plan('Cidades: zeladoria, praças e iluminação', items, ['park_upkeep', 'tree_pruning', 'street_light', 'protocol'], ['pruning recorded with place label and responsible team', 'lamp replacement only by city team', 'fallen wire or tree about to fall isolates area and stops plan', 'nothing sent, repaired, climbed or paid here'], 'stop_fallen_wire_or_tree', approved=approved, responsible_role=responsible_role)
+
+
+def university_lab_library_plan(items, approved=False, responsible_role=""):
+    """Universidades: laboratórios e bibliotecas: specific tested plan/checklist function."""
+    return _specific_area_plan('Universidades: laboratórios e bibliotecas', items, ['lab_inventory', 'calibration', 'library_collection', 'periodicals'], ['expired reagent separated for technical disposal by named lab lead', 'calibration only with named technician', 'collection organized without discarding without decision', 'leaking/unlabelled reagent stops plan; nothing handled here'], 'stop_leaking_or_unlabelled_reagent', approved=approved, responsible_role=responsible_role)
+
+
+def bereavement_inventory_family_plan(items, approved=False, responsible_role=""):
+    """Luto, inventário e organização familiar planejada: specific tested plan/checklist function."""
+    return _specific_area_plan('Luto, inventário e organização familiar planejada', items, ['family_documents', 'funeral_expenses', 'inventory_labels', 'heir_labels'], ['documents organized calmly without exposing the family', 'expenses recorded with receipt labels', 'inventory only with named lawyer/notary guidance', 'no signature, legal advice, payment or document number here'], 'stop_no_legal_guidance_for_signature', approved=approved, responsible_role=responsible_role)
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -3252,5 +3278,8 @@ def run_all_tests():
     checks.append(home_water_tank_leak_plan([{"item_label": "item exemplo", "category": 'tank_cleaning', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     checks.append(exam_language_study_plan([{"item_label": "item exemplo", "category": 'exam_plan', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     checks.append(civil_drone_inspection_mapping_plan([{"item_label": "item exemplo", "category": 'inspection_simulation', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(city_upkeep_parks_lighting_plan([{"item_label": "item exemplo", "category": 'park_upkeep', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(university_lab_library_plan([{"item_label": "item exemplo", "category": 'lab_inventory', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(bereavement_inventory_family_plan([{"item_label": "item exemplo", "category": 'family_documents', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}
