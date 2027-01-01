@@ -633,3 +633,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 240. [x] Increment 240: Low-resource language packets (plan/simulation) — v3.1929.0, 25 new tests, snapshot.
 
 241. [x] Increment 241: Indigenous language consent packets (plan/simulation) — v3.1930.0, 25 new tests, snapshot.
+
+242. [x] Increment 242: Native review volunteer onboarding (plan/simulation) — v3.1931.0, 25 new tests, snapshot.

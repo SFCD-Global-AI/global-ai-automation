@@ -522,6 +522,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("indigenous-language-consent-packets", help="indigenous language consent packets (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("native-review-volunteer-onboarding", help="native review volunteer onboarding (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1252,6 +1254,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "indigenous-language-consent-packets":
             import automation_indigenous_language_consent_packets as _m
             _print_json({"catalog": _m.indigenous_language_consent_packets_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "native-review-volunteer-onboarding":
+            import automation_native_review_volunteer_onboarding as _m
+            _print_json({"catalog": _m.native_review_volunteer_onboarding_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
