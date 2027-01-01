@@ -1,3 +1,6 @@
+## [3.1755.0] - 2027-01-01
+- Increment 66 (refinement queue): Elderly and children testable categories -- elderly_support and children_support strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Testable elderly and children categories with consent: routines, check-ins, walk/video-call and reading/play-learning drafts; elderly support and children support strictly apart, never lifting/medicating/supervising alone/tracking. Module automation_elderly_children_testable.py, ELDERLY_CHILDREN_TESTABLE.md, CLI elderly-children-testable, example. Plan/simulation only. 17 new tests, suite: 4,471 tests.
+
 ## [3.1754.0] - 2027-01-01
 - Increment 65 (refinement queue): Education testable categories -- study and classroom_support strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Testable education categories: study/reading/math/language practice, homework and revision checklists; study and classroom support strictly apart, teacher always responsible, never grading/discipline/child data. Module automation_education_testable.py, EDUCATION_TESTABLE.md, CLI education-testable, example. Plan/simulation only. 17 new tests, suite: 4,454 tests.
 
