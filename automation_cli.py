@@ -530,6 +530,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("language-registry-freshness-audit", help="language registry freshness audit (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("redteam-dangerous-requests-expansion", help="red-team dangerous requests expansion (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1272,6 +1274,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "language-registry-freshness-audit":
             import automation_language_registry_freshness_audit as _m
             _print_json({"catalog": _m.language_registry_freshness_audit_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "redteam-dangerous-requests-expansion":
+            import automation_redteam_dangerous_requests_expansion as _m
+            _print_json({"catalog": _m.redteam_dangerous_requests_expansion_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
