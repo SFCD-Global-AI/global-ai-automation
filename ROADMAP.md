@@ -97,3 +97,5 @@ Refinement increment 68: Native language review queue — v3.1757.0 (local snaps
 Refinement increment 69: Release signing and badge freshness — v3.1758.0 (local snapshot, awaiting publication).
 
 Refinement increment 70: Fuzzing and security audit for all robot systems — v3.1759.0 (local snapshot, awaiting publication).
+
+Refinement increment 71: Demo and simulator for all systems — v3.1760.0 (local snapshot, awaiting publication).

@@ -1,3 +1,6 @@
+## [3.1760.0] - 2027-01-01
+- Increment 71 (refinement queue): Demo and simulator for all systems -- demo_catalog and simulator_cards strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Demo/simulator covering all systems (robots, everyday areas, base tools) with green/yellow/red and approval-stop cards, accessibility and offline checklists; catalog and simulator cards strictly apart. Module automation_demo_simulator_all.py, DEMO_SIMULATOR_ALL.md, CLI demo-simulator-all, example. Plan/simulation only. 17 new tests, suite: 4,556 tests.
+
 ## [3.1759.0] - 2027-01-01
 - Increment 70 (refinement queue): Fuzzing and security audit for all robot systems -- fuzz_campaign and security_audit strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Deterministic seeded fuzzing (label mutation, dangerous-request and secret refusal, domain mixing) plus permission/network/dependency audit checklists for every robot system; fuzz and audit strictly apart, simulation only. Module automation_fuzz_security_audit.py, FUZZ_SECURITY_AUDIT.md, CLI fuzz-security-audit, example. Plan/simulation only. 17 new tests, suite: 4,539 tests.
 
