@@ -115,3 +115,5 @@ Refinement increment 77: Local transport testable categories — v3.1766.0 (loca
 Refinement increment 78: Home energy testable categories — v3.1767.0 (local snapshot, awaiting publication).
 
 Refinement increment 79: Environment testable categories — v3.1768.0 (local snapshot, awaiting publication).
+
+Refinement increment 80: Deep recipe pack builder — v3.1769.0 (local snapshot, awaiting publication).
