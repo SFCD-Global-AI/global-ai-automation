@@ -396,6 +396,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("recipe-consent-library", help="recipe consent library (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("recipe-official-source-library", help="recipe official-source library (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -937,6 +939,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "recipe-consent-library":
             import automation_recipe_consent_library as _m
             _print_json({"catalog": _m.recipe_consent_library_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "recipe-official-source-library":
+            import automation_recipe_official_source_library as _m
+            _print_json({"catalog": _m.recipe_official_source_library_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
