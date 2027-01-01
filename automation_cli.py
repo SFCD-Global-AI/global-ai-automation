@@ -416,6 +416,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("phrase-packs-remaining-languages", help="phrase packs remaining languages (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("emergency-phrases-all-languages", help="emergency phrases all languages (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -987,6 +989,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "phrase-packs-remaining-languages":
             import automation_phrase_packs_remaining_languages as _m
             _print_json({"catalog": _m.phrase_packs_remaining_languages_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "emergency-phrases-all-languages":
+            import automation_emergency_phrases_all_languages as _m
+            _print_json({"catalog": _m.emergency_phrases_all_languages_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

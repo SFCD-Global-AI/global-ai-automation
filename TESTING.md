@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,153 |
+| Automated tests | 7,178 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1100,3 +1100,7 @@ Increment 187: Phrase packs next 50 languages (plan/simulation). 25 new tests. S
 ## v3.1877.0 (2027-01-01, local)
 
 Increment 188: Phrase packs remaining languages (plan/simulation). 25 new tests. Suite: 7,153 tests.
+
+## v3.1878.0 (2027-01-01, local)
+
+Increment 189: Emergency phrases all languages (plan/simulation). 25 new tests. Suite: 7,178 tests.
