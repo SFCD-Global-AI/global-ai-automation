@@ -282,3 +282,4 @@ Grand queue increment 241: Indigenous language consent packets (plan/simulation)
 Grand queue increment 242: Native review volunteer onboarding (plan/simulation) — v3.1931.0 (local snapshot, awaiting publication).
 Grand queue increment 243: Native review quality checklist (plan/simulation) — v3.1932.0 (local snapshot, awaiting publication).
 Grand queue increment 244: Translation dispute process (plan/simulation) — v3.1933.0 (local snapshot, awaiting publication).
+Grand queue increment 245: Language registry freshness audit (plan/simulation) — v3.1934.0 (local snapshot, awaiting publication).
