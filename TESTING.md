@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,828 |
+| Automated tests | 6,853 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1048,3 +1048,7 @@ Increment 174: Recipe example packs ES (plan/simulation). 25 new tests. Suite: 6
 ## v3.1864.0 (2027-01-01, local)
 
 Increment 175: Recipe edge-case library (plan/simulation). 25 new tests. Suite: 6,828 tests.
+
+## v3.1865.0 (2027-01-01, local)
+
+Increment 176: Recipe rollback library (plan/simulation). 25 new tests. Suite: 6,853 tests.

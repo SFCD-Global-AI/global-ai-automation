@@ -390,6 +390,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("recipe-edge-case-library", help="recipe edge-case library (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("recipe-rollback-library", help="recipe rollback library (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -922,6 +924,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "recipe-edge-case-library":
             import automation_recipe_edge_case_library as _m
             _print_json({"catalog": _m.recipe_edge_case_library_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "recipe-rollback-library":
+            import automation_recipe_rollback_library as _m
+            _print_json({"catalog": _m.recipe_rollback_library_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
