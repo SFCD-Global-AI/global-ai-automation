@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 8,003 |
+| Automated tests | 8,028 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1236,3 +1236,7 @@ Increment 221: Languages dialect labels (plan/simulation). 25 new tests. Suite: 
 ## v3.1911.0 (2027-01-01, local)
 
 Increment 222: Security consent audit labels (plan/simulation). 25 new tests. Suite: 8,003 tests.
+
+## v3.1912.0 (2027-01-01, local)
+
+Increment 223: Accessibility plain language labels (plan/simulation). 25 new tests. Suite: 8,028 tests.

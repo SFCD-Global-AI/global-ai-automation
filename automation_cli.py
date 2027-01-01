@@ -484,6 +484,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("security-consent-audit-labels", help="security consent audit labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("accessibility-plain-language-labels", help="accessibility plain language labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1157,6 +1159,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "security-consent-audit-labels":
             import automation_security_consent_audit_labels as _m
             _print_json({"catalog": _m.security_consent_audit_labels_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "accessibility-plain-language-labels":
+            import automation_accessibility_plain_language_labels as _m
+            _print_json({"catalog": _m.accessibility_plain_language_labels_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
