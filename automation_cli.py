@@ -458,6 +458,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("security-credential-leakage-labels", help="security secret leakage labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("accessibility-demo-audit-labels", help="accessibility demo audit labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
@@ -1093,6 +1094,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "security-credential-leakage-labels":
             import automation_security_credential_leakage_labels as _m
             _print_json({"catalog": _m.security_credential_leakage_labels_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "accessibility-demo-audit-labels":
+            import automation_accessibility_demo_audit_labels as _m
+            _print_json({"catalog": _m.accessibility_demo_audit_labels_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
