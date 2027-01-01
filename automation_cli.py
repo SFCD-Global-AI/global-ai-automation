@@ -226,6 +226,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("disability-led-services", help="disability-led services testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("migrant-welcome", help="migrant welcome logistics testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -512,6 +514,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "disability-led-services":
             import automation_disability_led_services as _m
             _print_json({"catalog": _m.disability_led_services_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "migrant-welcome":
+            import automation_migrant_welcome as _m
+            _print_json({"catalog": _m.migrant_welcome_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

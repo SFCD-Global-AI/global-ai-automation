@@ -22,6 +22,8 @@ Owner-approved 2027-01-01: a big list with no size limit to work through until 2
 
 93. [x] Increment 93: Disability-led services testable categories — v3.1782.0, 17 new tests, snapshot.
 
+94. [x] Increment 94: Migrant welcome logistics testable categories — v3.1783.0, 17 new tests, snapshot.
+
 ## Testable categories (10,000-option queue)
 82. [ ] food security — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 83. [ ] digital literacy — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,930 |
+| Automated tests | 4,947 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -716,3 +716,7 @@ Increment 92: Youth mentoring labels testable categories. 17 new tests. Suite: 4
 ## v3.1782.0 (2027-01-01, local)
 
 Increment 93: Disability-led services testable categories. 17 new tests. Suite: 4,930 tests.
+
+## v3.1783.0 (2027-01-01, local)
+
+Increment 94: Migrant welcome logistics testable categories. 17 new tests. Suite: 4,947 tests.
