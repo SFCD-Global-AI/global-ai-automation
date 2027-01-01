@@ -238,3 +238,4 @@ Grand queue increment 197: Demo search filters (plan/simulation) — v3.1886.0 (
 Grand queue increment 198: Demo filter accessibility labels (plan/simulation) — v3.1887.0 (local snapshot, awaiting publication).
 Grand queue increment 199: Guides plain language labels (plan/simulation) — v3.1888.0 (local snapshot, awaiting publication).
 Grand queue increment 200: Guides video script labels (plan/simulation) — v3.1889.0 (local snapshot, awaiting publication).
+Grand queue increment 201: Video caption labels (plan/simulation) — v3.1890.0 (local snapshot, awaiting publication).
