@@ -1,3 +1,6 @@
+## [3.1761.0] - 2027-01-01
+- Increment 72 (refinement queue): Sector test guides and manufacturer connection guide -- sector_guides and manufacturer_guide strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Step-by-step sector test guides (school, farm, shop, hospital logistics, beach) and manufacturer connection guide (certified adapter, shadow pilot first, emergency stop, handover); sector guides and manufacturer guide strictly apart. Module automation_sector_manufacturer_guides.py, SECTOR_MANUFACTURER_GUIDES.md, CLI sector-manufacturer-guides, example. Plan/simulation only. 17 new tests, suite: 4,573 tests.
+
 ## [3.1760.0] - 2027-01-01
 - Increment 71 (refinement queue): Demo and simulator for all systems -- demo_catalog and simulator_cards strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Demo/simulator covering all systems (robots, everyday areas, base tools) with green/yellow/red and approval-stop cards, accessibility and offline checklists; catalog and simulator cards strictly apart. Module automation_demo_simulator_all.py, DEMO_SIMULATOR_ALL.md, CLI demo-simulator-all, example. Plan/simulation only. 17 new tests, suite: 4,556 tests.
 

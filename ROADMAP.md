@@ -99,3 +99,5 @@ Refinement increment 69: Release signing and badge freshness — v3.1758.0 (loca
 Refinement increment 70: Fuzzing and security audit for all robot systems — v3.1759.0 (local snapshot, awaiting publication).
 
 Refinement increment 71: Demo and simulator for all systems — v3.1760.0 (local snapshot, awaiting publication).
+
+Refinement increment 72: Sector test guides and manufacturer connection guide — v3.1761.0 (local snapshot, awaiting publication).

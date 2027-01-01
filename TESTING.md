@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,556 |
+| Automated tests | 4,573 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -628,3 +628,7 @@ Increment 70: Fuzzing and security audit for all robot systems. 17 new tests. Su
 ## v3.1760.0 (2027-01-01, local)
 
 Increment 71: Demo and simulator for all systems. 17 new tests. Suite count: 4,556 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1761.0 (2027-01-01, local)
+
+Increment 72: Sector test guides and manufacturer connection guide. 17 new tests. Clean full suite from extracted snapshot: 4,573 tests OK.

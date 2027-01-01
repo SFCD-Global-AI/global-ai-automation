@@ -182,6 +182,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("demo-simulator-all", help="demo and simulator for all systems: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("sector-manufacturer-guides", help="sector test guides and manufacturer connection guide: plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -402,6 +404,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "demo-simulator-all":
             import automation_demo_simulator_all as _m
             _print_json({"catalog": _m.demo_simulator_all_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "sector-manufacturer-guides":
+            import automation_sector_manufacturer_guides as _m
+            _print_json({"catalog": _m.sector_manufacturer_guides_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
