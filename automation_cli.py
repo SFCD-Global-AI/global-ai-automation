@@ -452,6 +452,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("languages-phrase-audit-labels", help="languages phrase audit labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("languages-native-review-queue-labels", help="languages native review queue labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1077,6 +1079,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "languages-phrase-audit-labels":
             import automation_languages_phrase_audit_labels as _m
             _print_json({"catalog": _m.languages_phrase_audit_labels_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "languages-native-review-queue-labels":
+            import automation_languages_native_review_queue_labels as _m
+            _print_json({"catalog": _m.languages_native_review_queue_labels_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
