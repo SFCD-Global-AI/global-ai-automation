@@ -537,3 +537,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 372. [ ] performance memory labels — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 
 193. [x] Increment 193: Code audit static labels (plan/simulation) — v3.1882.0, 25 new tests, snapshot.
+
+194. [x] Increment 194: Code audit dependency labels (plan/simulation) — v3.1883.0, 25 new tests, snapshot.
