@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,862 |
+| Automated tests | 4,879 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -700,3 +700,7 @@ Increment 88: Tester feedback triage and sector guides. 17 new tests. Clean full
 ## v3.1778.0 (2027-01-01, local)
 
 Increment 89: Water and sanitation at home testable categories. 17 new tests. Suite: 4,862 tests.
+
+## v3.1779.0 (2027-01-01, local)
+
+Increment 90: Housing repairs triage testable categories. 17 new tests. Suite: 4,879 tests.

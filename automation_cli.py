@@ -218,6 +218,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("water-sanitation-home", help="water and sanitation at home testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("housing-repairs-triage", help="housing repairs triage testable categories: plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -492,6 +494,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "water-sanitation-home":
             import automation_water_sanitation_home as _m
             _print_json({"catalog": _m.water_sanitation_home_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "housing-repairs-triage":
+            import automation_housing_repairs_triage as _m
+            _print_json({"catalog": _m.housing_repairs_triage_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
