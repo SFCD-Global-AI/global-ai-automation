@@ -436,6 +436,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("demo-filter-accessibility-labels", help="demo filter accessibility labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("guides-plain-language-labels", help="guides plain language labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1037,6 +1039,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "demo-filter-accessibility-labels":
             import automation_demo_filter_accessibility_labels as _m
             _print_json({"catalog": _m.demo_filter_accessibility_labels_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "guides-plain-language-labels":
+            import automation_guides_plain_language_labels as _m
+            _print_json({"catalog": _m.guides_plain_language_labels_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

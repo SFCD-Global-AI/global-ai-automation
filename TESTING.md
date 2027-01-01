@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 7,403 |
+| Automated tests | 7,428 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1140,3 +1140,7 @@ Increment 197: Demo search filters (plan/simulation). 25 new tests. Suite: 7,378
 ## v3.1887.0 (2027-01-01, local)
 
 Increment 198: Demo filter accessibility labels (plan/simulation). 25 new tests. Suite: 7,403 tests.
+
+## v3.1888.0 (2027-01-01, local)
+
+Increment 199: Guides plain language labels (plan/simulation). 25 new tests. Suite: 7,428 tests.
