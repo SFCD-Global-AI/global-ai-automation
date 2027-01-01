@@ -208,3 +208,4 @@ Grand queue increment 167: Deepen farm recipes (plan/simulation) — v3.1856.0 (
 Grand queue increment 168: Deepen shop recipes (plan/simulation) — v3.1857.0 (local snapshot, awaiting publication).
 Grand queue increment 169: Deepen home recipes (plan/simulation) — v3.1858.0 (local snapshot, awaiting publication).
 Grand queue increment 170: Deepen emergency recipes (plan/simulation) — v3.1859.0 (local snapshot, awaiting publication).
+Grand queue increment 171: Deepen accessibility recipes (plan/simulation) — v3.1860.0 (local snapshot, awaiting publication).
