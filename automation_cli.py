@@ -268,6 +268,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("voice-accessibility-base", help="voice accessibility base (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("plan-export-print", help="export plan as pdf/print draft (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -617,6 +619,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "voice-accessibility-base":
             import automation_voice_accessibility_base as _m
             _print_json({"catalog": _m.voice_accessibility_base_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "plan-export-print":
+            import automation_plan_export_print as _m
+            _print_json({"catalog": _m.plan_export_print_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

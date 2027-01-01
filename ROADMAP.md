@@ -152,3 +152,4 @@ Grand queue increment 111: Condominiums and street markets (plan/simulation) —
 Grand queue increment 112: Community venues and municipal markets (plan/simulation) — v3.1801.0 (local snapshot, awaiting publication).
 Grand queue increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0 (local snapshot, awaiting publication).
 Grand queue increment 114: Voice accessibility base (plan/simulation) — v3.1803.0 (local snapshot, awaiting publication).
+Grand queue increment 115: Export plan as PDF/print draft (plan/simulation) — v3.1804.0 (local snapshot, awaiting publication).

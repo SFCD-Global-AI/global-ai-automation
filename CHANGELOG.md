@@ -1,3 +1,6 @@
+## [3.1804.0] - 2027-01-01
+- Increment 115 (grand queue, larger quantity/quality batch): Export plan as PDF/print draft (plan/simulation) -- export_draft and print_admin strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: export personal data without consent, remove safety warnings, forge signatures, auto-send exports, buy/sell/pay/send/delete. Module automation_plan_export_print.py, PLAN_EXPORT_PRINT.md, CLI plan-export-print, example. Plan/simulation only. 25 new tests, suite: 5,328 tests.
+
 ## [3.1803.0] - 2027-01-01
 - Increment 114 (grand queue, larger quantity/quality batch): Voice accessibility base (plan/simulation) -- voice_input and voice_output strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: record without consent, biometric speaker identification, voice payments, voice impersonation, buy/sell/pay/send/delete. Module automation_voice_accessibility_base.py, VOICE_ACCESSIBILITY_BASE.md, CLI voice-accessibility-base, example. Plan/simulation only. 25 new tests, suite: 5,303 tests.
 
