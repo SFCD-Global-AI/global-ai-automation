@@ -1,3 +1,5 @@
+## [3.1777.0] - 2027-01-01
+- Increment 88 (grand queue): Tester feedback triage and sector guides -- feedback_triage and sector_guides strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Bug/safety/usability/translation feedback triage and clinic/market/shelter/library sector test guides; triage and guides strictly apart, consent and anonymization first. Module automation_tester_feedback_triage.py, TESTER_FEEDBACK_TRIAGE.md, CLI tester-feedback-triage, example. Plan/simulation only. 17 new tests, suite: 4,845 tests.
 ## [3.1776.0] - 2027-01-01
 - Increment 87 (grand queue): Demo guided tours for every audience -- guided_tours and tour_feedback strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Guided demo tours for person/business/school/farm/accessibility/offline audiences and feedback/completion labels; tours and feedback strictly apart, no personal data or tracking. Module automation_demo_guided_tours.py, DEMO_GUIDED_TOURS.md, CLI demo-guided-tours, example. Plan/simulation only. 17 new tests, suite: 4,828 tests.
 ## [3.1775.0] - 2027-01-01

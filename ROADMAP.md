@@ -124,3 +124,4 @@ Grand queue increment 84: Culture and heritage testable categories — v3.1773.0
 Grand queue increment 85: Language phrase packs and review packets — v3.1774.0 (local snapshot, awaiting publication).
 Grand queue increment 86: Safety red-team expansion — v3.1775.0 (local snapshot, awaiting publication).
 Grand queue increment 87: Demo guided tours for every audience — v3.1776.0 (local snapshot, awaiting publication).
+Grand queue increment 88: Tester feedback triage and sector guides — v3.1777.0 (local snapshot, awaiting publication).
