@@ -470,6 +470,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("feedback-return-form-labels", help="feedback return form labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("code-audit-test-coverage-labels", help="code audit test coverage labels (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1122,6 +1124,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "feedback-return-form-labels":
             import automation_feedback_return_form_labels as _m
             _print_json({"catalog": _m.feedback_return_form_labels_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "code-audit-test-coverage-labels":
+            import automation_code_audit_test_coverage_labels as _m
+            _print_json({"catalog": _m.code_audit_test_coverage_labels_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
