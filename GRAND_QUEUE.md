@@ -545,3 +545,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 196. [x] Increment 196: Break tests red-team labels (plan/simulation) — v3.1885.0, 25 new tests, snapshot.
 
 197. [x] Increment 197: Demo search filters (plan/simulation) — v3.1886.0, 25 new tests, snapshot.
+
+198. [x] Increment 198: Demo filter accessibility labels (plan/simulation) — v3.1887.0, 25 new tests, snapshot.
