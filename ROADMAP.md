@@ -103,3 +103,5 @@ Refinement increment 71: Demo and simulator for all systems — v3.1760.0 (local
 Refinement increment 72: Sector test guides and manufacturer connection guide — v3.1761.0 (local snapshot, awaiting publication).
 
 Refinement increment 73: Accessibility testable categories — v3.1762.0 (local snapshot, awaiting publication).
+
+Refinement increment 74: Civil emergencies testable categories — v3.1763.0 (local snapshot, awaiting publication).
