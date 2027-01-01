@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 6,653 |
+| Automated tests | 6,678 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1020,3 +1020,7 @@ Increment 167: Deepen farm recipes (plan/simulation). 25 new tests. Suite: 6,628
 ## v3.1857.0 (2027-01-01, local)
 
 Increment 168: Deepen shop recipes (plan/simulation). 25 new tests. Suite: 6,653 tests.
+
+## v3.1858.0 (2027-01-01, local)
+
+Increment 169: Deepen home recipes (plan/simulation). 25 new tests. Suite: 6,678 tests.
