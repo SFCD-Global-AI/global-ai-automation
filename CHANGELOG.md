@@ -1,3 +1,6 @@
+## [3.1813.0] - 2027-01-01
+- Increment 124 (grand queue, larger quantity/quality batch): Farm real-test script with evidence form (plan/simulation) -- farm_script and farm_evidence strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: spray chemicals, dose fertilizer, diagnose plant disease, treat animals, buy/sell/pay/send/delete. Module automation_farm_real_test_script.py, FARM_REAL_TEST_SCRIPT.md, CLI farm-real-test-script, example. Plan/simulation only. 25 new tests, suite: 5,553 tests.
+
 ## [3.1812.0] - 2027-01-01
 - Increment 123 (grand queue, larger quantity/quality batch): School real-test script with evidence form (plan/simulation) -- school_script and school_evidence strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: supervise children alone, grade/discipline, record children without consent, collect child data, buy/sell/pay/send/delete. Module automation_school_real_test_script.py, SCHOOL_REAL_TEST_SCRIPT.md, CLI school-real-test-script, example. Plan/simulation only. 25 new tests, suite: 5,528 tests.
 
