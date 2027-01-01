@@ -27,11 +27,11 @@ from datetime import date
 
 import automation_decision as _decision
 
-__version__ = "3.1742.0"
+__version__ = "3.1743.0"
 
 __all__ = [
     "BATCH_A", "BATCH_B", "BATCH_C", "BATCH_D", "BATCH_E",
-    "BATCH_F", "BATCH_G", "BATCH_H",
+    "BATCH_F", "BATCH_G", "BATCH_H", "BATCH_I",
     "area_batches_catalog",
     "family_children_daily_routine_checklist_plan",
     "office_meeting_actions_draft_plan",
@@ -65,6 +65,10 @@ __all__ = [
     "preventive_veterinary_wellbeing_plan",
     "extreme_environment_robots_simulation_plan",
     "smart_cities_open_data_plan",
+    "faith_community_neutral_logistics_plan",
+    "bus_van_charter_transport_plan",
+    "mental_health_routine_support_plan",
+    "animal_shelter_adoption_care_plan",
     "run_all_tests",
 ]
 
@@ -198,6 +202,13 @@ BATCH_H = (
     {"area": 'Cidades inteligentes e dados abertos', "status": "increment_53_done", "function": 'smart_cities_open_data_plan'},
 )
 
+BATCH_I = (
+    {"area": 'Comunidades de fé: logística neutra', "status": "increment_54_done", "function": 'faith_community_neutral_logistics_plan'},
+    {"area": 'Transporte: ônibus, van e fretamento', "status": "increment_54_done", "function": 'bus_van_charter_transport_plan'},
+    {"area": 'Saúde mental: rotina e rede de apoio', "status": "increment_54_done", "function": 'mental_health_routine_support_plan'},
+    {"area": 'Animais: abrigo, adoção e cuidados', "status": "increment_54_done", "function": 'animal_shelter_adoption_care_plan'},
+)
+
 def _result(level, decision, **kw):
     out = dict(_BASE)
     out.update({"level": level, "decision": decision})
@@ -265,10 +276,11 @@ def area_batches_catalog():
                    batch_f=[dict(row) for row in BATCH_F],
                    batch_g=[dict(row) for row in BATCH_G],
                    batch_h=[dict(row) for row in BATCH_H],
+                   batch_i=[dict(row) for row in BATCH_I],
                    functions=[row["function"]
                               for row in BATCH_A + BATCH_B
                               + BATCH_C + BATCH_D + BATCH_E
-                              + BATCH_F + BATCH_G + BATCH_H],
+                              + BATCH_F + BATCH_G + BATCH_H + BATCH_I],
                    note="batches A-K close forty-three "
                         "plan-template-only areas with specific "
                         "tested functions; plan/checklist/draft "
@@ -2985,6 +2997,27 @@ def smart_cities_open_data_plan(items, approved=False, responsible_role=""):
     return _specific_area_plan('Cidades inteligentes e dados abertos', items, ['urban_report', 'protocol', 'open_data_indicator', 'neighbourhood_comparison'], ['report without exposing resident personal data', 'municipal protocol label followed until agency answers', 'open-data comparison cites source and date', 'nothing sent, published or used to identify a person here'], 'stop_data_could_identify_person', approved=approved, responsible_role=responsible_role)
 
 
+
+def faith_community_neutral_logistics_plan(items, approved=False, responsible_role=""):
+    """Comunidades de fé: logística neutra: specific tested plan/checklist function."""
+    return _specific_area_plan('Comunidades de fé: logística neutra', items, ['volunteer_roster', 'room_booking', 'opening', 'cleaning'], ['roster without overloading the same volunteer', 'room booked without time conflict or unsafe capacity', 'neutral logistics only; nobody belief is recorded', 'nothing sent, charged or published here'], 'stop_room_over_safe_capacity', approved=approved, responsible_role=responsible_role)
+
+
+def bus_van_charter_transport_plan(items, approved=False, responsible_role=""):
+    """Transporte: ônibus, van e fretamento: specific tested plan/checklist function."""
+    return _specific_area_plan('Transporte: ônibus, van e fretamento', items, ['route', 'visual_inspection', 'passenger_list', 'mileage_log'], ['tyres, lights and belts checked visually by named driver', 'passenger list labels checked at departure; licensed driver named', 'brake, tyre or steering defect stops the trip', 'nothing drives, navigates, tracks, books or pays here'], 'stop_vehicle_safety_defect', approved=approved, responsible_role=responsible_role)
+
+
+def mental_health_routine_support_plan(items, approved=False, responsible_role=""):
+    """Saúde mental: rotina e rede de apoio: specific tested plan/checklist function."""
+    return _specific_area_plan('Saúde mental: rotina e rede de apoio', items, ['sleep_routine', 'daily_tasks', 'support_network', 'calm_pause'], ['light routine in the person own words, without diagnosis or treatment', 'task overload flagged to reduce, never as punishment', 'named support/professional for when help is needed; risk stops for help now', 'nothing recorded, tracked, sent or judged here'], 'stop_seek_help_now', approved=approved, responsible_role=responsible_role)
+
+
+def animal_shelter_adoption_care_plan(items, approved=False, responsible_role=""):
+    """Animais: abrigo, adoção e cuidados: specific tested plan/checklist function."""
+    return _specific_area_plan('Animais: abrigo, adoção e cuidados', items, ['feeding_routine', 'vaccine_due', 'adoption_check', 'kennel_care'], ['responsible adoption with visit and term recorded as labels', 'vaccines only with named veterinarian', 'food and water checked per kennel; unsafe home stops adoption', 'no animal sold, medicated, treated or transported here'], 'stop_unsafe_adoption_home', approved=approved, responsible_role=responsible_role)
+
+
 def run_all_tests():
     checks = []
     checks.append(family_children_daily_routine_checklist_plan(
@@ -3178,5 +3211,9 @@ def run_all_tests():
     checks.append(preventive_veterinary_wellbeing_plan([{"item_label": "item exemplo", "category": 'vaccine_calendar', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     checks.append(extreme_environment_robots_simulation_plan([{"item_label": "item exemplo", "category": 'underwater_simulation', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     checks.append(smart_cities_open_data_plan([{"item_label": "item exemplo", "category": 'urban_report', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(faith_community_neutral_logistics_plan([{"item_label": "item exemplo", "category": 'volunteer_roster', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(bus_van_charter_transport_plan([{"item_label": "item exemplo", "category": 'route', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(mental_health_routine_support_plan([{"item_label": "item exemplo", "category": 'sleep_routine', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
+    checks.append(animal_shelter_adoption_care_plan([{"item_label": "item exemplo", "category": 'feeding_routine', "checked": True}], approved=True, responsible_role="responsavel nomeado")["level"] == "green")
     return {"ok": all(checks), "checks": len(checks),
             "passed": sum(checks), **_BASE}

@@ -204,17 +204,17 @@ class BatchATests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 32)
+        self.assertEqual(len(catalog["functions"]), 36)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 106,
-                          "plan_template": 11})
+                         {"specific_function": 110,
+                          "plan_template": 7})
 
     def test_self_check(self):
         r = batches.run_all_tests()
         self.assertTrue(r["ok"])
-        self.assertEqual((r["checks"], r["passed"]), (32, 32))
+        self.assertEqual((r["checks"], r["passed"]), (36, 36))
 
 class BatchBTests(unittest.TestCase):
     def test_university_green_and_gates(self):
@@ -859,7 +859,7 @@ class BatchETests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 32)
+        self.assertEqual(len(catalog["functions"]), 36)
         self.assertEqual(len(catalog["batch_e"]), 4)
 
 
@@ -1032,7 +1032,7 @@ class BatchFTests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 32)
+        self.assertEqual(len(catalog["functions"]), 36)
         self.assertEqual(len(catalog["batch_f"]), 4)
 
 
@@ -1215,13 +1215,13 @@ class BatchGTests(unittest.TestCase):
                          "network_opened"):
                 self.assertFalse(result[flag])
         catalog = batches.area_batches_catalog()
-        self.assertEqual(len(catalog["functions"]), 32)
+        self.assertEqual(len(catalog["functions"]), 36)
         self.assertEqual(len(catalog["batch_g"]), 4)
         report = coverage.coverage_report()
         self.assertTrue(report["ok"], report)
         self.assertEqual(report["counts_by_kind"],
-                         {"specific_function": 106,
-                          "plan_template": 11})
+                         {"specific_function": 110,
+                          "plan_template": 7})
 
 
 
@@ -1259,5 +1259,43 @@ class BatchHTests(unittest.TestCase):
         r=batches.extreme_environment_robots_simulation_plan([{"item_label":"item exemplo","category":'underwater_simulation',"checked":True}],approved=True,responsible_role="responsavel")
         self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
         r=batches.smart_cities_open_data_plan([{"item_label":"item exemplo","category":'urban_report',"checked":True}],approved=True,responsible_role="responsavel")
+        self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
+    def test_batch_self_check(self):self.assertTrue(batches.run_all_tests()["ok"])
+
+
+class BatchITests(unittest.TestCase):
+    def test_batch_green_red_gates(self):
+        item={"item_label":"item exemplo","category":'volunteer_roster',"checked":True}
+        self.assertEqual(batches.faith_community_neutral_logistics_plan([item],approved=True,responsible_role="responsavel")["level"],"green")
+        self.assertEqual(batches.faith_community_neutral_logistics_plan([dict(item,red_flag=True)],approved=True,responsible_role="responsavel")["decision"],'stop_room_over_safe_capacity')
+        self.assertEqual(batches.faith_community_neutral_logistics_plan([item])["level"],"yellow")
+        item={"item_label":"item exemplo","category":'route',"checked":True}
+        self.assertEqual(batches.bus_van_charter_transport_plan([item],approved=True,responsible_role="responsavel")["level"],"green")
+        self.assertEqual(batches.bus_van_charter_transport_plan([dict(item,red_flag=True)],approved=True,responsible_role="responsavel")["decision"],'stop_vehicle_safety_defect')
+        self.assertEqual(batches.bus_van_charter_transport_plan([item])["level"],"yellow")
+        item={"item_label":"item exemplo","category":'sleep_routine',"checked":True}
+        self.assertEqual(batches.mental_health_routine_support_plan([item],approved=True,responsible_role="responsavel")["level"],"green")
+        self.assertEqual(batches.mental_health_routine_support_plan([dict(item,red_flag=True)],approved=True,responsible_role="responsavel")["decision"],'stop_seek_help_now')
+        self.assertEqual(batches.mental_health_routine_support_plan([item])["level"],"yellow")
+        item={"item_label":"item exemplo","category":'feeding_routine',"checked":True}
+        self.assertEqual(batches.animal_shelter_adoption_care_plan([item],approved=True,responsible_role="responsavel")["level"],"green")
+        self.assertEqual(batches.animal_shelter_adoption_care_plan([dict(item,red_flag=True)],approved=True,responsible_role="responsavel")["decision"],'stop_unsafe_adoption_home')
+        self.assertEqual(batches.animal_shelter_adoption_care_plan([item])["level"],"yellow")
+    def test_batch_catalog_coverage(self):
+        catalog=batches.area_batches_catalog();self.assertEqual(len(catalog["batch_i"]),4);self.assertEqual(len(catalog["functions"]),36)
+        report=coverage.coverage_report();self.assertTrue(report["ok"],report);self.assertEqual(report["counts_by_kind"],{"specific_function":110,"plan_template":7})
+    def test_batch_bad_duplicate_secret(self):
+        item={"item_label":"item exemplo","category":'volunteer_roster',"checked":True}
+        self.assertEqual(batches.faith_community_neutral_logistics_plan([item,dict(item)],approved=True,responsible_role="responsavel")["decision"],"verify_duplicate_item")
+        self.assertEqual(batches.faith_community_neutral_logistics_plan([dict(item,category="outra")],approved=True,responsible_role="responsavel")["level"],"yellow")
+        r=batches.faith_community_neutral_logistics_plan([dict(item,item_label="password: abc123")]);self.assertEqual(r["decision"],"refused");self.assertNotIn("abc123",str(r))
+    def test_batch_nothing_executes(self):
+        r=batches.faith_community_neutral_logistics_plan([{"item_label":"item exemplo","category":'volunteer_roster',"checked":True}],approved=True,responsible_role="responsavel")
+        self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
+        r=batches.bus_van_charter_transport_plan([{"item_label":"item exemplo","category":'route',"checked":True}],approved=True,responsible_role="responsavel")
+        self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
+        r=batches.mental_health_routine_support_plan([{"item_label":"item exemplo","category":'sleep_routine',"checked":True}],approved=True,responsible_role="responsavel")
+        self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
+        r=batches.animal_shelter_adoption_care_plan([{"item_label":"item exemplo","category":'feeding_routine',"checked":True}],approved=True,responsible_role="responsavel")
         self.assertFalse(r["executes"] or r["sends"] or r["spends"] or r["deletes"] or r["moves_robot"] or r["tracks_people"] or r["execution_allowed"])
     def test_batch_self_check(self):self.assertTrue(batches.run_all_tests()["ok"])

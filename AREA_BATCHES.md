@@ -229,6 +229,15 @@ plan-template-only (batches H–K next).
 
 After batch H: 106/117 areas with a specific function, 11 still plan-template-only.
 
+## Batch I — increment 54 (v3.1743.0)
+
+- **Comunidades de fé: logística neutra** — `faith_community_neutral_logistics_plan`: roster without overloading the same volunteer; red stop: stop room over safe capacity.
+- **Transporte: ônibus, van e fretamento** — `bus_van_charter_transport_plan`: tyres, lights and belts checked visually by named driver; red stop: stop vehicle safety defect.
+- **Saúde mental: rotina e rede de apoio** — `mental_health_routine_support_plan`: light routine in the person own words, without diagnosis or treatment; red stop: stop seek help now.
+- **Animais: abrigo, adoção e cuidados** — `animal_shelter_adoption_care_plan`: responsible adoption with visit and term recorded as labels; red stop: stop unsafe adoption home.
+
+After batch I: 110/117 areas with a specific function, 7 still plan-template-only.
+
 CLI: `automation-toolkit area-batches`
 Example: `examples/area_batches_demo.py`
 

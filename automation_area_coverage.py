@@ -1876,8 +1876,8 @@ AREA_TEMPLATES = {
     'Comunidades de fé: logística neutra':
         {'area': 'Comunidades de fé: logística neutra',
          'template_id': 'area-comunidades-de-fe-logistica-neutra',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:faith_community_neutral_logistics_plan',
          'inputs': ['escala de voluntários do encontro',
                     'salas multiuso reservadas',
                     'abertura e limpeza do salão comunitário'],
@@ -1916,8 +1916,8 @@ AREA_TEMPLATES = {
     'Transporte: ônibus, van e fretamento':
         {'area': 'Transporte: ônibus, van e fretamento',
          'template_id': 'area-transporte-onibus-van-e-fretamento',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:bus_van_charter_transport_plan',
          'inputs': ['rota escolar ou fretamento do dia',
                     'vistoria visual do ônibus ou van',
                     'quilometragem por viagem realizada'],
@@ -2059,8 +2059,8 @@ AREA_TEMPLATES = {
     'Saúde mental: rotina e rede de apoio':
         {'area': 'Saúde mental: rotina e rede de apoio',
          'template_id': 'area-saude-mental-rotina-e-rede-de-apoio',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:mental_health_routine_support_plan',
          'inputs': ['rotina de sono e manhã calma',
                     'tarefas do dia e excesso percebido',
                     'rede de apoio e profissional de referência'],
@@ -2121,8 +2121,8 @@ AREA_TEMPLATES = {
     'Animais: abrigo, adoção e cuidados':
         {'area': 'Animais: abrigo, adoção e cuidados',
          'template_id': 'area-animais-abrigo-adocao-e-cuidados',
-         'kind': 'plan_template',
-         'function': None,
+         'kind': 'specific_function',
+         'function': 'automation_area_batches:animal_shelter_adoption_care_plan',
          'inputs': ['animais do abrigo e rotina de alimentação',
                     'vacinas vencendo dos animais',
                     'adotante e condições da casa nova'],

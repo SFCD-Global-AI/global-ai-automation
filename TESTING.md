@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 4,300 |
+| Automated tests | 4,305 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -560,3 +560,7 @@ Increment 52: Workshops / repair shops assistant -- customer_jobs and workshop_f
 ## v3.1742.0 (2026-12-31, local)
 
 Increment 53: closing plan-template-only areas, batch H of 4 (106/117 specific, 11 template-only left): Apicultura, polinizadores e agrofloresta, Veterinária preventiva e bem-estar animal, Robôs subaquáticos, espaciais e ambientes extremos, Cidades inteligentes e dados abertos. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. 5 new tests. Full suite count: 4,300 tests (targeted tests run for this increment; clean full suite at batch close).
+
+## v3.1743.0 (2026-12-31, local)
+
+Increment 54: closing plan-template-only areas, batch I of 4 (110/117 specific, 7 template-only left): Comunidades de fé: logística neutra, Transporte: ônibus, van e fretamento, Saúde mental: rotina e rede de apoio, Animais: abrigo, adoção e cuidados. Specific tested plan/checklist functions with named responsible person, red stop conditions, labels only, nothing executes/sends/spends/deletes/moves/tracks. 5 new tests. Full suite count: 4,305 tests (targeted tests run for this increment; clean full suite at batch close).
