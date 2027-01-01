@@ -109,3 +109,5 @@ Refinement increment 74: Civil emergencies testable categories — v3.1763.0 (lo
 Refinement increment 75: Family farming testable categories — v3.1764.0 (local snapshot, awaiting publication).
 
 Refinement increment 76: Small shops testable categories — v3.1765.0 (local snapshot, awaiting publication).
+
+Refinement increment 77: Local transport testable categories — v3.1766.0 (local snapshot, awaiting publication).

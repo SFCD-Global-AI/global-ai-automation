@@ -1,3 +1,5 @@
+## [3.1766.0] - 2027-01-01
+- Increment 77 (refinement queue): Local transport testable categories -- trip_planning and vehicle_readiness strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Accessible trip/official timetable/fare/school-route planning and vehicle/bicycle/cargo/maintenance readiness; trip planning and vehicle readiness strictly apart, never driving/repairing/deciding safety. Module automation_local_transport_testable.py, LOCAL_TRANSPORT_TESTABLE.md, CLI local-transport-testable, example. Plan/simulation only. 17 new tests, suite: 4,658 tests.
 ## [3.1765.0] - 2027-01-01
 - Increment 76 (refinement queue): Small shops testable categories -- shop_front and shop_back strictly apart; 8 scenarios, 10 roles, team plan + simulation + safety gate + labels draft. Shelf/queue/sign/accessible-counter front-of-shop and stock/order-draft/cash-close/expiry back-of-shop; front and back strictly apart, never buying/paying/tax/charging. Module automation_small_shops_testable.py, SMALL_SHOPS_TESTABLE.md, CLI small-shops-testable, example. Plan/simulation only. 17 new tests, suite: 4,641 tests.
 ## [3.1764.0] - 2027-01-01
