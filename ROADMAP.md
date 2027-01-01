@@ -273,3 +273,4 @@ Grand queue increment 232: Forest communities (plan/simulation) — v3.1921.0 (l
 Grand queue increment 233: Fishing villages (plan/simulation) — v3.1922.0 (local snapshot, awaiting publication).
 Grand queue increment 234: Mining towns safety labels (plan/simulation) — v3.1923.0 (local snapshot, awaiting publication).
 Grand queue increment 235: Factory worker wellbeing (plan/simulation) — v3.1924.0 (local snapshot, awaiting publication).
+Grand queue increment 236: Dialect notes collection (plan/simulation) — v3.1925.0 (local snapshot, awaiting publication).

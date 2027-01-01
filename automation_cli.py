@@ -510,6 +510,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("factory-worker-wellbeing", help="factory worker wellbeing (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("dialect-notes-collection", help="dialect notes collection (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1222,6 +1224,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "factory-worker-wellbeing":
             import automation_factory_worker_wellbeing as _m
             _print_json({"catalog": _m.factory_worker_wellbeing_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "dialect-notes-collection":
+            import automation_dialect_notes_collection as _m
+            _print_json({"catalog": _m.dialect_notes_collection_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

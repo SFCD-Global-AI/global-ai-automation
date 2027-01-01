@@ -621,3 +621,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 234. [x] Increment 234: Mining towns safety labels (plan/simulation) — v3.1923.0, 25 new tests, snapshot.
 
 235. [x] Increment 235: Factory worker wellbeing (plan/simulation) — v3.1924.0, 25 new tests, snapshot.
+
+236. [x] Increment 236: Dialect notes collection (plan/simulation) — v3.1925.0, 25 new tests, snapshot.
