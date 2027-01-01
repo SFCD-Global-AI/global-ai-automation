@@ -122,3 +122,4 @@ Grand queue increment 82: Digital literacy testable categories — v3.1771.0 (lo
 Grand queue increment 83: Work safety testable categories — v3.1772.0 (local snapshot, awaiting publication).
 Grand queue increment 84: Culture and heritage testable categories — v3.1773.0 (local snapshot, awaiting publication).
 Grand queue increment 85: Language phrase packs and review packets — v3.1774.0 (local snapshot, awaiting publication).
+Grand queue increment 86: Safety red-team expansion — v3.1775.0 (local snapshot, awaiting publication).
