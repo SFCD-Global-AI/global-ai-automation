@@ -1,3 +1,6 @@
+## [3.1806.0] - 2027-01-01
+- Increment 117 (grand queue, larger quantity/quality batch): Power and communication failure simulation (plan/simulation) -- power_failure and comms_failure strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: operate generators indoors, repair live electrics, command medical devices, enter flooded electrical areas, buy/sell/pay/send/delete. Module automation_power_comms_failure.py, POWER_COMMS_FAILURE.md, CLI power-comms-failure, example. Plan/simulation only. 25 new tests, suite: 5,378 tests.
+
 ## [3.1805.0] - 2027-01-01
 - Increment 116 (grand queue, larger quantity/quality batch): Plan version history (plan/simulation) -- history_record and history_review strictly apart; 12 scenarios, 14 roles, edge cases/rollback/accessibility/language/evidence labels, team plan + simulation + safety gate + labels draft + deep pack. Never: silently rewrite history, delete audit trail, self-approve changes, restore without owner, buy/sell/pay/send/delete. Module automation_plan_version_history.py, PLAN_VERSION_HISTORY.md, CLI plan-version-history, example. Plan/simulation only. 25 new tests, suite: 5,353 tests.
 

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 5,353 |
+| Automated tests | 5,378 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -812,3 +812,7 @@ Increment 115: Export plan as PDF/print draft (plan/simulation). 25 new tests. S
 ## v3.1805.0 (2027-01-01, local)
 
 Increment 116: Plan version history (plan/simulation). 25 new tests. Suite: 5,353 tests.
+
+## v3.1806.0 (2027-01-01, local)
+
+Increment 117: Power and communication failure simulation (plan/simulation). 25 new tests. Suite: 5,378 tests.
