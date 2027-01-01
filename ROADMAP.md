@@ -203,3 +203,4 @@ Grand queue increment 162: Deepen top 100 recipes (plan/simulation) — v3.1851.
 Grand queue increment 163: Deepen health recipes (plan/simulation) — v3.1852.0 (local snapshot, awaiting publication).
 Grand queue increment 164: Deepen education recipes (plan/simulation) — v3.1853.0 (local snapshot, awaiting publication).
 Grand queue increment 165: Deepen elderly recipes (plan/simulation) — v3.1854.0 (local snapshot, awaiting publication).
+Grand queue increment 166: Deepen children recipes (plan/simulation) — v3.1855.0 (local snapshot, awaiting publication).
