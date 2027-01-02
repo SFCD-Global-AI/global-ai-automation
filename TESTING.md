@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,528 |
+| Automated tests | 12,553 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1960,3 +1960,7 @@ Increment 402: Engineering workshop depth (plan/simulation). 25 new tests. Suite
 ## v3.2092.0 (2027-01-01, local)
 
 Increment 403: Electronics lab depth (plan/simulation). 25 new tests. Suite: 12,528 tests.
+
+## v3.2093.0 (2027-01-01, local)
+
+Increment 404: Chemistry teaching lab depth (plan/simulation). 25 new tests. Suite: 12,553 tests.

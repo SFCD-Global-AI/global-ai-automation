@@ -826,6 +826,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("architecture-studio-depth", help="architecture studio depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("engineering-workshop-depth", help="engineering workshop depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("electronics-lab-depth", help="electronics lab depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("chemistry-teaching-lab-depth", help="chemistry teaching lab depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
@@ -2043,6 +2044,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "electronics-lab-depth":
             import automation_electronics_lab_depth as _m
             _print_json({"catalog": _m.electronics_lab_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "chemistry-teaching-lab-depth":
+            import automation_chemistry_teaching_lab_depth as _m
+            _print_json({"catalog": _m.chemistry_teaching_lab_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
