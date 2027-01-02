@@ -528,3 +528,5 @@ Grand queue increment 451: Riverbank restoration depth (plan/simulation) — v3.
 Grand queue increment 452: Lake shore visitor depth (plan/simulation) — v3.2141.0 (local snapshot, awaiting publication).
 
 Grand queue increment 453: Waterfall visitor depth (plan/simulation) — v3.2142.0 (local snapshot, awaiting publication).
+
+Grand queue increment 454: Canyon visitor depth (plan/simulation) — v3.2143.0 (local snapshot, awaiting publication).
