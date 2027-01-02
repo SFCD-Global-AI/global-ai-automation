@@ -378,3 +378,4 @@ Grand queue increment 337: Community kitchen depth (plan/simulation) — v3.2026
 Grand queue increment 338: Urban garden depth (plan/simulation) — v3.2027.0 (local snapshot, awaiting publication).
 Grand queue increment 339: Seed library depth (plan/simulation) — v3.2028.0 (local snapshot, awaiting publication).
 Grand queue increment 340: Tool library depth (plan/simulation) — v3.2029.0 (local snapshot, awaiting publication).
+Grand queue increment 341: Repair cafe depth (plan/simulation) — v3.2030.0 (local snapshot, awaiting publication).
