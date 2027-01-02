@@ -32,13 +32,18 @@ jobs:
             cp README.md /tmp/README.preserved.md
             rm -rf /tmp/snapshot && mkdir -p /tmp/snapshot
             unzip -q "$zip" -d /tmp/snapshot
-            if [ -d "/tmp/snapshot/global-ai-automation-$version" ]; then
+            find /tmp/snapshot -maxdepth 2 | head -n 50
+            if [ -f /tmp/snapshot/package.json ]; then
+              src=/tmp/snapshot
+            elif [ -d "/tmp/snapshot/global-ai-automation-$version" ]; then
               src="/tmp/snapshot/global-ai-automation-$version"
             else
-              src=$(find /tmp/snapshot -maxdepth 1 -mindepth 1 -type d | head -n 1)
-              if [ -z "$src" ]; then src=/tmp/snapshot; fi
+              pkg=$(find /tmp/snapshot -maxdepth 3 -name package.json | head -n 1)
+              if [ -z "$pkg" ]; then echo "package.json not found in snapshot"; exit 1; fi
+              src=$(dirname "$pkg")
             fi
-            rsync -a --delete --exclude '.git/' --exclude 'global-ai-automation-v*.zip' --exclude '.github/workflows/extract-snapshot.yml' "$src"/ ./
+            echo "src=$src"
+            rsync -a --delete --exclude '.git/' --exclude 'global-ai-automation-v*.zip' --exclude '.github/workflows/' "$src"/ ./
             cp /tmp/README.preserved.md README.md
             count=$(python3 -c "import json; print(json.load(open('package.json'))['description'].split(' tests')[0].split()[-1])")
             echo "version=$version count=$count"
