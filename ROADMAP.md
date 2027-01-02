@@ -427,3 +427,4 @@ Grand queue increment 386: Lighthouse visitor depth (plan/simulation) — v3.207
 Grand queue increment 387: Heritage windmill depth (plan/simulation) — v3.2076.0 (local snapshot, awaiting publication).
 Grand queue increment 388: Railway museum depth (plan/simulation) — v3.2077.0 (local snapshot, awaiting publication).
 Grand queue increment 389: Aviation museum depth (plan/simulation) — v3.2078.0 (local snapshot, awaiting publication).
+Grand queue increment 390: Maritime museum depth (plan/simulation) — v3.2079.0 (local snapshot, awaiting publication).

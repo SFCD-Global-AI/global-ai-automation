@@ -812,6 +812,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("heritage-windmill-depth", help="heritage windmill depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("railway-museum-depth", help="railway museum depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("aviation-museum-depth", help="aviation museum depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("maritime-museum-depth", help="maritime museum depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
@@ -1987,6 +1988,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "aviation-museum-depth":
             import automation_aviation_museum_depth as _m
             _print_json({"catalog": _m.aviation_museum_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "maritime-museum-depth":
+            import automation_maritime_museum_depth as _m
+            _print_json({"catalog": _m.maritime_museum_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
