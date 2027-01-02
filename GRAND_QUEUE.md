@@ -221,7 +221,7 @@ Owner correction 2027-01-01: larger quantity per batch (target 16 increments) wh
 229. [ ] sector guide beach — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 230. [ ] sector guide workshop — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 231. [x] sector guide hotel — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-232. [ ] sector guide gym — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+232. [x] sector guide gym — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 233. [ ] sector guide bakery — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 234. [ ] sector guide restaurant — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 235. [ ] manufacturer adapter checklist — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -729,3 +729,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 288. [x] Increment 288: Sector guide: workshop (plan/simulation) — v3.1977.0, 25 new tests, snapshot.
 
 289. [x] Increment 289: Sector guide: hotel (plan/simulation) — v3.1978.0, 25 new tests, snapshot.
+
+290. [x] Increment 290: Sector guide: gym (plan/simulation) — v3.1979.0, 25 new tests, snapshot.

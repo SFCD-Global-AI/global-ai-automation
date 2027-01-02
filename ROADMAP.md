@@ -327,3 +327,4 @@ Grand queue increment 286: Sector guide: hospital logistics (plan/simulation) �
 Grand queue increment 287: Sector guide: beach (plan/simulation) — v3.1976.0 (local snapshot, awaiting publication).
 Grand queue increment 288: Sector guide: workshop (plan/simulation) — v3.1977.0 (local snapshot, awaiting publication).
 Grand queue increment 289: Sector guide: hotel (plan/simulation) — v3.1978.0 (local snapshot, awaiting publication).
+Grand queue increment 290: Sector guide: gym (plan/simulation) — v3.1979.0 (local snapshot, awaiting publication).
