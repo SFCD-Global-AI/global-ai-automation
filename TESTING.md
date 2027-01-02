@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,228 |
+| Automated tests | 10,253 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1592,3 +1592,7 @@ Increment 310: Classroom teacher robots depth (plan/simulation). 25 new tests. S
 ## v3.2000.0 (2027-01-01, local)
 
 Increment 311: Delivery robots depth (plan/simulation). 25 new tests. Suite: 10,228 tests.
+
+## v3.2001.0 (2027-01-01, local)
+
+Increment 312: Infrastructure inspection depth (plan/simulation). 25 new tests. Suite: 10,253 tests.
