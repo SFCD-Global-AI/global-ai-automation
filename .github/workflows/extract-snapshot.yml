@@ -1,0 +1,65 @@
+name: Extract snapshot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'global-ai-automation-v*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.SNAPSHOT_PUSH_TOKEN }}
+      - name: Extract snapshot zip(s)
+        run: |
+          set -euo pipefail
+          git config user.name "global-ai-automation-admin"
+          git config user.email "global-ai-automation-admin@users.noreply.github.com"
+          shopt -s nullglob
+          zips=(global-ai-automation-v*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "No snapshot zip found"; exit 0; fi
+          IFS=$'\n' zips=($(printf '%s\n' "${zips[@]}" | sort -V))
+          for zip in "${zips[@]}"; do
+            version=$(basename "$zip" .zip | sed 's/global-ai-automation-//')
+            echo "Extracting $zip ($version)"
+            cp README.md /tmp/README.preserved.md
+            rm -rf /tmp/snapshot && mkdir -p /tmp/snapshot
+            unzip -q "$zip" -d /tmp/snapshot
+            if [ -d "/tmp/snapshot/global-ai-automation-$version" ]; then
+              src="/tmp/snapshot/global-ai-automation-$version"
+            else
+              src=$(find /tmp/snapshot -maxdepth 1 -mindepth 1 -type d | head -n 1)
+              if [ -z "$src" ]; then src=/tmp/snapshot; fi
+            fi
+            rsync -a --delete --exclude '.git/' --exclude 'global-ai-automation-v*.zip' --exclude '.github/workflows/extract-snapshot.yml' "$src"/ ./
+            cp /tmp/README.preserved.md README.md
+            count=$(python3 -c "import json; print(json.load(open('package.json'))['description'].split(' tests')[0].split()[-1])")
+            echo "version=$version count=$count"
+            python3 - "$version" "$count" <<'PY'
+          import re, sys
+          version, count = sys.argv[1], sys.argv[2]
+          count_fmt = f"{int(count):,}"
+          with open('README.md') as f:
+              s = f.read()
+          s = re.sub(r'version-v[0-9]+\.[0-9]+\.[0-9]+-blue', f'version-{version}-blue', s)
+          s = re.sub(r'tests-[0-9%2C]+%20passing', f"tests-{count_fmt.replace(',', '%2C')}%20passing", s)
+          s = re.sub(r'\*\*Current version: v[0-9.]+\*\*', f'**Current version: {version}**', s)
+          s = re.sub(r'\*\*[0-9,]+ tests passing\*\*', f'**{count_fmt} tests passing**', s)
+          s = re.sub(r'\[v[0-9.]+\]\(https://github\.com/SFCD-Global-AI/global-ai-automation-project/releases/tag/v[0-9.]+\)', f'[{version}](https://github.com/SFCD-Global-AI/global-ai-automation-project/releases/tag/{version})', s)
+          with open('README.md', 'w') as f:
+              f.write(s)
+          PY
+            rm "$zip"
+            if [ "$version" = "v3.2137.0" ]; then
+              rm -f .github/workflows/extract-snapshot.yml
+            fi
+            git add -A
+            git commit -m "Release $version" || echo "Nothing to commit for $version"
+          done
+          git push origin main
