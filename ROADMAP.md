@@ -445,3 +445,4 @@ Grand queue increment 404: Chemistry teaching lab depth (plan/simulation) — v3
 Grand queue increment 405: Physics teaching lab depth (plan/simulation) — v3.2094.0 (local snapshot, awaiting publication).
 Grand queue increment 406: Biology teaching lab depth (plan/simulation) — v3.2095.0 (local snapshot, awaiting publication).
 Grand queue increment 407: Earth science lab depth (plan/simulation) — v3.2096.0 (local snapshot, awaiting publication).
+Grand queue increment 408: Weather station depth (plan/simulation) — v3.2097.0 (local snapshot, awaiting publication).
