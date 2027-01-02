@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,478 |
+| Automated tests | 10,503 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1632,3 +1632,7 @@ Increment 320: Hotel robots depth (plan/simulation). 25 new tests. Suite: 10,453
 ## v3.2010.0 (2027-01-01, local)
 
 Increment 321: Library robots depth (plan/simulation). 25 new tests. Suite: 10,478 tests.
+
+## v3.2011.0 (2027-01-01, local)
+
+Increment 322: Museum robots depth (plan/simulation). 25 new tests. Suite: 10,503 tests.

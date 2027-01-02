@@ -359,3 +359,4 @@ Grand queue increment 318: Pet care robots depth (plan/simulation) — v3.2007.0
 Grand queue increment 319: Retail robots depth (plan/simulation) — v3.2008.0 (local snapshot, awaiting publication).
 Grand queue increment 320: Hotel robots depth (plan/simulation) — v3.2009.0 (local snapshot, awaiting publication).
 Grand queue increment 321: Library robots depth (plan/simulation) — v3.2010.0 (local snapshot, awaiting publication).
+Grand queue increment 322: Museum robots depth (plan/simulation) — v3.2011.0 (local snapshot, awaiting publication).
