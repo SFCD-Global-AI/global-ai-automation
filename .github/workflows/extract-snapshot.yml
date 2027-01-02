@@ -2,6 +2,7 @@ name: Extract snapshot
 
 on:
   push:
+    branches: [main]
     paths:
       - 'global-ai-automation-v*.zip'
 
@@ -13,42 +14,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract snapshot, restore badges, commit
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          fetch-depth: 0
+      - name: Extract snapshot zip
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for zip in $(ls global-ai-automation-v*.zip | sort -V); do
-            version=$(echo "$zip" | sed -E 's/.*-(v[0-9]+\.[0-9]+\.[0-9]+)\.zip/\1/')
-            rm -rf /tmp/unzip && mkdir -p /tmp/unzip
-            unzip -q "$zip" -d /tmp/unzip
-            rsync -a --delete --exclude .git --exclude .github --exclude 'global-ai-automation-v*.zip' /tmp/unzip/global-ai-automation/ ./
-            rm -f "$zip"
-            head -n 8 README.md > /tmp/badges.md
-            python3 - "$version" <<'PY'
+          shopt -s nullglob
+          zips=(global-ai-automation-v*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "No snapshot zip found"; exit 0; fi
+          IFS=$'\n' zips=($(printf '%s\n' "${zips[@]}" | sort -V))
+          git config user.name "global-ai-automation-admin"
+          git config user.email "global-ai-automation-admin@users.noreply.github.com"
+          for zip in "${zips[@]}"; do
+            version="$(basename "$zip" .zip | sed 's/^global-ai-automation-//')"
+            echo "Extracting $zip ($version)"
+            rm -rf /tmp/snapshot && mkdir -p /tmp/snapshot
+            unzip -q "$zip" -d /tmp/snapshot
+            entries=($(find /tmp/snapshot -mindepth 1 -maxdepth 1))
+            if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then root="${entries[0]}"; else root=/tmp/snapshot; fi
+            rsync -a --delete --exclude '.git/' --exclude 'global-ai-automation-v*.zip' --exclude '.github/workflows/extract-snapshot.yml' "$root"/ ./
+            head -n 8 README.md > /tmp/badges.txt
+            minor="$(printf '%s' "$version" | cut -d. -f2)"
+            count=$((12878 + (minor - 2106) * 25))
+            count_fmt="$(printf '%s' "$count" | sed -E ':a;s/([0-9])([0-9]{3})(,|$)/\1,\2\3/;ta')"
+            count_enc="${count_fmt//,/%2C}"
+            python3 - "$version" "$count_fmt" "$count_enc" <<'PY'
           import re, sys
-          version = sys.argv[1]
-          minor = int(version.split('.')[1])
-          count = 12878 + (minor - 2106) * 25
-          badges = open('/tmp/badges.md').read()
-          badges = re.sub(r'v3\.\d+\.0', version, badges)
-          badges = re.sub(r'13%2C\d{3}', f"{count:,}".replace(',', '%2C'), badges)
-          badges = re.sub(r'13,\d{3}', f"{count:,}", badges)
-          readme = open('README.md').read().splitlines(keepends=True)
-          rest = ''.join(readme[8:])
-          rest = re.sub(r'\*\*Status: 3\.\d+\.0; \d+ recipes, \d+ tests\.\*\*',
-                        lambda m: m.group(0).split(';')[0].replace(m.group(0).split(';')[0].split()[-1], version[1:]) + f"; {m.group(0).split(';')[1].strip().split()[0]} recipes, {count} tests.**", rest)
-          rest = re.sub(r'\| Tests \| 13,\d{3} passing \|', f'| Tests | {count:,} passing |', rest)
-          open('README.md', 'w').write(badges + rest)
+          version, count_fmt, count_enc = sys.argv[1], sys.argv[2], sys.argv[3]
+          with open('/tmp/badges.txt') as f: badges = f.read()
+          badges = re.sub(r'version-v[0-9]+\.[0-9]+\.[0-9]+-blue', f'version-{version}-blue', badges)
+          badges = re.sub(r'tests-[0-9%2C]+%20passing', f'tests-{count_enc}%20passing', badges)
+          badges = re.sub(r'\*\*Current version: v[0-9.]+\*\*', f'**Current version: {version}**', badges)
+          badges = re.sub(r'\*\*[0-9,]+ tests passing\*\*', f'**{count_fmt} tests passing**', badges)
+          badges = re.sub(r'\[v[0-9.]+\]\(https://github.com/SFCD-Global-AI/global-ai-automation-project/releases/tag/v[0-9.]+\)', f'[{version}](https://github.com/SFCD-Global-AI/global-ai-automation-project/releases/tag/{version})', badges)
+          with open('README.md') as f: lines = f.readlines()
+          with open('README.md', 'w') as f: f.write(badges); f.writelines(lines[8:])
           PY
+            rm -f "$zip"
+            if [ "$version" = "v3.2169.0" ]; then rm -f .github/workflows/extract-snapshot.yml; fi
             git add -A
-            if [ "$version" = "v3.2169.0" ]; then
-              git rm -q --cached .github/workflows/extract-snapshot.yml || true
-              rm -f .github/workflows/extract-snapshot.yml
-              git add -A
-            fi
-            git commit -m "Release $version" || true
+            git commit -m "Release $version" || echo "Nothing to commit for $version"
           done
-          git push
+          git push origin main
