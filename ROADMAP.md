@@ -311,3 +311,4 @@ Grand queue increment 270: Badge freshness drill (plan/simulation) — v3.1959.0
 Grand queue increment 271: Incident response playbook draft (plan/simulation) — v3.1960.0 (local snapshot, awaiting publication).
 Grand queue increment 272: Guided tours all audiences (plan/simulation) — v3.1961.0 (local snapshot, awaiting publication).
 Grand queue increment 273: Demo accessibility audit (plan/simulation) — v3.1962.0 (local snapshot, awaiting publication).
+Grand queue increment 274: Demo offline audit (plan/simulation) — v3.1963.0 (local snapshot, awaiting publication).
