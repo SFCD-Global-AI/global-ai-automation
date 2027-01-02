@@ -532,3 +532,5 @@ Grand queue increment 453: Waterfall visitor depth (plan/simulation) — v3.2142
 Grand queue increment 454: Canyon visitor depth (plan/simulation) — v3.2143.0 (local snapshot, awaiting publication).
 
 Grand queue increment 455: Cave visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+
+Grand queue increment 456: Glacier visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).

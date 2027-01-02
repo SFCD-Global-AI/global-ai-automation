@@ -879,6 +879,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("waterfall-visitor-depth", help="waterfall visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("canyon-visitor-depth", help="canyon visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("cave-visitor-depth", help="cave visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("glacier-visitor-depth", help="glacier visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -2251,6 +2252,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "cave-visitor-depth":
             import automation_cave_visitor_depth as _m
             _print_json({"catalog": _m.cave_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "glacier-visitor-depth":
+            import automation_glacier_visitor_depth as _m
+            _print_json({"catalog": _m.glacier_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
