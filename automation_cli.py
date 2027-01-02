@@ -857,6 +857,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("falconry-centre-depth", help="falconry centre depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("butterfly-house-depth", help="butterfly house depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("reptile-house-depth", help="reptile house depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("wildlife-rehabilitation-depth", help="wildlife rehabilitation depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -2163,6 +2164,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "reptile-house-depth":
             import automation_reptile_house_depth as _m
             _print_json({"catalog": _m.reptile_house_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "wildlife-rehabilitation-depth":
+            import automation_wildlife_rehabilitation_depth as _m
+            _print_json({"catalog": _m.wildlife_rehabilitation_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

@@ -488,3 +488,5 @@ Grand queue increment 431: Falconry centre depth (plan/simulation) — v3.2120.0
 Grand queue increment 432: Butterfly house depth (plan/simulation) — v3.2121.0 (local snapshot, awaiting publication).
 
 Grand queue increment 433: Reptile house depth (plan/simulation) — v3.2122.0 (local snapshot, awaiting publication).
+
+Grand queue increment 434: Wildlife rehabilitation depth (plan/simulation) — v3.2123.0 (local snapshot, awaiting publication).
