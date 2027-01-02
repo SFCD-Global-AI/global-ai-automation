@@ -838,6 +838,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("tree-nursery-depth", help="tree nursery depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("botanical-seed-exchange-depth", help="botanical seed exchange depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("community-darkroom-depth", help="community darkroom depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("amateur-radio-club-depth", help="amateur radio club depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
@@ -2091,6 +2092,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "community-darkroom-depth":
             import automation_community_darkroom_depth as _m
             _print_json({"catalog": _m.community_darkroom_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "amateur-radio-club-depth":
+            import automation_amateur_radio_club_depth as _m
+            _print_json({"catalog": _m.amateur_radio_club_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
