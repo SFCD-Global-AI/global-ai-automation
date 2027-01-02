@@ -512,3 +512,5 @@ Grand queue increment 443: Turtle nesting beach depth (plan/simulation) — v3.2
 Grand queue increment 444: Coral reef visitor depth (plan/simulation) — v3.2133.0 (local snapshot, awaiting publication).
 
 Grand queue increment 445: Mangrove boardwalk depth (plan/simulation) — v3.2134.0 (local snapshot, awaiting publication).
+
+Grand queue increment 446: Wetland reserve depth (plan/simulation) — v3.2135.0 (local snapshot, awaiting publication).
