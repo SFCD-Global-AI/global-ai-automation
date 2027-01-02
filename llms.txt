@@ -18,7 +18,7 @@ Install: pip install ai-automation-toolkit
 Docs: README.md, COMPLETE.md, INTEGRATION.md, ROBOTS.md, CONTRIBUTING.md
 App: automation-toolkit app (one-button local app, localhost only)
 Check: automation-toolkit doctor · automation-toolkit safety-lab
-Status: v3.2144.0, 3944 recipes, 13828 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
+Status: v3.2145.0, 3944 recipes, 13853 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
 Grand queue increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0 (local snapshot, awaiting publication).
 Grand queue increment 114: Voice accessibility base (plan/simulation) — v3.1803.0 (local snapshot, awaiting publication).
 Grand queue increment 115: Export plan as PDF/print draft (plan/simulation) — v3.1804.0 (local snapshot, awaiting publication).
@@ -322,82 +322,84 @@ Grand queue increment 412: Seed bank depth (plan/simulation) — v3.2101.0 (loca
 Grand queue increment 413: Tree nursery depth (plan/simulation) — v3.2102.0 (local snapshot, awaiting publication).
 Grand queue increment 414: Botanical seed exchange depth (plan/simulation) — v3.2103.0 (local snapshot, awaiting publication).
 Grand queue increment 415: Community darkroom depth (plan/simulation) — v3.2104.0 (local snapshot, awaiting publication).
-Grand queue increment 416: Amateur radio club depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 416: Amateur radio club depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 417: Model railway club depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 417: Model railway club depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 418: Astronomy society depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 418: Astronomy society depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 419: Chess club depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 419: Chess club depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 420: Board game cafe depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 420: Board game cafe depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 421: Escape room venue depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 421: Escape room venue depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 422: Climbing gym depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 422: Climbing gym depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 423: Skate park depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 423: Skate park depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 424: Archery range depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 424: Archery range depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 425: Rowing club depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 425: Rowing club depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 426: Sailing school depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 426: Sailing school depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 427: Surf school depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 427: Surf school depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 428: Dive centre depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 428: Dive centre depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 429: Horse riding school depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 429: Horse riding school depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 430: Dog training school depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 430: Dog training school depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 431: Falconry centre depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 431: Falconry centre depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 432: Butterfly house depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 432: Butterfly house depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 433: Reptile house depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 433: Reptile house depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 434: Wildlife rehabilitation depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 434: Wildlife rehabilitation depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 435: Marine mammal sanctuary depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 435: Marine mammal sanctuary depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 436: Elephant sanctuary depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 436: Elephant sanctuary depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 437: Primate sanctuary depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 437: Primate sanctuary depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 438: Wolf sanctuary depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 438: Wolf sanctuary depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 439: Bear sanctuary depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 439: Bear sanctuary depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 440: Big cat sanctuary depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 440: Big cat sanctuary depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 441: Penguin colony visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 441: Penguin colony visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 442: Seabird colony visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 442: Seabird colony visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 443: Turtle nesting beach depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 443: Turtle nesting beach depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 444: Coral reef visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 444: Coral reef visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 445: Mangrove boardwalk depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 445: Mangrove boardwalk depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 446: Wetland reserve depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 446: Wetland reserve depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 447: Peat bog reserve depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 447: Peat bog reserve depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 448: Sand dune reserve depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 448: Sand dune reserve depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 449: Salt marsh reserve depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 449: Salt marsh reserve depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 450: Estuary visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 450: Estuary visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 451: Riverbank restoration depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 451: Riverbank restoration depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 452: Lake shore visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 452: Lake shore visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 453: Waterfall visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 453: Waterfall visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 454: Canyon visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 454: Canyon visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
-Grand queue increment 455: Cave visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
+Grand queue increment 455: Cave visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
+
+Grand queue increment 456: Glacier visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
