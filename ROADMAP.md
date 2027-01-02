@@ -418,3 +418,4 @@ Grand queue increment 377: Observatory operations depth (plan/simulation) — v3
 Grand queue increment 378: Planetarium operations depth (plan/simulation) — v3.2067.0 (local snapshot, awaiting publication).
 Grand queue increment 379: Science museum depth (plan/simulation) — v3.2068.0 (local snapshot, awaiting publication).
 Grand queue increment 380: History museum depth (plan/simulation) — v3.2069.0 (local snapshot, awaiting publication).
+Grand queue increment 381: Art gallery depth (plan/simulation) — v3.2070.0 (local snapshot, awaiting publication).
