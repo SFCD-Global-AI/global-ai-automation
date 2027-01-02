@@ -699,3 +699,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 273. [x] Increment 273: Demo accessibility audit (plan/simulation) — v3.1962.0, 25 new tests, snapshot.
 
 274. [x] Increment 274: Demo offline audit (plan/simulation) — v3.1963.0, 25 new tests, snapshot.
+
+275. [x] Increment 275: Demo PT/EN/ES parity (plan/simulation) — v3.1964.0, 25 new tests, snapshot.
