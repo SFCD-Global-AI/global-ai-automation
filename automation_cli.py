@@ -674,6 +674,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("home-robots-depth", help="home robots depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("pet-care-robots-depth", help="pet care robots depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1632,6 +1634,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "home-robots-depth":
             import automation_home_robots_depth as _m
             _print_json({"catalog": _m.home_robots_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "pet-care-robots-depth":
+            import automation_pet_care_robots_depth as _m
+            _print_json({"catalog": _m.pet_care_robots_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

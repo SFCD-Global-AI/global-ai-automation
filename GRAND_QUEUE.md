@@ -251,7 +251,7 @@ Owner correction 2027-01-01: larger quantity per batch (target 16 increments) wh
 257. [x] lifesaving beach depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 258. [x] firefighter depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 259. [x] home robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-260. [ ] pet care robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+260. [x] pet care robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 261. [ ] retail robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 262. [ ] hotel robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 263. [ ] library robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -785,3 +785,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 316. [x] Increment 316: Firefighter robots depth (plan/simulation) — v3.2005.0, 25 new tests, snapshot.
 
 317. [x] Increment 317: Home robots depth (plan/simulation) — v3.2006.0, 25 new tests, snapshot.
+
+318. [x] Increment 318: Pet care robots depth (plan/simulation) — v3.2007.0, 25 new tests, snapshot.

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,378 |
+| Automated tests | 10,403 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1616,3 +1616,7 @@ Increment 316: Firefighter robots depth (plan/simulation). 25 new tests. Suite: 
 ## v3.2006.0 (2027-01-01, local)
 
 Increment 317: Home robots depth (plan/simulation). 25 new tests. Suite: 10,378 tests.
+
+## v3.2007.0 (2027-01-01, local)
+
+Increment 318: Pet care robots depth (plan/simulation). 25 new tests. Suite: 10,403 tests.
