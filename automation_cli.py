@@ -556,6 +556,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("elder-safety-audit", help="elder safety audit (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("medical-boundary-audit", help="medical boundary audit (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1337,6 +1339,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "elder-safety-audit":
             import automation_elder_safety_audit as _m
             _print_json({"catalog": _m.elder_safety_audit_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "medical-boundary-audit":
+            import automation_medical_boundary_audit as _m
+            _print_json({"catalog": _m.medical_boundary_audit_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

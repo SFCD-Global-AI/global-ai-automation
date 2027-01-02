@@ -296,3 +296,4 @@ Grand queue increment 255: Data minimization audit (plan/simulation) — v3.1944
 Grand queue increment 256: Consent audit labels (plan/simulation) — v3.1945.0 (local snapshot, awaiting publication).
 Grand queue increment 257: Child safety audit (plan/simulation) — v3.1946.0 (local snapshot, awaiting publication).
 Grand queue increment 258: Elder safety audit (plan/simulation) — v3.1947.0 (local snapshot, awaiting publication).
+Grand queue increment 259: Medical boundary audit (plan/simulation) — v3.1948.0 (local snapshot, awaiting publication).
