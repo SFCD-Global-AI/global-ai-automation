@@ -1,0 +1,87 @@
+name: Extract snapshot
+on:
+  push:
+    paths:
+      - "global-ai-automation-v*.zip"
+      - ".github/workflows/extract-snapshot.yml"
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract latest snapshot zip
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          zips=(global-ai-automation-v*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No snapshot zip found; nothing to extract."
+            exit 0
+          fi
+          zip=$(printf '%s\n' "${zips[@]}" | sort -V | tail -n 1)
+          echo "Extracting $zip"
+          version=$(basename "$zip" .zip | sed 's/global-ai-automation-//')
+          echo "Version: $version"
+          mkdir -p /tmp/snap
+          unzip -q "$zip" -d /tmp/snap
+          root=$(find /tmp/snap -maxdepth 2 -name pyproject.toml -printf '%h\n' | head -n 1)
+          if [ -z "$root" ]; then
+            root=/tmp/snap
+          fi
+          echo "Snapshot root: $root"
+          cp README.md /tmp/README.preserved.md
+          rsync -a --delete \
+            --exclude '.git/' \
+            --exclude '.github/workflows/extract-snapshot.yml' \
+            --exclude 'global-ai-automation-v*.zip' \
+            "$root"/ ./
+          python3 - "$version" <<'PY'
+          import re, sys
+          version = sys.argv[1]
+          with open('/tmp/README.preserved.md', encoding='utf-8') as f:
+              preserved = f.read()
+          with open('README.md', encoding='utf-8') as f:
+              snap = f.read()
+          badge_lines = [ln for ln in preserved.splitlines() if ln.strip().startswith('[![')]
+          lines = snap.splitlines()
+          out = []
+          inserted = False
+          for ln in lines:
+              if ln.strip().startswith('[!['):
+                  continue
+              out.append(ln)
+              if not inserted and ln.startswith('# '):
+                  out.append('')
+                  out.extend(badge_lines)
+                  inserted = True
+          if not inserted:
+              out = badge_lines + [''] + out
+          text = '\n'.join(out) + '\n'
+          text = re.sub(r'\*\*Current version:\*\* v[0-9.]+', f'**Current version:** {version}', text)
+          text = re.sub(r'\*\*Version:\*\* v[0-9.]+', f'**Version:** {version}', text)
+          m = re.search(r'(\d[\d,]*) automated tests', snap)
+          if m:
+              count = m.group(1)
+              text = re.sub(r'\d[\d,]* automated tests', f'{count} automated tests', text)
+              text = re.sub(r'tests-\d[\d,]*%20passing', f"tests-{count.replace(',', '%2C')}%20passing", text)
+          text = re.sub(r'release-v[0-9.]+-blue', f'release-{version}-blue', text)
+          with open('README.md', 'w', encoding='utf-8') as f:
+              f.write(text)
+          PY
+          rm -f "$zip"
+          if [ "$version" = "v3.2073.0" ]; then
+            rm -f .github/workflows/extract-snapshot.yml
+          fi
+          git config user.name "global-ai-automation-admin"
+          git config user.email "global-ai-automation-admin@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Release $version"
+          git push
