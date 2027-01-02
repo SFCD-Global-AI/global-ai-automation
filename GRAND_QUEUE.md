@@ -235,7 +235,7 @@ Owner correction 2027-01-01: larger quantity per batch (target 16 increments) wh
 243. [x] translation feedback templates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 
 ## Robots and real-world systems (simulation/shadow only)
-244. [ ] warehouse robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+244. [x] warehouse robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 245. [ ] hospital logistics depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 246. [ ] eldercare depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 247. [ ] farm depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -753,3 +753,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 300. [x] Increment 300: Safety report templates (plan/simulation) — v3.1989.0, 25 new tests, snapshot.
 
 301. [x] Increment 301: Translation feedback templates (plan/simulation) — v3.1990.0, 25 new tests, snapshot.
+
+302. [x] Increment 302: Warehouse robots depth (plan/simulation) — v3.1991.0, 25 new tests, snapshot.
