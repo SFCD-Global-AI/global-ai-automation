@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,903 |
+| Automated tests | 10,928 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1700,3 +1700,7 @@ Increment 337: Community kitchen depth (plan/simulation). 25 new tests. Suite: 1
 ## v3.2027.0 (2027-01-01, local)
 
 Increment 338: Urban garden depth (plan/simulation). 25 new tests. Suite: 10,903 tests.
+
+## v3.2028.0 (2027-01-01, local)
+
+Increment 339: Seed library depth (plan/simulation). 25 new tests. Suite: 10,928 tests.

@@ -827,3 +827,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 337. [x] Increment 337: Community kitchen depth (plan/simulation) — v3.2026.0, 25 new tests, snapshot.
 
 338. [x] Increment 338: Urban garden depth (plan/simulation) — v3.2027.0, 25 new tests, snapshot.
+
+339. [x] Increment 339: Seed library depth (plan/simulation) — v3.2028.0, 25 new tests, snapshot.
