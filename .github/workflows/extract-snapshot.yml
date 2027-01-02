@@ -1,6 +1,7 @@
 name: Extract snapshot
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
@@ -15,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.SNAPSHOT_PUSH_TOKEN }}
+          token: ${{ github.token }}
       - name: Extract snapshot zip(s)
         run: |
           set -euo pipefail
@@ -56,9 +57,6 @@ jobs:
               f.write(s)
           PY
             rm "$zip"
-            if [ "$version" = "v3.2137.0" ]; then
-              rm -f .github/workflows/extract-snapshot.yml
-            fi
             git add -A
             git commit -m "Release $version" || echo "Nothing to commit for $version"
           done
