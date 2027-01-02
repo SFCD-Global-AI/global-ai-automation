@@ -27,8 +27,9 @@ jobs:
           rm -rf /tmp/snapshot
           mkdir -p /tmp/snapshot
           unzip -q "$zip" -d /tmp/snapshot
+          entries=$(find /tmp/snapshot -maxdepth 1 -mindepth 1 | wc -l)
           root=$(find /tmp/snapshot -maxdepth 1 -mindepth 1 -type d | head -1)
-          if [ -z "$root" ]; then root=/tmp/snapshot; fi
+          if [ "$entries" -ne 1 ] || [ -z "$root" ]; then root=/tmp/snapshot; fi
           # Preserve the first 8 badge lines from the current README
           head -8 README.md > /tmp/badges.txt
           rsync -a --delete --exclude='.git/' --exclude='.github/workflows/extract-snapshot.yml' "$root"/ ./
