@@ -977,3 +977,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 412. [x] Increment 412: Seed bank depth (plan/simulation) — v3.2101.0, 25 new tests, snapshot.
 
 413. [x] Increment 413: Tree nursery depth (plan/simulation) — v3.2102.0, 25 new tests, snapshot.
+
+414. [x] Increment 414: Botanical seed exchange depth (plan/simulation) — v3.2103.0, 25 new tests, snapshot.
