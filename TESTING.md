@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,503 |
+| Automated tests | 10,528 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1636,3 +1636,7 @@ Increment 321: Library robots depth (plan/simulation). 25 new tests. Suite: 10,4
 ## v3.2011.0 (2027-01-01, local)
 
 Increment 322: Museum robots depth (plan/simulation). 25 new tests. Suite: 10,503 tests.
+
+## v3.2012.0 (2027-01-01, local)
+
+Increment 323: Airport logistics shadow (plan/simulation). 25 new tests. Suite: 10,528 tests.

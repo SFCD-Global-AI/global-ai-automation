@@ -684,6 +684,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("museum-robots-depth", help="museum robots depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("airport-logistics-shadow", help="airport logistics shadow (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1657,6 +1659,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "museum-robots-depth":
             import automation_museum_robots_depth as _m
             _print_json({"catalog": _m.museum_robots_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "airport-logistics-shadow":
+            import automation_airport_logistics_shadow as _m
+            _print_json({"catalog": _m.airport_logistics_shadow_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

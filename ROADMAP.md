@@ -360,3 +360,4 @@ Grand queue increment 319: Retail robots depth (plan/simulation) — v3.2008.0 (
 Grand queue increment 320: Hotel robots depth (plan/simulation) — v3.2009.0 (local snapshot, awaiting publication).
 Grand queue increment 321: Library robots depth (plan/simulation) — v3.2010.0 (local snapshot, awaiting publication).
 Grand queue increment 322: Museum robots depth (plan/simulation) — v3.2011.0 (local snapshot, awaiting publication).
+Grand queue increment 323: Airport logistics shadow (plan/simulation) — v3.2012.0 (local snapshot, awaiting publication).
