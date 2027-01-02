@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,703 |
+| Automated tests | 10,728 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1668,3 +1668,7 @@ Increment 329: Stadium operations depth (plan/simulation). 25 new tests. Suite: 
 ## v3.2019.0 (2027-01-01, local)
 
 Increment 330: Theatre operations depth (plan/simulation). 25 new tests. Suite: 10,703 tests.
+
+## v3.2020.0 (2027-01-01, local)
+
+Increment 331: Cinema operations depth (plan/simulation). 25 new tests. Suite: 10,728 tests.
