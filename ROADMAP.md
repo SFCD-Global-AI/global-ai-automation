@@ -320,3 +320,4 @@ Grand queue increment 279: Sector guide: clinic logistics (plan/simulation) — 
 Grand queue increment 280: Sector guide: market (plan/simulation) — v3.1969.0 (local snapshot, awaiting publication).
 Grand queue increment 281: Sector guide: shelter (plan/simulation) — v3.1970.0 (local snapshot, awaiting publication).
 Grand queue increment 282: Sector guide: library (plan/simulation) — v3.1971.0 (local snapshot, awaiting publication).
+Grand queue increment 283: Sector guide: school (plan/simulation) — v3.1972.0 (local snapshot, awaiting publication).
