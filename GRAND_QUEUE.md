@@ -238,7 +238,7 @@ Owner correction 2027-01-01: larger quantity per batch (target 16 increments) wh
 244. [x] warehouse robots depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 245. [x] hospital logistics depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 246. [x] eldercare depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-247. [ ] farm depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+247. [x] farm depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 248. [ ] ocean cleanup depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 249. [ ] sewer depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 250. [ ] exploration depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -759,3 +759,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 303. [x] Increment 303: Hospital logistics depth (plan/simulation) — v3.1992.0, 25 new tests, snapshot.
 
 304. [x] Increment 304: Eldercare depth (plan/simulation) — v3.1993.0, 25 new tests, snapshot.
+
+305. [x] Increment 305: Farm robots depth (plan/simulation) — v3.1994.0, 25 new tests, snapshot.

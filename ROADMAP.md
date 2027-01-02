@@ -342,3 +342,4 @@ Grand queue increment 301: Translation feedback templates (plan/simulation) — 
 Grand queue increment 302: Warehouse robots depth (plan/simulation) — v3.1991.0 (local snapshot, awaiting publication).
 Grand queue increment 303: Hospital logistics depth (plan/simulation) — v3.1992.0 (local snapshot, awaiting publication).
 Grand queue increment 304: Eldercare depth (plan/simulation) — v3.1993.0 (local snapshot, awaiting publication).
+Grand queue increment 305: Farm robots depth (plan/simulation) — v3.1994.0 (local snapshot, awaiting publication).
