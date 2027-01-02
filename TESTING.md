@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,978 |
+| Automated tests | 13,003 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -2009,26 +2009,30 @@ Increment 414: Botanical seed exchange depth (plan/simulation). 25 new tests. Su
 
 Increment 415: Community darkroom depth (plan/simulation). 25 new tests. Suite: 12,828 tests.
 
-## v3.2110.0 (2027-01-01, local)
+## v3.2111.0 (2027-01-01, local)
 
-Increment 416: Amateur radio club depth (plan/simulation). 25 new tests. Suite: 12,978 tests.
+Increment 416: Amateur radio club depth (plan/simulation). 25 new tests. Suite: 13,003 tests.
 
-## v3.2110.0 (2027-01-01, local)
+## v3.2111.0 (2027-01-01, local)
 
-Increment 417: Model railway club depth (plan/simulation). 25 new tests. Suite: 12,978 tests.
+Increment 417: Model railway club depth (plan/simulation). 25 new tests. Suite: 13,003 tests.
 
-## v3.2110.0 (2027-01-01, local)
+## v3.2111.0 (2027-01-01, local)
 
-Increment 418: Astronomy society depth (plan/simulation). 25 new tests. Suite: 12,978 tests.
+Increment 418: Astronomy society depth (plan/simulation). 25 new tests. Suite: 13,003 tests.
 
-## v3.2110.0 (2027-01-01, local)
+## v3.2111.0 (2027-01-01, local)
 
-Increment 419: Chess club depth (plan/simulation). 25 new tests. Suite: 12,978 tests.
+Increment 419: Chess club depth (plan/simulation). 25 new tests. Suite: 13,003 tests.
 
-## v3.2110.0 (2027-01-01, local)
+## v3.2111.0 (2027-01-01, local)
 
-Increment 420: Board game cafe depth (plan/simulation). 25 new tests. Suite: 12,978 tests.
+Increment 420: Board game cafe depth (plan/simulation). 25 new tests. Suite: 13,003 tests.
 
-## v3.2110.0 (2027-01-01, local)
+## v3.2111.0 (2027-01-01, local)
 
-Increment 421: Escape room venue depth (plan/simulation). 25 new tests. Suite: 12,978 tests.
+Increment 421: Escape room venue depth (plan/simulation). 25 new tests. Suite: 13,003 tests.
+
+## v3.2111.0 (2027-01-01, local)
+
+Increment 422: Climbing gym depth (plan/simulation). 25 new tests. Suite: 13,003 tests.
