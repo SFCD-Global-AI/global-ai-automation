@@ -468,3 +468,5 @@ Grand queue increment 421: Escape room venue depth (plan/simulation) — v3.2110
 Grand queue increment 422: Climbing gym depth (plan/simulation) — v3.2111.0 (local snapshot, awaiting publication).
 
 Grand queue increment 423: Skate park depth (plan/simulation) — v3.2112.0 (local snapshot, awaiting publication).
+
+Grand queue increment 424: Archery range depth (plan/simulation) — v3.2113.0 (local snapshot, awaiting publication).
