@@ -837,3 +837,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 342. [x] Increment 342: Bike kitchen depth (plan/simulation) — v3.2031.0, 25 new tests, snapshot.
 
 343. [x] Increment 343: Park maintenance depth (plan/simulation) — v3.2032.0, 25 new tests, snapshot.
+
+344. [x] Increment 344: Selective collection depth (plan/simulation) — v3.2033.0, 25 new tests, snapshot.
