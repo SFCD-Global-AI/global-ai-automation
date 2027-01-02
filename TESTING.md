@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,328 |
+| Automated tests | 10,353 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1608,3 +1608,7 @@ Increment 314: Construction robots depth (plan/simulation). 25 new tests. Suite:
 ## v3.2004.0 (2027-01-01, local)
 
 Increment 315: Lifesaving beach robots depth (plan/simulation). 25 new tests. Suite: 10,328 tests.
+
+## v3.2005.0 (2027-01-01, local)
+
+Increment 316: Firefighter robots depth (plan/simulation). 25 new tests. Suite: 10,353 tests.
