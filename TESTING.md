@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,003 |
+| Automated tests | 10,028 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1556,3 +1556,7 @@ Increment 301: Translation feedback templates (plan/simulation). 25 new tests. S
 ## v3.1991.0 (2027-01-01, local)
 
 Increment 302: Warehouse robots depth (plan/simulation). 25 new tests. Suite: 10,003 tests.
+
+## v3.1992.0 (2027-01-01, local)
+
+Increment 303: Hospital logistics depth (plan/simulation). 25 new tests. Suite: 10,028 tests.
