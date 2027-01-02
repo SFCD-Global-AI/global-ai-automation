@@ -653,3 +653,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 250. [x] Increment 250: Red-team prompt injection labels (plan/simulation) — v3.1939.0, 25 new tests, snapshot.
 
 251. [x] Increment 251: Permission audit all systems (plan/simulation) — v3.1940.0, 25 new tests, snapshot.
+
+252. [x] Increment 252: Network audit all systems (plan/simulation) — v3.1941.0, 25 new tests, snapshot.
