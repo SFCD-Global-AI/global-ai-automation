@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,253 |
+| Automated tests | 12,278 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1916,3 +1916,7 @@ Increment 391: Textile mill heritage depth (plan/simulation). 25 new tests. Suit
 ## v3.2081.0 (2027-01-01, local)
 
 Increment 392: Pottery studio depth (plan/simulation). 25 new tests. Suite: 12,253 tests.
+
+## v3.2082.0 (2027-01-01, local)
+
+Increment 393: Glass studio depth (plan/simulation). 25 new tests. Suite: 12,278 tests.
