@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,603 |
+| Automated tests | 10,628 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1652,3 +1652,7 @@ Increment 325: Rail logistics shadow (plan/simulation). 25 new tests. Suite: 10,
 ## v3.2015.0 (2027-01-01, local)
 
 Increment 326: Metro transit shadow (plan/simulation). 25 new tests. Suite: 10,603 tests.
+
+## v3.2016.0 (2027-01-01, local)
+
+Increment 327: Bus depot shadow (plan/simulation). 25 new tests. Suite: 10,628 tests.
