@@ -308,3 +308,4 @@ Grand queue increment 267: Fuzz draft plans (plan/simulation) — v3.1956.0 (loc
 Grand queue increment 268: Supply-chain SBOM refresh (plan/simulation) — v3.1957.0 (local snapshot, awaiting publication).
 Grand queue increment 269: Release signing drill (plan/simulation) — v3.1958.0 (local snapshot, awaiting publication).
 Grand queue increment 270: Badge freshness drill (plan/simulation) — v3.1959.0 (local snapshot, awaiting publication).
+Grand queue increment 271: Incident response playbook draft (plan/simulation) — v3.1960.0 (local snapshot, awaiting publication).

@@ -580,6 +580,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("badge-freshness-drill", help="badge freshness drill (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("incident-response-playbook", help="incident response playbook draft (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1397,6 +1399,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "badge-freshness-drill":
             import automation_badge_freshness_drill as _m
             _print_json({"catalog": _m.badge_freshness_drill_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "incident-response-playbook":
+            import automation_incident_response_playbook as _m
+            _print_json({"catalog": _m.incident_response_playbook_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

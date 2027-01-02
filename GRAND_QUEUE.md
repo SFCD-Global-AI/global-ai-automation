@@ -691,3 +691,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 269. [x] Increment 269: Release signing drill (plan/simulation) — v3.1958.0, 25 new tests, snapshot.
 
 270. [x] Increment 270: Badge freshness drill (plan/simulation) — v3.1959.0, 25 new tests, snapshot.
+
+271. [x] Increment 271: Incident response playbook draft (plan/simulation) — v3.1960.0, 25 new tests, snapshot.
