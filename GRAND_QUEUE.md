@@ -943,3 +943,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 395. [x] Increment 395: Music studio depth (plan/simulation) — v3.2084.0, 25 new tests, snapshot.
 
 396. [x] Increment 396: Recording studio depth (plan/simulation) — v3.2085.0, 25 new tests, snapshot.
+
+397. [x] Increment 397: Film studio depth (plan/simulation) — v3.2086.0, 25 new tests, snapshot.

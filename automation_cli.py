@@ -819,6 +819,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("print-workshop-depth", help="print workshop depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("music-studio-depth", help="music studio depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("recording-studio-depth", help="recording studio depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("film-studio-depth", help="film studio depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
@@ -2015,6 +2016,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "recording-studio-depth":
             import automation_recording_studio_depth as _m
             _print_json({"catalog": _m.recording_studio_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "film-studio-depth":
+            import automation_film_studio_depth as _m
+            _print_json({"catalog": _m.film_studio_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
