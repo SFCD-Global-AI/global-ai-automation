@@ -689,3 +689,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 268. [x] Increment 268: Supply-chain SBOM refresh (plan/simulation) — v3.1957.0, 25 new tests, snapshot.
 
 269. [x] Increment 269: Release signing drill (plan/simulation) — v3.1958.0, 25 new tests, snapshot.
+
+270. [x] Increment 270: Badge freshness drill (plan/simulation) — v3.1959.0, 25 new tests, snapshot.
