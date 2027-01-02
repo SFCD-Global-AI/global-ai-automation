@@ -506,3 +506,5 @@ Grand queue increment 440: Big cat sanctuary depth (plan/simulation) — v3.2129
 Grand queue increment 441: Penguin colony visitor depth (plan/simulation) — v3.2130.0 (local snapshot, awaiting publication).
 
 Grand queue increment 442: Seabird colony visitor depth (plan/simulation) — v3.2131.0 (local snapshot, awaiting publication).
+
+Grand queue increment 443: Turtle nesting beach depth (plan/simulation) — v3.2132.0 (local snapshot, awaiting publication).

@@ -866,6 +866,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("big-cat-sanctuary-depth", help="big cat sanctuary depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("penguin-colony-visitor-depth", help="penguin colony visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("seabird-colony-visitor-depth", help="seabird colony visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("turtle-nesting-beach-depth", help="turtle nesting beach depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -2199,6 +2200,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "seabird-colony-visitor-depth":
             import automation_seabird_colony_visitor_depth as _m
             _print_json({"catalog": _m.seabird_colony_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "turtle-nesting-beach-depth":
+            import automation_turtle_nesting_beach_depth as _m
+            _print_json({"catalog": _m.turtle_nesting_beach_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
