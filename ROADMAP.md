@@ -341,3 +341,4 @@ Grand queue increment 300: Safety report templates (plan/simulation) — v3.1989
 Grand queue increment 301: Translation feedback templates (plan/simulation) — v3.1990.0 (local snapshot, awaiting publication).
 Grand queue increment 302: Warehouse robots depth (plan/simulation) — v3.1991.0 (local snapshot, awaiting publication).
 Grand queue increment 303: Hospital logistics depth (plan/simulation) — v3.1992.0 (local snapshot, awaiting publication).
+Grand queue increment 304: Eldercare depth (plan/simulation) — v3.1993.0 (local snapshot, awaiting publication).
