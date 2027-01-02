@@ -480,3 +480,5 @@ Grand queue increment 427: Surf school depth (plan/simulation) — v3.2116.0 (lo
 Grand queue increment 428: Dive centre depth (plan/simulation) — v3.2117.0 (local snapshot, awaiting publication).
 
 Grand queue increment 429: Horse riding school depth (plan/simulation) — v3.2118.0 (local snapshot, awaiting publication).
+
+Grand queue increment 430: Dog training school depth (plan/simulation) — v3.2119.0 (local snapshot, awaiting publication).
