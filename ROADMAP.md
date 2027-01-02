@@ -403,3 +403,4 @@ Grand queue increment 362: Poultry farm depth (plan/simulation) — v3.2051.0 (l
 Grand queue increment 363: Fish market depth (plan/simulation) — v3.2052.0 (local snapshot, awaiting publication).
 Grand queue increment 364: Flour mill depth (plan/simulation) — v3.2053.0 (local snapshot, awaiting publication).
 Grand queue increment 365: Coffee roastery depth (plan/simulation) — v3.2054.0 (local snapshot, awaiting publication).
+Grand queue increment 366: Tea house depth (plan/simulation) — v3.2055.0 (local snapshot, awaiting publication).
