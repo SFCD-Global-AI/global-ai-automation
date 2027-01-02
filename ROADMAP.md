@@ -336,3 +336,4 @@ Grand queue increment 295: Manufacturer emergency-stop guide (plan/simulation) �
 Grand queue increment 296: Manufacturer handover guide (plan/simulation) — v3.1985.0 (local snapshot, awaiting publication).
 Grand queue increment 297: Tester onboarding guide (plan/simulation) — v3.1986.0 (local snapshot, awaiting publication).
 Grand queue increment 298: Tester feedback triage depth (plan/simulation) — v3.1987.0 (local snapshot, awaiting publication).
+Grand queue increment 299: Bug report templates (plan/simulation) — v3.1988.0 (local snapshot, awaiting publication).
