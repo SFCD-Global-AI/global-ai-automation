@@ -717,3 +717,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 282. [x] Increment 282: Sector guide: library (plan/simulation) — v3.1971.0, 25 new tests, snapshot.
 
 283. [x] Increment 283: Sector guide: school (plan/simulation) — v3.1972.0, 25 new tests, snapshot.
+
+284. [x] Increment 284: Sector guide: farm (plan/simulation) — v3.1973.0, 25 new tests, snapshot.
