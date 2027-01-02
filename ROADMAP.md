@@ -304,3 +304,4 @@ Grand queue increment 263: Fuzz all CLI commands (plan/simulation) — v3.1952.0
 Grand queue increment 264: Fuzz all catalogs (plan/simulation) — v3.1953.0 (local snapshot, awaiting publication).
 Grand queue increment 265: Fuzz team plans (plan/simulation) — v3.1954.0 (local snapshot, awaiting publication).
 Grand queue increment 266: Fuzz safety gates (plan/simulation) — v3.1955.0 (local snapshot, awaiting publication).
+Grand queue increment 267: Fuzz draft plans (plan/simulation) — v3.1956.0 (local snapshot, awaiting publication).

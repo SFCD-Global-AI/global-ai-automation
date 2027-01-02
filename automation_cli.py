@@ -572,6 +572,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("fuzz-safety-gates", help="fuzz safety gates (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("fuzz-draft-plans", help="fuzz draft plans (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1377,6 +1379,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "fuzz-safety-gates":
             import automation_fuzz_safety_gates as _m
             _print_json({"catalog": _m.fuzz_safety_gates_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "fuzz-draft-plans":
+            import automation_fuzz_draft_plans as _m
+            _print_json({"catalog": _m.fuzz_draft_plans_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
