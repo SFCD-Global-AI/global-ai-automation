@@ -949,3 +949,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 398. [x] Increment 398: Animation studio depth (plan/simulation) — v3.2087.0, 25 new tests, snapshot.
 
 399. [x] Increment 399: Game studio depth (plan/simulation) — v3.2088.0, 25 new tests, snapshot.
+
+400. [x] Increment 400: Design studio depth (plan/simulation) — v3.2089.0, 25 new tests, snapshot.
