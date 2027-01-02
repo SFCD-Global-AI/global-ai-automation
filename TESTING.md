@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,853 |
+| Automated tests | 12,878 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -2009,6 +2009,10 @@ Increment 414: Botanical seed exchange depth (plan/simulation). 25 new tests. Su
 
 Increment 415: Community darkroom depth (plan/simulation). 25 new tests. Suite: 12,828 tests.
 
-## v3.2105.0 (2027-01-01, local)
+## v3.2106.0 (2027-01-01, local)
 
-Increment 416: Amateur radio club depth (plan/simulation). 25 new tests. Suite: 12,853 tests.
+Increment 416: Amateur radio club depth (plan/simulation). 25 new tests. Suite: 12,878 tests.
+
+## v3.2106.0 (2027-01-01, local)
+
+Increment 417: Model railway club depth (plan/simulation). 25 new tests. Suite: 12,878 tests.
