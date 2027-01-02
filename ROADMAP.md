@@ -536,3 +536,5 @@ Grand queue increment 455: Cave visitor depth (plan/simulation) — v3.2144.0 (l
 Grand queue increment 456: Glacier visitor depth (plan/simulation) — v3.2145.0 (local snapshot, awaiting publication).
 
 Grand queue increment 457: Volcano observatory visitor depth (plan/simulation) — v3.2146.0 (local snapshot, awaiting publication).
+
+Grand queue increment 458: Hot spring visitor depth (plan/simulation) — v3.2147.0 (local snapshot, awaiting publication).
