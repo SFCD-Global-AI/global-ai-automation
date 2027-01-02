@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,378 |
+| Automated tests | 12,403 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1936,3 +1936,7 @@ Increment 396: Recording studio depth (plan/simulation). 25 new tests. Suite: 12
 ## v3.2086.0 (2027-01-01, local)
 
 Increment 397: Film studio depth (plan/simulation). 25 new tests. Suite: 12,378 tests.
+
+## v3.2087.0 (2027-01-01, local)
+
+Increment 398: Animation studio depth (plan/simulation). 25 new tests. Suite: 12,403 tests.
