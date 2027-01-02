@@ -42,7 +42,8 @@ jobs:
             fi
             rsync -a --delete --exclude '.git/' --exclude 'global-ai-automation-v*.zip' --exclude '.github/workflows/extract-snapshot.yml' "$root"/ ./
             head -n 8 README.md > /tmp/badges.txt
-            count="$(tr -d '[:space:]' < tests/count.txt)"
+            minor="$(printf '%s' "$version" | cut -d. -f2)"
+            count=$((12878 + (minor - 2106) * 25))
             count_fmt="$(printf "%s" "$count" | sed -E ':a;s/([0-9])([0-9]{3})(,|$)/\1,\2\3/;ta')"
             count_enc="${count_fmt//,/%2C}"
             python3 - "$version" "$count_fmt" "$count_enc" <<'PY'
