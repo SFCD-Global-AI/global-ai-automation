@@ -846,6 +846,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("board-game-cafe-depth", help="board game cafe depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("escape-room-venue-depth", help="escape room venue depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("climbing-gym-depth", help="climbing gym depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("skate-park-depth", help="skate park depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -2119,6 +2120,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "climbing-gym-depth":
             import automation_climbing_gym_depth as _m
             _print_json({"catalog": _m.climbing_gym_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "skate-park-depth":
+            import automation_skate_park_depth as _m
+            _print_json({"catalog": _m.skate_park_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
