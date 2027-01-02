@@ -634,6 +634,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("tester-onboarding-guide", help="tester onboarding guide (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("tester-feedback-triage-depth", help="tester feedback triage depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1532,6 +1534,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "tester-onboarding-guide":
             import automation_tester_onboarding_guide as _m
             _print_json({"catalog": _m.tester_onboarding_guide_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "tester-feedback-triage-depth":
+            import automation_tester_feedback_triage_depth as _m
+            _print_json({"catalog": _m.tester_feedback_triage_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
