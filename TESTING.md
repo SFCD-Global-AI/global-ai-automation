@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 11,928 |
+| Automated tests | 11,953 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1864,3 +1864,7 @@ Increment 378: Planetarium operations depth (plan/simulation). 25 new tests. Sui
 ## v3.2068.0 (2027-01-01, local)
 
 Increment 379: Science museum depth (plan/simulation). 25 new tests. Suite: 11,928 tests.
+
+## v3.2069.0 (2027-01-01, local)
+
+Increment 380: History museum depth (plan/simulation). 25 new tests. Suite: 11,953 tests.

@@ -909,3 +909,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 378. [x] Increment 378: Planetarium operations depth (plan/simulation) — v3.2067.0, 25 new tests, snapshot.
 
 379. [x] Increment 379: Science museum depth (plan/simulation) — v3.2068.0, 25 new tests, snapshot.
+
+380. [x] Increment 380: History museum depth (plan/simulation) — v3.2069.0, 25 new tests, snapshot.
