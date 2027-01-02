@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,653 |
+| Automated tests | 12,678 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1980,3 +1980,7 @@ Increment 407: Earth science lab depth (plan/simulation). 25 new tests. Suite: 1
 ## v3.2097.0 (2027-01-01, local)
 
 Increment 408: Weather station depth (plan/simulation). 25 new tests. Suite: 12,653 tests.
+
+## v3.2098.0 (2027-01-01, local)
+
+Increment 409: Water treatment visitor depth (plan/simulation). 25 new tests. Suite: 12,678 tests.
