@@ -973,3 +973,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 410. [x] Increment 410: Recycling centre depth (plan/simulation) — v3.2099.0, 25 new tests, snapshot.
 
 411. [x] Increment 411: Compost facility depth (plan/simulation) — v3.2100.0, 25 new tests, snapshot.
+
+412. [x] Increment 412: Seed bank depth (plan/simulation) — v3.2101.0, 25 new tests, snapshot.

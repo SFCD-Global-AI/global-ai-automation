@@ -449,3 +449,4 @@ Grand queue increment 408: Weather station depth (plan/simulation) — v3.2097.0
 Grand queue increment 409: Water treatment visitor depth (plan/simulation) — v3.2098.0 (local snapshot, awaiting publication).
 Grand queue increment 410: Recycling centre depth (plan/simulation) — v3.2099.0 (local snapshot, awaiting publication).
 Grand queue increment 411: Compost facility depth (plan/simulation) — v3.2100.0 (local snapshot, awaiting publication).
+Grand queue increment 412: Seed bank depth (plan/simulation) — v3.2101.0 (local snapshot, awaiting publication).
