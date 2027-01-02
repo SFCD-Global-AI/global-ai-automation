@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 11,753 |
+| Automated tests | 11,778 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1836,3 +1836,7 @@ Increment 371: Beach operations depth (plan/simulation). 25 new tests. Suite: 11
 ## v3.2061.0 (2027-01-01, local)
 
 Increment 372: Campsite operations depth (plan/simulation). 25 new tests. Suite: 11,753 tests.
+
+## v3.2062.0 (2027-01-01, local)
+
+Increment 373: Hostel operations depth (plan/simulation). 25 new tests. Suite: 11,778 tests.
