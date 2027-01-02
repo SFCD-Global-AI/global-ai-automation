@@ -55,7 +55,7 @@ class DemoExtrasTests(unittest.TestCase):
         self.assertIn("sign languages are never", DEMO)
 
     def test_scoreboard_demo_readme_testing(self):
-        for needle in ("10,428", "3,944", "62", "226", "275", "93%", "2,440"):
+        for needle in ("10,453", "3,944", "62", "226", "275", "93%", "2,440"):
             self.assertIn(needle, DEMO)
             self.assertIn(needle, TESTING)
         self.assertIn("Public test scoreboard", README)
