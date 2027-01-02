@@ -18,7 +18,7 @@ Install: pip install ai-automation-toolkit
 Docs: README.md, COMPLETE.md, INTEGRATION.md, ROBOTS.md, CONTRIBUTING.md
 App: automation-toolkit app (one-button local app, localhost only)
 Check: automation-toolkit doctor · automation-toolkit safety-lab
-Status: v3.1983.0, 3944 recipes, 9803 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
+Status: v3.1984.0, 3944 recipes, 9828 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
 Grand queue increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0 (local snapshot, awaiting publication).
 Grand queue increment 114: Voice accessibility base (plan/simulation) — v3.1803.0 (local snapshot, awaiting publication).
 Grand queue increment 115: Export plan as PDF/print draft (plan/simulation) — v3.1804.0 (local snapshot, awaiting publication).
@@ -201,3 +201,4 @@ Grand queue increment 291: Sector guide: bakery (plan/simulation) — v3.1980.0 
 Grand queue increment 292: Sector guide: restaurant (plan/simulation) — v3.1981.0 (local snapshot, awaiting publication).
 Grand queue increment 293: Manufacturer adapter checklist (plan/simulation) — v3.1982.0 (local snapshot, awaiting publication).
 Grand queue increment 294: Manufacturer shadow pilot guide (plan/simulation) — v3.1983.0 (local snapshot, awaiting publication).
+Grand queue increment 295: Manufacturer emergency-stop guide (plan/simulation) — v3.1984.0 (local snapshot, awaiting publication).
