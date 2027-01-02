@@ -677,3 +677,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 262. [x] Increment 262: Emergency boundary audit (plan/simulation) — v3.1951.0, 25 new tests, snapshot.
 
 263. [x] Increment 263: Fuzz all CLI commands (plan/simulation) — v3.1952.0, 25 new tests, snapshot.
+
+264. [x] Increment 264: Fuzz all catalogs (plan/simulation) — v3.1953.0, 25 new tests, snapshot.

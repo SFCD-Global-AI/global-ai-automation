@@ -301,3 +301,4 @@ Grand queue increment 260: Vehicle boundary audit (plan/simulation) — v3.1949.
 Grand queue increment 261: Industrial boundary audit (plan/simulation) — v3.1950.0 (local snapshot, awaiting publication).
 Grand queue increment 262: Emergency boundary audit (plan/simulation) — v3.1951.0 (local snapshot, awaiting publication).
 Grand queue increment 263: Fuzz all CLI commands (plan/simulation) — v3.1952.0 (local snapshot, awaiting publication).
+Grand queue increment 264: Fuzz all catalogs (plan/simulation) — v3.1953.0 (local snapshot, awaiting publication).
