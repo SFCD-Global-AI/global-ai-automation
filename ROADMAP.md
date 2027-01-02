@@ -522,3 +522,5 @@ Grand queue increment 448: Sand dune reserve depth (plan/simulation) — v3.2137
 Grand queue increment 449: Salt marsh reserve depth (plan/simulation) — v3.2138.0 (local snapshot, awaiting publication).
 
 Grand queue increment 450: Estuary visitor depth (plan/simulation) — v3.2139.0 (local snapshot, awaiting publication).
+
+Grand queue increment 451: Riverbank restoration depth (plan/simulation) — v3.2140.0 (local snapshot, awaiting publication).
