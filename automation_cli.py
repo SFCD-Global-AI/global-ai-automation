@@ -708,6 +708,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("botanical-garden-depth", help="botanical garden depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("market-hall-depth", help="market hall depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1717,6 +1719,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "botanical-garden-depth":
             import automation_botanical_garden_depth as _m
             _print_json({"catalog": _m.botanical_garden_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "market-hall-depth":
+            import automation_market_hall_depth as _m
+            _print_json({"catalog": _m.market_hall_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

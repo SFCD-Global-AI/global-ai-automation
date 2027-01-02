@@ -372,3 +372,4 @@ Grand queue increment 331: Cinema operations depth (plan/simulation) — v3.2020
 Grand queue increment 332: Zoo operations depth (plan/simulation) — v3.2021.0 (local snapshot, awaiting publication).
 Grand queue increment 333: Aquarium operations depth (plan/simulation) — v3.2022.0 (local snapshot, awaiting publication).
 Grand queue increment 334: Botanical garden depth (plan/simulation) — v3.2023.0 (local snapshot, awaiting publication).
+Grand queue increment 335: Market hall depth (plan/simulation) — v3.2024.0 (local snapshot, awaiting publication).
