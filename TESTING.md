@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 9,953 |
+| Automated tests | 9,978 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1548,3 +1548,7 @@ Increment 299: Bug report templates (plan/simulation). 25 new tests. Suite: 9,92
 ## v3.1989.0 (2027-01-01, local)
 
 Increment 300: Safety report templates (plan/simulation). 25 new tests. Suite: 9,953 tests.
+
+## v3.1990.0 (2027-01-01, local)
+
+Increment 301: Translation feedback templates (plan/simulation). 25 new tests. Suite: 9,978 tests.

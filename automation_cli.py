@@ -640,6 +640,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("safety-report-templates", help="safety report templates (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("translation-feedback-templates", help="translation feedback templates (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1547,6 +1549,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "safety-report-templates":
             import automation_safety_report_templates as _m
             _print_json({"catalog": _m.safety_report_templates_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "translation-feedback-templates":
+            import automation_translation_feedback_templates as _m
+            _print_json({"catalog": _m.translation_feedback_templates_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
