@@ -502,3 +502,5 @@ Grand queue increment 438: Wolf sanctuary depth (plan/simulation) — v3.2127.0 
 Grand queue increment 439: Bear sanctuary depth (plan/simulation) — v3.2128.0 (local snapshot, awaiting publication).
 
 Grand queue increment 440: Big cat sanctuary depth (plan/simulation) — v3.2129.0 (local snapshot, awaiting publication).
+
+Grand queue increment 441: Penguin colony visitor depth (plan/simulation) — v3.2130.0 (local snapshot, awaiting publication).
