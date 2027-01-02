@@ -322,3 +322,4 @@ Grand queue increment 281: Sector guide: shelter (plan/simulation) — v3.1970.0
 Grand queue increment 282: Sector guide: library (plan/simulation) — v3.1971.0 (local snapshot, awaiting publication).
 Grand queue increment 283: Sector guide: school (plan/simulation) — v3.1972.0 (local snapshot, awaiting publication).
 Grand queue increment 284: Sector guide: farm (plan/simulation) — v3.1973.0 (local snapshot, awaiting publication).
+Grand queue increment 285: Sector guide: shop (plan/simulation) — v3.1974.0 (local snapshot, awaiting publication).

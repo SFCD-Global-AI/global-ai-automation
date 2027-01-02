@@ -608,6 +608,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("sector-guide-farm", help="sector guide: farm (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("sector-guide-shop", help="sector guide: shop (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1467,6 +1469,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "sector-guide-farm":
             import automation_sector_guide_farm as _m
             _print_json({"catalog": _m.sector_guide_farm_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "sector-guide-shop":
+            import automation_sector_guide_shop as _m
+            _print_json({"catalog": _m.sector_guide_shop_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
