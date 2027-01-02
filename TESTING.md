@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,828 |
+| Automated tests | 10,853 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1688,3 +1688,7 @@ Increment 334: Botanical garden depth (plan/simulation). 25 new tests. Suite: 10
 ## v3.2024.0 (2027-01-01, local)
 
 Increment 335: Market hall depth (plan/simulation). 25 new tests. Suite: 10,828 tests.
+
+## v3.2025.0 (2027-01-01, local)
+
+Increment 336: Food bank depth (plan/simulation). 25 new tests. Suite: 10,853 tests.
