@@ -807,3 +807,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 327. [x] Increment 327: Bus depot shadow (plan/simulation) — v3.2016.0, 25 new tests, snapshot.
 
 328. [x] Increment 328: Ferry terminal shadow (plan/simulation) — v3.2017.0, 25 new tests, snapshot.
+
+329. [x] Increment 329: Stadium operations depth (plan/simulation) — v3.2018.0, 25 new tests, snapshot.
