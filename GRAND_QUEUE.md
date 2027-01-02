@@ -1065,3 +1065,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 456. [x] Increment 456: Glacier visitor depth (plan/simulation) — v3.2145.0, 25 new tests, snapshot.
 
 457. [x] Increment 457: Volcano observatory visitor depth (plan/simulation) — v3.2146.0, 25 new tests, snapshot.
+
+458. [x] Increment 458: Hot spring visitor depth (plan/simulation) — v3.2147.0, 25 new tests, snapshot.
