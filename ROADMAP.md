@@ -333,3 +333,4 @@ Grand queue increment 292: Sector guide: restaurant (plan/simulation) — v3.198
 Grand queue increment 293: Manufacturer adapter checklist (plan/simulation) — v3.1982.0 (local snapshot, awaiting publication).
 Grand queue increment 294: Manufacturer shadow pilot guide (plan/simulation) — v3.1983.0 (local snapshot, awaiting publication).
 Grand queue increment 295: Manufacturer emergency-stop guide (plan/simulation) — v3.1984.0 (local snapshot, awaiting publication).
+Grand queue increment 296: Manufacturer handover guide (plan/simulation) — v3.1985.0 (local snapshot, awaiting publication).

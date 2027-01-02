@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 9,828 |
+| Automated tests | 9,853 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1528,3 +1528,7 @@ Increment 294: Manufacturer shadow pilot guide (plan/simulation). 25 new tests. 
 ## v3.1984.0 (2027-01-01, local)
 
 Increment 295: Manufacturer emergency-stop guide (plan/simulation). 25 new tests. Suite: 9,828 tests.
+
+## v3.1985.0 (2027-01-01, local)
+
+Increment 296: Manufacturer handover guide (plan/simulation). 25 new tests. Suite: 9,853 tests.
