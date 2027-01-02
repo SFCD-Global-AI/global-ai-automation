@@ -472,3 +472,5 @@ Grand queue increment 423: Skate park depth (plan/simulation) — v3.2112.0 (loc
 Grand queue increment 424: Archery range depth (plan/simulation) — v3.2113.0 (local snapshot, awaiting publication).
 
 Grand queue increment 425: Rowing club depth (plan/simulation) — v3.2114.0 (local snapshot, awaiting publication).
+
+Grand queue increment 426: Sailing school depth (plan/simulation) — v3.2115.0 (local snapshot, awaiting publication).
