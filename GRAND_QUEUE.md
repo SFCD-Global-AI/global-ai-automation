@@ -1007,3 +1007,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 427. [x] Increment 427: Surf school depth (plan/simulation) — v3.2116.0, 25 new tests, snapshot.
 
 428. [x] Increment 428: Dive centre depth (plan/simulation) — v3.2117.0, 25 new tests, snapshot.
+
+429. [x] Increment 429: Horse riding school depth (plan/simulation) — v3.2118.0, 25 new tests, snapshot.
