@@ -390,3 +390,4 @@ Grand queue increment 349: Street market depth (plan/simulation) — v3.2038.0 (
 Grand queue increment 350: Community venues depth (plan/simulation) — v3.2039.0 (local snapshot, awaiting publication).
 Grand queue increment 351: Municipal market depth (plan/simulation) — v3.2040.0 (local snapshot, awaiting publication).
 Grand queue increment 352: Memorial care depth (plan/simulation) — v3.2041.0 (local snapshot, awaiting publication).
+Grand queue increment 353: School operations depth (plan/simulation) — v3.2042.0 (local snapshot, awaiting publication).
