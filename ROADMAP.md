@@ -456,3 +456,5 @@ Grand queue increment 415: Community darkroom depth (plan/simulation) — v3.210
 Grand queue increment 416: Amateur radio club depth (plan/simulation) — v3.2105.0 (local snapshot, awaiting publication).
 
 Grand queue increment 417: Model railway club depth (plan/simulation) — v3.2106.0 (local snapshot, awaiting publication).
+
+Grand queue increment 418: Astronomy society depth (plan/simulation) — v3.2107.0 (local snapshot, awaiting publication).
