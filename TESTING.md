@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,453 |
+| Automated tests | 12,478 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1948,3 +1948,7 @@ Increment 399: Game studio depth (plan/simulation). 25 new tests. Suite: 12,428 
 ## v3.2089.0 (2027-01-01, local)
 
 Increment 400: Design studio depth (plan/simulation). 25 new tests. Suite: 12,453 tests.
+
+## v3.2090.0 (2027-01-01, local)
+
+Increment 401: Architecture studio depth (plan/simulation). 25 new tests. Suite: 12,478 tests.
