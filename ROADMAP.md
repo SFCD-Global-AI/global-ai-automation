@@ -370,3 +370,4 @@ Grand queue increment 329: Stadium operations depth (plan/simulation) — v3.201
 Grand queue increment 330: Theatre operations depth (plan/simulation) — v3.2019.0 (local snapshot, awaiting publication).
 Grand queue increment 331: Cinema operations depth (plan/simulation) — v3.2020.0 (local snapshot, awaiting publication).
 Grand queue increment 332: Zoo operations depth (plan/simulation) — v3.2021.0 (local snapshot, awaiting publication).
+Grand queue increment 333: Aquarium operations depth (plan/simulation) — v3.2022.0 (local snapshot, awaiting publication).
