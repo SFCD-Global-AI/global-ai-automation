@@ -292,3 +292,4 @@ Grand queue increment 251: Permission audit all systems (plan/simulation) — v3
 Grand queue increment 252: Network audit all systems (plan/simulation) — v3.1941.0 (local snapshot, awaiting publication).
 Grand queue increment 253: Dependency audit labels (plan/simulation) — v3.1942.0 (local snapshot, awaiting publication).
 Grand queue increment 254: Log privacy audit (plan/simulation) — v3.1943.0 (local snapshot, awaiting publication).
+Grand queue increment 255: Data minimization audit (plan/simulation) — v3.1944.0 (local snapshot, awaiting publication).
