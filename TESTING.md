@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 11,103 |
+| Automated tests | 11,128 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1732,3 +1732,7 @@ Increment 345: Mobile library depth (plan/simulation). 25 new tests. Suite: 11,0
 ## v3.2035.0 (2027-01-01, local)
 
 Increment 346: Roof inspection depth (plan/simulation). 25 new tests. Suite: 11,103 tests.
+
+## v3.2036.0 (2027-01-01, local)
+
+Increment 347: Urban river cleanup depth (plan/simulation). 25 new tests. Suite: 11,128 tests.
