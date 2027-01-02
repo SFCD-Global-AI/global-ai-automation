@@ -421,3 +421,4 @@ Grand queue increment 380: History museum depth (plan/simulation) — v3.2069.0 
 Grand queue increment 381: Art gallery depth (plan/simulation) — v3.2070.0 (local snapshot, awaiting publication).
 Grand queue increment 382: Concert hall depth (plan/simulation) — v3.2071.0 (local snapshot, awaiting publication).
 Grand queue increment 383: Conference centre depth (plan/simulation) — v3.2072.0 (local snapshot, awaiting publication).
+Grand queue increment 384: Exhibition centre depth (plan/simulation) — v3.2073.0 (local snapshot, awaiting publication).
