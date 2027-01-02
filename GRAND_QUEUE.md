@@ -823,3 +823,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 335. [x] Increment 335: Market hall depth (plan/simulation) — v3.2024.0, 25 new tests, snapshot.
 
 336. [x] Increment 336: Food bank depth (plan/simulation) — v3.2025.0, 25 new tests, snapshot.
+
+337. [x] Increment 337: Community kitchen depth (plan/simulation) — v3.2026.0, 25 new tests, snapshot.

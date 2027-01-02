@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,853 |
+| Automated tests | 10,878 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1692,3 +1692,7 @@ Increment 335: Market hall depth (plan/simulation). 25 new tests. Suite: 10,828 
 ## v3.2025.0 (2027-01-01, local)
 
 Increment 336: Food bank depth (plan/simulation). 25 new tests. Suite: 10,853 tests.
+
+## v3.2026.0 (2027-01-01, local)
+
+Increment 337: Community kitchen depth (plan/simulation). 25 new tests. Suite: 10,878 tests.

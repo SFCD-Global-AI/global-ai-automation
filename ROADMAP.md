@@ -374,3 +374,4 @@ Grand queue increment 333: Aquarium operations depth (plan/simulation) — v3.20
 Grand queue increment 334: Botanical garden depth (plan/simulation) — v3.2023.0 (local snapshot, awaiting publication).
 Grand queue increment 335: Market hall depth (plan/simulation) — v3.2024.0 (local snapshot, awaiting publication).
 Grand queue increment 336: Food bank depth (plan/simulation) — v3.2025.0 (local snapshot, awaiting publication).
+Grand queue increment 337: Community kitchen depth (plan/simulation) — v3.2026.0 (local snapshot, awaiting publication).
