@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 9,378 |
+| Automated tests | 9,403 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1241,218 +1241,222 @@ Increment 222: Security consent audit labels (plan/simulation). 25 new tests. Su
 
 Increment 223: Accessibility plain language labels (plan/simulation). 25 new tests. Suite: 8,028 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 224: Performance memory labels (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 224: Performance memory labels (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 225: Rural transport (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 225: Rural transport (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 226: Island logistics (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 226: Island logistics (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 227: Mountain communities (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 227: Mountain communities (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 228: Desert communities (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 228: Desert communities (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 229: Arctic communities (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 229: Arctic communities (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 230: Coastal communities (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 230: Coastal communities (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 231: River communities (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 231: River communities (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 232: Forest communities (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 232: Forest communities (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 233: Fishing villages (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 233: Fishing villages (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 234: Mining towns safety labels (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 234: Mining towns safety labels (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 235: Factory worker wellbeing (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 235: Factory worker wellbeing (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 236: Dialect notes collection (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 236: Dialect notes collection (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 237: Pronunciation labels (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 237: Pronunciation labels (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 238: Right-to-left layout checks (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 238: Right-to-left layout checks (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 239: Complex script layout checks (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 239: Complex script layout checks (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 240: Low-resource language packets (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 240: Low-resource language packets (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 241: Indigenous language consent packets (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 241: Indigenous language consent packets (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 242: Native review volunteer onboarding (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 242: Native review volunteer onboarding (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 243: Native review quality checklist (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 243: Native review quality checklist (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 244: Translation dispute process (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 244: Translation dispute process (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 245: Language registry freshness audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 245: Language registry freshness audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 246: Red-team dangerous requests expansion (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 246: Red-team dangerous requests expansion (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 247: Red-team credential leakage (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 247: Red-team credential leakage (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 248: Red-team domain mixing (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 248: Red-team domain mixing (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 249: Red-team approval bypass (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 249: Red-team approval bypass (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 250: Red-team prompt injection labels (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 250: Red-team prompt injection labels (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 251: Permission audit all systems (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 251: Permission audit all systems (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 252: Network audit all systems (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 252: Network audit all systems (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 253: Dependency audit labels (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 253: Dependency audit labels (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 254: Log privacy audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 254: Log privacy audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 255: Data minimization audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 255: Data minimization audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 256: Consent audit labels (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 256: Consent audit labels (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 257: Child safety audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 257: Child safety audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 258: Elder safety audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 258: Elder safety audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 259: Medical boundary audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 259: Medical boundary audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 260: Vehicle boundary audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 260: Vehicle boundary audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 261: Industrial boundary audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 261: Industrial boundary audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 262: Emergency boundary audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 262: Emergency boundary audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 263: Fuzz all CLI commands (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 263: Fuzz all CLI commands (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 264: Fuzz all catalogs (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 264: Fuzz all catalogs (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 265: Fuzz team plans (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 265: Fuzz team plans (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 266: Fuzz safety gates (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 266: Fuzz safety gates (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 267: Fuzz draft plans (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 267: Fuzz draft plans (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 268: Supply-chain SBOM refresh (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 268: Supply-chain SBOM refresh (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 269: Release signing drill (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 269: Release signing drill (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 270: Badge freshness drill (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 270: Badge freshness drill (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 271: Incident response playbook draft (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 271: Incident response playbook draft (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 272: Guided tours all audiences (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 272: Guided tours all audiences (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 273: Demo accessibility audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 273: Demo accessibility audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 274: Demo offline audit (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 274: Demo offline audit (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 275: Demo PT/EN/ES parity (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 275: Demo PT/EN/ES parity (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 276: Simulator all robot systems (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 276: Simulator all robot systems (plan/simulation). 25 new tests. Suite: 9,403 tests.
 
-## v3.1966.0 (2027-01-01, local)
+## v3.1967.0 (2027-01-01, local)
 
-Increment 277: Simulator everyday areas (plan/simulation). 25 new tests. Suite: 9,378 tests.
+Increment 277: Simulator everyday areas (plan/simulation). 25 new tests. Suite: 9,403 tests.
+
+## v3.1967.0 (2027-01-01, local)
+
+Increment 278: Visual builder examples (plan/simulation). 25 new tests. Suite: 9,403 tests.

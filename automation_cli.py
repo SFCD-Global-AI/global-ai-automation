@@ -594,6 +594,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("simulator-everyday-areas", help="simulator everyday areas (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("visual-builder-examples", help="visual builder examples (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1432,6 +1434,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "simulator-everyday-areas":
             import automation_simulator_everyday_areas as _m
             _print_json({"catalog": _m.simulator_everyday_areas_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "visual-builder-examples":
+            import automation_visual_builder_examples as _m
+            _print_json({"catalog": _m.visual_builder_examples_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
