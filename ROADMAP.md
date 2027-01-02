@@ -348,3 +348,4 @@ Grand queue increment 307: Sewer robots depth (plan/simulation) — v3.1996.0 (l
 Grand queue increment 308: Exploration robots depth (plan/simulation) — v3.1997.0 (local snapshot, awaiting publication).
 Grand queue increment 309: Teaching robots depth (plan/simulation) — v3.1998.0 (local snapshot, awaiting publication).
 Grand queue increment 310: Classroom teacher robots depth (plan/simulation) — v3.1999.0 (local snapshot, awaiting publication).
+Grand queue increment 311: Delivery robots depth (plan/simulation) — v3.2000.0 (local snapshot, awaiting publication).

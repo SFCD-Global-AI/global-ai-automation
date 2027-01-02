@@ -244,7 +244,7 @@ Owner correction 2027-01-01: larger quantity per batch (target 16 increments) wh
 250. [x] exploration depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 251. [x] teaching depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 252. [x] classroom teacher depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-253. [ ] delivery depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+253. [x] delivery depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 254. [ ] infrastructure inspection depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 255. [ ] reforestation depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 256. [ ] construction depth — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -771,3 +771,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 309. [x] Increment 309: Teaching robots depth (plan/simulation) — v3.1998.0, 25 new tests, snapshot.
 
 310. [x] Increment 310: Classroom teacher robots depth (plan/simulation) — v3.1999.0, 25 new tests, snapshot.
+
+311. [x] Increment 311: Delivery robots depth (plan/simulation) — v3.2000.0, 25 new tests, snapshot.
