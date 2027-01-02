@@ -476,3 +476,5 @@ Grand queue increment 425: Rowing club depth (plan/simulation) — v3.2114.0 (lo
 Grand queue increment 426: Sailing school depth (plan/simulation) — v3.2115.0 (local snapshot, awaiting publication).
 
 Grand queue increment 427: Surf school depth (plan/simulation) — v3.2116.0 (local snapshot, awaiting publication).
+
+Grand queue increment 428: Dive centre depth (plan/simulation) — v3.2117.0 (local snapshot, awaiting publication).
