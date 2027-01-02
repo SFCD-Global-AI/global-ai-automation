@@ -351,3 +351,4 @@ Grand queue increment 310: Classroom teacher robots depth (plan/simulation) — 
 Grand queue increment 311: Delivery robots depth (plan/simulation) — v3.2000.0 (local snapshot, awaiting publication).
 Grand queue increment 312: Infrastructure inspection depth (plan/simulation) — v3.2001.0 (local snapshot, awaiting publication).
 Grand queue increment 313: Reforestation robots depth (plan/simulation) — v3.2002.0 (local snapshot, awaiting publication).
+Grand queue increment 314: Construction robots depth (plan/simulation) — v3.2003.0 (local snapshot, awaiting publication).
