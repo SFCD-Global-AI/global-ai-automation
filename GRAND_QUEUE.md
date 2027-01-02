@@ -975,3 +975,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 411. [x] Increment 411: Compost facility depth (plan/simulation) — v3.2100.0, 25 new tests, snapshot.
 
 412. [x] Increment 412: Seed bank depth (plan/simulation) — v3.2101.0, 25 new tests, snapshot.
+
+413. [x] Increment 413: Tree nursery depth (plan/simulation) — v3.2102.0, 25 new tests, snapshot.

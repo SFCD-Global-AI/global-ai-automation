@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,753 |
+| Automated tests | 12,778 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1996,3 +1996,7 @@ Increment 411: Compost facility depth (plan/simulation). 25 new tests. Suite: 12
 ## v3.2101.0 (2027-01-01, local)
 
 Increment 412: Seed bank depth (plan/simulation). 25 new tests. Suite: 12,753 tests.
+
+## v3.2102.0 (2027-01-01, local)
+
+Increment 413: Tree nursery depth (plan/simulation). 25 new tests. Suite: 12,778 tests.
