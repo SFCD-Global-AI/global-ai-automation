@@ -711,3 +711,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 279. [x] Increment 279: Sector guide: clinic logistics (plan/simulation) — v3.1968.0, 25 new tests, snapshot.
 
 280. [x] Increment 280: Sector guide: market (plan/simulation) — v3.1969.0, 25 new tests, snapshot.
+
+281. [x] Increment 281: Sector guide: shelter (plan/simulation) — v3.1970.0, 25 new tests, snapshot.
