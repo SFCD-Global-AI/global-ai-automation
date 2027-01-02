@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 11,203 |
+| Automated tests | 11,228 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1748,3 +1748,7 @@ Increment 349: Street market depth (plan/simulation). 25 new tests. Suite: 11,17
 ## v3.2039.0 (2027-01-01, local)
 
 Increment 350: Community venues depth (plan/simulation). 25 new tests. Suite: 11,203 tests.
+
+## v3.2040.0 (2027-01-01, local)
+
+Increment 351: Municipal market depth (plan/simulation). 25 new tests. Suite: 11,228 tests.

@@ -85,7 +85,7 @@ class IdeaSearchCatalogTests(unittest.TestCase):
 
 class QuickTestRefreshTests(unittest.TestCase):
     def test_current_numbers_and_full_urls(self):
-        for needle in ("v3.2039.0", "v3.2039.0", "3,944", "11,203",
+        for needle in ("v3.2040.0", "v3.2040.0", "3,944", "11,228",
                        "2,440", "117",
                        "https://sfcd-global-ai.github.io/"
                        "global-ai-automation-project/",

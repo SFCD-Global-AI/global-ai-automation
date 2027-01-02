@@ -851,3 +851,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 349. [x] Increment 349: Street market depth (plan/simulation) — v3.2038.0, 25 new tests, snapshot.
 
 350. [x] Increment 350: Community venues depth (plan/simulation) — v3.2039.0, 25 new tests, snapshot.
+
+351. [x] Increment 351: Municipal market depth (plan/simulation) — v3.2040.0, 25 new tests, snapshot.
