@@ -969,3 +969,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 408. [x] Increment 408: Weather station depth (plan/simulation) — v3.2097.0, 25 new tests, snapshot.
 
 409. [x] Increment 409: Water treatment visitor depth (plan/simulation) — v3.2098.0, 25 new tests, snapshot.
+
+410. [x] Increment 410: Recycling centre depth (plan/simulation) — v3.2099.0, 25 new tests, snapshot.

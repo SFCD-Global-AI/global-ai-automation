@@ -447,3 +447,4 @@ Grand queue increment 406: Biology teaching lab depth (plan/simulation) — v3.2
 Grand queue increment 407: Earth science lab depth (plan/simulation) — v3.2096.0 (local snapshot, awaiting publication).
 Grand queue increment 408: Weather station depth (plan/simulation) — v3.2097.0 (local snapshot, awaiting publication).
 Grand queue increment 409: Water treatment visitor depth (plan/simulation) — v3.2098.0 (local snapshot, awaiting publication).
+Grand queue increment 410: Recycling centre depth (plan/simulation) — v3.2099.0 (local snapshot, awaiting publication).
