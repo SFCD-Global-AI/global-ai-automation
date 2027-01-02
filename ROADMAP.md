@@ -484,3 +484,5 @@ Grand queue increment 429: Horse riding school depth (plan/simulation) — v3.21
 Grand queue increment 430: Dog training school depth (plan/simulation) — v3.2119.0 (local snapshot, awaiting publication).
 
 Grand queue increment 431: Falconry centre depth (plan/simulation) — v3.2120.0 (local snapshot, awaiting publication).
+
+Grand queue increment 432: Butterfly house depth (plan/simulation) — v3.2121.0 (local snapshot, awaiting publication).
