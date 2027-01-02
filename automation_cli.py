@@ -870,6 +870,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("coral-reef-visitor-depth", help="coral reef visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("mangrove-boardwalk-depth", help="mangrove boardwalk depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("wetland-reserve-depth", help="wetland reserve depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("peat-bog-reserve-depth", help="peat bog reserve depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -2215,6 +2216,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "wetland-reserve-depth":
             import automation_wetland_reserve_depth as _m
             _print_json({"catalog": _m.wetland_reserve_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "peat-bog-reserve-depth":
+            import automation_peat_bog_reserve_depth as _m
+            _print_json({"catalog": _m.peat_bog_reserve_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
