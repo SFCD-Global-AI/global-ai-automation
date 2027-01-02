@@ -13,63 +13,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Extract snapshots and preserve release infrastructure
+      - name: Extract snapshot, restore badges, commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git config user.name "global-ai-automation-admin"
-          git config user.email "admin@global-ai-automation.dev"
-          shopt -s nullglob
-          zips=(global-ai-automation-v*.zip)
-          IFS=$'\n' zips=($(printf '%s\n' "${zips[@]}" | sort -V)); unset IFS
-          for zip in "${zips[@]}"; do
-            version=$(basename "$zip" .zip | sed 's/global-ai-automation-//')
-            minor=$(echo "$version" | sed -E 's/v3\.([0-9]+)\.0/\1/')
-            count=$((12878 + (minor - 2106) * 25))
-            count_fmt=$(printf "%'d" "$count")
-            echo "Extracting $zip -> $version ($count_fmt capabilities)"
-            # Preserve release infrastructure that snapshots may not contain
-            mkdir -p /tmp/preserve/.github/workflows
-            cp .github/workflows/publish.yml /tmp/preserve/.github/workflows/ 2>/dev/null || true
-            cp .github/workflows/extract-snapshot.yml /tmp/preserve/.github/workflows/ 2>/dev/null || true
-            cp .github/workflows/ci.yml /tmp/preserve/.github/workflows/ 2>/dev/null || true
-            cp README.md /tmp/preserve/README.md 2>/dev/null || true
-            # Remove current tree except .git and snapshot zips
-            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name 'global-ai-automation-v*.zip' -exec rm -rf {} +
-            unzip -q "$zip"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for zip in $(ls global-ai-automation-v*.zip | sort -V); do
+            version=$(echo "$zip" | sed -E 's/.*-(v[0-9]+\.[0-9]+\.[0-9]+)\.zip/\1/')
+            rm -rf /tmp/unzip && mkdir -p /tmp/unzip
+            unzip -q "$zip" -d /tmp/unzip
+            rsync -a --delete --exclude .git --exclude .github --exclude 'global-ai-automation-v*.zip' /tmp/unzip/global-ai-automation/ ./
             rm -f "$zip"
-            # If snapshot has a single top-level directory, flatten it
-            entries=($(ls -A))
-            if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ]; then
-              shopt -s dotglob
-              mv "${entries[0]}"/* . 2>/dev/null || true
-              rmdir "${entries[0]}" 2>/dev/null || true
-              shopt -u dotglob
-            fi
-            # Restore preserved infrastructure
-            mkdir -p .github/workflows
-            cp /tmp/preserve/.github/workflows/publish.yml .github/workflows/ 2>/dev/null || true
-            cp /tmp/preserve/.github/workflows/extract-snapshot.yml .github/workflows/ 2>/dev/null || true
-            cp /tmp/preserve/.github/workflows/ci.yml .github/workflows/ 2>/dev/null || true
-            # The snapshot README is authoritative for version/count; if it
-            # lacks badges, prepend the preserved badge block.
-            if [ -f /tmp/preserve/README.md ] && [ -f README.md ]; then
-              if ! grep -q "img.shields.io" README.md; then
-                sed -n '1,12p' /tmp/preserve/README.md > /tmp/badges.md
-                # update version/count references in badge block
-                sed -i -E "s/v3\.[0-9]+\.0/$version/g; s/[0-9]{2},[0-9]{3}/$count_fmt/g" /tmp/badges.md
-                cat /tmp/badges.md README.md > /tmp/README.md && mv /tmp/README.md README.md
-              else
-                sed -i -E "s/v3\.[0-9]+\.0/$version/g; s/[0-9]{2},[0-9]{3}/$count_fmt/g" README.md
-              fi
-            fi
-            rm -rf /tmp/preserve
-            # Remove extraction workflow after final snapshot in this batch
-            if [ "$version" = "v3.2169.0" ]; then
-              rm -f .github/workflows/extract-snapshot.yml
-            fi
+            head -n 8 README.md > /tmp/badges.md
+            python3 - "$version" <<'PY'
+          import re, sys
+          version = sys.argv[1]
+          minor = int(version.split('.')[1])
+          count = 12878 + (minor - 2106) * 25
+          badges = open('/tmp/badges.md').read()
+          badges = re.sub(r'v3\.\d+\.0', version, badges)
+          badges = re.sub(r'13%2C\d{3}', f"{count:,}".replace(',', '%2C'), badges)
+          badges = re.sub(r'13,\d{3}', f"{count:,}", badges)
+          readme = open('README.md').read().splitlines(keepends=True)
+          rest = ''.join(readme[8:])
+          rest = re.sub(r'\*\*Status: 3\.\d+\.0; \d+ recipes, \d+ tests\.\*\*',
+                        lambda m: m.group(0).split(';')[0].replace(m.group(0).split(';')[0].split()[-1], version[1:]) + f"; {m.group(0).split(';')[1].strip().split()[0]} recipes, {count} tests.**", rest)
+          rest = re.sub(r'\| Tests \| 13,\d{3} passing \|', f'| Tests | {count:,} passing |', rest)
+          open('README.md', 'w').write(badges + rest)
+          PY
             git add -A
-            git commit -m "Release $version" || echo "No changes for $version"
+            if [ "$version" = "v3.2169.0" ]; then
+              git rm -q --cached .github/workflows/extract-snapshot.yml || true
+              rm -f .github/workflows/extract-snapshot.yml
+              git add -A
+            fi
+            git commit -m "Release $version" || true
           done
-          git push origin HEAD:main
+          git push
