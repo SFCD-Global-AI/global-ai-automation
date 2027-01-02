@@ -862,6 +862,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("elephant-sanctuary-depth", help="elephant sanctuary depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("primate-sanctuary-depth", help="primate sanctuary depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("wolf-sanctuary-depth", help="wolf sanctuary depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("bear-sanctuary-depth", help="bear sanctuary depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -2183,6 +2184,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "wolf-sanctuary-depth":
             import automation_wolf_sanctuary_depth as _m
             _print_json({"catalog": _m.wolf_sanctuary_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "bear-sanctuary-depth":
+            import automation_bear_sanctuary_depth as _m
+            _print_json({"catalog": _m.bear_sanctuary_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
