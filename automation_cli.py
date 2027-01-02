@@ -833,6 +833,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("weather-station-depth", help="weather station depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("water-treatment-visitor-depth", help="water treatment visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("recycling-centre-depth", help="recycling centre depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("compost-facility-depth", help="compost facility depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
@@ -2071,6 +2072,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "recycling-centre-depth":
             import automation_recycling_centre_depth as _m
             _print_json({"catalog": _m.recycling_centre_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "compost-facility-depth":
+            import automation_compost_facility_depth as _m
+            _print_json({"catalog": _m.compost_facility_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
