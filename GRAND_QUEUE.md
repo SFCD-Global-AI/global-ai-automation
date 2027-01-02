@@ -813,3 +813,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 330. [x] Increment 330: Theatre operations depth (plan/simulation) — v3.2019.0, 25 new tests, snapshot.
 
 331. [x] Increment 331: Cinema operations depth (plan/simulation) — v3.2020.0, 25 new tests, snapshot.
+
+332. [x] Increment 332: Zoo operations depth (plan/simulation) — v3.2021.0, 25 new tests, snapshot.
