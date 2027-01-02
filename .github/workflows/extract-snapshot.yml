@@ -35,8 +35,8 @@ jobs:
             cp .github/workflows/extract-snapshot.yml /tmp/preserve/.github/workflows/ 2>/dev/null || true
             cp .github/workflows/ci.yml /tmp/preserve/.github/workflows/ 2>/dev/null || true
             cp README.md /tmp/preserve/README.md 2>/dev/null || true
-            # Remove current tree except .git and the zip being processed
-            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name "$zip" -exec rm -rf {} +
+            # Remove current tree except .git and snapshot zips
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name 'global-ai-automation-v*.zip' -exec rm -rf {} +
             unzip -q "$zip"
             rm -f "$zip"
             # If snapshot has a single top-level directory, flatten it
