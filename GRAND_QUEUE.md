@@ -925,3 +925,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 386. [x] Increment 386: Lighthouse visitor depth (plan/simulation) — v3.2075.0, 25 new tests, snapshot.
 
 387. [x] Increment 387: Heritage windmill depth (plan/simulation) — v3.2076.0, 25 new tests, snapshot.
+
+388. [x] Increment 388: Railway museum depth (plan/simulation) — v3.2077.0, 25 new tests, snapshot.

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,128 |
+| Automated tests | 12,153 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1896,3 +1896,7 @@ Increment 386: Lighthouse visitor depth (plan/simulation). 25 new tests. Suite: 
 ## v3.2076.0 (2027-01-01, local)
 
 Increment 387: Heritage windmill depth (plan/simulation). 25 new tests. Suite: 12,128 tests.
+
+## v3.2077.0 (2027-01-01, local)
+
+Increment 388: Railway museum depth (plan/simulation). 25 new tests. Suite: 12,153 tests.
