@@ -546,3 +546,5 @@ Grand queue increment 460: Ancient woodland depth (plan/simulation) — v3.2149.
 Grand queue increment 461: Meadow reserve depth (plan/simulation) — v3.2150.0 (local snapshot, awaiting publication).
 
 Grand queue increment 462: Heathland reserve depth (plan/simulation) — v3.2151.0 (local snapshot, awaiting publication).
+
+Grand queue increment 463: Moorland reserve depth (plan/simulation) — v3.2152.0 (local snapshot, awaiting publication).
