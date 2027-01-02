@@ -693,3 +693,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 270. [x] Increment 270: Badge freshness drill (plan/simulation) — v3.1959.0, 25 new tests, snapshot.
 
 271. [x] Increment 271: Incident response playbook draft (plan/simulation) — v3.1960.0, 25 new tests, snapshot.
+
+272. [x] Increment 272: Guided tours all audiences (plan/simulation) — v3.1961.0, 25 new tests, snapshot.
