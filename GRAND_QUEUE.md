@@ -1037,3 +1037,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 442. [x] Increment 442: Seabird colony visitor depth (plan/simulation) — v3.2131.0, 25 new tests, snapshot.
 
 443. [x] Increment 443: Turtle nesting beach depth (plan/simulation) — v3.2132.0, 25 new tests, snapshot.
+
+444. [x] Increment 444: Coral reef visitor depth (plan/simulation) — v3.2133.0, 25 new tests, snapshot.
