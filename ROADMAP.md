@@ -442,3 +442,4 @@ Grand queue increment 401: Architecture studio depth (plan/simulation) — v3.20
 Grand queue increment 402: Engineering workshop depth (plan/simulation) — v3.2091.0 (local snapshot, awaiting publication).
 Grand queue increment 403: Electronics lab depth (plan/simulation) — v3.2092.0 (local snapshot, awaiting publication).
 Grand queue increment 404: Chemistry teaching lab depth (plan/simulation) — v3.2093.0 (local snapshot, awaiting publication).
+Grand queue increment 405: Physics teaching lab depth (plan/simulation) — v3.2094.0 (local snapshot, awaiting publication).
