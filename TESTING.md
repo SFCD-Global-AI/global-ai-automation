@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 11,778 |
+| Automated tests | 11,803 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1840,3 +1840,7 @@ Increment 372: Campsite operations depth (plan/simulation). 25 new tests. Suite:
 ## v3.2062.0 (2027-01-01, local)
 
 Increment 373: Hostel operations depth (plan/simulation). 25 new tests. Suite: 11,778 tests.
+
+## v3.2063.0 (2027-01-01, local)
+
+Increment 374: Coworking space depth (plan/simulation). 25 new tests. Suite: 11,803 tests.
