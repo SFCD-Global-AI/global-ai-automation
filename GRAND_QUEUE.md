@@ -799,3 +799,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 323. [x] Increment 323: Airport logistics shadow (plan/simulation) — v3.2012.0, 25 new tests, snapshot.
 
 324. [x] Increment 324: Port logistics shadow (plan/simulation) — v3.2013.0, 25 new tests, snapshot.
+
+325. [x] Increment 325: Rail logistics shadow (plan/simulation) — v3.2014.0, 25 new tests, snapshot.

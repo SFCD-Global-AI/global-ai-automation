@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,553 |
+| Automated tests | 10,578 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1644,3 +1644,7 @@ Increment 323: Airport logistics shadow (plan/simulation). 25 new tests. Suite: 
 ## v3.2013.0 (2027-01-01, local)
 
 Increment 324: Port logistics shadow (plan/simulation). 25 new tests. Suite: 10,553 tests.
+
+## v3.2014.0 (2027-01-01, local)
+
+Increment 325: Rail logistics shadow (plan/simulation). 25 new tests. Suite: 10,578 tests.

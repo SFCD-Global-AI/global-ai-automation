@@ -362,3 +362,4 @@ Grand queue increment 321: Library robots depth (plan/simulation) — v3.2010.0 
 Grand queue increment 322: Museum robots depth (plan/simulation) — v3.2011.0 (local snapshot, awaiting publication).
 Grand queue increment 323: Airport logistics shadow (plan/simulation) — v3.2012.0 (local snapshot, awaiting publication).
 Grand queue increment 324: Port logistics shadow (plan/simulation) — v3.2013.0 (local snapshot, awaiting publication).
+Grand queue increment 325: Rail logistics shadow (plan/simulation) — v3.2014.0 (local snapshot, awaiting publication).
