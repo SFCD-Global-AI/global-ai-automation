@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,078 |
+| Automated tests | 12,103 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1888,3 +1888,7 @@ Increment 384: Exhibition centre depth (plan/simulation). 25 new tests. Suite: 1
 ## v3.2074.0 (2027-01-01, local)
 
 Increment 385: Public archive depth (plan/simulation). 25 new tests. Suite: 12,078 tests.
+
+## v3.2075.0 (2027-01-01, local)
+
+Increment 386: Lighthouse visitor depth (plan/simulation). 25 new tests. Suite: 12,103 tests.
