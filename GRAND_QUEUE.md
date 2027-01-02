@@ -695,3 +695,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 271. [x] Increment 271: Incident response playbook draft (plan/simulation) — v3.1960.0, 25 new tests, snapshot.
 
 272. [x] Increment 272: Guided tours all audiences (plan/simulation) — v3.1961.0, 25 new tests, snapshot.
+
+273. [x] Increment 273: Demo accessibility audit (plan/simulation) — v3.1962.0, 25 new tests, snapshot.
