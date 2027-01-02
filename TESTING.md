@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,278 |
+| Automated tests | 12,303 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1920,3 +1920,7 @@ Increment 392: Pottery studio depth (plan/simulation). 25 new tests. Suite: 12,2
 ## v3.2082.0 (2027-01-01, local)
 
 Increment 393: Glass studio depth (plan/simulation). 25 new tests. Suite: 12,278 tests.
+
+## v3.2083.0 (2027-01-01, local)
+
+Increment 394: Print workshop depth (plan/simulation). 25 new tests. Suite: 12,303 tests.

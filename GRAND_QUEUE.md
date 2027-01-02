@@ -937,3 +937,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 392. [x] Increment 392: Pottery studio depth (plan/simulation) — v3.2081.0, 25 new tests, snapshot.
 
 393. [x] Increment 393: Glass studio depth (plan/simulation) — v3.2082.0, 25 new tests, snapshot.
+
+394. [x] Increment 394: Print workshop depth (plan/simulation) — v3.2083.0, 25 new tests, snapshot.

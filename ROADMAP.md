@@ -431,3 +431,4 @@ Grand queue increment 390: Maritime museum depth (plan/simulation) — v3.2079.0
 Grand queue increment 391: Textile mill heritage depth (plan/simulation) — v3.2080.0 (local snapshot, awaiting publication).
 Grand queue increment 392: Pottery studio depth (plan/simulation) — v3.2081.0 (local snapshot, awaiting publication).
 Grand queue increment 393: Glass studio depth (plan/simulation) — v3.2082.0 (local snapshot, awaiting publication).
+Grand queue increment 394: Print workshop depth (plan/simulation) — v3.2083.0 (local snapshot, awaiting publication).
