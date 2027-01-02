@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 11,603 |
+| Automated tests | 11,628 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1812,3 +1812,7 @@ Increment 365: Coffee roastery depth (plan/simulation). 25 new tests. Suite: 11,
 ## v3.2055.0 (2027-01-01, local)
 
 Increment 366: Tea house depth (plan/simulation). 25 new tests. Suite: 11,603 tests.
+
+## v3.2056.0 (2027-01-01, local)
+
+Increment 367: Bookstore operations depth (plan/simulation). 25 new tests. Suite: 11,628 tests.
