@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,678 |
+| Automated tests | 10,703 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1664,3 +1664,7 @@ Increment 328: Ferry terminal shadow (plan/simulation). 25 new tests. Suite: 10,
 ## v3.2018.0 (2027-01-01, local)
 
 Increment 329: Stadium operations depth (plan/simulation). 25 new tests. Suite: 10,678 tests.
+
+## v3.2019.0 (2027-01-01, local)
+
+Increment 330: Theatre operations depth (plan/simulation). 25 new tests. Suite: 10,703 tests.

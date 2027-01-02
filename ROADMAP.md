@@ -367,3 +367,4 @@ Grand queue increment 326: Metro transit shadow (plan/simulation) — v3.2015.0 
 Grand queue increment 327: Bus depot shadow (plan/simulation) — v3.2016.0 (local snapshot, awaiting publication).
 Grand queue increment 328: Ferry terminal shadow (plan/simulation) — v3.2017.0 (local snapshot, awaiting publication).
 Grand queue increment 329: Stadium operations depth (plan/simulation) — v3.2018.0 (local snapshot, awaiting publication).
+Grand queue increment 330: Theatre operations depth (plan/simulation) — v3.2019.0 (local snapshot, awaiting publication).
