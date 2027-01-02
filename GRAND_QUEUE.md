@@ -931,3 +931,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 389. [x] Increment 389: Aviation museum depth (plan/simulation) — v3.2078.0, 25 new tests, snapshot.
 
 390. [x] Increment 390: Maritime museum depth (plan/simulation) — v3.2079.0, 25 new tests, snapshot.
+
+391. [x] Increment 391: Textile mill heritage depth (plan/simulation) — v3.2080.0, 25 new tests, snapshot.
