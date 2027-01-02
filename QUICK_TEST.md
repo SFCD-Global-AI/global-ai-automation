@@ -10,12 +10,12 @@ avisa — e para para perguntar a um humano antes de gastar, enviar,
 apagar ou mover um robô. Nada neste guia envia, paga, apaga ou move
 nada de verdade.
 
-Current numbers / Números atuais: public release v3.2071.0, 3,944 recipes, 12,003 automated
+Current numbers / Números atuais: public release v3.2072.0, 3,944 recipes, 12,028 automated
 tests confirmed so far (the count grows every release), 2,440 ideas
 in 117 areas, 226 robot families in simulation, 275 languages with
 essential phrases. Repository:
 https://github.com/SFCD-Global-AI/global-ai-automation-project
-Versão pública atual v3.2071.0, 3.944 receitas, 12.003 testes automáticos confirmados até
+Versão pública atual v3.2072.0, 3.944 receitas, 12.028 testes automáticos confirmados até
 aqui (o número cresce a cada versão), 2.440 ideias em 117 áreas, 226
 famílias de robôs em simulação e 275 línguas com frases essenciais.
 

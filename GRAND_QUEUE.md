@@ -915,3 +915,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 381. [x] Increment 381: Art gallery depth (plan/simulation) — v3.2070.0, 25 new tests, snapshot.
 
 382. [x] Increment 382: Concert hall depth (plan/simulation) — v3.2071.0, 25 new tests, snapshot.
+
+383. [x] Increment 383: Conference centre depth (plan/simulation) — v3.2072.0, 25 new tests, snapshot.

@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,003 |
+| Automated tests | 12,028 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1876,3 +1876,7 @@ Increment 381: Art gallery depth (plan/simulation). 25 new tests. Suite: 11,978 
 ## v3.2071.0 (2027-01-01, local)
 
 Increment 382: Concert hall depth (plan/simulation). 25 new tests. Suite: 12,003 tests.
+
+## v3.2072.0 (2027-01-01, local)
+
+Increment 383: Conference centre depth (plan/simulation). 25 new tests. Suite: 12,028 tests.
