@@ -530,3 +530,5 @@ Grand queue increment 452: Lake shore visitor depth (plan/simulation) — v3.214
 Grand queue increment 453: Waterfall visitor depth (plan/simulation) — v3.2142.0 (local snapshot, awaiting publication).
 
 Grand queue increment 454: Canyon visitor depth (plan/simulation) — v3.2143.0 (local snapshot, awaiting publication).
+
+Grand queue increment 455: Cave visitor depth (plan/simulation) — v3.2144.0 (local snapshot, awaiting publication).
