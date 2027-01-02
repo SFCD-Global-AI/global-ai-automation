@@ -790,6 +790,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("makerspace-operations-depth", help="makerspace operations depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("fablab-operations-depth", help="fablab operations depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1922,6 +1924,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "makerspace-operations-depth":
             import automation_makerspace_operations_depth as _m
             _print_json({"catalog": _m.makerspace_operations_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "fablab-operations-depth":
+            import automation_fablab_operations_depth as _m
+            _print_json({"catalog": _m.fablab_operations_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
