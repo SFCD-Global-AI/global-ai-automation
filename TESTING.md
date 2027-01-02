@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,153 |
+| Automated tests | 12,178 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1900,3 +1900,7 @@ Increment 387: Heritage windmill depth (plan/simulation). 25 new tests. Suite: 1
 ## v3.2077.0 (2027-01-01, local)
 
 Increment 388: Railway museum depth (plan/simulation). 25 new tests. Suite: 12,153 tests.
+
+## v3.2078.0 (2027-01-01, local)
+
+Increment 389: Aviation museum depth (plan/simulation). 25 new tests. Suite: 12,178 tests.
