@@ -791,3 +791,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 319. [x] Increment 319: Retail robots depth (plan/simulation) — v3.2008.0, 25 new tests, snapshot.
 
 320. [x] Increment 320: Hotel robots depth (plan/simulation) — v3.2009.0, 25 new tests, snapshot.
+
+321. [x] Increment 321: Library robots depth (plan/simulation) — v3.2010.0, 25 new tests, snapshot.
