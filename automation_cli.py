@@ -883,6 +883,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("volcano-observatory-visitor-depth", help="volcano observatory visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("hot-spring-visitor-depth", help="hot spring visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("forest-canopy-walk-depth", help="forest canopy walk depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+    sub.add_parser("ancient-woodland-depth", help="ancient woodland depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -2267,6 +2268,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "forest-canopy-walk-depth":
             import automation_forest_canopy_walk_depth as _m
             _print_json({"catalog": _m.forest_canopy_walk_depth_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "ancient-woodland-depth":
+            import automation_ancient_woodland_depth as _m
+            _print_json({"catalog": _m.ancient_woodland_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
