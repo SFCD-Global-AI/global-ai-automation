@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 11,378 |
+| Automated tests | 11,403 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1776,3 +1776,7 @@ Increment 356: Pharmacy logistics depth (plan/simulation). 25 new tests. Suite: 
 ## v3.2046.0 (2027-01-01, local)
 
 Increment 357: Veterinary clinic depth (plan/simulation). 25 new tests. Suite: 11,378 tests.
+
+## v3.2047.0 (2027-01-01, local)
+
+Increment 358: Animal shelter depth (plan/simulation). 25 new tests. Suite: 11,403 tests.

@@ -395,3 +395,4 @@ Grand queue increment 354: University operations depth (plan/simulation) — v3.
 Grand queue increment 355: Clinic reception depth (plan/simulation) — v3.2044.0 (local snapshot, awaiting publication).
 Grand queue increment 356: Pharmacy logistics depth (plan/simulation) — v3.2045.0 (local snapshot, awaiting publication).
 Grand queue increment 357: Veterinary clinic depth (plan/simulation) — v3.2046.0 (local snapshot, awaiting publication).
+Grand queue increment 358: Animal shelter depth (plan/simulation) — v3.2047.0 (local snapshot, awaiting publication).
