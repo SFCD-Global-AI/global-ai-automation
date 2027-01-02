@@ -801,3 +801,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 324. [x] Increment 324: Port logistics shadow (plan/simulation) — v3.2013.0, 25 new tests, snapshot.
 
 325. [x] Increment 325: Rail logistics shadow (plan/simulation) — v3.2014.0, 25 new tests, snapshot.
+
+326. [x] Increment 326: Metro transit shadow (plan/simulation) — v3.2015.0, 25 new tests, snapshot.
