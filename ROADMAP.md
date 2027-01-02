@@ -433,3 +433,4 @@ Grand queue increment 392: Pottery studio depth (plan/simulation) — v3.2081.0 
 Grand queue increment 393: Glass studio depth (plan/simulation) — v3.2082.0 (local snapshot, awaiting publication).
 Grand queue increment 394: Print workshop depth (plan/simulation) — v3.2083.0 (local snapshot, awaiting publication).
 Grand queue increment 395: Music studio depth (plan/simulation) — v3.2084.0 (local snapshot, awaiting publication).
+Grand queue increment 396: Recording studio depth (plan/simulation) — v3.2085.0 (local snapshot, awaiting publication).

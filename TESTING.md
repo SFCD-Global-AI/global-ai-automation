@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,328 |
+| Automated tests | 12,353 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1928,3 +1928,7 @@ Increment 394: Print workshop depth (plan/simulation). 25 new tests. Suite: 12,3
 ## v3.2084.0 (2027-01-01, local)
 
 Increment 395: Music studio depth (plan/simulation). 25 new tests. Suite: 12,328 tests.
+
+## v3.2085.0 (2027-01-01, local)
+
+Increment 396: Recording studio depth (plan/simulation). 25 new tests. Suite: 12,353 tests.
