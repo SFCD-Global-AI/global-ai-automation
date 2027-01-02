@@ -665,3 +665,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 256. [x] Increment 256: Consent audit labels (plan/simulation) — v3.1945.0, 25 new tests, snapshot.
 
 257. [x] Increment 257: Child safety audit (plan/simulation) — v3.1946.0, 25 new tests, snapshot.
+
+258. [x] Increment 258: Elder safety audit (plan/simulation) — v3.1947.0, 25 new tests, snapshot.
