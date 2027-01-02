@@ -436,3 +436,4 @@ Grand queue increment 395: Music studio depth (plan/simulation) — v3.2084.0 (l
 Grand queue increment 396: Recording studio depth (plan/simulation) — v3.2085.0 (local snapshot, awaiting publication).
 Grand queue increment 397: Film studio depth (plan/simulation) — v3.2086.0 (local snapshot, awaiting publication).
 Grand queue increment 398: Animation studio depth (plan/simulation) — v3.2087.0 (local snapshot, awaiting publication).
+Grand queue increment 399: Game studio depth (plan/simulation) — v3.2088.0 (local snapshot, awaiting publication).
