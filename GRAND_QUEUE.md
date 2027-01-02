@@ -953,3 +953,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 400. [x] Increment 400: Design studio depth (plan/simulation) — v3.2089.0, 25 new tests, snapshot.
 
 401. [x] Increment 401: Architecture studio depth (plan/simulation) — v3.2090.0, 25 new tests, snapshot.
+
+402. [x] Increment 402: Engineering workshop depth (plan/simulation) — v3.2091.0, 25 new tests, snapshot.

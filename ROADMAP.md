@@ -439,3 +439,4 @@ Grand queue increment 398: Animation studio depth (plan/simulation) — v3.2087.
 Grand queue increment 399: Game studio depth (plan/simulation) — v3.2088.0 (local snapshot, awaiting publication).
 Grand queue increment 400: Design studio depth (plan/simulation) — v3.2089.0 (local snapshot, awaiting publication).
 Grand queue increment 401: Architecture studio depth (plan/simulation) — v3.2090.0 (local snapshot, awaiting publication).
+Grand queue increment 402: Engineering workshop depth (plan/simulation) — v3.2091.0 (local snapshot, awaiting publication).
