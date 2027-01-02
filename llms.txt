@@ -18,7 +18,7 @@ Install: pip install ai-automation-toolkit
 Docs: README.md, COMPLETE.md, INTEGRATION.md, ROBOTS.md, CONTRIBUTING.md
 App: automation-toolkit app (one-button local app, localhost only)
 Check: automation-toolkit doctor · automation-toolkit safety-lab
-Status: v3.2005.0, 3944 recipes, 10353 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
+Status: v3.2006.0, 3944 recipes, 10378 tests, 226 robot families, 2,440 ideas, 275 languages translated, 7,095 registered toward the 7,170 living languages of Ethnologue 2026 (experimental)
 Grand queue increment 113: Full offline mode on phone (plan/simulation) — v3.1802.0 (local snapshot, awaiting publication).
 Grand queue increment 114: Voice accessibility base (plan/simulation) — v3.1803.0 (local snapshot, awaiting publication).
 Grand queue increment 115: Export plan as PDF/print draft (plan/simulation) — v3.1804.0 (local snapshot, awaiting publication).
@@ -223,3 +223,4 @@ Grand queue increment 313: Reforestation robots depth (plan/simulation) — v3.2
 Grand queue increment 314: Construction robots depth (plan/simulation) — v3.2003.0 (local snapshot, awaiting publication).
 Grand queue increment 315: Lifesaving beach robots depth (plan/simulation) — v3.2004.0 (local snapshot, awaiting publication).
 Grand queue increment 316: Firefighter robots depth (plan/simulation) — v3.2005.0 (local snapshot, awaiting publication).
+Grand queue increment 317: Home robots depth (plan/simulation) — v3.2006.0 (local snapshot, awaiting publication).

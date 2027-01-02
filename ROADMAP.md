@@ -354,3 +354,4 @@ Grand queue increment 313: Reforestation robots depth (plan/simulation) — v3.2
 Grand queue increment 314: Construction robots depth (plan/simulation) — v3.2003.0 (local snapshot, awaiting publication).
 Grand queue increment 315: Lifesaving beach robots depth (plan/simulation) — v3.2004.0 (local snapshot, awaiting publication).
 Grand queue increment 316: Firefighter robots depth (plan/simulation) — v3.2005.0 (local snapshot, awaiting publication).
+Grand queue increment 317: Home robots depth (plan/simulation) — v3.2006.0 (local snapshot, awaiting publication).
