@@ -5,62 +5,58 @@ on:
     branches: [main]
     paths:
       - 'global-ai-automation-v*.zip'
+      - '.github/workflows/extract-snapshot.yml'
 
 permissions:
   contents: write
 
 jobs:
   extract:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Extract snapshot zip
+      - name: Extract latest snapshot zip
         run: |
           set -e
-          zip=$(ls global-ai-automation-v*.zip | head -1)
-          echo "Zip: $zip"
-          version=$(echo "$zip" | sed -E 's/global-ai-automation-(v[0-9.]+)\.zip/\1/')
-          echo "Version: $version"
-          cp README.md /tmp/README.md.bak
-          python3 - <<'PY'
-          import re
-          text=open('/tmp/README.md.bak').read()
-          m=re.match(r'(\s*(?:\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)\s*)+)', text)
-          open('/tmp/badges.txt','w').write(m.group(1) if m else '')
-          PY
-          rm -rf /tmp/snapshot && mkdir -p /tmp/snapshot
+          zip=$(ls global-ai-automation-v*.zip 2>/dev/null | sort -V | tail -1 || true)
+          if [ -z "$zip" ]; then echo "No snapshot zip found; nothing to extract."; exit 0; fi
+          version=$(basename "$zip" .zip | sed 's/global-ai-automation-//')
+          echo "Extracting $zip ($version)"
+          rm -rf /tmp/snapshot
+          mkdir -p /tmp/snapshot
           unzip -q "$zip" -d /tmp/snapshot
-          inner=$(find /tmp/snapshot -maxdepth 1 -mindepth 1 -type d | head -1)
-          if [ -n "$inner" ] && [ $(find /tmp/snapshot -maxdepth 1 -mindepth 1 | wc -l) -eq 1 ]; then
-            src="$inner"
-          else
-            src=/tmp/snapshot
-          fi
-          echo "Source: $src"
-          ls "$src" | head -20
-          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
-          cp -a "$src"/. .
+          root=$(find /tmp/snapshot -maxdepth 1 -mindepth 1 -type d | head -1)
+          if [ -z "$root" ]; then root=/tmp/snapshot; fi
+          # Preserve the first 8 badge lines from the current README
+          head -8 README.md > /tmp/badges.txt
+          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/extract-snapshot.yml' "$root"/ ./
           rm -f global-ai-automation-v*.zip
-          mkdir -p .github/workflows
-          if [ -f /tmp/README.md.bak ]; then
-            cp /tmp/README.md.bak README.md
-          fi
-          python3 - <<'PY'
-          import re
-          badges=open('/tmp/badges.txt').read()
-          if badges.strip():
-              text=open('README.md').read()
-              if '[![' not in text[:2000]:
-                  text=badges.rstrip()+'\n\n'+text.lstrip()
-                  open('README.md','w').write(text)
+          python3 - "$version" <<'PY'
+          import re, sys
+          version = sys.argv[1]
+          count = open('tests/count.txt').read().strip() if __import__('os').path.exists('tests/count.txt') else ''
+          readme = open('README.md').read()
+          badges = open('/tmp/badges.txt').read().strip()
+          lines = readme.splitlines()
+          # Drop any badge lines shipped inside the snapshot, keep the rest
+          body = [l for l in lines if not l.startswith('[![')]
+          readme = badges + '\n\n' + '\n'.join(body).lstrip('\n')
+          if count:
+              formatted = f'{int(count):,}'
+              readme = re.sub(r'tests-[0-9%2C,]+-brightgreen', f'tests-{formatted.replace(",", "%2C")}-brightgreen', readme)
+              readme = re.sub(r'[\d,]+ (automated )?tests', f'{formatted} \\1tests', readme)
+              readme = re.sub(r'\| Tests \| [\d,]+', f'| Tests | {formatted}', readme)
+          readme = re.sub(r'release-v[0-9.]+-blue', f'release-{version}-blue', readme)
+          readme = re.sub(r'(Current version: |Version: )v?[0-9.]+', f'\\g<1>{version}', readme)
+          open('README.md', 'w').write(readme)
+          print('README updated for', version, count)
           PY
           if [ "$version" = "v3.2105.0" ]; then rm -f .github/workflows/extract-snapshot.yml; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "global-ai-automation-admin"
+          git config user.email "admin@users.noreply.github.com"
           git add -A
-          git status --short | head -50
-          git commit -m "Release $version" || echo "Nothing to commit"
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Release $version"
           git push
