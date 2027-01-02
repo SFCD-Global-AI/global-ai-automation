@@ -564,6 +564,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("emergency-boundary-audit", help="emergency boundary audit (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("fuzz-all-cli-commands", help="fuzz all cli commands (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1357,6 +1359,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "emergency-boundary-audit":
             import automation_emergency_boundary_audit as _m
             _print_json({"catalog": _m.emergency_boundary_audit_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "fuzz-all-cli-commands":
+            import automation_fuzz_all_cli_commands as _m
+            _print_json({"catalog": _m.fuzz_all_cli_commands_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
