@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 12,603 |
+| Automated tests | 12,628 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1972,3 +1972,7 @@ Increment 405: Physics teaching lab depth (plan/simulation). 25 new tests. Suite
 ## v3.2095.0 (2027-01-01, local)
 
 Increment 406: Biology teaching lab depth (plan/simulation). 25 new tests. Suite: 12,603 tests.
+
+## v3.2096.0 (2027-01-01, local)
+
+Increment 407: Earth science lab depth (plan/simulation). 25 new tests. Suite: 12,628 tests.
