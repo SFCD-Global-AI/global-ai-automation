@@ -626,6 +626,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("manufacturer-adapter-checklist", help="manufacturer adapter checklist (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("manufacturer-shadow-pilot-guide", help="manufacturer shadow pilot guide (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1512,6 +1514,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "manufacturer-adapter-checklist":
             import automation_manufacturer_adapter_checklist as _m
             _print_json({"catalog": _m.manufacturer_adapter_checklist_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "manufacturer-shadow-pilot-guide":
+            import automation_manufacturer_shadow_pilot_guide as _m
+            _print_json({"catalog": _m.manufacturer_shadow_pilot_guide_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),

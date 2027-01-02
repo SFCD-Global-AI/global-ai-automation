@@ -225,7 +225,7 @@ Owner correction 2027-01-01: larger quantity per batch (target 16 increments) wh
 233. [x] sector guide bakery — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 234. [x] sector guide restaurant — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 235. [x] manufacturer adapter checklist — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-236. [ ] manufacturer shadow pilot guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+236. [x] manufacturer shadow pilot guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 237. [ ] manufacturer emergency-stop guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 238. [ ] manufacturer handover guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 239. [ ] tester onboarding guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -737,3 +737,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 292. [x] Increment 292: Sector guide: restaurant (plan/simulation) — v3.1981.0, 25 new tests, snapshot.
 
 293. [x] Increment 293: Manufacturer adapter checklist (plan/simulation) — v3.1982.0, 25 new tests, snapshot.
+
+294. [x] Increment 294: Manufacturer shadow pilot guide (plan/simulation) — v3.1983.0, 25 new tests, snapshot.

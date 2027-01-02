@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 9,778 |
+| Automated tests | 9,803 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1520,3 +1520,7 @@ Increment 292: Sector guide: restaurant (plan/simulation). 25 new tests. Suite: 
 ## v3.1982.0 (2027-01-01, local)
 
 Increment 293: Manufacturer adapter checklist (plan/simulation). 25 new tests. Suite: 9,778 tests.
+
+## v3.1983.0 (2027-01-01, local)
+
+Increment 294: Manufacturer shadow pilot guide (plan/simulation). 25 new tests. Suite: 9,803 tests.
