@@ -685,3 +685,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 266. [x] Increment 266: Fuzz safety gates (plan/simulation) — v3.1955.0, 25 new tests, snapshot.
 
 267. [x] Increment 267: Fuzz draft plans (plan/simulation) — v3.1956.0, 25 new tests, snapshot.
+
+268. [x] Increment 268: Supply-chain SBOM refresh (plan/simulation) — v3.1957.0, 25 new tests, snapshot.
