@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 9,728 |
+| Automated tests | 9,753 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1512,3 +1512,7 @@ Increment 290: Sector guide: gym (plan/simulation). 25 new tests. Suite: 9,703 t
 ## v3.1980.0 (2027-01-01, local)
 
 Increment 291: Sector guide: bakery (plan/simulation). 25 new tests. Suite: 9,728 tests.
+
+## v3.1981.0 (2027-01-01, local)
+
+Increment 292: Sector guide: restaurant (plan/simulation). 25 new tests. Suite: 9,753 tests.
