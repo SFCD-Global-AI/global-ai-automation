@@ -873,17 +873,6 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("peat-bog-reserve-depth", help="peat bog reserve depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("sand-dune-reserve-depth", help="sand dune reserve depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("salt-marsh-reserve-depth", help="salt marsh reserve depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("estuary-visitor-depth", help="estuary visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("riverbank-restoration-depth", help="riverbank restoration depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("lake-shore-visitor-depth", help="lake shore visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("waterfall-visitor-depth", help="waterfall visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("canyon-visitor-depth", help="canyon visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("cave-visitor-depth", help="cave visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("glacier-visitor-depth", help="glacier visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("volcano-observatory-visitor-depth", help="volcano observatory visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("hot-spring-visitor-depth", help="hot spring visitor depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("forest-canopy-walk-depth", help="forest canopy walk depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
-    sub.add_parser("ancient-woodland-depth", help="ancient woodland depth (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -2238,39 +2227,6 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "salt-marsh-reserve-depth":
             import automation_salt_marsh_reserve_depth as _m
             _print_json({"catalog": _m.salt_marsh_reserve_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "estuary-visitor-depth":
-            import automation_estuary_visitor_depth as _m
-            _print_json({"catalog": _m.estuary_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "riverbank-restoration-depth":
-            import automation_riverbank_restoration_depth as _m
-            _print_json({"catalog": _m.riverbank_restoration_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "lake-shore-visitor-depth":
-            import automation_lake_shore_visitor_depth as _m
-            _print_json({"catalog": _m.lake_shore_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "waterfall-visitor-depth":
-            import automation_waterfall_visitor_depth as _m
-            _print_json({"catalog": _m.waterfall_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "canyon-visitor-depth":
-            import automation_canyon_visitor_depth as _m
-            _print_json({"catalog": _m.canyon_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "cave-visitor-depth":
-            import automation_cave_visitor_depth as _m
-            _print_json({"catalog": _m.cave_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "glacier-visitor-depth":
-            import automation_glacier_visitor_depth as _m
-            _print_json({"catalog": _m.glacier_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "volcano-observatory-visitor-depth":
-            import automation_volcano_observatory_visitor_depth as _m
-            _print_json({"catalog": _m.volcano_observatory_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "hot-spring-visitor-depth":
-            import automation_hot_spring_visitor_depth as _m
-            _print_json({"catalog": _m.hot_spring_visitor_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "forest-canopy-walk-depth":
-            import automation_forest_canopy_walk_depth as _m
-            _print_json({"catalog": _m.forest_canopy_walk_depth_catalog(), "self_check": _m.run_all_tests()})
-        elif args.command == "ancient-woodland-depth":
-            import automation_ancient_woodland_depth as _m
-            _print_json({"catalog": _m.ancient_woodland_depth_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
