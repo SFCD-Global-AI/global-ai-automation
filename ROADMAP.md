@@ -496,3 +496,5 @@ Grand queue increment 435: Marine mammal sanctuary depth (plan/simulation) — v
 Grand queue increment 436: Elephant sanctuary depth (plan/simulation) — v3.2125.0 (local snapshot, awaiting publication).
 
 Grand queue increment 437: Primate sanctuary depth (plan/simulation) — v3.2126.0 (local snapshot, awaiting publication).
+
+Grand queue increment 438: Wolf sanctuary depth (plan/simulation) — v3.2127.0 (local snapshot, awaiting publication).
