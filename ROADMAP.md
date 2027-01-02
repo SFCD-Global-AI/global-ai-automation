@@ -462,3 +462,5 @@ Grand queue increment 418: Astronomy society depth (plan/simulation) — v3.2107
 Grand queue increment 419: Chess club depth (plan/simulation) — v3.2108.0 (local snapshot, awaiting publication).
 
 Grand queue increment 420: Board game cafe depth (plan/simulation) — v3.2109.0 (local snapshot, awaiting publication).
+
+Grand queue increment 421: Escape room venue depth (plan/simulation) — v3.2110.0 (local snapshot, awaiting publication).
