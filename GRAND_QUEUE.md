@@ -228,7 +228,7 @@ Owner correction 2027-01-01: larger quantity per batch (target 16 increments) wh
 236. [x] manufacturer shadow pilot guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 237. [x] manufacturer emergency-stop guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 238. [x] manufacturer handover guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
-239. [ ] tester onboarding guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
+239. [x] tester onboarding guide — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 240. [ ] tester feedback triage — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 241. [ ] bug report templates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
 242. [ ] safety report templates — one increment: scenarios/roles/tasks, domains apart, red professional-only, tests, snapshot.
@@ -743,3 +743,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 295. [x] Increment 295: Manufacturer emergency-stop guide (plan/simulation) — v3.1984.0, 25 new tests, snapshot.
 
 296. [x] Increment 296: Manufacturer handover guide (plan/simulation) — v3.1985.0, 25 new tests, snapshot.
+
+297. [x] Increment 297: Tester onboarding guide (plan/simulation) — v3.1986.0, 25 new tests, snapshot.
