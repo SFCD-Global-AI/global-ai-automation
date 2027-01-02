@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,403 |
+| Automated tests | 10,428 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1620,3 +1620,7 @@ Increment 317: Home robots depth (plan/simulation). 25 new tests. Suite: 10,378 
 ## v3.2007.0 (2027-01-01, local)
 
 Increment 318: Pet care robots depth (plan/simulation). 25 new tests. Suite: 10,403 tests.
+
+## v3.2008.0 (2027-01-01, local)
+
+Increment 319: Retail robots depth (plan/simulation). 25 new tests. Suite: 10,428 tests.

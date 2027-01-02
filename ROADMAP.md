@@ -356,3 +356,4 @@ Grand queue increment 315: Lifesaving beach robots depth (plan/simulation) — v
 Grand queue increment 316: Firefighter robots depth (plan/simulation) — v3.2005.0 (local snapshot, awaiting publication).
 Grand queue increment 317: Home robots depth (plan/simulation) — v3.2006.0 (local snapshot, awaiting publication).
 Grand queue increment 318: Pet care robots depth (plan/simulation) — v3.2007.0 (local snapshot, awaiting publication).
+Grand queue increment 319: Retail robots depth (plan/simulation) — v3.2008.0 (local snapshot, awaiting publication).
