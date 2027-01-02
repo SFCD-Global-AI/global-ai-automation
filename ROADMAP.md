@@ -317,3 +317,4 @@ Grand queue increment 276: Simulator all robot systems (plan/simulation) — v3.
 Grand queue increment 277: Simulator everyday areas (plan/simulation) — v3.1966.0 (local snapshot, awaiting publication).
 Grand queue increment 278: Visual builder examples (plan/simulation) — v3.1967.0 (local snapshot, awaiting publication).
 Grand queue increment 279: Sector guide: clinic logistics (plan/simulation) — v3.1968.0 (local snapshot, awaiting publication).
+Grand queue increment 280: Sector guide: market (plan/simulation) — v3.1969.0 (local snapshot, awaiting publication).
