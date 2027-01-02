@@ -1023,3 +1023,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 435. [x] Increment 435: Marine mammal sanctuary depth (plan/simulation) — v3.2124.0, 25 new tests, snapshot.
 
 436. [x] Increment 436: Elephant sanctuary depth (plan/simulation) — v3.2125.0, 25 new tests, snapshot.
+
+437. [x] Increment 437: Primate sanctuary depth (plan/simulation) — v3.2126.0, 25 new tests, snapshot.
