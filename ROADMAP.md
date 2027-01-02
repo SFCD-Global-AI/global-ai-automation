@@ -365,3 +365,4 @@ Grand queue increment 324: Port logistics shadow (plan/simulation) — v3.2013.0
 Grand queue increment 325: Rail logistics shadow (plan/simulation) — v3.2014.0 (local snapshot, awaiting publication).
 Grand queue increment 326: Metro transit shadow (plan/simulation) — v3.2015.0 (local snapshot, awaiting publication).
 Grand queue increment 327: Bus depot shadow (plan/simulation) — v3.2016.0 (local snapshot, awaiting publication).
+Grand queue increment 328: Ferry terminal shadow (plan/simulation) — v3.2017.0 (local snapshot, awaiting publication).

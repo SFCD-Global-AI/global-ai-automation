@@ -805,3 +805,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 326. [x] Increment 326: Metro transit shadow (plan/simulation) — v3.2015.0, 25 new tests, snapshot.
 
 327. [x] Increment 327: Bus depot shadow (plan/simulation) — v3.2016.0, 25 new tests, snapshot.
+
+328. [x] Increment 328: Ferry terminal shadow (plan/simulation) — v3.2017.0, 25 new tests, snapshot.

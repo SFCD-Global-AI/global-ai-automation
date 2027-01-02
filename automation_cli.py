@@ -694,6 +694,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("bus-depot-shadow", help="bus depot shadow (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
 
+    sub.add_parser("ferry-terminal-shadow", help="ferry terminal shadow (plan/simulation): plan/simulation only, named responsible person, red tasks professional/owner-only")
+
     sub.add_parser("area-batches", help="closing plan-template-only "
                    "areas batch A: family/children, office, "
                    "fishing/aquaculture, mental wellbeing "
@@ -1682,6 +1684,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "bus-depot-shadow":
             import automation_bus_depot_shadow as _m
             _print_json({"catalog": _m.bus_depot_shadow_catalog(), "self_check": _m.run_all_tests()})
+        elif args.command == "ferry-terminal-shadow":
+            import automation_ferry_terminal_shadow as _m
+            _print_json({"catalog": _m.ferry_terminal_shadow_catalog(), "self_check": _m.run_all_tests()})
         elif args.command == "area-batches":
             import automation_area_batches as batches
             _print_json({"catalog": batches.area_batches_catalog(),
