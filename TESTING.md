@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,778 |
+| Automated tests | 10,803 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1680,3 +1680,7 @@ Increment 332: Zoo operations depth (plan/simulation). 25 new tests. Suite: 10,7
 ## v3.2022.0 (2027-01-01, local)
 
 Increment 333: Aquarium operations depth (plan/simulation). 25 new tests. Suite: 10,778 tests.
+
+## v3.2023.0 (2027-01-01, local)
+
+Increment 334: Botanical garden depth (plan/simulation). 25 new tests. Suite: 10,803 tests.

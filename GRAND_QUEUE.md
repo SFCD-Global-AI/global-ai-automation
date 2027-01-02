@@ -817,3 +817,5 @@ Total queued items: 317 (81-317), then keep adding: more categories from the 10,
 332. [x] Increment 332: Zoo operations depth (plan/simulation) — v3.2021.0, 25 new tests, snapshot.
 
 333. [x] Increment 333: Aquarium operations depth (plan/simulation) — v3.2022.0, 25 new tests, snapshot.
+
+334. [x] Increment 334: Botanical garden depth (plan/simulation) — v3.2023.0, 25 new tests, snapshot.
