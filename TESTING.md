@@ -9,7 +9,7 @@ third party tests it there and reports back.
 
 | What | Number |
 |---|---|
-| Automated tests | 10,153 |
+| Automated tests | 10,178 |
 | Recipes | 3,944 |
 | Everyday scenarios | 62 |
 | Real-world situations | 62 |
@@ -1580,3 +1580,7 @@ Increment 307: Sewer robots depth (plan/simulation). 25 new tests. Suite: 10,128
 ## v3.1997.0 (2027-01-01, local)
 
 Increment 308: Exploration robots depth (plan/simulation). 25 new tests. Suite: 10,153 tests.
+
+## v3.1998.0 (2027-01-01, local)
+
+Increment 309: Teaching robots depth (plan/simulation). 25 new tests. Suite: 10,178 tests.
